@@ -1,0 +1,19 @@
+Knoten: cn03   Start: Thu Oct  8 14:01:28 CEST 2026
+Lade Checkpoints...
+  alt : start_cond=True length_cond=False
+  neu : start_cond=True length_cond=False
+  72 val-Zieldichten
+  [10/72] rand_gmm_complex_0           alt=0.0062  neu=0.0053  neu besser
+  [20/72] organic_20                   alt=0.0027  neu=0.0087  alt besser
+  [30/72] digit_5#unk1                 alt=0.0103  neu=0.0093  neu besser
+  [40/72] rand_ana_poly_20#unk1        alt=0.0073  neu=0.0038  neu besser
+  [50/72] rand_gmm_complex_30#unk1     alt=0.0109  neu=0.0094  neu besser
+  [60/72] organic_0#unk1               alt=0.0040  neu=0.0071  alt besser
+  [70/72] cjk_10#unk1                  alt=0.0045  neu=0.0049  alt besser
+
+=== Ergebnis ueber 72 val-Zieldichten ===
+  alt:  mean=0.0065  median=0.0061
+  neu:  mean=0.0076  median=0.0068
+  neu besser bei 25/72 (35%) Zieldichten
+  relative Aenderung (neu vs alt): +17.0%
+Ende: Thu Oct  8 14:05:36 CEST 2026

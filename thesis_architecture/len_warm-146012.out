@@ -1,0 +1,52 @@
+Warmstart-Lauf: TAG=WARMFIX  LR=1e-4  CFG=2.0  PDROPLEN=0.1  LENFREQ=linear
+Knoten: cn11   Start: Tue Sep  1 15:20:45 CEST 2026
+Setze fort von: checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_08_31_12h02min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_FROMSTART_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0030.pt
+  Datensatz: /home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/ergodic_dataset_length.db
+
+======================================================================
+  Particle Cross-Attention Flow Matching
+  device=cuda  nxi=64  D=384  n_particles=256
+  epochs=200  sample_mode=uniform
+  CFG: p_drop=0.1  cfg_weight=2.0
+======================================================================
+  Precomputing 128x128 density grids (dedupliziert)...
+  Laenge: 2.14 bis 45.67  log_ref=11.05  log_scale=0.404
+  Loaded 20593 train shapes and 416 val shapes from DB
+  Dichtekarten: 1136 eindeutige fuer 20593 Varianten (71 MB statt 1287 MB)
+  Training: 20593 shapes, 41186 samples
+  Laengenkodierung: linear, Bereich = 0.53 Perioden der niedrigsten Frequenz
+  Model params: 87,663,746
+
+  Ergodic loss term active: metric=sinkhorn, weight=1300.0, blur=0.05, scaling=0.5, t_power=2.0
+  Resumed from epoch 30 (loss=3.64846)
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0040.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0040.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0050.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0060.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0060.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0070.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0080.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0080.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0090.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0100.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0100.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0110.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0120.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0120.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0130.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0140.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0140.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0150.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0160.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0160.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0170.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0180.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0180.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0190.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0200.png
+  Training complete!
+  Checkpoint saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_final.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0200.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_train.png
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_09_01_15h20min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_holdout.png
+Ende: Wed Sep  2 03:18:57 CEST 2026

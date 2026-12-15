@@ -1,0 +1,123 @@
+Knoten: cn14   Start: Mon Oct 12 11:20:28 CEST 2026
+Starte Finetuning von: checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_08_26_04h30min_nxi25_D384_N256_C75_flip0.0_START_FLAT400_L500_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_final.pt
+  Datensatz: /home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/ergodic_dataset_improved_final.db
+
+======================================================================
+  Particle Cross-Attention Flow Matching
+  device=cuda  nxi=25  D=384  n_particles=256
+  epochs=5  sample_mode=uniform
+  CFG: p_drop=0.1  cfg_weight=2.0
+======================================================================
+  Precomputing 128x128 density grids for all shapes (this takes a moment)...
+  Loaded 3408 train shapes and 72 val shapes from DB
+  Training: 3408 shapes, 22720 samples
+  Model params: 87,494,018
+
+  Finetuning: Gewichte aus checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_08_26_04h30min_nxi25_D384_N256_C75_flip0.0_START_FLAT400_L500_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_final.pt geladen (frischer Optimizer/Scheduler, 5 neue Epochen)
+  Ergodic loss term active: metric=sinkhorn, weight=1300.0, blur=0.05, scaling=0.5, t_power=2.0
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_12_11h20min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_PILOTBOTH5_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0005.png
+  Training complete!
+  Checkpoint saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_10_12_11h20min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_PILOTBOTH5_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_final.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_12_11h20min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_PILOTBOTH5_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0005.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_12_11h20min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_PILOTBOTH5_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_train.png
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_12_11h20min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_PILOTBOTH5_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_holdout.png
+Validierungs-Gate: vergleiche checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_10_12_11h20min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_PILOTBOTH5_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_final.pt gegen Baseline...
+Loading checkpoints...
+  old_ckpt: /home/stud_schonfeld/Master_thesis/thesis_architecture/checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_08_26_04h30min_nxi25_D384_N256_C75_flip0.0_START_FLAT400_L500_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_final.pt
+  new_ckpt: /home/stud_schonfeld/Master_thesis/thesis_architecture/checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_10_12_11h20min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_PILOTBOTH5_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_final.pt
+  old: start_cond=True length_cond=False
+  new: start_cond=True length_cond=False
+  72 val target densities
+  [1/72] greek_upper_0                old=0.0046  new=0.0059  old better  (plain)  [6s]
+  [2/72] korean_5                     old=0.0029  new=0.0025  new better  (plain)  [7s]
+  [3/72] digit_5                      old=0.0070  new=0.0058  new better  (plain)  [9s]
+  [4/72] a_lc                         old=0.0077  new=0.0047  new better  (plain)  [10s]
+  [5/72] rand_gmm_10                  old=0.0037  new=0.0047  old better  (plain)  [12s]
+  [6/72] rand_gmm_20                  old=0.0122  new=0.0151  old better  (plain)  [14s]
+  [7/72] rand_ana_poly_10             old=0.0026  new=0.0048  old better  (plain)  [15s]
+  [8/72] rand_ana_poly_20             old=0.0038  new=0.0048  old better  (plain)  [17s]
+  [9/72] rand_ana_poly_30             old=0.0022  new=0.0055  old better  (plain)  [18s]
+  [10/72] rand_gmm_complex_0           old=0.0072  new=0.0086  old better  (plain)  [21s]
+  [11/72] rand_gmm_complex_10          old=0.0051  new=0.0059  old better  (plain)  [22s]
+  [12/72] rand_gmm_complex_20          old=0.0065  new=0.0083  old better  (plain)  [24s]
+  [13/72] rand_gmm_complex_30          old=0.0040  new=0.0078  old better  (plain)  [27s]
+  [14/72] rand_ana_poly_complex_0      old=0.0057  new=0.0067  old better  (plain)  [28s]
+  [15/72] rand_ana_poly_complex_10     old=0.0046  new=0.0055  old better  (plain)  [30s]
+  [16/72] rand_ana_poly_complex_20     old=0.0025  new=0.0029  old better  (plain)  [31s]
+  [17/72] rand_ana_poly_complex_30     old=0.0017  new=0.0012  new better  (plain)  [32s]
+  [18/72] organic_0                    old=0.0031  new=0.0047  old better  (plain)  [34s]
+  [19/72] organic_10                   old=0.0065  new=0.0079  old better  (plain)  [35s]
+  [20/72] organic_20                   old=0.0022  new=0.0031  old better  (plain)  [37s]
+  [21/72] organic_30                   old=0.0026  new=0.0038  old better  (plain)  [38s]
+  [22/72] cjk_0                        old=0.0043  new=0.0087  old better  (plain)  [40s]
+  [23/72] cjk_10                       old=0.0043  new=0.0036  new better  (plain)  [41s]
+  [24/72] cjk_20                       old=0.0067  new=0.0076  old better  (plain)  [43s]
+  [25/72] greek_upper_0#unk0           old=0.0041  new=0.0088  old better  (unk)  [45s]
+  [26/72] greek_upper_0#unk1           old=0.0056  new=0.0089  old better  (unk)  [46s]
+  [27/72] korean_5#unk0                old=0.0066  new=0.0069  old better  (unk)  [48s]
+  [28/72] korean_5#unk1                old=0.0041  new=0.0067  old better  (unk)  [50s]
+  [29/72] digit_5#unk0                 old=0.0120  new=0.0101  new better  (unk)  [51s]
+  [30/72] digit_5#unk1                 old=0.0130  new=0.0168  old better  (unk)  [53s]
+  [31/72] a_lc#unk0                    old=0.0116  new=0.0153  old better  (unk)  [54s]
+  [32/72] a_lc#unk1                    old=0.0081  new=0.0082  old better  (unk)  [56s]
+  [33/72] rand_gmm_10#unk0             old=0.0092  new=0.0095  old better  (unk)  [58s]
+  [34/72] rand_gmm_10#unk1             old=0.0038  new=0.0036  new better  (unk)  [59s]
+  [35/72] rand_gmm_20#unk0             old=0.0080  new=0.0118  old better  (unk)  [61s]
+  [36/72] rand_gmm_20#unk1             old=0.0059  new=0.0102  old better  (unk)  [63s]
+  [37/72] rand_ana_poly_10#unk0        old=0.0092  new=0.0070  new better  (unk)  [64s]
+  [38/72] rand_ana_poly_10#unk1        old=0.0087  new=0.0107  old better  (unk)  [66s]
+  [39/72] rand_ana_poly_20#unk0        old=0.0089  new=0.0141  old better  (unk)  [67s]
+  [40/72] rand_ana_poly_20#unk1        old=0.0046  new=0.0081  old better  (unk)  [69s]
+  [41/72] rand_ana_poly_30#unk0        old=0.0083  new=0.0043  new better  (unk)  [70s]
+  [42/72] rand_ana_poly_30#unk1        old=0.0047  new=0.0067  old better  (unk)  [72s]
+  [43/72] rand_gmm_complex_0#unk0      old=0.0084  new=0.0074  new better  (unk)  [74s]
+  [44/72] rand_gmm_complex_0#unk1      old=0.0065  new=0.0075  old better  (unk)  [75s]
+  [45/72] rand_gmm_complex_10#unk0     old=0.0057  new=0.0084  old better  (unk)  [77s]
+  [46/72] rand_gmm_complex_10#unk1     old=0.0064  new=0.0074  old better  (unk)  [79s]
+  [47/72] rand_gmm_complex_20#unk0     old=0.0049  new=0.0076  old better  (unk)  [80s]
+  [48/72] rand_gmm_complex_20#unk1     old=0.0101  new=0.0114  old better  (unk)  [82s]
+  [49/72] rand_gmm_complex_30#unk0     old=0.0094  new=0.0139  old better  (unk)  [83s]
+  [50/72] rand_gmm_complex_30#unk1     old=0.0108  new=0.0116  old better  (unk)  [85s]
+  [51/72] rand_ana_poly_complex_0#unk0 old=0.0077  new=0.0157  old better  (unk)  [87s]
+  [52/72] rand_ana_poly_complex_0#unk1 old=0.0066  new=0.0121  old better  (unk)  [88s]
+  [53/72] rand_ana_poly_complex_10#unk0 old=0.0131  new=0.0124  new better  (unk)  [90s]
+  [54/72] rand_ana_poly_complex_10#unk1 old=0.0061  new=0.0049  new better  (unk)  [91s]
+  [55/72] rand_ana_poly_complex_20#unk0 old=0.0056  new=0.0119  old better  (unk)  [93s]
+  [56/72] rand_ana_poly_complex_20#unk1 old=0.0063  new=0.0138  old better  (unk)  [95s]
+  [57/72] rand_ana_poly_complex_30#unk0 old=0.0086  new=0.0146  old better  (unk)  [96s]
+  [58/72] rand_ana_poly_complex_30#unk1 old=0.0106  new=0.0091  new better  (unk)  [98s]
+  [59/72] organic_0#unk0               old=0.0053  new=0.0078  old better  (unk)  [99s]
+  [60/72] organic_0#unk1               old=0.0055  new=0.0122  old better  (unk)  [101s]
+  [61/72] organic_10#unk0              old=0.0080  new=0.0163  old better  (unk)  [103s]
+  [62/72] organic_10#unk1              old=0.0059  new=0.0122  old better  (unk)  [104s]
+  [63/72] organic_20#unk0              old=0.0041  new=0.0073  old better  (unk)  [106s]
+  [64/72] organic_20#unk1              old=0.0056  new=0.0056  new better  (unk)  [107s]
+  [65/72] organic_30#unk0              old=0.0096  new=0.0094  new better  (unk)  [109s]
+  [66/72] organic_30#unk1              old=0.0051  new=0.0073  old better  (unk)  [111s]
+  [67/72] cjk_0#unk0                   old=0.0068  new=0.0123  old better  (unk)  [112s]
+  [68/72] cjk_0#unk1                   old=0.0023  new=0.0066  old better  (unk)  [114s]
+  [69/72] cjk_10#unk0                  old=0.0077  new=0.0122  old better  (unk)  [115s]
+  [70/72] cjk_10#unk1                  old=0.0052  new=0.0074  old better  (unk)  [117s]
+  [71/72] cjk_20#unk0                  old=0.0064  new=0.0077  old better  (unk)  [119s]
+  [72/72] cjk_20#unk1                  old=0.0051  new=0.0080  old better  (unk)  [120s]
+
+Saved full per-item results to /home/stud_schonfeld/Master_thesis/thesis_architecture/compare_unknown_structured_results_PILOTBOTH5.json
+
+=== ALL (n=72) ===
+  old: mean=0.0064  median=0.0060
+  new: mean=0.0085  median=0.0078
+  new better in 15/72 (21%)
+  relative change (new vs old): +32.7%
+
+=== UNKNOWN-REGION variants (#unk) (n=48) ===
+  old: mean=0.0072  median=0.0066
+  new: mean=0.0098  median=0.0090
+  new better in 10/48 (21%)
+  relative change (new vs old): +35.8%
+
+=== PLAIN (no injected unknown region) (n=24) ===
+  old: mean=0.0047  median=0.0043
+  new: mean=0.0058  median=0.0055
+  new better in 5/24 (21%)
+  relative change (new vs old): +23.2%
+Ende: Mon Oct 12 11:51:44 CEST 2026

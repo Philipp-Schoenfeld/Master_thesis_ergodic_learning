@@ -1,0 +1,262 @@
+_wandb:
+    value:
+        cli_version: 0.28.1
+        e:
+            rzyq84l7e0u1fryw7de6q6qqrouy7fao:
+                args:
+                    - --nxi
+                    - "25"
+                    - --D
+                    - "384"
+                    - --n_particles
+                    - "256"
+                    - --copies_per_char
+                    - "25"
+                    - --p_flip
+                    - "0.0"
+                    - --epochs
+                    - "180"
+                    - --mini_batch
+                    - "256"
+                    - --save_every
+                    - "10"
+                    - --viz_every
+                    - "50"
+                    - --lambda_erg
+                    - "630"
+                    - --erg_metric
+                    - sinkhorn
+                    - --sinkhorn_blur
+                    - "0.05"
+                    - --erg_t_power
+                    - "2"
+                    - --objective
+                    - diffusion
+                    - --diff_pred
+                    - v
+                    - --diff_eta
+                    - "1.0"
+                    - --target_cps
+                    - --start_inpaint
+                    - --tag
+                    - LAMERG50
+                    - --keep_checkpoints
+                    - "1"
+                    - --db
+                    - ergodic_dataset_lm_nxi25.db
+                    - --use_wandb
+                codePath: thesis_architecture/flow_matching_runner_start.py
+                codePathLocal: flow_matching_runner_start.py
+                cpu_count: 56
+                cpu_count_logical: 56
+                cudaVersion: "13.0"
+                disk:
+                    /:
+                        total: "982821621760"
+                        used: "13264801792"
+                email: philipp.k.schoenfeld@gmail.com
+                executable: /home/stud_schonfeld/miniconda3/envs/thesis/bin/python
+                git:
+                    remote: git@github.com:Philipp-Schoenfeld/Master_thesis_ergodic_learning.git
+                gpu: NVIDIA GeForce RTX 3090
+                gpu_count: 1
+                gpu_nvidia:
+                    - architecture: Ampere
+                      cudaCores: 10496
+                      memoryTotal: "25769803776"
+                      name: NVIDIA GeForce RTX 3090
+                      uuid: GPU-23760f2f-ad07-33f3-fe14-da4074c4b3f1
+                host: gn03
+                memory:
+                    total: "540879093760"
+                os: Linux-6.8.0-124-generic-x86_64-with-glibc2.39
+                program: /home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_start.py
+                python: CPython 3.13.14
+                root: /home/stud_schonfeld/Master_thesis/thesis_architecture
+                slurm:
+                    cluster_name: iascluster
+                    conf: /var/spool/slurmd/conf-cache/slurm.conf
+                    cpus_on_node: "2"
+                    cpus_per_task: "2"
+                    distribution: block
+                    gpus_on_node: "1"
+                    gtids: "0"
+                    job_account: ias-student
+                    job_cpus_per_node: "2"
+                    job_dependency: afterok:184615
+                    job_end_time: "1793288039"
+                    job_exclusive: "NO"
+                    job_gid: "2191"
+                    job_gpus: "6"
+                    job_group: stud_schonfeld
+                    job_id: "184616"
+                    job_name: diff630
+                    job_nodelist: gn03
+                    job_num_nodes: "1"
+                    job_oversubscribe: "NO"
+                    job_partition: main
+                    job_qos: student
+                    job_sluid: sA1XM60WE1X600
+                    job_start_time: "1793180039"
+                    job_uid: "2191"
+                    job_user: stud_schonfeld
+                    jobid: "184616"
+                    launch_node_ipaddr: 127.0.0.1
+                    localid: "0"
+                    mem_per_node: "12288"
+                    nnodes: "1"
+                    nodeid: "0"
+                    nodelist: gn03
+                    nprocs: "1"
+                    ntasks: "1"
+                    oom_kill_step: "0"
+                    open_mode: a
+                    prio_process: "0"
+                    procid: "0"
+                    srun_comm_host: 127.0.0.1
+                    srun_comm_port: "34521"
+                    step_gpus: "6"
+                    step_id: "0"
+                    step_launcher_port: "34521"
+                    step_nodelist: gn03
+                    step_num_nodes: "1"
+                    step_num_tasks: "1"
+                    step_tasks_per_node: "1"
+                    stepid: "0"
+                    submit_dir: /home/stud_schonfeld/Master_thesis/thesis_architecture
+                    submit_host: mn
+                    task_pid: "630699"
+                    tasks_per_node: "1"
+                    topology_addr: gn03
+                    topology_addr_pattern: node
+                    tres_per_task: cpu=2
+                    umask: "0002"
+                startedAt: "2026-10-28T09:42:31.755399Z"
+                writerId: rzyq84l7e0u1fryw7de6q6qqrouy7fao
+        m: []
+        python_version: 3.13.14
+        t:
+            "1":
+                - 1
+                - 12
+            "2":
+                - 1
+                - 12
+            "3":
+                - 2
+                - 13
+                - 16
+            "4": 3.13.14
+            "5": 0.28.1
+            "12": 0.28.1
+            "13": linux-x86_64
+D:
+    value: 384
+backbone:
+    value: unet
+bspline_deg:
+    value: 5
+bspline_pts:
+    value: 512
+cfg_weight:
+    value: 2
+copies_per_char:
+    value: 25
+db:
+    value: ergodic_dataset_lm_nxi25.db
+diff_eta:
+    value: 1
+diff_pred:
+    value: v
+dit_depth:
+    value: 12
+dit_heads:
+    value: 6
+dit_mlp_ratio:
+    value: 4
+epochs:
+    value: 180
+erg_K:
+    value: 8
+erg_metric:
+    value: sinkhorn
+erg_pts:
+    value: 128
+erg_t_power:
+    value: 2
+finetune_from:
+    value: null
+keep_checkpoints:
+    value: 1
+lambda_erg:
+    value: 630
+load_model:
+    value: null
+lr:
+    value: 0.0001
+lr_warmup_epochs:
+    value: 0
+mini_batch:
+    value: 256
+n_flat:
+    value: 2400
+n_gen:
+    value: 5
+n_particles:
+    value: 256
+nd:
+    value: 2
+noise_std:
+    value: 0.015
+nxi:
+    value: 25
+objective:
+    value: diffusion
+p_drop:
+    value: 0.1
+p_flip:
+    value: 0
+plain_oversample_factor:
+    value: 1
+resume:
+    value: null
+rot_range:
+    value: 20
+run_name:
+    value: null
+run_str:
+    value: flow_matching_particle_ergodic_date_10_28_10h34min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_DIFF-v_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2
+sample_mode:
+    value: uniform
+save_every:
+    value: 10
+save_model:
+    value: /home/stud_schonfeld/Master_thesis/thesis_architecture/checkpoints/cond_particles_crossattn.pt
+scale_range:
+    value:
+        - 0.75
+        - 1.25
+sinkhorn_blur:
+    value: 0.05
+sinkhorn_ratio:
+    value: 1
+sinkhorn_scaling:
+    value: 0.5
+start_inpaint:
+    value: true
+steps:
+    value: 100
+tag:
+    value: LAMERG50
+target_cps:
+    value: true
+timestamp:
+    value: date_10_28_10h34min
+trans_range:
+    value: 0.08
+use_wandb:
+    value: true
+viz_every:
+    value: 50
+wandb_project:
+    value: flow-matching

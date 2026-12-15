@@ -1,0 +1,14 @@
+Aufgabe 1: Formen 148 bis 296
+Knoten: cn08   Start: Tue Aug 25 16:47:52 CEST 2026
+  Datenbank : ergodic_dataset_length_part1.db
+  Formen    : 148  (fertig: 0)
+  Checkpoints: [100, 150, 200, 300, 500, 750, 1000, 1250, 1500, 2000, 2500, 3000, 5000, 7500, 10000]
+  tsteps=400  Konvergenz bei <1.0% Wachstum
+  [1/148] greek_lower_6          15 Varianten  L 5.25 -> 15.75  120.7s  (Rest ~4.9 h)
+  [2/148] rand_gmm_164           15 Varianten  L 7.28 -> 26.11  105.2s  (Rest ~4.3 h)
+  [3/148] rand_gmm_complex_64    15 Varianten  L 9.30 -> 29.13  108.3s  (Rest ~4.4 h)
+  [4/148] rand_ana_poly_15       15 Varianten  L 5.24 -> 17.21  104.9s  (Rest ~4.2 h)
+  [5/148] rand_gmm_60            15 Varianten  L 4.64 -> 14.72  105.5s  (Rest ~4.2 h)
+  [6/148] rand_gmm_125           15 Varianten  L 6.22 -> 22.72  105.5s  (Rest ~4.2 h)
+  [7/148] rand_ana_poly_6        15 Varianten  L 5.67 -> 21.68  106.6s  (Rest ~4.2 h)
+Ende: Tue Aug 25 17:00:45 CEST 2026

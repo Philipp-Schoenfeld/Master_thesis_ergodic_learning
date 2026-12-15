@@ -1,0 +1,10 @@
+Aufgabe 3: Formen 445 bis 593
+Knoten: cn01   Start: Tue Aug 25 23:27:33 CEST 2026
+  Datenbank : ergodic_dataset_length_part3.db
+  Formen    : 148  (fertig: 7)
+  Checkpoints: [100, 150, 200, 300, 500, 750, 1000, 1250, 1500, 2000, 2500, 3000, 5000, 7500, 10000]
+  tsteps=400  Konvergenz bei <1.0% Wachstum
+  [8/148] korean_21              10 Varianten  L 5.47 -> 11.54   35.2s  (Rest ~1.4 h)
+  [9/148] rand_gmm_96            15 Varianten  L 7.50 -> 24.43  139.1s  (Rest ~5.4 h)
+  [10/148] greek_upper_3          15 Varianten  L 6.71 -> 14.85  160.2s  (Rest ~6.1 h)
+  [11/148] rand_gmm_9             15 Varianten  L 6.14 -> 25.88  139.0s  (Rest ~5.3 h)

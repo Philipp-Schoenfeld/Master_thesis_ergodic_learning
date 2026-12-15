@@ -1,0 +1,8 @@
+Tesla V100-DGXS-32GB, 32768 MiB
+[test] Fri Oct  9 11:14:08 CEST 2026 selfsup mini-run (1 shape, half_known/lse, 3000 iters)
+[svgd_conv] 1 shapes: ['A']
+[svgd_conv] block 1/1 (A/half_known/lse) submitted; 6 runs stored, 24 pending, 0 failed, 1.9 min
+[svgd_conv] done: 30 runs stored, 0 failed, 0 blocks already complete, 8.3 min -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/svgd_convergence_20261001/svgd_convergence.db
+[test] Fri Oct  9 11:22:46 CEST 2026 mini-run exit code 0 after 518 s
+17M	results/svgd_convergence_20261001
+17M	results/svgd_convergence_20261001/svgd_convergence.db

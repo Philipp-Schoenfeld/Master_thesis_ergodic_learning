@@ -44,6 +44,7 @@ from flow_matching_cond_particles_crossattn import (                    # noqa: 
     ParticleCrossAttnFlowNetwork, generate_particle_trajectories)
 from flow_matching_cond_particles_dit import ParticleDiTFlowNetwork, dit_kwargs   # noqa: E402
 from obstacles import bspline_basis_matrix                              # noqa: E402  (the 3D one)
+from obstacles import SphereObstacle, CompositeObstacle, polish_out_of_obstacle   # noqa: E402  (3D)
 
 import flow_matching_cond_particles_crossattn as _fm3d                  # noqa: E402
 assert os.path.dirname(os.path.abspath(_fm3d.__file__)) == paths3d.D3, \
@@ -52,6 +53,8 @@ assert os.path.dirname(os.path.abspath(_fm3d.__file__)) == paths3d.D3, \
 _gen = os.path.join(_arch, 'ergodic_dataset_generator')
 if _gen not in sys.path:
     sys.path.append(_gen)              # appended: shape_library has no 3D namesake
+
+import plane_obstacles as po                                           # noqa: E402  (chart geometry, no project imports)
 
 GP_RES = 64             # variant_runner.GP_RES
 TRUTH_RES = 96          # run_svgd_convergence.TRUTH_RES
@@ -334,15 +337,20 @@ class NetPlanner3D:
         self.device, self.a = device, a
         assert self.nxi == NXI, f'nxi={self.nxi}, expected {NXI}'
         self.B = torch.from_numpy(bspline_basis_matrix(NXI, N_POINTS, DEGREE)).float().to(device)
-        self.force = plane_force_fn(plane, self.B, a)
+        # plane=None (the surface comparison): `mission_surface3d.bind_planner` sets the force per figure
+        self.force = plane_force_fn(plane, self.B, a) if plane is not None else None
 
     @torch.no_grad()
-    def plan(self, parts, n, start):
+    def plan(self, parts, n, start, obstacle=None, obstacle_guidance=20.0):
+        """`obstacle` (opt-in): `world_obstacles(...)` spheres; the flow integration repels the
+        curve from them (weight `obstacle_guidance`, ramp from t = 0.3, plus the generator's own
+        polish step) next to the plane force -- the network itself never sees them."""
+        obs_kw = {} if obstacle is None else dict(obstacle=obstacle, obstacle_weight=obstacle_guidance)
         cps, _ = generate_particle_trajectories(
             self.model, parts.to(self.device).float(), num_samples=n, nxi=self.nxi, nd=3,
             steps=self.a.flow_steps, device=str(self.device), cfg_weight=self.a.cfg_weight,
             start=start.reshape(1, 3).float() if self.start_cond else None,
-            force=self.force, force_weight=self.a.force_weight, force_max=self.a.force_max)
+            force=self.force, force_weight=self.a.force_weight, force_max=self.a.force_max, **obs_kw)
         cps = cps.float()
         cps[:, 0] = start.to(cps.device).float()       # (inpainting nets already hold it)
         return cps
@@ -366,11 +374,26 @@ class SelfsupPlanner3D:
         self.device = device
 
     @torch.no_grad()
-    def plan(self, parts, n, start):
+    def plan(self, parts, n, start, obstacle=None, obstacle_guidance=20.0):
         cps, _ = self.model.generate(parts.to(self.device).float(), num_samples=n, device=str(self.device))
         cps = cps.float().clone()
         cps[:, 0] = start.to(cps.device).float()
+        if obstacle is not None:           # single pass, no flow: polish out of the spheres afterwards
+            B = torch.from_numpy(bspline_basis_matrix(self.nxi, 256, DEGREE)).float().to(cps.device)
+            cps = polish_out_of_obstacle(cps, obstacle, B)
+            cps[:, 0] = start.to(cps.device).float()
         return cps
+
+
+def world_obstacles(plane, circles):
+    """3D spheres of the obstacle layout: centred on the plane at the chart centres, radius and
+    clearance margin in world units (plane units x scale). Their cut with the plane is exactly the
+    chart circle, so guidance, hinge term and the chart-side checks describe the same no-go zone."""
+    if circles is None:
+        return None
+    s = plane.s
+    return CompositeObstacle([SphereObstacle(tuple(plane.to_world(c)), circles.radius * s, circles.margin * s)
+                              for c in circles.centers])
 
 
 def build_planner3d(method, plane, device, a, override=None):
@@ -389,10 +412,17 @@ def _to_world_curve(plane, uv, device='cpu'):
     return plane.to_world(torch.as_tensor(uv, dtype=torch.float32)).to(device)
 
 
-def random_walk_fn(plane, walk_len, seed, step_std=0.035, n_points=2048):
+def random_walk_fn(plane, walk_len, seed, step_std=0.035, n_points=2048, obst=None):
     """`init_baselines.random_walk_path`: Gaussian steps reflected at the patch edges, resampled by
-    arc length, cut to the budget."""
+    arc length, cut to the budget. `obst` (opt-in, `plane_obstacles.Circles`): a step that would
+    touch an obstacle is redrawn, the long chords after the resampling go around the circles."""
     def fn(r, start, phi):
+        if obst is not None:
+            uv0 = plane.to_uv(start.detach().cpu().double()).numpy()
+            walk_uv = po.random_walk_uv(obst, seed, r, uv0, step_std, n_points)
+            curve = resample_arclength(torch.as_tensor(walk_uv, dtype=torch.float32), n_points)
+            walk = _to_world_curve(plane, po.detour_polyline(curve.double().numpy(), obst))
+            return trim_to_length(walk, walk_len * plane.s)
         rng = torch.Generator().manual_seed(int(seed) * 1000 + int(r))
         steps = (torch.randn(max(n_points * 4, 512), 2, generator=rng) * step_std).numpy()
         pos = plane.to_uv(start.detach().cpu().double()).numpy().clip(0, 1)
@@ -410,13 +440,15 @@ def random_walk_fn(plane, walk_len, seed, step_std=0.035, n_points=2048):
 SWEEP_OFFSETS = (0.0, 0.5, 0.25, 0.75, 0.125, 0.625, 0.375, 0.875)
 
 
-def lawnmower_fn(plane, sweep_len, n_rounds, margin=0.06):
+def lawnmower_fn(plane, sweep_len, n_rounds, margin=0.06, obst=None):
     """`sample_annealed_mission_overview.lawnmower_round_fn` on the patch: one coarse sweep per
-    round, alternating direction, lane grid shifted to fill the gaps of earlier sweeps."""
+    round, alternating direction, lane grid shifted to fill the gaps of earlier sweeps. `obst`
+    (opt-in): every lane, and the transfer from the agent to the first lane, goes around the
+    obstacles along the circle."""
     w = 1.0 - 2 * margin
     n_lanes = max(2, int(round((sweep_len - w) / max(w, 1e-9))))
     spacing = w / n_lanes
-    sweeps, x_end = [], 0
+    sweeps, sweeps_uv, x_end = [], [], 0
     for k in range(n_rounds):
         ys = [margin + (i + SWEEP_OFFSETS[k % len(SWEEP_OFFSETS)]) * spacing for i in range(n_lanes)]
         if k % 2:
@@ -428,8 +460,13 @@ def lawnmower_fn(plane, sweep_len, n_rounds, margin=0.06):
             side = 1 - side
         x_end = 0 if pts[-1][0] < 0.5 else 1
         sweeps.append(_to_world_curve(plane, np.array(pts)))
+        sweeps_uv.append(np.array(pts, dtype=np.float64))
 
     def fn(r, start, phi):
+        if obst is not None:
+            verts = sweeps_uv[r] if r == 0 else np.concatenate(
+                [plane.to_uv(start.detach().cpu().double()).numpy()[None], sweeps_uv[r]])
+            return _to_world_curve(plane, po.detour_polyline(verts, obst))
         return sweeps[r] if r == 0 else torch.cat([start.detach().cpu().float()[None], sweeps[r]])
     return fn
 
@@ -468,33 +505,59 @@ def linear_ray_uv(start_uv, angle_deg, length, margin=0.04):
     return pts if len(pts) > 1 else np.concatenate([pts, pts])
 
 
-def ray_curves(plane, start, n_init, walk_len, n_points=N_POINTS):
-    """(n_init, n_points, 3): straight rays in the plane from the agent, headings 360 i / n_init."""
+def ray_curves(plane, start, n_init, walk_len, n_points=N_POINTS, obst=None):
+    """(n_init, n_points, 3): straight rays in the plane from the agent, headings 360 i / n_init.
+    `obst` (opt-in): billiard rays that also reflect at the obstacle circles."""
     s_uv = plane.to_uv(start.detach().cpu().double()).numpy()
-    return torch.stack([resample_arclength(_to_world_curve(plane, linear_ray_uv(s_uv, 360.0 * i / n_init, walk_len)),
+    ray = (linear_ray_uv if obst is None else
+           (lambda s, ang, length: po.reflect_ray_uv(s, ang, length, obst)))
+    return torch.stack([resample_arclength(_to_world_curve(plane, ray(s_uv, 360.0 * i / n_init, walk_len)),
                                            n_points) for i in range(n_init)])
 
 
-def ray_init_fn(plane, n_init, walk_len):
-    return lambda r, start, phi: ray_curves(plane, start, n_init, walk_len)
+def ray_init_fn(plane, n_init, walk_len, obst=None):
+    return lambda r, start, phi: ray_curves(plane, start, n_init, walk_len, obst=obst)
 
 
-def best_ray_fn(plane, ee, n_init, walk_len):
+def best_ray_fn(plane, ee, n_init, walk_len, obst=None):
     """`mission_baselines.best_ray_path_fn`: the ray with the lowest 3D ergodic error against the
     round's target, driven as it is."""
     def fn(r, start, phi):
-        rays = ray_curves(plane, start, n_init, walk_len).to(ee.device)
+        rays = ray_curves(plane, start, n_init, walk_len, obst=obst).to(ee.device)
         E = ee.energy(rays, ee.target_coeffs(phi.to(ee.device), plane))
         return rays[int(torch.argmin(E))].cpu()
     return fn
 
 
-def gp_goal_fn(plane, walk_len, seed, source='mean', n_points=512, min_goal_dist=0.02, max_goals=500):
+def gp_goal_fn(plane, walk_len, seed, source='mean', n_points=512, min_goal_dist=0.02, max_goals=500,
+               obst=None):
     """`mission_baselines.gp_goal_path_fn`: straight 3D lines to goals drawn from the GP posterior
-    mean (or the round's target, `source='phi'`) until the round's budget is used up."""
+    mean (or the round's target, `source='phi'`) until the round's budget is used up. `obst`
+    (opt-in): goals from the free part of the density, each leg routed around the obstacles."""
     def fn(r, start, phi, mu=None, sd=None):
         gen = torch.Generator().manual_seed(int(seed) * 1000 + int(r))
         dens = (mu if source == 'mean' and mu is not None else phi).detach().float().cpu().clamp(min=0.0)
+        if obst is not None:
+            cur = po.push_out(plane.to_uv(start.detach().cpu().double()).numpy(), obst)
+            pts, remaining = [cur.copy()], float(walk_len)
+            for _ in range(max_goals):
+                if remaining <= 1e-9:
+                    break
+                goal = po.sample_free_goal_uv(dens, obst, gen)
+                if float(np.linalg.norm(goal - cur)) < min_goal_dist:
+                    continue
+                leg = po.detour_segment(cur, goal, obst)
+                L = po.polyline_length(leg)
+                if L <= remaining:
+                    pts.extend(leg[1:])
+                    remaining -= L
+                    cur = leg[-1]
+                else:
+                    pts.extend(po.truncate_polyline(leg, remaining)[1:])
+                    remaining = 0.0
+            if len(pts) < 2:
+                pts.append(pts[0] + 1e-6)
+            return resample_arclength(_to_world_curve(plane, np.stack(pts)), n_points)
         res, flat = dens.shape[-1], dens.reshape(-1)
         if float(flat.max()) < 1e-3:
             flat = torch.ones_like(flat)
@@ -520,7 +583,7 @@ def gp_goal_fn(plane, walk_len, seed, source='mean', n_points=512, min_goal_dist
     return fn
 
 
-def top_points(field, plane, n, min_dist, seed):
+def top_points(field, plane, n, min_dist, seed, obst=None):
     """The `n` highest cells of `field` (GP_RES x GP_RES) with non-maximum suppression (a disc of
     `min_dist` plane units around every pick is excluded, as `init_baselines._find_peaks`), as 3D
     world points. A flat field (round 0: zero-mean GP without measurements) gets a seeded random
@@ -529,6 +592,8 @@ def top_points(field, plane, n, min_dist, seed):
     if float(f.max() - f.min()) < 1e-3:
         f = f + 1e-6 * torch.rand(f.shape, generator=torch.Generator().manual_seed(int(seed)), dtype=f.dtype)
     uv = plane.grid_uv(field.shape[-1], dtype=torch.float64)
+    if obst is not None:                       # maxima only in the free space (inflated obstacles)
+        f[po.free_mask(obst, field.shape[-1]).reshape(-1).logical_not()] = -float('inf')
     picks = []
     for _ in range(n):
         i = int(torch.argmax(f))
@@ -612,7 +677,7 @@ TSP_FILL_MAX = 200
 
 
 def tsp_fn(plane, walk_len, seed, n_points_tsp=12, min_dist=0.10, source='mean', n_points=512,
-           fill=False):
+           fill=False, obst=None):
     """NEW baseline 'tsp': the `n_points_tsp` highest points of the current GP belief (posterior
     mean; `source='phi'`: the round's target density) with non-maximum suppression, connected by
     the shortest open travelling-salesman path from the agent (exact for <= 12 points), straight
@@ -622,17 +687,20 @@ def tsp_fn(plane, walk_len, seed, n_points_tsp=12, min_dist=0.10, source='mean',
     maxima are added (in order of height) until the shortest tour through them reaches the budget
     (bisection over the number of points; nearest neighbour + 2-opt beyond 12 points), then cut
     to the budget -- so the method drives as far as the others. If every maximum the suppression
-    leaves is used and the tour is still shorter, it stays shorter."""
+    leaves is used and the tour is still shorter, it stays shorter.
+
+    `obst` (opt-in): maxima are picked from the free space only and every leg of the tour goes
+    around the obstacles along the circle (the tour order itself uses straight-line distances)."""
     budget = walk_len * plane.s
 
     def fn(r, start, phi, mu=None, sd=None):
         field = mu if source == 'mean' and mu is not None else phi
         s = start.detach().cpu().double().numpy()
         if not fill:
-            pts = top_points(field, plane, n_points_tsp, min_dist, seed * 1000 + r)
+            pts = top_points(field, plane, n_points_tsp, min_dist, seed * 1000 + r, obst)
             order = tsp_open_path(s, pts)
         else:
-            cand = top_points(field, plane, TSP_FILL_MAX, min_dist, seed * 1000 + r)
+            cand = top_points(field, plane, TSP_FILL_MAX, min_dist, seed * 1000 + r, obst)
             lo = min(n_points_tsp, len(cand))
             order = tsp_open_path(s, cand[:lo])
             pts = cand[:lo]
@@ -652,7 +720,11 @@ def tsp_fn(plane, walk_len, seed, n_points_tsp=12, min_dist=0.10, source='mean',
                         else:
                             lo = mid
                     pts, order = best
-        poly = torch.as_tensor(np.concatenate([s[None], pts[order]]), dtype=torch.float32)
+        poly = np.concatenate([s[None], pts[order]])
+        if obst is not None:
+            poly = plane.to_world(torch.as_tensor(po.detour_polyline(plane.to_uv(poly), obst),
+                                                  dtype=torch.float32)).numpy()
+        poly = torch.as_tensor(poly, dtype=torch.float32)
         return resample_arclength(trim_to_length(poly, walk_len * plane.s), n_points)
     fn.wants_belief = True
     return fn
@@ -670,18 +742,31 @@ def _now(device):
 
 def run_mission(name, truth, plane, kernel, planner, bs, ee, B32, a, device, n_rounds, n_init,
                 n_iters, kappas, start_uv, seed, cutoff=0.0, on_round=None, path_fn=None,
-                init_fn=None):
+                init_fn=None, obstacles=None, obstacle_guidance=20.0):
     """3D port of `sample_annealed_mission.run_mission` (full execution, zero prior knowledge).
     Sources as there: `path_fn` (baseline path, no refinement), `init_fn` (network-free candidates
     + refinement) or `planner` (network candidates + refinement). Candidate selection: lowest 3D
     ergodic error against the round's own target. The driven curve is the winner with its start
     pinned, snapped onto the patch (`plane.snap`: removes the residual of the attachment term and
     clamps (u, v) to [0, 1] like the 2D clamp); `diag['plane_dev_max']` is the largest distance
-    from the plane (plane units) BEFORE that snap."""
+    from the plane (plane units) BEFORE that snap.
+
+    `obstacles` (opt-in, default None = the previous behaviour; a `plane_obstacles.Circles`, i.e.
+    spheres centred on the plane, see that module): the round's target density is 0 inside the
+    inflated obstacles, the network sample is repelled from the spheres during the flow integration
+    (weight `obstacle_guidance`), the SVGD solver `bs` carries the hinge term (built with
+    `obstacles=`), the winner is the best candidate among the collision-free ones, and a final
+    clearance step (chart, start held) removes what is left of a violation, with the circle-arc
+    detour as the last fallback. `path_fn` / `init_fn` sources must avoid the obstacles themselves.
+    `diag['obs_viol_ref']` is the selected candidate's violation (inflated radius) before the
+    clearance step (NaN for `path_fn` baselines), `diag['obs_fallback']` 1 if the detour was needed."""
     belief = PlaneBelief(kernel, plane, seed, a, device)
     cells = plane.grid_world(GP_RES, device=device)
     start = plane.to_world(torch.as_tensor(start_uv, dtype=torch.float32)).to(device)
     s = plane.s
+    obs3d = world_obstacles(plane, obstacles)
+    if obstacles is not None:
+        B_dense = torch.as_tensor(bspline_basis_matrix(NXI, po.DENSE_PTS, DEGREE), dtype=torch.float32)
     segments, phis = [], []
     for r in range(n_rounds):
         t_0 = _now(device)
@@ -692,9 +777,15 @@ def run_mission(name, truth, plane, kernel, planner, bs, ee, B32, a, device, n_r
         kap = kappas[r]
         phi, _ = debt_density(mu, sd, visit, kap, a)
         phi = phi.float()
+        if obstacles is not None:
+            phi = po.mask_density(phi, obstacles)
         if float(phi.max()) < 1e-6:
             phi = torch.ones_like(phi)
+            if obstacles is not None:
+                phi = po.mask_density(phi, obstacles)
         t_1 = _now(device)
+        obs_viol_ref = obs_fallback = float('nan')
+        dev_pre = None
         if path_fn is not None:
             raw = (path_fn(r, start, phi, mu=mu, sd=sd) if getattr(path_fn, 'wants_belief', False)
                    else path_fn(r, start, phi))
@@ -707,7 +798,8 @@ def run_mission(name, truth, plane, kernel, planner, bs, ee, B32, a, device, n_r
                 curves = init_fn(r, start, phi).to(device).float()
             else:
                 parts = particle_cloud(phi, plane, planner.n_particles, cutoff, device)
-                cps = planner.plan(parts, n_init, start)
+                cps = planner.plan(parts, n_init, start, **(
+                    {} if obs3d is None else dict(obstacle=obs3d, obstacle_guidance=obstacle_guidance)))
                 curves = torch.einsum('pi,cid->cpd', B32, cps.to(device))
             phi_k = ee.target_coeffs(phi, plane)
             E_init = ee.energy(curves, phi_k)
@@ -724,11 +816,24 @@ def run_mission(name, truth, plane, kernel, planner, bs, ee, B32, a, device, n_r
                 final_cps = torch.as_tensor(out['final_cps'], device=device, dtype=torch.float32)
             final_curves = torch.einsum('pi,cid->cpd', B32, final_cps)
             E = ee.energy(final_curves, phi_k)
-            sel = int(torch.argmin(E))
-            winner = final_curves[sel].clone()
+            if obstacles is None:
+                sel = int(torch.argmin(E))
+                winner = final_curves[sel].clone()
+            else:
+                # best collision-free candidate, then the final clearance step in the chart
+                viol = po.curve_violation(plane.to_uv(final_curves.detach().cpu().float()), obstacles)
+                sel = po.select_feasible(E.cpu(), viol)
+                obs_viol_ref = float(viol[sel])
+                dev_pre = float(plane.sdf(final_curves[sel]).abs().max()) / s
+                st_uv = plane.to_uv(start.detach().cpu().float())
+                cps_ok = po.clear_obstacles(plane.to_uv(final_cps[sel:sel + 1].detach().cpu().float()),
+                                            obstacles, B_dense, st_uv)
+                dense = torch.einsum('pi,bid->bpd', B_dense, cps_ok)[0]
+                dense, obs_fallback = po.guarantee_clear(dense, obstacles)
+                winner = plane.to_world(dense.float()).to(device).float()
             winner[0] = start
             t_3 = _now(device)
-        dev = float(plane.sdf(winner).abs().max()) / s
+        dev = dev_pre if dev_pre is not None else float(plane.sdf(winner).abs().max()) / s
         winner = plane.snap(winner)
         n_pts = max(8, int(round(PTS_PER_UNIT * path_length(winner) / s / LENGTH_UNIT)))
         seg = resample_arclength(winner, n_pts)
@@ -743,7 +848,8 @@ def run_mission(name, truth, plane, kernel, planner, bs, ee, B32, a, device, n_r
                 E_init_best=float(E_init.min()), E_init_med=float(E_init.median()),
                 E_ref_best=float(E.min()), E_ref_med=float(E.median()), plane_dev_max=dev,
                 t_target=t_1 - t_0, t_init=t_2 - t_1, t_refine=t_3 - t_2, t_belief=t_4 - t_3,
-                t_round=t_4 - t_0))
+                t_round=t_4 - t_0,
+                **({} if obstacles is None else dict(obs_viol_ref=obs_viol_ref, obs_fallback=obs_fallback))))
         start = seg[-1].detach()
         print(f'    [{name}] round {r}: kappa={kap:.3f}  path_len={path_length(seg) / s:.2f}  '
               f'n_obs={belief.n_obs}  plane_dev={dev:.1e}', flush=True)
@@ -783,14 +889,19 @@ class Evaluator3D:
     """Per-shape metrics (the 2D `run_exploration_comparison.Evaluator`), distances in 3D world
     coordinates converted to plane units; ergodic errors with the 3D cube metric."""
 
-    def __init__(self, truth, plane, ee, device):
+    def __init__(self, truth, plane, ee, device, obstacles=None):
         self.truth, self.plane, self.ee, self.s = truth.float().cpu(), plane, ee, plane.s
+        self.obst = obstacles
         self.R = truth.shape[-1]
         self.cells = plane.grid_world(self.R)                          # (R*R, 3), CPU
         self.w = self.truth.reshape(-1).clamp(min=0.0)
         self.w_sum = float(self.w.sum().clamp(min=1e-12))
         self.hi = {lv: self.truth.reshape(-1) >= lv for lv in HI_LEVELS}
         self.phi_k_truth = ee.target_coeffs(self.truth.to(ee.device), plane)
+        if obstacles is not None:
+            free = po.free_mask(obstacles, self.R, inflated=False).float()
+            self.w_free = self.w * free.reshape(-1)
+            self.phi_k_free = ee.target_coeffs((self.truth * free).to(ee.device), plane)
 
     def truth_at(self, pts):
         uv = self.plane.to_uv(pts.cpu().float()).clamp(0, 1)
@@ -858,6 +969,15 @@ class Evaluator3D:
                    seg_smooth=self.smoothness(seg), seg_curv=self.turning_per_length(seg),
                    revisit_frac=(float((torch.cdist(seg, earlier).min(dim=1).values / self.s
                                         <= REVISIT_RADIUS).float().mean()) if earlier is not None else 0.0))
+        if self.obst is not None:
+            whole = po.path_stats(self.plane.to_uv(driven.cpu().float()), self.obst)
+            part = po.path_stats(self.plane.to_uv(seg.cpu().float()), self.obst)
+            d = self.dist_to(driven)
+            row.update(obs_pen_max=whole['pen_max'], obs_in_frac=whole['in_frac'],
+                       seg_obs_pen_max=part['pen_max'], seg_obs_len_in_frac=part['len_in_frac'],
+                       E_truth_free=ee.score(driven.to(ee.device), self.phi_k_free)['E_ergodic_total'],
+                       swept06_free=float(((d <= 0.06).float() * self.w_free).sum()
+                                          / self.w_free.sum().clamp(min=1e-12)))
         row.update(diag)
         return row, mu, sd
 

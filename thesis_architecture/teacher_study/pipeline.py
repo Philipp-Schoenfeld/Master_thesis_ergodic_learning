@@ -248,11 +248,13 @@ def _param_init(cfg, curves):
     return B, project_bspline(curves, cfg.nxi, DEGREE).astype(np.float32)
 
 
-def _levenberg_marquardt(energy, P0, phi_k, n_iters, start=None):
+def _levenberg_marquardt(energy, P0, phi_k, n_iters, start=None, callback=None):
     """Batched, per-candidate Levenberg-Marquardt on the TSVEC energy 0.5 |r|^2 (ergodic +
     smoothness + boundary residuals of `TsvecSvgd._residual_and_dX`). No swarm interaction:
     a deterministic point-estimate optimiser used as a reference for the SVGD solvers.
-    Diversity comes from the initial curves only."""
+    Diversity comes from the initial curves only.
+    `callback` (opt-in, default None = unchanged): called as callback(it, P) after iteration
+    `it` (1-based) with the current parameters, e.g. to record a convergence trace."""
     from common.tsvec_svgd import PARAM_CLIP
     dev, dt = energy.device, energy.dtype
     P = torch.as_tensor(P0, dtype=dt, device=dev).clone()
@@ -272,7 +274,7 @@ def _levenberg_marquardt(energy, P0, phi_k, n_iters, start=None):
 
     E, J, r = eval_point(P)
     lam = torch.full((N,), 1e-2, device=dev, dtype=dt)
-    for _ in range(n_iters):
+    for it in range(n_iters):
         H = torch.bmm(J.transpose(1, 2), J)
         g = torch.bmm(J.transpose(1, 2), r.unsqueeze(-1))
         diag = H.diagonal(dim1=1, dim2=2).mean(-1).view(N, 1, 1)
@@ -288,6 +290,8 @@ def _levenberg_marquardt(energy, P0, phi_k, n_iters, start=None):
         J = torch.where(ok.view(N, 1, 1), J_t, J)
         r = torch.where(ok.view(N, 1), r_t, r)
         lam = torch.where(ok, (lam / 3.0).clamp(min=1e-6), (lam * 4.0).clamp(max=1e6))
+        if callback is not None:
+            callback(it + 1, P)
     return P
 
 

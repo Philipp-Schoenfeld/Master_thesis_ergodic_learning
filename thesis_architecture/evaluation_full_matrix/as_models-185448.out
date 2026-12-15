@@ -1,0 +1,56 @@
+[job] Thu Oct 29 08:29:11 CET 2026 node=gn11 gpu=NVIDIA RTX A6000 TOTAL_H=1.7 n_iters=100
+[job] Thu Oct 29 08:29:11 CET 2026 === unet1890 (cfm)  --ckpt /home/stud_schonfeld/Master_thesis/thesis_architecture/checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_10_27_10h46min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG75_ERGLOSS-SINKHORN-w1890-blur0.05-tp2_final.pt  budget 1.7 h
+[mission] 25 shapes: ['A', 'greek_upper_0', 'korean_5', 'digit_5', 'a_lc', 'rand_gmm_10', 'rand_gmm_20', 'rand_ana_poly_10', 'rand_ana_poly_20', 'rand_ana_poly_30', 'rand_gmm_complex_0', 'rand_gmm_complex_10', 'rand_gmm_complex_20', 'rand_gmm_complex_30', 'rand_ana_poly_complex_0', 'rand_ana_poly_complex_10', 'rand_ana_poly_complex_20', 'rand_ana_poly_complex_30', 'organic_0', 'organic_10', 'organic_20', 'organic_30', 'cjk_0', 'cjk_10', 'cjk_20']
+[mission] code digest 96182e0c3e53; 40 fingerprinted mission sets found for reuse under ['/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results']
+[mission] 2 mission sets x 25 shapes; 30 candidates x 100 refinement iterations per round; refiner=tsvec_svgd, svgd=mixed, workers=2, beliefs=ak
+[mission] cfm/ucb/none_known/ak round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 47 s, 7.0 min
+[mission] cfm/ucb/ten_samples/ak round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 71 s, 7.4 min
+[mission] cfm/ucb/none_known/ak round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 55 s, 13.7 min
+[mission] cfm/ucb/ten_samples/ak round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 76 s, 14.1 min
+[mission] cfm/ucb/none_known/ak round 3: 25 shapes planned, 4/25 at >= 99%, SVGD batch 61 s, 20.5 min
+[mission] cfm/ucb/ten_samples/ak round 3: 25 shapes planned, 8/25 at >= 99%, SVGD batch 82 s, 20.9 min
+[mission] cfm/ucb/ten_samples/ak round 4: 17 shapes planned, 14/25 at >= 99%, SVGD batch 42 s, 25.6 min
+[mission] cfm/ucb/none_known/ak round 4: 21 shapes planned, 16/25 at >= 99%, SVGD batch 121 s, 27.0 min
+[mission] cfm/ucb/ten_samples/ak round 5: 11 shapes planned, 19/25 at >= 99%, SVGD batch 90 s, 28.4 min
+[mission] cfm/ucb/ten_samples/ak FINISHED: 19/25 shapes reached 99%, 28.4 min (planning 11.9 min, SVGD 0.4 min)
+[mission] cfm/ucb/none_known/ak round 5: 9 shapes planned, 23/25 at >= 99%, SVGD batch 22 s, 28.4 min
+[mission] cfm/ucb/none_known/ak FINISHED: 23/25 shapes reached 99%, 28.4 min (planning 12.1 min, SVGD 0.4 min)
+[mission] done in 0.47 h -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/as_models_20261028_unet1890_tsvec_svgd (uniform-target fallbacks: 0, rounds without a full-unit plan: 0)
+  258 rows -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/as_models_20261028_unet1890_tsvec_svgd/plots_active_sensing, /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/as_models_20261028_unet1890_tsvec_svgd/tables_active_sensing
+[job] Thu Oct 29 08:59:09 CET 2026 === unet0 (cfm)  --ckpt /home/stud_schonfeld/Master_thesis/thesis_architecture/checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_10_28_14h23min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG0_final.pt  budget 1.201 h
+[mission] 25 shapes: ['A', 'greek_upper_0', 'korean_5', 'digit_5', 'a_lc', 'rand_gmm_10', 'rand_gmm_20', 'rand_ana_poly_10', 'rand_ana_poly_20', 'rand_ana_poly_30', 'rand_gmm_complex_0', 'rand_gmm_complex_10', 'rand_gmm_complex_20', 'rand_gmm_complex_30', 'rand_ana_poly_complex_0', 'rand_ana_poly_complex_10', 'rand_ana_poly_complex_20', 'rand_ana_poly_complex_30', 'organic_0', 'organic_10', 'organic_20', 'organic_30', 'cjk_0', 'cjk_10', 'cjk_20']
+[mission] code digest 96182e0c3e53; 42 fingerprinted mission sets found for reuse under ['/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results']
+[mission] 2 mission sets x 25 shapes; 30 candidates x 100 refinement iterations per round; refiner=tsvec_svgd, svgd=mixed, workers=2, beliefs=ak
+[mission] cfm/ucb/none_known/ak round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 47 s, 6.9 min
+[mission] cfm/ucb/ten_samples/ak round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 70 s, 7.4 min
+[mission] cfm/ucb/none_known/ak round 2: 25 shapes planned, 1/25 at >= 99%, SVGD batch 54 s, 13.6 min
+[mission] cfm/ucb/ten_samples/ak round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 74 s, 14.0 min
+[mission] cfm/ucb/none_known/ak round 3: 24 shapes planned, 3/25 at >= 99%, SVGD batch 61 s, 20.1 min
+[mission] cfm/ucb/ten_samples/ak round 3: 25 shapes planned, 6/25 at >= 99%, SVGD batch 130 s, 21.5 min
+[mission] cfm/ucb/ten_samples/ak round 4: 19 shapes planned, 18/25 at >= 99%, SVGD batch 43 s, 25.7 min
+[mission] cfm/ucb/none_known/ak round 4: 22 shapes planned, 13/25 at >= 99%, SVGD batch 117 s, 26.4 min
+[mission] cfm/ucb/ten_samples/ak round 5: 7 shapes planned, 20/25 at >= 99%, SVGD batch 74 s, 28.1 min
+[mission] cfm/ucb/ten_samples/ak FINISHED: 20/25 shapes reached 99%, 28.1 min (planning 11.6 min, SVGD 0.4 min)
+[mission] cfm/ucb/none_known/ak round 5: 12 shapes planned, 19/25 at >= 99%, SVGD batch 23 s, 28.3 min
+[mission] cfm/ucb/none_known/ak FINISHED: 19/25 shapes reached 99%, 28.3 min (planning 12.4 min, SVGD 0.4 min)
+[mission] done in 0.47 h -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/as_models_20261028_unet0_tsvec_svgd (uniform-target fallbacks: 0, rounds without a full-unit plan: 0)
+  259 rows -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/as_models_20261028_unet0_tsvec_svgd/plots_active_sensing, /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/as_models_20261028_unet0_tsvec_svgd/tables_active_sensing
+[job] Thu Oct 29 09:28:49 CET 2026 === diff630 (cfm)  --ckpt /home/stud_schonfeld/Master_thesis/thesis_architecture/checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_10_28_10h34min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_DIFF-v_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_final.pt  budget 0.706 h
+[mission] 25 shapes: ['A', 'greek_upper_0', 'korean_5', 'digit_5', 'a_lc', 'rand_gmm_10', 'rand_gmm_20', 'rand_ana_poly_10', 'rand_ana_poly_20', 'rand_ana_poly_30', 'rand_gmm_complex_0', 'rand_gmm_complex_10', 'rand_gmm_complex_20', 'rand_gmm_complex_30', 'rand_ana_poly_complex_0', 'rand_ana_poly_complex_10', 'rand_ana_poly_complex_20', 'rand_ana_poly_complex_30', 'organic_0', 'organic_10', 'organic_20', 'organic_30', 'cjk_0', 'cjk_10', 'cjk_20']
+[mission] code digest 96182e0c3e53; 44 fingerprinted mission sets found for reuse under ['/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results']
+[mission] 2 mission sets x 25 shapes; 30 candidates x 100 refinement iterations per round; refiner=tsvec_svgd, svgd=mixed, workers=2, beliefs=ak
+[mission] cfm/ucb/none_known/ak round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 47 s, 7.0 min
+[mission] cfm/ucb/ten_samples/ak round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 71 s, 7.4 min
+[mission] cfm/ucb/none_known/ak round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 54 s, 13.6 min
+[mission] cfm/ucb/ten_samples/ak round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 74 s, 14.1 min
+[mission] cfm/ucb/none_known/ak round 3: 25 shapes planned, 6/25 at >= 99%, SVGD batch 57 s, 20.3 min
+[mission] cfm/ucb/ten_samples/ak round 3: 25 shapes planned, 9/25 at >= 99%, SVGD batch 77 s, 20.8 min
+[mission] cfm/ucb/ten_samples/ak round 4: 16 shapes planned, 15/25 at >= 99%, SVGD batch 40 s, 25.0 min
+[mission] cfm/ucb/none_known/ak round 4: 19 shapes planned, 14/25 at >= 99%, SVGD batch 108 s, 26.2 min
+[mission] cfm/ucb/ten_samples/ak round 5: 10 shapes planned, 21/25 at >= 99%, SVGD batch 102 s, 27.8 min
+[mission] cfm/ucb/ten_samples/ak FINISHED: 21/25 shapes reached 99%, 27.8 min (planning 11.6 min, SVGD 0.4 min)
+[mission] cfm/ucb/none_known/ak round 5: 11 shapes planned, 21/25 at >= 99%, SVGD batch 24 s, 27.9 min
+[mission] cfm/ucb/none_known/ak FINISHED: 21/25 shapes reached 99%, 27.9 min (planning 12.0 min, SVGD 0.4 min)
+[mission] done in 0.47 h -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/as_models_20261028_diff630_tsvec_svgd (uniform-target fallbacks: 0, rounds without a full-unit plan: 0)
+  256 rows -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/as_models_20261028_diff630_tsvec_svgd/plots_active_sensing, /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/as_models_20261028_diff630_tsvec_svgd/tables_active_sensing
+[job] Thu Oct 29 09:58:12 CET 2026 finished after 5341 s

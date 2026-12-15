@@ -1,0 +1,14 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+WARNING:2026-10-11 21:56:26,805:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+WARNING:2026-10-12 04:49:58,085:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+WARNING:2026-10-12 04:49:58,085:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+WARNING:2026-10-12 04:49:58,086:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+WARNING:2026-10-12 04:49:58,086:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/plot_mission_continuous.py", line 490, in <module>
+    main()
+    ~~~~^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/plot_mission_continuous.py", line 452, in main
+    raise AssertionError('consistency check failed')
+AssertionError: consistency check failed
+srun: error: dgx-station: task 0: Exited with exit code 1

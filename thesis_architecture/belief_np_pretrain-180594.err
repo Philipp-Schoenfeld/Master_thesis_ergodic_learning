@@ -1,0 +1,41 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+WARNING:2026-10-23 11:14:45,703:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /home/stud_schonfeld/.netrc.
+wandb: Currently logged in as: philipp-k-schoenfeld (philipp-k-schoenfeld-tu-darmstadt) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run 1utnh7pl
+wandb: Tracking run with wandb version 0.28.1
+wandb: Run data is saved locally in /home/stud_schonfeld/Master_thesis/thesis_architecture/wandb/run-20261023_111728-1utnh7pl
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run belief_np_date_10_23_11h14min_D128_K32-128_n0.01
+wandb: ⭐️ View project at https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching
+wandb: 🚀 View run at https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching/runs/1utnh7pl
+wandb: updating run metadata
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: uploading history steps 499-499, summary, console lines 57-61
+wandb: 
+wandb: Run history:
+wandb:            step ▁▁▂▂▂▂▂▂▂▂▃▃▃▃▃▄▄▄▄▄▅▅▅▅▅▅▅▆▆▆▆▆▆▇▇▇▇▇██
+wandb:        train/lr █████████▇▇▇▇▇▆▆▆▆▅▅▄▄▄▄▃▃▃▂▂▂▂▂▁▁▁▁▁▁▁▁
+wandb:       train/nll █▇▇▇▆▅▄▄▇▇▄▆▂▆▄▃▄▅▃▆▅▂▅▂▂▁▂▂▂▁▃▃▄▄▂▂▃▂▂▄
+wandb:   val/K128_corr ▁▄▅▄▅▆▄▆▆▆▆▆▆▄▆▇▇▇▇▇▇▇▇▇▇▇▇█▇███████████
+wandb: val/K128_rel_l2 █▄▅▃▃▅▂▃▃▃▃▄▆▄▂▃▂▂▂▃▂▂▂▂▂▂▂▂▁▂▂▁▁▁▁▁▁▁▁▁
+wandb:    val/K32_corr ▁▄▅▅▅▄▄▅▅▄▅▆▄▆▆▇▆▆▇▆▇▇▇▇▇▇█▇▇▇▇█▇███████
+wandb:  val/K32_rel_l2 █▄▂▃▃▁█▃▄▃▂▄▄█▄▃▂▁▃▃▃▂▂▄▂▃▃▂▃▂▃▃▃▂▂▂▂▂▃▂
+wandb: 
+wandb: Run summary:
+wandb:   ak_ref/K128_corr 0.83821
+wandb: ak_ref/K128_rel_l2 0.4947
+wandb:    ak_ref/K32_corr 0.5969
+wandb:  ak_ref/K32_rel_l2 0.78479
+wandb:               step 50000
+wandb:           train/lr 1e-05
+wandb:          train/nll -2.16886
+wandb:      val/K128_corr 0.86456
+wandb:    val/K128_rel_l2 0.55828
+wandb:       val/K32_corr 0.71316
+wandb:                 +1 ...
+wandb: 
+wandb: 🚀 View run belief_np_date_10_23_11h14min_D128_K32-128_n0.01 at: https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching/runs/1utnh7pl
+wandb: ⭐️ View project at: https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261023_111728-1utnh7pl/logs

@@ -1,0 +1,15 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+device: cuda
+x1: torch.Size([3750, 25, 2]) -1.197764277458191 1.131756067276001
+WARNING:2026-10-12 13:05:13,855:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+batch 0: total_loss=2.15931  cfm_loss=1.21627  dfl_loss=9.43035  dfl_mean_violation=0.0246153  dfl_final_violation=0.0357753  dfl_final_objective=9405.73
+batch 1: total_loss=3.34957  cfm_loss=2.45643  dfl_loss=8.93142  dfl_mean_violation=0.0239433  dfl_final_violation=0.0360442  dfl_final_objective=8907.48
+batch 2: total_loss=1.8897  cfm_loss=1.01043  dfl_loss=8.79266  dfl_mean_violation=0.0266787  dfl_final_violation=0.0397329  dfl_final_objective=8765.98
+batch 3: total_loss=1.82057  cfm_loss=0.932466  dfl_loss=8.881  dfl_mean_violation=0.0258207  dfl_final_violation=0.0385882  dfl_final_objective=8855.18
+batch 4: total_loss=1.88589  cfm_loss=0.980274  dfl_loss=9.05617  dfl_mean_violation=0.0272028  dfl_final_violation=0.0437577  dfl_final_objective=9028.97
+batch 5: total_loss=1.6624  cfm_loss=0.782278  dfl_loss=8.80122  dfl_mean_violation=0.0296051  dfl_final_violation=0.0492375  dfl_final_objective=8771.61
+batch 6: total_loss=1.803  cfm_loss=0.860633  dfl_loss=9.42363  dfl_mean_violation=0.0310053  dfl_final_violation=0.0506066  dfl_final_objective=9392.62
+batch 7: total_loss=1.65671  cfm_loss=0.774373  dfl_loss=8.82334  dfl_mean_violation=0.0300394  dfl_final_violation=0.0486433  dfl_final_objective=8793.3
+batch 8: total_loss=1.56686  cfm_loss=0.607909  dfl_loss=9.58953  dfl_mean_violation=0.0298664  dfl_final_violation=0.0493148  dfl_final_objective=9559.66
+batch 9: total_loss=1.48203  cfm_loss=0.590911  dfl_loss=8.9112  dfl_mean_violation=0.0288951  dfl_final_violation=0.0477542  dfl_final_objective=8882.3
+done

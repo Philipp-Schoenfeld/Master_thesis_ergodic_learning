@@ -1,0 +1,12 @@
+Tesla V100-DGXS-32GB, 32768 MiB
+[test] Fri Oct  9 11:14:08 CEST 2026 selfsup mini-run (half_known/lse, 3 rounds)
+[mission] 25 shapes: ['A', 'greek_upper_0', 'korean_5', 'digit_5', 'a_lc', 'rand_gmm_10', 'rand_gmm_20', 'rand_ana_poly_10', 'rand_ana_poly_20', 'rand_ana_poly_30', 'rand_gmm_complex_0', 'rand_gmm_complex_10', 'rand_gmm_complex_20', 'rand_gmm_complex_30', 'rand_ana_poly_complex_0', 'rand_ana_poly_complex_10', 'rand_ana_poly_complex_20', 'rand_ana_poly_complex_30', 'organic_0', 'organic_10', 'organic_20', 'organic_30', 'cjk_0', 'cjk_10', 'cjk_20']
+[mission] 1 mission sets x 25 shapes; 30 candidates x 1500 refinement iterations per round; refiner=tsvec, svgd=mixed, workers=3
+[mission] selfsup/lse/half_known round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 15 s, 0.3 min
+[mission] selfsup/lse/half_known round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 19 s, 0.6 min
+[mission] selfsup/lse/half_known round 3: 25 shapes planned, 0/25 at >= 99%, SVGD batch 22 s, 1.0 min
+[mission] selfsup/lse/half_known FINISHED: 0/25 shapes reached 99%, 1.0 min (planning 0.1 min, SVGD 0.7 min)
+[mission] done in 0.02 h -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_20261006 (uniform-target fallbacks: 0, rounds without a full-unit plan: 0)
+[test] Fri Oct  9 11:15:47 CEST 2026 mini-run exit code 0 after 99 s
+13G	results/mission_eval_20261006
+47M	results/mission_eval_20261006/shards/half_known__lse__selfsup.db

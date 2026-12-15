@@ -1,0 +1,12 @@
+[best_of_n_matrix] 25 Formen: ['A', 'greek_upper_0', 'korean_5', 'digit_5', 'a_lc', 'rand_gmm_10', 'rand_gmm_20', 'rand_ana_poly_10', 'rand_ana_poly_20', 'rand_ana_poly_30', 'rand_gmm_complex_0', 'rand_gmm_complex_10', 'rand_gmm_complex_20', 'rand_gmm_complex_30', 'rand_ana_poly_complex_0', 'rand_ana_poly_complex_10', 'rand_ana_poly_complex_20', 'rand_ana_poly_complex_30', 'organic_0', 'organic_10', 'organic_20', 'organic_30', 'cjk_0', 'cjk_10', 'cjk_20']  n_candidates=30
+[best_of_n_matrix] Repraesentationen: ['particles', 'spectral']  Strategien: ['niveau_svgd0', 'niveau_svgd25', 'ucb_tuned_svgd0', 'ucb_tuned_svgd25', 'mass_tuned_svgd0', 'mass_tuned_svgd25', 'eid_tuned_svgd0', 'eid_tuned_svgd25', 'eid_optuna_ideal_v2']  Replan-Schemata: ['no_replan', 'replan_1_6']
+[best_of_n_matrix] [1/25] A fertig, 0.7s seit Start, 0 Zeilen neu, 227 uebersprungen (schon gecacht)
+[best_of_n_matrix] [2/25] greek_upper_0 fertig, 0.9s seit Start, 0 Zeilen neu, 454 uebersprungen (schon gecacht)
+[best_of_n_matrix] [3/25] korean_5 fertig, 1.1s seit Start, 0 Zeilen neu, 681 uebersprungen (schon gecacht)
+[best_of_n_matrix] [4/25] digit_5 fertig, 226.8s seit Start, 21 Zeilen neu, 887 uebersprungen (schon gecacht)
+[best_of_n_matrix] [5/25] a_lc fertig, 19795.2s seit Start, 257 Zeilen neu, 919 uebersprungen (schon gecacht)
+[best_of_n_matrix] [6/25] rand_gmm_10 fertig, 39875.6s seit Start, 493 Zeilen neu, 951 uebersprungen (schon gecacht)
+[best_of_n_matrix] [7/25] rand_gmm_20 fertig, 59263.4s seit Start, 729 Zeilen neu, 983 uebersprungen (schon gecacht)
+[best_of_n_matrix] [8/25] rand_ana_poly_10 fertig, 79513.7s seit Start, 965 Zeilen neu, 1015 uebersprungen (schon gecacht)
+
+[best_of_n_matrix] [!] unterbrochen (SIGTERM/Ctrl-C) nach 86200.0s -- baue Tabellen/Plots aus allem bisher Gecachten und beende sauber. Derselbe Befehl erneut gestartet setzt automatisch dort fort, wo hier aufgehoert wurde.

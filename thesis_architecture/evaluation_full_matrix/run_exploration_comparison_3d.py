@@ -42,6 +42,20 @@ selected candidate from the plane before the final snap, plane units; 0 for the 
     python run_exploration_comparison_3d.py --plane tilted          # 50 deg tilted plane (own DB)
     python run_exploration_comparison_3d.py --plot_only
     python run_exploration_comparison_3d.py --merge_from other.db   # add-only merge of a job's DB
+
+Obstacle benchmark (opt-in, the 3D counterpart of `run_exploration_comparison.py --obstacles dice6`):
+
+    python run_exploration_comparison_3d.py --obstacles dice6      # own DB / folder (suffix obstacles_dice6_r0.08)
+
+Six spheres of radius 0.08 (+ 0.01 clearance, plane units) centred on the plane at the chart
+positions of the 2D 'dice6' layout, so on the patch they are the same six circles as in 2D
+(`plane_obstacles.py`). Every method avoids them: the networks by repulsion during the flow
+integration (+ polish), both SVGD solvers by a hinge term in the energy, then the best
+collision-free candidate and a final clearance step; the model-free baselines by reflecting rays /
+redrawn steps / detours around the circles. The round's target density is 0 inside the obstacles.
+Extra columns: obs_pen_max, obs_in_frac, seg_obs_pen_max, seg_obs_len_in_frac, obs_viol_ref,
+obs_fallback, E_truth_free, swept06_free (as in 2D). `check_obstacle_runs_3d.py` re-checks every
+stored path against the spheres in 3D world coordinates.
 """
 import argparse
 import csv
@@ -61,6 +75,7 @@ import matplotlib.pyplot as plt         # noqa: E402
 
 import mission_plane3d as mp            # noqa: E402  (sets up the 3D import path first)
 import plane3d as p3                    # noqa: E402
+import plane_obstacles as po            # noqa: E402
 
 _here = os.path.dirname(os.path.abspath(__file__))
 
@@ -92,6 +107,11 @@ METRIC_COLS = [
     'revisit_frac', 'E_init_best', 'E_init_med', 'E_ref_best', 'E_ref_med',
     't_target', 't_init', 't_refine', 't_belief', 't_round', 'plane_dev_max',
 ]
+#: obstacle benchmark only (`--obstacles`, appended to METRIC_COLS in main(); NULL / absent otherwise)
+OBST_COLS = ['obs_pen_max', 'obs_in_frac', 'seg_obs_pen_max', 'seg_obs_len_in_frac', 'obs_viol_ref',
+             'obs_fallback', 'E_truth_free', 'swept06_free']
+#: weight of the obstacle hinge term in the SVGD energy of the obstacle benchmark (as in 2D)
+W_OBSTACLE_SVGD = 1000.0
 
 SCHEMA = f"""
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
@@ -209,25 +229,27 @@ class ResultDB:
 # ===========================================================================
 
 def path_source(method, a, plane, ee, seed):
+    obst = getattr(a, 'obst', None)
     if method == 'rw':
-        return dict(path_fn=mp.random_walk_fn(plane, a.walk_len, seed))
+        return dict(path_fn=mp.random_walk_fn(plane, a.walk_len, seed, obst=obst))
     if method == 'lawn':
-        return dict(path_fn=mp.lawnmower_fn(plane, a.walk_len, a.n_rounds))
+        return dict(path_fn=mp.lawnmower_fn(plane, a.walk_len, a.n_rounds, obst=obst))
     if method == 'gpgoal':
-        return dict(path_fn=mp.gp_goal_fn(plane, a.walk_len, seed, source=a.gp_goal_source))
+        return dict(path_fn=mp.gp_goal_fn(plane, a.walk_len, seed, source=a.gp_goal_source, obst=obst))
     if method == 'linray':
-        return dict(path_fn=mp.best_ray_fn(plane, ee, a.n_init, a.walk_len))
+        return dict(path_fn=mp.best_ray_fn(plane, ee, a.n_init, a.walk_len, obst=obst))
     if method in ('tsp', 'tsp_fill'):
         return dict(path_fn=mp.tsp_fn(plane, a.walk_len, seed, a.tsp_points, a.tsp_min_dist, a.tsp_source,
-                                      fill=method == 'tsp_fill'))
+                                      fill=method == 'tsp_fill', obst=obst))
     if method in RAY_METHODS:
-        return dict(init_fn=mp.ray_init_fn(plane, a.n_init, a.walk_len))
+        return dict(init_fn=mp.ray_init_fn(plane, a.n_init, a.walk_len, obst=obst))
     return {}
 
 
 def run_one(method, kernel, shape, truth, planner, ctx, a, kappas, seed):
     plane, ee, device = ctx.plane, ctx.ee, ctx.device
-    evl = mp.Evaluator3D(truth, plane, ee, device)
+    obst = getattr(a, 'obst', None)
+    evl = mp.Evaluator3D(truth, plane, ee, device, obst)
     rows, mus, sds = [], [], []
 
     def on_round(r, belief, segments, diag):
@@ -244,6 +266,7 @@ def run_one(method, kernel, shape, truth, planner, ctx, a, kappas, seed):
         f'{kernel}/{method}/{shape}', truth, plane, kernel, planner, ctx.refiner_for(method), ee,
         ctx.B32, ctx.settings, device, a.n_rounds, a.n_init, a.n_iters, kappas, start_uv, seed,
         cutoff=CUTOFF if method in NETWORK_METHODS else 0.0, on_round=on_round,
+        obstacles=obst, obstacle_guidance=a.obstacle_guidance,
         **path_source(method, a, plane, ee, seed))
     seconds = time.time() - t0
     for r, row in enumerate(rows):
@@ -267,8 +290,10 @@ def make_context(a, device):
         plane=plane, device=device, ee=p3.Ergodic3D(a.K, device=device),
         B32=torch.as_tensor(B_np, dtype=torch.float32, device=device),
         settings=mp.default_settings(ak_fit_iters=a.ak_fit_iters),
-        bs_tsvec=p3.SolverBatch3D(p3.TsvecSvgd3D(B_np, plane, K=a.K, device=device, w_plane=a.w_plane)),
-        bs_adam=p3.SolverBatch3D(p3.AdamSvgd3D(B_np, plane, K=a.K, device=device)))
+        bs_tsvec=p3.SolverBatch3D(p3.TsvecSvgd3D(B_np, plane, K=a.K, device=device, w_plane=a.w_plane,
+                                                 obstacles=a.obst, w_obstacle=a.w_obstacle)),
+        bs_adam=p3.SolverBatch3D(p3.AdamSvgd3D(B_np, plane, K=a.K, device=device,
+                                               obstacles=a.obst, w_obstacle=a.w_obstacle)))
     ctx.refiner_for = lambda m: ctx.bs_adam if m == 'linadam' else ctx.bs_tsvec
     return ctx
 
@@ -335,19 +360,21 @@ def _metrics_table(ax, rows):
     ax.set_title('Metrics per round (last = final)', fontsize=10, color=TEXT)
 
 
-def _draw_summary(ax, plane, truth, segs, colors, kappas, cmap, legend=True):
+def _draw_summary(ax, plane, truth, segs, colors, kappas, cmap, legend=True, obst=None):
     ax.imshow(truth.numpy(), origin='lower', extent=[0, 1, 0, 1], cmap=cmap, vmin=0,
               vmax=float(truth.max()) or 1.0, alpha=0.55, zorder=1)
     for r, (seg, col, kap) in enumerate(zip(segs, colors, kappas)):
         uv = _uv(plane, seg)
         ax.plot(uv[:, 0], uv[:, 1], color=col, lw=2.0, alpha=0.9, zorder=3, label=f'Round {r}: κ = {kap:.3g}')
+    if obst is not None:
+        obst.draw(ax, zorder=2.5)
     _style(ax)
     if legend:
         ax.legend(loc='upper right', fontsize=7, frameon=True, facecolor='white', edgecolor='#ddd',
                   framealpha=0.85, handlelength=1.5)
 
 
-def plot_shape(db, shape, kernel, methods, out_dir, plane):
+def plot_shape(db, shape, kernel, methods, out_dir, plane, obst=None):
     """Round-by-round overview of variant 0, one row per method (the 2D `plot_rows` layout)."""
     res = [(m, db.load_run(shape, kernel, m, 0)) for m in methods]
     res = [(m, r) for m, r in res if r is not None]
@@ -367,6 +394,8 @@ def plot_shape(db, shape, kernel, methods, out_dir, plane):
             uv = _uv(plane, run['segments'][r])
             ax.plot(uv[:, 0], uv[:, 1], color=colors[r], lw=2.2, alpha=0.95, zorder=3)
             ax.plot(uv[0, 0], uv[0, 1], 'o', color=colors[r], ms=5, zorder=4)
+            if obst is not None:
+                obst.draw(ax, zorder=2.5)
             _style(ax)
             ax.text(0.03, 0.97, f'κ = {run["kappas"][r]:.3g}', transform=ax.transAxes, fontsize=9, color=TEXT,
                     ha='left', va='top', zorder=5, bbox=dict(boxstyle='round,pad=0.25', fc='white', ec='#ccc', alpha=0.85))
@@ -374,14 +403,15 @@ def plot_shape(db, shape, kernel, methods, out_dir, plane):
                 ax.set_title(f'Round {r}', fontsize=10, color=TEXT)
             if r == 0:
                 ax.set_ylabel(METHOD_LABEL[m], fontsize=10.5, color=TEXT)
-        _draw_summary(axes[i, n_rounds], plane, truth, run['segments'], colors, run['kappas'], cmap)
+        _draw_summary(axes[i, n_rounds], plane, truth, run['segments'], colors, run['kappas'], cmap, obst=obst)
         if i == 0:
             axes[i, n_rounds].set_title('All rounds (ground truth)', fontsize=10, color=TEXT)
         _metrics_table(axes[i, n_rounds + 1], run['rows'])
     kern = {'rbf': 'RBF', 'ak': 'Attentive-Kernel'}[kernel]
     d = plane.describe()
+    obs_txt = '' if obst is None else f', {len(obst)} spherical obstacles'
     fig.suptitle(f'3D exploration comparison on the {d["plane"]} plane (normal {d["normal"]}): {kern} belief, '
-                 f'cloud cutoff {CUTOFF:g}\nshape {shape}; planned and scored in 3D world coordinates, drawn in '
+                 f'cloud cutoff {CUTOFF:g}{obs_txt}\nshape {shape}; planned and scored in 3D world coordinates, drawn in '
                  "the plane's (u, v) chart; κ annealed, full execution, zero prior knowledge",
                  fontsize=12.5, color=TEXT)
     fig.tight_layout(rect=[0, 0, 1, 0.95 if len(res) > 1 else 0.90])
@@ -391,7 +421,7 @@ def plot_shape(db, shape, kernel, methods, out_dir, plane):
     plt.close(fig)
 
 
-def plot_variants(db, shape, kernel, methods, out_dir, plane):
+def plot_variants(db, shape, kernel, methods, out_dir, plane, obst=None):
     n_var = db.conn.execute('SELECT MAX(variant)+1 FROM runs WHERE shape=? AND kernel=?', (shape, kernel)).fetchone()[0]
     if not n_var:
         return
@@ -406,7 +436,7 @@ def plot_variants(db, shape, kernel, methods, out_dir, plane):
                 ax.axis('off')
                 continue
             _draw_summary(ax, plane, truth, run['segments'], round_colors(len(run['segments'])),
-                          run['kappas'], cmap, legend=False)
+                          run['kappas'], cmap, legend=False, obst=obst)
             fin = run['rows'][-1]
             ax.set_title(f'E={fin["E_truth"]:.1f}  swept {fin["swept06"]:.0%}', fontsize=8, color=TEXT)
             if v == 0:
@@ -420,7 +450,7 @@ def plot_variants(db, shape, kernel, methods, out_dir, plane):
     plt.close(fig)
 
 
-def plot_world(db, shape, kernel, methods, out_dir, plane):
+def plot_world(db, shape, kernel, methods, out_dir, plane, obst=None):
     """The same missions (variant 0) in 3D world coordinates: the patch, the ground truth on it and
     the driven paths, one 3D panel per method -- the check that nothing lives in 2D."""
     runs = [(m, db.load_run(shape, kernel, m, 0)) for m in methods]
@@ -440,6 +470,11 @@ def plot_world(db, shape, kernel, methods, out_dir, plane):
     for k, (m, run) in enumerate(runs):
         ax = fig.add_subplot(nrow, ncol, k + 1, projection='3d')
         ax.plot(cor[:, 0], cor[:, 1], cor[:, 2], color='#999', lw=0.8)
+        if obst is not None:                      # the cut of every sphere with the plane
+            th = np.linspace(0, 2 * np.pi, 80)
+            for c in obst.centers:
+                ring = plane.to_world(np.stack([c[0] + obst.radius * np.cos(th), c[1] + obst.radius * np.sin(th)], -1))
+                ax.plot(ring[:, 0], ring[:, 1], ring[:, 2], color='#616161', lw=1.2)
         ax.scatter(pts[keep, 0], pts[keep, 1], pts[keep, 2], c=w[keep], cmap=cmap, vmin=0, vmax=1, s=2,
                    alpha=0.55, linewidths=0)
         for seg, col in zip(run['segments'], round_colors(len(run['segments']))):
@@ -565,6 +600,37 @@ def aggregate(db, out_dir, methods, ref='unet630'):
     print(f'  tables + aggregate plots in {out_dir}')
 
 
+def obstacle_summary(db, out_dir, methods):
+    """obstacle_summary.csv: per kernel and method the deepest penetration of any driven path into
+    a PHYSICAL obstacle, the number of runs that touched one, the share of rounds in which the
+    clearance step needed the geometric detour, the mean violation of the selected candidate before
+    the clearance step, and the final E_truth / E_truth_free."""
+    names, recs = fetch_table(db)
+    n_rounds = max(d['round'] for d in recs) + 1 if recs else 0
+    with open(os.path.join(out_dir, 'obstacle_summary.csv'), 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f)
+        w.writerow(['kernel', 'method', 'n_runs', 'max_penetration', 'runs_hit', 'detour_share_of_rounds',
+                    'mean_viol_before_clearance', 'final_E_truth', 'final_E_truth_free'])
+        for k in KERNELS:
+            for m in methods:
+                sel = [d for d in recs if d['kernel'] == k and d['method'] == m]
+                if not sel:
+                    continue
+                pen = {}
+                for d in sel:
+                    key = (d['shape'], d['variant'])
+                    pen[key] = max(pen.get(key, 0.0), _nan(d['obs_pen_max']), _nan(d['seg_obs_pen_max']))
+                fb = np.array([_nan(d['obs_fallback']) for d in sel])
+                vr = np.array([_nan(d['obs_viol_ref']) for d in sel])
+                fin = [d for d in sel if d['round'] == n_rounds - 1]
+                w.writerow([k, m, len(pen), max(pen.values()), sum(v > 0 for v in pen.values()),
+                            '' if np.isnan(fb).all() else float(np.nanmean(fb)),
+                            '' if np.isnan(vr).all() else float(np.nanmean(vr)),
+                            float(np.nanmean([_nan(d['E_truth']) for d in fin])),
+                            float(np.nanmean([_nan(d['E_truth_free']) for d in fin]))])
+    print(f'  obstacle summary in {out_dir}')
+
+
 def plot_curves(cells, n_rounds, out_dir, methods, mode):
     fig, axes = plt.subplots(len(KERNELS), len(CURVE_PANELS), squeeze=False, facecolor='white',
                              figsize=(3.3 * len(CURVE_PANELS), 3.2 * len(KERNELS)))
@@ -634,6 +700,18 @@ def main():
                    help="'tsp': non-maximum suppression radius between the picked points, plane units.")
     p.add_argument('--tsp_source', type=str, default='mean', choices=['mean', 'phi'],
                    help="'tsp' picks the maxima of the GP posterior mean ('mean') or of the round's target ('phi').")
+    p.add_argument('--obstacles', type=str, default='none', choices=['none'] + sorted(po.LAYOUTS),
+                   help="Opt-in obstacle benchmark: 'dice6' = six spheres centred on the plane, i.e. six circles "
+                        "like the pips of a die on the patch (plane_obstacles.py). Own DB / folder (suffix "
+                        "obstacles_<layout>_r<radius>), obstacle avoidance in every method, extra collision "
+                        "metrics. Default 'none' = the benchmark without obstacles, unchanged.")
+    p.add_argument('--obstacle_radius', type=float, default=po.DEFAULT_RADIUS, help='Plane units.')
+    p.add_argument('--obstacle_margin', type=float, default=po.DEFAULT_MARGIN,
+                   help='Clearance the planners keep around every obstacle (not counted as a violation).')
+    p.add_argument('--w_obstacle', type=float, default=W_OBSTACLE_SVGD,
+                   help='Weight of the obstacle hinge term in the TSVEC / Adam SVGD energy.')
+    p.add_argument('--obstacle_guidance', type=float, default=20.0,
+                   help='Repulsion weight of the obstacle guidance during the CFM flow integration.')
     p.add_argument('--ckpt', action='append', default=[],
                    help='Checkpoint override "method=path" (repeatable); default: newest match of NETS3D.')
     p.add_argument('--dry_run', action='store_true')
@@ -650,7 +728,13 @@ def main():
     if a.smoke:
         a.n_rounds, a.n_init, a.n_iters, a.n_variants = 2, 2, 20, 1
         a.n_shapes = a.n_shapes or 2
-    tag = f'exploration_comparison_3d_{a.plane}' + ('_smoke' if a.smoke else '')
+    a.obst = (po.make_obstacles(a.obstacles, a.obstacle_radius, a.obstacle_margin)
+              if a.obstacles != 'none' else None)
+    if a.obst is not None:
+        METRIC_COLS.extend(c for c in OBST_COLS if c not in METRIC_COLS)
+    tag = (f'exploration_comparison_3d_{a.plane}'
+           + (f'_{po.tag(a.obstacles, a.obstacle_radius)}' if a.obst is not None else '')
+           + ('_smoke' if a.smoke else ''))
     out_dir = a.out_dir or os.path.join(_here, 'plots', tag)
     db_path = a.db or os.path.join(out_dir, 'exploration_comparison.db')
     methods, kernels = a.methods.split(','), a.kernels.split(',')
@@ -685,6 +769,11 @@ def main():
                     kappa0=a.kappa0, kappa1=a.kappa1, walk_len=a.walk_len, cutoff=CUTOFF, K=a.K,
                     w_plane=a.w_plane, tsp_points=a.tsp_points, tsp_min_dist=a.tsp_min_dist,
                     tsp_source=a.tsp_source, units='plane units (world / scale)', **plane.describe())
+        if a.obst is not None:
+            meta.update(obstacles=a.obstacles, obstacle_radius=a.obstacle_radius,
+                        obstacle_margin=a.obstacle_margin,
+                        obstacle_centers=[list(map(float, c)) for c in a.obst.centers],
+                        w_obstacle=a.w_obstacle, obstacle_guidance=a.obstacle_guidance)
         for k, v in meta.items():
             db.conn.execute('INSERT OR REPLACE INTO meta VALUES (?,?)', (k, str(v)))
         for n, t in zip(names, truths):
@@ -723,10 +812,12 @@ def main():
         for n in names:
             if n in done:
                 for k in kernels:
-                    plot_shape(db, n, k, shown, out_dir, plane)
-                    plot_variants(db, n, k, shown, out_dir, plane)
-                    plot_world(db, n, k, shown, out_dir, plane)
+                    plot_shape(db, n, k, shown, out_dir, plane, a.obst)
+                    plot_variants(db, n, k, shown, out_dir, plane, a.obst)
+                    plot_world(db, n, k, shown, out_dir, plane, a.obst)
     aggregate(db, out_dir, shown)
+    if a.obst is not None:
+        obstacle_summary(db, out_dir, shown)
 
 
 if __name__ == '__main__':

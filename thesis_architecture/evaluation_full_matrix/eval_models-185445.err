@@ -1,0 +1,10 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+WARNING:2026-10-29 08:01:29,249:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+WARNING:2026-10-29 08:46:44,625:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[2026-10-29T09:28:24.008] error: *** STEP 185445.1 ON gn09 CANCELLED AT 2026-10-29T09:28:24 DUE to SIGNAL Terminated ***
+srun: error: gn09: task 0: Terminated
+srun: Force Terminated StepId=185445.1
+WARNING:2026-10-29 09:28:41,670:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-10-29T09:30:53.008] error: *** STEP 185445.2 ON gn09 CANCELLED AT 2026-10-29T09:30:53 DUE TO TIME LIMIT ***
+[2026-10-29T09:30:53.008] error: *** JOB 185445 ON gn09 CANCELLED AT 2026-10-29T09:30:53 DUE TO TIME LIMIT ***

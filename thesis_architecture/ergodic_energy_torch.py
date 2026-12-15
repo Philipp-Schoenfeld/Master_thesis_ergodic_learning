@@ -292,3 +292,38 @@ def diversity_reward_batched(X, h=None):
     diag = Kmat.diagonal(dim1=1, dim2=2).sum(dim=1)
     off_mean = (Kmat.sum(dim=(1, 2)) - diag) / (Kn * (Kn - 1))
     return (1.0 - off_mean).mean()
+
+
+#: TSVEC's fixed kernel bandwidth (exploration/common/tsvec_svgd.KERNEL_LENGTH)
+TSVEC_KERNEL_LENGTH = 0.05
+
+
+def curve_kernel_diversity(curves, k_max=0.5, length=TSVEC_KERNEL_LENGTH):
+    """Similarity of the K candidates in the refiner's own kernel (opt-in, 2026-12-10).
+
+    curves: (B, K, T, 2) rendered candidates of B targets.
+    k_ij = mean_t exp(-|x_i(t) - x_j(t)|^2 / length), the per-timestep RBF of TSVEC averaged
+    over t, with its FIXED bandwidth.
+
+    Why not `diversity_reward_batched`: that kernel takes its bandwidth from the median of the
+    candidates' own distances (with gradient), so it is scale-invariant -- stretching a swarm by
+    2x, 4x or 8x leaves the reward at 0.886 -- and it measures control points, where the
+    selfsup candidates differ by RMS 0.104 while their curves differ by only 0.042 (the
+    B-spline smooths the high-frequency differences away). In TSVEC's kernel those swarms sit
+    at k = 0.96, the collapsed regime in which the refiner first pushes them apart
+    (Kontext/2026-12-10_selfsup_unet_analyse_und_adam_svgd_plan.md, Sec. 5.3).
+
+    Returns (penalty (B,), k_mean (B,)): penalty = mean over pairs of relu(k_ij - k_max), so the
+    term stops pulling once every pair is at most `k_max` similar and does not trade energy for
+    spread beyond that (k_max = 0.5 is roughly an RMS curve distance of 0.19); k_mean is the mean
+    off-diagonal kernel value, for logging.
+    """
+    Bsz, Kn, T, _ = curves.shape
+    if Kn < 2:
+        z = curves.new_zeros(Bsz)
+        return z, z
+    diff = curves.unsqueeze(2) - curves.unsqueeze(1)                     # (B, K, K, T, 2)
+    k = torch.exp(-(diff ** 2).sum(-1) / length).mean(-1)               # (B, K, K)
+    off = ~torch.eye(Kn, dtype=torch.bool, device=curves.device)
+    k_off = k[:, off].view(Bsz, Kn * (Kn - 1))
+    return torch.relu(k_off - k_max).mean(dim=1), k_off.mean(dim=1)

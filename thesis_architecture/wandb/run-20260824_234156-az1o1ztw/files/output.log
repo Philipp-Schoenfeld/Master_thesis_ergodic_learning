@@ -1,0 +1,11 @@
+  Ergodic loss term active: metric=sinkhorn, weight=1300.0, blur=0.05, scaling=0.5, t_power=2.0
+Training:  15%|█▌        | 30/200 [9:53:08<56:01:05, 1186.27s/ep, cfm=0.63593, erg=9.84e-04, loss=1.91550, lr=9.76e-05]
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_08_24_23h37min_nxi25_D384_N256_C75_flip0.0_START_FLAT400_K200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0010.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_08_24_23h37min_nxi25_D384_N256_C75_flip0.0_START_FLAT400_K200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0010.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_08_24_23h37min_nxi25_D384_N256_C75_flip0.0_START_FLAT400_K200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0020.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_08_24_23h37min_nxi25_D384_N256_C75_flip0.0_START_FLAT400_K200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0020.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_08_24_23h37min_nxi25_D384_N256_C75_flip0.0_START_FLAT400_K200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0030.png
+
+  [!] Training interrupted at epoch 31. Saving emergency state...
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_08_24_23h37min_nxi25_D384_N256_C75_flip0.0_START_FLAT400_K200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0030.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_08_24_23h37min_nxi25_D384_N256_C75_flip0.0_START_FLAT400_K200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_emergency_ep0031.png

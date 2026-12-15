@@ -1,0 +1,26 @@
+==========================================================
+Zeit-Sondierung: 10 Formen, 2 Runden, 1 Seed, --workers 7
+  Job         : 161415   Knoten: dgx-station
+==========================================================
+Tesla V100-DGXS-32GB, 32768 MiB
+Device: cuda   Kandidaten/Runde: 48 (4 Modelle x 4 Parameter x 3 SVGD-Budgets)
+Formen (10, Split 'train'): rand_gmm_31, rand_ana_poly_68, v_lc, rand_gmm_23, digit_3, greek_upper_14, rand_gmm_182, rand_gmm_76, greek_upper_16, rand_ana_poly_16
+SVGD in 7 Arbeitsprozessen
+  Seed 0: Runde 1/2  (563.9s/Runde, noch 9.4 min)
+  Seed 0: Runde 2/2  (645.4s/Runde, noch 0.0 min)
+  Seed 0: J* = 0.3092 bei n = 2  (q = 0.2585, 21.5 min)
+
+Datensatz: exploration_optimierung/results/policy_datensatz_probe.csv  (960 Zeilen, 48 Kandidaten je Entscheidung)
+Zusammenfassung: exploration_optimierung/results/policy_orakel_probe.json
+
+Orakel ueber alle Seeds: J* = 0.3092 bei n = 2  (q = 0.2585)
+
+==========================================================
+Zeit-Sondierung: PPO, episoden_pro_iter=6 (10 Formen, 8 Runden), --workers 7
+==========================================================
+PPO: 4 Iterationen x 6 Episoden x 8 Runden x 8 Formen = 1536 Uebergaenge  [cuda, Split 'train', 10 Formen]
+  Iter   0  Rueckkehr +4.0179  J~-3.0179  q(n) 0.1066  Entropie 2.897  [13.3 min]
+  Abbruch nach 1 von 4 Iterationen (Zeitbudget erschoepft (13.3 min)) — die beste Politik wird gespeichert.
+Politik gespeichert -> exploration_optimierung/policy/ablage/policy_b_probe.pt
+Bericht gespeichert -> exploration_optimierung/results/policy_b_probe.json
+Fertig.

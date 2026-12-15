@@ -1,0 +1,47 @@
+Job 154977 auf cn14, Tue Sep 15 13:40:07 CEST 2026
+NVIDIA GeForce RTX 3080 Ti, 12288 MiB
+
+======================================================================
+  Optuna-Suche  study=ideal_v2_gross_cluster  space=gross
+  bereits in der Datenbank: 37 Versuche
+  dieser Aufruf: +5000 Versuche, Deckel 23.0h
+  n_max=12  n_shapes=25  quality=cov
+  Rollout-Seeds je Versuch: 3   Sampler-Seed: 0
+  Hyperband: Sprossen 4 -> ... -> 36 Runden (Faktor 3)
+  erste 150 Versuche zufaellig (= Kontrollgruppe)
+  immer fest: {'sensor_radius': 0.06, 'meas_noise': 0.02}
+  Strg+C haelt nach dem laufenden Versuch an (nichts geht verloren).
+======================================================================
+
+  25 Formen geladen, Planer bereit
+
+  SVGD-Pool mit 14 Prozessen
+
+
+  fertig nach 9771s
+
+  Bester Versuch #104:  J=0.2686
+    cfg_weight       2.5694679699762273
+    debt_weight      0.7092337639507906
+    flow_steps       75
+    gp_lengthscale   0.10601370522804981
+    gp_noise         0.10702396447967923
+    gp_res           32
+    gp_variance      0.7888131418624399
+    kappa            3.098907651406204
+    max_obs          151
+    n_particles      128
+    phi_gamma        0.37528242569355946
+    phi_mode         quantile
+    phi_model        mi
+    phi_quantile     0.12212252520427401
+    svgd_iters       50
+    visit_bandwidth  0.08189091817587016
+    visit_halflife   3.066697484382204
+    visit_sat        0.7587372499133823
+    n_exec           6.0000
+    q                0.1449
+    cov_norm         0.1449
+    erg_truth        0.0536
+    time_s           0.9361
+Ende Tue Sep 15 16:23:37 CEST 2026

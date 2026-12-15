@@ -1,0 +1,47 @@
+WARNING:2026-10-22 10:37:00,870:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+WARNING:2026-10-22 10:37:00,870:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+WARNING:2026-10-22 10:37:00,870:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+WARNING:2026-10-22 10:37:00,870:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+WARNING:2026-10-22 10:37:00,870:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+WARNING:2026-10-22 10:37:00,870:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+F1022 10:37:01.591403 1424599 env.cc:84] Check failed: ret == 0 (11 vs. 0) Thread tf_foreach creation via pthread_create() failed.
+[symbolize_elf.inc : 401] RAW: Unable to get high fd: rc=0, limit=1024
+E1022 10:37:02.916864 1425004 slow_operation_alarm.cc:73] Constant folding an instruction is taking > 1s:
+
+  %compare.11 = pred[3]{0} compare(%broadcast.145, %constant.347), direction=LE
+
+This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
+
+If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+E1022 10:39:01.639400 1425003 slow_operation_alarm.cc:73] 
+********************************
+[Compiling module jit_bspline_basis_at_s for CPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E1022 10:39:01.639403 1425000 slow_operation_alarm.cc:73] 
+********************************
+[Compiling module jit_bspline_basis_at_s for CPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E1022 10:39:01.639418 1425002 slow_operation_alarm.cc:73] 
+********************************
+[Compiling module jit_bspline_basis_at_s for CPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E1022 10:39:01.639404 1425001 slow_operation_alarm.cc:73] 
+********************************
+[Compiling module jit_bspline_basis_at_s for CPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E1022 10:39:01.639417 1425005 slow_operation_alarm.cc:73] 
+********************************
+[Compiling module jit_bspline_basis_at_s for CPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E1022 10:53:24.587144 1424597 slow_operation_alarm.cc:140] The operation took 16m22.986815257s
+
+********************************
+[Compiling module jit_bspline_basis_at_s for CPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E1022 10:59:30.901243 1424585 slow_operation_alarm.cc:140] The operation took 22m29.303152415s
+
+********************************
+[Compiling module jit_bspline_basis_at_s for CPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-a244o9xq', '/mp-ghkpvfjf', '/mp-zwcnq8ef', '/mp-22ag4365', '/mp-ivwjgb6a', '/mp-dz11uo3s'}
+  warnings.warn(

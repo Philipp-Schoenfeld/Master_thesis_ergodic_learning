@@ -1,0 +1,56 @@
+Node: gn03  GPU: NVIDIA GeForce RTX 3090  start: Wed Oct 28 10:10:30 CET 2026
+=== unet-l1300-600ep <- cond_particles_crossattn_flow_matching_particle_ergodic_date_10_24_21h47min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LMTEACHER_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_final.pt  10:10
+[eval] protocol written: 144 cases, 48 warm-start densities, 8 grid densities
+[eval] baseline: chords + LM
+[eval]   B 8/48  2.9 s/density
+[eval]   B 16/48  2.8 s/density
+[eval]   B 24/48  2.8 s/density
+[eval]   B 32/48  2.8 s/density
+[eval]   B 40/48  2.8 s/density
+[eval]   B 48/48  2.8 s/density
+[eval] baselines ready  3.3 min
+[eval] model unet-l1300-600ep: unet, lambda=1300.0, epoch=599, 87.5M params, NVIDIA GeForce RTX 3090
+[eval]   A 36/144  6.6 s/case
+[eval]   A 72/144  6.6 s/case
+[eval]   A 108/144  6.6 s/case
+[eval]   A 144/144  6.6 s/case
+[eval] A done  19.2 min
+[eval] C done  24.6 min
+[eval]   B 8/48  21.8 s/density
+[eval]   B 16/48  21.8 s/density
+[eval]   B 24/48  21.8 s/density
+[eval]   B 32/48  21.8 s/density
+[eval]   B 40/48  21.9 s/density
+[eval]   B 48/48  21.9 s/density
+[eval] B done -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/cfm_models_20261028/models/unet-l1300-600ep  42.1 min
+=== unet-l210 <- cond_particles_crossattn_flow_matching_particle_ergodic_date_10_27_10h40min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG25_ERGLOSS-SINKHORN-w210-blur0.05-tp2_final.pt  10:52
+[eval] baselines ready  0.5 min
+[eval] model unet-l210: unet, lambda=210.0, epoch=179, 87.5M params, NVIDIA GeForce RTX 3090
+[eval]   A 36/144  6.6 s/case
+[eval]   A 72/144  6.6 s/case
+[eval]   A 108/144  6.6 s/case
+[eval]   A 144/144  6.6 s/case
+[eval] A done  16.4 min
+[eval] C done  21.7 min
+[eval]   B 8/48  21.9 s/density
+[eval]   B 16/48  21.9 s/density
+[eval]   B 24/48  21.9 s/density
+[eval]   B 32/48  21.9 s/density
+[eval]   B 40/48  21.9 s/density
+[eval]   B 48/48  21.9 s/density
+[eval] B done -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/cfm_models_20261028/models/unet-l210  39.2 min
+=== unet-l630 <- cond_particles_crossattn_flow_matching_particle_ergodic_date_10_27_10h43min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_final.pt  11:32
+[eval] baselines ready  0.5 min
+[eval] model unet-l630: unet, lambda=630.0, epoch=179, 87.5M params, NVIDIA GeForce RTX 3090
+[eval]   A 36/144  6.6 s/case
+[eval]   A 72/144  6.6 s/case
+[eval]   A 108/144  6.6 s/case
+[eval]   A 144/144  6.6 s/case
+[eval] A done  16.4 min
+[eval] C done  21.7 min
+[eval]   B 8/48  21.9 s/density
+[eval]   B 16/48  21.8 s/density
+[eval]   B 24/48  21.8 s/density
+[eval]   B 32/48  21.8 s/density
+[report] 3 models -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/cfm_models_20261028
+exit code 0  end: Wed Oct 28 12:08:33 CET 2026

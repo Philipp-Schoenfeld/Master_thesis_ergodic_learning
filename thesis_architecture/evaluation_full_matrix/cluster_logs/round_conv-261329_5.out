@@ -1,0 +1,2114 @@
+[job] Mon Dec  7 15:11:44 CET 2026 job=261329_5 restart=0 node=gn05 gpu=NVIDIA GeForce RTX 3090
+[job] Mon Dec  7 15:11:53 2026 pipeline=2d method=linadam mode=mission device=cuda
+[mission] 2d/linadam: 0 missions stored in results/round_convergence/2d/linadam.db, 350 to do
+    [rbf/linadam/A] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/A] round 1: kappa=0.762  path_len=5.48  n_obs=128
+    [rbf/linadam/A] round 2: kappa=0.525  path_len=5.25  n_obs=192
+    [rbf/linadam/A] round 3: kappa=0.288  path_len=5.37  n_obs=256
+    [rbf/linadam/A] round 4: kappa=0.050  path_len=4.67  n_obs=320
+  [rbf/linadam] A v0: it_rel10(sel) per round = [396, 451, 454, 415, 437]  E_truth = 11.214  (5s)
+    [ak/linadam/A] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/A] round 1: kappa=0.762  path_len=5.17  n_obs=128
+    [ak/linadam/A] round 2: kappa=0.525  path_len=4.93  n_obs=192
+    [ak/linadam/A] round 3: kappa=0.288  path_len=4.96  n_obs=256
+    [ak/linadam/A] round 4: kappa=0.050  path_len=4.46  n_obs=320
+  [ak/linadam] A v0: it_rel10(sel) per round = [396, 446, 453, 438, 413]  E_truth = 6.462  (16s)
+    [rbf/linadam/greek_upper_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/greek_upper_0] round 1: kappa=0.762  path_len=5.27  n_obs=128
+    [rbf/linadam/greek_upper_0] round 2: kappa=0.525  path_len=5.64  n_obs=192
+    [rbf/linadam/greek_upper_0] round 3: kappa=0.288  path_len=5.27  n_obs=256
+    [rbf/linadam/greek_upper_0] round 4: kappa=0.050  path_len=4.60  n_obs=320
+  [rbf/linadam] greek_upper_0 v0: it_rel10(sel) per round = [396, 451, 449, 411, 420]  E_truth = 10.760  (4s)
+    [ak/linadam/greek_upper_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/greek_upper_0] round 1: kappa=0.762  path_len=5.34  n_obs=128
+    [ak/linadam/greek_upper_0] round 2: kappa=0.525  path_len=5.03  n_obs=192
+    [ak/linadam/greek_upper_0] round 3: kappa=0.288  path_len=5.11  n_obs=256
+    [ak/linadam/greek_upper_0] round 4: kappa=0.050  path_len=4.50  n_obs=320
+  [ak/linadam] greek_upper_0 v0: it_rel10(sel) per round = [396, 427, 428, 391, 435]  E_truth = 7.676  (8s)
+    [rbf/linadam/korean_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/korean_5] round 1: kappa=0.762  path_len=5.87  n_obs=128
+    [rbf/linadam/korean_5] round 2: kappa=0.525  path_len=5.96  n_obs=192
+    [rbf/linadam/korean_5] round 3: kappa=0.288  path_len=5.44  n_obs=256
+    [rbf/linadam/korean_5] round 4: kappa=0.050  path_len=5.15  n_obs=320
+  [rbf/linadam] korean_5 v0: it_rel10(sel) per round = [396, 362, 442, 424, 379]  E_truth = 6.613  (4s)
+    [ak/linadam/korean_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/korean_5] round 1: kappa=0.762  path_len=5.25  n_obs=128
+    [ak/linadam/korean_5] round 2: kappa=0.525  path_len=5.22  n_obs=192
+    [ak/linadam/korean_5] round 3: kappa=0.288  path_len=4.70  n_obs=256
+    [ak/linadam/korean_5] round 4: kappa=0.050  path_len=5.52  n_obs=320
+  [ak/linadam] korean_5 v0: it_rel10(sel) per round = [396, 431, 422, 412, 404]  E_truth = 6.054  (8s)
+    [rbf/linadam/digit_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/digit_5] round 1: kappa=0.762  path_len=5.64  n_obs=128
+    [rbf/linadam/digit_5] round 2: kappa=0.525  path_len=4.92  n_obs=192
+    [rbf/linadam/digit_5] round 3: kappa=0.288  path_len=5.20  n_obs=256
+    [rbf/linadam/digit_5] round 4: kappa=0.050  path_len=5.37  n_obs=320
+  [rbf/linadam] digit_5 v0: it_rel10(sel) per round = [396, 412, 451, 433, 420]  E_truth = 11.537  (4s)
+    [ak/linadam/digit_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/digit_5] round 1: kappa=0.762  path_len=5.80  n_obs=128
+    [ak/linadam/digit_5] round 2: kappa=0.525  path_len=4.79  n_obs=192
+    [ak/linadam/digit_5] round 3: kappa=0.288  path_len=5.45  n_obs=256
+    [ak/linadam/digit_5] round 4: kappa=0.050  path_len=4.45  n_obs=320
+  [ak/linadam] digit_5 v0: it_rel10(sel) per round = [396, 429, 444, 411, 423]  E_truth = 7.532  (8s)
+    [rbf/linadam/a_lc] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/a_lc] round 1: kappa=0.762  path_len=5.24  n_obs=128
+    [rbf/linadam/a_lc] round 2: kappa=0.525  path_len=5.68  n_obs=192
+    [rbf/linadam/a_lc] round 3: kappa=0.288  path_len=5.11  n_obs=256
+    [rbf/linadam/a_lc] round 4: kappa=0.050  path_len=4.54  n_obs=320
+  [rbf/linadam] a_lc v0: it_rel10(sel) per round = [396, 275, 449, 425, 399]  E_truth = 11.243  (4s)
+    [ak/linadam/a_lc] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/a_lc] round 1: kappa=0.762  path_len=5.64  n_obs=128
+    [ak/linadam/a_lc] round 2: kappa=0.525  path_len=5.25  n_obs=192
+    [ak/linadam/a_lc] round 3: kappa=0.288  path_len=4.67  n_obs=256
+    [ak/linadam/a_lc] round 4: kappa=0.050  path_len=4.03  n_obs=320
+  [ak/linadam] a_lc v0: it_rel10(sel) per round = [396, 457, 444, 405, 415]  E_truth = 9.650  (8s)
+    [rbf/linadam/rand_gmm_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_10] round 1: kappa=0.762  path_len=5.70  n_obs=128
+    [rbf/linadam/rand_gmm_10] round 2: kappa=0.525  path_len=5.40  n_obs=192
+    [rbf/linadam/rand_gmm_10] round 3: kappa=0.288  path_len=5.33  n_obs=256
+    [rbf/linadam/rand_gmm_10] round 4: kappa=0.050  path_len=5.23  n_obs=320
+  [rbf/linadam] rand_gmm_10 v0: it_rel10(sel) per round = [396, 261, 462, 445, 443]  E_truth = 2.448  (4s)
+    [ak/linadam/rand_gmm_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_10] round 1: kappa=0.762  path_len=5.60  n_obs=128
+    [ak/linadam/rand_gmm_10] round 2: kappa=0.525  path_len=5.72  n_obs=192
+    [ak/linadam/rand_gmm_10] round 3: kappa=0.288  path_len=5.66  n_obs=256
+    [ak/linadam/rand_gmm_10] round 4: kappa=0.050  path_len=5.12  n_obs=320
+  [ak/linadam] rand_gmm_10 v0: it_rel10(sel) per round = [396, 414, 386, 440, 417]  E_truth = 1.212  (8s)
+    [rbf/linadam/rand_gmm_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_20] round 1: kappa=0.762  path_len=5.64  n_obs=128
+    [rbf/linadam/rand_gmm_20] round 2: kappa=0.525  path_len=5.41  n_obs=192
+    [rbf/linadam/rand_gmm_20] round 3: kappa=0.288  path_len=5.00  n_obs=256
+    [rbf/linadam/rand_gmm_20] round 4: kappa=0.050  path_len=4.80  n_obs=320
+  [rbf/linadam] rand_gmm_20 v0: it_rel10(sel) per round = [396, 434, 433, 429, 407]  E_truth = 7.345  (4s)
+    [ak/linadam/rand_gmm_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_20] round 1: kappa=0.762  path_len=5.06  n_obs=128
+    [ak/linadam/rand_gmm_20] round 2: kappa=0.525  path_len=5.22  n_obs=192
+    [ak/linadam/rand_gmm_20] round 3: kappa=0.288  path_len=5.16  n_obs=256
+    [ak/linadam/rand_gmm_20] round 4: kappa=0.050  path_len=5.02  n_obs=320
+  [ak/linadam] rand_gmm_20 v0: it_rel10(sel) per round = [396, 406, 229, 437, 389]  E_truth = 3.005  (8s)
+    [rbf/linadam/rand_ana_poly_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_10] round 1: kappa=0.762  path_len=5.46  n_obs=128
+    [rbf/linadam/rand_ana_poly_10] round 2: kappa=0.525  path_len=5.95  n_obs=192
+    [rbf/linadam/rand_ana_poly_10] round 3: kappa=0.288  path_len=4.67  n_obs=256
+    [rbf/linadam/rand_ana_poly_10] round 4: kappa=0.050  path_len=5.25  n_obs=320
+  [rbf/linadam] rand_ana_poly_10 v0: it_rel10(sel) per round = [396, 441, 433, 412, 264]  E_truth = 35.731  (4s)
+    [ak/linadam/rand_ana_poly_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_10] round 1: kappa=0.762  path_len=4.85  n_obs=128
+    [ak/linadam/rand_ana_poly_10] round 2: kappa=0.525  path_len=4.53  n_obs=192
+    [ak/linadam/rand_ana_poly_10] round 3: kappa=0.288  path_len=4.58  n_obs=256
+    [ak/linadam/rand_ana_poly_10] round 4: kappa=0.050  path_len=3.64  n_obs=320
+  [ak/linadam] rand_ana_poly_10 v0: it_rel10(sel) per round = [396, 452, 435, 450, 437]  E_truth = 13.753  (8s)
+    [rbf/linadam/rand_ana_poly_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_20] round 1: kappa=0.762  path_len=5.38  n_obs=128
+    [rbf/linadam/rand_ana_poly_20] round 2: kappa=0.525  path_len=5.78  n_obs=192
+    [rbf/linadam/rand_ana_poly_20] round 3: kappa=0.288  path_len=4.79  n_obs=256
+    [rbf/linadam/rand_ana_poly_20] round 4: kappa=0.050  path_len=4.35  n_obs=320
+  [rbf/linadam] rand_ana_poly_20 v0: it_rel10(sel) per round = [396, 451, 423, 419, 416]  E_truth = 13.401  (4s)
+    [ak/linadam/rand_ana_poly_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_20] round 1: kappa=0.762  path_len=5.10  n_obs=128
+    [ak/linadam/rand_ana_poly_20] round 2: kappa=0.525  path_len=5.36  n_obs=192
+    [ak/linadam/rand_ana_poly_20] round 3: kappa=0.288  path_len=4.53  n_obs=256
+    [ak/linadam/rand_ana_poly_20] round 4: kappa=0.050  path_len=4.64  n_obs=320
+  [ak/linadam] rand_ana_poly_20 v0: it_rel10(sel) per round = [396, 427, 428, 428, 425]  E_truth = 8.757  (8s)
+    [rbf/linadam/rand_ana_poly_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_30] round 1: kappa=0.762  path_len=5.89  n_obs=128
+    [rbf/linadam/rand_ana_poly_30] round 2: kappa=0.525  path_len=5.10  n_obs=192
+    [rbf/linadam/rand_ana_poly_30] round 3: kappa=0.288  path_len=5.02  n_obs=256
+    [rbf/linadam/rand_ana_poly_30] round 4: kappa=0.050  path_len=4.19  n_obs=320
+  [rbf/linadam] rand_ana_poly_30 v0: it_rel10(sel) per round = [396, 445, 461, 293, 423]  E_truth = 17.551  (4s)
+    [ak/linadam/rand_ana_poly_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_30] round 1: kappa=0.762  path_len=5.11  n_obs=128
+    [ak/linadam/rand_ana_poly_30] round 2: kappa=0.525  path_len=5.19  n_obs=192
+    [ak/linadam/rand_ana_poly_30] round 3: kappa=0.288  path_len=4.75  n_obs=256
+    [ak/linadam/rand_ana_poly_30] round 4: kappa=0.050  path_len=4.12  n_obs=320
+  [ak/linadam] rand_ana_poly_30 v0: it_rel10(sel) per round = [396, 419, 440, 448, 437]  E_truth = 8.118  (8s)
+    [rbf/linadam/rand_gmm_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_0] round 1: kappa=0.762  path_len=5.51  n_obs=128
+    [rbf/linadam/rand_gmm_complex_0] round 2: kappa=0.525  path_len=5.41  n_obs=192
+    [rbf/linadam/rand_gmm_complex_0] round 3: kappa=0.288  path_len=5.38  n_obs=256
+    [rbf/linadam/rand_gmm_complex_0] round 4: kappa=0.050  path_len=5.01  n_obs=320
+  [rbf/linadam] rand_gmm_complex_0 v0: it_rel10(sel) per round = [396, 408, 432, 404, 436]  E_truth = 3.348  (4s)
+    [ak/linadam/rand_gmm_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_0] round 1: kappa=0.762  path_len=5.20  n_obs=128
+    [ak/linadam/rand_gmm_complex_0] round 2: kappa=0.525  path_len=4.90  n_obs=192
+    [ak/linadam/rand_gmm_complex_0] round 3: kappa=0.288  path_len=6.15  n_obs=256
+    [ak/linadam/rand_gmm_complex_0] round 4: kappa=0.050  path_len=5.31  n_obs=320
+  [ak/linadam] rand_gmm_complex_0 v0: it_rel10(sel) per round = [396, 456, 439, 442, 432]  E_truth = 3.454  (8s)
+    [rbf/linadam/rand_gmm_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_10] round 1: kappa=0.762  path_len=5.38  n_obs=128
+    [rbf/linadam/rand_gmm_complex_10] round 2: kappa=0.525  path_len=5.48  n_obs=192
+    [rbf/linadam/rand_gmm_complex_10] round 3: kappa=0.288  path_len=5.70  n_obs=256
+    [rbf/linadam/rand_gmm_complex_10] round 4: kappa=0.050  path_len=5.55  n_obs=320
+  [rbf/linadam] rand_gmm_complex_10 v0: it_rel10(sel) per round = [396, 439, 452, 433, 393]  E_truth = 9.458  (4s)
+    [ak/linadam/rand_gmm_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_10] round 1: kappa=0.762  path_len=5.27  n_obs=128
+    [ak/linadam/rand_gmm_complex_10] round 2: kappa=0.525  path_len=5.51  n_obs=192
+    [ak/linadam/rand_gmm_complex_10] round 3: kappa=0.288  path_len=5.35  n_obs=256
+    [ak/linadam/rand_gmm_complex_10] round 4: kappa=0.050  path_len=5.28  n_obs=320
+  [ak/linadam] rand_gmm_complex_10 v0: it_rel10(sel) per round = [396, 445, 455, 424, 440]  E_truth = 5.642  (8s)
+    [rbf/linadam/rand_gmm_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_20] round 1: kappa=0.762  path_len=5.69  n_obs=128
+    [rbf/linadam/rand_gmm_complex_20] round 2: kappa=0.525  path_len=5.86  n_obs=192
+    [rbf/linadam/rand_gmm_complex_20] round 3: kappa=0.288  path_len=5.27  n_obs=256
+    [rbf/linadam/rand_gmm_complex_20] round 4: kappa=0.050  path_len=5.29  n_obs=320
+  [rbf/linadam] rand_gmm_complex_20 v0: it_rel10(sel) per round = [396, 265, 279, 433, 398]  E_truth = 1.985  (4s)
+    [ak/linadam/rand_gmm_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_20] round 1: kappa=0.762  path_len=5.39  n_obs=128
+    [ak/linadam/rand_gmm_complex_20] round 2: kappa=0.525  path_len=5.58  n_obs=192
+    [ak/linadam/rand_gmm_complex_20] round 3: kappa=0.288  path_len=5.28  n_obs=256
+    [ak/linadam/rand_gmm_complex_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [ak/linadam] rand_gmm_complex_20 v0: it_rel10(sel) per round = [396, 432, 393, 423, 419]  E_truth = 1.264  (8s)
+    [rbf/linadam/rand_gmm_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_30] round 1: kappa=0.762  path_len=5.96  n_obs=128
+    [rbf/linadam/rand_gmm_complex_30] round 2: kappa=0.525  path_len=5.24  n_obs=192
+    [rbf/linadam/rand_gmm_complex_30] round 3: kappa=0.288  path_len=5.04  n_obs=256
+    [rbf/linadam/rand_gmm_complex_30] round 4: kappa=0.050  path_len=5.53  n_obs=320
+  [rbf/linadam] rand_gmm_complex_30 v0: it_rel10(sel) per round = [396, 429, 434, 430, 456]  E_truth = 1.304  (4s)
+    [ak/linadam/rand_gmm_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_30] round 1: kappa=0.762  path_len=5.37  n_obs=128
+    [ak/linadam/rand_gmm_complex_30] round 2: kappa=0.525  path_len=5.58  n_obs=192
+    [ak/linadam/rand_gmm_complex_30] round 3: kappa=0.288  path_len=5.45  n_obs=256
+    [ak/linadam/rand_gmm_complex_30] round 4: kappa=0.050  path_len=4.88  n_obs=320
+  [ak/linadam] rand_gmm_complex_30 v0: it_rel10(sel) per round = [396, 444, 447, 202, 403]  E_truth = 0.942  (8s)
+    [rbf/linadam/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=5.19  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=5.51  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=4.11  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=4.48  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_0 v0: it_rel10(sel) per round = [396, 413, 454, 408, 406]  E_truth = 9.313  (4s)
+    [ak/linadam/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=5.55  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=4.74  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=4.50  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=3.96  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_0 v0: it_rel10(sel) per round = [396, 458, 350, 419, 455]  E_truth = 7.322  (8s)
+    [rbf/linadam/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=5.40  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=5.52  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=4.91  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=4.08  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_10 v0: it_rel10(sel) per round = [396, 247, 450, 395, 423]  E_truth = 3.437  (4s)
+    [ak/linadam/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=5.06  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=4.89  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=4.57  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=4.76  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_10 v0: it_rel10(sel) per round = [396, 267, 403, 233, 456]  E_truth = 2.525  (8s)
+    [rbf/linadam/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=5.27  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=4.97  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=5.19  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=4.78  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_20 v0: it_rel10(sel) per round = [396, 421, 424, 445, 419]  E_truth = 12.665  (4s)
+    [ak/linadam/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=4.91  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=4.84  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=4.12  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=4.38  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_20 v0: it_rel10(sel) per round = [396, 413, 437, 444, 415]  E_truth = 7.591  (8s)
+    [rbf/linadam/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=5.60  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=5.53  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=4.83  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=4.60  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_30 v0: it_rel10(sel) per round = [396, 294, 455, 443, 426]  E_truth = 14.938  (4s)
+    [ak/linadam/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=5.14  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=5.27  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=4.45  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=4.23  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_30 v0: it_rel10(sel) per round = [396, 436, 389, 424, 426]  E_truth = 9.448  (8s)
+    [rbf/linadam/organic_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_0] round 1: kappa=0.762  path_len=5.31  n_obs=128
+    [rbf/linadam/organic_0] round 2: kappa=0.525  path_len=5.74  n_obs=192
+    [rbf/linadam/organic_0] round 3: kappa=0.288  path_len=5.47  n_obs=256
+    [rbf/linadam/organic_0] round 4: kappa=0.050  path_len=5.41  n_obs=320
+  [rbf/linadam] organic_0 v0: it_rel10(sel) per round = [396, 434, 413, 446, 452]  E_truth = 1.151  (4s)
+    [ak/linadam/organic_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_0] round 1: kappa=0.762  path_len=5.16  n_obs=128
+    [ak/linadam/organic_0] round 2: kappa=0.525  path_len=5.37  n_obs=192
+    [ak/linadam/organic_0] round 3: kappa=0.288  path_len=5.28  n_obs=256
+    [ak/linadam/organic_0] round 4: kappa=0.050  path_len=5.34  n_obs=320
+  [ak/linadam] organic_0 v0: it_rel10(sel) per round = [396, 418, 438, 454, 401]  E_truth = 1.677  (8s)
+    [rbf/linadam/organic_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_10] round 1: kappa=0.762  path_len=5.01  n_obs=128
+    [rbf/linadam/organic_10] round 2: kappa=0.525  path_len=5.67  n_obs=192
+    [rbf/linadam/organic_10] round 3: kappa=0.288  path_len=5.16  n_obs=256
+    [rbf/linadam/organic_10] round 4: kappa=0.050  path_len=5.19  n_obs=320
+  [rbf/linadam] organic_10 v0: it_rel10(sel) per round = [396, 423, 394, 411, 429]  E_truth = 6.970  (4s)
+    [ak/linadam/organic_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_10] round 1: kappa=0.762  path_len=4.84  n_obs=128
+    [ak/linadam/organic_10] round 2: kappa=0.525  path_len=5.41  n_obs=192
+    [ak/linadam/organic_10] round 3: kappa=0.288  path_len=5.51  n_obs=256
+    [ak/linadam/organic_10] round 4: kappa=0.050  path_len=5.12  n_obs=320
+  [ak/linadam] organic_10 v0: it_rel10(sel) per round = [396, 436, 376, 432, 431]  E_truth = 5.094  (8s)
+    [rbf/linadam/organic_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_20] round 1: kappa=0.762  path_len=5.17  n_obs=128
+    [rbf/linadam/organic_20] round 2: kappa=0.525  path_len=5.73  n_obs=192
+    [rbf/linadam/organic_20] round 3: kappa=0.288  path_len=5.04  n_obs=256
+    [rbf/linadam/organic_20] round 4: kappa=0.050  path_len=5.25  n_obs=320
+  [rbf/linadam] organic_20 v0: it_rel10(sel) per round = [396, 302, 334, 431, 436]  E_truth = 8.516  (4s)
+    [ak/linadam/organic_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_20] round 1: kappa=0.762  path_len=5.21  n_obs=128
+    [ak/linadam/organic_20] round 2: kappa=0.525  path_len=4.68  n_obs=192
+    [ak/linadam/organic_20] round 3: kappa=0.288  path_len=4.28  n_obs=256
+    [ak/linadam/organic_20] round 4: kappa=0.050  path_len=4.39  n_obs=320
+  [ak/linadam] organic_20 v0: it_rel10(sel) per round = [396, 430, 389, 402, 164]  E_truth = 3.955  (8s)
+    [rbf/linadam/organic_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_30] round 1: kappa=0.762  path_len=5.37  n_obs=128
+    [rbf/linadam/organic_30] round 2: kappa=0.525  path_len=5.41  n_obs=192
+    [rbf/linadam/organic_30] round 3: kappa=0.288  path_len=4.78  n_obs=256
+    [rbf/linadam/organic_30] round 4: kappa=0.050  path_len=4.53  n_obs=320
+  [rbf/linadam] organic_30 v0: it_rel10(sel) per round = [396, 443, 423, 433, 429]  E_truth = 27.637  (4s)
+    [ak/linadam/organic_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_30] round 1: kappa=0.762  path_len=4.62  n_obs=128
+    [ak/linadam/organic_30] round 2: kappa=0.525  path_len=4.71  n_obs=192
+    [ak/linadam/organic_30] round 3: kappa=0.288  path_len=4.32  n_obs=256
+    [ak/linadam/organic_30] round 4: kappa=0.050  path_len=3.75  n_obs=320
+  [ak/linadam] organic_30 v0: it_rel10(sel) per round = [396, 427, 406, 406, 436]  E_truth = 20.705  (8s)
+    [rbf/linadam/cjk_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/cjk_0] round 1: kappa=0.762  path_len=5.62  n_obs=128
+    [rbf/linadam/cjk_0] round 2: kappa=0.525  path_len=5.96  n_obs=192
+    [rbf/linadam/cjk_0] round 3: kappa=0.288  path_len=5.70  n_obs=256
+    [rbf/linadam/cjk_0] round 4: kappa=0.050  path_len=5.10  n_obs=320
+  [rbf/linadam] cjk_0 v0: it_rel10(sel) per round = [396, 419, 437, 434, 408]  E_truth = 4.349  (4s)
+    [ak/linadam/cjk_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/cjk_0] round 1: kappa=0.762  path_len=5.61  n_obs=128
+    [ak/linadam/cjk_0] round 2: kappa=0.525  path_len=5.44  n_obs=192
+    [ak/linadam/cjk_0] round 3: kappa=0.288  path_len=5.33  n_obs=256
+    [ak/linadam/cjk_0] round 4: kappa=0.050  path_len=5.75  n_obs=320
+  [ak/linadam] cjk_0 v0: it_rel10(sel) per round = [396, 443, 452, 440, 439]  E_truth = 2.105  (8s)
+    [rbf/linadam/cjk_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/cjk_10] round 1: kappa=0.762  path_len=5.91  n_obs=128
+    [rbf/linadam/cjk_10] round 2: kappa=0.525  path_len=6.42  n_obs=192
+    [rbf/linadam/cjk_10] round 3: kappa=0.288  path_len=5.44  n_obs=256
+    [rbf/linadam/cjk_10] round 4: kappa=0.050  path_len=5.28  n_obs=320
+  [rbf/linadam] cjk_10 v0: it_rel10(sel) per round = [396, 435, 425, 442, 436]  E_truth = 4.506  (4s)
+    [ak/linadam/cjk_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/cjk_10] round 1: kappa=0.762  path_len=5.47  n_obs=128
+    [ak/linadam/cjk_10] round 2: kappa=0.525  path_len=5.83  n_obs=192
+    [ak/linadam/cjk_10] round 3: kappa=0.288  path_len=5.54  n_obs=256
+    [ak/linadam/cjk_10] round 4: kappa=0.050  path_len=5.10  n_obs=320
+  [ak/linadam] cjk_10 v0: it_rel10(sel) per round = [396, 436, 441, 433, 443]  E_truth = 3.885  (8s)
+    [rbf/linadam/cjk_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/cjk_20] round 1: kappa=0.762  path_len=5.64  n_obs=128
+    [rbf/linadam/cjk_20] round 2: kappa=0.525  path_len=6.08  n_obs=192
+    [rbf/linadam/cjk_20] round 3: kappa=0.288  path_len=5.43  n_obs=256
+    [rbf/linadam/cjk_20] round 4: kappa=0.050  path_len=4.95  n_obs=320
+  [rbf/linadam] cjk_20 v0: it_rel10(sel) per round = [396, 442, 420, 408, 420]  E_truth = 8.853  (4s)
+    [ak/linadam/cjk_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/cjk_20] round 1: kappa=0.762  path_len=5.71  n_obs=128
+    [ak/linadam/cjk_20] round 2: kappa=0.525  path_len=5.87  n_obs=192
+    [ak/linadam/cjk_20] round 3: kappa=0.288  path_len=6.01  n_obs=256
+    [ak/linadam/cjk_20] round 4: kappa=0.050  path_len=5.48  n_obs=320
+  [ak/linadam] cjk_20 v0: it_rel10(sel) per round = [396, 389, 425, 450, 440]  E_truth = 5.825  (8s)
+    [rbf/linadam/A] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/A] round 1: kappa=0.762  path_len=5.33  n_obs=128
+    [rbf/linadam/A] round 2: kappa=0.525  path_len=5.30  n_obs=192
+    [rbf/linadam/A] round 3: kappa=0.288  path_len=5.01  n_obs=256
+    [rbf/linadam/A] round 4: kappa=0.050  path_len=4.70  n_obs=320
+  [rbf/linadam] A v1: it_rel10(sel) per round = [396, 450, 438, 441, 431]  E_truth = 10.422  (4s)
+    [ak/linadam/A] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/A] round 1: kappa=0.762  path_len=5.48  n_obs=128
+    [ak/linadam/A] round 2: kappa=0.525  path_len=4.63  n_obs=192
+    [ak/linadam/A] round 3: kappa=0.288  path_len=4.81  n_obs=256
+    [ak/linadam/A] round 4: kappa=0.050  path_len=4.43  n_obs=320
+  [ak/linadam] A v1: it_rel10(sel) per round = [396, 427, 410, 365, 443]  E_truth = 7.532  (8s)
+    [rbf/linadam/greek_upper_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/greek_upper_0] round 1: kappa=0.762  path_len=5.92  n_obs=128
+    [rbf/linadam/greek_upper_0] round 2: kappa=0.525  path_len=5.83  n_obs=192
+    [rbf/linadam/greek_upper_0] round 3: kappa=0.288  path_len=5.09  n_obs=256
+    [rbf/linadam/greek_upper_0] round 4: kappa=0.050  path_len=4.84  n_obs=320
+  [rbf/linadam] greek_upper_0 v1: it_rel10(sel) per round = [396, 457, 435, 427, 432]  E_truth = 10.103  (4s)
+    [ak/linadam/greek_upper_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/greek_upper_0] round 1: kappa=0.762  path_len=5.39  n_obs=128
+    [ak/linadam/greek_upper_0] round 2: kappa=0.525  path_len=5.21  n_obs=192
+    [ak/linadam/greek_upper_0] round 3: kappa=0.288  path_len=4.57  n_obs=256
+    [ak/linadam/greek_upper_0] round 4: kappa=0.050  path_len=4.47  n_obs=320
+  [ak/linadam] greek_upper_0 v1: it_rel10(sel) per round = [396, 455, 443, 417, 419]  E_truth = 8.443  (8s)
+    [rbf/linadam/korean_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/korean_5] round 1: kappa=0.762  path_len=5.82  n_obs=128
+    [rbf/linadam/korean_5] round 2: kappa=0.525  path_len=5.45  n_obs=192
+    [rbf/linadam/korean_5] round 3: kappa=0.288  path_len=5.17  n_obs=256
+    [rbf/linadam/korean_5] round 4: kappa=0.050  path_len=4.78  n_obs=320
+  [rbf/linadam] korean_5 v1: it_rel10(sel) per round = [396, 423, 457, 449, 416]  E_truth = 7.558  (4s)
+    [ak/linadam/korean_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/korean_5] round 1: kappa=0.762  path_len=5.14  n_obs=128
+    [ak/linadam/korean_5] round 2: kappa=0.525  path_len=5.29  n_obs=192
+    [ak/linadam/korean_5] round 3: kappa=0.288  path_len=5.20  n_obs=256
+    [ak/linadam/korean_5] round 4: kappa=0.050  path_len=5.19  n_obs=320
+  [ak/linadam] korean_5 v1: it_rel10(sel) per round = [396, 413, 436, 452, 431]  E_truth = 5.996  (8s)
+    [rbf/linadam/digit_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/digit_5] round 1: kappa=0.762  path_len=5.60  n_obs=128
+    [rbf/linadam/digit_5] round 2: kappa=0.525  path_len=5.55  n_obs=192
+    [rbf/linadam/digit_5] round 3: kappa=0.288  path_len=5.14  n_obs=256
+    [rbf/linadam/digit_5] round 4: kappa=0.050  path_len=5.81  n_obs=320
+  [rbf/linadam] digit_5 v1: it_rel10(sel) per round = [396, 428, 289, 436, 451]  E_truth = 12.249  (4s)
+    [ak/linadam/digit_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/digit_5] round 1: kappa=0.762  path_len=5.46  n_obs=128
+    [ak/linadam/digit_5] round 2: kappa=0.525  path_len=5.22  n_obs=192
+    [ak/linadam/digit_5] round 3: kappa=0.288  path_len=5.53  n_obs=256
+    [ak/linadam/digit_5] round 4: kappa=0.050  path_len=5.07  n_obs=320
+  [ak/linadam] digit_5 v1: it_rel10(sel) per round = [396, 450, 417, 405, 425]  E_truth = 10.382  (8s)
+    [rbf/linadam/a_lc] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/a_lc] round 1: kappa=0.762  path_len=5.17  n_obs=128
+    [rbf/linadam/a_lc] round 2: kappa=0.525  path_len=5.39  n_obs=192
+    [rbf/linadam/a_lc] round 3: kappa=0.288  path_len=4.93  n_obs=256
+    [rbf/linadam/a_lc] round 4: kappa=0.050  path_len=4.16  n_obs=320
+  [rbf/linadam] a_lc v1: it_rel10(sel) per round = [396, 261, 387, 399, 442]  E_truth = 12.687  (4s)
+    [ak/linadam/a_lc] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/a_lc] round 1: kappa=0.762  path_len=5.45  n_obs=128
+    [ak/linadam/a_lc] round 2: kappa=0.525  path_len=4.89  n_obs=192
+    [ak/linadam/a_lc] round 3: kappa=0.288  path_len=4.17  n_obs=256
+    [ak/linadam/a_lc] round 4: kappa=0.050  path_len=4.19  n_obs=320
+  [ak/linadam] a_lc v1: it_rel10(sel) per round = [396, 446, 425, 415, 404]  E_truth = 8.399  (8s)
+    [rbf/linadam/rand_gmm_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_10] round 1: kappa=0.762  path_len=5.66  n_obs=128
+    [rbf/linadam/rand_gmm_10] round 2: kappa=0.525  path_len=5.78  n_obs=192
+    [rbf/linadam/rand_gmm_10] round 3: kappa=0.288  path_len=4.82  n_obs=256
+    [rbf/linadam/rand_gmm_10] round 4: kappa=0.050  path_len=5.86  n_obs=320
+  [rbf/linadam] rand_gmm_10 v1: it_rel10(sel) per round = [396, 373, 407, 437, 398]  E_truth = 2.620  (4s)
+    [ak/linadam/rand_gmm_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_10] round 1: kappa=0.762  path_len=5.93  n_obs=128
+    [ak/linadam/rand_gmm_10] round 2: kappa=0.525  path_len=5.12  n_obs=192
+    [ak/linadam/rand_gmm_10] round 3: kappa=0.288  path_len=5.26  n_obs=256
+    [ak/linadam/rand_gmm_10] round 4: kappa=0.050  path_len=4.93  n_obs=320
+  [ak/linadam] rand_gmm_10 v1: it_rel10(sel) per round = [396, 429, 337, 392, 457]  E_truth = 1.459  (8s)
+    [rbf/linadam/rand_gmm_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_20] round 1: kappa=0.762  path_len=5.50  n_obs=128
+    [rbf/linadam/rand_gmm_20] round 2: kappa=0.525  path_len=5.41  n_obs=192
+    [rbf/linadam/rand_gmm_20] round 3: kappa=0.288  path_len=5.46  n_obs=256
+    [rbf/linadam/rand_gmm_20] round 4: kappa=0.050  path_len=5.50  n_obs=320
+  [rbf/linadam] rand_gmm_20 v1: it_rel10(sel) per round = [396, 436, 408, 413, 451]  E_truth = 6.846  (4s)
+    [ak/linadam/rand_gmm_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_20] round 1: kappa=0.762  path_len=5.09  n_obs=128
+    [ak/linadam/rand_gmm_20] round 2: kappa=0.525  path_len=4.96  n_obs=192
+    [ak/linadam/rand_gmm_20] round 3: kappa=0.288  path_len=5.33  n_obs=256
+    [ak/linadam/rand_gmm_20] round 4: kappa=0.050  path_len=5.01  n_obs=320
+  [ak/linadam] rand_gmm_20 v1: it_rel10(sel) per round = [396, 414, 431, 423, 450]  E_truth = 4.902  (8s)
+    [rbf/linadam/rand_ana_poly_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_10] round 1: kappa=0.762  path_len=5.52  n_obs=128
+    [rbf/linadam/rand_ana_poly_10] round 2: kappa=0.525  path_len=6.01  n_obs=192
+    [rbf/linadam/rand_ana_poly_10] round 3: kappa=0.288  path_len=5.91  n_obs=256
+    [rbf/linadam/rand_ana_poly_10] round 4: kappa=0.050  path_len=4.50  n_obs=320
+  [rbf/linadam] rand_ana_poly_10 v1: it_rel10(sel) per round = [396, 444, 423, 447, 434]  E_truth = 25.417  (4s)
+    [ak/linadam/rand_ana_poly_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_10] round 1: kappa=0.762  path_len=4.70  n_obs=128
+    [ak/linadam/rand_ana_poly_10] round 2: kappa=0.525  path_len=4.87  n_obs=192
+    [ak/linadam/rand_ana_poly_10] round 3: kappa=0.288  path_len=4.55  n_obs=256
+    [ak/linadam/rand_ana_poly_10] round 4: kappa=0.050  path_len=4.74  n_obs=320
+  [ak/linadam] rand_ana_poly_10 v1: it_rel10(sel) per round = [396, 448, 445, 438, 449]  E_truth = 14.464  (8s)
+    [rbf/linadam/rand_ana_poly_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_20] round 1: kappa=0.762  path_len=5.25  n_obs=128
+    [rbf/linadam/rand_ana_poly_20] round 2: kappa=0.525  path_len=5.50  n_obs=192
+    [rbf/linadam/rand_ana_poly_20] round 3: kappa=0.288  path_len=5.51  n_obs=256
+    [rbf/linadam/rand_ana_poly_20] round 4: kappa=0.050  path_len=4.38  n_obs=320
+  [rbf/linadam] rand_ana_poly_20 v1: it_rel10(sel) per round = [396, 441, 415, 451, 412]  E_truth = 15.121  (4s)
+    [ak/linadam/rand_ana_poly_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_20] round 1: kappa=0.762  path_len=5.16  n_obs=128
+    [ak/linadam/rand_ana_poly_20] round 2: kappa=0.525  path_len=5.10  n_obs=192
+    [ak/linadam/rand_ana_poly_20] round 3: kappa=0.288  path_len=4.48  n_obs=256
+    [ak/linadam/rand_ana_poly_20] round 4: kappa=0.050  path_len=4.67  n_obs=320
+  [ak/linadam] rand_ana_poly_20 v1: it_rel10(sel) per round = [396, 452, 414, 408, 415]  E_truth = 7.604  (8s)
+    [rbf/linadam/rand_ana_poly_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_30] round 1: kappa=0.762  path_len=5.46  n_obs=128
+    [rbf/linadam/rand_ana_poly_30] round 2: kappa=0.525  path_len=5.55  n_obs=192
+    [rbf/linadam/rand_ana_poly_30] round 3: kappa=0.288  path_len=4.92  n_obs=256
+    [rbf/linadam/rand_ana_poly_30] round 4: kappa=0.050  path_len=5.08  n_obs=320
+  [rbf/linadam] rand_ana_poly_30 v1: it_rel10(sel) per round = [396, 435, 443, 418, 413]  E_truth = 16.157  (4s)
+    [ak/linadam/rand_ana_poly_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_30] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [ak/linadam/rand_ana_poly_30] round 2: kappa=0.525  path_len=5.44  n_obs=192
+    [ak/linadam/rand_ana_poly_30] round 3: kappa=0.288  path_len=4.86  n_obs=256
+    [ak/linadam/rand_ana_poly_30] round 4: kappa=0.050  path_len=4.23  n_obs=320
+  [ak/linadam] rand_ana_poly_30 v1: it_rel10(sel) per round = [396, 415, 451, 400, 449]  E_truth = 6.475  (8s)
+    [rbf/linadam/rand_gmm_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_0] round 1: kappa=0.762  path_len=5.57  n_obs=128
+    [rbf/linadam/rand_gmm_complex_0] round 2: kappa=0.525  path_len=5.77  n_obs=192
+    [rbf/linadam/rand_gmm_complex_0] round 3: kappa=0.288  path_len=5.81  n_obs=256
+    [rbf/linadam/rand_gmm_complex_0] round 4: kappa=0.050  path_len=5.45  n_obs=320
+  [rbf/linadam] rand_gmm_complex_0 v1: it_rel10(sel) per round = [396, 439, 448, 433, 452]  E_truth = 3.895  (4s)
+    [ak/linadam/rand_gmm_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_0] round 1: kappa=0.762  path_len=5.30  n_obs=128
+    [ak/linadam/rand_gmm_complex_0] round 2: kappa=0.525  path_len=5.51  n_obs=192
+    [ak/linadam/rand_gmm_complex_0] round 3: kappa=0.288  path_len=5.97  n_obs=256
+    [ak/linadam/rand_gmm_complex_0] round 4: kappa=0.050  path_len=4.90  n_obs=320
+  [ak/linadam] rand_gmm_complex_0 v1: it_rel10(sel) per round = [396, 442, 400, 440, 238]  E_truth = 2.903  (8s)
+    [rbf/linadam/rand_gmm_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_10] round 1: kappa=0.762  path_len=5.55  n_obs=128
+    [rbf/linadam/rand_gmm_complex_10] round 2: kappa=0.525  path_len=6.00  n_obs=192
+    [rbf/linadam/rand_gmm_complex_10] round 3: kappa=0.288  path_len=5.66  n_obs=256
+    [rbf/linadam/rand_gmm_complex_10] round 4: kappa=0.050  path_len=6.02  n_obs=320
+  [rbf/linadam] rand_gmm_complex_10 v1: it_rel10(sel) per round = [396, 441, 436, 430, 427]  E_truth = 9.459  (4s)
+    [ak/linadam/rand_gmm_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_10] round 1: kappa=0.762  path_len=5.45  n_obs=128
+    [ak/linadam/rand_gmm_complex_10] round 2: kappa=0.525  path_len=5.70  n_obs=192
+    [ak/linadam/rand_gmm_complex_10] round 3: kappa=0.288  path_len=5.41  n_obs=256
+    [ak/linadam/rand_gmm_complex_10] round 4: kappa=0.050  path_len=5.33  n_obs=320
+  [ak/linadam] rand_gmm_complex_10 v1: it_rel10(sel) per round = [396, 442, 454, 434, 372]  E_truth = 7.626  (8s)
+    [rbf/linadam/rand_gmm_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_20] round 1: kappa=0.762  path_len=5.64  n_obs=128
+    [rbf/linadam/rand_gmm_complex_20] round 2: kappa=0.525  path_len=6.10  n_obs=192
+    [rbf/linadam/rand_gmm_complex_20] round 3: kappa=0.288  path_len=5.18  n_obs=256
+    [rbf/linadam/rand_gmm_complex_20] round 4: kappa=0.050  path_len=5.04  n_obs=320
+  [rbf/linadam] rand_gmm_complex_20 v1: it_rel10(sel) per round = [396, 249, 225, 440, 436]  E_truth = 1.632  (4s)
+    [ak/linadam/rand_gmm_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_20] round 1: kappa=0.762  path_len=5.55  n_obs=128
+    [ak/linadam/rand_gmm_complex_20] round 2: kappa=0.525  path_len=5.90  n_obs=192
+    [ak/linadam/rand_gmm_complex_20] round 3: kappa=0.288  path_len=5.55  n_obs=256
+    [ak/linadam/rand_gmm_complex_20] round 4: kappa=0.050  path_len=5.97  n_obs=320
+  [ak/linadam] rand_gmm_complex_20 v1: it_rel10(sel) per round = [396, 388, 453, 447, 442]  E_truth = 0.752  (8s)
+    [rbf/linadam/rand_gmm_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_30] round 1: kappa=0.762  path_len=5.73  n_obs=128
+    [rbf/linadam/rand_gmm_complex_30] round 2: kappa=0.525  path_len=5.58  n_obs=192
+    [rbf/linadam/rand_gmm_complex_30] round 3: kappa=0.288  path_len=4.94  n_obs=256
+    [rbf/linadam/rand_gmm_complex_30] round 4: kappa=0.050  path_len=5.35  n_obs=320
+  [rbf/linadam] rand_gmm_complex_30 v1: it_rel10(sel) per round = [396, 372, 404, 425, 415]  E_truth = 1.551  (4s)
+    [ak/linadam/rand_gmm_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_30] round 1: kappa=0.762  path_len=5.58  n_obs=128
+    [ak/linadam/rand_gmm_complex_30] round 2: kappa=0.525  path_len=5.80  n_obs=192
+    [ak/linadam/rand_gmm_complex_30] round 3: kappa=0.288  path_len=5.32  n_obs=256
+    [ak/linadam/rand_gmm_complex_30] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [ak/linadam] rand_gmm_complex_30 v1: it_rel10(sel) per round = [396, 291, 431, 432, 430]  E_truth = 0.790  (8s)
+    [rbf/linadam/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=5.20  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=5.35  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=4.60  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=4.30  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_0 v1: it_rel10(sel) per round = [396, 429, 450, 431, 422]  E_truth = 10.268  (4s)
+    [ak/linadam/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=5.52  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=4.96  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=4.37  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=4.36  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_0 v1: it_rel10(sel) per round = [396, 447, 425, 433, 444]  E_truth = 8.727  (8s)
+    [rbf/linadam/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=5.46  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=5.10  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=5.31  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=5.21  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_10 v1: it_rel10(sel) per round = [396, 261, 430, 418, 445]  E_truth = 3.315  (4s)
+    [ak/linadam/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=5.46  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=4.89  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=4.94  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=4.24  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_10 v1: it_rel10(sel) per round = [396, 440, 417, 392, 443]  E_truth = 2.650  (8s)
+    [rbf/linadam/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=5.54  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=5.44  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=5.13  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=4.63  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_20 v1: it_rel10(sel) per round = [396, 257, 433, 441, 409]  E_truth = 15.185  (4s)
+    [ak/linadam/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=4.97  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=5.04  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=4.78  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=4.03  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_20 v1: it_rel10(sel) per round = [396, 283, 424, 441, 421]  E_truth = 8.450  (8s)
+    [rbf/linadam/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=5.41  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=5.78  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=5.62  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=4.51  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_30 v1: it_rel10(sel) per round = [396, 444, 456, 429, 436]  E_truth = 11.647  (4s)
+    [ak/linadam/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=5.17  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=5.59  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=4.47  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=4.30  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_30 v1: it_rel10(sel) per round = [396, 433, 454, 437, 440]  E_truth = 12.279  (8s)
+    [rbf/linadam/organic_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_0] round 1: kappa=0.762  path_len=5.31  n_obs=128
+    [rbf/linadam/organic_0] round 2: kappa=0.525  path_len=5.86  n_obs=192
+    [rbf/linadam/organic_0] round 3: kappa=0.288  path_len=5.19  n_obs=256
+    [rbf/linadam/organic_0] round 4: kappa=0.050  path_len=5.21  n_obs=320
+  [rbf/linadam] organic_0 v1: it_rel10(sel) per round = [396, 425, 453, 431, 434]  E_truth = 2.560  (4s)
+    [ak/linadam/organic_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_0] round 1: kappa=0.762  path_len=5.20  n_obs=128
+    [ak/linadam/organic_0] round 2: kappa=0.525  path_len=5.48  n_obs=192
+    [ak/linadam/organic_0] round 3: kappa=0.288  path_len=5.62  n_obs=256
+    [ak/linadam/organic_0] round 4: kappa=0.050  path_len=5.18  n_obs=320
+  [ak/linadam] organic_0 v1: it_rel10(sel) per round = [396, 445, 419, 409, 451]  E_truth = 1.375  (8s)
+    [rbf/linadam/organic_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_10] round 1: kappa=0.762  path_len=5.84  n_obs=128
+    [rbf/linadam/organic_10] round 2: kappa=0.525  path_len=5.70  n_obs=192
+    [rbf/linadam/organic_10] round 3: kappa=0.288  path_len=5.42  n_obs=256
+    [rbf/linadam/organic_10] round 4: kappa=0.050  path_len=5.42  n_obs=320
+  [rbf/linadam] organic_10 v1: it_rel10(sel) per round = [396, 428, 448, 412, 434]  E_truth = 6.196  (4s)
+    [ak/linadam/organic_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_10] round 1: kappa=0.762  path_len=4.79  n_obs=128
+    [ak/linadam/organic_10] round 2: kappa=0.525  path_len=5.46  n_obs=192
+    [ak/linadam/organic_10] round 3: kappa=0.288  path_len=4.66  n_obs=256
+    [ak/linadam/organic_10] round 4: kappa=0.050  path_len=4.54  n_obs=320
+  [ak/linadam] organic_10 v1: it_rel10(sel) per round = [396, 432, 380, 431, 444]  E_truth = 5.408  (8s)
+    [rbf/linadam/organic_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_20] round 1: kappa=0.762  path_len=5.15  n_obs=128
+    [rbf/linadam/organic_20] round 2: kappa=0.525  path_len=5.45  n_obs=192
+    [rbf/linadam/organic_20] round 3: kappa=0.288  path_len=5.10  n_obs=256
+    [rbf/linadam/organic_20] round 4: kappa=0.050  path_len=4.42  n_obs=320
+  [rbf/linadam] organic_20 v1: it_rel10(sel) per round = [396, 310, 240, 422, 435]  E_truth = 6.569  (4s)
+    [ak/linadam/organic_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_20] round 1: kappa=0.762  path_len=5.26  n_obs=128
+    [ak/linadam/organic_20] round 2: kappa=0.525  path_len=4.76  n_obs=192
+    [ak/linadam/organic_20] round 3: kappa=0.288  path_len=4.55  n_obs=256
+    [ak/linadam/organic_20] round 4: kappa=0.050  path_len=4.69  n_obs=320
+  [ak/linadam] organic_20 v1: it_rel10(sel) per round = [396, 413, 395, 371, 288]  E_truth = 3.052  (8s)
+    [rbf/linadam/organic_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_30] round 1: kappa=0.762  path_len=5.50  n_obs=128
+    [rbf/linadam/organic_30] round 2: kappa=0.525  path_len=4.89  n_obs=192
+    [rbf/linadam/organic_30] round 3: kappa=0.288  path_len=5.72  n_obs=256
+    [rbf/linadam/organic_30] round 4: kappa=0.050  path_len=4.57  n_obs=320
+  [rbf/linadam] organic_30 v1: it_rel10(sel) per round = [396, 448, 416, 440, 440]  E_truth = 27.845  (4s)
+    [ak/linadam/organic_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_30] round 1: kappa=0.762  path_len=4.67  n_obs=128
+    [ak/linadam/organic_30] round 2: kappa=0.525  path_len=4.88  n_obs=192
+    [ak/linadam/organic_30] round 3: kappa=0.288  path_len=4.26  n_obs=256
+    [ak/linadam/organic_30] round 4: kappa=0.050  path_len=3.58  n_obs=320
+  [ak/linadam] organic_30 v1: it_rel10(sel) per round = [396, 311, 435, 413, 419]  E_truth = 18.915  (8s)
+    [rbf/linadam/cjk_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/cjk_0] round 1: kappa=0.762  path_len=5.84  n_obs=128
+    [rbf/linadam/cjk_0] round 2: kappa=0.525  path_len=5.81  n_obs=192
+    [rbf/linadam/cjk_0] round 3: kappa=0.288  path_len=5.93  n_obs=256
+    [rbf/linadam/cjk_0] round 4: kappa=0.050  path_len=5.25  n_obs=320
+  [rbf/linadam] cjk_0 v1: it_rel10(sel) per round = [396, 431, 424, 429, 424]  E_truth = 3.872  (4s)
+    [ak/linadam/cjk_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/cjk_0] round 1: kappa=0.762  path_len=5.83  n_obs=128
+    [ak/linadam/cjk_0] round 2: kappa=0.525  path_len=5.68  n_obs=192
+    [ak/linadam/cjk_0] round 3: kappa=0.288  path_len=5.61  n_obs=256
+    [ak/linadam/cjk_0] round 4: kappa=0.050  path_len=4.72  n_obs=320
+  [ak/linadam] cjk_0 v1: it_rel10(sel) per round = [396, 401, 398, 444, 410]  E_truth = 2.344  (8s)
+    [rbf/linadam/cjk_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/cjk_10] round 1: kappa=0.762  path_len=5.90  n_obs=128
+    [rbf/linadam/cjk_10] round 2: kappa=0.525  path_len=5.99  n_obs=192
+    [rbf/linadam/cjk_10] round 3: kappa=0.288  path_len=5.72  n_obs=256
+    [rbf/linadam/cjk_10] round 4: kappa=0.050  path_len=5.38  n_obs=320
+  [rbf/linadam] cjk_10 v1: it_rel10(sel) per round = [396, 419, 270, 427, 401]  E_truth = 5.401  (4s)
+    [ak/linadam/cjk_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/cjk_10] round 1: kappa=0.762  path_len=5.43  n_obs=128
+    [ak/linadam/cjk_10] round 2: kappa=0.525  path_len=4.52  n_obs=192
+    [ak/linadam/cjk_10] round 3: kappa=0.288  path_len=5.22  n_obs=256
+    [ak/linadam/cjk_10] round 4: kappa=0.050  path_len=5.11  n_obs=320
+  [ak/linadam] cjk_10 v1: it_rel10(sel) per round = [396, 423, 449, 429, 437]  E_truth = 3.990  (8s)
+    [rbf/linadam/cjk_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/cjk_20] round 1: kappa=0.762  path_len=5.68  n_obs=128
+    [rbf/linadam/cjk_20] round 2: kappa=0.525  path_len=5.91  n_obs=192
+    [rbf/linadam/cjk_20] round 3: kappa=0.288  path_len=5.55  n_obs=256
+    [rbf/linadam/cjk_20] round 4: kappa=0.050  path_len=5.03  n_obs=320
+  [rbf/linadam] cjk_20 v1: it_rel10(sel) per round = [396, 410, 449, 436, 438]  E_truth = 9.129  (4s)
+    [ak/linadam/cjk_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/cjk_20] round 1: kappa=0.762  path_len=5.88  n_obs=128
+    [ak/linadam/cjk_20] round 2: kappa=0.525  path_len=5.53  n_obs=192
+    [ak/linadam/cjk_20] round 3: kappa=0.288  path_len=5.40  n_obs=256
+    [ak/linadam/cjk_20] round 4: kappa=0.050  path_len=4.82  n_obs=320
+  [ak/linadam] cjk_20 v1: it_rel10(sel) per round = [396, 411, 449, 448, 427]  E_truth = 6.732  (8s)
+    [rbf/linadam/A] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/A] round 1: kappa=0.762  path_len=5.83  n_obs=128
+    [rbf/linadam/A] round 2: kappa=0.525  path_len=5.39  n_obs=192
+    [rbf/linadam/A] round 3: kappa=0.288  path_len=5.34  n_obs=256
+    [rbf/linadam/A] round 4: kappa=0.050  path_len=4.60  n_obs=320
+  [rbf/linadam] A v2: it_rel10(sel) per round = [396, 451, 441, 422, 420]  E_truth = 10.285  (4s)
+    [ak/linadam/A] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/A] round 1: kappa=0.762  path_len=5.01  n_obs=128
+    [ak/linadam/A] round 2: kappa=0.525  path_len=5.06  n_obs=192
+    [ak/linadam/A] round 3: kappa=0.288  path_len=4.84  n_obs=256
+    [ak/linadam/A] round 4: kappa=0.050  path_len=4.32  n_obs=320
+  [ak/linadam] A v2: it_rel10(sel) per round = [396, 431, 250, 428, 366]  E_truth = 7.615  (8s)
+    [rbf/linadam/greek_upper_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/greek_upper_0] round 1: kappa=0.762  path_len=5.55  n_obs=128
+    [rbf/linadam/greek_upper_0] round 2: kappa=0.525  path_len=5.71  n_obs=192
+    [rbf/linadam/greek_upper_0] round 3: kappa=0.288  path_len=5.10  n_obs=256
+    [rbf/linadam/greek_upper_0] round 4: kappa=0.050  path_len=4.57  n_obs=320
+  [rbf/linadam] greek_upper_0 v2: it_rel10(sel) per round = [396, 444, 334, 414, 324]  E_truth = 9.737  (4s)
+    [ak/linadam/greek_upper_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/greek_upper_0] round 1: kappa=0.762  path_len=5.34  n_obs=128
+    [ak/linadam/greek_upper_0] round 2: kappa=0.525  path_len=5.17  n_obs=192
+    [ak/linadam/greek_upper_0] round 3: kappa=0.288  path_len=4.27  n_obs=256
+    [ak/linadam/greek_upper_0] round 4: kappa=0.050  path_len=4.35  n_obs=320
+  [ak/linadam] greek_upper_0 v2: it_rel10(sel) per round = [396, 435, 438, 424, 412]  E_truth = 6.775  (8s)
+    [rbf/linadam/korean_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/korean_5] round 1: kappa=0.762  path_len=5.46  n_obs=128
+    [rbf/linadam/korean_5] round 2: kappa=0.525  path_len=5.79  n_obs=192
+    [rbf/linadam/korean_5] round 3: kappa=0.288  path_len=5.68  n_obs=256
+    [rbf/linadam/korean_5] round 4: kappa=0.050  path_len=5.41  n_obs=320
+  [rbf/linadam] korean_5 v2: it_rel10(sel) per round = [396, 404, 447, 453, 446]  E_truth = 9.760  (4s)
+    [ak/linadam/korean_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/korean_5] round 1: kappa=0.762  path_len=5.31  n_obs=128
+    [ak/linadam/korean_5] round 2: kappa=0.525  path_len=5.31  n_obs=192
+    [ak/linadam/korean_5] round 3: kappa=0.288  path_len=4.88  n_obs=256
+    [ak/linadam/korean_5] round 4: kappa=0.050  path_len=5.01  n_obs=320
+  [ak/linadam] korean_5 v2: it_rel10(sel) per round = [396, 433, 438, 405, 450]  E_truth = 5.003  (8s)
+    [rbf/linadam/digit_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/digit_5] round 1: kappa=0.762  path_len=5.68  n_obs=128
+    [rbf/linadam/digit_5] round 2: kappa=0.525  path_len=5.58  n_obs=192
+    [rbf/linadam/digit_5] round 3: kappa=0.288  path_len=5.38  n_obs=256
+    [rbf/linadam/digit_5] round 4: kappa=0.050  path_len=5.23  n_obs=320
+  [rbf/linadam] digit_5 v2: it_rel10(sel) per round = [396, 404, 369, 407, 436]  E_truth = 10.180  (4s)
+    [ak/linadam/digit_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/digit_5] round 1: kappa=0.762  path_len=5.12  n_obs=128
+    [ak/linadam/digit_5] round 2: kappa=0.525  path_len=5.45  n_obs=192
+    [ak/linadam/digit_5] round 3: kappa=0.288  path_len=5.41  n_obs=256
+    [ak/linadam/digit_5] round 4: kappa=0.050  path_len=4.84  n_obs=320
+  [ak/linadam] digit_5 v2: it_rel10(sel) per round = [396, 436, 389, 409, 439]  E_truth = 7.890  (8s)
+    [rbf/linadam/a_lc] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/a_lc] round 1: kappa=0.762  path_len=5.20  n_obs=128
+    [rbf/linadam/a_lc] round 2: kappa=0.525  path_len=5.73  n_obs=192
+    [rbf/linadam/a_lc] round 3: kappa=0.288  path_len=5.32  n_obs=256
+    [rbf/linadam/a_lc] round 4: kappa=0.050  path_len=4.87  n_obs=320
+  [rbf/linadam] a_lc v2: it_rel10(sel) per round = [396, 237, 448, 434, 432]  E_truth = 12.344  (4s)
+    [ak/linadam/a_lc] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/a_lc] round 1: kappa=0.762  path_len=5.22  n_obs=128
+    [ak/linadam/a_lc] round 2: kappa=0.525  path_len=5.02  n_obs=192
+    [ak/linadam/a_lc] round 3: kappa=0.288  path_len=5.07  n_obs=256
+    [ak/linadam/a_lc] round 4: kappa=0.050  path_len=4.26  n_obs=320
+  [ak/linadam] a_lc v2: it_rel10(sel) per round = [396, 252, 385, 412, 447]  E_truth = 8.506  (8s)
+    [rbf/linadam/rand_gmm_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_10] round 1: kappa=0.762  path_len=5.68  n_obs=128
+    [rbf/linadam/rand_gmm_10] round 2: kappa=0.525  path_len=5.99  n_obs=192
+    [rbf/linadam/rand_gmm_10] round 3: kappa=0.288  path_len=5.15  n_obs=256
+    [rbf/linadam/rand_gmm_10] round 4: kappa=0.050  path_len=5.34  n_obs=320
+  [rbf/linadam] rand_gmm_10 v2: it_rel10(sel) per round = [396, 409, 408, 447, 447]  E_truth = 3.218  (4s)
+    [ak/linadam/rand_gmm_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_10] round 1: kappa=0.762  path_len=5.30  n_obs=128
+    [ak/linadam/rand_gmm_10] round 2: kappa=0.525  path_len=6.17  n_obs=192
+    [ak/linadam/rand_gmm_10] round 3: kappa=0.288  path_len=5.28  n_obs=256
+    [ak/linadam/rand_gmm_10] round 4: kappa=0.050  path_len=5.05  n_obs=320
+  [ak/linadam] rand_gmm_10 v2: it_rel10(sel) per round = [396, 281, 442, 444, 460]  E_truth = 1.496  (8s)
+    [rbf/linadam/rand_gmm_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_20] round 1: kappa=0.762  path_len=5.64  n_obs=128
+    [rbf/linadam/rand_gmm_20] round 2: kappa=0.525  path_len=5.39  n_obs=192
+    [rbf/linadam/rand_gmm_20] round 3: kappa=0.288  path_len=5.28  n_obs=256
+    [rbf/linadam/rand_gmm_20] round 4: kappa=0.050  path_len=4.89  n_obs=320
+  [rbf/linadam] rand_gmm_20 v2: it_rel10(sel) per round = [396, 424, 454, 430, 423]  E_truth = 7.621  (4s)
+    [ak/linadam/rand_gmm_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_20] round 1: kappa=0.762  path_len=5.21  n_obs=128
+    [ak/linadam/rand_gmm_20] round 2: kappa=0.525  path_len=5.01  n_obs=192
+    [ak/linadam/rand_gmm_20] round 3: kappa=0.288  path_len=5.15  n_obs=256
+    [ak/linadam/rand_gmm_20] round 4: kappa=0.050  path_len=5.11  n_obs=320
+  [ak/linadam] rand_gmm_20 v2: it_rel10(sel) per round = [396, 412, 262, 404, 427]  E_truth = 4.521  (8s)
+    [rbf/linadam/rand_ana_poly_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_10] round 1: kappa=0.762  path_len=5.49  n_obs=128
+    [rbf/linadam/rand_ana_poly_10] round 2: kappa=0.525  path_len=5.71  n_obs=192
+    [rbf/linadam/rand_ana_poly_10] round 3: kappa=0.288  path_len=5.67  n_obs=256
+    [rbf/linadam/rand_ana_poly_10] round 4: kappa=0.050  path_len=4.91  n_obs=320
+  [rbf/linadam] rand_ana_poly_10 v2: it_rel10(sel) per round = [396, 284, 433, 422, 438]  E_truth = 28.448  (4s)
+    [ak/linadam/rand_ana_poly_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_10] round 1: kappa=0.762  path_len=4.47  n_obs=128
+    [ak/linadam/rand_ana_poly_10] round 2: kappa=0.525  path_len=5.38  n_obs=192
+    [ak/linadam/rand_ana_poly_10] round 3: kappa=0.288  path_len=4.30  n_obs=256
+    [ak/linadam/rand_ana_poly_10] round 4: kappa=0.050  path_len=4.45  n_obs=320
+  [ak/linadam] rand_ana_poly_10 v2: it_rel10(sel) per round = [396, 409, 440, 423, 401]  E_truth = 14.143  (8s)
+    [rbf/linadam/rand_ana_poly_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_20] round 1: kappa=0.762  path_len=5.37  n_obs=128
+    [rbf/linadam/rand_ana_poly_20] round 2: kappa=0.525  path_len=6.14  n_obs=192
+    [rbf/linadam/rand_ana_poly_20] round 3: kappa=0.288  path_len=4.65  n_obs=256
+    [rbf/linadam/rand_ana_poly_20] round 4: kappa=0.050  path_len=5.28  n_obs=320
+  [rbf/linadam] rand_ana_poly_20 v2: it_rel10(sel) per round = [396, 435, 406, 419, 452]  E_truth = 14.979  (4s)
+    [ak/linadam/rand_ana_poly_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_20] round 1: kappa=0.762  path_len=5.14  n_obs=128
+    [ak/linadam/rand_ana_poly_20] round 2: kappa=0.525  path_len=5.21  n_obs=192
+    [ak/linadam/rand_ana_poly_20] round 3: kappa=0.288  path_len=4.56  n_obs=256
+    [ak/linadam/rand_ana_poly_20] round 4: kappa=0.050  path_len=4.50  n_obs=320
+  [ak/linadam] rand_ana_poly_20 v2: it_rel10(sel) per round = [396, 445, 409, 443, 438]  E_truth = 8.906  (8s)
+    [rbf/linadam/rand_ana_poly_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_30] round 1: kappa=0.762  path_len=5.82  n_obs=128
+    [rbf/linadam/rand_ana_poly_30] round 2: kappa=0.525  path_len=5.71  n_obs=192
+    [rbf/linadam/rand_ana_poly_30] round 3: kappa=0.288  path_len=5.46  n_obs=256
+    [rbf/linadam/rand_ana_poly_30] round 4: kappa=0.050  path_len=5.08  n_obs=320
+  [rbf/linadam] rand_ana_poly_30 v2: it_rel10(sel) per round = [396, 447, 430, 427, 445]  E_truth = 15.169  (4s)
+    [ak/linadam/rand_ana_poly_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_30] round 1: kappa=0.762  path_len=5.14  n_obs=128
+    [ak/linadam/rand_ana_poly_30] round 2: kappa=0.525  path_len=5.20  n_obs=192
+    [ak/linadam/rand_ana_poly_30] round 3: kappa=0.288  path_len=4.73  n_obs=256
+    [ak/linadam/rand_ana_poly_30] round 4: kappa=0.050  path_len=4.50  n_obs=320
+  [ak/linadam] rand_ana_poly_30 v2: it_rel10(sel) per round = [396, 417, 435, 404, 456]  E_truth = 7.868  (8s)
+    [rbf/linadam/rand_gmm_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_0] round 1: kappa=0.762  path_len=5.37  n_obs=128
+    [rbf/linadam/rand_gmm_complex_0] round 2: kappa=0.525  path_len=6.53  n_obs=192
+    [rbf/linadam/rand_gmm_complex_0] round 3: kappa=0.288  path_len=5.35  n_obs=256
+    [rbf/linadam/rand_gmm_complex_0] round 4: kappa=0.050  path_len=5.33  n_obs=320
+  [rbf/linadam] rand_gmm_complex_0 v2: it_rel10(sel) per round = [396, 443, 440, 445, 384]  E_truth = 4.306  (4s)
+    [ak/linadam/rand_gmm_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_0] round 1: kappa=0.762  path_len=5.19  n_obs=128
+    [ak/linadam/rand_gmm_complex_0] round 2: kappa=0.525  path_len=5.27  n_obs=192
+    [ak/linadam/rand_gmm_complex_0] round 3: kappa=0.288  path_len=5.59  n_obs=256
+    [ak/linadam/rand_gmm_complex_0] round 4: kappa=0.050  path_len=4.63  n_obs=320
+  [ak/linadam] rand_gmm_complex_0 v2: it_rel10(sel) per round = [396, 289, 414, 434, 353]  E_truth = 2.084  (8s)
+    [rbf/linadam/rand_gmm_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_10] round 1: kappa=0.762  path_len=5.64  n_obs=128
+    [rbf/linadam/rand_gmm_complex_10] round 2: kappa=0.525  path_len=5.28  n_obs=192
+    [rbf/linadam/rand_gmm_complex_10] round 3: kappa=0.288  path_len=5.67  n_obs=256
+    [rbf/linadam/rand_gmm_complex_10] round 4: kappa=0.050  path_len=5.37  n_obs=320
+  [rbf/linadam] rand_gmm_complex_10 v2: it_rel10(sel) per round = [396, 442, 449, 427, 379]  E_truth = 9.880  (4s)
+    [ak/linadam/rand_gmm_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_10] round 1: kappa=0.762  path_len=5.36  n_obs=128
+    [ak/linadam/rand_gmm_complex_10] round 2: kappa=0.525  path_len=5.00  n_obs=192
+    [ak/linadam/rand_gmm_complex_10] round 3: kappa=0.288  path_len=5.19  n_obs=256
+    [ak/linadam/rand_gmm_complex_10] round 4: kappa=0.050  path_len=4.96  n_obs=320
+  [ak/linadam] rand_gmm_complex_10 v2: it_rel10(sel) per round = [396, 429, 437, 444, 403]  E_truth = 5.635  (8s)
+    [rbf/linadam/rand_gmm_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_20] round 1: kappa=0.762  path_len=5.61  n_obs=128
+    [rbf/linadam/rand_gmm_complex_20] round 2: kappa=0.525  path_len=6.08  n_obs=192
+    [rbf/linadam/rand_gmm_complex_20] round 3: kappa=0.288  path_len=5.11  n_obs=256
+    [rbf/linadam/rand_gmm_complex_20] round 4: kappa=0.050  path_len=5.21  n_obs=320
+  [rbf/linadam] rand_gmm_complex_20 v2: it_rel10(sel) per round = [396, 261, 451, 438, 435]  E_truth = 2.720  (4s)
+    [ak/linadam/rand_gmm_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_20] round 1: kappa=0.762  path_len=5.52  n_obs=128
+    [ak/linadam/rand_gmm_complex_20] round 2: kappa=0.525  path_len=5.64  n_obs=192
+    [ak/linadam/rand_gmm_complex_20] round 3: kappa=0.288  path_len=5.52  n_obs=256
+    [ak/linadam/rand_gmm_complex_20] round 4: kappa=0.050  path_len=5.18  n_obs=320
+  [ak/linadam] rand_gmm_complex_20 v2: it_rel10(sel) per round = [396, 317, 437, 445, 428]  E_truth = 1.453  (8s)
+    [rbf/linadam/rand_gmm_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_30] round 1: kappa=0.762  path_len=5.83  n_obs=128
+    [rbf/linadam/rand_gmm_complex_30] round 2: kappa=0.525  path_len=5.34  n_obs=192
+    [rbf/linadam/rand_gmm_complex_30] round 3: kappa=0.288  path_len=5.49  n_obs=256
+    [rbf/linadam/rand_gmm_complex_30] round 4: kappa=0.050  path_len=5.16  n_obs=320
+  [rbf/linadam] rand_gmm_complex_30 v2: it_rel10(sel) per round = [396, 405, 358, 430, 439]  E_truth = 1.304  (4s)
+    [ak/linadam/rand_gmm_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_30] round 1: kappa=0.762  path_len=5.47  n_obs=128
+    [ak/linadam/rand_gmm_complex_30] round 2: kappa=0.525  path_len=5.82  n_obs=192
+    [ak/linadam/rand_gmm_complex_30] round 3: kappa=0.288  path_len=5.89  n_obs=256
+    [ak/linadam/rand_gmm_complex_30] round 4: kappa=0.050  path_len=5.30  n_obs=320
+  [ak/linadam] rand_gmm_complex_30 v2: it_rel10(sel) per round = [396, 434, 416, 412, 309]  E_truth = 0.841  (8s)
+    [rbf/linadam/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=5.19  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=5.34  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=4.74  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=4.91  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_0 v2: it_rel10(sel) per round = [396, 201, 271, 419, 393]  E_truth = 8.976  (4s)
+    [ak/linadam/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=5.46  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=4.81  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=4.80  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=4.04  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_0 v2: it_rel10(sel) per round = [396, 441, 403, 346, 314]  E_truth = 7.794  (8s)
+    [rbf/linadam/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=5.57  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=5.02  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=5.38  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=4.09  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_10 v2: it_rel10(sel) per round = [396, 280, 435, 436, 442]  E_truth = 3.010  (4s)
+    [ak/linadam/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=5.13  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=5.06  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=4.93  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=3.98  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_10 v2: it_rel10(sel) per round = [396, 266, 403, 397, 440]  E_truth = 2.785  (8s)
+    [rbf/linadam/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=5.28  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=5.35  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=5.19  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=4.85  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_20 v2: it_rel10(sel) per round = [396, 441, 429, 430, 455]  E_truth = 14.087  (4s)
+    [ak/linadam/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=5.26  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=4.96  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=4.73  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=4.07  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_20 v2: it_rel10(sel) per round = [396, 447, 439, 382, 419]  E_truth = 9.274  (8s)
+    [rbf/linadam/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=5.49  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=5.46  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=4.63  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=4.84  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_30 v2: it_rel10(sel) per round = [396, 296, 446, 399, 423]  E_truth = 13.574  (4s)
+    [ak/linadam/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=5.01  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=4.96  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=4.50  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=3.80  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_30 v2: it_rel10(sel) per round = [396, 420, 386, 443, 447]  E_truth = 10.138  (8s)
+    [rbf/linadam/organic_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_0] round 1: kappa=0.762  path_len=5.38  n_obs=128
+    [rbf/linadam/organic_0] round 2: kappa=0.525  path_len=5.84  n_obs=192
+    [rbf/linadam/organic_0] round 3: kappa=0.288  path_len=6.09  n_obs=256
+    [rbf/linadam/organic_0] round 4: kappa=0.050  path_len=5.41  n_obs=320
+  [rbf/linadam] organic_0 v2: it_rel10(sel) per round = [396, 439, 410, 451, 451]  E_truth = 2.213  (4s)
+    [ak/linadam/organic_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_0] round 1: kappa=0.762  path_len=5.13  n_obs=128
+    [ak/linadam/organic_0] round 2: kappa=0.525  path_len=5.62  n_obs=192
+    [ak/linadam/organic_0] round 3: kappa=0.288  path_len=5.05  n_obs=256
+    [ak/linadam/organic_0] round 4: kappa=0.050  path_len=5.28  n_obs=320
+  [ak/linadam] organic_0 v2: it_rel10(sel) per round = [396, 415, 451, 421, 453]  E_truth = 1.310  (8s)
+    [rbf/linadam/organic_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_10] round 1: kappa=0.762  path_len=5.13  n_obs=128
+    [rbf/linadam/organic_10] round 2: kappa=0.525  path_len=5.55  n_obs=192
+    [rbf/linadam/organic_10] round 3: kappa=0.288  path_len=4.64  n_obs=256
+    [rbf/linadam/organic_10] round 4: kappa=0.050  path_len=5.33  n_obs=320
+  [rbf/linadam] organic_10 v2: it_rel10(sel) per round = [396, 444, 371, 383, 453]  E_truth = 5.987  (4s)
+    [ak/linadam/organic_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_10] round 1: kappa=0.762  path_len=4.81  n_obs=128
+    [ak/linadam/organic_10] round 2: kappa=0.525  path_len=5.51  n_obs=192
+    [ak/linadam/organic_10] round 3: kappa=0.288  path_len=5.02  n_obs=256
+    [ak/linadam/organic_10] round 4: kappa=0.050  path_len=4.92  n_obs=320
+  [ak/linadam] organic_10 v2: it_rel10(sel) per round = [396, 431, 416, 426, 456]  E_truth = 5.523  (8s)
+    [rbf/linadam/organic_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_20] round 1: kappa=0.762  path_len=5.16  n_obs=128
+    [rbf/linadam/organic_20] round 2: kappa=0.525  path_len=5.74  n_obs=192
+    [rbf/linadam/organic_20] round 3: kappa=0.288  path_len=4.94  n_obs=256
+    [rbf/linadam/organic_20] round 4: kappa=0.050  path_len=4.73  n_obs=320
+  [rbf/linadam] organic_20 v2: it_rel10(sel) per round = [396, 280, 436, 427, 427]  E_truth = 7.633  (4s)
+    [ak/linadam/organic_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_20] round 1: kappa=0.762  path_len=5.25  n_obs=128
+    [ak/linadam/organic_20] round 2: kappa=0.525  path_len=4.36  n_obs=192
+    [ak/linadam/organic_20] round 3: kappa=0.288  path_len=4.65  n_obs=256
+    [ak/linadam/organic_20] round 4: kappa=0.050  path_len=4.54  n_obs=320
+  [ak/linadam] organic_20 v2: it_rel10(sel) per round = [396, 427, 418, 435, 447]  E_truth = 4.362  (8s)
+    [rbf/linadam/organic_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_30] round 1: kappa=0.762  path_len=5.43  n_obs=128
+    [rbf/linadam/organic_30] round 2: kappa=0.525  path_len=5.72  n_obs=192
+    [rbf/linadam/organic_30] round 3: kappa=0.288  path_len=4.70  n_obs=256
+    [rbf/linadam/organic_30] round 4: kappa=0.050  path_len=4.59  n_obs=320
+  [rbf/linadam] organic_30 v2: it_rel10(sel) per round = [396, 449, 430, 404, 369]  E_truth = 28.328  (4s)
+    [ak/linadam/organic_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_30] round 1: kappa=0.762  path_len=5.35  n_obs=128
+    [ak/linadam/organic_30] round 2: kappa=0.525  path_len=4.81  n_obs=192
+    [ak/linadam/organic_30] round 3: kappa=0.288  path_len=3.89  n_obs=256
+    [ak/linadam/organic_30] round 4: kappa=0.050  path_len=3.99  n_obs=320
+  [ak/linadam] organic_30 v2: it_rel10(sel) per round = [396, 436, 423, 410, 437]  E_truth = 19.416  (8s)
+    [rbf/linadam/cjk_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/cjk_0] round 1: kappa=0.762  path_len=5.94  n_obs=128
+    [rbf/linadam/cjk_0] round 2: kappa=0.525  path_len=5.30  n_obs=192
+    [rbf/linadam/cjk_0] round 3: kappa=0.288  path_len=5.63  n_obs=256
+    [rbf/linadam/cjk_0] round 4: kappa=0.050  path_len=5.43  n_obs=320
+  [rbf/linadam] cjk_0 v2: it_rel10(sel) per round = [396, 449, 421, 430, 440]  E_truth = 4.165  (4s)
+    [ak/linadam/cjk_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/cjk_0] round 1: kappa=0.762  path_len=5.54  n_obs=128
+    [ak/linadam/cjk_0] round 2: kappa=0.525  path_len=5.72  n_obs=192
+    [ak/linadam/cjk_0] round 3: kappa=0.288  path_len=5.56  n_obs=256
+    [ak/linadam/cjk_0] round 4: kappa=0.050  path_len=4.66  n_obs=320
+  [ak/linadam] cjk_0 v2: it_rel10(sel) per round = [396, 440, 437, 460, 439]  E_truth = 3.204  (8s)
+    [rbf/linadam/cjk_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/cjk_10] round 1: kappa=0.762  path_len=5.87  n_obs=128
+    [rbf/linadam/cjk_10] round 2: kappa=0.525  path_len=5.92  n_obs=192
+    [rbf/linadam/cjk_10] round 3: kappa=0.288  path_len=5.34  n_obs=256
+    [rbf/linadam/cjk_10] round 4: kappa=0.050  path_len=5.55  n_obs=320
+  [rbf/linadam] cjk_10 v2: it_rel10(sel) per round = [396, 433, 414, 442, 418]  E_truth = 4.967  (4s)
+    [ak/linadam/cjk_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/cjk_10] round 1: kappa=0.762  path_len=5.58  n_obs=128
+    [ak/linadam/cjk_10] round 2: kappa=0.525  path_len=5.76  n_obs=192
+    [ak/linadam/cjk_10] round 3: kappa=0.288  path_len=5.29  n_obs=256
+    [ak/linadam/cjk_10] round 4: kappa=0.050  path_len=4.81  n_obs=320
+  [ak/linadam] cjk_10 v2: it_rel10(sel) per round = [396, 438, 433, 407, 466]  E_truth = 4.608  (8s)
+    [rbf/linadam/cjk_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/cjk_20] round 1: kappa=0.762  path_len=5.66  n_obs=128
+    [rbf/linadam/cjk_20] round 2: kappa=0.525  path_len=6.13  n_obs=192
+    [rbf/linadam/cjk_20] round 3: kappa=0.288  path_len=5.53  n_obs=256
+    [rbf/linadam/cjk_20] round 4: kappa=0.050  path_len=5.17  n_obs=320
+  [rbf/linadam] cjk_20 v2: it_rel10(sel) per round = [396, 433, 446, 432, 435]  E_truth = 7.409  (4s)
+    [ak/linadam/cjk_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/cjk_20] round 1: kappa=0.762  path_len=5.74  n_obs=128
+    [ak/linadam/cjk_20] round 2: kappa=0.525  path_len=5.83  n_obs=192
+    [ak/linadam/cjk_20] round 3: kappa=0.288  path_len=5.80  n_obs=256
+    [ak/linadam/cjk_20] round 4: kappa=0.050  path_len=5.04  n_obs=320
+  [ak/linadam] cjk_20 v2: it_rel10(sel) per round = [396, 395, 446, 442, 449]  E_truth = 6.820  (8s)
+    [rbf/linadam/A] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/A] round 1: kappa=0.762  path_len=5.48  n_obs=128
+    [rbf/linadam/A] round 2: kappa=0.525  path_len=5.55  n_obs=192
+    [rbf/linadam/A] round 3: kappa=0.288  path_len=5.37  n_obs=256
+    [rbf/linadam/A] round 4: kappa=0.050  path_len=4.95  n_obs=320
+  [rbf/linadam] A v3: it_rel10(sel) per round = [396, 448, 435, 430, 433]  E_truth = 10.051  (4s)
+    [ak/linadam/A] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/A] round 1: kappa=0.762  path_len=4.91  n_obs=128
+    [ak/linadam/A] round 2: kappa=0.525  path_len=5.06  n_obs=192
+    [ak/linadam/A] round 3: kappa=0.288  path_len=4.49  n_obs=256
+    [ak/linadam/A] round 4: kappa=0.050  path_len=4.62  n_obs=320
+  [ak/linadam] A v3: it_rel10(sel) per round = [396, 448, 390, 348, 444]  E_truth = 8.158  (8s)
+    [rbf/linadam/greek_upper_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/greek_upper_0] round 1: kappa=0.762  path_len=5.40  n_obs=128
+    [rbf/linadam/greek_upper_0] round 2: kappa=0.525  path_len=5.27  n_obs=192
+    [rbf/linadam/greek_upper_0] round 3: kappa=0.288  path_len=4.90  n_obs=256
+    [rbf/linadam/greek_upper_0] round 4: kappa=0.050  path_len=4.87  n_obs=320
+  [rbf/linadam] greek_upper_0 v3: it_rel10(sel) per round = [396, 452, 389, 373, 377]  E_truth = 11.976  (4s)
+    [ak/linadam/greek_upper_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/greek_upper_0] round 1: kappa=0.762  path_len=4.96  n_obs=128
+    [ak/linadam/greek_upper_0] round 2: kappa=0.525  path_len=4.82  n_obs=192
+    [ak/linadam/greek_upper_0] round 3: kappa=0.288  path_len=5.09  n_obs=256
+    [ak/linadam/greek_upper_0] round 4: kappa=0.050  path_len=4.45  n_obs=320
+  [ak/linadam] greek_upper_0 v3: it_rel10(sel) per round = [396, 448, 416, 423, 391]  E_truth = 8.439  (8s)
+    [rbf/linadam/korean_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/korean_5] round 1: kappa=0.762  path_len=5.40  n_obs=128
+    [rbf/linadam/korean_5] round 2: kappa=0.525  path_len=6.65  n_obs=192
+    [rbf/linadam/korean_5] round 3: kappa=0.288  path_len=5.38  n_obs=256
+    [rbf/linadam/korean_5] round 4: kappa=0.050  path_len=5.66  n_obs=320
+  [rbf/linadam] korean_5 v3: it_rel10(sel) per round = [396, 292, 433, 421, 396]  E_truth = 9.391  (4s)
+    [ak/linadam/korean_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/korean_5] round 1: kappa=0.762  path_len=5.04  n_obs=128
+    [ak/linadam/korean_5] round 2: kappa=0.525  path_len=5.37  n_obs=192
+    [ak/linadam/korean_5] round 3: kappa=0.288  path_len=4.69  n_obs=256
+    [ak/linadam/korean_5] round 4: kappa=0.050  path_len=4.84  n_obs=320
+  [ak/linadam] korean_5 v3: it_rel10(sel) per round = [396, 439, 407, 418, 415]  E_truth = 6.837  (8s)
+    [rbf/linadam/digit_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/digit_5] round 1: kappa=0.762  path_len=5.57  n_obs=128
+    [rbf/linadam/digit_5] round 2: kappa=0.525  path_len=5.51  n_obs=192
+    [rbf/linadam/digit_5] round 3: kappa=0.288  path_len=5.65  n_obs=256
+    [rbf/linadam/digit_5] round 4: kappa=0.050  path_len=5.16  n_obs=320
+  [rbf/linadam] digit_5 v3: it_rel10(sel) per round = [396, 402, 253, 444, 433]  E_truth = 10.833  (4s)
+    [ak/linadam/digit_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/digit_5] round 1: kappa=0.762  path_len=5.09  n_obs=128
+    [ak/linadam/digit_5] round 2: kappa=0.525  path_len=5.16  n_obs=192
+    [ak/linadam/digit_5] round 3: kappa=0.288  path_len=5.21  n_obs=256
+    [ak/linadam/digit_5] round 4: kappa=0.050  path_len=4.60  n_obs=320
+  [ak/linadam] digit_5 v3: it_rel10(sel) per round = [396, 446, 407, 459, 457]  E_truth = 6.947  (8s)
+    [rbf/linadam/a_lc] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/a_lc] round 1: kappa=0.762  path_len=5.65  n_obs=128
+    [rbf/linadam/a_lc] round 2: kappa=0.525  path_len=5.30  n_obs=192
+    [rbf/linadam/a_lc] round 3: kappa=0.288  path_len=5.48  n_obs=256
+    [rbf/linadam/a_lc] round 4: kappa=0.050  path_len=4.26  n_obs=320
+  [rbf/linadam] a_lc v3: it_rel10(sel) per round = [396, 327, 442, 423, 427]  E_truth = 12.298  (4s)
+    [ak/linadam/a_lc] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/a_lc] round 1: kappa=0.762  path_len=5.40  n_obs=128
+    [ak/linadam/a_lc] round 2: kappa=0.525  path_len=5.04  n_obs=192
+    [ak/linadam/a_lc] round 3: kappa=0.288  path_len=4.45  n_obs=256
+    [ak/linadam/a_lc] round 4: kappa=0.050  path_len=4.38  n_obs=320
+  [ak/linadam] a_lc v3: it_rel10(sel) per round = [396, 266, 438, 411, 451]  E_truth = 10.573  (8s)
+    [rbf/linadam/rand_gmm_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_10] round 1: kappa=0.762  path_len=5.59  n_obs=128
+    [rbf/linadam/rand_gmm_10] round 2: kappa=0.525  path_len=6.02  n_obs=192
+    [rbf/linadam/rand_gmm_10] round 3: kappa=0.288  path_len=4.84  n_obs=256
+    [rbf/linadam/rand_gmm_10] round 4: kappa=0.050  path_len=5.78  n_obs=320
+  [rbf/linadam] rand_gmm_10 v3: it_rel10(sel) per round = [396, 454, 433, 443, 408]  E_truth = 2.509  (4s)
+    [ak/linadam/rand_gmm_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_10] round 1: kappa=0.762  path_len=5.41  n_obs=128
+    [ak/linadam/rand_gmm_10] round 2: kappa=0.525  path_len=5.12  n_obs=192
+    [ak/linadam/rand_gmm_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [ak/linadam/rand_gmm_10] round 4: kappa=0.050  path_len=5.19  n_obs=320
+  [ak/linadam] rand_gmm_10 v3: it_rel10(sel) per round = [396, 425, 426, 396, 440]  E_truth = 1.454  (8s)
+    [rbf/linadam/rand_gmm_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_20] round 1: kappa=0.762  path_len=5.62  n_obs=128
+    [rbf/linadam/rand_gmm_20] round 2: kappa=0.525  path_len=5.33  n_obs=192
+    [rbf/linadam/rand_gmm_20] round 3: kappa=0.288  path_len=5.56  n_obs=256
+    [rbf/linadam/rand_gmm_20] round 4: kappa=0.050  path_len=4.90  n_obs=320
+  [rbf/linadam] rand_gmm_20 v3: it_rel10(sel) per round = [396, 442, 456, 414, 408]  E_truth = 7.712  (4s)
+    [ak/linadam/rand_gmm_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_20] round 1: kappa=0.762  path_len=5.11  n_obs=128
+    [ak/linadam/rand_gmm_20] round 2: kappa=0.525  path_len=4.92  n_obs=192
+    [ak/linadam/rand_gmm_20] round 3: kappa=0.288  path_len=5.35  n_obs=256
+    [ak/linadam/rand_gmm_20] round 4: kappa=0.050  path_len=4.63  n_obs=320
+  [ak/linadam] rand_gmm_20 v3: it_rel10(sel) per round = [396, 413, 216, 415, 438]  E_truth = 5.622  (9s)
+    [rbf/linadam/rand_ana_poly_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_10] round 1: kappa=0.762  path_len=5.51  n_obs=128
+    [rbf/linadam/rand_ana_poly_10] round 2: kappa=0.525  path_len=5.92  n_obs=192
+    [rbf/linadam/rand_ana_poly_10] round 3: kappa=0.288  path_len=5.37  n_obs=256
+    [rbf/linadam/rand_ana_poly_10] round 4: kappa=0.050  path_len=4.27  n_obs=320
+  [rbf/linadam] rand_ana_poly_10 v3: it_rel10(sel) per round = [396, 448, 439, 449, 447]  E_truth = 29.966  (4s)
+    [ak/linadam/rand_ana_poly_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_10] round 1: kappa=0.762  path_len=4.52  n_obs=128
+    [ak/linadam/rand_ana_poly_10] round 2: kappa=0.525  path_len=4.92  n_obs=192
+    [ak/linadam/rand_ana_poly_10] round 3: kappa=0.288  path_len=4.35  n_obs=256
+    [ak/linadam/rand_ana_poly_10] round 4: kappa=0.050  path_len=4.11  n_obs=320
+  [ak/linadam] rand_ana_poly_10 v3: it_rel10(sel) per round = [396, 442, 451, 436, 444]  E_truth = 16.881  (8s)
+    [rbf/linadam/rand_ana_poly_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_20] round 1: kappa=0.762  path_len=5.26  n_obs=128
+    [rbf/linadam/rand_ana_poly_20] round 2: kappa=0.525  path_len=5.93  n_obs=192
+    [rbf/linadam/rand_ana_poly_20] round 3: kappa=0.288  path_len=4.94  n_obs=256
+    [rbf/linadam/rand_ana_poly_20] round 4: kappa=0.050  path_len=4.89  n_obs=320
+  [rbf/linadam] rand_ana_poly_20 v3: it_rel10(sel) per round = [396, 386, 427, 434, 410]  E_truth = 11.804  (4s)
+    [ak/linadam/rand_ana_poly_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_20] round 1: kappa=0.762  path_len=4.89  n_obs=128
+    [ak/linadam/rand_ana_poly_20] round 2: kappa=0.525  path_len=5.65  n_obs=192
+    [ak/linadam/rand_ana_poly_20] round 3: kappa=0.288  path_len=4.72  n_obs=256
+    [ak/linadam/rand_ana_poly_20] round 4: kappa=0.050  path_len=4.45  n_obs=320
+  [ak/linadam] rand_ana_poly_20 v3: it_rel10(sel) per round = [396, 442, 435, 423, 415]  E_truth = 9.199  (8s)
+    [rbf/linadam/rand_ana_poly_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_30] round 1: kappa=0.762  path_len=5.41  n_obs=128
+    [rbf/linadam/rand_ana_poly_30] round 2: kappa=0.525  path_len=5.99  n_obs=192
+    [rbf/linadam/rand_ana_poly_30] round 3: kappa=0.288  path_len=5.27  n_obs=256
+    [rbf/linadam/rand_ana_poly_30] round 4: kappa=0.050  path_len=4.95  n_obs=320
+  [rbf/linadam] rand_ana_poly_30 v3: it_rel10(sel) per round = [396, 442, 445, 420, 427]  E_truth = 12.406  (4s)
+    [ak/linadam/rand_ana_poly_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_30] round 1: kappa=0.762  path_len=5.21  n_obs=128
+    [ak/linadam/rand_ana_poly_30] round 2: kappa=0.525  path_len=5.74  n_obs=192
+    [ak/linadam/rand_ana_poly_30] round 3: kappa=0.288  path_len=4.77  n_obs=256
+    [ak/linadam/rand_ana_poly_30] round 4: kappa=0.050  path_len=4.45  n_obs=320
+  [ak/linadam] rand_ana_poly_30 v3: it_rel10(sel) per round = [396, 408, 434, 406, 457]  E_truth = 8.453  (8s)
+    [rbf/linadam/rand_gmm_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_0] round 1: kappa=0.762  path_len=6.05  n_obs=128
+    [rbf/linadam/rand_gmm_complex_0] round 2: kappa=0.525  path_len=5.16  n_obs=192
+    [rbf/linadam/rand_gmm_complex_0] round 3: kappa=0.288  path_len=5.22  n_obs=256
+    [rbf/linadam/rand_gmm_complex_0] round 4: kappa=0.050  path_len=5.64  n_obs=320
+  [rbf/linadam] rand_gmm_complex_0 v3: it_rel10(sel) per round = [396, 425, 432, 403, 438]  E_truth = 4.521  (4s)
+    [ak/linadam/rand_gmm_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_0] round 1: kappa=0.762  path_len=5.39  n_obs=128
+    [ak/linadam/rand_gmm_complex_0] round 2: kappa=0.525  path_len=4.88  n_obs=192
+    [ak/linadam/rand_gmm_complex_0] round 3: kappa=0.288  path_len=5.62  n_obs=256
+    [ak/linadam/rand_gmm_complex_0] round 4: kappa=0.050  path_len=5.10  n_obs=320
+  [ak/linadam] rand_gmm_complex_0 v3: it_rel10(sel) per round = [396, 434, 439, 418, 437]  E_truth = 3.311  (8s)
+    [rbf/linadam/rand_gmm_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_10] round 1: kappa=0.762  path_len=5.83  n_obs=128
+    [rbf/linadam/rand_gmm_complex_10] round 2: kappa=0.525  path_len=5.68  n_obs=192
+    [rbf/linadam/rand_gmm_complex_10] round 3: kappa=0.288  path_len=5.53  n_obs=256
+    [rbf/linadam/rand_gmm_complex_10] round 4: kappa=0.050  path_len=5.19  n_obs=320
+  [rbf/linadam] rand_gmm_complex_10 v3: it_rel10(sel) per round = [396, 435, 443, 418, 435]  E_truth = 11.097  (4s)
+    [ak/linadam/rand_gmm_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_10] round 1: kappa=0.762  path_len=5.61  n_obs=128
+    [ak/linadam/rand_gmm_complex_10] round 2: kappa=0.525  path_len=4.86  n_obs=192
+    [ak/linadam/rand_gmm_complex_10] round 3: kappa=0.288  path_len=5.64  n_obs=256
+    [ak/linadam/rand_gmm_complex_10] round 4: kappa=0.050  path_len=5.21  n_obs=320
+  [ak/linadam] rand_gmm_complex_10 v3: it_rel10(sel) per round = [396, 434, 416, 447, 398]  E_truth = 6.642  (8s)
+    [rbf/linadam/rand_gmm_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_20] round 1: kappa=0.762  path_len=5.75  n_obs=128
+    [rbf/linadam/rand_gmm_complex_20] round 2: kappa=0.525  path_len=5.85  n_obs=192
+    [rbf/linadam/rand_gmm_complex_20] round 3: kappa=0.288  path_len=5.19  n_obs=256
+    [rbf/linadam/rand_gmm_complex_20] round 4: kappa=0.050  path_len=5.86  n_obs=320
+  [rbf/linadam] rand_gmm_complex_20 v3: it_rel10(sel) per round = [396, 405, 438, 440, 413]  E_truth = 2.341  (4s)
+    [ak/linadam/rand_gmm_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_20] round 1: kappa=0.762  path_len=5.39  n_obs=128
+    [ak/linadam/rand_gmm_complex_20] round 2: kappa=0.525  path_len=5.79  n_obs=192
+    [ak/linadam/rand_gmm_complex_20] round 3: kappa=0.288  path_len=5.18  n_obs=256
+    [ak/linadam/rand_gmm_complex_20] round 4: kappa=0.050  path_len=5.89  n_obs=320
+  [ak/linadam] rand_gmm_complex_20 v3: it_rel10(sel) per round = [396, 424, 444, 411, 434]  E_truth = 1.133  (8s)
+    [rbf/linadam/rand_gmm_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_30] round 1: kappa=0.762  path_len=5.72  n_obs=128
+    [rbf/linadam/rand_gmm_complex_30] round 2: kappa=0.525  path_len=5.72  n_obs=192
+    [rbf/linadam/rand_gmm_complex_30] round 3: kappa=0.288  path_len=5.06  n_obs=256
+    [rbf/linadam/rand_gmm_complex_30] round 4: kappa=0.050  path_len=5.24  n_obs=320
+  [rbf/linadam] rand_gmm_complex_30 v3: it_rel10(sel) per round = [396, 382, 431, 411, 433]  E_truth = 1.216  (4s)
+    [ak/linadam/rand_gmm_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_30] round 1: kappa=0.762  path_len=5.50  n_obs=128
+    [ak/linadam/rand_gmm_complex_30] round 2: kappa=0.525  path_len=5.11  n_obs=192
+    [ak/linadam/rand_gmm_complex_30] round 3: kappa=0.288  path_len=5.95  n_obs=256
+    [ak/linadam/rand_gmm_complex_30] round 4: kappa=0.050  path_len=5.41  n_obs=320
+  [ak/linadam] rand_gmm_complex_30 v3: it_rel10(sel) per round = [396, 457, 431, 440, 442]  E_truth = 0.999  (8s)
+    [rbf/linadam/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=5.12  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=5.76  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=5.09  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=4.54  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_0 v3: it_rel10(sel) per round = [396, 327, 425, 433, 454]  E_truth = 9.823  (4s)
+    [ak/linadam/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=5.55  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=5.03  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=4.28  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=4.85  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_0 v3: it_rel10(sel) per round = [396, 442, 419, 447, 421]  E_truth = 7.800  (8s)
+    [rbf/linadam/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=5.32  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=5.75  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=4.60  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=4.53  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_10 v3: it_rel10(sel) per round = [396, 272, 440, 442, 430]  E_truth = 3.834  (4s)
+    [ak/linadam/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=5.13  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=4.81  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=4.77  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=4.36  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_10 v3: it_rel10(sel) per round = [396, 255, 428, 428, 424]  E_truth = 2.728  (8s)
+    [rbf/linadam/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=5.73  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=5.80  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=5.15  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=4.69  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_20 v3: it_rel10(sel) per round = [396, 442, 446, 426, 428]  E_truth = 15.211  (4s)
+    [ak/linadam/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=5.03  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=4.56  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=4.14  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_20 v3: it_rel10(sel) per round = [396, 424, 453, 430, 413]  E_truth = 9.118  (8s)
+    [rbf/linadam/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=5.50  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=5.33  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=4.62  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=4.88  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_30 v3: it_rel10(sel) per round = [396, 448, 400, 413, 401]  E_truth = 11.845  (4s)
+    [ak/linadam/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=4.84  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=5.59  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=3.89  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_30 v3: it_rel10(sel) per round = [396, 431, 419, 415, 452]  E_truth = 9.804  (8s)
+    [rbf/linadam/organic_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_0] round 1: kappa=0.762  path_len=5.26  n_obs=128
+    [rbf/linadam/organic_0] round 2: kappa=0.525  path_len=5.54  n_obs=192
+    [rbf/linadam/organic_0] round 3: kappa=0.288  path_len=5.06  n_obs=256
+    [rbf/linadam/organic_0] round 4: kappa=0.050  path_len=5.43  n_obs=320
+  [rbf/linadam] organic_0 v3: it_rel10(sel) per round = [396, 407, 410, 432, 175]  E_truth = 1.911  (4s)
+    [ak/linadam/organic_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_0] round 1: kappa=0.762  path_len=5.15  n_obs=128
+    [ak/linadam/organic_0] round 2: kappa=0.525  path_len=4.86  n_obs=192
+    [ak/linadam/organic_0] round 3: kappa=0.288  path_len=5.22  n_obs=256
+    [ak/linadam/organic_0] round 4: kappa=0.050  path_len=5.03  n_obs=320
+  [ak/linadam] organic_0 v3: it_rel10(sel) per round = [396, 449, 428, 416, 422]  E_truth = 1.312  (8s)
+    [rbf/linadam/organic_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_10] round 1: kappa=0.762  path_len=5.76  n_obs=128
+    [rbf/linadam/organic_10] round 2: kappa=0.525  path_len=6.23  n_obs=192
+    [rbf/linadam/organic_10] round 3: kappa=0.288  path_len=4.66  n_obs=256
+    [rbf/linadam/organic_10] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/linadam] organic_10 v3: it_rel10(sel) per round = [396, 446, 395, 432, 438]  E_truth = 6.729  (4s)
+    [ak/linadam/organic_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_10] round 1: kappa=0.762  path_len=4.84  n_obs=128
+    [ak/linadam/organic_10] round 2: kappa=0.525  path_len=5.16  n_obs=192
+    [ak/linadam/organic_10] round 3: kappa=0.288  path_len=4.28  n_obs=256
+    [ak/linadam/organic_10] round 4: kappa=0.050  path_len=4.93  n_obs=320
+  [ak/linadam] organic_10 v3: it_rel10(sel) per round = [396, 440, 383, 446, 436]  E_truth = 5.447  (8s)
+    [rbf/linadam/organic_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_20] round 1: kappa=0.762  path_len=5.15  n_obs=128
+    [rbf/linadam/organic_20] round 2: kappa=0.525  path_len=5.06  n_obs=192
+    [rbf/linadam/organic_20] round 3: kappa=0.288  path_len=4.52  n_obs=256
+    [rbf/linadam/organic_20] round 4: kappa=0.050  path_len=4.86  n_obs=320
+  [rbf/linadam] organic_20 v3: it_rel10(sel) per round = [396, 446, 442, 431, 449]  E_truth = 7.143  (4s)
+    [ak/linadam/organic_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_20] round 1: kappa=0.762  path_len=5.25  n_obs=128
+    [ak/linadam/organic_20] round 2: kappa=0.525  path_len=4.32  n_obs=192
+    [ak/linadam/organic_20] round 3: kappa=0.288  path_len=4.37  n_obs=256
+    [ak/linadam/organic_20] round 4: kappa=0.050  path_len=4.41  n_obs=320
+  [ak/linadam] organic_20 v3: it_rel10(sel) per round = [396, 390, 436, 404, 451]  E_truth = 4.400  (8s)
+    [rbf/linadam/organic_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_30] round 1: kappa=0.762  path_len=5.54  n_obs=128
+    [rbf/linadam/organic_30] round 2: kappa=0.525  path_len=4.81  n_obs=192
+    [rbf/linadam/organic_30] round 3: kappa=0.288  path_len=5.75  n_obs=256
+    [rbf/linadam/organic_30] round 4: kappa=0.050  path_len=4.40  n_obs=320
+  [rbf/linadam] organic_30 v3: it_rel10(sel) per round = [396, 456, 397, 451, 424]  E_truth = 26.217  (4s)
+    [ak/linadam/organic_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_30] round 1: kappa=0.762  path_len=4.62  n_obs=128
+    [ak/linadam/organic_30] round 2: kappa=0.525  path_len=4.90  n_obs=192
+    [ak/linadam/organic_30] round 3: kappa=0.288  path_len=3.92  n_obs=256
+    [ak/linadam/organic_30] round 4: kappa=0.050  path_len=3.42  n_obs=320
+  [ak/linadam] organic_30 v3: it_rel10(sel) per round = [396, 339, 439, 391, 405]  E_truth = 21.120  (8s)
+    [rbf/linadam/cjk_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/cjk_0] round 1: kappa=0.762  path_len=6.07  n_obs=128
+    [rbf/linadam/cjk_0] round 2: kappa=0.525  path_len=5.26  n_obs=192
+    [rbf/linadam/cjk_0] round 3: kappa=0.288  path_len=5.49  n_obs=256
+    [rbf/linadam/cjk_0] round 4: kappa=0.050  path_len=5.20  n_obs=320
+  [rbf/linadam] cjk_0 v3: it_rel10(sel) per round = [396, 424, 428, 421, 411]  E_truth = 4.013  (4s)
+    [ak/linadam/cjk_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/cjk_0] round 1: kappa=0.762  path_len=5.84  n_obs=128
+    [ak/linadam/cjk_0] round 2: kappa=0.525  path_len=5.83  n_obs=192
+    [ak/linadam/cjk_0] round 3: kappa=0.288  path_len=5.03  n_obs=256
+    [ak/linadam/cjk_0] round 4: kappa=0.050  path_len=4.38  n_obs=320
+  [ak/linadam] cjk_0 v3: it_rel10(sel) per round = [396, 466, 434, 429, 429]  E_truth = 1.721  (8s)
+    [rbf/linadam/cjk_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/cjk_10] round 1: kappa=0.762  path_len=5.96  n_obs=128
+    [rbf/linadam/cjk_10] round 2: kappa=0.525  path_len=5.85  n_obs=192
+    [rbf/linadam/cjk_10] round 3: kappa=0.288  path_len=5.68  n_obs=256
+    [rbf/linadam/cjk_10] round 4: kappa=0.050  path_len=5.43  n_obs=320
+  [rbf/linadam] cjk_10 v3: it_rel10(sel) per round = [396, 411, 413, 431, 426]  E_truth = 7.373  (4s)
+    [ak/linadam/cjk_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/cjk_10] round 1: kappa=0.762  path_len=5.92  n_obs=128
+    [ak/linadam/cjk_10] round 2: kappa=0.525  path_len=6.15  n_obs=192
+    [ak/linadam/cjk_10] round 3: kappa=0.288  path_len=5.53  n_obs=256
+    [ak/linadam/cjk_10] round 4: kappa=0.050  path_len=4.89  n_obs=320
+  [ak/linadam] cjk_10 v3: it_rel10(sel) per round = [396, 446, 461, 405, 437]  E_truth = 4.668  (8s)
+    [rbf/linadam/cjk_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/cjk_20] round 1: kappa=0.762  path_len=5.53  n_obs=128
+    [rbf/linadam/cjk_20] round 2: kappa=0.525  path_len=6.88  n_obs=192
+    [rbf/linadam/cjk_20] round 3: kappa=0.288  path_len=5.91  n_obs=256
+    [rbf/linadam/cjk_20] round 4: kappa=0.050  path_len=6.21  n_obs=320
+  [rbf/linadam] cjk_20 v3: it_rel10(sel) per round = [396, 427, 447, 447, 418]  E_truth = 8.691  (4s)
+    [ak/linadam/cjk_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/cjk_20] round 1: kappa=0.762  path_len=5.94  n_obs=128
+    [ak/linadam/cjk_20] round 2: kappa=0.525  path_len=6.76  n_obs=192
+    [ak/linadam/cjk_20] round 3: kappa=0.288  path_len=5.27  n_obs=256
+    [ak/linadam/cjk_20] round 4: kappa=0.050  path_len=5.00  n_obs=320
+  [ak/linadam] cjk_20 v3: it_rel10(sel) per round = [396, 400, 412, 435, 447]  E_truth = 5.344  (8s)
+    [rbf/linadam/A] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/A] round 1: kappa=0.762  path_len=5.58  n_obs=128
+    [rbf/linadam/A] round 2: kappa=0.525  path_len=5.56  n_obs=192
+    [rbf/linadam/A] round 3: kappa=0.288  path_len=5.08  n_obs=256
+    [rbf/linadam/A] round 4: kappa=0.050  path_len=4.95  n_obs=320
+  [rbf/linadam] A v4: it_rel10(sel) per round = [396, 453, 431, 454, 446]  E_truth = 11.076  (4s)
+    [ak/linadam/A] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/A] round 1: kappa=0.762  path_len=4.94  n_obs=128
+    [ak/linadam/A] round 2: kappa=0.525  path_len=5.37  n_obs=192
+    [ak/linadam/A] round 3: kappa=0.288  path_len=4.80  n_obs=256
+    [ak/linadam/A] round 4: kappa=0.050  path_len=4.31  n_obs=320
+  [ak/linadam] A v4: it_rel10(sel) per round = [396, 452, 412, 421, 455]  E_truth = 7.008  (8s)
+    [rbf/linadam/greek_upper_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/greek_upper_0] round 1: kappa=0.762  path_len=5.29  n_obs=128
+    [rbf/linadam/greek_upper_0] round 2: kappa=0.525  path_len=5.93  n_obs=192
+    [rbf/linadam/greek_upper_0] round 3: kappa=0.288  path_len=5.10  n_obs=256
+    [rbf/linadam/greek_upper_0] round 4: kappa=0.050  path_len=4.64  n_obs=320
+  [rbf/linadam] greek_upper_0 v4: it_rel10(sel) per round = [396, 448, 447, 407, 357]  E_truth = 11.015  (4s)
+    [ak/linadam/greek_upper_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/greek_upper_0] round 1: kappa=0.762  path_len=4.92  n_obs=128
+    [ak/linadam/greek_upper_0] round 2: kappa=0.525  path_len=5.10  n_obs=192
+    [ak/linadam/greek_upper_0] round 3: kappa=0.288  path_len=4.41  n_obs=256
+    [ak/linadam/greek_upper_0] round 4: kappa=0.050  path_len=4.12  n_obs=320
+  [ak/linadam] greek_upper_0 v4: it_rel10(sel) per round = [396, 449, 408, 414, 447]  E_truth = 7.526  (8s)
+    [rbf/linadam/korean_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/korean_5] round 1: kappa=0.762  path_len=5.74  n_obs=128
+    [rbf/linadam/korean_5] round 2: kappa=0.525  path_len=5.57  n_obs=192
+    [rbf/linadam/korean_5] round 3: kappa=0.288  path_len=5.67  n_obs=256
+    [rbf/linadam/korean_5] round 4: kappa=0.050  path_len=5.49  n_obs=320
+  [rbf/linadam] korean_5 v4: it_rel10(sel) per round = [396, 415, 402, 431, 451]  E_truth = 8.201  (4s)
+    [ak/linadam/korean_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/korean_5] round 1: kappa=0.762  path_len=4.90  n_obs=128
+    [ak/linadam/korean_5] round 2: kappa=0.525  path_len=5.41  n_obs=192
+    [ak/linadam/korean_5] round 3: kappa=0.288  path_len=5.03  n_obs=256
+    [ak/linadam/korean_5] round 4: kappa=0.050  path_len=4.61  n_obs=320
+  [ak/linadam] korean_5 v4: it_rel10(sel) per round = [396, 441, 428, 423, 439]  E_truth = 5.033  (8s)
+    [rbf/linadam/digit_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/digit_5] round 1: kappa=0.762  path_len=5.58  n_obs=128
+    [rbf/linadam/digit_5] round 2: kappa=0.525  path_len=5.58  n_obs=192
+    [rbf/linadam/digit_5] round 3: kappa=0.288  path_len=4.76  n_obs=256
+    [rbf/linadam/digit_5] round 4: kappa=0.050  path_len=4.93  n_obs=320
+  [rbf/linadam] digit_5 v4: it_rel10(sel) per round = [396, 423, 220, 419, 436]  E_truth = 10.255  (4s)
+    [ak/linadam/digit_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/digit_5] round 1: kappa=0.762  path_len=5.14  n_obs=128
+    [ak/linadam/digit_5] round 2: kappa=0.525  path_len=5.32  n_obs=192
+    [ak/linadam/digit_5] round 3: kappa=0.288  path_len=5.03  n_obs=256
+    [ak/linadam/digit_5] round 4: kappa=0.050  path_len=4.89  n_obs=320
+  [ak/linadam] digit_5 v4: it_rel10(sel) per round = [396, 428, 421, 440, 359]  E_truth = 8.548  (8s)
+    [rbf/linadam/a_lc] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/a_lc] round 1: kappa=0.762  path_len=5.23  n_obs=128
+    [rbf/linadam/a_lc] round 2: kappa=0.525  path_len=5.66  n_obs=192
+    [rbf/linadam/a_lc] round 3: kappa=0.288  path_len=5.46  n_obs=256
+    [rbf/linadam/a_lc] round 4: kappa=0.050  path_len=4.47  n_obs=320
+  [rbf/linadam] a_lc v4: it_rel10(sel) per round = [396, 265, 436, 388, 422]  E_truth = 11.223  (4s)
+    [ak/linadam/a_lc] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/a_lc] round 1: kappa=0.762  path_len=5.39  n_obs=128
+    [ak/linadam/a_lc] round 2: kappa=0.525  path_len=4.94  n_obs=192
+    [ak/linadam/a_lc] round 3: kappa=0.288  path_len=4.34  n_obs=256
+    [ak/linadam/a_lc] round 4: kappa=0.050  path_len=4.36  n_obs=320
+  [ak/linadam] a_lc v4: it_rel10(sel) per round = [396, 460, 428, 412, 376]  E_truth = 9.503  (8s)
+    [rbf/linadam/rand_gmm_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_10] round 1: kappa=0.762  path_len=5.69  n_obs=128
+    [rbf/linadam/rand_gmm_10] round 2: kappa=0.525  path_len=5.95  n_obs=192
+    [rbf/linadam/rand_gmm_10] round 3: kappa=0.288  path_len=5.43  n_obs=256
+    [rbf/linadam/rand_gmm_10] round 4: kappa=0.050  path_len=5.34  n_obs=320
+  [rbf/linadam] rand_gmm_10 v4: it_rel10(sel) per round = [396, 427, 434, 445, 449]  E_truth = 1.530  (4s)
+    [ak/linadam/rand_gmm_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_10] round 1: kappa=0.762  path_len=5.27  n_obs=128
+    [ak/linadam/rand_gmm_10] round 2: kappa=0.525  path_len=5.35  n_obs=192
+    [ak/linadam/rand_gmm_10] round 3: kappa=0.288  path_len=5.41  n_obs=256
+    [ak/linadam/rand_gmm_10] round 4: kappa=0.050  path_len=5.27  n_obs=320
+  [ak/linadam] rand_gmm_10 v4: it_rel10(sel) per round = [396, 457, 427, 437, 444]  E_truth = 1.208  (8s)
+    [rbf/linadam/rand_gmm_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_20] round 1: kappa=0.762  path_len=5.60  n_obs=128
+    [rbf/linadam/rand_gmm_20] round 2: kappa=0.525  path_len=5.71  n_obs=192
+    [rbf/linadam/rand_gmm_20] round 3: kappa=0.288  path_len=5.25  n_obs=256
+    [rbf/linadam/rand_gmm_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/linadam] rand_gmm_20 v4: it_rel10(sel) per round = [396, 440, 425, 420, 429]  E_truth = 7.720  (4s)
+    [ak/linadam/rand_gmm_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_20] round 1: kappa=0.762  path_len=5.21  n_obs=128
+    [ak/linadam/rand_gmm_20] round 2: kappa=0.525  path_len=4.78  n_obs=192
+    [ak/linadam/rand_gmm_20] round 3: kappa=0.288  path_len=4.85  n_obs=256
+    [ak/linadam/rand_gmm_20] round 4: kappa=0.050  path_len=4.96  n_obs=320
+  [ak/linadam] rand_gmm_20 v4: it_rel10(sel) per round = [396, 384, 219, 403, 219]  E_truth = 5.749  (8s)
+    [rbf/linadam/rand_ana_poly_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_10] round 1: kappa=0.762  path_len=5.44  n_obs=128
+    [rbf/linadam/rand_ana_poly_10] round 2: kappa=0.525  path_len=5.68  n_obs=192
+    [rbf/linadam/rand_ana_poly_10] round 3: kappa=0.288  path_len=5.51  n_obs=256
+    [rbf/linadam/rand_ana_poly_10] round 4: kappa=0.050  path_len=4.57  n_obs=320
+  [rbf/linadam] rand_ana_poly_10 v4: it_rel10(sel) per round = [396, 447, 446, 389, 433]  E_truth = 26.715  (4s)
+    [ak/linadam/rand_ana_poly_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_10] round 1: kappa=0.762  path_len=4.55  n_obs=128
+    [ak/linadam/rand_ana_poly_10] round 2: kappa=0.525  path_len=4.50  n_obs=192
+    [ak/linadam/rand_ana_poly_10] round 3: kappa=0.288  path_len=4.54  n_obs=256
+    [ak/linadam/rand_ana_poly_10] round 4: kappa=0.050  path_len=4.09  n_obs=320
+  [ak/linadam] rand_ana_poly_10 v4: it_rel10(sel) per round = [396, 447, 423, 436, 446]  E_truth = 14.866  (8s)
+    [rbf/linadam/rand_ana_poly_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_20] round 1: kappa=0.762  path_len=5.21  n_obs=128
+    [rbf/linadam/rand_ana_poly_20] round 2: kappa=0.525  path_len=5.33  n_obs=192
+    [rbf/linadam/rand_ana_poly_20] round 3: kappa=0.288  path_len=4.69  n_obs=256
+    [rbf/linadam/rand_ana_poly_20] round 4: kappa=0.050  path_len=4.85  n_obs=320
+  [rbf/linadam] rand_ana_poly_20 v4: it_rel10(sel) per round = [396, 451, 434, 439, 427]  E_truth = 13.897  (4s)
+    [ak/linadam/rand_ana_poly_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_20] round 1: kappa=0.762  path_len=5.02  n_obs=128
+    [ak/linadam/rand_ana_poly_20] round 2: kappa=0.525  path_len=4.83  n_obs=192
+    [ak/linadam/rand_ana_poly_20] round 3: kappa=0.288  path_len=4.48  n_obs=256
+    [ak/linadam/rand_ana_poly_20] round 4: kappa=0.050  path_len=4.14  n_obs=320
+  [ak/linadam] rand_ana_poly_20 v4: it_rel10(sel) per round = [396, 462, 454, 410, 439]  E_truth = 7.542  (8s)
+    [rbf/linadam/rand_ana_poly_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_30] round 1: kappa=0.762  path_len=5.79  n_obs=128
+    [rbf/linadam/rand_ana_poly_30] round 2: kappa=0.525  path_len=6.09  n_obs=192
+    [rbf/linadam/rand_ana_poly_30] round 3: kappa=0.288  path_len=5.42  n_obs=256
+    [rbf/linadam/rand_ana_poly_30] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/linadam] rand_ana_poly_30 v4: it_rel10(sel) per round = [396, 454, 425, 416, 447]  E_truth = 17.179  (4s)
+    [ak/linadam/rand_ana_poly_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_30] round 1: kappa=0.762  path_len=5.27  n_obs=128
+    [ak/linadam/rand_ana_poly_30] round 2: kappa=0.525  path_len=5.42  n_obs=192
+    [ak/linadam/rand_ana_poly_30] round 3: kappa=0.288  path_len=4.70  n_obs=256
+    [ak/linadam/rand_ana_poly_30] round 4: kappa=0.050  path_len=4.84  n_obs=320
+  [ak/linadam] rand_ana_poly_30 v4: it_rel10(sel) per round = [396, 411, 444, 437, 447]  E_truth = 9.893  (8s)
+    [rbf/linadam/rand_gmm_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_0] round 1: kappa=0.762  path_len=5.85  n_obs=128
+    [rbf/linadam/rand_gmm_complex_0] round 2: kappa=0.525  path_len=5.29  n_obs=192
+    [rbf/linadam/rand_gmm_complex_0] round 3: kappa=0.288  path_len=5.93  n_obs=256
+    [rbf/linadam/rand_gmm_complex_0] round 4: kappa=0.050  path_len=4.86  n_obs=320
+  [rbf/linadam] rand_gmm_complex_0 v4: it_rel10(sel) per round = [396, 447, 441, 408, 415]  E_truth = 4.009  (4s)
+    [ak/linadam/rand_gmm_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_0] round 1: kappa=0.762  path_len=5.52  n_obs=128
+    [ak/linadam/rand_gmm_complex_0] round 2: kappa=0.525  path_len=5.17  n_obs=192
+    [ak/linadam/rand_gmm_complex_0] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [ak/linadam/rand_gmm_complex_0] round 4: kappa=0.050  path_len=4.88  n_obs=320
+  [ak/linadam] rand_gmm_complex_0 v4: it_rel10(sel) per round = [396, 394, 425, 251, 432]  E_truth = 3.536  (8s)
+    [rbf/linadam/rand_gmm_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_10] round 1: kappa=0.762  path_len=5.68  n_obs=128
+    [rbf/linadam/rand_gmm_complex_10] round 2: kappa=0.525  path_len=5.54  n_obs=192
+    [rbf/linadam/rand_gmm_complex_10] round 3: kappa=0.288  path_len=5.75  n_obs=256
+    [rbf/linadam/rand_gmm_complex_10] round 4: kappa=0.050  path_len=5.32  n_obs=320
+  [rbf/linadam] rand_gmm_complex_10 v4: it_rel10(sel) per round = [396, 430, 437, 436, 428]  E_truth = 10.256  (4s)
+    [ak/linadam/rand_gmm_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_10] round 1: kappa=0.762  path_len=5.64  n_obs=128
+    [ak/linadam/rand_gmm_complex_10] round 2: kappa=0.525  path_len=5.33  n_obs=192
+    [ak/linadam/rand_gmm_complex_10] round 3: kappa=0.288  path_len=5.44  n_obs=256
+    [ak/linadam/rand_gmm_complex_10] round 4: kappa=0.050  path_len=5.20  n_obs=320
+  [ak/linadam] rand_gmm_complex_10 v4: it_rel10(sel) per round = [396, 431, 443, 435, 448]  E_truth = 5.666  (8s)
+    [rbf/linadam/rand_gmm_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_20] round 1: kappa=0.762  path_len=5.74  n_obs=128
+    [rbf/linadam/rand_gmm_complex_20] round 2: kappa=0.525  path_len=6.02  n_obs=192
+    [rbf/linadam/rand_gmm_complex_20] round 3: kappa=0.288  path_len=5.13  n_obs=256
+    [rbf/linadam/rand_gmm_complex_20] round 4: kappa=0.050  path_len=5.35  n_obs=320
+  [rbf/linadam] rand_gmm_complex_20 v4: it_rel10(sel) per round = [396, 429, 412, 420, 428]  E_truth = 1.679  (4s)
+    [ak/linadam/rand_gmm_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_20] round 1: kappa=0.762  path_len=5.55  n_obs=128
+    [ak/linadam/rand_gmm_complex_20] round 2: kappa=0.525  path_len=5.98  n_obs=192
+    [ak/linadam/rand_gmm_complex_20] round 3: kappa=0.288  path_len=5.01  n_obs=256
+    [ak/linadam/rand_gmm_complex_20] round 4: kappa=0.050  path_len=5.50  n_obs=320
+  [ak/linadam] rand_gmm_complex_20 v4: it_rel10(sel) per round = [396, 429, 445, 445, 416]  E_truth = 1.638  (8s)
+    [rbf/linadam/rand_gmm_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_30] round 1: kappa=0.762  path_len=5.62  n_obs=128
+    [rbf/linadam/rand_gmm_complex_30] round 2: kappa=0.525  path_len=5.54  n_obs=192
+    [rbf/linadam/rand_gmm_complex_30] round 3: kappa=0.288  path_len=5.30  n_obs=256
+    [rbf/linadam/rand_gmm_complex_30] round 4: kappa=0.050  path_len=5.42  n_obs=320
+  [rbf/linadam] rand_gmm_complex_30 v4: it_rel10(sel) per round = [396, 361, 437, 422, 456]  E_truth = 1.644  (4s)
+    [ak/linadam/rand_gmm_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_30] round 1: kappa=0.762  path_len=5.37  n_obs=128
+    [ak/linadam/rand_gmm_complex_30] round 2: kappa=0.525  path_len=5.99  n_obs=192
+    [ak/linadam/rand_gmm_complex_30] round 3: kappa=0.288  path_len=5.79  n_obs=256
+    [ak/linadam/rand_gmm_complex_30] round 4: kappa=0.050  path_len=5.56  n_obs=320
+  [ak/linadam] rand_gmm_complex_30 v4: it_rel10(sel) per round = [396, 440, 432, 432, 420]  E_truth = 0.761  (8s)
+    [rbf/linadam/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=5.15  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=5.27  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=4.96  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=4.56  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_0 v4: it_rel10(sel) per round = [396, 447, 409, 392, 426]  E_truth = 9.925  (4s)
+    [ak/linadam/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=5.39  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=5.21  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=4.30  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=4.28  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_0 v4: it_rel10(sel) per round = [396, 202, 430, 441, 429]  E_truth = 8.011  (8s)
+    [rbf/linadam/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=5.39  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=5.31  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=5.15  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=4.81  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_10 v4: it_rel10(sel) per round = [396, 230, 425, 430, 455]  E_truth = 3.864  (4s)
+    [ak/linadam/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=5.18  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=4.79  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=4.79  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=4.56  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_10 v4: it_rel10(sel) per round = [396, 233, 410, 387, 416]  E_truth = 2.936  (8s)
+    [rbf/linadam/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=5.28  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=5.71  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=5.49  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=4.66  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_20 v4: it_rel10(sel) per round = [396, 424, 448, 429, 409]  E_truth = 15.068  (4s)
+    [ak/linadam/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=4.86  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=4.67  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=4.47  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_20 v4: it_rel10(sel) per round = [396, 282, 389, 441, 435]  E_truth = 9.283  (8s)
+    [rbf/linadam/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=5.52  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=5.57  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=4.66  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=4.44  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_30 v4: it_rel10(sel) per round = [396, 398, 451, 408, 438]  E_truth = 13.788  (4s)
+    [ak/linadam/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=5.78  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=5.56  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=4.41  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=4.09  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_30 v4: it_rel10(sel) per round = [396, 439, 432, 441, 422]  E_truth = 8.879  (8s)
+    [rbf/linadam/organic_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_0] round 1: kappa=0.762  path_len=5.25  n_obs=128
+    [rbf/linadam/organic_0] round 2: kappa=0.525  path_len=5.42  n_obs=192
+    [rbf/linadam/organic_0] round 3: kappa=0.288  path_len=5.59  n_obs=256
+    [rbf/linadam/organic_0] round 4: kappa=0.050  path_len=5.12  n_obs=320
+  [rbf/linadam] organic_0 v4: it_rel10(sel) per round = [396, 449, 439, 396, 429]  E_truth = 2.226  (4s)
+    [ak/linadam/organic_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_0] round 1: kappa=0.762  path_len=5.18  n_obs=128
+    [ak/linadam/organic_0] round 2: kappa=0.525  path_len=5.29  n_obs=192
+    [ak/linadam/organic_0] round 3: kappa=0.288  path_len=5.28  n_obs=256
+    [ak/linadam/organic_0] round 4: kappa=0.050  path_len=5.13  n_obs=320
+  [ak/linadam] organic_0 v4: it_rel10(sel) per round = [396, 450, 433, 424, 451]  E_truth = 1.662  (8s)
+    [rbf/linadam/organic_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_10] round 1: kappa=0.762  path_len=4.96  n_obs=128
+    [rbf/linadam/organic_10] round 2: kappa=0.525  path_len=5.61  n_obs=192
+    [rbf/linadam/organic_10] round 3: kappa=0.288  path_len=5.43  n_obs=256
+    [rbf/linadam/organic_10] round 4: kappa=0.050  path_len=5.65  n_obs=320
+  [rbf/linadam] organic_10 v4: it_rel10(sel) per round = [396, 408, 400, 448, 409]  E_truth = 6.653  (4s)
+    [ak/linadam/organic_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_10] round 1: kappa=0.762  path_len=4.78  n_obs=128
+    [ak/linadam/organic_10] round 2: kappa=0.525  path_len=5.34  n_obs=192
+    [ak/linadam/organic_10] round 3: kappa=0.288  path_len=4.77  n_obs=256
+    [ak/linadam/organic_10] round 4: kappa=0.050  path_len=4.67  n_obs=320
+  [ak/linadam] organic_10 v4: it_rel10(sel) per round = [396, 437, 438, 443, 422]  E_truth = 4.554  (8s)
+    [rbf/linadam/organic_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_20] round 1: kappa=0.762  path_len=5.13  n_obs=128
+    [rbf/linadam/organic_20] round 2: kappa=0.525  path_len=5.65  n_obs=192
+    [rbf/linadam/organic_20] round 3: kappa=0.288  path_len=5.54  n_obs=256
+    [rbf/linadam/organic_20] round 4: kappa=0.050  path_len=4.24  n_obs=320
+  [rbf/linadam] organic_20 v4: it_rel10(sel) per round = [396, 293, 451, 432, 431]  E_truth = 6.947  (4s)
+    [ak/linadam/organic_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_20] round 1: kappa=0.762  path_len=4.96  n_obs=128
+    [ak/linadam/organic_20] round 2: kappa=0.525  path_len=5.14  n_obs=192
+    [ak/linadam/organic_20] round 3: kappa=0.288  path_len=5.04  n_obs=256
+    [ak/linadam/organic_20] round 4: kappa=0.050  path_len=4.17  n_obs=320
+  [ak/linadam] organic_20 v4: it_rel10(sel) per round = [396, 437, 417, 440, 410]  E_truth = 4.557  (8s)
+    [rbf/linadam/organic_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_30] round 1: kappa=0.762  path_len=6.12  n_obs=128
+    [rbf/linadam/organic_30] round 2: kappa=0.525  path_len=5.38  n_obs=192
+    [rbf/linadam/organic_30] round 3: kappa=0.288  path_len=5.01  n_obs=256
+    [rbf/linadam/organic_30] round 4: kappa=0.050  path_len=4.10  n_obs=320
+  [rbf/linadam] organic_30 v4: it_rel10(sel) per round = [396, 423, 411, 435, 434]  E_truth = 30.057  (4s)
+    [ak/linadam/organic_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_30] round 1: kappa=0.762  path_len=5.33  n_obs=128
+    [ak/linadam/organic_30] round 2: kappa=0.525  path_len=5.20  n_obs=192
+    [ak/linadam/organic_30] round 3: kappa=0.288  path_len=4.17  n_obs=256
+    [ak/linadam/organic_30] round 4: kappa=0.050  path_len=3.60  n_obs=320
+  [ak/linadam] organic_30 v4: it_rel10(sel) per round = [396, 456, 457, 449, 380]  E_truth = 17.828  (8s)
+    [rbf/linadam/cjk_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/cjk_0] round 1: kappa=0.762  path_len=6.12  n_obs=128
+    [rbf/linadam/cjk_0] round 2: kappa=0.525  path_len=5.69  n_obs=192
+    [rbf/linadam/cjk_0] round 3: kappa=0.288  path_len=5.36  n_obs=256
+    [rbf/linadam/cjk_0] round 4: kappa=0.050  path_len=5.22  n_obs=320
+  [rbf/linadam] cjk_0 v4: it_rel10(sel) per round = [396, 432, 439, 452, 444]  E_truth = 4.163  (4s)
+    [ak/linadam/cjk_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/cjk_0] round 1: kappa=0.762  path_len=5.73  n_obs=128
+    [ak/linadam/cjk_0] round 2: kappa=0.525  path_len=5.39  n_obs=192
+    [ak/linadam/cjk_0] round 3: kappa=0.288  path_len=5.52  n_obs=256
+    [ak/linadam/cjk_0] round 4: kappa=0.050  path_len=4.95  n_obs=320
+  [ak/linadam] cjk_0 v4: it_rel10(sel) per round = [396, 455, 434, 260, 425]  E_truth = 2.857  (8s)
+    [rbf/linadam/cjk_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/cjk_10] round 1: kappa=0.762  path_len=6.52  n_obs=128
+    [rbf/linadam/cjk_10] round 2: kappa=0.525  path_len=5.89  n_obs=192
+    [rbf/linadam/cjk_10] round 3: kappa=0.288  path_len=5.34  n_obs=256
+    [rbf/linadam/cjk_10] round 4: kappa=0.050  path_len=6.58  n_obs=320
+  [rbf/linadam] cjk_10 v4: it_rel10(sel) per round = [396, 407, 431, 440, 421]  E_truth = 6.429  (4s)
+    [ak/linadam/cjk_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/cjk_10] round 1: kappa=0.762  path_len=5.60  n_obs=128
+    [ak/linadam/cjk_10] round 2: kappa=0.525  path_len=5.65  n_obs=192
+    [ak/linadam/cjk_10] round 3: kappa=0.288  path_len=5.47  n_obs=256
+    [ak/linadam/cjk_10] round 4: kappa=0.050  path_len=5.08  n_obs=320
+  [ak/linadam] cjk_10 v4: it_rel10(sel) per round = [396, 434, 435, 418, 448]  E_truth = 4.013  (8s)
+    [rbf/linadam/cjk_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/cjk_20] round 1: kappa=0.762  path_len=5.48  n_obs=128
+    [rbf/linadam/cjk_20] round 2: kappa=0.525  path_len=5.99  n_obs=192
+    [rbf/linadam/cjk_20] round 3: kappa=0.288  path_len=5.54  n_obs=256
+    [rbf/linadam/cjk_20] round 4: kappa=0.050  path_len=5.41  n_obs=320
+  [rbf/linadam] cjk_20 v4: it_rel10(sel) per round = [396, 431, 436, 437, 378]  E_truth = 6.890  (5s)
+    [ak/linadam/cjk_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/cjk_20] round 1: kappa=0.762  path_len=6.16  n_obs=128
+    [ak/linadam/cjk_20] round 2: kappa=0.525  path_len=5.96  n_obs=192
+    [ak/linadam/cjk_20] round 3: kappa=0.288  path_len=5.96  n_obs=256
+    [ak/linadam/cjk_20] round 4: kappa=0.050  path_len=5.77  n_obs=320
+  [ak/linadam] cjk_20 v4: it_rel10(sel) per round = [396, 438, 411, 416, 434]  E_truth = 7.034  (8s)
+    [rbf/linadam/A] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/A] round 1: kappa=0.762  path_len=5.36  n_obs=128
+    [rbf/linadam/A] round 2: kappa=0.525  path_len=5.44  n_obs=192
+    [rbf/linadam/A] round 3: kappa=0.288  path_len=5.20  n_obs=256
+    [rbf/linadam/A] round 4: kappa=0.050  path_len=5.67  n_obs=320
+  [rbf/linadam] A v5: it_rel10(sel) per round = [396, 450, 416, 408, 450]  E_truth = 11.241  (4s)
+    [ak/linadam/A] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/A] round 1: kappa=0.762  path_len=4.91  n_obs=128
+    [ak/linadam/A] round 2: kappa=0.525  path_len=5.45  n_obs=192
+    [ak/linadam/A] round 3: kappa=0.288  path_len=5.26  n_obs=256
+    [ak/linadam/A] round 4: kappa=0.050  path_len=4.62  n_obs=320
+  [ak/linadam] A v5: it_rel10(sel) per round = [396, 443, 407, 442, 446]  E_truth = 7.450  (8s)
+    [rbf/linadam/greek_upper_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/greek_upper_0] round 1: kappa=0.762  path_len=5.61  n_obs=128
+    [rbf/linadam/greek_upper_0] round 2: kappa=0.525  path_len=5.14  n_obs=192
+    [rbf/linadam/greek_upper_0] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/linadam/greek_upper_0] round 4: kappa=0.050  path_len=5.11  n_obs=320
+  [rbf/linadam] greek_upper_0 v5: it_rel10(sel) per round = [396, 448, 425, 425, 400]  E_truth = 11.478  (4s)
+    [ak/linadam/greek_upper_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/greek_upper_0] round 1: kappa=0.762  path_len=4.93  n_obs=128
+    [ak/linadam/greek_upper_0] round 2: kappa=0.525  path_len=5.46  n_obs=192
+    [ak/linadam/greek_upper_0] round 3: kappa=0.288  path_len=4.49  n_obs=256
+    [ak/linadam/greek_upper_0] round 4: kappa=0.050  path_len=4.43  n_obs=320
+  [ak/linadam] greek_upper_0 v5: it_rel10(sel) per round = [396, 444, 439, 429, 456]  E_truth = 6.308  (8s)
+    [rbf/linadam/korean_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/korean_5] round 1: kappa=0.762  path_len=5.69  n_obs=128
+    [rbf/linadam/korean_5] round 2: kappa=0.525  path_len=5.71  n_obs=192
+    [rbf/linadam/korean_5] round 3: kappa=0.288  path_len=5.45  n_obs=256
+    [rbf/linadam/korean_5] round 4: kappa=0.050  path_len=4.84  n_obs=320
+  [rbf/linadam] korean_5 v5: it_rel10(sel) per round = [396, 456, 441, 417, 444]  E_truth = 10.110  (4s)
+    [ak/linadam/korean_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/korean_5] round 1: kappa=0.762  path_len=5.00  n_obs=128
+    [ak/linadam/korean_5] round 2: kappa=0.525  path_len=5.41  n_obs=192
+    [ak/linadam/korean_5] round 3: kappa=0.288  path_len=5.30  n_obs=256
+    [ak/linadam/korean_5] round 4: kappa=0.050  path_len=5.13  n_obs=320
+  [ak/linadam] korean_5 v5: it_rel10(sel) per round = [396, 407, 408, 420, 430]  E_truth = 4.518  (8s)
+    [rbf/linadam/digit_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/digit_5] round 1: kappa=0.762  path_len=5.67  n_obs=128
+    [rbf/linadam/digit_5] round 2: kappa=0.525  path_len=5.57  n_obs=192
+    [rbf/linadam/digit_5] round 3: kappa=0.288  path_len=5.36  n_obs=256
+    [rbf/linadam/digit_5] round 4: kappa=0.050  path_len=5.40  n_obs=320
+  [rbf/linadam] digit_5 v5: it_rel10(sel) per round = [396, 424, 450, 416, 403]  E_truth = 10.230  (4s)
+    [ak/linadam/digit_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/digit_5] round 1: kappa=0.762  path_len=5.20  n_obs=128
+    [ak/linadam/digit_5] round 2: kappa=0.525  path_len=5.49  n_obs=192
+    [ak/linadam/digit_5] round 3: kappa=0.288  path_len=5.36  n_obs=256
+    [ak/linadam/digit_5] round 4: kappa=0.050  path_len=4.47  n_obs=320
+  [ak/linadam] digit_5 v5: it_rel10(sel) per round = [396, 453, 368, 399, 407]  E_truth = 7.641  (8s)
+    [rbf/linadam/a_lc] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/a_lc] round 1: kappa=0.762  path_len=5.18  n_obs=128
+    [rbf/linadam/a_lc] round 2: kappa=0.525  path_len=5.00  n_obs=192
+    [rbf/linadam/a_lc] round 3: kappa=0.288  path_len=5.23  n_obs=256
+    [rbf/linadam/a_lc] round 4: kappa=0.050  path_len=4.64  n_obs=320
+  [rbf/linadam] a_lc v5: it_rel10(sel) per round = [396, 247, 442, 435, 375]  E_truth = 12.099  (4s)
+    [ak/linadam/a_lc] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/a_lc] round 1: kappa=0.762  path_len=5.17  n_obs=128
+    [ak/linadam/a_lc] round 2: kappa=0.525  path_len=5.15  n_obs=192
+    [ak/linadam/a_lc] round 3: kappa=0.288  path_len=4.05  n_obs=256
+    [ak/linadam/a_lc] round 4: kappa=0.050  path_len=3.90  n_obs=320
+  [ak/linadam] a_lc v5: it_rel10(sel) per round = [396, 254, 408, 351, 441]  E_truth = 8.522  (8s)
+    [rbf/linadam/rand_gmm_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_10] round 1: kappa=0.762  path_len=5.65  n_obs=128
+    [rbf/linadam/rand_gmm_10] round 2: kappa=0.525  path_len=5.85  n_obs=192
+    [rbf/linadam/rand_gmm_10] round 3: kappa=0.288  path_len=5.28  n_obs=256
+    [rbf/linadam/rand_gmm_10] round 4: kappa=0.050  path_len=5.72  n_obs=320
+  [rbf/linadam] rand_gmm_10 v5: it_rel10(sel) per round = [396, 457, 448, 442, 425]  E_truth = 2.312  (4s)
+    [ak/linadam/rand_gmm_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_10] round 1: kappa=0.762  path_len=5.43  n_obs=128
+    [ak/linadam/rand_gmm_10] round 2: kappa=0.525  path_len=5.29  n_obs=192
+    [ak/linadam/rand_gmm_10] round 3: kappa=0.288  path_len=5.36  n_obs=256
+    [ak/linadam/rand_gmm_10] round 4: kappa=0.050  path_len=5.25  n_obs=320
+  [ak/linadam] rand_gmm_10 v5: it_rel10(sel) per round = [396, 447, 411, 422, 456]  E_truth = 1.138  (8s)
+    [rbf/linadam/rand_gmm_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_20] round 1: kappa=0.762  path_len=5.71  n_obs=128
+    [rbf/linadam/rand_gmm_20] round 2: kappa=0.525  path_len=5.29  n_obs=192
+    [rbf/linadam/rand_gmm_20] round 3: kappa=0.288  path_len=5.68  n_obs=256
+    [rbf/linadam/rand_gmm_20] round 4: kappa=0.050  path_len=4.56  n_obs=320
+  [rbf/linadam] rand_gmm_20 v5: it_rel10(sel) per round = [396, 436, 445, 428, 379]  E_truth = 5.387  (4s)
+    [ak/linadam/rand_gmm_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_20] round 1: kappa=0.762  path_len=5.10  n_obs=128
+    [ak/linadam/rand_gmm_20] round 2: kappa=0.525  path_len=4.66  n_obs=192
+    [ak/linadam/rand_gmm_20] round 3: kappa=0.288  path_len=5.00  n_obs=256
+[job] Mon Dec  7 15:39:06 CET 2026 got USR1, asking the replay to stop after the current mission
+[replay] signal 10: stopping after the current mission
+    [ak/linadam/rand_gmm_20] round 4: kappa=0.050  path_len=5.06  n_obs=320
+  [ak/linadam] rand_gmm_20 v5: it_rel10(sel) per round = [396, 416, 231, 412, 438]  E_truth = 3.522  (8s)
+[mission] stopping cleanly (resume with the same command)
+[job] Mon Dec  7 16:32:55 CET 2026 job=261329_5 restart=1 node=gn05 gpu=NVIDIA GeForce RTX 3090
+[job] Mon Dec  7 16:33:03 2026 pipeline=2d method=linadam mode=mission device=cuda
+[mission] 2d/linadam: 264 missions stored in results/round_convergence/2d/linadam.db, 86 to do
+    [rbf/linadam/rand_ana_poly_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_10] round 1: kappa=0.762  path_len=5.40  n_obs=128
+    [rbf/linadam/rand_ana_poly_10] round 2: kappa=0.525  path_len=6.10  n_obs=192
+    [rbf/linadam/rand_ana_poly_10] round 3: kappa=0.288  path_len=5.04  n_obs=256
+    [rbf/linadam/rand_ana_poly_10] round 4: kappa=0.050  path_len=4.34  n_obs=320
+  [rbf/linadam] rand_ana_poly_10 v5: it_rel10(sel) per round = [396, 447, 430, 455, 445]  E_truth = 31.543  (5s)
+    [ak/linadam/rand_ana_poly_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_10] round 1: kappa=0.762  path_len=4.62  n_obs=128
+    [ak/linadam/rand_ana_poly_10] round 2: kappa=0.525  path_len=4.90  n_obs=192
+    [ak/linadam/rand_ana_poly_10] round 3: kappa=0.288  path_len=4.33  n_obs=256
+    [ak/linadam/rand_ana_poly_10] round 4: kappa=0.050  path_len=3.95  n_obs=320
+  [ak/linadam] rand_ana_poly_10 v5: it_rel10(sel) per round = [396, 450, 448, 438, 443]  E_truth = 18.256  (16s)
+    [rbf/linadam/rand_ana_poly_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_20] round 1: kappa=0.762  path_len=5.40  n_obs=128
+    [rbf/linadam/rand_ana_poly_20] round 2: kappa=0.525  path_len=5.47  n_obs=192
+    [rbf/linadam/rand_ana_poly_20] round 3: kappa=0.288  path_len=5.10  n_obs=256
+    [rbf/linadam/rand_ana_poly_20] round 4: kappa=0.050  path_len=4.93  n_obs=320
+  [rbf/linadam] rand_ana_poly_20 v5: it_rel10(sel) per round = [396, 433, 411, 437, 422]  E_truth = 13.787  (4s)
+    [ak/linadam/rand_ana_poly_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_20] round 1: kappa=0.762  path_len=5.21  n_obs=128
+    [ak/linadam/rand_ana_poly_20] round 2: kappa=0.525  path_len=5.61  n_obs=192
+    [ak/linadam/rand_ana_poly_20] round 3: kappa=0.288  path_len=4.58  n_obs=256
+    [ak/linadam/rand_ana_poly_20] round 4: kappa=0.050  path_len=4.67  n_obs=320
+  [ak/linadam] rand_ana_poly_20 v5: it_rel10(sel) per round = [396, 296, 425, 404, 421]  E_truth = 9.111  (8s)
+    [rbf/linadam/rand_ana_poly_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_30] round 1: kappa=0.762  path_len=5.77  n_obs=128
+    [rbf/linadam/rand_ana_poly_30] round 2: kappa=0.525  path_len=5.24  n_obs=192
+    [rbf/linadam/rand_ana_poly_30] round 3: kappa=0.288  path_len=5.49  n_obs=256
+    [rbf/linadam/rand_ana_poly_30] round 4: kappa=0.050  path_len=5.37  n_obs=320
+  [rbf/linadam] rand_ana_poly_30 v5: it_rel10(sel) per round = [396, 453, 426, 423, 407]  E_truth = 16.534  (5s)
+    [ak/linadam/rand_ana_poly_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_30] round 1: kappa=0.762  path_len=5.06  n_obs=128
+    [ak/linadam/rand_ana_poly_30] round 2: kappa=0.525  path_len=5.93  n_obs=192
+    [ak/linadam/rand_ana_poly_30] round 3: kappa=0.288  path_len=4.37  n_obs=256
+    [ak/linadam/rand_ana_poly_30] round 4: kappa=0.050  path_len=5.12  n_obs=320
+  [ak/linadam] rand_ana_poly_30 v5: it_rel10(sel) per round = [396, 420, 427, 430, 434]  E_truth = 8.908  (8s)
+    [rbf/linadam/rand_gmm_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_0] round 1: kappa=0.762  path_len=5.66  n_obs=128
+    [rbf/linadam/rand_gmm_complex_0] round 2: kappa=0.525  path_len=5.22  n_obs=192
+    [rbf/linadam/rand_gmm_complex_0] round 3: kappa=0.288  path_len=6.10  n_obs=256
+    [rbf/linadam/rand_gmm_complex_0] round 4: kappa=0.050  path_len=5.24  n_obs=320
+  [rbf/linadam] rand_gmm_complex_0 v5: it_rel10(sel) per round = [396, 446, 443, 432, 411]  E_truth = 4.614  (4s)
+    [ak/linadam/rand_gmm_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_0] round 1: kappa=0.762  path_len=5.21  n_obs=128
+    [ak/linadam/rand_gmm_complex_0] round 2: kappa=0.525  path_len=5.36  n_obs=192
+    [ak/linadam/rand_gmm_complex_0] round 3: kappa=0.288  path_len=5.31  n_obs=256
+    [ak/linadam/rand_gmm_complex_0] round 4: kappa=0.050  path_len=4.65  n_obs=320
+  [ak/linadam] rand_gmm_complex_0 v5: it_rel10(sel) per round = [396, 433, 371, 411, 440]  E_truth = 2.247  (8s)
+    [rbf/linadam/rand_gmm_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_10] round 1: kappa=0.762  path_len=5.63  n_obs=128
+    [rbf/linadam/rand_gmm_complex_10] round 2: kappa=0.525  path_len=6.10  n_obs=192
+    [rbf/linadam/rand_gmm_complex_10] round 3: kappa=0.288  path_len=5.65  n_obs=256
+    [rbf/linadam/rand_gmm_complex_10] round 4: kappa=0.050  path_len=5.72  n_obs=320
+  [rbf/linadam] rand_gmm_complex_10 v5: it_rel10(sel) per round = [396, 444, 434, 437, 406]  E_truth = 8.906  (4s)
+    [ak/linadam/rand_gmm_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_10] round 1: kappa=0.762  path_len=5.72  n_obs=128
+    [ak/linadam/rand_gmm_complex_10] round 2: kappa=0.525  path_len=5.41  n_obs=192
+    [ak/linadam/rand_gmm_complex_10] round 3: kappa=0.288  path_len=5.44  n_obs=256
+    [ak/linadam/rand_gmm_complex_10] round 4: kappa=0.050  path_len=5.19  n_obs=320
+  [ak/linadam] rand_gmm_complex_10 v5: it_rel10(sel) per round = [396, 422, 419, 409, 447]  E_truth = 6.692  (8s)
+    [rbf/linadam/rand_gmm_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_20] round 1: kappa=0.762  path_len=5.74  n_obs=128
+    [rbf/linadam/rand_gmm_complex_20] round 2: kappa=0.525  path_len=6.01  n_obs=192
+    [rbf/linadam/rand_gmm_complex_20] round 3: kappa=0.288  path_len=5.49  n_obs=256
+    [rbf/linadam/rand_gmm_complex_20] round 4: kappa=0.050  path_len=5.02  n_obs=320
+  [rbf/linadam] rand_gmm_complex_20 v5: it_rel10(sel) per round = [396, 393, 284, 428, 438]  E_truth = 1.095  (4s)
+    [ak/linadam/rand_gmm_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_20] round 1: kappa=0.762  path_len=4.94  n_obs=128
+    [ak/linadam/rand_gmm_complex_20] round 2: kappa=0.525  path_len=5.61  n_obs=192
+    [ak/linadam/rand_gmm_complex_20] round 3: kappa=0.288  path_len=5.00  n_obs=256
+    [ak/linadam/rand_gmm_complex_20] round 4: kappa=0.050  path_len=5.19  n_obs=320
+  [ak/linadam] rand_gmm_complex_20 v5: it_rel10(sel) per round = [396, 410, 406, 429, 453]  E_truth = 1.848  (8s)
+    [rbf/linadam/rand_gmm_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_30] round 1: kappa=0.762  path_len=5.79  n_obs=128
+    [rbf/linadam/rand_gmm_complex_30] round 2: kappa=0.525  path_len=5.63  n_obs=192
+    [rbf/linadam/rand_gmm_complex_30] round 3: kappa=0.288  path_len=5.20  n_obs=256
+    [rbf/linadam/rand_gmm_complex_30] round 4: kappa=0.050  path_len=6.42  n_obs=320
+  [rbf/linadam] rand_gmm_complex_30 v5: it_rel10(sel) per round = [396, 337, 379, 443, 453]  E_truth = 1.347  (4s)
+    [ak/linadam/rand_gmm_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_30] round 1: kappa=0.762  path_len=5.67  n_obs=128
+    [ak/linadam/rand_gmm_complex_30] round 2: kappa=0.525  path_len=5.19  n_obs=192
+    [ak/linadam/rand_gmm_complex_30] round 3: kappa=0.288  path_len=5.53  n_obs=256
+    [ak/linadam/rand_gmm_complex_30] round 4: kappa=0.050  path_len=4.64  n_obs=320
+  [ak/linadam] rand_gmm_complex_30 v5: it_rel10(sel) per round = [396, 442, 438, 417, 441]  E_truth = 0.841  (8s)
+    [rbf/linadam/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=5.22  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=5.18  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=5.02  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=4.39  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_0 v5: it_rel10(sel) per round = [396, 447, 437, 435, 435]  E_truth = 10.204  (4s)
+    [ak/linadam/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=5.45  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=4.97  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=4.80  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=4.03  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_0 v5: it_rel10(sel) per round = [396, 444, 434, 420, 395]  E_truth = 7.637  (8s)
+    [rbf/linadam/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=5.52  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=4.89  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=5.41  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=4.79  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_10 v5: it_rel10(sel) per round = [396, 266, 431, 366, 448]  E_truth = 3.400  (4s)
+    [ak/linadam/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=5.15  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=4.95  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=4.88  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=4.50  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_10 v5: it_rel10(sel) per round = [396, 291, 414, 441, 439]  E_truth = 2.903  (8s)
+    [rbf/linadam/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=5.27  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=5.10  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=5.35  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=4.21  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_20 v5: it_rel10(sel) per round = [396, 440, 440, 436, 416]  E_truth = 12.058  (4s)
+    [ak/linadam/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=5.43  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=5.66  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=4.76  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=3.92  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_20 v5: it_rel10(sel) per round = [396, 458, 432, 444, 366]  E_truth = 8.795  (8s)
+    [rbf/linadam/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=5.41  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=5.64  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=5.14  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=4.33  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_30 v5: it_rel10(sel) per round = [396, 448, 436, 415, 412]  E_truth = 12.733  (4s)
+    [ak/linadam/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=4.85  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=5.21  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=5.25  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=4.93  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_30 v5: it_rel10(sel) per round = [396, 433, 427, 401, 433]  E_truth = 9.723  (8s)
+    [rbf/linadam/organic_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_0] round 1: kappa=0.762  path_len=5.25  n_obs=128
+    [rbf/linadam/organic_0] round 2: kappa=0.525  path_len=5.56  n_obs=192
+    [rbf/linadam/organic_0] round 3: kappa=0.288  path_len=5.06  n_obs=256
+    [rbf/linadam/organic_0] round 4: kappa=0.050  path_len=5.16  n_obs=320
+  [rbf/linadam] organic_0 v5: it_rel10(sel) per round = [396, 415, 415, 426, 426]  E_truth = 1.932  (4s)
+    [ak/linadam/organic_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_0] round 1: kappa=0.762  path_len=5.14  n_obs=128
+    [ak/linadam/organic_0] round 2: kappa=0.525  path_len=5.72  n_obs=192
+    [ak/linadam/organic_0] round 3: kappa=0.288  path_len=5.64  n_obs=256
+    [ak/linadam/organic_0] round 4: kappa=0.050  path_len=5.07  n_obs=320
+  [ak/linadam] organic_0 v5: it_rel10(sel) per round = [396, 425, 434, 407, 448]  E_truth = 1.265  (8s)
+    [rbf/linadam/organic_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_10] round 1: kappa=0.762  path_len=5.91  n_obs=128
+    [rbf/linadam/organic_10] round 2: kappa=0.525  path_len=5.75  n_obs=192
+    [rbf/linadam/organic_10] round 3: kappa=0.288  path_len=4.48  n_obs=256
+    [rbf/linadam/organic_10] round 4: kappa=0.050  path_len=5.14  n_obs=320
+  [rbf/linadam] organic_10 v5: it_rel10(sel) per round = [396, 434, 448, 414, 224]  E_truth = 5.741  (4s)
+    [ak/linadam/organic_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_10] round 1: kappa=0.762  path_len=4.81  n_obs=128
+    [ak/linadam/organic_10] round 2: kappa=0.525  path_len=5.69  n_obs=192
+    [ak/linadam/organic_10] round 3: kappa=0.288  path_len=5.82  n_obs=256
+    [ak/linadam/organic_10] round 4: kappa=0.050  path_len=4.27  n_obs=320
+  [ak/linadam] organic_10 v5: it_rel10(sel) per round = [396, 430, 373, 391, 441]  E_truth = 5.769  (8s)
+    [rbf/linadam/organic_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_20] round 1: kappa=0.762  path_len=5.15  n_obs=128
+    [rbf/linadam/organic_20] round 2: kappa=0.525  path_len=5.41  n_obs=192
+    [rbf/linadam/organic_20] round 3: kappa=0.288  path_len=4.94  n_obs=256
+    [rbf/linadam/organic_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/linadam] organic_20 v5: it_rel10(sel) per round = [396, 356, 415, 443, 392]  E_truth = 7.482  (4s)
+    [ak/linadam/organic_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_20] round 1: kappa=0.762  path_len=5.36  n_obs=128
+    [ak/linadam/organic_20] round 2: kappa=0.525  path_len=4.52  n_obs=192
+    [ak/linadam/organic_20] round 3: kappa=0.288  path_len=4.82  n_obs=256
+    [ak/linadam/organic_20] round 4: kappa=0.050  path_len=4.52  n_obs=320
+  [ak/linadam] organic_20 v5: it_rel10(sel) per round = [396, 437, 388, 450, 437]  E_truth = 3.919  (8s)
+    [rbf/linadam/organic_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_30] round 1: kappa=0.762  path_len=5.27  n_obs=128
+    [rbf/linadam/organic_30] round 2: kappa=0.525  path_len=4.97  n_obs=192
+    [rbf/linadam/organic_30] round 3: kappa=0.288  path_len=5.93  n_obs=256
+    [rbf/linadam/organic_30] round 4: kappa=0.050  path_len=4.66  n_obs=320
+  [rbf/linadam] organic_30 v5: it_rel10(sel) per round = [396, 452, 426, 422, 381]  E_truth = 22.884  (4s)
+    [ak/linadam/organic_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_30] round 1: kappa=0.762  path_len=5.39  n_obs=128
+    [ak/linadam/organic_30] round 2: kappa=0.525  path_len=5.52  n_obs=192
+    [ak/linadam/organic_30] round 3: kappa=0.288  path_len=4.53  n_obs=256
+    [ak/linadam/organic_30] round 4: kappa=0.050  path_len=3.75  n_obs=320
+  [ak/linadam] organic_30 v5: it_rel10(sel) per round = [396, 437, 427, 405, 429]  E_truth = 21.023  (8s)
+    [rbf/linadam/cjk_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/cjk_0] round 1: kappa=0.762  path_len=5.97  n_obs=128
+    [rbf/linadam/cjk_0] round 2: kappa=0.525  path_len=5.70  n_obs=192
+    [rbf/linadam/cjk_0] round 3: kappa=0.288  path_len=5.63  n_obs=256
+    [rbf/linadam/cjk_0] round 4: kappa=0.050  path_len=4.81  n_obs=320
+  [rbf/linadam] cjk_0 v5: it_rel10(sel) per round = [396, 449, 418, 453, 436]  E_truth = 4.330  (4s)
+    [ak/linadam/cjk_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/cjk_0] round 1: kappa=0.762  path_len=5.74  n_obs=128
+    [ak/linadam/cjk_0] round 2: kappa=0.525  path_len=6.09  n_obs=192
+    [ak/linadam/cjk_0] round 3: kappa=0.288  path_len=5.14  n_obs=256
+    [ak/linadam/cjk_0] round 4: kappa=0.050  path_len=4.85  n_obs=320
+  [ak/linadam] cjk_0 v5: it_rel10(sel) per round = [396, 446, 410, 408, 454]  E_truth = 2.170  (8s)
+    [rbf/linadam/cjk_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/cjk_10] round 1: kappa=0.762  path_len=6.20  n_obs=128
+    [rbf/linadam/cjk_10] round 2: kappa=0.525  path_len=6.51  n_obs=192
+    [rbf/linadam/cjk_10] round 3: kappa=0.288  path_len=5.40  n_obs=256
+    [rbf/linadam/cjk_10] round 4: kappa=0.050  path_len=5.10  n_obs=320
+  [rbf/linadam] cjk_10 v5: it_rel10(sel) per round = [396, 400, 450, 428, 436]  E_truth = 6.607  (4s)
+    [ak/linadam/cjk_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/cjk_10] round 1: kappa=0.762  path_len=5.81  n_obs=128
+    [ak/linadam/cjk_10] round 2: kappa=0.525  path_len=5.35  n_obs=192
+    [ak/linadam/cjk_10] round 3: kappa=0.288  path_len=5.70  n_obs=256
+    [ak/linadam/cjk_10] round 4: kappa=0.050  path_len=5.48  n_obs=320
+  [ak/linadam] cjk_10 v5: it_rel10(sel) per round = [396, 252, 417, 442, 397]  E_truth = 4.170  (8s)
+    [rbf/linadam/cjk_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/cjk_20] round 1: kappa=0.762  path_len=5.62  n_obs=128
+    [rbf/linadam/cjk_20] round 2: kappa=0.525  path_len=5.27  n_obs=192
+    [rbf/linadam/cjk_20] round 3: kappa=0.288  path_len=4.82  n_obs=256
+    [rbf/linadam/cjk_20] round 4: kappa=0.050  path_len=6.04  n_obs=320
+  [rbf/linadam] cjk_20 v5: it_rel10(sel) per round = [396, 434, 453, 448, 427]  E_truth = 10.802  (4s)
+    [ak/linadam/cjk_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/cjk_20] round 1: kappa=0.762  path_len=6.42  n_obs=128
+    [ak/linadam/cjk_20] round 2: kappa=0.525  path_len=5.49  n_obs=192
+    [ak/linadam/cjk_20] round 3: kappa=0.288  path_len=5.30  n_obs=256
+    [ak/linadam/cjk_20] round 4: kappa=0.050  path_len=4.72  n_obs=320
+  [ak/linadam] cjk_20 v5: it_rel10(sel) per round = [396, 449, 427, 431, 435]  E_truth = 7.057  (8s)
+    [rbf/linadam/A] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/A] round 1: kappa=0.762  path_len=5.59  n_obs=128
+    [rbf/linadam/A] round 2: kappa=0.525  path_len=5.70  n_obs=192
+    [rbf/linadam/A] round 3: kappa=0.288  path_len=5.68  n_obs=256
+    [rbf/linadam/A] round 4: kappa=0.050  path_len=4.83  n_obs=320
+  [rbf/linadam] A v6: it_rel10(sel) per round = [396, 452, 414, 443, 447]  E_truth = 10.733  (4s)
+    [ak/linadam/A] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/A] round 1: kappa=0.762  path_len=5.05  n_obs=128
+    [ak/linadam/A] round 2: kappa=0.525  path_len=4.83  n_obs=192
+    [ak/linadam/A] round 3: kappa=0.288  path_len=5.07  n_obs=256
+    [ak/linadam/A] round 4: kappa=0.050  path_len=4.07  n_obs=320
+  [ak/linadam] A v6: it_rel10(sel) per round = [396, 421, 394, 424, 429]  E_truth = 6.452  (8s)
+    [rbf/linadam/greek_upper_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/greek_upper_0] round 1: kappa=0.762  path_len=5.39  n_obs=128
+    [rbf/linadam/greek_upper_0] round 2: kappa=0.525  path_len=5.88  n_obs=192
+    [rbf/linadam/greek_upper_0] round 3: kappa=0.288  path_len=4.80  n_obs=256
+    [rbf/linadam/greek_upper_0] round 4: kappa=0.050  path_len=4.43  n_obs=320
+  [rbf/linadam] greek_upper_0 v6: it_rel10(sel) per round = [396, 452, 424, 321, 424]  E_truth = 10.697  (4s)
+    [ak/linadam/greek_upper_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/greek_upper_0] round 1: kappa=0.762  path_len=5.24  n_obs=128
+    [ak/linadam/greek_upper_0] round 2: kappa=0.525  path_len=5.01  n_obs=192
+    [ak/linadam/greek_upper_0] round 3: kappa=0.288  path_len=4.75  n_obs=256
+    [ak/linadam/greek_upper_0] round 4: kappa=0.050  path_len=4.70  n_obs=320
+  [ak/linadam] greek_upper_0 v6: it_rel10(sel) per round = [396, 451, 427, 381, 435]  E_truth = 7.186  (8s)
+    [rbf/linadam/korean_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/korean_5] round 1: kappa=0.762  path_len=5.95  n_obs=128
+    [rbf/linadam/korean_5] round 2: kappa=0.525  path_len=5.67  n_obs=192
+    [rbf/linadam/korean_5] round 3: kappa=0.288  path_len=5.30  n_obs=256
+    [rbf/linadam/korean_5] round 4: kappa=0.050  path_len=5.05  n_obs=320
+  [rbf/linadam] korean_5 v6: it_rel10(sel) per round = [396, 435, 436, 414, 346]  E_truth = 7.531  (4s)
+    [ak/linadam/korean_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/korean_5] round 1: kappa=0.762  path_len=4.94  n_obs=128
+    [ak/linadam/korean_5] round 2: kappa=0.525  path_len=6.07  n_obs=192
+    [ak/linadam/korean_5] round 3: kappa=0.288  path_len=5.42  n_obs=256
+    [ak/linadam/korean_5] round 4: kappa=0.050  path_len=4.79  n_obs=320
+  [ak/linadam] korean_5 v6: it_rel10(sel) per round = [396, 417, 431, 428, 386]  E_truth = 3.875  (8s)
+    [rbf/linadam/digit_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/digit_5] round 1: kappa=0.762  path_len=5.69  n_obs=128
+    [rbf/linadam/digit_5] round 2: kappa=0.525  path_len=5.59  n_obs=192
+    [rbf/linadam/digit_5] round 3: kappa=0.288  path_len=5.32  n_obs=256
+    [rbf/linadam/digit_5] round 4: kappa=0.050  path_len=4.94  n_obs=320
+  [rbf/linadam] digit_5 v6: it_rel10(sel) per round = [396, 423, 451, 399, 403]  E_truth = 10.358  (4s)
+    [ak/linadam/digit_5] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/digit_5] round 1: kappa=0.762  path_len=5.17  n_obs=128
+    [ak/linadam/digit_5] round 2: kappa=0.525  path_len=5.27  n_obs=192
+    [ak/linadam/digit_5] round 3: kappa=0.288  path_len=5.23  n_obs=256
+    [ak/linadam/digit_5] round 4: kappa=0.050  path_len=4.38  n_obs=320
+  [ak/linadam] digit_5 v6: it_rel10(sel) per round = [396, 443, 409, 270, 422]  E_truth = 8.847  (8s)
+    [rbf/linadam/a_lc] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/a_lc] round 1: kappa=0.762  path_len=5.18  n_obs=128
+    [rbf/linadam/a_lc] round 2: kappa=0.525  path_len=5.59  n_obs=192
+    [rbf/linadam/a_lc] round 3: kappa=0.288  path_len=5.05  n_obs=256
+    [rbf/linadam/a_lc] round 4: kappa=0.050  path_len=4.33  n_obs=320
+  [rbf/linadam] a_lc v6: it_rel10(sel) per round = [396, 250, 435, 418, 432]  E_truth = 13.286  (4s)
+    [ak/linadam/a_lc] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/a_lc] round 1: kappa=0.762  path_len=5.22  n_obs=128
+    [ak/linadam/a_lc] round 2: kappa=0.525  path_len=4.90  n_obs=192
+    [ak/linadam/a_lc] round 3: kappa=0.288  path_len=4.20  n_obs=256
+    [ak/linadam/a_lc] round 4: kappa=0.050  path_len=4.05  n_obs=320
+  [ak/linadam] a_lc v6: it_rel10(sel) per round = [396, 322, 416, 427, 431]  E_truth = 9.873  (8s)
+    [rbf/linadam/rand_gmm_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_10] round 1: kappa=0.762  path_len=5.60  n_obs=128
+    [rbf/linadam/rand_gmm_10] round 2: kappa=0.525  path_len=5.84  n_obs=192
+    [rbf/linadam/rand_gmm_10] round 3: kappa=0.288  path_len=6.51  n_obs=256
+    [rbf/linadam/rand_gmm_10] round 4: kappa=0.050  path_len=5.33  n_obs=320
+  [rbf/linadam] rand_gmm_10 v6: it_rel10(sel) per round = [396, 395, 447, 433, 442]  E_truth = 2.865  (4s)
+    [ak/linadam/rand_gmm_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_10] round 1: kappa=0.762  path_len=5.38  n_obs=128
+    [ak/linadam/rand_gmm_10] round 2: kappa=0.525  path_len=5.50  n_obs=192
+    [ak/linadam/rand_gmm_10] round 3: kappa=0.288  path_len=5.28  n_obs=256
+    [ak/linadam/rand_gmm_10] round 4: kappa=0.050  path_len=5.30  n_obs=320
+  [ak/linadam] rand_gmm_10 v6: it_rel10(sel) per round = [396, 410, 446, 448, 452]  E_truth = 1.070  (8s)
+    [rbf/linadam/rand_gmm_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_20] round 1: kappa=0.762  path_len=5.52  n_obs=128
+    [rbf/linadam/rand_gmm_20] round 2: kappa=0.525  path_len=5.30  n_obs=192
+    [rbf/linadam/rand_gmm_20] round 3: kappa=0.288  path_len=5.23  n_obs=256
+    [rbf/linadam/rand_gmm_20] round 4: kappa=0.050  path_len=4.76  n_obs=320
+  [rbf/linadam] rand_gmm_20 v6: it_rel10(sel) per round = [396, 438, 364, 409, 414]  E_truth = 7.194  (4s)
+    [ak/linadam/rand_gmm_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_20] round 1: kappa=0.762  path_len=4.96  n_obs=128
+    [ak/linadam/rand_gmm_20] round 2: kappa=0.525  path_len=4.89  n_obs=192
+    [ak/linadam/rand_gmm_20] round 3: kappa=0.288  path_len=4.67  n_obs=256
+    [ak/linadam/rand_gmm_20] round 4: kappa=0.050  path_len=5.17  n_obs=320
+  [ak/linadam] rand_gmm_20 v6: it_rel10(sel) per round = [396, 344, 410, 393, 442]  E_truth = 3.161  (8s)
+    [rbf/linadam/rand_ana_poly_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_10] round 1: kappa=0.762  path_len=5.52  n_obs=128
+    [rbf/linadam/rand_ana_poly_10] round 2: kappa=0.525  path_len=6.08  n_obs=192
+    [rbf/linadam/rand_ana_poly_10] round 3: kappa=0.288  path_len=5.31  n_obs=256
+    [rbf/linadam/rand_ana_poly_10] round 4: kappa=0.050  path_len=5.46  n_obs=320
+  [rbf/linadam] rand_ana_poly_10 v6: it_rel10(sel) per round = [396, 455, 461, 459, 457]  E_truth = 29.256  (4s)
+    [ak/linadam/rand_ana_poly_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_10] round 1: kappa=0.762  path_len=4.68  n_obs=128
+    [ak/linadam/rand_ana_poly_10] round 2: kappa=0.525  path_len=4.57  n_obs=192
+    [ak/linadam/rand_ana_poly_10] round 3: kappa=0.288  path_len=5.04  n_obs=256
+    [ak/linadam/rand_ana_poly_10] round 4: kappa=0.050  path_len=4.04  n_obs=320
+  [ak/linadam] rand_ana_poly_10 v6: it_rel10(sel) per round = [396, 447, 432, 442, 448]  E_truth = 15.078  (8s)
+    [rbf/linadam/rand_ana_poly_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_20] round 1: kappa=0.762  path_len=5.25  n_obs=128
+    [rbf/linadam/rand_ana_poly_20] round 2: kappa=0.525  path_len=6.16  n_obs=192
+    [rbf/linadam/rand_ana_poly_20] round 3: kappa=0.288  path_len=4.74  n_obs=256
+    [rbf/linadam/rand_ana_poly_20] round 4: kappa=0.050  path_len=4.10  n_obs=320
+  [rbf/linadam] rand_ana_poly_20 v6: it_rel10(sel) per round = [396, 436, 416, 415, 444]  E_truth = 12.994  (4s)
+    [ak/linadam/rand_ana_poly_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_20] round 1: kappa=0.762  path_len=5.02  n_obs=128
+    [ak/linadam/rand_ana_poly_20] round 2: kappa=0.525  path_len=5.46  n_obs=192
+    [ak/linadam/rand_ana_poly_20] round 3: kappa=0.288  path_len=4.59  n_obs=256
+    [ak/linadam/rand_ana_poly_20] round 4: kappa=0.050  path_len=4.26  n_obs=320
+  [ak/linadam] rand_ana_poly_20 v6: it_rel10(sel) per round = [396, 428, 445, 437, 411]  E_truth = 10.624  (9s)
+    [rbf/linadam/rand_ana_poly_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_30] round 1: kappa=0.762  path_len=5.88  n_obs=128
+    [rbf/linadam/rand_ana_poly_30] round 2: kappa=0.525  path_len=5.32  n_obs=192
+    [rbf/linadam/rand_ana_poly_30] round 3: kappa=0.288  path_len=5.39  n_obs=256
+    [rbf/linadam/rand_ana_poly_30] round 4: kappa=0.050  path_len=5.02  n_obs=320
+  [rbf/linadam] rand_ana_poly_30 v6: it_rel10(sel) per round = [396, 442, 443, 434, 435]  E_truth = 17.117  (4s)
+    [ak/linadam/rand_ana_poly_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_30] round 1: kappa=0.762  path_len=5.32  n_obs=128
+    [ak/linadam/rand_ana_poly_30] round 2: kappa=0.525  path_len=5.35  n_obs=192
+    [ak/linadam/rand_ana_poly_30] round 3: kappa=0.288  path_len=5.32  n_obs=256
+    [ak/linadam/rand_ana_poly_30] round 4: kappa=0.050  path_len=4.56  n_obs=320
+  [ak/linadam] rand_ana_poly_30 v6: it_rel10(sel) per round = [396, 420, 425, 451, 456]  E_truth = 8.597  (8s)
+    [rbf/linadam/rand_gmm_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_0] round 1: kappa=0.762  path_len=5.49  n_obs=128
+    [rbf/linadam/rand_gmm_complex_0] round 2: kappa=0.525  path_len=5.80  n_obs=192
+    [rbf/linadam/rand_gmm_complex_0] round 3: kappa=0.288  path_len=5.25  n_obs=256
+    [rbf/linadam/rand_gmm_complex_0] round 4: kappa=0.050  path_len=4.89  n_obs=320
+  [rbf/linadam] rand_gmm_complex_0 v6: it_rel10(sel) per round = [396, 411, 395, 413, 345]  E_truth = 3.350  (4s)
+    [ak/linadam/rand_gmm_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_0] round 1: kappa=0.762  path_len=4.87  n_obs=128
+    [ak/linadam/rand_gmm_complex_0] round 2: kappa=0.525  path_len=5.70  n_obs=192
+    [ak/linadam/rand_gmm_complex_0] round 3: kappa=0.288  path_len=4.92  n_obs=256
+    [ak/linadam/rand_gmm_complex_0] round 4: kappa=0.050  path_len=4.70  n_obs=320
+  [ak/linadam] rand_gmm_complex_0 v6: it_rel10(sel) per round = [396, 320, 423, 438, 249]  E_truth = 1.867  (8s)
+    [rbf/linadam/rand_gmm_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_10] round 1: kappa=0.762  path_len=5.46  n_obs=128
+    [rbf/linadam/rand_gmm_complex_10] round 2: kappa=0.525  path_len=5.83  n_obs=192
+    [rbf/linadam/rand_gmm_complex_10] round 3: kappa=0.288  path_len=5.39  n_obs=256
+    [rbf/linadam/rand_gmm_complex_10] round 4: kappa=0.050  path_len=4.88  n_obs=320
+  [rbf/linadam] rand_gmm_complex_10 v6: it_rel10(sel) per round = [396, 444, 439, 428, 440]  E_truth = 9.867  (4s)
+    [ak/linadam/rand_gmm_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_10] round 1: kappa=0.762  path_len=5.54  n_obs=128
+    [ak/linadam/rand_gmm_complex_10] round 2: kappa=0.525  path_len=5.32  n_obs=192
+    [ak/linadam/rand_gmm_complex_10] round 3: kappa=0.288  path_len=5.41  n_obs=256
+    [ak/linadam/rand_gmm_complex_10] round 4: kappa=0.050  path_len=5.00  n_obs=320
+  [ak/linadam] rand_gmm_complex_10 v6: it_rel10(sel) per round = [396, 438, 401, 426, 451]  E_truth = 5.852  (8s)
+    [rbf/linadam/rand_gmm_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_20] round 1: kappa=0.762  path_len=5.59  n_obs=128
+    [rbf/linadam/rand_gmm_complex_20] round 2: kappa=0.525  path_len=6.34  n_obs=192
+    [rbf/linadam/rand_gmm_complex_20] round 3: kappa=0.288  path_len=5.22  n_obs=256
+    [rbf/linadam/rand_gmm_complex_20] round 4: kappa=0.050  path_len=5.32  n_obs=320
+  [rbf/linadam] rand_gmm_complex_20 v6: it_rel10(sel) per round = [396, 263, 435, 429, 445]  E_truth = 2.552  (4s)
+    [ak/linadam/rand_gmm_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_20] round 1: kappa=0.762  path_len=5.20  n_obs=128
+    [ak/linadam/rand_gmm_complex_20] round 2: kappa=0.525  path_len=5.94  n_obs=192
+    [ak/linadam/rand_gmm_complex_20] round 3: kappa=0.288  path_len=5.26  n_obs=256
+    [ak/linadam/rand_gmm_complex_20] round 4: kappa=0.050  path_len=5.65  n_obs=320
+  [ak/linadam] rand_gmm_complex_20 v6: it_rel10(sel) per round = [396, 451, 432, 425, 456]  E_truth = 1.092  (8s)
+    [rbf/linadam/rand_gmm_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_gmm_complex_30] round 1: kappa=0.762  path_len=5.80  n_obs=128
+    [rbf/linadam/rand_gmm_complex_30] round 2: kappa=0.525  path_len=5.39  n_obs=192
+    [rbf/linadam/rand_gmm_complex_30] round 3: kappa=0.288  path_len=5.04  n_obs=256
+    [rbf/linadam/rand_gmm_complex_30] round 4: kappa=0.050  path_len=5.08  n_obs=320
+  [rbf/linadam] rand_gmm_complex_30 v6: it_rel10(sel) per round = [396, 377, 436, 391, 348]  E_truth = 1.200  (4s)
+    [ak/linadam/rand_gmm_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_gmm_complex_30] round 1: kappa=0.762  path_len=5.51  n_obs=128
+    [ak/linadam/rand_gmm_complex_30] round 2: kappa=0.525  path_len=5.54  n_obs=192
+    [ak/linadam/rand_gmm_complex_30] round 3: kappa=0.288  path_len=5.29  n_obs=256
+    [ak/linadam/rand_gmm_complex_30] round 4: kappa=0.050  path_len=5.45  n_obs=320
+  [ak/linadam] rand_gmm_complex_30 v6: it_rel10(sel) per round = [396, 399, 455, 450, 446]  E_truth = 1.069  (8s)
+    [rbf/linadam/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=5.10  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=5.45  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=4.74  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=4.19  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_0 v6: it_rel10(sel) per round = [396, 444, 381, 428, 407]  E_truth = 9.767  (4s)
+    [ak/linadam/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=4.86  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=4.69  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=4.83  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=3.88  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_0 v6: it_rel10(sel) per round = [396, 235, 408, 438, 413]  E_truth = 6.976  (8s)
+    [rbf/linadam/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=5.48  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=4.83  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=5.26  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=4.81  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_10 v6: it_rel10(sel) per round = [396, 274, 409, 377, 410]  E_truth = 3.242  (4s)
+    [ak/linadam/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=5.11  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=4.87  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=4.90  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=4.61  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_10 v6: it_rel10(sel) per round = [396, 253, 401, 406, 441]  E_truth = 2.688  (8s)
+    [rbf/linadam/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=5.72  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=5.61  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=5.12  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=4.83  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_20 v6: it_rel10(sel) per round = [396, 446, 426, 297, 438]  E_truth = 12.574  (4s)
+    [ak/linadam/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=5.40  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=4.56  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=4.28  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_20 v6: it_rel10(sel) per round = [396, 442, 403, 421, 423]  E_truth = 8.347  (8s)
+    [rbf/linadam/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=5.49  n_obs=128
+    [rbf/linadam/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=5.82  n_obs=192
+    [rbf/linadam/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=5.18  n_obs=256
+    [rbf/linadam/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=4.28  n_obs=320
+  [rbf/linadam] rand_ana_poly_complex_30 v6: it_rel10(sel) per round = [396, 453, 447, 421, 341]  E_truth = 13.939  (4s)
+    [ak/linadam/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=5.24  n_obs=128
+    [ak/linadam/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=5.61  n_obs=192
+    [ak/linadam/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=4.62  n_obs=256
+    [ak/linadam/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=3.98  n_obs=320
+  [ak/linadam] rand_ana_poly_complex_30 v6: it_rel10(sel) per round = [396, 438, 446, 437, 407]  E_truth = 10.952  (8s)
+    [rbf/linadam/organic_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_0] round 1: kappa=0.762  path_len=5.20  n_obs=128
+    [rbf/linadam/organic_0] round 2: kappa=0.525  path_len=5.63  n_obs=192
+    [rbf/linadam/organic_0] round 3: kappa=0.288  path_len=5.35  n_obs=256
+    [rbf/linadam/organic_0] round 4: kappa=0.050  path_len=5.40  n_obs=320
+  [rbf/linadam] organic_0 v6: it_rel10(sel) per round = [396, 450, 416, 422, 429]  E_truth = 2.097  (4s)
+    [ak/linadam/organic_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_0] round 1: kappa=0.762  path_len=5.16  n_obs=128
+    [ak/linadam/organic_0] round 2: kappa=0.525  path_len=5.21  n_obs=192
+    [ak/linadam/organic_0] round 3: kappa=0.288  path_len=5.24  n_obs=256
+    [ak/linadam/organic_0] round 4: kappa=0.050  path_len=5.57  n_obs=320
+  [ak/linadam] organic_0 v6: it_rel10(sel) per round = [396, 450, 430, 439, 428]  E_truth = 1.182  (8s)
+    [rbf/linadam/organic_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_10] round 1: kappa=0.762  path_len=4.94  n_obs=128
+    [rbf/linadam/organic_10] round 2: kappa=0.525  path_len=5.44  n_obs=192
+    [rbf/linadam/organic_10] round 3: kappa=0.288  path_len=5.39  n_obs=256
+    [rbf/linadam/organic_10] round 4: kappa=0.050  path_len=5.35  n_obs=320
+  [rbf/linadam] organic_10 v6: it_rel10(sel) per round = [396, 414, 421, 402, 245]  E_truth = 6.226  (4s)
+    [ak/linadam/organic_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_10] round 1: kappa=0.762  path_len=4.92  n_obs=128
+    [ak/linadam/organic_10] round 2: kappa=0.525  path_len=5.62  n_obs=192
+    [ak/linadam/organic_10] round 3: kappa=0.288  path_len=5.32  n_obs=256
+    [ak/linadam/organic_10] round 4: kappa=0.050  path_len=4.61  n_obs=320
+  [ak/linadam] organic_10 v6: it_rel10(sel) per round = [396, 439, 418, 404, 432]  E_truth = 4.990  (8s)
+    [rbf/linadam/organic_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_20] round 1: kappa=0.762  path_len=5.16  n_obs=128
+    [rbf/linadam/organic_20] round 2: kappa=0.525  path_len=5.38  n_obs=192
+    [rbf/linadam/organic_20] round 3: kappa=0.288  path_len=5.44  n_obs=256
+    [rbf/linadam/organic_20] round 4: kappa=0.050  path_len=4.52  n_obs=320
+  [rbf/linadam] organic_20 v6: it_rel10(sel) per round = [396, 438, 446, 422, 441]  E_truth = 7.364  (4s)
+    [ak/linadam/organic_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_20] round 1: kappa=0.762  path_len=5.26  n_obs=128
+    [ak/linadam/organic_20] round 2: kappa=0.525  path_len=4.60  n_obs=192
+    [ak/linadam/organic_20] round 3: kappa=0.288  path_len=4.52  n_obs=256
+    [ak/linadam/organic_20] round 4: kappa=0.050  path_len=4.72  n_obs=320
+  [ak/linadam] organic_20 v6: it_rel10(sel) per round = [396, 420, 438, 406, 402]  E_truth = 4.129  (8s)
+    [rbf/linadam/organic_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/organic_30] round 1: kappa=0.762  path_len=5.51  n_obs=128
+    [rbf/linadam/organic_30] round 2: kappa=0.525  path_len=5.40  n_obs=192
+    [rbf/linadam/organic_30] round 3: kappa=0.288  path_len=5.07  n_obs=256
+    [rbf/linadam/organic_30] round 4: kappa=0.050  path_len=4.65  n_obs=320
+  [rbf/linadam] organic_30 v6: it_rel10(sel) per round = [396, 234, 412, 411, 441]  E_truth = 28.202  (4s)
+    [ak/linadam/organic_30] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/organic_30] round 1: kappa=0.762  path_len=4.68  n_obs=128
+    [ak/linadam/organic_30] round 2: kappa=0.525  path_len=4.81  n_obs=192
+    [ak/linadam/organic_30] round 3: kappa=0.288  path_len=3.97  n_obs=256
+    [ak/linadam/organic_30] round 4: kappa=0.050  path_len=3.78  n_obs=320
+  [ak/linadam] organic_30 v6: it_rel10(sel) per round = [396, 331, 385, 442, 402]  E_truth = 22.925  (8s)
+    [rbf/linadam/cjk_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/cjk_0] round 1: kappa=0.762  path_len=5.88  n_obs=128
+    [rbf/linadam/cjk_0] round 2: kappa=0.525  path_len=5.84  n_obs=192
+    [rbf/linadam/cjk_0] round 3: kappa=0.288  path_len=5.96  n_obs=256
+    [rbf/linadam/cjk_0] round 4: kappa=0.050  path_len=4.95  n_obs=320
+  [rbf/linadam] cjk_0 v6: it_rel10(sel) per round = [396, 427, 427, 368, 432]  E_truth = 4.671  (4s)
+    [ak/linadam/cjk_0] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/cjk_0] round 1: kappa=0.762  path_len=5.68  n_obs=128
+    [ak/linadam/cjk_0] round 2: kappa=0.525  path_len=5.84  n_obs=192
+    [ak/linadam/cjk_0] round 3: kappa=0.288  path_len=5.07  n_obs=256
+    [ak/linadam/cjk_0] round 4: kappa=0.050  path_len=5.44  n_obs=320
+  [ak/linadam] cjk_0 v6: it_rel10(sel) per round = [396, 457, 403, 418, 411]  E_truth = 2.402  (8s)
+    [rbf/linadam/cjk_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/cjk_10] round 1: kappa=0.762  path_len=5.87  n_obs=128
+    [rbf/linadam/cjk_10] round 2: kappa=0.525  path_len=5.85  n_obs=192
+    [rbf/linadam/cjk_10] round 3: kappa=0.288  path_len=5.64  n_obs=256
+    [rbf/linadam/cjk_10] round 4: kappa=0.050  path_len=5.39  n_obs=320
+  [rbf/linadam] cjk_10 v6: it_rel10(sel) per round = [396, 420, 399, 430, 428]  E_truth = 4.782  (4s)
+    [ak/linadam/cjk_10] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/cjk_10] round 1: kappa=0.762  path_len=5.50  n_obs=128
+    [ak/linadam/cjk_10] round 2: kappa=0.525  path_len=5.86  n_obs=192
+    [ak/linadam/cjk_10] round 3: kappa=0.288  path_len=5.32  n_obs=256
+    [ak/linadam/cjk_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [ak/linadam] cjk_10 v6: it_rel10(sel) per round = [396, 442, 447, 413, 448]  E_truth = 4.050  (8s)
+    [rbf/linadam/cjk_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [rbf/linadam/cjk_20] round 1: kappa=0.762  path_len=5.66  n_obs=128
+    [rbf/linadam/cjk_20] round 2: kappa=0.525  path_len=6.21  n_obs=192
+    [rbf/linadam/cjk_20] round 3: kappa=0.288  path_len=6.08  n_obs=256
+    [rbf/linadam/cjk_20] round 4: kappa=0.050  path_len=5.02  n_obs=320
+  [rbf/linadam] cjk_20 v6: it_rel10(sel) per round = [396, 424, 355, 427, 439]  E_truth = 6.965  (4s)
+    [ak/linadam/cjk_20] round 0: kappa=1.000  path_len=5.62  n_obs=64
+    [ak/linadam/cjk_20] round 1: kappa=0.762  path_len=5.59  n_obs=128
+    [ak/linadam/cjk_20] round 2: kappa=0.525  path_len=5.75  n_obs=192
+    [ak/linadam/cjk_20] round 3: kappa=0.288  path_len=5.57  n_obs=256
+    [ak/linadam/cjk_20] round 4: kappa=0.050  path_len=4.84  n_obs=320
+  [ak/linadam] cjk_20 v6: it_rel10(sel) per round = [396, 362, 443, 439, 437]  E_truth = 6.649  (8s)
+[job] Mon Dec  7 16:42:20 CET 2026 finished (exit 0)
+[job] Mon Dec  7 16:49:24 CET 2026 job=261329_5 restart=2 node=gn06 gpu=NVIDIA RTX A5000
+[job] Mon Dec  7 16:49:33 2026 pipeline=2d method=linadam mode=mission device=cuda
+[mission] 2d/linadam: 350 missions stored in results/round_convergence/2d/linadam.db, 0 to do
+[job] Mon Dec  7 16:49:48 CET 2026 finished (exit 0)

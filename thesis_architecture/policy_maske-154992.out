@@ -1,0 +1,26 @@
+==========================================================
+Gelernte Regler — ganze Kette
+  Budget      : 1320 min (Ende 13:56)
+  Formen      : 150 Training (Split 'train'), 25 Auswertung (immer 'val'), n_max 10, Seeds 2
+  Maskierung  : an -- unbekannter Anteil ~Uniform(0.5, 0.9), Dateien mit Suffix '_maske'
+  Kandidaten  : 4 Modelle x 4 Parameter x [0 25 100]
+  Job         : 154992   Knoten: dgx-station
+==========================================================
+Tesla V100-DGXS-32GB, 32768 MiB
+torch 2.7.1+cu118 cuda True
+  Kandidaten je Entscheidung: 48
+  Erwartung (Massstab RTX 2070 SUPER, schnellere Karte entsprechend weniger):
+    Stufe 1 Orakel        ~912 min  (144000 geplante Wolken)
+    Stufe 2 Option A      ~10 min
+    Stufe 3 PPO           bis 216 min (200 Iterationen; Budget bremst frueher)
+    Stufe 4 Auswertung    ~10 min + ~121 min fuer die Orakelspalte
+    Summe                 ~1269 min von 1320 min
+
+[1/4] Orakel — Budget 1039 min  (15:57)
+Device: cuda   Kandidaten/Runde: 48 (4 Modelle x 4 Parameter x 3 SVGD-Budgets)
+Formen (150, Split 'train'): rand_gmm_31, rand_ana_poly_68, v_lc, rand_gmm_23, digit_3, greek_upper_14, rand_gmm_182, rand_gmm_76, greek_upper_16, rand_ana_poly_16, rand_ana_poly_88, rand_ana_poly_100, greek_lower_10, rand_gmm_82, rand_ana_poly_164, greek_upper_1, rand_ana_poly_53, rand_gmm_30, rand_gmm_77, rand_gmm_118, rand_ana_poly_128, rand_ana_poly_2, rand_gmm_156, rand_ana_poly_74, I, rand_ana_poly_147, rand_gmm_116, rand_gmm_95, rand_gmm_112, rand_gmm_78, korean_24, rand_gmm_29, rand_gmm_90, r_lc, rand_gmm_145, W, rand_ana_poly_119, greek_upper_10, rand_gmm_94, rand_gmm_17, rand_ana_poly_54, rand_gmm_84, rand_gmm_21, rand_gmm_44, rand_ana_poly_82, rand_gmm_4, rand_gmm_6, rand_ana_poly_8, rand_gmm_42, rand_gmm_37, greek_lower_6, greek_lower_14, rand_ana_poly_124, rand_gmm_170, digit_0, rand_gmm_66, rand_gmm_164, korean_26, korean_15, rand_ana_poly_43, rand_gmm_47, rand_ana_poly_55, n_lc, rand_gmm_27, F, greek_lower_11, rand_gmm_171, rand_gmm_55, rand_ana_poly_59, rand_ana_poly_138, greek_lower_12, rand_ana_poly_153, rand_gmm_159, rand_ana_poly_24, rand_ana_poly_92, rand_ana_poly_93, rand_gmm_54, rand_ana_poly_17, rand_gmm_80, korean_22, M, H, rand_ana_poly_127, rand_gmm_113, rand_ana_poly_81, rand_ana_poly_110, rand_ana_poly_29, greek_lower_7, rand_ana_poly_111, c_lc, greek_upper_19, rand_gmm_51, rand_gmm_129, rand_gmm_74, rand_gmm_49, greek_lower_13, greek_lower_18, rand_ana_poly_104, rand_ana_poly_79, rand_gmm_22, rand_gmm_97, rand_ana_poly_47, rand_gmm_104, rand_ana_poly_38, greek_lower_3, rand_ana_poly_5, rand_gmm_38, rand_ana_poly_78, rand_gmm_19, rand_gmm_180, o_lc, rand_ana_poly_77, greek_upper_11, korean_0, rand_ana_poly_33, rand_ana_poly_174, rand_ana_poly_113, rand_gmm_25, h_lc, rand_gmm_111, J, rand_gmm_134, rand_ana_poly_170, rand_gmm_100, rand_gmm_128, rand_ana_poly_86, rand_gmm_158, rand_gmm_65, korean_27, rand_ana_poly_6, rand_ana_poly_4, D, T, rand_ana_poly_173, rand_gmm_130, greek_upper_18, rand_gmm_120, rand_gmm_181, rand_ana_poly_36, rand_ana_poly_156, rand_gmm_8, rand_ana_poly_134, greek_upper_8, rand_gmm_46, korean_28, rand_gmm_9, rand_ana_poly_91, rand_gmm_147, rand_gmm_136, rand_ana_poly_151
+  Seed 0: Runde 1/10  (17737.6s/Runde, noch 2660.6 min)
+  Seed 0: Runde 2/10  (18065.0s/Runde, noch 2408.7 min)
+  Seed 0: Runde 3/10  (19106.7s/Runde, noch 2229.1 min)
+    Abbruch nach 3 von 10 Runden (Zeitbudget erschoepft (955.3 min)) — geschrieben wird, was vorliegt.
+  Seed 0: J* = 0.2924 bei n = 3  (q = 0.2006, 955.3 min)

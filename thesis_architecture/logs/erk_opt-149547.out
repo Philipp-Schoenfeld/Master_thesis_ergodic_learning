@@ -1,0 +1,190 @@
+Job 149547 auf cn03, Sat Sep  5 18:26:32 CEST 2026
+NVIDIA GeForce RTX 2080 Ti, 11264 MiB
+
+=== Laengeneinheit-Mission: Suche nach der besten Einstellung ===
+  Modelle       : ucb, eid, mass, niveau
+  Studie        : beide
+  Formen        : 25 Holdout   Runden bis 12
+  Suche         : voll   16 Parameterpunkte   2 Startwert(e)
+  SVGD-Raster   : 0, 25, 50, 100, 200, 400 (volles Kreuzprodukt mit dem Parameterraster)
+  Laengeneinheit: 1.4142 (Diagonale von [0,1]^2)
+  Zielfunktion  : J = q + 0.02*n + 0.004*t   (q ueber 'cov')
+  Geraet        : cuda
+  25 Formen geladen (0m12s): A, greek_upper_0, korean_5, digit_5, a_lc, rand_gmm_10 ...
+  Netz          : netz2d_startpunkt.pt (nxi=25, startpunkt-konditioniert)
+  SVGD          : 14 Arbeitsprozesse
+  Kalibriere Rundenkosten ...
+    Planung 5.83 s/Runde (25 Formen), SVGD 34.99 ms je Iteration und Runde
+
+  Arbeitsliste: 768 Auswertungen, 695 fertig, 73 offen
+    Durchgang                 fertig   offen
+    ----------------------------------------
+    svgd=0, seed=0                64       0
+    svgd=25, seed=0               64       0
+    svgd=50, seed=0               64       0
+    svgd=100, seed=0              64       0
+    svgd=200, seed=0              64       0
+    svgd=400, seed=0              64       0
+    svgd=0, seed=1                64       0
+    svgd=25, seed=1               64       0
+    svgd=50, seed=1               64       0
+    svgd=100, seed=1              64       0
+    svgd=200, seed=1              55       9  <-- laeuft
+    svgd=400, seed=1               0      64
+
+  Geplant: 73 Auswertungen x 12 Runden x 25 Formen
+  Geschaetzter Aufwand: 4h36m (fertig gegen 05.09. 23:04)
+    svgd=200                                 9 x 12 Runden a  12.8 s = 23m05s
+    svgd=400                                64 x 12 Runden a  19.8 s = 4h13m
+
+  [1/73]   [........................]   0.9%  vergangen 2m34s  Rest 4h34m  fertig ~23:04  | niveau tau=0.431  svgd=200  -> J=0.2846 bei n=8 (q=0.108, 2m34s)
+  [2/73]   [........................]   1.9%  vergangen 5m08s  Rest 4h31m  fertig ~23:04  | niveau tau=0.489  svgd=200  -> J=0.2775 bei n=7 (q=0.123, 2m33s)
+  [3/73]   [#.......................]   2.8%  vergangen 7m42s  Rest 4h29m  fertig ~23:04  | niveau tau=0.548  svgd=200  -> J=0.2756 bei n=6 (q=0.144, 2m33s)
+  [4/73]   [#.......................]   3.7%  vergangen 10m15s  Rest 4h26m  fertig ~23:04  | niveau tau=0.607  svgd=200  -> J=0.2802 bei n=6 (q=0.148, 2m33s)
+  [5/73]   [#.......................]   4.6%  vergangen 12m48s  Rest 4h24m  fertig ~23:04  | niveau tau=0.665  svgd=200  -> J=0.2734 bei n=6 (q=0.141, 2m32s)
+  [6/73]   [#.......................]   5.5%  vergangen 15m21s  Rest 4h21m  fertig ~23:04  | niveau tau=0.724  svgd=200  -> J=0.2734 bei n=6 (q=0.141, 2m32s)
+  [7/73]   [##......................]   6.5%  vergangen 17m54s  Rest 4h18m  fertig ~23:04  | niveau tau=0.783  svgd=200  -> J=0.2706 bei n=5 (q=0.161, 2m32s)
+  [8/73]   [##......................]   7.4%  vergangen 20m27s  Rest 4h16m  fertig ~23:04  | niveau tau=0.841  svgd=200  -> J=0.2765 bei n=6 (q=0.144, 2m32s)
+  [9/73]   [##......................]   8.3%  vergangen 23m00s  Rest 4h13m  fertig ~23:04  | niveau tau=0.900  svgd=200  -> J=0.2720 bei n=6 (q=0.140, 2m32s)
+  [10/73]   [##......................]   9.7%  vergangen 26m58s  Rest 4h09m  fertig ~23:04  | ucb    kappa=0.150  svgd=400  -> J=0.3109 bei n=8 (q=0.126, 3m58s)
+  [11/73]   [###.....................]  11.2%  vergangen 30m56s  Rest 4h05m  fertig ~23:04  | ucb    kappa=0.199  svgd=400  -> J=0.3008 bei n=8 (q=0.116, 3m57s)
+  [12/73]   [###.....................]  12.6%  vergangen 34m54s  Rest 4h02m  fertig ~23:04  | ucb    kappa=0.263  svgd=400  -> J=0.3169 bei n=8 (q=0.132, 3m57s)
+  [13/73]   [###.....................]  14.0%  vergangen 38m52s  Rest 3h58m  fertig ~23:04  | ucb    kappa=0.347  svgd=400  -> J=0.3172 bei n=7 (q=0.155, 3m57s)
+  [14/73]   [####....................]  15.5%  vergangen 42m49s  Rest 3h54m  fertig ~23:04  | ucb    kappa=0.460  svgd=400  -> J=0.3030 bei n=7 (q=0.141, 3m57s)
+  [15/73]   [####....................]  16.9%  vergangen 46m46s  Rest 3h50m  fertig ~23:04  | ucb    kappa=0.608  svgd=400  -> J=0.3145 bei n=6 (q=0.176, 3m57s)
+  [16/73]   [####....................]  18.3%  vergangen 50m43s  Rest 3h46m  fertig ~23:04  | ucb    kappa=0.805  svgd=400  -> J=0.3098 bei n=7 (q=0.148, 3m56s)
+       Zwischenstand geschrieben (16/73 dieses Aufrufs)
+  [17/73]   [#####...................]  19.7%  vergangen 54m46s  Rest 3h42m  fertig ~23:04  | ucb    kappa=1.065  svgd=400  -> J=0.2967 bei n=6 (q=0.158, 3m56s)
+  [18/73]   [#####...................]  21.2%  vergangen 58m43s  Rest 3h38m  fertig ~23:04  | ucb    kappa=1.409  svgd=400  -> J=0.2986 bei n=7 (q=0.137, 3m56s)
+  [19/73]   [#####...................]  22.6%  vergangen 1h02m  Rest 3h34m  fertig ~23:04  | ucb    kappa=1.864  svgd=400  -> J=0.3005 bei n=6 (q=0.162, 3m56s)
+  [20/73]   [######..................]  24.0%  vergangen 1h06m  Rest 3h30m  fertig ~23:04  | ucb    kappa=2.466  svgd=400  -> J=0.3038 bei n=6 (q=0.165, 3m56s)
+  [21/73]   [######..................]  25.4%  vergangen 1h10m  Rest 3h26m  fertig ~23:04  | ucb    kappa=3.263  svgd=400  -> J=0.3062 bei n=6 (q=0.167, 3m56s)
+  [22/73]   [######..................]  26.9%  vergangen 1h14m  Rest 3h22m  fertig ~23:04  | ucb    kappa=4.317  svgd=400  -> J=0.3096 bei n=7 (q=0.148, 3m56s)
+  [23/73]   [#######.................]  28.3%  vergangen 1h18m  Rest 3h18m  fertig ~23:04  | ucb    kappa=5.712  svgd=400  -> J=0.3037 bei n=7 (q=0.142, 3m55s)
+  [24/73]   [#######.................]  29.7%  vergangen 1h22m  Rest 3h14m  fertig ~23:04  | ucb    kappa=7.558  svgd=400  -> J=0.3046 bei n=7 (q=0.143, 3m56s)
+  [25/73]   [#######.................]  31.1%  vergangen 1h26m  Rest 3h10m  fertig ~23:04  | ucb    kappa=10.000 svgd=400  -> J=0.3169 bei n=7 (q=0.155, 3m55s)
+  [26/73]   [########................]  32.5%  vergangen 1h30m  Rest 3h06m  fertig ~23:04  | eid    kappa=0.150  svgd=400  -> J=0.3364 bei n=6 (q=0.198, 3m57s)
+  [27/73]   [########................]  34.0%  vergangen 1h34m  Rest 3h02m  fertig ~23:04  | eid    kappa=0.199  svgd=400  -> J=0.3288 bei n=8 (q=0.144, 3m58s)
+  [28/73]   [########................]  35.4%  vergangen 1h38m  Rest 2h58m  fertig ~23:04  | eid    kappa=0.263  svgd=400  -> J=0.3461 bei n=8 (q=0.161, 3m57s)
+  [29/73]   [#########...............]  36.8%  vergangen 1h42m  Rest 2h54m  fertig ~23:04  | eid    kappa=0.347  svgd=400  -> J=0.3350 bei n=8 (q=0.150, 3m58s)
+  [30/73]   [#########...............]  38.3%  vergangen 1h46m  Rest 2h50m  fertig ~23:04  | eid    kappa=0.460  svgd=400  -> J=0.3282 bei n=8 (q=0.143, 3m58s)
+  [31/73]   [##########..............]  39.7%  vergangen 1h50m  Rest 2h46m  fertig ~23:04  | eid    kappa=0.608  svgd=400  -> J=0.3339 bei n=8 (q=0.149, 3m57s)
+  [32/73]   [##########..............]  41.1%  vergangen 1h54m  Rest 2h43m  fertig ~23:04  | eid    kappa=0.805  svgd=400  -> J=0.3209 bei n=8 (q=0.136, 3m57s)
+       Zwischenstand geschrieben (32/73 dieses Aufrufs)
+  [33/73]   [##########..............]  42.6%  vergangen 1h58m  Rest 2h39m  fertig ~23:04  | eid    kappa=1.065  svgd=400  -> J=0.3278 bei n=9 (q=0.119, 3m57s)
+  [34/73]   [###########.............]  44.0%  vergangen 2h02m  Rest 2h35m  fertig ~23:04  | eid    kappa=1.409  svgd=400  -> J=0.3242 bei n=7 (q=0.162, 3m57s)
+  [35/73]   [###########.............]  45.4%  vergangen 2h06m  Rest 2h31m  fertig ~23:04  | eid    kappa=1.864  svgd=400  -> J=0.3067 bei n=7 (q=0.145, 3m57s)
+  [36/73]   [###########.............]  46.9%  vergangen 2h09m  Rest 2h27m  fertig ~23:04  | eid    kappa=2.466  svgd=400  -> J=0.3315 bei n=7 (q=0.170, 3m57s)
+  [37/73]   [############............]  48.3%  vergangen 2h13m  Rest 2h23m  fertig ~23:04  | eid    kappa=3.263  svgd=400  -> J=0.3236 bei n=9 (q=0.115, 3m57s)
+  [38/73]   [############............]  49.7%  vergangen 2h17m  Rest 2h19m  fertig ~23:04  | eid    kappa=4.317  svgd=400  -> J=0.3290 bei n=8 (q=0.144, 3m57s)
+  [39/73]   [############............]  51.1%  vergangen 2h21m  Rest 2h15m  fertig ~23:04  | eid    kappa=5.712  svgd=400  -> J=0.3080 bei n=7 (q=0.146, 3m57s)
+  [40/73]   [#############...........]  52.6%  vergangen 2h25m  Rest 2h11m  fertig ~23:04  | eid    kappa=7.558  svgd=400  -> J=0.3266 bei n=8 (q=0.142, 3m57s)
+  [41/73]   [#############...........]  54.0%  vergangen 2h29m  Rest 2h07m  fertig ~23:04  | eid    kappa=10.000 svgd=400  -> J=0.3298 bei n=8 (q=0.145, 3m57s)
+  [42/73]   [#############...........]  55.4%  vergangen 2h33m  Rest 2h03m  fertig ~23:04  | mass   w=0.050  svgd=400  -> J=0.3443 bei n=9 (q=0.136, 3m57s)
+  [43/73]   [##############..........]  56.9%  vergangen 2h37m  Rest 1h59m  fertig ~23:04  | mass   w=0.110  svgd=400  -> J=0.3172 bei n=8 (q=0.132, 3m58s)
+  [44/73]   [##############..........]  58.3%  vergangen 2h41m  Rest 1h55m  fertig ~23:04  | mass   w=0.170  svgd=400  -> J=0.3195 bei n=8 (q=0.134, 3m58s)
+  [45/73]   [##############..........]  59.7%  vergangen 2h45m  Rest 1h51m  fertig ~23:04  | mass   w=0.230  svgd=400  -> J=0.3257 bei n=7 (q=0.164, 3m58s)
+  [46/73]   [###############.........]  61.2%  vergangen 2h49m  Rest 1h47m  fertig ~23:04  | mass   w=0.290  svgd=400  -> J=0.3200 bei n=8 (q=0.135, 3m58s)
+  [47/73]   [###############.........]  62.6%  vergangen 2h53m  Rest 1h43m  fertig ~23:04  | mass   w=0.350  svgd=400  -> J=0.3060 bei n=7 (q=0.144, 3m57s)
+  [48/73]   [###############.........]  64.0%  vergangen 2h57m  Rest 1h39m  fertig ~23:04  | mass   w=0.410  svgd=400  -> J=0.3198 bei n=7 (q=0.158, 3m57s)
+       Zwischenstand geschrieben (48/73 dieses Aufrufs)
+  [49/73]   [################........]  65.5%  vergangen 3h01m  Rest 1h35m  fertig ~23:04  | mass   w=0.470  svgd=400  -> J=0.3139 bei n=7 (q=0.152, 3m57s)
+  [50/73]   [################........]  66.9%  vergangen 3h05m  Rest 1h31m  fertig ~23:04  | mass   w=0.530  svgd=400  -> J=0.3158 bei n=8 (q=0.131, 3m56s)
+  [51/73]   [################........]  68.3%  vergangen 3h09m  Rest 1h27m  fertig ~23:04  | mass   w=0.590  svgd=400  -> J=0.3220 bei n=7 (q=0.160, 3m56s)
+  [52/73]   [#################.......]  69.7%  vergangen 3h13m  Rest 1h23m  fertig ~23:04  | mass   w=0.650  svgd=400  -> J=0.3122 bei n=7 (q=0.150, 3m56s)
+  [53/73]   [#################.......]  71.1%  vergangen 3h17m  Rest 1h19m  fertig ~23:04  | mass   w=0.710  svgd=400  -> J=0.3051 bei n=7 (q=0.143, 3m56s)
+  [54/73]   [#################.......]  72.6%  vergangen 3h21m  Rest 1h15m  fertig ~23:04  | mass   w=0.770  svgd=400  -> J=0.3029 bei n=6 (q=0.164, 3m56s)
+  [55/73]   [##################......]  74.0%  vergangen 3h25m  Rest 1h12m  fertig ~23:04  | mass   w=0.830  svgd=400  -> J=0.3024 bei n=7 (q=0.141, 3m55s)
+  [56/73]   [##################......]  75.4%  vergangen 3h29m  Rest 1h08m  fertig ~23:04  | mass   w=0.890  svgd=400  -> J=0.3016 bei n=6 (q=0.163, 3m55s)
+  [57/73]   [##################......]  76.8%  vergangen 3h33m  Rest 1h04m  fertig ~23:04  | mass   w=0.950  svgd=400  -> J=0.3139 bei n=7 (q=0.152, 3m55s)
+  [58/73]   [###################.....]  78.2%  vergangen 3h37m  Rest 1h00m  fertig ~23:04  | niveau tau=0.020  svgd=400  -> J=0.3402 bei n=7 (q=0.178, 3m57s)
+  [59/73]   [###################.....]  79.7%  vergangen 3h40m  Rest 56m16s  fertig ~23:04  | niveau tau=0.079  svgd=400  -> J=0.3546 bei n=9 (q=0.146, 3m57s)
+  [60/73]   [###################.....]  81.1%  vergangen 3h44m  Rest 52m19s  fertig ~23:04  | niveau tau=0.137  svgd=400  -> J=0.3284 bei n=7 (q=0.166, 3m57s)
+  [61/73]   [####################....]  82.5%  vergangen 3h48m  Rest 48m21s  fertig ~23:04  | niveau tau=0.196  svgd=400  -> J=0.3372 bei n=8 (q=0.152, 3m57s)
+  [62/73]   [####################....]  84.0%  vergangen 3h52m  Rest 44m23s  fertig ~23:04  | niveau tau=0.255  svgd=400  -> J=0.3044 bei n=6 (q=0.166, 3m57s)
+  [63/73]   [####################....]  85.4%  vergangen 3h56m  Rest 40m26s  fertig ~23:04  | niveau tau=0.313  svgd=400  -> J=0.3123 bei n=7 (q=0.150, 3m57s)
+  [64/73]   [#####################...]  86.8%  vergangen 4h00m  Rest 36m29s  fertig ~23:04  | niveau tau=0.372  svgd=400  -> J=0.3161 bei n=8 (q=0.131, 3m56s)
+       Zwischenstand geschrieben (64/73 dieses Aufrufs)
+  [65/73]   [#####################...]  88.2%  vergangen 4h04m  Rest 32m33s  fertig ~23:04  | niveau tau=0.431  svgd=400  -> J=0.2913 bei n=7 (q=0.129, 3m56s)
+  [66/73]   [######################..]  89.7%  vergangen 4h08m  Rest 28m37s  fertig ~23:04  | niveau tau=0.489  svgd=400  -> J=0.2982 bei n=7 (q=0.136, 3m55s)
+  [67/73]   [######################..]  91.1%  vergangen 4h12m  Rest 24m41s  fertig ~23:04  | niveau tau=0.548  svgd=400  -> J=0.2950 bei n=7 (q=0.133, 3m55s)
+  [68/73]   [######################..]  92.5%  vergangen 4h16m  Rest 20m46s  fertig ~23:04  | niveau tau=0.607  svgd=400  -> J=0.2835 bei n=6 (q=0.145, 3m55s)
+  [69/73]   [#######################.]  93.9%  vergangen 4h20m  Rest 16m52s  fertig ~23:04  | niveau tau=0.665  svgd=400  -> J=0.2837 bei n=7 (q=0.122, 3m53s)
+  [70/73]   [#######################.]  95.3%  vergangen 4h24m  Rest 12m58s  fertig ~23:04  | niveau tau=0.724  svgd=400  -> J=0.2771 bei n=6 (q=0.139, 3m53s)
+  [71/73]   [#######################.]  96.7%  vergangen 4h28m  Rest 9m05s  fertig ~23:04  | niveau tau=0.783  svgd=400  -> J=0.2826 bei n=6 (q=0.144, 3m53s)
+  [72/73]   [########################]  98.1%  vergangen 4h32m  Rest 5m12s  fertig ~23:04  | niveau tau=0.841  svgd=400  -> J=0.2950 bei n=6 (q=0.156, 3m53s)
+  [73/73]   [########################]  99.5%  vergangen 4h36m  Rest 1m19s  fertig ~23:04  | niveau tau=0.900  svgd=400  -> J=0.2958 bei n=7 (q=0.134, 3m52s)
+
+  Fertig in 4h36m, 73 gerechnete Auswertungen.
+
+  Gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/suche_ohne_svgd.csv
+  Gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/kurven_ohne_svgd.csv
+  Gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/alle_laeufe_ohne_svgd.csv  (38400 Messzeilen)
+  Gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/lauf_ohne_svgd.json
+
+  Ohne SVGD — Rangfolge (beste 12)
+    Modell     Parameter   SVGD    n        J       q      cov     E_erg    rmse     t/s
+    ------------------------------------------------------------------------------------
+    niveau  tau=0.431         0    6   0.2612   0.141   0.0391   0.06077  0.1557     1.7
+    ucb     kappa=0.460         0    6   0.2615   0.141   0.0389   0.05992  0.1664     1.6
+    niveau  tau=0.665         0    6   0.2617   0.142   0.0394   0.06233  0.1521     1.7
+    mass    w=0.470         0    6   0.2620   0.142   0.0399   0.04638  0.1532     1.7
+    niveau  tau=0.607         0    7   0.2628   0.123   0.0336   0.05225  0.1204     2.0
+    niveau  tau=0.783         0    6   0.2629   0.143   0.0396   0.06698  0.1403     1.7
+    niveau  tau=0.548         0    6   0.2630   0.143   0.0396   0.05955  0.1611     1.7
+    niveau  tau=0.489         0    7   0.2640   0.124   0.0343   0.07172  0.1363     2.0
+    niveau  tau=0.548         0    7   0.2641   0.124   0.0342   0.05244  0.1307     2.0
+    niveau  tau=0.900         0    6   0.2648   0.145   0.0397   0.05821  0.1292     1.7
+    mass    w=0.710         0    6   0.2652   0.145   0.0401   0.07128  0.1471     1.6
+    niveau  tau=0.665         0    6   0.2652   0.145   0.0398   0.08139  0.1366     1.7
+
+    Bestes Ergebnis: niveau mit tau=0.431, 0 SVGD-Iterationen, 6 Ausfuehrungen
+    -> 6 x 1.414 = 8.49 Laengeneinheiten Weg, Restfehler q = 0.141 des blinden Ausgangswerts
+
+  Bestes je Zieldichte-Modell
+    Modell     Parameter   SVGD    n        J       q
+    -------------------------------------------------
+    ucb     kappa=0.460         0    6   0.2615   0.141
+    eid     kappa=3.263         0    7   0.2708   0.131
+    mass    w=0.470         0    6   0.2620   0.142
+    niveau  tau=0.431         0    6   0.2612   0.141
+  Gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/suche_mit_svgd.csv
+  Gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/kurven_mit_svgd.csv
+  Gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/alle_laeufe_mit_svgd.csv  (230400 Messzeilen)
+  Gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/lauf_mit_svgd.json
+
+  Mit SVGD — Rangfolge (beste 12)
+    Modell     Parameter   SVGD    n        J       q      cov     E_erg    rmse     t/s
+    ------------------------------------------------------------------------------------
+    niveau  tau=0.607        25    6   0.2581   0.131   0.0365   0.04938  0.1461     1.7
+    niveau  tau=0.841        25    6   0.2583   0.131   0.0362   0.06735  0.1269     1.7
+    niveau  tau=0.489        50    6   0.2594   0.132   0.0365   0.05124  0.1369     1.8
+    niveau  tau=0.607        50    6   0.2598   0.132   0.0367   0.04633  0.1314     1.8
+    niveau  tau=0.548       100    6   0.2606   0.132   0.0364   0.04637  0.1490     2.2
+    niveau  tau=0.431        25    7   0.2609   0.113   0.0311   0.03150  0.1252     2.0
+    niveau  tau=0.489       100    7   0.2614   0.111   0.0308   0.04798  0.1256     2.6
+    niveau  tau=0.724        25    5   0.2621   0.156   0.0431   0.05623  0.1466     1.4
+    niveau  tau=0.548        25    6   0.2624   0.136   0.0375   0.06319  0.1398     1.7
+    niveau  tau=0.489       100    6   0.2631   0.134   0.0373   0.04605  0.1471     2.2
+    niveau  tau=0.724        50    6   0.2632   0.136   0.0372   0.05024  0.1326     1.8
+    niveau  tau=0.548       100    6   0.2634   0.134   0.0371   0.06049  0.1373     2.2
+
+    Bestes Ergebnis: niveau mit tau=0.607, 25 SVGD-Iterationen, 6 Ausfuehrungen
+    -> 6 x 1.414 = 8.49 Laengeneinheiten Weg, Restfehler q = 0.131 des blinden Ausgangswerts
+
+  Bestes je Zieldichte-Modell
+    Modell     Parameter   SVGD    n        J       q
+    -------------------------------------------------
+    ucb     kappa=0.460         0    6   0.2678   0.141
+    eid     kappa=2.466        25    7   0.2708   0.123
+    mass    w=0.530        25    6   0.2675   0.140
+    niveau  tau=0.607        25    6   0.2581   0.131
+
+  Gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/bestwerte_beide.json
+
+  Arbeitsliste vollstaendig abgearbeitet (768 Auswertungen).
+
+  Abbildungen erzeugen:
+    python -m exploration_optimierung.plots
+
+Ende Sat Sep  5 23:03:47 CEST 2026

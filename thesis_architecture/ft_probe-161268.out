@@ -1,0 +1,18 @@
+Knoten: dgx-station   Start: Sat Oct  3 07:13:33 CEST 2026
+  Datensatz: /home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/ergodic_dataset_improved_final.db
+
+======================================================================
+  Particle Cross-Attention Flow Matching
+  device=cuda  nxi=25  D=384  n_particles=256
+  epochs=5  sample_mode=uniform
+  CFG: p_drop=0.1  cfg_weight=2.0
+======================================================================
+  Precomputing 128x128 density grids for all shapes (this takes a moment)...
+  Loaded 3408 train shapes and 72 val shapes from DB
+  Training: 3408 shapes, 255600 samples
+  Model params: 87,494,018
+
+  Finetuning: Gewichte aus checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_08_26_04h30min_nxi25_D384_N256_C75_flip0.0_START_FLAT400_L500_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_final.pt geladen (frischer Optimizer/Scheduler, 5 neue Epochen)
+  Ergodic loss term active: metric=sinkhorn, weight=1300.0, blur=0.05, scaling=0.5, t_power=2.0
+
+  [!] Training interrupted at epoch 1. Saving emergency state...

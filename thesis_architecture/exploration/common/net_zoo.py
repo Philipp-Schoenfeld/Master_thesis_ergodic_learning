@@ -44,7 +44,7 @@ ENTRIES = (
         '25 % of the loss on the ergodic term. Compare with the 630 run (same schedule).'),
     NetEntry(
         'lam630', 'U-Net, λ=630 (~50 % erg.)',
-        r'^(?!.*DIT).*LAMERG50',
+        r'^(?!.*DIT)(?!.*UNROLL).*LAMERG50',     # not the unroll-trained run (2026-12-12)
         'Lambda ablation: 180 epochs, ergodic-loss weight 630 (about 50 % of the loss on the\n'
         'ergodic term). U-Net counterpart of the DiT run below.'),
     NetEntry(

@@ -1,0 +1,49 @@
+[job] Mon Oct 12 11:35:04 CEST 2026 replot -> results/mission_eval_budget_matched_fullexec_20261011_sun
+[continuous] half_known/eid/cfm: 25 missions, 2940 alternatives
+[continuous] half_known/eid/linear: 25 missions, 4260 alternatives
+[continuous] half_known/eid/random_walk: 25 missions, 3720 alternatives
+[continuous] half_known/lse/linear: 25 missions, 9900 alternatives
+[continuous] half_known/ucb/linear: 25 missions, 9450 alternatives
+[continuous] half_known/lse/cfm: 25 missions, 10440 alternatives
+[continuous] half_known/ucb/cfm: 25 missions, 5280 alternatives
+[continuous] half_known/lse/random_walk: 25 missions, 7860 alternatives
+[continuous] none_known/eid/linear: 25 missions, 4530 alternatives
+[continuous] none_known/eid/cfm: 25 missions, 3060 alternatives
+[continuous] half_known/ucb/random_walk: 25 missions, 5760 alternatives
+[continuous] none_known/lse/linear: 25 missions, 5940 alternatives
+[continuous] none_known/eid/random_walk: 25 missions, 3930 alternatives
+[continuous] none_known/lse/cfm: 25 missions, 3510 alternatives
+[continuous] none_known/ucb/linear: 25 missions, 6840 alternatives
+[continuous] none_known/lse/random_walk: 25 missions, 4320 alternatives
+[continuous] none_known/ucb/cfm: 25 missions, 3540 alternatives
+[continuous] none_known/ucb/random_walk: 25 missions, 4380 alternatives
+[continuous] ten_samples/eid/linear: 25 missions, 4620 alternatives
+[continuous] ten_samples/eid/cfm: 25 missions, 3120 alternatives
+[continuous] ten_samples/lse/linear: 25 missions, 6540 alternatives
+[continuous] ten_samples/eid/random_walk: 25 missions, 4290 alternatives
+[continuous] ten_samples/lse/cfm: 25 missions, 3690 alternatives
+[continuous] ten_samples/ucb/linear: 25 missions, 6960 alternatives
+[continuous] ten_samples/lse/random_walk: 25 missions, 4860 alternatives
+[continuous] ten_samples/ucb/cfm: 25 missions, 3480 alternatives
+[continuous] ten_samples/ucb/random_walk: 25 missions, 4500 alternatives
+[continuous] driven path vs. stored E_truth/J_truth: worst relative deviation 8.9e-06; re-rendered selected candidate vs. stored segment: worst 1.9e-02; driven path vs. stored swept_mass: worst absolute deviation 4.7e-04; 141720 alternatives scored
+[continuous] conv plateau E cfm        : median     10 iters, not converged within 600:   1.5 %
+[continuous] conv plateau E linear     : median     10 iters, not converged within 600:   0.3 %
+[continuous] conv plateau E random_walk: median     10 iters, not converged within 600:   0.8 %
+[continuous] conv plateau J cfm        : median     10 iters, not converged within 600:   1.5 %
+[continuous] conv plateau J linear     : median     10 iters, not converged within 600:   0.3 %
+[continuous] conv plateau J random_walk: median     10 iters, not converged within 600:   0.8 %
+[continuous] conv target  E cfm        : median      0 iters, not converged within 600:   0.0 %
+[continuous] conv target  E linear     : median     10 iters, not converged within 600:   0.6 %
+[continuous] conv target  E random_walk: median     10 iters, not converged within 600:   1.3 %
+[continuous] conv target  J cfm        : median      0 iters, not converged within 600:   0.0 %
+[continuous] conv target  J linear     : median     10 iters, not converged within 600:   0.6 %
+[continuous] conv target  J random_walk: median     10 iters, not converged within 600:   1.3 %
+[continuous] time-to-target levels E (median final value of all candidates per round): r1 15.354, r2 16.238, r3 17.592, r4 20.454, r5 23.828, r6 26.673, r7 28.340, r8 28.246, r9 27.085, r10 28.037, r11 29.184, r12 33.517, r13 36.538, r14 37.792, r15 38.259, r16 35.484, r17 34.566, r18 35.341, r19 35.379, r20 34.401, r21 39.857, r22 42.453, r23 38.195, r24 29.947, r25 30.642, r26 30.429, r27 26.568, r28 31.236
+[continuous] time-to-target levels J (median final value of all candidates per round): r1 15.426, r2 16.303, r3 17.659, r4 20.524, r5 23.903, r6 26.758, r7 28.412, r8 28.302, r9 27.175, r10 28.132, r11 29.237, r12 33.579, r13 36.615, r14 37.845, r15 38.342, r16 35.567, r17 34.637, r18 35.426, r19 35.459, r20 34.479, r21 39.919, r22 42.515, r23 38.260, r24 30.007, r25 30.711, r26 30.507, r27 26.634, r28 31.302
+[continuous] wrote /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_budget_matched_fullexec_20261011_sun/plots/overview_E_truth_continuous_28units_svgd_conv_plateau.png
+[continuous] wrote /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_budget_matched_fullexec_20261011_sun/plots/overview_J_truth_continuous_28units_svgd_conv_plateau.png
+[continuous] wrote /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_budget_matched_fullexec_20261011_sun/plots/overview_E_truth_continuous_28units_svgd_conv_target.png
+[continuous] wrote /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_budget_matched_fullexec_20261011_sun/plots/overview_J_truth_continuous_28units_svgd_conv_target.png
+[continuous] wrote /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_budget_matched_fullexec_20261011_sun/plots/overview_swept_truth_continuous_28units.png
+[job] Mon Oct 12 12:14:27 CEST 2026 replot finished with exit code 0

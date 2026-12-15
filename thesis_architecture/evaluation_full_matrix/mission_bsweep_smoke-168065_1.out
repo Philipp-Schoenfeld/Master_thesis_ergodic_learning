@@ -1,0 +1,49 @@
+[job] Mon Oct 12 12:47:24 CEST 2026 budget sweep smoke n_iters=50
+[mission] 2 shapes: ['A', 'organic_10']
+[mission] 4 mission sets x 2 shapes; 30 candidates x 50 refinement iterations per round; refiner=sun, svgd=mixed, workers=2
+[mission] cfm/eid/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 4 s, 0.3 min
+[mission] random_walk/eid/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 12 s, 0.5 min
+[mission] cfm/eid/none_known round 2: 2 shapes planned, 0/2 at >= 99%, SVGD batch 2 s, 0.5 min
+[mission] random_walk/eid/none_known round 2: 2 shapes planned, 0/2 at >= 99%, SVGD batch 12 s, 0.7 min
+[mission] cfm/eid/none_known round 3: 2 shapes planned, 0/2 at >= 99%, SVGD batch 2 s, 0.7 min
+[mission] random_walk/eid/none_known round 3: 2 shapes planned, 0/2 at >= 99%, SVGD batch 12 s, 0.9 min
+[mission] cfm/eid/none_known round 4: 2 shapes planned, 0/2 at >= 99%, SVGD batch 2 s, 0.9 min
+[mission] random_walk/eid/none_known round 4: 2 shapes planned, 0/2 at >= 99%, SVGD batch 12 s, 1.1 min
+[mission] cfm/eid/none_known round 5: 2 shapes planned, 0/2 at >= 99%, SVGD batch 2 s, 1.2 min
+[mission] random_walk/eid/none_known round 5: 2 shapes planned, 0/2 at >= 99%, SVGD batch 12 s, 1.3 min
+[mission] cfm/eid/none_known round 6: 2 shapes planned, 0/2 at >= 99%, SVGD batch 2 s, 1.4 min
+[mission] random_walk/eid/none_known round 6: 2 shapes planned, 0/2 at >= 99%, SVGD batch 12 s, 1.5 min
+[mission] cfm/eid/none_known round 7: 2 shapes planned, 0/2 at >= 99%, SVGD batch 2 s, 1.6 min
+[mission] random_walk/eid/none_known round 7: 2 shapes planned, 0/2 at >= 99%, SVGD batch 12 s, 1.8 min
+[mission] cfm/eid/none_known round 8: 2 shapes planned, 0/2 at >= 99%, SVGD batch 2 s, 1.8 min
+[mission] random_walk/eid/none_known round 8: 2 shapes planned, 0/2 at >= 99%, SVGD batch 12 s, 2.0 min
+[mission] cfm/eid/none_known round 9: 2 shapes planned, 0/2 at >= 99%, SVGD batch 3 s, 2.0 min
+[mission] random_walk/eid/none_known round 9: 2 shapes planned, 0/2 at >= 99%, SVGD batch 12 s, 2.2 min
+[mission] cfm/eid/none_known round 10: 2 shapes planned, 0/2 at >= 99%, SVGD batch 3 s, 2.2 min
+[mission] cfm/eid/none_known FINISHED: 0/2 shapes reached 99%, 2.2 min (planning 1.8 min, SVGD 0.2 min)
+[mission] random_walk/eid/none_known round 10: 2 shapes planned, 0/2 at >= 99%, SVGD batch 2 s, 2.2 min
+[mission] random_walk/eid/none_known FINISHED: 0/2 shapes reached 99%, 2.2 min (planning 0.0 min, SVGD 0.2 min)
+[mission] linear/eid/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 3 s, 2.3 min
+[mission] selfsup/eid/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 1 s, 2.3 min
+[mission] linear/eid/none_known round 2: 2 shapes planned, 0/2 at >= 99%, SVGD batch 3 s, 2.3 min
+[mission] selfsup/eid/none_known round 2: 2 shapes planned, 0/2 at >= 99%, SVGD batch 1 s, 2.3 min
+[mission] linear/eid/none_known round 3: 2 shapes planned, 0/2 at >= 99%, SVGD batch 3 s, 2.4 min
+[mission] selfsup/eid/none_known round 3: 2 shapes planned, 0/2 at >= 99%, SVGD batch 1 s, 2.4 min
+[mission] linear/eid/none_known round 4: 2 shapes planned, 0/2 at >= 99%, SVGD batch 3 s, 2.4 min
+[mission] selfsup/eid/none_known round 4: 2 shapes planned, 0/2 at >= 99%, SVGD batch 1 s, 2.4 min
+[mission] linear/eid/none_known round 5: 2 shapes planned, 0/2 at >= 99%, SVGD batch 3 s, 2.5 min
+[mission] selfsup/eid/none_known round 5: 2 shapes planned, 0/2 at >= 99%, SVGD batch 2 s, 2.5 min
+[mission] linear/eid/none_known round 6: 2 shapes planned, 0/2 at >= 99%, SVGD batch 3 s, 2.5 min
+[mission] selfsup/eid/none_known round 6: 2 shapes planned, 0/2 at >= 99%, SVGD batch 2 s, 2.5 min
+[mission] linear/eid/none_known round 7: 2 shapes planned, 0/2 at >= 99%, SVGD batch 3 s, 2.6 min
+[mission] selfsup/eid/none_known round 7: 2 shapes planned, 0/2 at >= 99%, SVGD batch 1 s, 2.6 min
+[mission] linear/eid/none_known round 8: 2 shapes planned, 0/2 at >= 99%, SVGD batch 3 s, 2.6 min
+[mission] selfsup/eid/none_known round 8: 2 shapes planned, 0/2 at >= 99%, SVGD batch 2 s, 2.6 min
+[mission] linear/eid/none_known round 9: 2 shapes planned, 0/2 at >= 99%, SVGD batch 3 s, 2.7 min
+[mission] selfsup/eid/none_known round 9: 2 shapes planned, 0/2 at >= 99%, SVGD batch 2 s, 2.7 min
+[mission] linear/eid/none_known round 10: 2 shapes planned, 0/2 at >= 99%, SVGD batch 3 s, 2.7 min
+[mission] linear/eid/none_known FINISHED: 0/2 shapes reached 99%, 2.7 min (planning 0.0 min, SVGD 0.2 min)
+[mission] selfsup/eid/none_known round 10: 2 shapes planned, 0/2 at >= 99%, SVGD batch 2 s, 2.7 min
+[mission] selfsup/eid/none_known FINISHED: 0/2 shapes reached 99%, 2.7 min (planning 0.0 min, SVGD 0.2 min)
+[mission] done in 0.05 h -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_budget_sweep_smoke_50iters_20261012_sun (uniform-target fallbacks: 0, rounds without a full-unit plan: 0)
+[job] Mon Oct 12 12:50:38 CEST 2026 smoke run (n_iters=50) finished with exit code 0

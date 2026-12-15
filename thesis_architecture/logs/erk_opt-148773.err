@@ -1,0 +1,12 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/optimize.py", line 75, in <module>
+    from . import mission as M                          # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/mission.py", line 71, in <module>
+    from common.metrics import (coverage_vs_truth, belief_rmse,      # noqa: E402
+                                path_length, trim_to_length)
+ImportError: cannot import name 'trim_to_length' from 'common.metrics' (/home/stud_schonfeld/Master_thesis/thesis_architecture/exploration/common/metrics.py)
+srun: error: cn14: task 0: Exited with exit code 1

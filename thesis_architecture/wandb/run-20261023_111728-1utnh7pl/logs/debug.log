@@ -1,0 +1,24 @@
+2026-10-23 11:17:28,608 INFO    MainThread:244224 [wandb_setup.py:_flush():81] Current SDK version is 0.28.1
+2026-10-23 11:17:28,609 INFO    MainThread:244224 [wandb_setup.py:_flush():81] Configure stats pid to 244224
+2026-10-23 11:17:28,610 INFO    MainThread:244224 [wandb_setup.py:_flush():81] Loading settings from environment variables
+2026-10-23 11:17:28,611 INFO    MainThread:244224 [wandb_init.py:setup_run_log_directory():729] Logging user logs to /home/stud_schonfeld/Master_thesis/thesis_architecture/wandb/run-20261023_111728-1utnh7pl/logs/debug.log
+2026-10-23 11:17:28,612 INFO    MainThread:244224 [wandb_init.py:setup_run_log_directory():730] Logging internal logs to /home/stud_schonfeld/Master_thesis/thesis_architecture/wandb/run-20261023_111728-1utnh7pl/logs/debug-internal.log
+2026-10-23 11:17:28,613 INFO    MainThread:244224 [wandb_init.py:init():772] calling init triggers
+2026-10-23 11:17:28,614 INFO    MainThread:244224 [wandb_init.py:init():777] wandb.init called with sweep_config: {}
+config: {'D': 128, 'heads': 4, 'n_self': 2, 'n_cross': 2, 'fourier_scale': 4.0, 'k_min': 32, 'k_max': 128, 'noise': 0.01, 'n_query': 512, 'batch': 64, 'steps': 50000, 'lr': 0.0003, 'val_grid': 64, 'ak_reference': True, 'log_every': 100, 'val_every': 1000, 'save_every': 5000, 'save_model': '/home/stud_schonfeld/Master_thesis/thesis_architecture/checkpoints/belief_np.pt', 'resume': None, 'use_wandb': True, 'wandb_project': 'flow-matching', '_wandb': {}}
+2026-10-23 11:17:28,614 INFO    MainThread:244224 [wandb_init.py:init():820] starting backend
+2026-10-23 11:17:28,615 INFO    MainThread:244224 [wandb_init.py:init():835] sending inform_init request
+2026-10-23 11:17:28,848 INFO    MainThread:244224 [wandb_init.py:init():840] backend started and connected
+2026-10-23 11:17:28,949 INFO    MainThread:244224 [wandb_init.py:init():910] updated telemetry
+2026-10-23 11:17:28,994 INFO    MainThread:244224 [wandb_init.py:init():933] communicating run to backend with 90.0 second timeout
+2026-10-23 11:17:29,538 INFO    MainThread:244224 [wandb_init.py:init():978] starting run threads in backend
+2026-10-23 11:17:30,033 INFO    MainThread:244224 [wandb_run.py:_console_start():2621] atexit reg
+2026-10-23 11:17:30,034 INFO    MainThread:244224 [wandb_run.py:_redirect():2471] redirect: wrap_raw
+2026-10-23 11:17:30,035 INFO    MainThread:244224 [wandb_run.py:_redirect():2540] Wrapping output streams.
+2026-10-23 11:17:30,035 INFO    MainThread:244224 [wandb_run.py:_redirect():2563] Redirects installed.
+2026-10-23 11:17:30,054 INFO    MainThread:244224 [wandb_init.py:init():1016] run started, returning control to user process
+2026-10-23 11:49:45,365 INFO    MainThread:244224 [wandb_run.py:_finish():2383] finishing run philipp-k-schoenfeld-tu-darmstadt/flow-matching/1utnh7pl
+2026-10-23 11:49:45,367 INFO    MainThread:244224 [wandb_run.py:_atexit_cleanup():2588] got exitcode: 0
+2026-10-23 11:49:45,369 INFO    MainThread:244224 [wandb_run.py:_restore():2570] restore
+2026-10-23 11:49:45,369 INFO    MainThread:244224 [wandb_run.py:_restore():2576] restore done
+2026-10-23 11:49:46,455 INFO    MainThread:244224 [wandb_run.py:_footer_sync_info():3993] logging synced files

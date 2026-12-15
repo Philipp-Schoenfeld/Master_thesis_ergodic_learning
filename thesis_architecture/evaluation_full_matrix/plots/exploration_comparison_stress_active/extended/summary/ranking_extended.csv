@@ -1,0 +1,541 @@
+kernel,method,position,metric,scope,mean_rank,value,statistic
+rbf,lintsvec,1,E_truth,after cycle 5,4.50397,38.7318,mean
+rbf,lintsvec,1,E_belief,after cycle 5,5.13095,8.27617,mean
+rbf,lintsvec,1,belief_rmse,after cycle 5,6.82143,0.102604,mean
+rbf,lintsvec,1,belief_corr,after cycle 5,6.50794,0.732587,mean
+rbf,lintsvec,1,swept03,after cycle 5,3.78571,0.975505,mean
+rbf,lintsvec,1,out_gt_frac,after cycle 5,6.03175,0.809717,mean
+rbf,lintsvec,1,in_hi50_frac,after cycle 5,7.24603,0.0601179,mean
+rbf,lintsvec,1,overall,after cycle 1,6.70862,,
+rbf,lintsvec,1,overall,after cycle 2,6.38379,,
+rbf,lintsvec,1,overall,after cycle 3,6.0754,,
+rbf,lintsvec,1,overall,after cycle 4,5.88662,,
+rbf,lintsvec,1,overall,after cycle 5,5.71825,,
+rbf,lintsvec,1,E_init_best,all cycles,5.63095,13.994,mean
+rbf,lintsvec,1,E_ref_best,all cycles,5.5254,1.37441,mean
+rbf,lintsvec,1,sel_it_rel10,all cycles,3.54841,139,median
+rbf,lintsvec,1,path_len,after cycle 5,,35.7612,mean
+rbf,lintsvec,1,seg_smooth,all cycles,10.5841,0.709977,mean
+rbf,lintsvec,1,revisit_frac,all cycles,10.8437,0.537065,mean
+rbf,unet630,2,E_truth,after cycle 5,5.70635,39.9376,mean
+rbf,unet630,2,E_belief,after cycle 5,5.3373,8.32382,mean
+rbf,unet630,2,belief_rmse,after cycle 5,5.36905,0.0977267,mean
+rbf,unet630,2,belief_corr,after cycle 5,5.4881,0.743192,mean
+rbf,unet630,2,swept03,after cycle 5,5.34921,0.961188,mean
+rbf,unet630,2,out_gt_frac,after cycle 5,6.8373,0.816077,mean
+rbf,unet630,2,in_hi50_frac,after cycle 5,7.34127,0.059785,mean
+rbf,unet630,2,overall,after cycle 1,7.14399,,
+rbf,unet630,2,overall,after cycle 2,7.51474,,
+rbf,unet630,2,overall,after cycle 3,6.90816,,
+rbf,unet630,2,overall,after cycle 4,6.21825,,
+rbf,unet630,2,overall,after cycle 5,5.91837,,
+rbf,unet630,2,E_init_best,all cycles,2.23889,1.796,mean
+rbf,unet630,2,E_ref_best,all cycles,3.51667,0.643463,mean
+rbf,unet630,2,sel_it_rel10,all cycles,2.6119,36,median
+rbf,unet630,2,path_len,after cycle 5,,31.1753,mean
+rbf,unet630,2,seg_smooth,all cycles,6.76349,0.429345,mean
+rbf,unet630,2,revisit_frac,all cycles,9.99127,0.520445,mean
+rbf,dit630,3,E_truth,after cycle 5,6.44841,40.4937,mean
+rbf,dit630,3,E_belief,after cycle 5,5.73413,8.80167,mean
+rbf,dit630,3,belief_rmse,after cycle 5,4.97222,0.0964258,mean
+rbf,dit630,3,belief_corr,after cycle 5,5.20635,0.745424,mean
+rbf,dit630,3,swept03,after cycle 5,5.69048,0.9577,mean
+rbf,dit630,3,out_gt_frac,after cycle 5,6.85317,0.816542,mean
+rbf,dit630,3,in_hi50_frac,after cycle 5,7.16667,0.0597759,mean
+rbf,dit630,3,overall,after cycle 1,7.4932,,
+rbf,dit630,3,overall,after cycle 2,7.57823,,
+rbf,dit630,3,overall,after cycle 3,7.0856,,
+rbf,dit630,3,overall,after cycle 4,6.54138,,
+rbf,dit630,3,overall,after cycle 5,6.0102,,
+rbf,dit630,3,E_init_best,all cycles,1.57937,1.36828,mean
+rbf,dit630,3,E_ref_best,all cycles,2.90079,0.513144,mean
+rbf,dit630,3,sel_it_rel10,all cycles,2.41111,20,median
+rbf,dit630,3,path_len,after cycle 5,,30.4304,mean
+rbf,dit630,3,seg_smooth,all cycles,6.16667,0.386338,mean
+rbf,dit630,3,revisit_frac,all cycles,10.3048,0.520365,mean
+rbf,old500,4,E_truth,after cycle 5,5.65873,39.8225,mean
+rbf,old500,4,E_belief,after cycle 5,5.07937,8.17119,mean
+rbf,old500,4,belief_rmse,after cycle 5,5.86508,0.0988735,mean
+rbf,old500,4,belief_corr,after cycle 5,6.09921,0.736961,mean
+rbf,old500,4,swept03,after cycle 5,5.68651,0.958257,mean
+rbf,old500,4,out_gt_frac,after cycle 5,6.79762,0.814778,mean
+rbf,old500,4,in_hi50_frac,after cycle 5,7.06349,0.0602794,mean
+rbf,old500,4,overall,after cycle 1,6.79762,,
+rbf,old500,4,overall,after cycle 2,7.0941,,
+rbf,old500,4,overall,after cycle 3,6.79422,,
+rbf,old500,4,overall,after cycle 4,6.38379,,
+rbf,old500,4,overall,after cycle 5,6.03571,,
+rbf,old500,4,E_init_best,all cycles,3.77778,3.85136,mean
+rbf,old500,4,E_ref_best,all cycles,4.0119,0.689928,mean
+rbf,old500,4,sel_it_rel10,all cycles,3.23175,110.5,median
+rbf,old500,4,path_len,after cycle 5,,30.8391,mean
+rbf,old500,4,seg_smooth,all cycles,6.95794,0.43897,mean
+rbf,old500,4,revisit_frac,all cycles,10.3405,0.524042,mean
+rbf,selfsup,5,E_truth,after cycle 5,6.34524,40.3611,mean
+rbf,selfsup,5,E_belief,after cycle 5,5.8254,8.71648,mean
+rbf,selfsup,5,belief_rmse,after cycle 5,5.11905,0.0967448,mean
+rbf,selfsup,5,belief_corr,after cycle 5,5.29762,0.744938,mean
+rbf,selfsup,5,swept03,after cycle 5,5.96429,0.953678,mean
+rbf,selfsup,5,out_gt_frac,after cycle 5,6.7619,0.816496,mean
+rbf,selfsup,5,in_hi50_frac,after cycle 5,7,0.0600204,mean
+rbf,selfsup,5,overall,after cycle 1,7.53515,,
+rbf,selfsup,5,overall,after cycle 2,7.3407,,
+rbf,selfsup,5,overall,after cycle 3,7.09184,,
+rbf,selfsup,5,overall,after cycle 4,6.64683,,
+rbf,selfsup,5,overall,after cycle 5,6.04478,,
+rbf,selfsup,5,E_init_best,all cycles,2.5246,1.82888,mean
+rbf,selfsup,5,E_ref_best,all cycles,2.30635,0.441112,mean
+rbf,selfsup,5,sel_it_rel10,all cycles,3.67857,234,median
+rbf,selfsup,5,path_len,after cycle 5,,30.2908,mean
+rbf,selfsup,5,seg_smooth,all cycles,5.49444,0.353591,mean
+rbf,selfsup,5,revisit_frac,all cycles,10.823,0.528625,mean
+rbf,linadam,6,E_truth,after cycle 5,7.79365,42.0986,mean
+rbf,linadam,6,E_belief,after cycle 5,5.88095,8.94934,mean
+rbf,linadam,6,belief_rmse,after cycle 5,5.93651,0.0990244,mean
+rbf,linadam,6,belief_corr,after cycle 5,6.12698,0.73572,mean
+rbf,linadam,6,swept03,after cycle 5,7.63492,0.940843,mean
+rbf,linadam,6,out_gt_frac,after cycle 5,7.92857,0.823141,mean
+rbf,linadam,6,in_hi50_frac,after cycle 5,7.9246,0.0573845,mean
+rbf,linadam,6,overall,after cycle 1,8.81519,,
+rbf,linadam,6,overall,after cycle 2,8.51587,,
+rbf,linadam,6,overall,after cycle 3,8.4195,,
+rbf,linadam,6,overall,after cycle 4,7.61678,,
+rbf,linadam,6,overall,after cycle 5,7.03231,,
+rbf,linadam,6,E_init_best,all cycles,5.24841,13.4174,mean
+rbf,linadam,6,E_ref_best,all cycles,2.73889,0.438124,mean
+rbf,linadam,6,sel_it_rel10,all cycles,5.51825,425,median
+rbf,linadam,6,path_len,after cycle 5,,28.4854,mean
+rbf,linadam,6,seg_smooth,all cycles,2.63095,0.206699,mean
+rbf,linadam,6,revisit_frac,all cycles,9.03413,0.514169,mean
+rbf,smc,7,E_truth,after cycle 5,8.02381,42.1191,mean
+rbf,smc,7,E_belief,after cycle 5,6.30159,9.06553,mean
+rbf,smc,7,belief_rmse,after cycle 5,5.72222,0.0989975,mean
+rbf,smc,7,belief_corr,after cycle 5,6.19444,0.733386,mean
+rbf,smc,7,swept03,after cycle 5,7.71032,0.93651,mean
+rbf,smc,7,out_gt_frac,after cycle 5,8.95238,0.827873,mean
+rbf,smc,7,in_hi50_frac,after cycle 5,8.96032,0.0545922,mean
+rbf,smc,7,overall,after cycle 1,8.12358,,
+rbf,smc,7,overall,after cycle 2,8.81406,,
+rbf,smc,7,overall,after cycle 3,8.57823,,
+rbf,smc,7,overall,after cycle 4,8.20125,,
+rbf,smc,7,overall,after cycle 5,7.4093,,
+rbf,smc,7,E_init_best,all cycles,,,mean
+rbf,smc,7,E_ref_best,all cycles,,,mean
+rbf,smc,7,sel_it_rel10,all cycles,,,median
+rbf,smc,7,path_len,after cycle 5,,30.0068,mean
+rbf,smc,7,seg_smooth,all cycles,3.31905,0.240508,mean
+rbf,smc,7,revisit_frac,all cycles,7.09048,0.474606,mean
+rbf,tsp,8,E_truth,after cycle 5,5.15873,37.8411,mean
+rbf,tsp,8,E_belief,after cycle 5,7.93651,12.9204,mean
+rbf,tsp,8,belief_rmse,after cycle 5,12.2024,0.142234,mean
+rbf,tsp,8,belief_corr,after cycle 5,11.4008,0.632223,mean
+rbf,tsp,8,swept03,after cycle 5,12.3254,0.786415,mean
+rbf,tsp,8,out_gt_frac,after cycle 5,2.13492,0.705069,mean
+rbf,tsp,8,in_hi50_frac,after cycle 5,1.85714,0.134614,mean
+rbf,tsp,8,overall,after cycle 1,9.7602,,
+rbf,tsp,8,overall,after cycle 2,8.71882,,
+rbf,tsp,8,overall,after cycle 3,7.90476,,
+rbf,tsp,8,overall,after cycle 4,7.70011,,
+rbf,tsp,8,overall,after cycle 5,7.5737,,
+rbf,tsp,8,E_init_best,all cycles,,,mean
+rbf,tsp,8,E_ref_best,all cycles,,,mean
+rbf,tsp,8,sel_it_rel10,all cycles,,,median
+rbf,tsp,8,path_len,after cycle 5,,11.9092,mean
+rbf,tsp,8,seg_smooth,all cycles,1.00079,0.0435902,mean
+rbf,tsp,8,revisit_frac,all cycles,3.90873,0.352138,mean
+rbf,gpgoal,9,E_truth,after cycle 5,5.22222,33.9141,mean
+rbf,gpgoal,9,E_belief,after cycle 5,8.98413,15.2593,mean
+rbf,gpgoal,9,belief_rmse,after cycle 5,13.496,0.162032,mean
+rbf,gpgoal,9,belief_corr,after cycle 5,12.9008,0.585467,mean
+rbf,gpgoal,9,swept03,after cycle 5,8.72222,0.871652,mean
+rbf,gpgoal,9,out_gt_frac,after cycle 5,2.59127,0.707453,mean
+rbf,gpgoal,9,in_hi50_frac,after cycle 5,3.11508,0.106874,mean
+rbf,gpgoal,9,overall,after cycle 1,6.98696,,
+rbf,gpgoal,9,overall,after cycle 2,6.76531,,
+rbf,gpgoal,9,overall,after cycle 3,7.14853,,
+rbf,gpgoal,9,overall,after cycle 4,7.68594,,
+rbf,gpgoal,9,overall,after cycle 5,7.86168,,
+rbf,gpgoal,9,E_init_best,all cycles,,,mean
+rbf,gpgoal,9,E_ref_best,all cycles,,,mean
+rbf,gpgoal,9,sel_it_rel10,all cycles,,,median
+rbf,gpgoal,9,path_len,after cycle 5,,29.8322,mean
+rbf,gpgoal,9,seg_smooth,all cycles,11.9746,0.848534,mean
+rbf,gpgoal,9,revisit_frac,all cycles,8.89921,0.544849,mean
+rbf,cgreedy,10,E_truth,after cycle 5,10.5357,46.7115,mean
+rbf,cgreedy,10,E_belief,after cycle 5,10.369,14.9456,mean
+rbf,cgreedy,10,belief_rmse,after cycle 5,5.75794,0.0996702,mean
+rbf,cgreedy,10,belief_corr,after cycle 5,5.92857,0.734917,mean
+rbf,cgreedy,10,swept03,after cycle 5,7.79762,0.940781,mean
+rbf,cgreedy,10,out_gt_frac,after cycle 5,9.49603,0.834657,mean
+rbf,cgreedy,10,in_hi50_frac,after cycle 5,7.15873,0.0612047,mean
+rbf,cgreedy,10,overall,after cycle 1,7.55215,,
+rbf,cgreedy,10,overall,after cycle 2,8.03288,,
+rbf,cgreedy,10,overall,after cycle 3,7.68934,,
+rbf,cgreedy,10,overall,after cycle 4,7.80272,,
+rbf,cgreedy,10,overall,after cycle 5,8.14909,,
+rbf,cgreedy,10,E_init_best,all cycles,,,mean
+rbf,cgreedy,10,E_ref_best,all cycles,,,mean
+rbf,cgreedy,10,sel_it_rel10,all cycles,,,median
+rbf,cgreedy,10,path_len,after cycle 5,,28.6168,mean
+rbf,cgreedy,10,seg_smooth,all cycles,12.0579,0.84784,mean
+rbf,cgreedy,10,revisit_frac,all cycles,7.82857,0.494309,mean
+rbf,tsp_fill,11,E_truth,after cycle 5,10.3611,44.5809,mean
+rbf,tsp_fill,11,E_belief,after cycle 5,10.0873,13.1769,mean
+rbf,tsp_fill,11,belief_rmse,after cycle 5,8.87698,0.11203,mean
+rbf,tsp_fill,11,belief_corr,after cycle 5,8.0119,0.707504,mean
+rbf,tsp_fill,11,swept03,after cycle 5,8.64286,0.922858,mean
+rbf,tsp_fill,11,out_gt_frac,after cycle 5,7.94841,0.822232,mean
+rbf,tsp_fill,11,in_hi50_frac,after cycle 5,6.94048,0.0607787,mean
+rbf,tsp_fill,11,overall,after cycle 1,8.13435,,
+rbf,tsp_fill,11,overall,after cycle 2,7.38209,,
+rbf,tsp_fill,11,overall,after cycle 3,7.55952,,
+rbf,tsp_fill,11,overall,after cycle 4,8.0754,,
+rbf,tsp_fill,11,overall,after cycle 5,8.69558,,
+rbf,tsp_fill,11,E_init_best,all cycles,,,mean
+rbf,tsp_fill,11,E_ref_best,all cycles,,,mean
+rbf,tsp_fill,11,sel_it_rel10,all cycles,,,median
+rbf,tsp_fill,11,path_len,after cycle 5,,27.5768,mean
+rbf,tsp_fill,11,seg_smooth,all cycles,11.781,0.826441,mean
+rbf,tsp_fill,11,revisit_frac,all cycles,7.29841,0.493944,mean
+rbf,lawn,12,E_truth,after cycle 5,11.254,46.9862,mean
+rbf,lawn,12,E_belief,after cycle 5,10.2579,14.7281,mean
+rbf,lawn,12,belief_rmse,after cycle 5,10.2619,0.121093,mean
+rbf,lawn,12,belief_corr,after cycle 5,10.2024,0.67384,mean
+rbf,lawn,12,swept03,after cycle 5,1.48413,0.99493,mean
+rbf,lawn,12,out_gt_frac,after cycle 5,12.246,0.854795,mean
+rbf,lawn,12,in_hi50_frac,after cycle 5,12.377,0.0387733,mean
+rbf,lawn,12,overall,after cycle 1,6.53175,,
+rbf,lawn,12,overall,after cycle 2,6.44728,,
+rbf,lawn,12,overall,after cycle 3,7.78401,,
+rbf,lawn,12,overall,after cycle 4,8.73299,,
+rbf,lawn,12,overall,after cycle 5,9.72619,,
+rbf,lawn,12,E_init_best,all cycles,,,mean
+rbf,lawn,12,E_ref_best,all cycles,,,mean
+rbf,lawn,12,sel_it_rel10,all cycles,,,median
+rbf,lawn,12,path_len,after cycle 5,,30.1453,mean
+rbf,lawn,12,seg_smooth,all cycles,7.94524,0.455673,mean
+rbf,lawn,12,revisit_frac,all cycles,4.28254,0.286678,mean
+rbf,igreedy,13,E_truth,after cycle 5,12.0754,50.0139,mean
+rbf,igreedy,13,E_belief,after cycle 5,10.9325,15.6729,mean
+rbf,igreedy,13,belief_rmse,after cycle 5,4.34127,0.0942326,mean
+rbf,igreedy,13,belief_corr,after cycle 5,5.11905,0.740916,mean
+rbf,igreedy,13,swept03,after cycle 5,11.4444,0.861373,mean
+rbf,igreedy,13,out_gt_frac,after cycle 5,13.9881,0.878541,mean
+rbf,igreedy,13,in_hi50_frac,after cycle 5,13.3452,0.0328383,mean
+rbf,igreedy,13,overall,after cycle 1,8.55215,,
+rbf,igreedy,13,overall,after cycle 2,8.8356,,
+rbf,igreedy,13,overall,after cycle 3,9.56066,,
+rbf,igreedy,13,overall,after cycle 4,9.79932,,
+rbf,igreedy,13,overall,after cycle 5,10.178,,
+rbf,igreedy,13,E_init_best,all cycles,,,mean
+rbf,igreedy,13,E_ref_best,all cycles,,,mean
+rbf,igreedy,13,sel_it_rel10,all cycles,,,median
+rbf,igreedy,13,path_len,after cycle 5,,28.5931,mean
+rbf,igreedy,13,seg_smooth,all cycles,12.3849,0.864226,mean
+rbf,igreedy,13,revisit_frac,all cycles,7.82381,0.49119,mean
+rbf,linray,14,E_truth,after cycle 5,8.58333,42.9646,mean
+rbf,linray,14,E_belief,after cycle 5,8.37302,12.3857,mean
+rbf,linray,14,belief_rmse,after cycle 5,13.0556,0.147693,mean
+rbf,linray,14,belief_corr,after cycle 5,12.869,0.585126,mean
+rbf,linray,14,swept03,after cycle 5,14.8175,0.405354,mean
+rbf,linray,14,out_gt_frac,after cycle 5,9.96032,0.845815,mean
+rbf,linray,14,in_hi50_frac,after cycle 5,10.6746,0.0414747,mean
+rbf,linray,14,overall,after cycle 1,9.9915,,
+rbf,linray,14,overall,after cycle 2,9.7602,,
+rbf,linray,14,overall,after cycle 3,9.73016,,
+rbf,linray,14,overall,after cycle 4,10.4966,,
+rbf,linray,14,overall,after cycle 5,11.1905,,
+rbf,linray,14,E_init_best,all cycles,,,mean
+rbf,linray,14,E_ref_best,all cycles,,,mean
+rbf,linray,14,sel_it_rel10,all cycles,,,median
+rbf,linray,14,path_len,after cycle 5,,29.8988,mean
+rbf,linray,14,seg_smooth,all cycles,5.93889,0.369761,mean
+rbf,linray,14,revisit_frac,all cycles,7.03651,0.426192,mean
+rbf,rw,15,E_truth,after cycle 5,12.3294,68.5128,mean
+rbf,rw,15,E_belief,after cycle 5,13.7698,38.0073,mean
+rbf,rw,15,belief_rmse,after cycle 5,12.2024,0.139713,mean
+rbf,rw,15,belief_corr,after cycle 5,12.6468,0.584105,mean
+rbf,rw,15,swept03,after cycle 5,12.9444,0.686664,mean
+rbf,rw,15,out_gt_frac,after cycle 5,11.4722,0.860917,mean
+rbf,rw,15,in_hi50_frac,after cycle 5,11.8294,0.037715,mean
+rbf,rw,15,overall,after cycle 1,9.87358,,
+rbf,rw,15,overall,after cycle 2,10.8163,,
+rbf,rw,15,overall,after cycle 3,11.6701,,
+rbf,rw,15,overall,after cycle 4,12.212,,
+rbf,rw,15,overall,after cycle 5,12.4563,,
+rbf,rw,15,E_init_best,all cycles,,,mean
+rbf,rw,15,E_ref_best,all cycles,,,mean
+rbf,rw,15,sel_it_rel10,all cycles,,,median
+rbf,rw,15,path_len,after cycle 5,,28.9403,mean
+rbf,rw,15,seg_smooth,all cycles,15,2.49303,mean
+rbf,rw,15,revisit_frac,all cycles,4.49444,0.380935,mean
+ak,lintsvec,1,E_truth,after cycle 5,4.86508,31.8797,mean
+ak,lintsvec,1,E_belief,after cycle 5,5.15079,12.871,mean
+ak,lintsvec,1,belief_rmse,after cycle 5,5.96825,0.0560641,mean
+ak,lintsvec,1,belief_corr,after cycle 5,6.03571,0.88322,mean
+ak,lintsvec,1,swept03,after cycle 5,3.66667,0.981637,mean
+ak,lintsvec,1,out_gt_frac,after cycle 5,6.19841,0.773789,mean
+ak,lintsvec,1,in_hi50_frac,after cycle 5,6.87698,0.0751632,mean
+ak,lintsvec,1,overall,after cycle 1,6.31916,,
+ak,lintsvec,1,overall,after cycle 2,5.91383,,
+ak,lintsvec,1,overall,after cycle 3,5.572,,
+ak,lintsvec,1,overall,after cycle 4,5.55442,,
+ak,lintsvec,1,overall,after cycle 5,5.53741,,
+ak,lintsvec,1,E_init_best,all cycles,5.22143,17.8901,mean
+ak,lintsvec,1,E_ref_best,all cycles,5.06984,1.36821,mean
+ak,lintsvec,1,sel_it_rel10,all cycles,3.34841,153,median
+ak,lintsvec,1,path_len,after cycle 5,,33.8159,mean
+ak,lintsvec,1,seg_smooth,all cycles,10.2825,0.673309,mean
+ak,lintsvec,1,revisit_frac,all cycles,10.6659,0.539302,mean
+ak,selfsup,2,E_truth,after cycle 5,5.48016,32.2282,mean
+ak,selfsup,2,E_belief,after cycle 5,5.49603,13.5521,mean
+ak,selfsup,2,belief_rmse,after cycle 5,5.25794,0.0553499,mean
+ak,selfsup,2,belief_corr,after cycle 5,5.36508,0.885041,mean
+ak,selfsup,2,swept03,after cycle 5,5.76587,0.962567,mean
+ak,selfsup,2,out_gt_frac,after cycle 5,6,0.772099,mean
+ak,selfsup,2,in_hi50_frac,after cycle 5,6.44841,0.0759732,mean
+ak,selfsup,2,overall,after cycle 1,6.91837,,
+ak,selfsup,2,overall,after cycle 2,6.73016,,
+ak,selfsup,2,overall,after cycle 3,6.43878,,
+ak,selfsup,2,overall,after cycle 4,6.14569,,
+ak,selfsup,2,overall,after cycle 5,5.68764,,
+ak,selfsup,2,E_init_best,all cycles,2.70556,5.25373,mean
+ak,selfsup,2,E_ref_best,all cycles,2.49048,0.532237,mean
+ak,selfsup,2,sel_it_rel10,all cycles,3.50635,252,median
+ak,selfsup,2,path_len,after cycle 5,,29.4451,mean
+ak,selfsup,2,seg_smooth,all cycles,6.08095,0.389626,mean
+ak,selfsup,2,revisit_frac,all cycles,10.5103,0.526107,mean
+ak,unet630,3,E_truth,after cycle 5,5.51587,32.611,mean
+ak,unet630,3,E_belief,after cycle 5,5.53571,13.529,mean
+ak,unet630,3,belief_rmse,after cycle 5,5.44048,0.0557415,mean
+ak,unet630,3,belief_corr,after cycle 5,5.6746,0.88205,mean
+ak,unet630,3,swept03,after cycle 5,5.34127,0.968393,mean
+ak,unet630,3,out_gt_frac,after cycle 5,6.5119,0.775589,mean
+ak,unet630,3,in_hi50_frac,after cycle 5,6.58333,0.0756526,mean
+ak,unet630,3,overall,after cycle 1,6.55329,,
+ak,unet630,3,overall,after cycle 2,6.34864,,
+ak,unet630,3,overall,after cycle 3,6.09637,,
+ak,unet630,3,overall,after cycle 4,5.96712,,
+ak,unet630,3,overall,after cycle 5,5.80045,,
+ak,unet630,3,E_init_best,all cycles,2.45079,6.86143,mean
+ak,unet630,3,E_ref_best,all cycles,3.50952,0.802474,mean
+ak,unet630,3,sel_it_rel10,all cycles,2.76984,104,median
+ak,unet630,3,path_len,after cycle 5,,30.8005,mean
+ak,unet630,3,seg_smooth,all cycles,7.50873,0.479896,mean
+ak,unet630,3,revisit_frac,all cycles,10.073,0.527353,mean
+ak,old500,4,E_truth,after cycle 5,5.55556,32.8959,mean
+ak,old500,4,E_belief,after cycle 5,5.73413,14.2876,mean
+ak,old500,4,belief_rmse,after cycle 5,5.51587,0.0561188,mean
+ak,old500,4,belief_corr,after cycle 5,5.61508,0.88408,mean
+ak,old500,4,swept03,after cycle 5,5.34921,0.968986,mean
+ak,old500,4,out_gt_frac,after cycle 5,6.40079,0.775301,mean
+ak,old500,4,in_hi50_frac,after cycle 5,6.7381,0.0748977,mean
+ak,old500,4,overall,after cycle 1,6.33844,,
+ak,old500,4,overall,after cycle 2,6.40873,,
+ak,old500,4,overall,after cycle 3,6.12698,,
+ak,old500,4,overall,after cycle 4,6.07086,,
+ak,old500,4,overall,after cycle 5,5.8441,,
+ak,old500,4,E_init_best,all cycles,3.67063,9.95073,mean
+ak,old500,4,E_ref_best,all cycles,3.89444,0.803103,mean
+ak,old500,4,sel_it_rel10,all cycles,3.22619,165,median
+ak,old500,4,path_len,after cycle 5,,30.6921,mean
+ak,old500,4,seg_smooth,all cycles,7.88571,0.496353,mean
+ak,old500,4,revisit_frac,all cycles,10.5087,0.531907,mean
+ak,dit630,5,E_truth,after cycle 5,6.0119,33.2089,mean
+ak,dit630,5,E_belief,after cycle 5,6.35317,14.6628,mean
+ak,dit630,5,belief_rmse,after cycle 5,5.50794,0.0557949,mean
+ak,dit630,5,belief_corr,after cycle 5,5.69444,0.88129,mean
+ak,dit630,5,swept03,after cycle 5,5.76587,0.966615,mean
+ak,dit630,5,out_gt_frac,after cycle 5,6.82937,0.77901,mean
+ak,dit630,5,in_hi50_frac,after cycle 5,6.96825,0.07374,mean
+ak,dit630,5,overall,after cycle 1,6.95975,,
+ak,dit630,5,overall,after cycle 2,6.60658,,
+ak,dit630,5,overall,after cycle 3,6.7466,,
+ak,dit630,5,overall,after cycle 4,6.4229,,
+ak,dit630,5,overall,after cycle 5,6.16156,,
+ak,dit630,5,E_init_best,all cycles,1.90317,5.09164,mean
+ak,dit630,5,E_ref_best,all cycles,3.10238,0.76572,mean
+ak,dit630,5,sel_it_rel10,all cycles,2.61905,87.5,median
+ak,dit630,5,path_len,after cycle 5,,30.1257,mean
+ak,dit630,5,seg_smooth,all cycles,7.08889,0.451623,mean
+ak,dit630,5,revisit_frac,all cycles,10.3032,0.523827,mean
+ak,linadam,6,E_truth,after cycle 5,7.05556,35.0507,mean
+ak,linadam,6,E_belief,after cycle 5,6.71429,15.1585,mean
+ak,linadam,6,belief_rmse,after cycle 5,5.94444,0.0570025,mean
+ak,linadam,6,belief_corr,after cycle 5,6.15476,0.877693,mean
+ak,linadam,6,swept03,after cycle 5,7.45238,0.950199,mean
+ak,linadam,6,out_gt_frac,after cycle 5,7.49206,0.78307,mean
+ak,linadam,6,in_hi50_frac,after cycle 5,7.19444,0.0723518,mean
+ak,linadam,6,overall,after cycle 1,7.71485,,
+ak,linadam,6,overall,after cycle 2,7.43991,,
+ak,linadam,6,overall,after cycle 3,7.40193,,
+ak,linadam,6,overall,after cycle 4,7.32766,,
+ak,linadam,6,overall,after cycle 5,6.85828,,
+ak,linadam,6,E_init_best,all cycles,5.04841,17.8853,mean
+ak,linadam,6,E_ref_best,all cycles,2.93333,0.483215,mean
+ak,linadam,6,sel_it_rel10,all cycles,5.53016,427,median
+ak,linadam,6,path_len,after cycle 5,,27.1961,mean
+ak,linadam,6,seg_smooth,all cycles,2.68016,0.2093,mean
+ak,linadam,6,revisit_frac,all cycles,8.75794,0.511229,mean
+ak,smc,7,E_truth,after cycle 5,6.75,34.1252,mean
+ak,smc,7,E_belief,after cycle 5,6.18651,14.0435,mean
+ak,smc,7,belief_rmse,after cycle 5,6.06349,0.0577383,mean
+ak,smc,7,belief_corr,after cycle 5,6.34921,0.87018,mean
+ak,smc,7,swept03,after cycle 5,7.12302,0.953077,mean
+ak,smc,7,out_gt_frac,after cycle 5,8.25397,0.787893,mean
+ak,smc,7,in_hi50_frac,after cycle 5,7.81349,0.0719323,mean
+ak,smc,7,overall,after cycle 1,8.59694,,
+ak,smc,7,overall,after cycle 2,8.6729,,
+ak,smc,7,overall,after cycle 3,7.89739,,
+ak,smc,7,overall,after cycle 4,7.57029,,
+ak,smc,7,overall,after cycle 5,6.93424,,
+ak,smc,7,E_init_best,all cycles,,,mean
+ak,smc,7,E_ref_best,all cycles,,,mean
+ak,smc,7,sel_it_rel10,all cycles,,,median
+ak,smc,7,path_len,after cycle 5,,29.5771,mean
+ak,smc,7,seg_smooth,all cycles,3.99286,0.277848,mean
+ak,smc,7,revisit_frac,all cycles,7.18492,0.480592,mean
+ak,gpgoal,8,E_truth,after cycle 5,5.23413,29.7507,mean
+ak,gpgoal,8,E_belief,after cycle 5,6.09127,15.5717,mean
+ak,gpgoal,8,belief_rmse,after cycle 5,12.6627,0.0939107,mean
+ak,gpgoal,8,belief_corr,after cycle 5,11.9167,0.769959,mean
+ak,gpgoal,8,swept03,after cycle 5,8.77381,0.893571,mean
+ak,gpgoal,8,out_gt_frac,after cycle 5,2.64683,0.677942,mean
+ak,gpgoal,8,in_hi50_frac,after cycle 5,3.02381,0.120345,mean
+ak,gpgoal,8,overall,after cycle 1,7.62755,,
+ak,gpgoal,8,overall,after cycle 2,6.97846,,
+ak,gpgoal,8,overall,after cycle 3,6.89569,,
+ak,gpgoal,8,overall,after cycle 4,6.97846,,
+ak,gpgoal,8,overall,after cycle 5,7.19274,,
+ak,gpgoal,8,E_init_best,all cycles,,,mean
+ak,gpgoal,8,E_ref_best,all cycles,,,mean
+ak,gpgoal,8,sel_it_rel10,all cycles,,,median
+ak,gpgoal,8,path_len,after cycle 5,,29.802,mean
+ak,gpgoal,8,seg_smooth,all cycles,12.2111,0.877193,mean
+ak,gpgoal,8,revisit_frac,all cycles,8.62698,0.536747,mean
+ak,tsp,9,E_truth,after cycle 5,5.56746,32.4593,mean
+ak,tsp,9,E_belief,after cycle 5,5.58333,14.3089,mean
+ak,tsp,9,belief_rmse,after cycle 5,11.4048,0.0843122,mean
+ak,tsp,9,belief_corr,after cycle 5,10.7183,0.789793,mean
+ak,tsp,9,swept03,after cycle 5,12.7778,0.767893,mean
+ak,tsp,9,out_gt_frac,after cycle 5,2.44048,0.660786,mean
+ak,tsp,9,in_hi50_frac,after cycle 5,2.31349,0.155767,mean
+ak,tsp,9,overall,after cycle 1,10.0612,,
+ak,tsp,9,overall,after cycle 2,8.62812,,
+ak,tsp,9,overall,after cycle 3,7.68027,,
+ak,tsp,9,overall,after cycle 4,7.29082,,
+ak,tsp,9,overall,after cycle 5,7.25794,,
+ak,tsp,9,E_init_best,all cycles,,,mean
+ak,tsp,9,E_ref_best,all cycles,,,mean
+ak,tsp,9,sel_it_rel10,all cycles,,,median
+ak,tsp,9,path_len,after cycle 5,,10.6459,mean
+ak,tsp,9,seg_smooth,all cycles,1.04048,0.0348786,mean
+ak,tsp,9,revisit_frac,all cycles,4.41587,0.375105,mean
+ak,tsp_fill,10,E_truth,after cycle 5,8.46429,36.1214,mean
+ak,tsp_fill,10,E_belief,after cycle 5,9.95238,20.8838,mean
+ak,tsp_fill,10,belief_rmse,after cycle 5,7.26984,0.0608914,mean
+ak,tsp_fill,10,belief_corr,after cycle 5,6.74206,0.860794,mean
+ak,tsp_fill,10,swept03,after cycle 5,8.96825,0.922113,mean
+ak,tsp_fill,10,out_gt_frac,after cycle 5,6.19444,0.772157,mean
+ak,tsp_fill,10,in_hi50_frac,after cycle 5,6.77778,0.0711364,mean
+ak,tsp_fill,10,overall,after cycle 1,8.02041,,
+ak,tsp_fill,10,overall,after cycle 2,7.7432,,
+ak,tsp_fill,10,overall,after cycle 3,7.5034,,
+ak,tsp_fill,10,overall,after cycle 4,7.44785,,
+ak,tsp_fill,10,overall,after cycle 5,7.76701,,
+ak,tsp_fill,10,E_init_best,all cycles,,,mean
+ak,tsp_fill,10,E_ref_best,all cycles,,,mean
+ak,tsp_fill,10,sel_it_rel10,all cycles,,,median
+ak,tsp_fill,10,path_len,after cycle 5,,23.0025,mean
+ak,tsp_fill,10,seg_smooth,all cycles,8.6754,0.617952,mean
+ak,tsp_fill,10,revisit_frac,all cycles,8.43016,0.516437,mean
+ak,cgreedy,11,E_truth,after cycle 5,11.4008,43.4278,mean
+ak,cgreedy,11,E_belief,after cycle 5,11.0556,22.9483,mean
+ak,cgreedy,11,belief_rmse,after cycle 5,6.55556,0.0587072,mean
+ak,cgreedy,11,belief_corr,after cycle 5,6.78571,0.867093,mean
+ak,cgreedy,11,swept03,after cycle 5,7.95238,0.951519,mean
+ak,cgreedy,11,out_gt_frac,after cycle 5,10.5952,0.822619,mean
+ak,cgreedy,11,in_hi50_frac,after cycle 5,8.73016,0.0639686,mean
+ak,cgreedy,11,overall,after cycle 1,8.0737,,
+ak,cgreedy,11,overall,after cycle 2,8.17574,,
+ak,cgreedy,11,overall,after cycle 3,8.39512,,
+ak,cgreedy,11,overall,after cycle 4,8.61224,,
+ak,cgreedy,11,overall,after cycle 5,9.01077,,
+ak,cgreedy,11,E_init_best,all cycles,,,mean
+ak,cgreedy,11,E_ref_best,all cycles,,,mean
+ak,cgreedy,11,sel_it_rel10,all cycles,,,median
+ak,cgreedy,11,path_len,after cycle 5,,28.6848,mean
+ak,cgreedy,11,seg_smooth,all cycles,11.9484,0.811693,mean
+ak,cgreedy,11,revisit_frac,all cycles,7.81508,0.500279,mean
+ak,lawn,12,E_truth,after cycle 5,12.5238,46.9862,mean
+ak,lawn,12,E_belief,after cycle 5,11.9643,25.5916,mean
+ak,lawn,12,belief_rmse,after cycle 5,9.72222,0.0675916,mean
+ak,lawn,12,belief_corr,after cycle 5,9.86508,0.833097,mean
+ak,lawn,12,swept03,after cycle 5,1.80952,0.99493,mean
+ak,lawn,12,out_gt_frac,after cycle 5,13.0357,0.854795,mean
+ak,lawn,12,in_hi50_frac,after cycle 5,13.0198,0.0387733,mean
+ak,lawn,12,overall,after cycle 1,6.78288,,
+ak,lawn,12,overall,after cycle 2,7.61451,,
+ak,lawn,12,overall,after cycle 3,9.11791,,
+ak,lawn,12,overall,after cycle 4,9.62245,,
+ak,lawn,12,overall,after cycle 5,10.2772,,
+ak,lawn,12,E_init_best,all cycles,,,mean
+ak,lawn,12,E_ref_best,all cycles,,,mean
+ak,lawn,12,sel_it_rel10,all cycles,,,median
+ak,lawn,12,path_len,after cycle 5,,30.1453,mean
+ak,lawn,12,seg_smooth,all cycles,7.75159,0.455673,mean
+ak,lawn,12,revisit_frac,all cycles,4.38333,0.286678,mean
+ak,igreedy,13,E_truth,after cycle 5,11.9444,44.9351,mean
+ak,igreedy,13,E_belief,after cycle 5,11.0437,23.1487,mean
+ak,igreedy,13,belief_rmse,after cycle 5,7.57143,0.0610795,mean
+ak,igreedy,13,belief_corr,after cycle 5,7.92063,0.855214,mean
+ak,igreedy,13,swept03,after cycle 5,11.3175,0.876432,mean
+ak,igreedy,13,out_gt_frac,after cycle 5,13.8135,0.87077,mean
+ak,igreedy,13,in_hi50_frac,after cycle 5,13.5794,0.0349684,mean
+ak,igreedy,13,overall,after cycle 1,9.0737,,
+ak,igreedy,13,overall,after cycle 2,9.42857,,
+ak,igreedy,13,overall,after cycle 3,10.3345,,
+ak,igreedy,13,overall,after cycle 4,10.733,,
+ak,igreedy,13,overall,after cycle 5,11.0272,,
+ak,igreedy,13,E_init_best,all cycles,,,mean
+ak,igreedy,13,E_ref_best,all cycles,,,mean
+ak,igreedy,13,sel_it_rel10,all cycles,,,median
+ak,igreedy,13,path_len,after cycle 5,,28.6586,mean
+ak,igreedy,13,seg_smooth,all cycles,12.046,0.810727,mean
+ak,igreedy,13,revisit_frac,all cycles,8,0.500512,mean
+ak,linray,14,E_truth,after cycle 5,10.3333,41.0047,mean
+ak,linray,14,E_belief,after cycle 5,9.24603,19.6467,mean
+ak,linray,14,belief_rmse,after cycle 5,11.5635,0.0792987,mean
+ak,linray,14,belief_corr,after cycle 5,11.5595,0.779228,mean
+ak,linray,14,swept03,after cycle 5,14.6825,0.472676,mean
+ak,linray,14,out_gt_frac,after cycle 5,10.8651,0.832328,mean
+ak,linray,14,in_hi50_frac,after cycle 5,11.1032,0.0458735,mean
+ak,linray,14,overall,after cycle 1,10.585,,
+ak,linray,14,overall,after cycle 2,11.3027,,
+ak,linray,14,overall,after cycle 3,10.9796,,
+ak,linray,14,overall,after cycle 4,11.0454,,
+ak,linray,14,overall,after cycle 5,11.3362,,
+ak,linray,14,E_init_best,all cycles,,,mean
+ak,linray,14,E_ref_best,all cycles,,,mean
+ak,linray,14,sel_it_rel10,all cycles,,,median
+ak,linray,14,path_len,after cycle 5,,29.8701,mean
+ak,linray,14,seg_smooth,all cycles,5.80714,0.37798,mean
+ak,linray,14,revisit_frac,all cycles,5.84683,0.360319,mean
+ak,rw,15,E_truth,after cycle 5,13.2976,68.5128,mean
+ak,rw,15,E_belief,after cycle 5,13.8929,58.6846,mean
+ak,rw,15,belief_rmse,after cycle 5,13.5516,0.104357,mean
+ak,rw,15,belief_corr,after cycle 5,13.6032,0.679833,mean
+ak,rw,15,swept03,after cycle 5,13.254,0.686664,mean
+ak,rw,15,out_gt_frac,after cycle 5,12.7222,0.860917,mean
+ak,rw,15,in_hi50_frac,after cycle 5,12.8294,0.037715,mean
+ak,rw,15,overall,after cycle 1,10.3747,,
+ak,rw,15,overall,after cycle 2,12.0079,,
+ak,rw,15,overall,after cycle 3,12.8135,,
+ak,rw,15,overall,after cycle 4,13.2109,,
+ak,rw,15,overall,after cycle 5,13.3073,,
+ak,rw,15,E_init_best,all cycles,,,mean
+ak,rw,15,E_ref_best,all cycles,,,mean
+ak,rw,15,sel_it_rel10,all cycles,,,median
+ak,rw,15,path_len,after cycle 5,,28.9403,mean
+ak,rw,15,seg_smooth,all cycles,15,2.49303,mean
+ak,rw,15,revisit_frac,all cycles,4.47778,0.380935,mean

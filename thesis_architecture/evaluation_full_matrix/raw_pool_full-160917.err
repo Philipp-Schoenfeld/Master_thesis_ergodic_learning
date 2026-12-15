@@ -1,0 +1,5 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+WARNING:2026-10-01 12:37:43,854:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-10-01T14:07:35.010] error: *** JOB 160917 ON dgx-station CANCELLED AT 2026-10-01T14:07:35 DUE TO TIME LIMIT ***
+[2026-10-01T14:07:35.011] error: *** STEP 160917.0 ON dgx-station CANCELLED AT 2026-10-01T14:07:35 DUE TO TIME LIMIT ***

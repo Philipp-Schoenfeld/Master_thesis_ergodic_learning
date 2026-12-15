@@ -1,0 +1,158 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+device: cuda
+x1: torch.Size([56250, 25, 2]) -1.197764277458191 1.131756067276001  N_BATCHES: 900
+WARNING:2026-10-12 13:12:04,817:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+batch 0: total_loss=1.92267  cfm_loss=1.18487  dfl_loss=7.37799  dfl_mean_violation=0.0257702  dfl_final_violation=0.0417259  dfl_final_objective=7352.22
+batch 25: total_loss=1.03431  cfm_loss=0.276562  dfl_loss=7.57752  dfl_mean_violation=0.0253719  dfl_final_violation=0.0414926  dfl_final_objective=7552.15
+batch 50: total_loss=0.94417  cfm_loss=0.260128  dfl_loss=6.84041  dfl_mean_violation=0.0299048  dfl_final_violation=0.0496792  dfl_final_objective=6810.51
+batch 75: total_loss=0.952404  cfm_loss=0.297423  dfl_loss=6.54981  dfl_mean_violation=0.0348484  dfl_final_violation=0.055789  dfl_final_objective=6514.96
+batch 100: total_loss=0.863465  cfm_loss=0.291957  dfl_loss=5.71508  dfl_mean_violation=0.0381794  dfl_final_violation=0.0621966  dfl_final_objective=5676.9
+batch 125: total_loss=0.825515  cfm_loss=0.227945  dfl_loss=5.9757  dfl_mean_violation=0.0377866  dfl_final_violation=0.0608904  dfl_final_objective=5937.91
+batch 136: total_loss=nan  cfm_loss=nan  dfl_loss=nan  dfl_mean_violation=nan  dfl_final_violation=nan  dfl_final_objective=nan
+  !!! NaN at batch 136 !!! breaking before backward to inspect
+  batch_aug range: 0 .. 1
+  !!! param pos_emb already contains nan/inf before this batch !!!
+  !!! param null_spectral_tokens already contains nan/inf before this batch !!!
+  !!! param mpd_layer.conv.weight already contains nan/inf before this batch !!!
+  !!! param mpd_layer.conv.bias already contains nan/inf before this batch !!!
+  !!! param mpd_layer.norm.weight already contains nan/inf before this batch !!!
+  !!! param mpd_layer.norm.bias already contains nan/inf before this batch !!!
+  !!! param time_emb.proj.0.weight already contains nan/inf before this batch !!!
+  !!! param time_emb.proj.0.bias already contains nan/inf before this batch !!!
+  !!! param time_emb.proj.2.weight already contains nan/inf before this batch !!!
+  !!! param time_emb.proj.2.bias already contains nan/inf before this batch !!!
+  !!! param spectral_tokenizer.freq_mlp.0.weight already contains nan/inf before this batch !!!
+  !!! param spectral_tokenizer.freq_mlp.0.bias already contains nan/inf before this batch !!!
+  !!! param spectral_tokenizer.freq_mlp.2.weight already contains nan/inf before this batch !!!
+  !!! param spectral_tokenizer.freq_mlp.2.bias already contains nan/inf before this batch !!!
+  !!! param spectral_tokenizer.norm.weight already contains nan/inf before this batch !!!
+  !!! param spectral_tokenizer.norm.bias already contains nan/inf before this batch !!!
+  !!! param backbone.enc1.conv1.weight already contains nan/inf before this batch !!!
+  !!! param backbone.enc1.conv1.bias already contains nan/inf before this batch !!!
+  !!! param backbone.enc1.norm1.weight already contains nan/inf before this batch !!!
+  !!! param backbone.enc1.norm1.bias already contains nan/inf before this batch !!!
+  !!! param backbone.enc1.film_proj.weight already contains nan/inf before this batch !!!
+  !!! param backbone.enc1.film_proj.bias already contains nan/inf before this batch !!!
+  !!! param backbone.enc1.conv2.weight already contains nan/inf before this batch !!!
+  !!! param backbone.enc1.conv2.bias already contains nan/inf before this batch !!!
+  !!! param backbone.enc1.norm2.weight already contains nan/inf before this batch !!!
+  !!! param backbone.enc1.norm2.bias already contains nan/inf before this batch !!!
+  !!! param backbone.enc2.conv1.weight already contains nan/inf before this batch !!!
+  !!! param backbone.enc2.conv1.bias already contains nan/inf before this batch !!!
+  !!! param backbone.enc2.norm1.weight already contains nan/inf before this batch !!!
+  !!! param backbone.enc2.norm1.bias already contains nan/inf before this batch !!!
+  !!! param backbone.enc2.film_proj.weight already contains nan/inf before this batch !!!
+  !!! param backbone.enc2.film_proj.bias already contains nan/inf before this batch !!!
+  !!! param backbone.enc2.conv2.weight already contains nan/inf before this batch !!!
+  !!! param backbone.enc2.conv2.bias already contains nan/inf before this batch !!!
+  !!! param backbone.enc2.norm2.weight already contains nan/inf before this batch !!!
+  !!! param backbone.enc2.norm2.bias already contains nan/inf before this batch !!!
+  !!! param backbone.enc2.residual.weight already contains nan/inf before this batch !!!
+  !!! param backbone.enc2.residual.bias already contains nan/inf before this batch !!!
+  !!! param backbone.enc3.conv1.weight already contains nan/inf before this batch !!!
+  !!! param backbone.enc3.conv1.bias already contains nan/inf before this batch !!!
+  !!! param backbone.enc3.norm1.weight already contains nan/inf before this batch !!!
+  !!! param backbone.enc3.norm1.bias already contains nan/inf before this batch !!!
+  !!! param backbone.enc3.film_proj.weight already contains nan/inf before this batch !!!
+  !!! param backbone.enc3.film_proj.bias already contains nan/inf before this batch !!!
+  !!! param backbone.enc3.conv2.weight already contains nan/inf before this batch !!!
+  !!! param backbone.enc3.conv2.bias already contains nan/inf before this batch !!!
+  !!! param backbone.enc3.norm2.weight already contains nan/inf before this batch !!!
+  !!! param backbone.enc3.norm2.bias already contains nan/inf before this batch !!!
+  !!! param backbone.enc3.residual.weight already contains nan/inf before this batch !!!
+  !!! param backbone.enc3.residual.bias already contains nan/inf before this batch !!!
+  !!! param backbone.bot1.conv1.weight already contains nan/inf before this batch !!!
+  !!! param backbone.bot1.conv1.bias already contains nan/inf before this batch !!!
+  !!! param backbone.bot1.norm1.weight already contains nan/inf before this batch !!!
+  !!! param backbone.bot1.norm1.bias already contains nan/inf before this batch !!!
+  !!! param backbone.bot1.film_proj.weight already contains nan/inf before this batch !!!
+  !!! param backbone.bot1.film_proj.bias already contains nan/inf before this batch !!!
+  !!! param backbone.bot1.conv2.weight already contains nan/inf before this batch !!!
+  !!! param backbone.bot1.conv2.bias already contains nan/inf before this batch !!!
+  !!! param backbone.bot1.norm2.weight already contains nan/inf before this batch !!!
+  !!! param backbone.bot1.norm2.bias already contains nan/inf before this batch !!!
+  !!! param backbone.bot2.conv1.weight already contains nan/inf before this batch !!!
+  !!! param backbone.bot2.conv1.bias already contains nan/inf before this batch !!!
+  !!! param backbone.bot2.norm1.weight already contains nan/inf before this batch !!!
+  !!! param backbone.bot2.norm1.bias already contains nan/inf before this batch !!!
+  !!! param backbone.bot2.film_proj.weight already contains nan/inf before this batch !!!
+  !!! param backbone.bot2.film_proj.bias already contains nan/inf before this batch !!!
+  !!! param backbone.bot2.conv2.weight already contains nan/inf before this batch !!!
+  !!! param backbone.bot2.conv2.bias already contains nan/inf before this batch !!!
+  !!! param backbone.bot2.norm2.weight already contains nan/inf before this batch !!!
+  !!! param backbone.bot2.norm2.bias already contains nan/inf before this batch !!!
+  !!! param backbone.self_attn.in_proj_weight already contains nan/inf before this batch !!!
+  !!! param backbone.self_attn.in_proj_bias already contains nan/inf before this batch !!!
+  !!! param backbone.self_attn.out_proj.weight already contains nan/inf before this batch !!!
+  !!! param backbone.self_attn.out_proj.bias already contains nan/inf before this batch !!!
+  !!! param backbone.self_attn_norm.weight already contains nan/inf before this batch !!!
+  !!! param backbone.self_attn_norm.bias already contains nan/inf before this batch !!!
+  !!! param backbone.bot_cross_attn.cross_attn.in_proj_weight already contains nan/inf before this batch !!!
+  !!! param backbone.bot_cross_attn.cross_attn.in_proj_bias already contains nan/inf before this batch !!!
+  !!! param backbone.bot_cross_attn.cross_attn.out_proj.weight already contains nan/inf before this batch !!!
+  !!! param backbone.bot_cross_attn.cross_attn.out_proj.bias already contains nan/inf before this batch !!!
+  !!! param backbone.bot_cross_attn.cross_attn_norm.weight already contains nan/inf before this batch !!!
+  !!! param backbone.bot_cross_attn.cross_attn_norm.bias already contains nan/inf before this batch !!!
+  !!! param backbone.bot_cross_attn.kv_proj.0.weight already contains nan/inf before this batch !!!
+  !!! param backbone.bot_cross_attn.kv_proj.0.bias already contains nan/inf before this batch !!!
+  !!! param backbone.bot_cross_attn.kv_proj.2.weight already contains nan/inf before this batch !!!
+  !!! param backbone.bot_cross_attn.kv_proj.2.bias already contains nan/inf before this batch !!!
+  !!! param backbone.dec1_cross_attn.cross_attn.in_proj_weight already contains nan/inf before this batch !!!
+  !!! param backbone.dec1_cross_attn.cross_attn.in_proj_bias already contains nan/inf before this batch !!!
+  !!! param backbone.dec1_cross_attn.cross_attn.out_proj.weight already contains nan/inf before this batch !!!
+  !!! param backbone.dec1_cross_attn.cross_attn.out_proj.bias already contains nan/inf before this batch !!!
+  !!! param backbone.dec1_cross_attn.cross_attn_norm.weight already contains nan/inf before this batch !!!
+  !!! param backbone.dec1_cross_attn.cross_attn_norm.bias already contains nan/inf before this batch !!!
+  !!! param backbone.dec1_cross_attn.kv_proj.0.weight already contains nan/inf before this batch !!!
+  !!! param backbone.dec1_cross_attn.kv_proj.0.bias already contains nan/inf before this batch !!!
+  !!! param backbone.dec1_cross_attn.kv_proj.2.weight already contains nan/inf before this batch !!!
+  !!! param backbone.dec1_cross_attn.kv_proj.2.bias already contains nan/inf before this batch !!!
+  !!! param backbone.dec2_cross_attn.cross_attn.in_proj_weight already contains nan/inf before this batch !!!
+  !!! param backbone.dec2_cross_attn.cross_attn.in_proj_bias already contains nan/inf before this batch !!!
+  !!! param backbone.dec2_cross_attn.cross_attn.out_proj.weight already contains nan/inf before this batch !!!
+  !!! param backbone.dec2_cross_attn.cross_attn.out_proj.bias already contains nan/inf before this batch !!!
+  !!! param backbone.dec2_cross_attn.cross_attn_norm.weight already contains nan/inf before this batch !!!
+  !!! param backbone.dec2_cross_attn.cross_attn_norm.bias already contains nan/inf before this batch !!!
+  !!! param backbone.dec2_cross_attn.kv_proj.0.weight already contains nan/inf before this batch !!!
+  !!! param backbone.dec2_cross_attn.kv_proj.0.bias already contains nan/inf before this batch !!!
+  !!! param backbone.dec2_cross_attn.kv_proj.2.weight already contains nan/inf before this batch !!!
+  !!! param backbone.dec2_cross_attn.kv_proj.2.bias already contains nan/inf before this batch !!!
+  !!! param backbone.dec1.conv1.weight already contains nan/inf before this batch !!!
+  !!! param backbone.dec1.conv1.bias already contains nan/inf before this batch !!!
+  !!! param backbone.dec1.norm1.weight already contains nan/inf before this batch !!!
+  !!! param backbone.dec1.norm1.bias already contains nan/inf before this batch !!!
+  !!! param backbone.dec1.film_proj.weight already contains nan/inf before this batch !!!
+  !!! param backbone.dec1.film_proj.bias already contains nan/inf before this batch !!!
+  !!! param backbone.dec1.conv2.weight already contains nan/inf before this batch !!!
+  !!! param backbone.dec1.conv2.bias already contains nan/inf before this batch !!!
+  !!! param backbone.dec1.norm2.weight already contains nan/inf before this batch !!!
+  !!! param backbone.dec1.norm2.bias already contains nan/inf before this batch !!!
+  !!! param backbone.dec1.residual.weight already contains nan/inf before this batch !!!
+  !!! param backbone.dec1.residual.bias already contains nan/inf before this batch !!!
+  !!! param backbone.dec2.conv1.weight already contains nan/inf before this batch !!!
+  !!! param backbone.dec2.conv1.bias already contains nan/inf before this batch !!!
+  !!! param backbone.dec2.norm1.weight already contains nan/inf before this batch !!!
+  !!! param backbone.dec2.norm1.bias already contains nan/inf before this batch !!!
+  !!! param backbone.dec2.film_proj.weight already contains nan/inf before this batch !!!
+  !!! param backbone.dec2.film_proj.bias already contains nan/inf before this batch !!!
+  !!! param backbone.dec2.conv2.weight already contains nan/inf before this batch !!!
+  !!! param backbone.dec2.conv2.bias already contains nan/inf before this batch !!!
+  !!! param backbone.dec2.norm2.weight already contains nan/inf before this batch !!!
+  !!! param backbone.dec2.norm2.bias already contains nan/inf before this batch !!!
+  !!! param backbone.dec2.residual.weight already contains nan/inf before this batch !!!
+  !!! param backbone.dec2.residual.bias already contains nan/inf before this batch !!!
+  !!! param flow_head.net.0.weight already contains nan/inf before this batch !!!
+  !!! param flow_head.net.0.bias already contains nan/inf before this batch !!!
+  !!! param flow_head.net.1.weight already contains nan/inf before this batch !!!
+  !!! param flow_head.net.1.bias already contains nan/inf before this batch !!!
+  !!! param flow_head.net.3.weight already contains nan/inf before this batch !!!
+  !!! param flow_head.net.3.bias already contains nan/inf before this batch !!!
+  !!! param lambda_head.net.0.weight already contains nan/inf before this batch !!!
+  !!! param lambda_head.net.0.bias already contains nan/inf before this batch !!!
+  !!! param lambda_head.net.2.weight already contains nan/inf before this batch !!!
+  !!! param lambda_head.net.2.bias already contains nan/inf before this batch !!!
+  !!! param lambda_head.net.4.weight already contains nan/inf before this batch !!!
+  !!! param lambda_head.net.4.bias already contains nan/inf before this batch !!!
+  lambda0 (bf16, pre-float) stats: min= nan max= nan nan: True inf: False
+  v_t stats: nan: True inf: False
+done

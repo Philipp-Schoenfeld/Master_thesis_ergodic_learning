@@ -23,7 +23,7 @@ if [ -f "$LATEST_CKPT" ]; then
         --resume "$LATEST_CKPT" \
         --D 384 \
         --n_particles 256 \
-        --copies_per_char 75 \
+        --copies_per_char 50 \
         --p_flip 0.0 \
         --epochs 500 \
         --mini_batch 256 \
@@ -36,7 +36,7 @@ else
     srun --unbuffered python -u flow_matching_runner_particles.py \
         --D 384 \
         --n_particles 256 \
-        --copies_per_char 75 \
+        --copies_per_char 50 \
         --p_flip 0.0 \
         --epochs 500 \
         --mini_batch 256 \

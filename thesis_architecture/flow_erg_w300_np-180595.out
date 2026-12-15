@@ -1,0 +1,79 @@
+Using NP belief: checkpoints/belief_np_date_10_23_11h14min_D128_K32-128_n0.01_final.pt
+Starting new training...
+
+======================================================================
+  Particle Cross-Attention Flow Matching
+  device=cuda  nxi=25  D=384  n_particles=256
+  epochs=500  sample_mode=uniform
+  CFG: p_drop=0.1  cfg_weight=2.0
+======================================================================
+  Precomputing 128x128 density grids for all shapes (this takes a moment)...
+  Loaded 750 train shapes and 25 val shapes from DB
+  Training: 750 shapes, 11250 samples
+  Predicting NP beliefs from 32-128 measurements (noise std 0.01); NP trained on K 32-128, noise 0.01: checkpoints/belief_np_date_10_23_11h14min_D128_K32-128_n0.01_final.pt
+  Belief pool 1/8: 750 shapes, K=81 measurements each
+  Belief pool 2/8: 750 shapes, K=85 measurements each
+  Belief pool 3/8: 750 shapes, K=37 measurements each
+  Belief pool 4/8: 750 shapes, K=65 measurements each
+  Belief pool 5/8: 750 shapes, K=97 measurements each
+  Belief pool 6/8: 750 shapes, K=94 measurements each
+  Belief pool 7/8: 750 shapes, K=83 measurements each
+  Belief pool 8/8: 750 shapes, K=70 measurements each
+  Belief pool 1/1: 25 shapes, K=93 measurements each
+  Model params: 87,333,506
+
+  Ergodic loss term active: metric=fourier, K=8 (64 modes), weight=300.0, t_power=2.0
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0020.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0020.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0040.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0040.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0060.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0060.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0080.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0080.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0100.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0100.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0120.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0120.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0140.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0140.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0160.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0160.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0180.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0180.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0200.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0200.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0220.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0220.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0240.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0240.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0260.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0260.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0280.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0280.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0300.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0300.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0320.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0320.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0340.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0340.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0360.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0360.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0380.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0380.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0400.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0400.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0420.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0420.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0440.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0440.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0460.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0460.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0480.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0480.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0500.png
+  Training complete!
+  Checkpoint saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_final.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_ep0500.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_train.png
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_11h50min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_holdout.png

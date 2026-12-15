@@ -1,0 +1,57 @@
+[job] Thu Oct 22 11:13:40 CEST 2026 plot_mission_eval.py
+[plot_mission_eval] full_execution run: threshold plots use driven distance (length units), cap=35.6
+[plot_mission_eval] wrote figures to /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_kappa_schedule_20261021_tsvec_svgd/plots and tables to /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_kappa_schedule_20261021_tsvec_svgd/tables (18 sets, 25 shapes, up to 5 units)
+[job] Thu Oct 22 11:17:59 CEST 2026 plot_mission_eval.py exit code 0
+[job] Thu Oct 22 11:17:59 CEST 2026 plot_mission_continuous.py --svgd_conv
+[continuous] half_known/ucb/cfm: 25 missions, 3180 alternatives
+[continuous] half_known/ucb/ebm: 25 missions, 3030 alternatives
+[continuous] half_known/ucb/selfsup: 25 missions, 3210 alternatives
+[continuous] half_known/ucb/heuristic: 25 missions, 3210 alternatives
+[continuous] half_known/ucb/linear: 25 missions, 3180 alternatives
+[continuous] half_known/ucb/random_walk: 25 missions, 3120 alternatives
+[continuous] none_known/ucb/heuristic: 25 missions, 2580 alternatives
+[continuous] none_known/ucb/cfm: 25 missions, 2790 alternatives
+[continuous] none_known/ucb/linear: 25 missions, 2370 alternatives
+[continuous] none_known/ucb/ebm: 25 missions, 2460 alternatives
+[continuous] none_known/ucb/selfsup: 25 missions, 2910 alternatives
+[continuous] none_known/ucb/random_walk: 25 missions, 2520 alternatives
+[continuous] ten_samples/ucb/linear: 25 missions, 2370 alternatives
+[continuous] ten_samples/ucb/ebm: 25 missions, 2580 alternatives
+[continuous] ten_samples/ucb/cfm: 25 missions, 2820 alternatives
+[continuous] ten_samples/ucb/selfsup: 25 missions, 2490 alternatives
+[continuous] ten_samples/ucb/heuristic: 25 missions, 2970 alternatives
+[continuous] ten_samples/ucb/random_walk: 25 missions, 2610 alternatives
+[continuous] driven path vs. stored E_truth/J_truth: worst relative deviation 7.8e-06; re-rendered selected candidate vs. stored segment: worst 2.0e-02; driven path vs. stored swept_mass: worst absolute deviation 4.3e-04; 50400 alternatives scored
+[continuous] conv plateau E cfm        : median     30 iters, not converged within 1500:   0.0 %
+[continuous] conv plateau E ebm        : median     60 iters, not converged within 1500:   0.0 %
+[continuous] conv plateau E heuristic  : median     50 iters, not converged within 1500:   0.0 %
+[continuous] conv plateau E linear     : median     70 iters, not converged within 1500:   0.0 %
+[continuous] conv plateau E random_walk: median    130 iters, not converged within 1500:   0.0 %
+[continuous] conv plateau E selfsup    : median     10 iters, not converged within 1500:   0.0 %
+[continuous] conv plateau J cfm        : median     30 iters, not converged within 1500:   0.0 %
+[continuous] conv plateau J ebm        : median     60 iters, not converged within 1500:   0.0 %
+[continuous] conv plateau J heuristic  : median     50 iters, not converged within 1500:   0.0 %
+[continuous] conv plateau J linear     : median     70 iters, not converged within 1500:   0.0 %
+[continuous] conv plateau J random_walk: median    120 iters, not converged within 1500:   0.0 %
+[continuous] conv plateau J selfsup    : median     10 iters, not converged within 1500:   0.0 %
+[continuous] conv target  E cfm        : median     10 iters, not converged within 1500:   0.1 %
+[continuous] conv target  E ebm        : median     40 iters, not converged within 1500:   2.3 %
+[continuous] conv target  E heuristic  : median     20 iters, not converged within 1500:   0.0 %
+[continuous] conv target  E linear     : median     50 iters, not converged within 1500:   5.1 %
+[continuous] conv target  E random_walk: median    140 iters, not converged within 1500:  11.7 %
+[continuous] conv target  E selfsup    : median      0 iters, not converged within 1500:   0.0 %
+[continuous] conv target  J cfm        : median     10 iters, not converged within 1500:   0.1 %
+[continuous] conv target  J ebm        : median     40 iters, not converged within 1500:   2.4 %
+[continuous] conv target  J heuristic  : median     20 iters, not converged within 1500:   0.0 %
+[continuous] conv target  J linear     : median     50 iters, not converged within 1500:   5.0 %
+[continuous] conv target  J random_walk: median    140 iters, not converged within 1500:  12.0 %
+[continuous] conv target  J selfsup    : median      0 iters, not converged within 1500:   0.0 %
+[continuous] time-to-target levels E (median final value of all candidates per round): r1 2.119, r2 3.432, r3 2.582, r4 1.925, r5 1.390
+[continuous] time-to-target levels J (median final value of all candidates per round): r1 2.285, r2 3.593, r3 2.742, r4 2.084, r5 1.541
+[continuous] wrote /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_kappa_schedule_20261021_tsvec_svgd/plots/overview_E_truth_continuous_8units_svgd_conv_plateau.png
+[continuous] wrote /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_kappa_schedule_20261021_tsvec_svgd/plots/overview_J_truth_continuous_8units_svgd_conv_plateau.png
+[continuous] wrote /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_kappa_schedule_20261021_tsvec_svgd/plots/overview_E_truth_continuous_8units_svgd_conv_target.png
+[continuous] wrote /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_kappa_schedule_20261021_tsvec_svgd/plots/overview_J_truth_continuous_8units_svgd_conv_target.png
+[continuous] wrote /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_kappa_schedule_20261021_tsvec_svgd/plots/overview_swept_truth_continuous_8units.png
+[job] Thu Oct 22 11:41:04 CEST 2026 plot_mission_continuous.py exit code 0
+[job] Thu Oct 22 11:41:04 CEST 2026 done

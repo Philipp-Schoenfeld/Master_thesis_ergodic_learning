@@ -1,0 +1,13 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+WARNING:2026-09-01 18:31:43,096:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+WARNING:2026-09-01 18:39:16,111:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+WARNING:2026-09-01 18:51:17,312:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+WARNING:2026-09-01 19:02:07,712:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+WARNING:2026-09-01 19:08:55,577:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[2026-09-01T19:08:57.005] error: *** STEP 146030.4 ON dgx-station CANCELLED AT 2026-09-01T19:08:57 DUE to SIGNAL Terminated ***
+srun: error: dgx-station: task 0: Terminated
+srun: Force Terminated StepId=146030.4
+WARNING:2026-09-01 19:09:17,893:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[2026-09-01T19:11:27.008] error: *** JOB 146030 ON dgx-station CANCELLED AT 2026-09-01T19:11:27 DUE TO TIME LIMIT ***
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-09-01T19:11:27.009] error: *** STEP 146030.5 ON dgx-station CANCELLED AT 2026-09-01T19:11:27 DUE TO TIME LIMIT ***

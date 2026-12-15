@@ -1,0 +1,111 @@
+=== OhneLoss / target=30 / target_length_cfg=0 -> results_length_cfg_diag_20260901/OhneLoss_cfg0 ===
+
+==============================================================================
+  Model evaluation on the holdout split
+  device=cuda  n_samples=8  ODE steps=100
+==============================================================================
+  Targets loaded from cache: targets_25shapes_r64_K10_669659e0dab5.npz (25 shapes)
+  Holdout shapes: 25
+  Loaded [flow   ] OhneLoss  (D=384, N=256)  lambda_erg=1300.0
+
+==============================================================================================================
+  Mittelwerte über 25 Holdout-Formen (niedriger ist besser, außer diversity)
+==============================================================================================================
+  Modell                                          E_ergodic   E_total  coverage  path_len  diversity t/traj [ms]
+  ----------------------------------------------------------------------------------------------------------
+  OhneLoss                                           2.7080     8.330    0.0401     6.683     0.2889      2118.1
+ *SVGD solver (Referenz)                             0.9238     2.188    0.0332     3.959          —           —
+  ----------------------------------------------------------------------------------------------------------
+  * bester ergodischer Wert. E_total ist die vollständige Solver-Zielfunktion.
+
+  Geschrieben nach results_length_cfg_diag_20260901/OhneLoss_cfg0/: summary.csv, per_shape.csv, results.json
+
+
+=== OhneLoss / target=30 / target_length_cfg=2 -> results_length_cfg_diag_20260901/OhneLoss_cfg2 ===
+
+==============================================================================
+  Model evaluation on the holdout split
+  device=cuda  n_samples=8  ODE steps=100
+==============================================================================
+  Targets loaded from cache: targets_25shapes_r64_K10_669659e0dab5.npz (25 shapes)
+  Holdout shapes: 25
+  Loaded [flow   ] OhneLoss  (D=384, N=256)  lambda_erg=1300.0
+
+==============================================================================================================
+  Mittelwerte über 25 Holdout-Formen (niedriger ist besser, außer diversity)
+==============================================================================================================
+  Modell                                          E_ergodic   E_total  coverage  path_len  diversity t/traj [ms]
+  ----------------------------------------------------------------------------------------------------------
+  OhneLoss                                           2.7179     8.359    0.0401     6.678     0.2886      3445.1
+ *SVGD solver (Referenz)                             0.9238     2.188    0.0332     3.959          —           —
+  ----------------------------------------------------------------------------------------------------------
+  * bester ergodischer Wert. E_total ist die vollständige Solver-Zielfunktion.
+
+  Geschrieben nach results_length_cfg_diag_20260901/OhneLoss_cfg2/: summary.csv, per_shape.csv, results.json
+
+
+=== OhneLoss / target=30 / target_length_cfg=5 -> results_length_cfg_diag_20260901/OhneLoss_cfg5 ===
+
+==============================================================================
+  Model evaluation on the holdout split
+  device=cuda  n_samples=8  ODE steps=100
+==============================================================================
+  Targets loaded from cache: targets_25shapes_r64_K10_669659e0dab5.npz (25 shapes)
+  Holdout shapes: 25
+  Loaded [flow   ] OhneLoss  (D=384, N=256)  lambda_erg=1300.0
+
+==============================================================================================================
+  Mittelwerte über 25 Holdout-Formen (niedriger ist besser, außer diversity)
+==============================================================================================================
+  Modell                                          E_ergodic   E_total  coverage  path_len  diversity t/traj [ms]
+  ----------------------------------------------------------------------------------------------------------
+  OhneLoss                                           2.7051     8.337    0.0401     6.676     0.2884      3103.2
+ *SVGD solver (Referenz)                             0.9238     2.188    0.0332     3.959          —           —
+  ----------------------------------------------------------------------------------------------------------
+  * bester ergodischer Wert. E_total ist die vollständige Solver-Zielfunktion.
+
+  Geschrieben nach results_length_cfg_diag_20260901/OhneLoss_cfg5/: summary.csv, per_shape.csv, results.json
+
+
+=== MitLoss / target=30 / target_length_cfg=0 -> results_length_cfg_diag_20260901/MitLoss_cfg0 ===
+
+==============================================================================
+  Model evaluation on the holdout split
+  device=cuda  n_samples=8  ODE steps=100
+==============================================================================
+  Targets loaded from cache: targets_25shapes_r64_K10_669659e0dab5.npz (25 shapes)
+  Holdout shapes: 25
+  Loaded [flow   ] MitLoss  (D=384, N=256)  lambda_erg=1300.0
+
+==============================================================================================================
+  Mittelwerte über 25 Holdout-Formen (niedriger ist besser, außer diversity)
+==============================================================================================================
+  Modell                                          E_ergodic   E_total  coverage  path_len  diversity t/traj [ms]
+  ----------------------------------------------------------------------------------------------------------
+  MitLoss                                          102.1523   102.263    0.2531     0.918     0.0303      1894.6
+ *SVGD solver (Referenz)                             0.9238     2.188    0.0332     3.959          —           —
+  ----------------------------------------------------------------------------------------------------------
+  * bester ergodischer Wert. E_total ist die vollständige Solver-Zielfunktion.
+
+  Geschrieben nach results_length_cfg_diag_20260901/MitLoss_cfg0/: summary.csv, per_shape.csv, results.json
+
+
+=== MitLoss / target=30 / target_length_cfg=2 -> results_length_cfg_diag_20260901/MitLoss_cfg2 ===
+
+==============================================================================
+  Model evaluation on the holdout split
+  device=cuda  n_samples=8  ODE steps=100
+==============================================================================
+  Targets loaded from cache: targets_25shapes_r64_K10_669659e0dab5.npz (25 shapes)
+  Holdout shapes: 25
+  Loaded [flow   ] MitLoss  (D=384, N=256)  lambda_erg=1300.0
+
+=== MitLoss / target=30 / target_length_cfg=5 -> results_length_cfg_diag_20260901/MitLoss_cfg5 ===
+
+==============================================================================
+  Model evaluation on the holdout split
+  device=cuda  n_samples=8  ODE steps=100
+==============================================================================
+  Targets loaded from cache: targets_25shapes_r64_K10_669659e0dab5.npz (25 shapes)
+  Holdout shapes: 25
+  Loaded [flow   ] MitLoss  (D=384, N=256)  lambda_erg=1300.0

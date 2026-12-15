@@ -218,7 +218,11 @@ class TsvecSvgd3D:
 
     def __init__(self, B, plane, K=K_DEFAULT, device='cpu', dtype=torch.float32, w_smooth=W_SMOOTH,
                  w_ergodic=W_ERGODIC, w_boundary=W_BOUNDARY, w_plane=W_PLANE, beta=1.0,
-                 damping=LM_DAMPING, margin=BOUNDARY_MARGIN):
+                 damping=LM_DAMPING, margin=BOUNDARY_MARGIN, obstacles=None, w_obstacle=0.0):
+        """`obstacles` / `w_obstacle` (opt-in, default off = the previous behaviour bit for bit):
+        `plane_obstacles.Circles` in the patch chart (the cut of spheres centred on the plane).
+        Adds the hinge residual sqrt(w_obstacle) * max(R_eff - |uv_t - c|, 0) per curve point and
+        obstacle (plane units), the same hinge-squared penalty as the 2D `TsvecSvgd` obstacle term."""
         self.device, self.dtype = torch.device(device), dtype
         self.B = torch.as_tensor(np.asarray(B), dtype=dtype, device=self.device)
         self.T, self.nxi = self.B.shape
@@ -236,6 +240,11 @@ class TsvecSvgd3D:
         I3 = torch.eye(3, device=self.device, dtype=dtype)
         self.J_s = (self.w_smooth ** 0.5 / self.s) * torch.kron(A @ self.B, I3)   # ((T-2)*3, nxi*3)
         self.A = A
+        self.w_obstacle, self.obs_c, self.obs_r = 0.0, None, 0.0
+        if obstacles is not None and w_obstacle > 0.0 and len(obstacles) > 0:
+            self.w_obstacle = float(w_obstacle) * beta
+            self.obs_c = t(obstacles.centers)
+            self.obs_r = float(obstacles.r_eff)
 
     def render(self, P):
         return torch.einsum('ti,nid->ntd', self.B, P)
@@ -275,9 +284,17 @@ class TsvecSvgd3D:
         sp = self.w_plane ** 0.5 / self.s
         r_p = sp * ((X - self.c) @ self.n)                                     # (N, T)
         J_p = self._pointwise_J((sp * self.n).view(1, 1, 1, 3).expand(N, T, 1, 3))
-        r = torch.cat([r_s, r_e, r_b.reshape(N, -1), r_p], dim=1)
-        J = torch.cat([J_s, J_e, J_b, J_p], dim=1)
-        return r, J, X
+        r_parts, J_parts = [r_s, r_e, r_b.reshape(N, -1), r_p], [J_s, J_e, J_b, J_p]
+        if self.w_obstacle > 0.0:
+            # obstacle hinge in the chart: row t*M + m = point t vs. obstacle m
+            so = self.w_obstacle ** 0.5
+            d = uv.unsqueeze(2) - self.obs_c.view(1, 1, -1, 2)                  # (N, T, M, 2)
+            dist = d.norm(dim=-1).clamp(min=1e-9)
+            viol = torch.clamp(self.obs_r - dist, min=0.0)
+            r_parts.append(so * viol.reshape(N, -1))
+            g2 = -(so * (viol > 0).to(X.dtype) / dist).unsqueeze(-1) * d        # (N, T, M, 2)
+            J_parts.append(self._pointwise_J(torch.einsum('ntmk,kd->ntmd', g2, self.E) / self.s))
+        return torch.cat(r_parts, dim=1), torch.cat(J_parts, dim=1), X
 
     def clip(self, P):
         """Clamp the in-plane coordinates of the control points to PARAM_CLIP."""
@@ -338,8 +355,10 @@ class AdamSvgd3D:
     with all weights x beta -- the 3D port of `exploration/common/adam_svgd.AdamSvgd`. The Adam
     step is applied in plane units (x s in world units), so on the flat plane it equals 2D."""
 
-    def __init__(self, B, plane, K=K_DEFAULT, device='cpu', beta=ADAM_BETA, lr=ADAM_LR):
-        self.energy = TsvecSvgd3D(B, plane, K=K, device=device, beta=beta)
+    def __init__(self, B, plane, K=K_DEFAULT, device='cpu', beta=ADAM_BETA, lr=ADAM_LR,
+                 obstacles=None, w_obstacle=0.0):
+        self.energy = TsvecSvgd3D(B, plane, K=K, device=device, beta=beta, obstacles=obstacles,
+                                  w_obstacle=w_obstacle)
         self.device, self.lr, self.s = self.energy.device, lr, plane.s
 
     @staticmethod

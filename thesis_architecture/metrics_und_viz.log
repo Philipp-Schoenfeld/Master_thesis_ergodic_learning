@@ -1,0 +1,56 @@
+
+==============================================================================
+  Model evaluation on the holdout split
+  device=cuda  n_samples=8  ODE steps=100
+==============================================================================
+  Computing 25 target densities (grid 64², source=db)...
+  0%|          | 0/25 [00:00<?, ?shape/s]WARNING:2026-08-14 11:48:41,502:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+  4%|▍         | 1/25 [00:02<01:03,  2.65s/shape]  8%|▊         | 2/25 [00:02<00:26,  1.17s/shape] 16%|█▌        | 4/25 [00:03<00:10,  1.96shape/s] 20%|██        | 5/25 [00:03<00:08,  2.47shape/s] 24%|██▍       | 6/25 [00:03<00:09,  2.06shape/s] 28%|██▊       | 7/25 [00:04<00:10,  1.76shape/s] 36%|███▌      | 9/25 [00:04<00:05,  2.93shape/s] 44%|████▍     | 11/25 [00:05<00:05,  2.51shape/s] 48%|████▊     | 12/25 [00:06<00:06,  2.04shape/s] 52%|█████▏    | 13/25 [00:07<00:07,  1.65shape/s] 56%|█████▌    | 14/25 [00:08<00:08,  1.36shape/s] 60%|██████    | 15/25 [00:08<00:05,  1.77shape/s] 68%|██████▊   | 17/25 [00:08<00:02,  2.82shape/s] 76%|███████▌  | 19/25 [00:09<00:01,  4.00shape/s] 84%|████████▍ | 21/25 [00:09<00:00,  5.36shape/s] 92%|█████████▏| 23/25 [00:09<00:00,  6.53shape/s]100%|██████████| 25/25 [00:09<00:00,  6.64shape/s]100%|██████████| 25/25 [00:09<00:00,  2.59shape/s]
+  Targets cached -> targets_25shapes_r64_K10_669659e0dab5.npz
+  Holdout shapes: 25
+  Loaded [flow   ] CFM (C75, ep432)  (D=384, N=256)
+  Loaded [flow   ] CFM + Ergodic Loss  (D=384, N=256)
+  Loaded [selfsup] Selbstueberwacht  (D=384, N=256)  K=8 div=10.0
+
+==============================================================================================================
+  Mittelwerte über 25 Holdout-Formen (niedriger ist besser, außer diversity)
+==============================================================================================================
+  Modell                                          E_ergodic   E_total  coverage  path_len  diversity t/traj [ms]
+  ----------------------------------------------------------------------------------------------------------
+  CFM (C75, ep432)                                   4.6512     5.156    0.0548     2.752     0.0577       294.0
+  CFM + Ergodic Loss                                 3.9598     4.486    0.0534     2.834     0.0621       295.0
+ *Selbstueberwacht                                   0.5958     0.675    0.0417     3.246     0.0782         2.1
+  SVGD solver (Referenz)                             2.7093     3.208    0.0476     2.764          —           —
+  ----------------------------------------------------------------------------------------------------------
+  * bester ergodischer Wert. E_total ist die vollständige Solver-Zielfunktion.
+
+  Geschrieben nach metrics/: summary.csv, per_shape.csv, results.json
+
+==============================================================================================================
+  Visualisierung (beste von 5, Hindernis: both)
+==============================================================================================================
+
+  CFM (C75, ep432)
+  [off] generating 25 shapes (5 candidates each)...
+  Saved → /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/viz_rerun/viz_cond_particles_crossattn_flow_matching_particle_ergodic_date_08_12_23h41min_nxi25_D384_N256_C75_flip0.0_ep0432_offobstacle_20260814_11h51min.png
+         E_ergodic=3.823  E_total=4.348  coverage=0.0544
+  [on ] generating 25 shapes (5 candidates each)...
+  Saved → /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/viz_rerun/viz_cond_particles_crossattn_flow_matching_particle_ergodic_date_08_12_23h41min_nxi25_D384_N256_C75_flip0.0_ep0432_onobstacle_20260814_11h51min.png
+         E_ergodic=3.975  E_total=4.451  coverage=0.0544
+
+  CFM + Ergodic Loss
+  [off] generating 25 shapes (5 candidates each)...
+  Saved → /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/viz_rerun/viz_cond_particles_crossattn_flow_matching_particle_ergodic_date_08_12_11h07min_nxi25_D384_N256_C50_flip0.0_ERGLOSS-w5-K8-tp2_final_offobstacle_20260814_11h59min.png
+         E_ergodic=3.454  E_total=3.941  coverage=0.0538
+  [on ] generating 25 shapes (5 candidates each)...
+  Saved → /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/viz_rerun/viz_cond_particles_crossattn_flow_matching_particle_ergodic_date_08_12_11h07min_nxi25_D384_N256_C50_flip0.0_ERGLOSS-w5-K8-tp2_final_onobstacle_20260814_11h59min.png
+         E_ergodic=3.608  E_total=4.083  coverage=0.0557
+
+  Selbstueberwacht
+  [off] generating 25 shapes (5 candidates each)...
+  Saved → /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/viz_rerun/viz_selfsup_selfsup_particles_date_08_12_10h13min_nxi25_D384_N256_K8_div10_final_offobstacle_20260814_12h06min.png
+         E_ergodic=0.510  E_total=0.589  coverage=0.0412
+  [on ] generating 25 shapes (5 candidates each)...
+  Saved → /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/viz_rerun/viz_selfsup_selfsup_particles_date_08_12_10h13min_nxi25_D384_N256_K8_div10_final_onobstacle_20260814_12h06min.png
+         E_ergodic=0.879  E_total=0.958  coverage=0.0434
+

@@ -1,0 +1,11 @@
+[extend_svgd500] 8 shapes: ['A', 'greek_upper_0', 'korean_5', 'digit_5', 'a_lc', 'rand_gmm_10', 'rand_gmm_20', 'rand_ana_poly_10']
+[extend_svgd500] A done, 32 rows so far
+[extend_svgd500] greek_upper_0 done, 64 rows so far
+[extend_svgd500] korean_5 done, 96 rows so far
+[extend_svgd500] digit_5 done, 128 rows so far
+[extend_svgd500] a_lc done, 160 rows so far
+[extend_svgd500] rand_gmm_10 done, 192 rows so far
+[extend_svgd500] rand_gmm_20 done, 224 rows so far
+[extend_svgd500] rand_ana_poly_10 done, 256 rows so far
+[extend_svgd500] finished: 256 rows (0 missing raw trajectories skipped) -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/svgd500_extension.csv
+[extend_svgd500] new rows also saved under results/best_of_30_paired_20260918/raw/**/*_svgd500__no_replan/ like any other row.

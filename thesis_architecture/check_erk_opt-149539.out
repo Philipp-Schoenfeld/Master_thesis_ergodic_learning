@@ -1,0 +1,88 @@
+=== Selbsttest exploration_optimierung ===
+
+-- Laengeneinheit und Neuabtastung --
+  [ok ] Laengeneinheit ist die Diagonale von [0,1]^2   1.414214
+  [ok ] Zuschnitt trifft die Laengeneinheit auf 1e-4   1.414214
+  [ok ] Neuabtastung erhaelt die Weglaenge   1.414074
+  [ok ] Neuabtastung ist gleichmaessig (Streuung < 1 % des Mittels)   cv=0.00001
+  [ok ] Neuabtastung haelt Anfang und Ende fest
+
+-- Uebersetzung des freien Parameters --
+  [ok ] mass: w=0.1 kommt als w=0.1000 an
+  [ok ] mass: w=0.5 kommt als w=0.5000 an
+  [ok ] mass: w=0.85 kommt als w=0.8500 an
+  [ok ] niveau: tau geht als phi_tau durch
+  [ok ] ucb: kappa geht direkt durch
+  [ok ] eid: internes Modell ist 'eid'
+
+-- Verhalten der Zieldichte (der Kern der Aufgabe) --
+  [ok ] erkundet + leer faellt praktisch auf null   phi=0.0000
+  [ok ] erkundet + voll faellt nur anteilig, bleibt sichtbar   phi=0.1373
+  [ok ] erkundet + voll bleibt ueber erkundet + leer   0.1373 vs 0.0000
+  [ok ] unbesucht zieht am staerksten   phi=1.0000
+  [ok ] Restanziehung bleibt proportional zur Intensitaet (1.0 : 0.4)   Verhaeltnis 2.500, erwartet ~2.5
+  [ok ] ohne Altersgewichtung sind erste und letzte Runde gleich gesperrt   23.07 vs 23.07
+  [ok ] mit Altersgewichtung ist die erste Runde deutlich schwaecher gesperrt als die letzte   Verhaeltnis 0.465
+  [ok ] half_life<=0 ergibt exakt die ungewichtete Aufenthaltsdichte
+  [ok ] frueh befahrenes Dichtegebiet zieht wieder staerker als eben befahrenes   0.7427 vs 0.4190
+  [ok ] bei visit_sat=0.25 bleibt die Alterung unsichtbar (deshalb 1.0)   0.4282 == 0.4282
+
+-- Spur, Praefix-Eigenschaft und Zielfunktion --
+  [ok ] jede Rundenzahl kommt in der Spur vor
+  [ok ] Zeit waechst linear mit der Rundenzahl   15.0 .. 75.0
+  [ok ] J beruecksichtigt die Wegstrafe
+  [ok ] beste Rundenzahl ist die mit dem kleinsten J   n=5
+  [ok ] hoehere Wegstrafe waehlt weniger Ausfuehrungen   n=1 statt 5
+  [ok ] Pareto-Front ist in q streng fallend
+
+  Geraet: cuda, Checkpoint: netz2d_startpunkt.pt
+
+-- Zuordnung beim gebatchten Planen --
+  [ok ] Bahn 0 folgt der linken Wolke, Bahn 1 der rechten   mittleres x: 0.032 / 0.926
+  [ok ] beide Startpunkte sitzen exakt
+
+-- SVGD-Verfeinerung --
+  [ok ] n_iters=0: Verfeinerung liefert dieselbe Form
+  [ok ] n_iters=60: Verfeinerung liefert dieselbe Form
+  [ok ] n_iters=200: Verfeinerung liefert dieselbe Form
+  [ok ] n_iters=400: Verfeinerung liefert dieselbe Form
+  [ok ] n_iters=0 ist ein reiner Durchreicher   y=0.0500
+  [ok ] mehr Iterationen ziehen die Bahn weiter zur Zieldichte   0.050 -> 0.165 -> 0.328 -> 0.471
+  [ok ] bei 400 Iterationen ist die Bahn im Traeger der Zieldichte angekommen   y=0.471 (Traeger ab 0.33)
+
+-- Vollstaendige Mission (3 Formen, 3 Runden, svgd=0) --
+  [ok ] Holdout-Formen geladen   A, greek_upper_0, korean_5
+  [ok ] Checkpoint ist startpunkt-konditioniert
+  [ok ] eine Zeile je Form und Rundenzahl   9 Zeilen
+  [ok ] A: jede Runde faehrt eine Laengeneinheit   1.409 1.413 1.396
+  [ok ] A: Abdeckungsfehler faellt   0.1665 -> 0.1071
+  [ok ] A: bezogener Fehler liegt in (0, 1.2]   0.429
+  [ok ] greek_upper_0: jede Runde faehrt eine Laengeneinheit   1.409 1.411 1.414
+  [ok ] greek_upper_0: Abdeckungsfehler faellt   0.1316 -> 0.0742
+  [ok ] greek_upper_0: bezogener Fehler liegt in (0, 1.2]   0.298
+  [ok ] korean_5: jede Runde faehrt eine Laengeneinheit   1.413 1.408 1.413
+  [ok ] korean_5: Abdeckungsfehler faellt   0.2073 -> 0.1035
+  [ok ] korean_5: bezogener Fehler liegt in (0, 1.2]   0.339
+  [ok ] A: Bahn ohne Sprung (groesster Schritt < 0.1)   max 0.0199
+  [ok ] A: Bahn bleibt im Einheitsquadrat
+  [ok ] greek_upper_0: Bahn ohne Sprung (groesster Schritt < 0.1)   max 0.0199
+  [ok ] greek_upper_0: Bahn bleibt im Einheitsquadrat
+  [ok ] korean_5: Bahn ohne Sprung (groesster Schritt < 0.1)   max 0.0199
+  [ok ] korean_5: Bahn bleibt im Einheitsquadrat
+
+-- Vollstaendige Mission (2 Formen, 2 Runden, svgd=30) --
+  [ok ] Holdout-Formen geladen   A, greek_upper_0
+  [ok ] Checkpoint ist startpunkt-konditioniert
+  [ok ] eine Zeile je Form und Rundenzahl   4 Zeilen
+  [ok ] A: jede Runde faehrt eine Laengeneinheit   1.413 1.412
+  [ok ] A: Abdeckungsfehler faellt   0.1580 -> 0.1207
+  [ok ] A: bezogener Fehler liegt in (0, 1.2]   0.484
+  [ok ] greek_upper_0: jede Runde faehrt eine Laengeneinheit   1.409 1.404
+  [ok ] greek_upper_0: Abdeckungsfehler faellt   0.1114 -> 0.0707
+  [ok ] greek_upper_0: bezogener Fehler liegt in (0, 1.2]   0.283
+  [ok ] A: Bahn ohne Sprung (groesster Schritt < 0.1)   max 0.0199
+  [ok ] A: Bahn bleibt im Einheitsquadrat
+  [ok ] greek_upper_0: Bahn ohne Sprung (groesster Schritt < 0.1)   max 0.0199
+  [ok ] greek_upper_0: Bahn bleibt im Einheitsquadrat
+
+=== 67 bestanden, 0 fehlgeschlagen ===

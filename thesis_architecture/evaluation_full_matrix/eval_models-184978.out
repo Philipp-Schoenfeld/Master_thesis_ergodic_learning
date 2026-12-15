@@ -1,0 +1,19 @@
+Node: gn09  GPU: NVIDIA RTX A5000  start: Wed Oct 28 16:30:20 CET 2026
+=== dit-l630 <- cond_particles_crossattn_flow_matching_particle_ergodic_date_10_28_08h23min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_DIT-d12-h6_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_final.pt  16:30
+[eval] baselines ready  0.6 min
+[eval] model dit-l630: dit, lambda=630.0, epoch=179, 40.0M params, NVIDIA RTX A5000
+[eval]   A 36/144  2.5 s/case
+[eval]   A 72/144  2.5 s/case
+[eval]   A 108/144  2.5 s/case
+[eval]   A 144/144  2.5 s/case
+[eval] A done  6.7 min
+[eval] C done  10.4 min
+[eval]   B 8/48  9.9 s/density
+[eval]   B 16/48  9.9 s/density
+[eval]   B 24/48  9.9 s/density
+[eval]   B 32/48  9.9 s/density
+[eval]   B 40/48  9.9 s/density
+[eval]   B 48/48  9.9 s/density
+[eval] B done -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/cfm_models_20261028/models/dit-l630  18.3 min
+[report] 4 models -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/cfm_models_20261028
+exit code 0  end: Wed Oct 28 16:49:52 CET 2026

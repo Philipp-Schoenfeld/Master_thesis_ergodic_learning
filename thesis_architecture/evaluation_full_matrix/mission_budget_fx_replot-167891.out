@@ -1,0 +1,30 @@
+[job] Mon Oct 12 10:53:18 CEST 2026 replot -> results/mission_eval_budget_matched_fullexec_20261011_sun
+[continuous] half_known/eid/cfm: 25 missions, 2940 alternatives
+[continuous] half_known/eid/linear: 25 missions, 4260 alternatives
+[continuous] half_known/eid/random_walk: 25 missions, 3720 alternatives
+[continuous] half_known/lse/linear: 25 missions, 9900 alternatives
+[continuous] half_known/ucb/linear: 25 missions, 9450 alternatives
+[continuous] half_known/lse/cfm: 25 missions, 10440 alternatives
+[continuous] half_known/ucb/cfm: 25 missions, 5280 alternatives
+[continuous] half_known/lse/random_walk: 25 missions, 7860 alternatives
+[continuous] none_known/eid/linear: 25 missions, 4530 alternatives
+[continuous] none_known/eid/cfm: 25 missions, 3060 alternatives
+[continuous] half_known/ucb/random_walk: 25 missions, 5760 alternatives
+[continuous] none_known/lse/linear: 25 missions, 5940 alternatives
+[continuous] none_known/eid/random_walk: 25 missions, 3930 alternatives
+[continuous] none_known/lse/cfm: 25 missions, 3510 alternatives
+[continuous] none_known/ucb/linear: 25 missions, 6840 alternatives
+[continuous] none_known/lse/random_walk: 25 missions, 4320 alternatives
+[continuous] none_known/ucb/cfm: 25 missions, 3540 alternatives
+[continuous] none_known/ucb/random_walk: 25 missions, 4380 alternatives
+[continuous] ten_samples/eid/linear: 25 missions, 4620 alternatives
+[continuous] ten_samples/eid/cfm: 25 missions, 3120 alternatives
+[continuous] ten_samples/lse/linear: 25 missions, 6540 alternatives
+[continuous] ten_samples/eid/random_walk: 25 missions, 4290 alternatives
+[continuous] ten_samples/lse/cfm: 25 missions, 3690 alternatives
+[continuous] ten_samples/ucb/linear: 25 missions, 6960 alternatives
+[continuous] ten_samples/lse/random_walk: 25 missions, 4860 alternatives
+[continuous] ten_samples/ucb/cfm: 25 missions, 3480 alternatives
+[continuous] ten_samples/ucb/random_walk: 25 missions, 4500 alternatives
+[continuous] driven path vs. stored E_truth/J_truth: worst relative deviation 8.9e-06; re-rendered selected candidate vs. stored segment: worst 1.9e-02; driven path vs. stored swept_mass: worst absolute deviation 4.7e-04; 141720 alternatives scored
+[job] Mon Oct 12 11:30:47 CEST 2026 replot finished with exit code 1

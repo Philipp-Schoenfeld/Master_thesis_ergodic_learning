@@ -1,0 +1,148 @@
+TAG=v1  extra args: --kl_weight 1 --lr 3e-6 --mini_batch 16
+  Model: selfsup_selfsup_particles_date_08_12_10h13min_nxi25_D384_N256_K8_div10_final.pt (D=384, nxi=25, n_particles=256)
+  Targets loaded from cache: targets_750shapes_r128_K10_e14ad5488b62.npz (750 shapes)
+  Targets loaded from cache: targets_25shapes_r128_K10_8234b13d5d56.npz (25 shapes)
+
+==============================================================================
+  Self-supervised generator, objective: SVGD iterations to convergence
+  device=cuda  targets=750 train / 25 val  swarm=8  swarms/target=4  budget=500
+  level=reference (delta=0.1)  kappa=0.05 band=3  censor_weight=1  sigma=0.02  kl=1  energy=0
+  run: svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16
+==============================================================================
+  Reference plateaus (train) from cache: svgditers_plateau_train_750t_9f54257d2c04.npz
+  Reference plateaus (val) from cache: svgditers_plateau_val_25t_e70b270df75b.npz
+  Model: selfsup_selfsup_particles_date_08_12_10h13min_nxi25_D384_N256_K8_div10_final.pt (D=384, nxi=25, n_particles=256)
+    val  tau mean 323.8 / median 402  censored 0.00  e0/level 5.05
+    first step: solver 2.2s for 500 iterations; ~1.7 min/epoch in the solver
+  ep   1/40  cost 0.751  tau 355.5  censored 0.25  e0/level 2.85  (3.0 min)
+    val  tau mean 310.4 / median 393  censored 0.04  e0/level 5.11
+  ep   2/40  cost 0.753  tau 355.1  censored 0.25  e0/level 2.84  (3.0 min)
+    val  tau mean 328.3 / median 395  censored 0.12  e0/level 5.15
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0001.pt
+  ep   3/40  cost 0.755  tau 356.8  censored 0.25  e0/level 2.85  (3.0 min)
+    val  tau mean 333.3 / median 403  censored 0.08  e0/level 5.11
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0002.pt
+  ep   4/40  cost 0.752  tau 355.1  censored 0.25  e0/level 2.85  (3.0 min)
+    val  tau mean 321.4 / median 396  censored 0.00  e0/level 4.92
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0003.pt
+  ep   5/40  cost 0.748  tau 354.1  censored 0.25  e0/level 2.83  (3.0 min)
+    val  tau mean 331.9 / median 411  censored 0.04  e0/level 5.05
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0004.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0005.png
+  ep   6/40  cost 0.756  tau 358.1  censored 0.26  e0/level 2.87  (3.0 min)
+    val  tau mean 337.4 / median 415  censored 0.12  e0/level 4.99
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0005.pt
+  ep   7/40  cost 0.752  tau 355.1  censored 0.25  e0/level 2.82  (3.0 min)
+    val  tau mean 325.3 / median 400  censored 0.04  e0/level 5.11
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0006.pt
+  ep   8/40  cost 0.748  tau 354.4  censored 0.25  e0/level 2.85  (3.0 min)
+    val  tau mean 315.9 / median 396  censored 0.00  e0/level 4.97
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0007.pt
+  ep   9/40  cost 0.754  tau 356.2  censored 0.25  e0/level 2.86  (3.0 min)
+    val  tau mean 323.4 / median 386  censored 0.16  e0/level 5.05
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0008.pt
+  ep  10/40  cost 0.753  tau 355.1  censored 0.26  e0/level 2.84  (3.0 min)
+    val  tau mean 327.8 / median 395  censored 0.12  e0/level 5.03
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0009.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0010.png
+  ep  11/40  cost 0.750  tau 354.3  censored 0.25  e0/level 2.85  (3.0 min)
+    val  tau mean 328.2 / median 396  censored 0.04  e0/level 5.05
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0010.pt
+  ep  12/40  cost 0.750  tau 354.1  censored 0.25  e0/level 2.88  (3.0 min)
+    val  tau mean 316.3 / median 392  censored 0.04  e0/level 5.00
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0011.pt
+  ep  13/40  cost 0.751  tau 355.4  censored 0.25  e0/level 2.83  (3.0 min)
+    val  tau mean 319.4 / median 397  censored 0.00  e0/level 5.06
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0012.pt
+  ep  14/40  cost 0.756  tau 356.5  censored 0.27  e0/level 2.85  (3.0 min)
+    val  tau mean 314.8 / median 393  censored 0.04  e0/level 5.04
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0013.pt
+  ep  15/40  cost 0.760  tau 358.3  censored 0.27  e0/level 2.83  (3.0 min)
+    val  tau mean 308.7 / median 375  censored 0.04  e0/level 5.09
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0014.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0015.png
+  ep  16/40  cost 0.752  tau 354.7  censored 0.25  e0/level 2.84  (3.0 min)
+    val  tau mean 326.7 / median 399  censored 0.04  e0/level 5.14
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0015.pt
+  ep  17/40  cost 0.754  tau 356.7  censored 0.26  e0/level 2.83  (3.0 min)
+    val  tau mean 318.0 / median 395  censored 0.04  e0/level 5.14
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0016.pt
+  ep  18/40  cost 0.745  tau 353.5  censored 0.24  e0/level 2.82  (3.0 min)
+    val  tau mean 324.0 / median 395  censored 0.04  e0/level 5.05
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0017.pt
+  ep  19/40  cost 0.748  tau 354.6  censored 0.25  e0/level 2.83  (3.0 min)
+    val  tau mean 323.2 / median 397  censored 0.00  e0/level 5.05
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0018.pt
+  ep  20/40  cost 0.756  tau 357.8  censored 0.24  e0/level 2.83  (3.0 min)
+    val  tau mean 331.5 / median 406  censored 0.04  e0/level 5.03
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0019.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0020.png
+  ep  21/40  cost 0.746  tau 354.0  censored 0.24  e0/level 2.84  (3.0 min)
+    val  tau mean 332.7 / median 399  censored 0.08  e0/level 5.01
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0020.pt
+  ep  22/40  cost 0.751  tau 353.7  censored 0.25  e0/level 2.82  (3.0 min)
+    val  tau mean 330.1 / median 405  censored 0.08  e0/level 5.09
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0021.pt
+  ep  23/40  cost 0.752  tau 355.1  censored 0.26  e0/level 2.80  (3.0 min)
+    val  tau mean 328.0 / median 400  censored 0.08  e0/level 4.97
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0022.pt
+  ep  24/40  cost 0.749  tau 354.4  censored 0.26  e0/level 2.86  (3.0 min)
+    val  tau mean 324.6 / median 400  censored 0.04  e0/level 5.07
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0023.pt
+  ep  25/40  cost 0.752  tau 356.5  censored 0.25  e0/level 2.85  (3.0 min)
+    val  tau mean 316.9 / median 399  censored 0.04  e0/level 5.02
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0024.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0025.png
+  ep  26/40  cost 0.756  tau 358.3  censored 0.25  e0/level 2.85  (3.0 min)
+    val  tau mean 324.7 / median 396  censored 0.08  e0/level 5.06
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0025.pt
+  ep  27/40  cost 0.755  tau 357.3  censored 0.25  e0/level 2.84  (3.0 min)
+    val  tau mean 323.1 / median 398  censored 0.04  e0/level 5.06
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0026.pt
+  ep  28/40  cost 0.751  tau 355.0  censored 0.26  e0/level 2.86  (3.0 min)
+    val  tau mean 331.4 / median 398  censored 0.00  e0/level 5.07
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0027.pt
+  ep  29/40  cost 0.756  tau 355.9  censored 0.25  e0/level 2.82  (3.0 min)
+    val  tau mean 322.9 / median 400  censored 0.00  e0/level 5.01
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0028.pt
+  ep  30/40  cost 0.754  tau 356.1  censored 0.26  e0/level 2.84  (3.0 min)
+    val  tau mean 328.8 / median 401  censored 0.00  e0/level 5.06
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0029.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0030.png
+  ep  31/40  cost 0.753  tau 355.6  censored 0.25  e0/level 2.82  (3.0 min)
+    val  tau mean 330.2 / median 404  censored 0.12  e0/level 5.03
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0030.pt
+  ep  32/40  cost 0.749  tau 354.1  censored 0.25  e0/level 2.83  (3.0 min)
+    val  tau mean 343.9 / median 405  censored 0.08  e0/level 5.04
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0031.pt
+  ep  33/40  cost 0.756  tau 357.6  censored 0.26  e0/level 2.83  (3.0 min)
+    val  tau mean 337.4 / median 405  censored 0.12  e0/level 5.06
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0032.pt
+  ep  34/40  cost 0.751  tau 354.3  censored 0.26  e0/level 2.81  (3.0 min)
+    val  tau mean 344.8 / median 423  censored 0.12  e0/level 5.03
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0033.pt
+  ep  35/40  cost 0.754  tau 354.5  censored 0.25  e0/level 2.85  (3.0 min)
+    val  tau mean 345.7 / median 408  censored 0.08  e0/level 5.04
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0034.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0035.png
+  ep  36/40  cost 0.749  tau 353.1  censored 0.25  e0/level 2.82  (3.0 min)
+    val  tau mean 336.8 / median 401  censored 0.08  e0/level 5.05
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0035.pt
+  ep  37/40  cost 0.749  tau 353.4  censored 0.25  e0/level 2.85  (3.0 min)
+    val  tau mean 324.6 / median 405  censored 0.00  e0/level 5.03
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0036.pt
+  ep  38/40  cost 0.749  tau 353.0  censored 0.25  e0/level 2.86  (3.0 min)
+    val  tau mean 332.6 / median 404  censored 0.04  e0/level 5.01
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0037.pt
+  ep  39/40  cost 0.753  tau 355.2  censored 0.26  e0/level 2.84  (3.0 min)
+    val  tau mean 328.4 / median 405  censored 0.04  e0/level 5.03
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0038.pt
+  ep  40/40  cost 0.753  tau 354.9  censored 0.26  e0/level 2.81  (3.0 min)
+    val  tau mean 332.4 / median 406  censored 0.04  e0/level 5.08
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0039.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0040.png
+  alter Stand entfernt: selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_ep0040.pt
+
+  Training complete. Checkpoint -> checkpoints/selfsup_svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_final.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05_kl1_lr3e-06_B16_holdout.png
+  val iterations to converge: 323.8 (epoch 0) -> 332.4 (epoch 40); censored 0.00 -> 0.04

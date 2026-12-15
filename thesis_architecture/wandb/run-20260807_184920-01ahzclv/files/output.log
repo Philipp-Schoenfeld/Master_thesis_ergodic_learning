@@ -1,0 +1,9 @@
+Training:  25%|██▍       | 249/1000 [11:02:20<33:17:32, 159.59s/ep, loss=0.06429, lr=8.77e-05]WARNING:2026-08-08 05:54:34,131:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+  [ep 100] checkpoint saved (loss=0.09007)
+  [ep 200] checkpoint saved (loss=0.06801)
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/viz_holdout_S256_nxi60_D256_flip0.0_ep0250.png
+Training:  54%|█████▍    | 543/1000 [23:59:23<20:09:33, 158.81s/ep, loss=0.04892, lr=4.92e-05]
+  [ep 300] checkpoint saved (loss=0.06017)
+  [ep 400] checkpoint saved (loss=0.05465)
+  [ep 500] checkpoint saved (loss=0.05038)
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/viz_holdout_S256_nxi60_D256_flip0.0_ep0500.png

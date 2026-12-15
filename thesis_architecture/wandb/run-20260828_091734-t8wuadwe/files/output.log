@@ -1,0 +1,6 @@
+  Ergodic loss term active: metric=sinkhorn, weight=1300.0, blur=0.05, scaling=0.5, t_power=2.0
+  Resumed from epoch 20 (loss=3.81213)
+Training:  19%|█▉        | 35/180 [23:18:26<88:53:39, 2207.03s/ep, cfm=1.38935, erg=1.71e-03, loss=3.61036, lr=8.63e-05] 
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_08_28_09h13min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARM_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0030.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_08_28_09h13min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARM_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0040.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_08_28_09h13min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARM_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0040.pt

@@ -1,0 +1,11 @@
+Aufgabe 2: Formen 296 bis 445
+Knoten: cn08   Start: Tue Aug 25 23:27:33 CEST 2026
+  Datenbank : ergodic_dataset_length_part2.db
+  Formen    : 149  (fertig: 14)
+  Checkpoints: [100, 150, 200, 300, 500, 750, 1000, 1250, 1500, 2000, 2500, 3000, 5000, 7500, 10000]
+  tsteps=400  Konvergenz bei <1.0% Wachstum
+  [8/149] rand_ana_poly_119       9 Varianten  L 4.39 -> 5.59   17.8s  (Rest ~0.7 h)
+  [16/149] cjk_36                 15 Varianten  L 6.88 -> 14.38  123.1s  (Rest ~4.5 h)
+  [17/149] rand_gmm_7             15 Varianten  L 7.69 -> 25.52  108.0s  (Rest ~4.0 h)
+  [18/149] greek_lower_16         15 Varianten  L 5.39 -> 13.16  121.5s  (Rest ~4.4 h)
+  [19/149] rand_gmm_112           15 Varianten  L 5.71 -> 25.95  106.6s  (Rest ~3.8 h)

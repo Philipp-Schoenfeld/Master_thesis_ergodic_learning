@@ -1,0 +1,25 @@
+G0 rule: area >= 0.5
+tree on 162 labelled stress shapes, features ('n_sig', 'm_out', 'extent', 'elong', 'wrap', 'area')
+training accuracy 0.926, leave-one-family-out accuracy 0.562
+
+|--- m_out <= 0.246
+|   |--- elong <= 1.752
+|   |   |--- wrap <= 0.386
+|   |   |   |--- class: G1
+|   |   |--- wrap >  0.386
+|   |   |   |--- class: G1
+|   |--- elong >  1.752
+|   |   |--- area <= 0.166
+|   |   |   |--- class: G2
+|   |   |--- area >  0.166
+|   |   |   |--- class: G4
+|--- m_out >  0.246
+|   |--- class: G3
+
+confusion (training shapes):
+predicted  G1  G2  G3  G4
+design                   
+G1         35   7   0   0
+G2          2  43   0   3
+G3          0   0  54   0
+G4          0   0   0  18

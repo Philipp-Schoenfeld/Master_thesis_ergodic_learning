@@ -1,0 +1,22 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+device=cuda  n_per_shape=30  n_outer=30  tol=0.001
+loaded checkpoint epoch=None  nxi=25  n_lambda=127  (2.2s)
+25 holdout shapes: ['A', 'greek_upper_0', 'korean_5', 'digit_5', 'a_lc', 'rand_gmm_10', 'rand_gmm_20', 'rand_ana_poly_10', 'rand_ana_poly_20', 'rand_ana_poly_30', 'rand_gmm_complex_0', 'rand_gmm_complex_10', 'rand_gmm_complex_20', 'rand_gmm_complex_30', 'rand_ana_poly_complex_0', 'rand_ana_poly_complex_10', 'rand_ana_poly_complex_20', 'rand_ana_poly_complex_30', 'organic_0', 'organic_10', 'organic_20', 'organic_30', 'cjk_0', 'cjk_10', 'cjk_20']
+WARNING:2026-10-19 12:57:28,925:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+ALM batch: C=1500 candidates (warm+cold), n_outer=30 — running...
+ALM solve done in 2.8s (0.063 ms/candidate-outer-iter)
+OVERALL: {
+  "warm": {
+    "outer_iters_median": 30.0,
+    "outer_iters_mean": 28.88,
+    "feasible_within_budget_rate": 0.04,
+    "final_violation_median": 0.011105313897132874
+  },
+  "cold": {
+    "outer_iters_median": 30.0,
+    "outer_iters_mean": 30.0,
+    "feasible_within_budget_rate": 0.0,
+    "final_violation_median": 0.005435153841972351
+  }
+}
+Saved -> eval_results/alm_warmstart.json  (total wall 180.4s)

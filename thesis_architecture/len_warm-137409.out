@@ -1,0 +1,26 @@
+Warmstart-Lauf: TAG=WARM  LR=1e-4  CFG=2.0  PDROPLEN=0.1  LENFREQ=linear
+Knoten: cn11   Start: Thu Aug 27 00:02:38 CEST 2026
+Erstes Glied: Warmstart aus checkpoints/netz2d_startpunkt.pt
+  Datensatz: /home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/ergodic_dataset_length.db
+
+======================================================================
+  Particle Cross-Attention Flow Matching
+  device=cuda  nxi=64  D=384  n_particles=256
+  epochs=200  sample_mode=uniform
+  CFG: p_drop=0.1  cfg_weight=2.0
+======================================================================
+  Precomputing 128x128 density grids for all shapes (this takes a moment)...
+  Laenge: 2.14 bis 45.67  log_ref=11.05  log_scale=0.404
+  Loaded 20593 train shapes and 416 val shapes from DB
+  Training: 20593 shapes, 41186 samples
+  Laengenkodierung: linear, Bereich = 0.53 Perioden der niedrigsten Frequenz
+  Warmstart aus netz2d_startpunkt.pt (Epoche 499, nxi=25, Verlust 1.5241)
+  [Warmstart] pos_emb von n_xi=25 auf 64 interpoliert.
+  [Warmstart] 147 Tensoren uebernommen (87,509,186 Parameter).
+  [Warmstart] frisch initialisiert bleiben: ['null_length_token', 'length_emb.net.0.weight', 'length_emb.net.0.bias', 'length_emb.net.2.weight', 'length_emb.net.2.bias']
+  [Laden] Laengenkopf zurueckgesetzt (154,752 Parameter, Ausgang null).
+  Model params: 87,663,746
+
+  Ergodic loss term active: metric=sinkhorn, weight=1300.0, blur=0.05, scaling=0.5, t_power=2.0
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_08_27_00h03min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_FROMSTART_WARM_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0010.pt
+Ende: Thu Aug 27 01:13:05 CEST 2026

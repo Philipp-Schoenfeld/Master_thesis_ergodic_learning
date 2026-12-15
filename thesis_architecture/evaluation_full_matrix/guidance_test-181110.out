@@ -1,0 +1,87 @@
+[job] Sat Oct 24 12:02:54 CEST 2026 beta=1 -> results/guidance_b1_20261024_tsvec_svgd
+[mission] 25 shapes: ['A', 'greek_upper_0', 'korean_5', 'digit_5', 'a_lc', 'rand_gmm_10', 'rand_gmm_20', 'rand_ana_poly_10', 'rand_ana_poly_20', 'rand_ana_poly_30', 'rand_gmm_complex_0', 'rand_gmm_complex_10', 'rand_gmm_complex_20', 'rand_gmm_complex_30', 'rand_ana_poly_complex_0', 'rand_ana_poly_complex_10', 'rand_ana_poly_complex_20', 'rand_ana_poly_complex_30', 'organic_0', 'organic_10', 'organic_20', 'organic_30', 'cjk_0', 'cjk_10', 'cjk_20']
+[mission] code digest 1319c1ec6e08; 18 fingerprinted mission sets found for reuse under ['/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results']
+[mission] cfm/ucb/none_known/rbf: reusing 92 stored rounds of an identical mission set from /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/active_sensing_20261023_tsvec_svgd/belief_rbf/shards/none_known__ucb__cfm.db
+[mission] cfm/ucb/none_known/ak: reusing 88 stored rounds of an identical mission set from /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/active_sensing_20261023_tsvec_svgd/belief_ak/shards/none_known__ucb__cfm.db
+[mission] cfm/ucb/ten_samples/rbf: reusing 97 stored rounds of an identical mission set from /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/active_sensing_20261023_tsvec_svgd/belief_rbf/shards/ten_samples__ucb__cfm.db
+[mission] cfm/ucb/ten_samples/ak: reusing 90 stored rounds of an identical mission set from /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/active_sensing_20261023_tsvec_svgd/belief_ak/shards/ten_samples__ucb__cfm.db
+[mission] 8 mission sets x 25 shapes; 30 candidates x 1500 refinement iterations per round; refiner=tsvec_svgd, svgd=mixed, workers=2, beliefs=rbf,ak
+[mission] cfm/ucb/none_known/rbf: resumed, replayed 92 stored rounds
+[mission] cfm/ucb/none_known/ak: resumed, replayed 88 stored rounds
+[mission] cfm/ucb/none_known/rbf FINISHED: 25/25 shapes reached 99%, 1.4 min (planning 0.0 min, SVGD 0.0 min)
+[mission] cfm/ucb/none_known/ak FINISHED: 25/25 shapes reached 99%, 1.4 min (planning 0.0 min, SVGD 0.0 min)
+[mission] cfm/ucb/ten_samples/rbf: resumed, replayed 97 stored rounds
+[mission] cfm/ucb/ten_samples/ak: resumed, replayed 90 stored rounds
+[mission] cfm/ucb/ten_samples/rbf FINISHED: 24/25 shapes reached 99%, 13.6 min (planning 0.0 min, SVGD 0.0 min)
+[mission] cfm/ucb/ten_samples/ak FINISHED: 25/25 shapes reached 99%, 13.6 min (planning 0.0 min, SVGD 0.0 min)
+[mission] cfm_guided/ucb/none_known/rbf round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 225 s, 15.7 min
+[mission] cfm_guided/ucb/none_known/ak round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 210 s, 16.2 min
+[mission] cfm_guided/ucb/ten_samples/rbf round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 390 s, 38.7 min
+[mission] cfm_guided/ucb/ten_samples/ak round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 655 s, 44.8 min
+[mission] cfm_guided/ucb/none_known/rbf round 2: 25 shapes planned, 1/25 at >= 99%, SVGD batch 611 s, 45.7 min
+[mission] cfm_guided/ucb/none_known/ak round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 550 s, 46.3 min
+[mission] cfm_guided/ucb/ten_samples/rbf round 2: 25 shapes planned, 2/25 at >= 99%, SVGD batch 1277 s, 63.8 min
+[mission] cfm_guided/ucb/none_known/rbf round 3: 24 shapes planned, 15/25 at >= 99%, SVGD batch 630 s, 69.4 min
+[mission] cfm_guided/ucb/ten_samples/ak round 2: 25 shapes planned, 3/25 at >= 99%, SVGD batch 657 s, 71.6 min
+[mission] cfm_guided/ucb/none_known/ak round 3: 25 shapes planned, 13/25 at >= 99%, SVGD batch 613 s, 72.5 min
+[mission] cfm_guided/ucb/ten_samples/rbf round 3: 23 shapes planned, 9/25 at >= 99%, SVGD batch 827 s, 81.2 min
+[mission] cfm_guided/ucb/none_known/rbf round 4: 10 shapes planned, 20/25 at >= 99%, SVGD batch 822 s, 84.7 min
+[mission] cfm_guided/ucb/none_known/ak round 4: 12 shapes planned, 20/25 at >= 99%, SVGD batch 494 s, 85.9 min
+[mission] cfm_guided/ucb/none_known/rbf round 5: 5 shapes planned, 24/25 at >= 99%, SVGD batch 115 s, 87.4 min
+[mission] cfm_guided/ucb/none_known/rbf FINISHED: 24/25 shapes reached 99%, 87.4 min (planning 13.0 min, SVGD 4.9 min)
+[mission] cfm_guided/ucb/none_known/ak round 5: 5 shapes planned, 22/25 at >= 99%, SVGD batch 32 s, 87.6 min
+[mission] cfm_guided/ucb/none_known/ak FINISHED: 22/25 shapes reached 99%, 87.6 min (planning 19.8 min, SVGD 5.1 min)
+[mission] cfm_guided/ucb/ten_samples/rbf round 4: 16 shapes planned, 22/25 at >= 99%, SVGD batch 239 s, 87.6 min
+[mission] cfm_guided/ucb/ten_samples/ak round 3: 22 shapes planned, 11/25 at >= 99%, SVGD batch 509 s, 88.2 min
+[mission] cfm_guided/ucb/ten_samples/rbf round 5: 3 shapes planned, 24/25 at >= 99%, SVGD batch 248 s, 92.2 min
+[mission] cfm_guided/ucb/ten_samples/rbf FINISHED: 24/25 shapes reached 99%, 92.2 min (planning 13.4 min, SVGD 5.9 min)
+[mission] cfm_guided/ucb/ten_samples/ak round 4: 14 shapes planned, 18/25 at >= 99%, SVGD batch 72 s, 92.5 min
+[mission] cfm_guided/ucb/ten_samples/ak round 5: 7 shapes planned, 23/25 at >= 99%, SVGD batch 37 s, 94.6 min
+[mission] cfm_guided/ucb/ten_samples/ak FINISHED: 23/25 shapes reached 99%, 94.6 min (planning 20.1 min, SVGD 5.9 min)
+[mission] done in 1.58 h -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/guidance_b1_20261024_tsvec_svgd (uniform-target fallbacks: 0, rounds without a full-unit plan: 0)
+  933 rows -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/guidance_b1_20261024_tsvec_svgd/plots_active_sensing, /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/guidance_b1_20261024_tsvec_svgd/tables_active_sensing
+[job] Sat Oct 24 13:39:11 CEST 2026 beta=1 done after 5777 s
+[job] Sat Oct 24 13:39:11 CEST 2026 beta=0 -> results/guidance_b0_20261024_tsvec_svgd
+[mission] 25 shapes: ['A', 'greek_upper_0', 'korean_5', 'digit_5', 'a_lc', 'rand_gmm_10', 'rand_gmm_20', 'rand_ana_poly_10', 'rand_ana_poly_20', 'rand_ana_poly_30', 'rand_gmm_complex_0', 'rand_gmm_complex_10', 'rand_gmm_complex_20', 'rand_gmm_complex_30', 'rand_ana_poly_complex_0', 'rand_ana_poly_complex_10', 'rand_ana_poly_complex_20', 'rand_ana_poly_complex_30', 'organic_0', 'organic_10', 'organic_20', 'organic_30', 'cjk_0', 'cjk_10', 'cjk_20']
+[mission] code digest 9c8746e899ad; 22 fingerprinted mission sets found for reuse under ['/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results']
+[mission] 8 mission sets x 25 shapes; 30 candidates x 1500 refinement iterations per round; refiner=tsvec_svgd, svgd=mixed, workers=2, beliefs=rbf,ak
+[mission] cfm/ucb/none_known/rbf round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 203 s, 15.8 min
+[mission] cfm/ucb/none_known/ak round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 491 s, 21.4 min
+[mission] cfm_guided/ucb/none_known/rbf round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 470 s, 21.9 min
+[mission] cfm_guided/ucb/none_known/ak round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 450 s, 22.4 min
+[mission] cfm/ucb/none_known/rbf round 2: 25 shapes planned, 2/25 at >= 99%, SVGD batch 975 s, 35.5 min
+[mission] cfm/ucb/none_known/ak round 2: 25 shapes planned, 1/25 at >= 99%, SVGD batch 587 s, 40.5 min
+[mission] cfm_guided/ucb/none_known/rbf round 2: 25 shapes planned, 1/25 at >= 99%, SVGD batch 521 s, 41.0 min
+[mission] cfm_guided/ucb/none_known/ak round 2: 25 shapes planned, 1/25 at >= 99%, SVGD batch 456 s, 41.5 min
+[mission] cfm/ucb/none_known/rbf round 3: 23 shapes planned, 15/25 at >= 99%, SVGD batch 933 s, 54.0 min
+[mission] cfm/ucb/none_known/rbf round 4: 10 shapes planned, 22/25 at >= 99%, SVGD batch 61 s, 56.3 min
+[mission] cfm/ucb/none_known/rbf round 5: 3 shapes planned, 25/25 at >= 99%, SVGD batch 21 s, 57.1 min
+[mission] cfm/ucb/none_known/rbf FINISHED: 25/25 shapes reached 99%, 57.1 min (planning 10.6 min, SVGD 4.7 min)
+[mission] cfm/ucb/none_known/ak round 3: 24 shapes planned, 14/25 at >= 99%, SVGD batch 467 s, 57.2 min
+[mission] cfm_guided/ucb/none_known/rbf round 3: 24 shapes planned, 13/25 at >= 99%, SVGD batch 404 s, 57.7 min
+[mission] cfm_guided/ucb/none_known/ak round 3: 24 shapes planned, 11/25 at >= 99%, SVGD batch 342 s, 58.2 min
+[mission] cfm/ucb/none_known/ak round 4: 11 shapes planned, 20/25 at >= 99%, SVGD batch 177 s, 64.5 min
+[mission] cfm_guided/ucb/none_known/rbf round 4: 12 shapes planned, 21/25 at >= 99%, SVGD batch 173 s, 65.1 min
+[mission] cfm_guided/ucb/none_known/ak round 4: 14 shapes planned, 18/25 at >= 99%, SVGD batch 213 s, 66.8 min
+[mission] cfm_guided/ucb/none_known/rbf round 5: 4 shapes planned, 24/25 at >= 99%, SVGD batch 166 s, 68.7 min
+[mission] cfm_guided/ucb/none_known/rbf FINISHED: 24/25 shapes reached 99%, 68.7 min (planning 11.2 min, SVGD 5.0 min)
+[mission] cfm/ucb/none_known/ak round 5: 5 shapes planned, 21/25 at >= 99%, SVGD batch 259 s, 70.0 min
+[mission] cfm/ucb/none_known/ak FINISHED: 21/25 shapes reached 99%, 70.0 min (planning 11.1 min, SVGD 5.0 min)
+[mission] cfm_guided/ucb/none_known/ak round 5: 7 shapes planned, 23/25 at >= 99%, SVGD batch 244 s, 72.8 min
+[mission] cfm_guided/ucb/none_known/ak FINISHED: 23/25 shapes reached 99%, 72.8 min (planning 11.8 min, SVGD 5.3 min)
+[mission] cfm/ucb/ten_samples/rbf round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 715 s, 83.0 min
+[mission] cfm/ucb/ten_samples/ak round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 799 s, 92.5 min
+[mission] cfm_guided/ucb/ten_samples/rbf round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 755 s, 93.5 min
+[mission] cfm_guided/ucb/ten_samples/ak round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 797 s, 102.1 min
+[mission] cfm/ucb/ten_samples/rbf round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 793 s, 103.7 min
+[mission] cfm/ucb/ten_samples/ak round 2: 25 shapes planned, 1/25 at >= 99%, SVGD batch 802 s, 112.0 min
+[mission] cfm/ucb/ten_samples/ak: time budget reached before round 2
+[mission] cfm_guided/ucb/ten_samples/rbf round 2: 25 shapes planned, 2/25 at >= 99%, SVGD batch 700 s, 112.0 min
+[mission] cfm_guided/ucb/ten_samples/rbf: time budget reached before round 2
+[mission] cfm_guided/ucb/ten_samples/ak round 2: 25 shapes planned, 3/25 at >= 99%, SVGD batch 264 s, 112.2 min
+[mission] cfm_guided/ucb/ten_samples/ak: time budget reached before round 2
+[mission] cfm/ucb/ten_samples/rbf round 3: 25 shapes planned, 13/25 at >= 99%, SVGD batch 128 s, 112.2 min
+[mission] cfm/ucb/ten_samples/rbf: time budget reached before round 3
+[mission] done in 1.87 h -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/guidance_b0_20261024_tsvec_svgd (uniform-target fallbacks: 0, rounds without a full-unit plan: 0)
+  786 rows -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/guidance_b0_20261024_tsvec_svgd/plots_active_sensing, /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/guidance_b0_20261024_tsvec_svgd/tables_active_sensing
+[job] Sat Oct 24 15:32:58 CEST 2026 beta=0 done after 12604 s

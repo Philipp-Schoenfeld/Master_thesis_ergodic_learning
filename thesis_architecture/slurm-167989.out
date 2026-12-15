@@ -1,0 +1,23 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+=== [1/2] BASELINE (dfl_weight=0.0, old code path) ===
+
+======================================================================
+  Spectral Cross-Attention Flow Matching
+  device=cuda  nxi=25  D=384  S=256
+  epochs=8  predict_lambda=True  n_lambda=6
+  CFG: p_drop=0.1  cfg_weight=2.0
+======================================================================
+  Loaded 750 train shapes and 25 val shapes from DB
+  Training: 750 shapes, 56250 samples
+  Spectral dim: S=256
+  Held out: 25 shapes
+  Model params: 87,575,624
+
+Training:   0%|          | 0/8 [00:00<?, ?ep/s]Training:   0%|          | 0/8 [10:07<?, ?ep/s, loss=0.36217, lr=1.93e-04]Training:  12%|█▎        | 1/8 [10:07<1:10:50, 607.20s/ep, loss=0.36217, lr=1.93e-04]Training:  25%|██▌       | 2/8 [20:13<1:00:38, 606.45s/ep, loss=0.36217, lr=1.93e-04]Training:  38%|███▊      | 3/8 [30:19<50:31, 606.26s/ep, loss=0.36217, lr=1.93e-04]  [2026-10-12T12:25:09.000] error: *** STEP 167989.0 ON cn01 CANCELLED AT 2026-10-12T12:25:08 DUE to SIGNAL Terminated ***
+Training:  38%|███▊      | 3/8 [37:18<1:02:11, 746.33s/ep, loss=0.36217, lr=1.93e-04]
+
+  [!] Training interrupted at epoch 4. Saving emergency state...
+  [!] Emergency checkpoint -> checkpoints/dfl_test_baseline_flow_matching_ergodic_date_10_12_11h47min_S256_nxi25_D384_C75_flip0.0_ep0004.pt
+WARNING:2026-10-12 12:25:24,426:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[2026-10-12T12:27:39.001] error: *** JOB 167989 ON cn01 CANCELLED AT 2026-10-12T12:27:39 DUE TO TIME LIMIT ***
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.

@@ -1,0 +1,97 @@
+{
+ "args": {
+  "exp": "S",
+  "solvers": "fourier_gd,fourier_gn,kernel_erg,mmd,ce,svgd,tsvec,sun_stein,sun_sinkhorn,smc,hedac",
+  "tag": "main",
+  "worker": "S_all",
+  "device": null,
+  "smoke": false,
+  "list": false,
+  "max_minutes": 690.0,
+  "targets": "",
+  "inits": "",
+  "n_iters": 0,
+  "n_seeds": 0
+ },
+ "device": "cuda",
+ "gpu": "NVIDIA GeForce RTX 2080 Ti",
+ "host": "cn06",
+ "git": "unknown",
+ "defaults": {
+  "fourier_gd": {
+   "lr": 0.002,
+   "w_smooth": 15.0,
+   "smooth_order": 2,
+   "K": 10
+  },
+  "fourier_gn": {
+   "w_smooth": 15.0,
+   "smooth_order": 2,
+   "K": 10
+  },
+  "kernel_erg": {
+   "lr": 0.002,
+   "w_smooth": 15.0,
+   "smooth_order": 2,
+   "w_metric": 0.2,
+   "bandwidth": 0.02
+  },
+  "mmd": {
+   "lr": 0.002,
+   "w_smooth": 15.0,
+   "smooth_order": 2,
+   "w_metric": 0.2,
+   "bandwidth": 0.05,
+   "n_samples": 1024
+  },
+  "ce": {
+   "pop": 64,
+   "elite": 8,
+   "sigma0": 0.05,
+   "alpha": 0.7,
+   "sigma_min": 0.001,
+   "w_smooth": 15.0,
+   "smooth_order": 2,
+   "K": 10
+  },
+  "svgd": {
+   "lr": 0.002,
+   "beta": 100.0,
+   "particles": 16,
+   "w_smooth": 15.0,
+   "smooth_order": 2,
+   "K": 10
+  },
+  "tsvec": {
+   "tau": 0.1,
+   "beta": 100.0,
+   "particles": 16,
+   "kernel_len": 0.05,
+   "damping": 0.1,
+   "w_smooth": 15.0,
+   "smooth_order": 2,
+   "K": 10
+  },
+  "sun_stein": {
+   "step": 0.01,
+   "w_smooth": 0.0
+  },
+  "sun_sinkhorn": {
+   "step": 0.005,
+   "w_smooth": 0.0
+  },
+  "smc": {
+   "K": 10,
+   "step": 0.01
+  },
+  "hedac": {
+   "alpha": 0.01,
+   "beta": 1.0,
+   "sensor_sigma": 0.05,
+   "step": 0.01,
+   "res": 64
+  }
+ },
+ "n_tasks": 2121,
+ "started": "2026-12-02 15:18:29"
+}

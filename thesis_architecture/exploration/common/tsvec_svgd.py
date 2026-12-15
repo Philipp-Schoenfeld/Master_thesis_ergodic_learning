@@ -244,7 +244,7 @@ class TsvecSvgd:
     def __init__(self, B, K=10, device='cpu', dtype=torch.float32,
                 w_smooth=W_SMOOTH, w_ergodic=W_ERGODIC,
                 w_boundary=W_BOUNDARY, damping=LM_DAMPING, margin=BOUNDARY_MARGIN, beta=1.0,
-                smooth_order=2, obstacles=None, w_obstacle=0.0):
+                smooth_order=2, obstacles=None, w_obstacle=0.0, kernel='fixed', time_param='uniform'):
         """`B`: (T, nxi) numpy/torch render matrix for B-spline control
         points, or None for raw waypoints (particles ARE the T dense points).
         `w_smooth=0.0` reproduces the "no smoothness force" variant.
@@ -258,7 +258,30 @@ class TsvecSvgd:
         object with `.center`, `.effective_radius`, or `.obstacles` of such). Adds the
         hinge residual sqrt(w_obstacle) * max(R_eff - |X_t - c|, 0) per curve point and
         obstacle, i.e. the same hinge-squared penalty as `obstacles.CircleObstacle.penalty`,
-        to the Gauss-Newton system (also scaled by `beta`)."""
+        to the Gauss-Newton system (also scaled by `beta`).
+        `kernel` (opt-in, 2026-12-10; default 'fixed' = the previous behaviour bit for bit):
+        'none' switches the swarm coupling off -- k = identity, no kernel gradient -- so every
+        particle takes the damped Gauss-Newton step of a one-particle swarm. With a collapsed
+        initial swarm the coupled update first pushes the particles apart (error rises again)
+        and needs ~335 iterations to the beta-1 benchmark level, the uncoupled one 14
+        (results/svgd_variants, `solver_unroll.py`). The step is then invariant to `beta`.
+        `time_param` (opt-in, 2026-12-14; default 'uniform' = the previous behaviour bit for bit):
+        'arclength' evaluates the ergodic, boundary and obstacle residuals on the curve resampled to
+        constant speed (T points equally spaced in arc length along the rendered polyline -- exactly
+        what the mission executes, `resample_arclength`), instead of at the B-spline's uniform
+        parameter values, where a slow stretch of the spline counts as dwell time that the robot does
+        not spend. Lagged: the resampling weights are recomputed from the current particles at every
+        step and held fixed (detached) for that step's Jacobian, so the step stays a Gauss-Newton step
+        on a linear-in-P rendering. The smoothness residual and the kernel stay on the uniform
+        rendering (they keep the control points regular). Needs a B-spline basis (`B` not None)."""
+        if kernel not in ('fixed', 'none'):
+            raise ValueError(f"kernel must be 'fixed' or 'none', got {kernel!r}")
+        if time_param not in ('uniform', 'arclength'):
+            raise ValueError(f"time_param must be 'uniform' or 'arclength', got {time_param!r}")
+        if time_param == 'arclength' and B is None:
+            raise ValueError("time_param='arclength' needs a B-spline basis B")
+        self.kernel = kernel
+        self.time_param = time_param
         self.device = torch.device(device)
         self.dtype = dtype
         self.B = None if B is None else (
@@ -366,6 +389,21 @@ class TsvecSvgd:
         dr = g.unsqueeze(3) * eye_t.view(1, T, 1, T, 1)                      # (N, T, M, T, 2)
         return r_o, dr.reshape(N, T * M, T * 2)
 
+    def _arclength_basis(self, X):
+        """(N, T, 2) uniform rendering -> (N, T, nxi) rows of the rendering at T points equally spaced in
+        arc length along the polyline X (linear interpolation between neighbouring rendered points, as
+        `resample_arclength`), detached: X_arc = einsum('nti,nid->ntd', Ba, P)."""
+        with torch.no_grad():
+            N, T, _ = X.shape
+            seg = (X[:, 1:] - X[:, :-1]).norm(dim=-1)                           # (N, T-1)
+            cum = torch.cat([X.new_zeros(N, 1), seg.cumsum(-1)], dim=1)          # (N, T)
+            total = cum[:, -1:].clamp(min=1e-9)
+            want = torch.linspace(0.0, 1.0, T, device=X.device, dtype=X.dtype).unsqueeze(0) * total
+            idx = torch.searchsorted(cum.contiguous(), want.contiguous()).clamp(1, T - 1)
+            lo, hi = cum.gather(1, idx - 1), cum.gather(1, idx)
+            a = ((want - lo) / (hi - lo).clamp(min=1e-12)).clamp(0.0, 1.0).unsqueeze(-1)  # (N, T, 1)
+            return (1.0 - a) * self.B[idx - 1] + a * self.B[idx]                 # (N, T, nxi)
+
     def step(self, P, phi_k, tau, start=None):
         """One preconditioned SVGD update. P: (N, nxi_or_T, 2) -> P' (same
         shape). Analytic Jacobian throughout -- see module docstring.
@@ -391,19 +429,35 @@ class TsvecSvgd:
         r, dr_dX = self._residual_and_dX(X, phi_k)               # (N,R), (N,R,T*2)
         BK = self._dX_dP(T, D_in)                                 # (T*2, D)
         J = torch.matmul(dr_dX, BK.unsqueeze(0))                  # (N, R, D)
+        if self.time_param == 'arclength':                         # opt-in, see __init__
+            Ba = self._arclength_basis(X)                          # (N, T, nxi), detached
+            r_a, dr_a = self._residual_and_dX(torch.einsum('nti,nid->ntd', Ba, P), phi_k)
+            n_s = (T - self.smooth_order) * 2                      # smoothness rows come first
+            eye2 = torch.eye(2, device=X.device, dtype=X.dtype)
+            BKa = (Ba[:, :, None, :, None] * eye2[None, None, :, None, :]).reshape(N, T * 2, D)
+            r = torch.cat([r[:, :n_s], r_a[:, n_s:]], dim=1)
+            J = torch.cat([J[:, :n_s], torch.bmm(dr_a[:, n_s:], BKa)], dim=1)
         H = torch.bmm(J.transpose(1, 2), J)                       # (N, D, D) Gauss-Newton
         score = -torch.bmm(J.transpose(1, 2), r.unsqueeze(-1)).squeeze(-1)  # (N, D)
 
-        k, dk_dXi = _kernel_and_grad(X)                            # (N,N), (N_i,N_j,T,2)
+        if self.kernel == 'none':                                  # opt-in: no swarm coupling
+            k = torch.eye(N, device=X.device, dtype=X.dtype)
+            dk_dXi = X.new_zeros(N, N, T, 2)
+        else:
+            k, dk_dXi = _kernel_and_grad(X)                        # (N,N), (N_i,N_j,T,2)
         g = torch.matmul(dk_dXi.reshape(N, N, T * 2), BK.unsqueeze(0))   # (N_i, N_j, D)
+        # The 1/N of the swarm average cancels between phi* and the preconditioner except
+        # against the absolute 1e-8 floor below; without coupling, use the one-particle
+        # normalisation so kernel='none' IS N independent one-particle swarms.
+        n_avg = 1 if self.kernel == 'none' else N
 
-        phi_star = (torch.einsum('ij,id->jd', k, score) + g.sum(dim=0)) / N   # (N, D)
+        phi_star = (torch.einsum('ij,id->jd', k, score) + g.sum(dim=0)) / n_avg   # (N, D)
 
         # Eq. 21 with Detommaso et al.'s 1/N (the paper's cited method; its
         # Eq. 21 omits it, which divides every step by N relative to phi*)
         term1 = torch.einsum('ij,iab->jab', k ** 2, H)             # (N, D, D)
         term2 = torch.bmm(g.permute(1, 2, 0), g.permute(1, 0, 2))  # (N_j, D, D)
-        lhs = (term1 + term2) / N
+        lhs = (term1 + term2) / n_avg
         diag_mean = lhs.diagonal(dim1=1, dim2=2).mean(-1).view(N, 1, 1)
         eye = torch.eye(D, device=self.device, dtype=self.dtype)
         lhs = lhs + (self.damping * diag_mean + 1e-8) * eye

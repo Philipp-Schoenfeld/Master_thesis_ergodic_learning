@@ -1,0 +1,24 @@
+Node: gn03  GPU: NVIDIA GeForce RTX 3090  start: Tue Oct 27 10:09:32 CET 2026
+-rw-rw-r-- 1 stud_schonfeld stud_schonfeld 350079415 Oct 27 07:47 /home/stud_schonfeld/Master_thesis/thesis_architecture/checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_10_24_21h47min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LMTEACHER_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_final.pt
+-rw-r--r-- 1 stud_schonfeld stud_schonfeld 182153216 Oct 24 21:15 /home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/ergodic_dataset_lm_nxi25.db
+-rw-rw-r-- 1 stud_schonfeld stud_schonfeld 350031075 Aug 26 12:21 /home/stud_schonfeld/Master_thesis/transfer/netz2d_startpunkt.pt
+[eval] new model: nxi=25, start_cond=True, start_inpaint=True; old model: nxi=25, start_inpaint=False
+[eval] 144 cases (48 densities), n_samples=10, steps=100, device=cuda
+[eval] A 20/144  4.0 s/case  1.9 min
+[eval] A 40/144  3.9 s/case  3.2 min
+[eval] A 60/144  3.5 s/case  4.1 min
+[eval] A 80/144  3.2 s/case  4.8 min
+[eval] A 100/144  2.9 s/case  5.5 min
+[eval] A 120/144  2.8 s/case  6.2 min
+[eval] A 140/144  2.7 s/case  6.8 min
+[eval] part A done: 144 cases, 7.0 min
+[eval] part C: {'start_err_max': 3.925959994697482e-08, 'start_err_mean': 1.5084193885962145e-08, 'route_dist_between_starts': 0.37820949272086807, 'route_dist_within_case': 0.286481058981804, 'grid_start_err_max': 3.371747884011707e-08, 'grid_outside_mean': 0.00126953125}  8.6 min
+[eval] B 4/24  18.2 s/density  9.8 min
+[eval] B 8/24  18.1 s/density  11.0 min
+[eval] B 12/24  18.0 s/density  12.2 min
+[eval] B 16/24  18.0 s/density  13.4 min
+[eval] B 20/24  18.0 s/density  14.6 min
+[eval] B 24/24  18.0 s/density  15.8 min
+[eval] part B done: 15.8 min
+[eval] done in 16.3 min -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/lm_model_eval_20261027
+exit code 0  end: Tue Oct 27 10:26:02 CET 2026

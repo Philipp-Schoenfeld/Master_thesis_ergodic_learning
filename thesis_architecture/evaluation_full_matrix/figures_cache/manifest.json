@@ -1,0 +1,334 @@
+{
+ "split": "val_beides",
+ "seed": 0,
+ "n_points": 8000,
+ "figures": [
+  "rand_gmm_20@bg_bogen_var#1",
+  "rand_gmm_10@bg_hantel_var#0",
+  "wort_blake_x0@halbkugel#1",
+  "flat_val_broad_2@kapsel#0",
+  "rand_gmm_complex_30@organismus_00#1",
+  "rand_gmm_complex_10@organismus_38#0",
+  "flat_val_broad_1@sq_fass_lang#1",
+  "flat_val_ped_1@sq_kreuzquer_lang#0",
+  "rand_gmm_20@wort_ias#0",
+  "flat_val_ring_2@wort_vita#0",
+  "rand_gmm_complex_0@ziffer_1#0",
+  "flat_val_ring_1@ziffer_5#0",
+  "flat_val_ring_1@bg_hantel_var#0",
+  "flat_val_ped_2@halbkugel#0",
+  "flat_val_ring_0@kapsel#0",
+  "flat_val_blur_2@organismus_00#1",
+  "flat_val_blur_0@organismus_38#0",
+  "flat_val_broad_0@sq_fass_lang#1",
+  "rand_gmm_10@sq_kreuzquer_lang#0",
+  "rand_gmm_complex_30@wort_vita#0",
+  "rand_gmm_complex_20@ziffer_1#0",
+  "rand_gmm_complex_0@ziffer_5#0",
+  "rand_gmm_complex_0@bg_hantel_var#0",
+  "organic_0@halbkugel#0",
+  "flat_val_ring_2@kapsel#0"
+ ],
+ "entries": [
+  {
+   "shape": "rand_gmm_20",
+   "surface": "bg_bogen_var",
+   "view_id": 1,
+   "view": [
+    -0.38447997667460704,
+    0.7369772622969125,
+    -0.5559133587112668
+   ],
+   "hit_frac": 0.5039,
+   "split": "val_beides"
+  },
+  {
+   "shape": "rand_gmm_10",
+   "surface": "bg_hantel_var",
+   "view_id": 0,
+   "view": [
+    0.5254224743496844,
+    -0.7891393110750909,
+    0.31810434005870825
+   ],
+   "hit_frac": 0.50405,
+   "split": "val_beides"
+  },
+  {
+   "shape": "wort_blake_x0",
+   "surface": "halbkugel",
+   "view_id": 1,
+   "view": [
+    0.6543948077311031,
+    -0.30655089414629294,
+    -0.6912264353398826
+   ],
+   "hit_frac": 0.36945,
+   "split": "val_beides"
+  },
+  {
+   "shape": "flat_val_broad_2",
+   "surface": "kapsel",
+   "view_id": 0,
+   "view": [
+    0.9010289210920589,
+    0.4318988217556751,
+    0.04012843283433954
+   ],
+   "hit_frac": 0.50795,
+   "split": "val_beides"
+  },
+  {
+   "shape": "rand_gmm_complex_30",
+   "surface": "organismus_00",
+   "view_id": 1,
+   "view": [
+    0.26879852065866405,
+    0.6970656834851502,
+    0.6647155693972381
+   ],
+   "hit_frac": 0.5009,
+   "split": "val_beides"
+  },
+  {
+   "shape": "rand_gmm_complex_10",
+   "surface": "organismus_38",
+   "view_id": 0,
+   "view": [
+    0.6441160602392988,
+    0.738836407832432,
+    0.19807893225447326
+   ],
+   "hit_frac": 0.50535,
+   "split": "val_beides"
+  },
+  {
+   "shape": "flat_val_broad_1",
+   "surface": "sq_fass_lang",
+   "view_id": 1,
+   "view": [
+    -0.21422643059966096,
+    0.08069165762689269,
+    -0.97344537228442
+   ],
+   "hit_frac": 0.50255,
+   "split": "val_beides"
+  },
+  {
+   "shape": "flat_val_ped_1",
+   "surface": "sq_kreuzquer_lang",
+   "view_id": 0,
+   "view": [
+    -0.8930836832792184,
+    0.44767725540582565,
+    0.04457139949263421
+   ],
+   "hit_frac": 0.5034,
+   "split": "val_beides"
+  },
+  {
+   "shape": "rand_gmm_20",
+   "surface": "wort_ias",
+   "view_id": 0,
+   "view": [
+    -0.050174301357923536,
+    0.003914480062639364,
+    0.9987328052733041
+   ],
+   "hit_frac": 0.51095,
+   "split": "val_beides"
+  },
+  {
+   "shape": "flat_val_ring_2",
+   "surface": "wort_vita",
+   "view_id": 0,
+   "view": [
+    0.009886928556549627,
+    -0.8936330635681344,
+    0.4486894208041329
+   ],
+   "hit_frac": 0.50655,
+   "split": "val_beides"
+  },
+  {
+   "shape": "rand_gmm_complex_0",
+   "surface": "ziffer_1",
+   "view_id": 0,
+   "view": [
+    0.8286752664748832,
+    0.20779786470814895,
+    0.5197281502434857
+   ],
+   "hit_frac": 0.50455,
+   "split": "val_beides"
+  },
+  {
+   "shape": "flat_val_ring_1",
+   "surface": "ziffer_5",
+   "view_id": 0,
+   "view": [
+    -0.4108012803717526,
+    0.08806949112379704,
+    0.9074613340402577
+   ],
+   "hit_frac": 0.50975,
+   "split": "val_beides"
+  },
+  {
+   "shape": "flat_val_ring_1",
+   "surface": "bg_hantel_var",
+   "view_id": 0,
+   "view": [
+    0.5254224743496844,
+    -0.7891393110750909,
+    0.31810434005870825
+   ],
+   "hit_frac": 0.50405,
+   "split": "val_beides"
+  },
+  {
+   "shape": "flat_val_ped_2",
+   "surface": "halbkugel",
+   "view_id": 0,
+   "view": [
+    0.15902648520018517,
+    0.3596335513044531,
+    0.9194423776295187
+   ],
+   "hit_frac": 0.4179,
+   "split": "val_beides"
+  },
+  {
+   "shape": "flat_val_ring_0",
+   "surface": "kapsel",
+   "view_id": 0,
+   "view": [
+    0.9010289210920589,
+    0.4318988217556751,
+    0.04012843283433954
+   ],
+   "hit_frac": 0.50795,
+   "split": "val_beides"
+  },
+  {
+   "shape": "flat_val_blur_2",
+   "surface": "organismus_00",
+   "view_id": 1,
+   "view": [
+    0.26879852065866405,
+    0.6970656834851502,
+    0.6647155693972381
+   ],
+   "hit_frac": 0.5009,
+   "split": "val_beides"
+  },
+  {
+   "shape": "flat_val_blur_0",
+   "surface": "organismus_38",
+   "view_id": 0,
+   "view": [
+    0.6441160602392988,
+    0.738836407832432,
+    0.19807893225447326
+   ],
+   "hit_frac": 0.50535,
+   "split": "val_beides"
+  },
+  {
+   "shape": "flat_val_broad_0",
+   "surface": "sq_fass_lang",
+   "view_id": 1,
+   "view": [
+    -0.21422643059966096,
+    0.08069165762689269,
+    -0.97344537228442
+   ],
+   "hit_frac": 0.50255,
+   "split": "val_beides"
+  },
+  {
+   "shape": "rand_gmm_10",
+   "surface": "sq_kreuzquer_lang",
+   "view_id": 0,
+   "view": [
+    -0.8930836832792184,
+    0.44767725540582565,
+    0.04457139949263421
+   ],
+   "hit_frac": 0.5034,
+   "split": "val_beides"
+  },
+  {
+   "shape": "rand_gmm_complex_30",
+   "surface": "wort_vita",
+   "view_id": 0,
+   "view": [
+    0.009886928556549627,
+    -0.8936330635681344,
+    0.4486894208041329
+   ],
+   "hit_frac": 0.50655,
+   "split": "val_beides"
+  },
+  {
+   "shape": "rand_gmm_complex_20",
+   "surface": "ziffer_1",
+   "view_id": 0,
+   "view": [
+    0.8286752664748832,
+    0.20779786470814895,
+    0.5197281502434857
+   ],
+   "hit_frac": 0.50455,
+   "split": "val_beides"
+  },
+  {
+   "shape": "rand_gmm_complex_0",
+   "surface": "ziffer_5",
+   "view_id": 0,
+   "view": [
+    -0.4108012803717526,
+    0.08806949112379704,
+    0.9074613340402577
+   ],
+   "hit_frac": 0.50975,
+   "split": "val_beides"
+  },
+  {
+   "shape": "rand_gmm_complex_0",
+   "surface": "bg_hantel_var",
+   "view_id": 0,
+   "view": [
+    0.5254224743496844,
+    -0.7891393110750909,
+    0.31810434005870825
+   ],
+   "hit_frac": 0.50405,
+   "split": "val_beides"
+  },
+  {
+   "shape": "organic_0",
+   "surface": "halbkugel",
+   "view_id": 0,
+   "view": [
+    0.15902648520018517,
+    0.3596335513044531,
+    0.9194423776295187
+   ],
+   "hit_frac": 0.32255,
+   "split": "val_beides"
+  },
+  {
+   "shape": "flat_val_ring_2",
+   "surface": "kapsel",
+   "view_id": 0,
+   "view": [
+    0.9010289210920589,
+    0.4318988217556751,
+    0.04012843283433954
+   ],
+   "hit_frac": 0.50795,
+   "split": "val_beides"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+device=cuda  n_per_shape=30  n_iters=600  conv_window=75  conv_tol=0.05
+loaded checkpoint epoch=None  (2.2s)
+25 holdout shapes: ['A', 'greek_upper_0', 'korean_5', 'digit_5', 'a_lc', 'rand_gmm_10', 'rand_gmm_20', 'rand_ana_poly_10', 'rand_ana_poly_20', 'rand_ana_poly_30', 'rand_gmm_complex_0', 'rand_gmm_complex_10', 'rand_gmm_complex_20', 'rand_gmm_complex_30', 'rand_ana_poly_complex_0', 'rand_ana_poly_complex_10', 'rand_ana_poly_complex_20', 'rand_ana_poly_complex_30', 'organic_0', 'organic_10', 'organic_20', 'organic_30', 'cjk_0', 'cjk_10', 'cjk_20']
+WARNING:2026-10-19 12:47:41,456:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+  [A] gen ergodic error: mean=9.532 std=7.087
+  [greek_upper_0] gen ergodic error: mean=13.38 std=7.813
+  [korean_5] gen ergodic error: mean=4.227 std=0.6394
+  [digit_5] gen ergodic error: mean=5.855 std=2.029
+  [a_lc] gen ergodic error: mean=1.627 std=0.7335
+  [rand_gmm_10] gen ergodic error: mean=9.332 std=2.454
+  [rand_gmm_20] gen ergodic error: mean=4.437 std=0.7417
+  [rand_ana_poly_10] gen ergodic error: mean=112.3 std=29.87
+  [rand_ana_poly_20] gen ergodic error: mean=28.36 std=7.488
+  [rand_ana_poly_30] gen ergodic error: mean=27.79 std=3.674
+  [rand_gmm_complex_0] gen ergodic error: mean=5.722 std=1.288
+  [rand_gmm_complex_10] gen ergodic error: mean=17.3 std=24.28
+  [rand_gmm_complex_20] gen ergodic error: mean=9.334 std=2.478
+  [rand_gmm_complex_30] gen ergodic error: mean=6.493 std=0.2901
+  [rand_ana_poly_complex_0] gen ergodic error: mean=2.606 std=1.03
+  [rand_ana_poly_complex_10] gen ergodic error: mean=1.301 std=0.4349
+  [rand_ana_poly_complex_20] gen ergodic error: mean=9.287 std=2.895
+  [rand_ana_poly_complex_30] gen ergodic error: mean=1.738 std=0.9467
+  [organic_0] gen ergodic error: mean=3.999 std=0.1526
+  [organic_10] gen ergodic error: mean=2.915 std=0.6909
+  [organic_20] gen ergodic error: mean=10.78 std=4.164
+  [organic_30] gen ergodic error: mean=3.71 std=5.397
+  [cjk_0] gen ergodic error: mean=5.398 std=0.6943
+  [cjk_10] gen ergodic error: mean=5.374 std=1.42
+  [cjk_20] gen ergodic error: mean=4.141 std=2.838
+SVGD batch: C=1500 candidates (warm+cold), n_iters=600 — starting run_batch...
+run_batch done in 207.7s (0.231 ms/candidate-iter)
+Saved raw cps log -> eval_results/dfl_final_eval.json.cps_log.npy  (safety net before post-processing)
+OVERALL: {
+  "warm": {
+    "conv_iters_median": 89.0,
+    "conv_iters_mean": 191.58933333333334,
+    "final_err_median": 1.9776712656021118
+  },
+  "cold": {
+    "conv_iters_median": 286.5,
+    "conv_iters_mean": 291.9653333333333,
+    "final_err_median": 15.855518341064453
+  }
+}
+Saved -> eval_results/dfl_final_eval.json  (total wall 1327.1s)

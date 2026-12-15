@@ -1,0 +1,18 @@
+Node: gn02  GPU: NVIDIA GeForce RTX 3090  start: Tue Oct 27 11:17:13 CET 2026
+=== 1: train, SIGTERM after 9 min ===
+  Datensatz: /home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/ergodic_dataset_lm_nxi25.db
+
+======================================================================
+  Particle Cross-Attention Flow Matching
+  device=cuda  nxi=25  D=384  n_particles=256
+  epochs=2  sample_mode=uniform
+  CFG: p_drop=0.1  cfg_weight=2.0
+======================================================================
+  Precomputing 128x128 density grids for all shapes (this takes a moment)...
+  Loaded 6816 train shapes and 48 val shapes from DB
+  Training: 6816 shapes, 170400 samples
+  Model params: 39,954,818
+
+  Ergodic loss term active: metric=sinkhorn, weight=630.0, blur=0.05, scaling=0.5, t_power=2.0
+exit code 124  Tue Oct 27 11:26:14 CET 2026
+FAIL: no emergency checkpoint

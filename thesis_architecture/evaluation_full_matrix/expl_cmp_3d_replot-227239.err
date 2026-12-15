@@ -1,0 +1,6 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+WARNING:2026-11-23 09:59:14,305:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/plot_exploration_summary.py:353: RuntimeWarning: Mean of empty slice
+  sm = np.nanmean(length.reshape(-1))
+/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/plot_exploration_summary.py:353: RuntimeWarning: Mean of empty slice
+  sm = np.nanmean(length.reshape(-1))

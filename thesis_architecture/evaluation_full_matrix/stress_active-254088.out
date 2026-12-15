@@ -1,0 +1,188 @@
+[job] Wed Dec  2 15:48:17 CET 2026 node=cn06 gpu=NVIDIA GeForce RTX 2080 Ti kernel=ak group=path_c methods=rw,lawn n_var=2
+126 heldout shapes, methods=['rw', 'lawn'], kernels=['ak'], db=/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/plots/exploration_comparison_stress_active_ak_path_c/exploration_comparison_stress_active_ak_path_c.db
+
+=== rw: 86 missions (n_init=8, n_iters=500) ===
+    [ak/rw/stress_imbalance_rho0.1_s1] round 0: kappa=1.000  path_len=5.81  n_obs=64
+    [ak/rw/stress_imbalance_rho0.1_s1] round 1: kappa=0.762  path_len=5.74  n_obs=128
+    [ak/rw/stress_imbalance_rho0.1_s1] round 2: kappa=0.525  path_len=5.86  n_obs=192
+    [ak/rw/stress_imbalance_rho0.1_s1] round 3: kappa=0.288  path_len=5.89  n_obs=256
+    [ak/rw/stress_imbalance_rho0.1_s1] round 4: kappa=0.050  path_len=5.73  n_obs=320
+  [ak/rw] stress_imbalance_rho0.1_s1 v1: 14s  E_truth=58.38  swept=92%  path=29.0
+    [ak/rw/stress_imbalance_rho0.03_s1] round 0: kappa=1.000  path_len=5.71  n_obs=64
+    [ak/rw/stress_imbalance_rho0.03_s1] round 1: kappa=0.762  path_len=5.78  n_obs=128
+    [ak/rw/stress_imbalance_rho0.03_s1] round 2: kappa=0.525  path_len=5.74  n_obs=192
+    [ak/rw/stress_imbalance_rho0.03_s1] round 3: kappa=0.288  path_len=5.72  n_obs=256
+    [ak/rw/stress_imbalance_rho0.03_s1] round 4: kappa=0.050  path_len=5.72  n_obs=320
+  [ak/rw] stress_imbalance_rho0.03_s1 v1: 6s  E_truth=104.92  swept=86%  path=28.7
+    [ak/rw/stress_imbalance_rho0.3_s2] round 0: kappa=1.000  path_len=5.79  n_obs=64
+    [ak/rw/stress_imbalance_rho0.3_s2] round 1: kappa=0.762  path_len=5.86  n_obs=128
+    [ak/rw/stress_imbalance_rho0.3_s2] round 2: kappa=0.525  path_len=5.85  n_obs=192
+    [ak/rw/stress_imbalance_rho0.3_s2] round 3: kappa=0.288  path_len=5.84  n_obs=256
+    [ak/rw/stress_imbalance_rho0.3_s2] round 4: kappa=0.050  path_len=5.78  n_obs=320
+  [ak/rw] stress_imbalance_rho0.3_s2 v1: 6s  E_truth=69.64  swept=70%  path=29.1
+    [ak/rw/stress_imbalance_rho0.1_s2] round 0: kappa=1.000  path_len=5.82  n_obs=64
+    [ak/rw/stress_imbalance_rho0.1_s2] round 1: kappa=0.762  path_len=5.80  n_obs=128
+    [ak/rw/stress_imbalance_rho0.1_s2] round 2: kappa=0.525  path_len=5.77  n_obs=192
+    [ak/rw/stress_imbalance_rho0.1_s2] round 3: kappa=0.288  path_len=5.83  n_obs=256
+    [ak/rw/stress_imbalance_rho0.1_s2] round 4: kappa=0.050  path_len=5.74  n_obs=320
+  [ak/rw] stress_imbalance_rho0.1_s2 v1: 7s  E_truth=51.17  swept=97%  path=29.0
+    [ak/rw/stress_imbalance_rho0.03_s2] round 0: kappa=1.000  path_len=5.71  n_obs=64
+    [ak/rw/stress_imbalance_rho0.03_s2] round 1: kappa=0.762  path_len=5.76  n_obs=128
+    [ak/rw/stress_imbalance_rho0.03_s2] round 2: kappa=0.525  path_len=5.86  n_obs=192
+    [ak/rw/stress_imbalance_rho0.03_s2] round 3: kappa=0.288  path_len=5.85  n_obs=256
+    [ak/rw/stress_imbalance_rho0.03_s2] round 4: kappa=0.050  path_len=5.75  n_obs=320
+  [ak/rw] stress_imbalance_rho0.03_s2 v1: 6s  E_truth=48.36  swept=97%  path=28.9
+    [ak/rw/stress_imbalance_rho0.3_s3] round 0: kappa=1.000  path_len=5.75  n_obs=64
+    [ak/rw/stress_imbalance_rho0.3_s3] round 1: kappa=0.762  path_len=5.81  n_obs=128
+    [ak/rw/stress_imbalance_rho0.3_s3] round 2: kappa=0.525  path_len=5.80  n_obs=192
+    [ak/rw/stress_imbalance_rho0.3_s3] round 3: kappa=0.288  path_len=5.74  n_obs=256
+    [ak/rw/stress_imbalance_rho0.3_s3] round 4: kappa=0.050  path_len=5.80  n_obs=320
+  [ak/rw] stress_imbalance_rho0.3_s3 v1: 6s  E_truth=11.99  swept=99%  path=28.9
+    [ak/rw/stress_imbalance_rho0.1_s3] round 0: kappa=1.000  path_len=5.78  n_obs=64
+    [ak/rw/stress_imbalance_rho0.1_s3] round 1: kappa=0.762  path_len=5.78  n_obs=128
+    [ak/rw/stress_imbalance_rho0.1_s3] round 2: kappa=0.525  path_len=5.73  n_obs=192
+    [ak/rw/stress_imbalance_rho0.1_s3] round 3: kappa=0.288  path_len=5.80  n_obs=256
+    [ak/rw/stress_imbalance_rho0.1_s3] round 4: kappa=0.050  path_len=5.70  n_obs=320
+  [ak/rw] stress_imbalance_rho0.1_s3 v1: 6s  E_truth=125.83  swept=83%  path=28.8
+    [ak/rw/stress_imbalance_rho0.03_s3] round 0: kappa=1.000  path_len=5.83  n_obs=64
+    [ak/rw/stress_imbalance_rho0.03_s3] round 1: kappa=0.762  path_len=5.76  n_obs=128
+    [ak/rw/stress_imbalance_rho0.03_s3] round 2: kappa=0.525  path_len=5.77  n_obs=192
+    [ak/rw/stress_imbalance_rho0.03_s3] round 3: kappa=0.288  path_len=5.82  n_obs=256
+    [ak/rw/stress_imbalance_rho0.03_s3] round 4: kappa=0.050  path_len=5.81  n_obs=320
+  [ak/rw] stress_imbalance_rho0.03_s3 v1: 6s  E_truth=51.90  swept=100%  path=29.0
+    [ak/rw/stress_imbalance_rho0.3_s4] round 0: kappa=1.000  path_len=5.77  n_obs=64
+    [ak/rw/stress_imbalance_rho0.3_s4] round 1: kappa=0.762  path_len=5.70  n_obs=128
+    [ak/rw/stress_imbalance_rho0.3_s4] round 2: kappa=0.525  path_len=5.84  n_obs=192
+    [ak/rw/stress_imbalance_rho0.3_s4] round 3: kappa=0.288  path_len=5.75  n_obs=256
+    [ak/rw/stress_imbalance_rho0.3_s4] round 4: kappa=0.050  path_len=5.83  n_obs=320
+  [ak/rw] stress_imbalance_rho0.3_s4 v1: 6s  E_truth=40.45  swept=85%  path=28.9
+    [ak/rw/stress_imbalance_rho0.1_s4] round 0: kappa=1.000  path_len=5.86  n_obs=64
+    [ak/rw/stress_imbalance_rho0.1_s4] round 1: kappa=0.762  path_len=5.78  n_obs=128
+    [ak/rw/stress_imbalance_rho0.1_s4] round 2: kappa=0.525  path_len=5.78  n_obs=192
+    [ak/rw/stress_imbalance_rho0.1_s4] round 3: kappa=0.288  path_len=5.82  n_obs=256
+    [ak/rw/stress_imbalance_rho0.1_s4] round 4: kappa=0.050  path_len=5.83  n_obs=320
+  [ak/rw] stress_imbalance_rho0.1_s4 v1: 6s  E_truth=31.36  swept=100%  path=29.1
+    [ak/rw/stress_imbalance_rho0.03_s4] round 0: kappa=1.000  path_len=5.86  n_obs=64
+    [ak/rw/stress_imbalance_rho0.03_s4] round 1: kappa=0.762  path_len=5.74  n_obs=128
+    [ak/rw/stress_imbalance_rho0.03_s4] round 2: kappa=0.525  path_len=5.84  n_obs=192
+    [ak/rw/stress_imbalance_rho0.03_s4] round 3: kappa=0.288  path_len=5.76  n_obs=256
+    [ak/rw/stress_imbalance_rho0.03_s4] round 4: kappa=0.050  path_len=5.70  n_obs=320
+  [ak/rw] stress_imbalance_rho0.03_s4 v1: 6s  E_truth=34.91  swept=95%  path=28.9
+    [ak/rw/stress_imbalance_rho0.3_s5] round 0: kappa=1.000  path_len=5.77  n_obs=64
+    [ak/rw/stress_imbalance_rho0.3_s5] round 1: kappa=0.762  path_len=5.76  n_obs=128
+    [ak/rw/stress_imbalance_rho0.3_s5] round 2: kappa=0.525  path_len=5.78  n_obs=192
+    [ak/rw/stress_imbalance_rho0.3_s5] round 3: kappa=0.288  path_len=5.79  n_obs=256
+    [ak/rw/stress_imbalance_rho0.3_s5] round 4: kappa=0.050  path_len=5.82  n_obs=320
+  [ak/rw] stress_imbalance_rho0.3_s5 v1: 6s  E_truth=27.70  swept=99%  path=28.9
+    [ak/rw/stress_imbalance_rho0.1_s5] round 0: kappa=1.000  path_len=5.84  n_obs=64
+    [ak/rw/stress_imbalance_rho0.1_s5] round 1: kappa=0.762  path_len=5.84  n_obs=128
+    [ak/rw/stress_imbalance_rho0.1_s5] round 2: kappa=0.525  path_len=5.78  n_obs=192
+    [ak/rw/stress_imbalance_rho0.1_s5] round 3: kappa=0.288  path_len=5.85  n_obs=256
+    [ak/rw/stress_imbalance_rho0.1_s5] round 4: kappa=0.050  path_len=5.82  n_obs=320
+  [ak/rw] stress_imbalance_rho0.1_s5 v1: 6s  E_truth=98.51  swept=49%  path=29.1
+    [ak/rw/stress_imbalance_rho0.03_s5] round 0: kappa=1.000  path_len=5.85  n_obs=64
+    [ak/rw/stress_imbalance_rho0.03_s5] round 1: kappa=0.762  path_len=5.75  n_obs=128
+    [ak/rw/stress_imbalance_rho0.03_s5] round 2: kappa=0.525  path_len=5.73  n_obs=192
+    [ak/rw/stress_imbalance_rho0.03_s5] round 3: kappa=0.288  path_len=5.76  n_obs=256
+    [ak/rw/stress_imbalance_rho0.03_s5] round 4: kappa=0.050  path_len=5.77  n_obs=320
+  [ak/rw] stress_imbalance_rho0.03_s5 v1: 6s  E_truth=92.60  swept=62%  path=28.9
+    [ak/rw/stress_thin_sigma0.04_s0] round 0: kappa=1.000  path_len=5.80  n_obs=64
+    [ak/rw/stress_thin_sigma0.04_s0] round 1: kappa=0.762  path_len=5.82  n_obs=128
+    [ak/rw/stress_thin_sigma0.04_s0] round 2: kappa=0.525  path_len=5.77  n_obs=192
+    [ak/rw/stress_thin_sigma0.04_s0] round 3: kappa=0.288  path_len=5.84  n_obs=256
+    [ak/rw/stress_thin_sigma0.04_s0] round 4: kappa=0.050  path_len=5.68  n_obs=320
+  [ak/rw] stress_thin_sigma0.04_s0 v1: 6s  E_truth=23.09  swept=92%  path=28.9
+    [ak/rw/stress_thin_sigma0.02_s0] round 0: kappa=1.000  path_len=5.74  n_obs=64
+    [ak/rw/stress_thin_sigma0.02_s0] round 1: kappa=0.762  path_len=5.70  n_obs=128
+    [ak/rw/stress_thin_sigma0.02_s0] round 2: kappa=0.525  path_len=5.82  n_obs=192
+    [ak/rw/stress_thin_sigma0.02_s0] round 3: kappa=0.288  path_len=5.75  n_obs=256
+    [ak/rw/stress_thin_sigma0.02_s0] round 4: kappa=0.050  path_len=5.88  n_obs=320
+  [ak/rw] stress_thin_sigma0.02_s0 v1: 6s  E_truth=41.19  swept=97%  path=28.9
+    [ak/rw/stress_thin_sigma0.012_s0] round 0: kappa=1.000  path_len=5.71  n_obs=64
+    [ak/rw/stress_thin_sigma0.012_s0] round 1: kappa=0.762  path_len=5.71  n_obs=128
+    [ak/rw/stress_thin_sigma0.012_s0] round 2: kappa=0.525  path_len=5.71  n_obs=192
+    [ak/rw/stress_thin_sigma0.012_s0] round 3: kappa=0.288  path_len=5.79  n_obs=256
+    [ak/rw/stress_thin_sigma0.012_s0] round 4: kappa=0.050  path_len=5.77  n_obs=320
+  [ak/rw] stress_thin_sigma0.012_s0 v1: 6s  E_truth=104.19  swept=50%  path=28.7
+    [ak/rw/stress_thin_sigma0.04_s1] round 0: kappa=1.000  path_len=5.80  n_obs=64
+    [ak/rw/stress_thin_sigma0.04_s1] round 1: kappa=0.762  path_len=5.82  n_obs=128
+    [ak/rw/stress_thin_sigma0.04_s1] round 2: kappa=0.525  path_len=5.78  n_obs=192
+    [ak/rw/stress_thin_sigma0.04_s1] round 3: kappa=0.288  path_len=5.82  n_obs=256
+    [ak/rw/stress_thin_sigma0.04_s1] round 4: kappa=0.050  path_len=5.85  n_obs=320
+  [ak/rw] stress_thin_sigma0.04_s1 v1: 6s  E_truth=34.14  swept=97%  path=29.1
+    [ak/rw/stress_thin_sigma0.02_s1] round 0: kappa=1.000  path_len=5.80  n_obs=64
+    [ak/rw/stress_thin_sigma0.02_s1] round 1: kappa=0.762  path_len=5.82  n_obs=128
+    [ak/rw/stress_thin_sigma0.02_s1] round 2: kappa=0.525  path_len=5.80  n_obs=192
+    [ak/rw/stress_thin_sigma0.02_s1] round 3: kappa=0.288  path_len=5.78  n_obs=256
+    [ak/rw/stress_thin_sigma0.02_s1] round 4: kappa=0.050  path_len=5.71  n_obs=320
+  [ak/rw] stress_thin_sigma0.02_s1 v1: 6s  E_truth=19.56  swept=87%  path=28.9
+    [ak/rw/stress_thin_sigma0.012_s1] round 0: kappa=1.000  path_len=5.83  n_obs=64
+    [ak/rw/stress_thin_sigma0.012_s1] round 1: kappa=0.762  path_len=5.78  n_obs=128
+    [ak/rw/stress_thin_sigma0.012_s1] round 2: kappa=0.525  path_len=5.74  n_obs=192
+    [ak/rw/stress_thin_sigma0.012_s1] round 3: kappa=0.288  path_len=5.82  n_obs=256
+    [ak/rw/stress_thin_sigma0.012_s1] round 4: kappa=0.050  path_len=5.77  n_obs=320
+  [ak/rw] stress_thin_sigma0.012_s1 v1: 6s  E_truth=16.76  swept=79%  path=28.9
+    [ak/rw/stress_thin_sigma0.04_s2] round 0: kappa=1.000  path_len=5.83  n_obs=64
+    [ak/rw/stress_thin_sigma0.04_s2] round 1: kappa=0.762  path_len=5.83  n_obs=128
+    [ak/rw/stress_thin_sigma0.04_s2] round 2: kappa=0.525  path_len=5.73  n_obs=192
+    [ak/rw/stress_thin_sigma0.04_s2] round 3: kappa=0.288  path_len=5.83  n_obs=256
+    [ak/rw/stress_thin_sigma0.04_s2] round 4: kappa=0.050  path_len=5.83  n_obs=320
+  [ak/rw] stress_thin_sigma0.04_s2 v1: 6s  E_truth=77.20  swept=70%  path=29.1
+    [ak/rw/stress_thin_sigma0.02_s2] round 0: kappa=1.000  path_len=5.81  n_obs=64
+    [ak/rw/stress_thin_sigma0.02_s2] round 1: kappa=0.762  path_len=5.78  n_obs=128
+    [ak/rw/stress_thin_sigma0.02_s2] round 2: kappa=0.525  path_len=5.72  n_obs=192
+    [ak/rw/stress_thin_sigma0.02_s2] round 3: kappa=0.288  path_len=5.79  n_obs=256
+    [ak/rw/stress_thin_sigma0.02_s2] round 4: kappa=0.050  path_len=5.81  n_obs=320
+  [ak/rw] stress_thin_sigma0.02_s2 v1: 6s  E_truth=17.65  swept=93%  path=28.9
+    [ak/rw/stress_thin_sigma0.012_s2] round 0: kappa=1.000  path_len=5.77  n_obs=64
+    [ak/rw/stress_thin_sigma0.012_s2] round 1: kappa=0.762  path_len=5.75  n_obs=128
+    [ak/rw/stress_thin_sigma0.012_s2] round 2: kappa=0.525  path_len=5.75  n_obs=192
+    [ak/rw/stress_thin_sigma0.012_s2] round 3: kappa=0.288  path_len=5.74  n_obs=256
+    [ak/rw/stress_thin_sigma0.012_s2] round 4: kappa=0.050  path_len=5.86  n_obs=320
+  [ak/rw] stress_thin_sigma0.012_s2 v1: 6s  E_truth=20.31  swept=93%  path=28.9
+    [ak/rw/stress_thin_sigma0.04_s3] round 0: kappa=1.000  path_len=5.81  n_obs=64
+    [ak/rw/stress_thin_sigma0.04_s3] round 1: kappa=0.762  path_len=5.70  n_obs=128
+    [ak/rw/stress_thin_sigma0.04_s3] round 2: kappa=0.525  path_len=5.81  n_obs=192
+    [ak/rw/stress_thin_sigma0.04_s3] round 3: kappa=0.288  path_len=5.84  n_obs=256
+    [ak/rw/stress_thin_sigma0.04_s3] round 4: kappa=0.050  path_len=5.86  n_obs=320
+  [ak/rw] stress_thin_sigma0.04_s3 v1: 6s  E_truth=23.88  swept=87%  path=29.0
+    [ak/rw/stress_thin_sigma0.02_s3] round 0: kappa=1.000  path_len=5.89  n_obs=64
+    [ak/rw/stress_thin_sigma0.02_s3] round 1: kappa=0.762  path_len=5.84  n_obs=128
+    [ak/rw/stress_thin_sigma0.02_s3] round 2: kappa=0.525  path_len=5.81  n_obs=192
+    [ak/rw/stress_thin_sigma0.02_s3] round 3: kappa=0.288  path_len=5.79  n_obs=256
+    [ak/rw/stress_thin_sigma0.02_s3] round 4: kappa=0.050  path_len=5.79  n_obs=320
+  [ak/rw] stress_thin_sigma0.02_s3 v1: 6s  E_truth=57.74  swept=90%  path=29.1
+    [ak/rw/stress_thin_sigma0.012_s3] round 0: kappa=1.000  path_len=5.87  n_obs=64
+    [ak/rw/stress_thin_sigma0.012_s3] round 1: kappa=0.762  path_len=5.76  n_obs=128
+    [ak/rw/stress_thin_sigma0.012_s3] round 2: kappa=0.525  path_len=5.84  n_obs=192
+    [ak/rw/stress_thin_sigma0.012_s3] round 3: kappa=0.288  path_len=5.84  n_obs=256
+    [ak/rw/stress_thin_sigma0.012_s3] round 4: kappa=0.050  path_len=5.79  n_obs=320
+  [ak/rw] stress_thin_sigma0.012_s3 v1: 6s  E_truth=59.78  swept=67%  path=29.1
+    [ak/rw/stress_thin_sigma0.04_s4] round 0: kappa=1.000  path_len=5.80  n_obs=64
+    [ak/rw/stress_thin_sigma0.04_s4] round 1: kappa=0.762  path_len=5.78  n_obs=128
+    [ak/rw/stress_thin_sigma0.04_s4] round 2: kappa=0.525  path_len=5.80  n_obs=192
+    [ak/rw/stress_thin_sigma0.04_s4] round 3: kappa=0.288  path_len=5.85  n_obs=256
+    [ak/rw/stress_thin_sigma0.04_s4] round 4: kappa=0.050  path_len=5.74  n_obs=320
+  [ak/rw] stress_thin_sigma0.04_s4 v1: 6s  E_truth=70.55  swept=70%  path=29.0
+    [ak/rw/stress_thin_sigma0.02_s4] round 0: kappa=1.000  path_len=5.85  n_obs=64
+    [ak/rw/stress_thin_sigma0.02_s4] round 1: kappa=0.762  path_len=5.80  n_obs=128
+    [ak/rw/stress_thin_sigma0.02_s4] round 2: kappa=0.525  path_len=5.77  n_obs=192
+    [ak/rw/stress_thin_sigma0.02_s4] round 3: kappa=0.288  path_len=5.81  n_obs=256
+    [ak/rw/stress_thin_sigma0.02_s4] round 4: kappa=0.050  path_len=5.83  n_obs=320
+  [ak/rw] stress_thin_sigma0.02_s4 v1: 6s  E_truth=53.89  swept=100%  path=29.1
+    [ak/rw/stress_thin_sigma0.012_s4] round 0: kappa=1.000  path_len=5.80  n_obs=64
+    [ak/rw/stress_thin_sigma0.012_s4] round 1: kappa=0.762  path_len=5.72  n_obs=128
+    [ak/rw/stress_thin_sigma0.012_s4] round 2: kappa=0.525  path_len=5.83  n_obs=192
+    [ak/rw/stress_thin_sigma0.012_s4] round 3: kappa=0.288  path_len=5.79  n_obs=256
+    [ak/rw/stress_thin_sigma0.012_s4] round 4: kappa=0.050  path_len=5.80  n_obs=320
+  [ak/rw] stress_thin_sigma0.012_s4 v1: 6s  E_truth=69.01  swept=83%  path=28.9
+    [ak/rw/stress_thin_sigma0.04_s5] round 0: kappa=1.000  path_len=5.86  n_obs=64
+    [ak/rw/stress_thin_sigma0.04_s5] round 1: kappa=0.762  path_len=5.84  n_obs=128
+    [ak/rw/stress_thin_sigma0.04_s5] round 2: kappa=0.525  path_len=5.82  n_obs=192
+    [ak/rw/stress_thin_sigma0.04_s5] round 3: kappa=0.288  path_len=5.67  n_obs=256
+    [ak/rw/stress_thin_sigma0.04_s5] round 4: kappa=0.050  path_len=5.76  n_obs=320
+  [ak/rw] stress_thin_sigma0.04_s5 v1: 6s  E_truth=43.74  swept=97%  path=28.9
+    [ak/rw/stress_thin_sigma0.02_s5] round 0: kappa=1.000  path_len=5.69  n_obs=64
+    [ak/rw/stress_thin_sigma0.02_s5] round 1: kappa=0.762  path_len=5.73  n_obs=128
+    [ak/rw/stress_thin_sigma0.02_s5] round 2: kappa=0.525  path_len=5.78  n_obs=192
+    [ak/rw/stress_thin_sigma0.02_s5] round 3: kappa=0.288  path_len=5.75  n_obs=256

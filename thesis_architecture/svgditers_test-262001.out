@@ -1,0 +1,32 @@
+step matches TsvecSvgd.step: ok
+run + recorded error match TsvecSvgd and the benchmark metric: ok
+hitting_cost (hard count, kappa limit, exact early stop, censoring): ok
+RLOO score-function update lowers the hitting time: 44.0 -> 19.7 its: ok
+all tests passed
+  Model: selfsup_selfsup_particles_date_08_12_10h13min_nxi25_D384_N256_K8_div10_final.pt (D=384, nxi=25, n_particles=256)
+  Computing 48 target densities (grid 128², source=db)...
+  Targets cached -> targets_48shapes_r128_K10_676ec676e64f.npz
+  Targets loaded from cache: targets_25shapes_r128_K10_8234b13d5d56.npz (25 shapes)
+
+==============================================================================
+  Self-supervised generator, objective: SVGD iterations to convergence
+  device=cuda  targets=48 train / 25 val  swarm=8  swarms/target=4  budget=500
+  level=reference (delta=0.1)  kappa=0.05 band=3  censor_weight=1  sigma=0.02  kl=0  energy=0
+  run: svgditers_test262001_D384_N8x4_T500_sig0.02_d0.1_k0.05
+==============================================================================
+  Reference runs (train): 48 targets x 500 iterations ...
+    done in 4s: median plateau 0.092, iterations to converge mean 229.5 / median 300
+  Reference runs (val): 25 targets x 500 iterations ...
+    done in 1s: median plateau 0.100, iterations to converge mean 323.8 / median 402
+    val  tau mean 323.8 / median 402  censored 0.00  e0/level 5.05
+    first step: solver 1.3s for 500 iterations; ~0.1 min/epoch in the solver
+  ep   1/2  cost 0.755  tau 355.0  censored 0.24  e0/level 3.45  (0.2 min)
+    val  tau mean 347.0 / median 416  censored 0.20  e0/level 6.91
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/svgditers_test262001_D384_N8x4_T500_sig0.02_d0.1_k0.05_ep0001.png
+  ep   2/2  cost 0.748  tau 353.1  censored 0.24  e0/level 7.98  (0.2 min)
+    val  tau mean 342.5 / median 428  censored 0.24  e0/level 8.58
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/svgditers_test262001_D384_N8x4_T500_sig0.02_d0.1_k0.05_ep0002.png
+
+  Training complete. Checkpoint -> checkpoints/svgditers_test/selfsup_svgditers_test262001_D384_N8x4_T500_sig0.02_d0.1_k0.05_final.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/svgditers_test262001_D384_N8x4_T500_sig0.02_d0.1_k0.05_holdout.png
+  val iterations to converge: 323.8 (epoch 0) -> 342.5 (epoch 2); censored 0.00 -> 0.24

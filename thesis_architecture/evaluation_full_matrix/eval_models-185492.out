@@ -1,0 +1,31 @@
+Node: gn09  GPU: NVIDIA RTX A5000  start: Thu Oct 29 10:04:39 CET 2026
+=== unet-l0 <- cond_particles_crossattn_flow_matching_particle_ergodic_date_10_28_14h23min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG0_final.pt  10:04
+[eval] baselines ready  0.6 min
+[eval] model unet-l0: unet, lambda=0.0, epoch=179, 87.5M params, NVIDIA RTX A5000
+[eval] A done  0.6 min
+[eval] C done  0.6 min
+[eval]   B 8/48  25.9 s/density
+[eval]   B 16/48  25.7 s/density
+[eval]   B 24/48  25.7 s/density
+[eval]   B 32/48  25.6 s/density
+[eval]   B 40/48  25.6 s/density
+[eval]   B 48/48  25.6 s/density
+[eval] B done -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/cfm_models_20261028/models/unet-l0  21.2 min
+=== diff-l630 <- cond_particles_crossattn_flow_matching_particle_ergodic_date_10_28_10h34min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_DIFF-v_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_final.pt  10:26
+[eval] baselines ready  0.6 min
+[eval] model diff-l630: unet-diff, lambda=630.0, epoch=179, 87.5M params, NVIDIA RTX A5000
+[eval]   A 36/144  7.8 s/case
+[eval]   A 72/144  7.8 s/case
+[eval]   A 108/144  7.8 s/case
+[eval]   A 144/144  7.8 s/case
+[eval] A done  19.3 min
+[eval] C done  25.4 min
+[eval]   B 8/48  25.7 s/density
+[eval]   B 16/48  25.7 s/density
+[eval]   B 24/48  25.7 s/density
+[eval]   B 32/48  25.7 s/density
+[eval]   B 40/48  25.7 s/density
+[eval]   B 48/48  25.7 s/density
+[eval] B done -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/cfm_models_20261028/models/diff-l630  45.9 min
+[report] 7 models -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/cfm_models_20261028
+exit code 0  end: Thu Oct 29 11:13:20 CET 2026

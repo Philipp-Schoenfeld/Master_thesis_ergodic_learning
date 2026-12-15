@@ -1,0 +1,21 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+WARNING:2026-10-06 10:37:50,891:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/test_mission_eval.py", line 239, in <module>
+    main()
+    ~~~~^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/test_mission_eval.py", line 224, in main
+    test_solvers()
+    ~~~~~~~~~~~~^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/test_mission_eval.py", line 79, in test_solvers
+    SvgdRefiner(seed=seeds[c]).refine(inits[c], phi, n, nxi=25, start=st, trajectory_log=log)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/exploration/common/svgd_refine.py", line 185, in refine
+    particles, _ = svgde.run_svgd_numpy(
+                   ~~~~~~~~~~~~~~~~~~~~^
+        particles, nxi, int(n_iters), energy_fn, dim=self.DIM,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        label='SVGD-Verfeinerung', iter_callback=iter_cb)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run_svgd_numpy() got an unexpected keyword argument 'iter_callback'
+srun: error: dgx-station: task 0: Exited with exit code 1

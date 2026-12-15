@@ -1,0 +1,36 @@
+[job] Thu Oct  8 16:00:16 CEST 2026 budget-matched smoke run -> results/mission_eval_budget_matched_smoke_20261008_sun
+[budget] 4 shapes: ['A', 'digit_5', 'rand_gmm_10', 'organic_10']
+[budget] 1 (condition, strategy) groups x 4 shapes; cfm plateau rule: window=100, tol=0.05, cfm_run_iters=600; refiner=sun, svgd=mixed, workers=3
+[budget] budget/eid/none_known round 1: 0/12 shapes done, budgets in use: [150, 230, 240, 320], 0.8 min
+[budget] budget/eid/none_known round 2: 0/12 shapes done, budgets in use: [20, 80, 140, 160], 1.5 min
+[budget] budget/eid/none_known round 3: 0/12 shapes done, budgets in use: [30, 40, 110, 210], 2.2 min
+[budget] budget/eid/none_known round 4: 0/12 shapes done, budgets in use: [10, 30, 50, 160], 2.8 min
+[budget] budget/eid/none_known round 5: 0/12 shapes done, budgets in use: [10, 120, 140], 3.5 min
+[budget] budget/eid/none_known round 6: 0/12 shapes done, budgets in use: [20, 120, 180], 4.1 min
+[budget] budget/eid/none_known FINISHED: 0/12 shapes reached 99%, 4.1 min
+[budget] done in 0.07 h -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_budget_matched_smoke_20261008_sun
+[job] Thu Oct  8 16:04:51 CEST 2026 run finished with exit code 0
+[job] Thu Oct  8 16:04:51 CEST 2026 plots
+[plot_mission_eval] wrote threshold box plots to /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_budget_matched_smoke_20261008_sun/plots/executions_to_threshold
+[continuous] none_known/eid/cfm: 4 missions, 720 alternatives
+[continuous] none_known/eid/linear: 4 missions, 720 alternatives
+[continuous] none_known/eid/random_walk: 4 missions, 720 alternatives
+[continuous] driven path vs. stored E_truth/J_truth: worst relative deviation 2.7e-06; re-rendered selected candidate vs. stored segment: worst 1.7e-04; 2160 alternatives scored
+[continuous] conv plateau E cfm        : median     80 iters, not converged within 600:   0.0 %
+[continuous] conv plateau E linear     : median     40 iters, not converged within 600:   0.0 %
+[continuous] conv plateau E random_walk: median     50 iters, not converged within 600:   0.0 %
+[continuous] conv plateau J cfm        : median     80 iters, not converged within 600:   0.0 %
+[continuous] conv plateau J linear     : median     40 iters, not converged within 600:   0.0 %
+[continuous] conv plateau J random_walk: median     50 iters, not converged within 600:   0.0 %
+[continuous] conv target  E cfm        : median      0 iters, not converged within 600:   0.0 %
+[continuous] conv target  E linear     : median     30 iters, not converged within 600:   0.0 %
+[continuous] conv target  E random_walk: median    110 iters, not converged within 600:   0.0 %
+[continuous] conv target  J cfm        : median      0 iters, not converged within 600:   0.0 %
+[continuous] conv target  J linear     : median     30 iters, not converged within 600:   0.0 %
+[continuous] conv target  J random_walk: median    110 iters, not converged within 600:   0.0 %
+[continuous] time-to-target levels E (median final value of all candidates per round): r1 9.426, r2 18.971, r3 14.681, r4 16.658, r5 14.940, r6 15.812
+[continuous] time-to-target levels J (median final value of all candidates per round): r1 9.516, r2 19.025, r3 14.776, r4 16.727, r5 15.031, r6 15.917
+[continuous] wrote /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_budget_matched_smoke_20261008_sun/plots/overview_E_truth_continuous_6units_svgd_conv_plateau.png
+[continuous] wrote /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_budget_matched_smoke_20261008_sun/plots/overview_J_truth_continuous_6units_svgd_conv_plateau.png
+[continuous] wrote /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_budget_matched_smoke_20261008_sun/plots/overview_E_truth_continuous_6units_svgd_conv_target.png
+[continuous] wrote /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_budget_matched_smoke_20261008_sun/plots/overview_J_truth_continuous_6units_svgd_conv_target.png

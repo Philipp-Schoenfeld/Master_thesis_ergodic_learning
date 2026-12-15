@@ -1,0 +1,91 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+WARNING:2026-09-17 23:44:42,303:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/run_best_of_n_matrix.py", line 505, in <module>
+    main()
+    ~~~~^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/run_best_of_n_matrix.py", line 355, in main
+    best_curve, raw_scores = gen_bon['no_replan'](
+                             ~~~~~~~~~~~~~~~~~~~~^
+        planner, belief0.clone(), strat, refiner,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        truth, args.n_candidates)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/variant_runner.py", line 595, in spectral_ideal_no_replan_best_of_n
+    curve = svgd(refiner, curves[idx], phi, svgd_iters, nxi=planner.nxi)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/variant_runner.py", line 110, in svgd
+    out = refiner.refine(curve_np, phi_np, n_iters, nxi=nxi or NXI, start=start_np)
+TypeError: SvgdRefiner.refine() got an unexpected keyword argument 'start'
+srun: error: dgx-station: task 0: Exited with exit code 1
+WARNING:2026-09-17 23:45:04,464:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/run_best_of_n_matrix.py", line 505, in <module>
+    main()
+    ~~~~^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/run_best_of_n_matrix.py", line 355, in main
+    best_curve, raw_scores = gen_bon['no_replan'](
+                             ~~~~~~~~~~~~~~~~~~~~^
+        planner, belief0.clone(), strat, refiner,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        truth, args.n_candidates)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/variant_runner.py", line 595, in spectral_ideal_no_replan_best_of_n
+    curve = svgd(refiner, curves[idx], phi, svgd_iters, nxi=planner.nxi)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/variant_runner.py", line 110, in svgd
+    out = refiner.refine(curve_np, phi_np, n_iters, nxi=nxi or NXI, start=start_np)
+TypeError: SvgdRefiner.refine() got an unexpected keyword argument 'start'
+srun: error: dgx-station: task 0: Exited with exit code 1
+WARNING:2026-09-17 23:45:25,163:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/run_best_of_n_matrix.py", line 505, in <module>
+    main()
+    ~~~~^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/run_best_of_n_matrix.py", line 355, in main
+    best_curve, raw_scores = gen_bon['no_replan'](
+                             ~~~~~~~~~~~~~~~~~~~~^
+        planner, belief0.clone(), strat, refiner,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        truth, args.n_candidates)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/variant_runner.py", line 595, in spectral_ideal_no_replan_best_of_n
+    curve = svgd(refiner, curves[idx], phi, svgd_iters, nxi=planner.nxi)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/variant_runner.py", line 110, in svgd
+    out = refiner.refine(curve_np, phi_np, n_iters, nxi=nxi or NXI, start=start_np)
+TypeError: SvgdRefiner.refine() got an unexpected keyword argument 'start'
+srun: error: dgx-station: task 0: Exited with exit code 1
+WARNING:2026-09-17 23:45:48,803:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/run_best_of_n_matrix.py", line 505, in <module>
+    main()
+    ~~~~^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/run_best_of_n_matrix.py", line 355, in main
+    best_curve, raw_scores = gen_bon['no_replan'](
+                             ~~~~~~~~~~~~~~~~~~~~^
+        planner, belief0.clone(), strat, refiner,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        truth, args.n_candidates)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/variant_runner.py", line 595, in spectral_ideal_no_replan_best_of_n
+    curve = svgd(refiner, curves[idx], phi, svgd_iters, nxi=planner.nxi)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/variant_runner.py", line 110, in svgd
+    out = refiner.refine(curve_np, phi_np, n_iters, nxi=nxi or NXI, start=start_np)
+TypeError: SvgdRefiner.refine() got an unexpected keyword argument 'start'
+srun: error: dgx-station: task 0: Exited with exit code 1
+WARNING:2026-09-17 23:46:10,710:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/run_best_of_n_matrix.py", line 505, in <module>
+    main()
+    ~~~~^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/run_best_of_n_matrix.py", line 355, in main
+    best_curve, raw_scores = gen_bon['no_replan'](
+                             ~~~~~~~~~~~~~~~~~~~~^
+        planner, belief0.clone(), strat, refiner,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        truth, args.n_candidates)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/variant_runner.py", line 595, in spectral_ideal_no_replan_best_of_n
+    curve = svgd(refiner, curves[idx], phi, svgd_iters, nxi=planner.nxi)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/variant_runner.py", line 110, in svgd
+    out = refiner.refine(curve_np, phi_np, n_iters, nxi=nxi or NXI, start=start_np)
+TypeError: SvgdRefiner.refine() got an unexpected keyword argument 'start'
+srun: error: dgx-station: task 0: Exited with exit code 1

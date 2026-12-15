@@ -1,0 +1,10 @@
+Knoten: dgx-station   Start: Fri Oct  2 11:26:22 CEST 2026
+  Quelle    : ergodic_dataset_improved.db  (4 Basis-Zieldichten in diesem Bereich)
+  Ziel      : ergodic_dataset_improved_unknown_probe.db  (fertig: 0)
+  Varianten : 2 je Zieldichte, Flaeche [40%, 75%], a in [0.6, 0.8]
+  max_iters=10000  Konvergenz bei <1.0% Aenderung des ergodischen Fehlers
+  [1/8] greek_upper_0#unk0         area=0.65 a=0.67  n_iters=10000  E=0.0148->0.0092  216.1s  (Rest ~0.42 h)
+  [2/8] greek_upper_0#unk1         area=0.45 a=0.78  n_iters=10000  E=0.0294->0.0058  214.8s  (Rest ~0.36 h)
+  [3/8] greek_lower_6#unk0         area=0.71 a=0.66  n_iters=10000  E=0.0178->0.0058  214.1s  (Rest ~0.30 h)
+  [4/8] greek_lower_6#unk1         area=0.72 a=0.80  n_iters=10000  E=0.0366->0.0088  216.9s  (Rest ~0.24 h)
+  [5/8] rand_gmm_164#unk0          area=0.45 a=0.63  n_iters=10000  E=0.0385->0.0003  203.6s  (Rest ~0.17 h)

@@ -1,0 +1,9 @@
+  Ergodic loss term active: metric=sinkhorn, weight=1300.0, blur=0.05, scaling=0.5, t_power=2.0
+  Resumed from epoch 31 (loss=1.85671)
+Training:  11%|█         | 19/169 [5:30:34<43:29:46, 1043.91s/ep, cfm=0.63537, erg=9.20e-04, loss=1.83086, lr=9.14e-05]
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_08_26_06h25min_nxi25_D384_N256_C75_flip0.0_START_FLAT400_K200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0040.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_08_26_06h25min_nxi25_D384_N256_C75_flip0.0_START_FLAT400_K200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0040.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_08_26_06h25min_nxi25_D384_N256_C75_flip0.0_START_FLAT400_K200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0050.png
+
+  [!] Training interrupted at epoch 51. Saving emergency state...
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_08_26_06h25min_nxi25_D384_N256_C75_flip0.0_START_FLAT400_K200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0050.pt

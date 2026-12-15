@@ -1,0 +1,65 @@
+==========================================================
+DAgger — Option A auf selbst gefahrenen Zustaenden nachtrainieren
+  Budget      : 330 min
+  Runden      : 4 x 15 Missionen, n_max 10 (Split 'train')
+  Job         : 161998   Knoten: dgx-station
+==========================================================
+Tesla V100-DGXS-32GB, 32768 MiB
+Aggregierter Datensatz: /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_datensatz_dagger.csv (Start: Kopie von /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_datensatz.csv)
+Formen-Pool (60, Split 'train'): 15 je Runde ueber 4 Runden.
+
+=== DAgger-Runde 1/4  [0.0 min] ===
+  Bedauern (Kreuzvalidierung, 33600 Zeilen): Modell 0.3981  Fest 0.4671
+  7200 neue Zeilen aus 15 selbst gefahrenen Missionen: rand_gmm_82, rand_gmm_78, rand_ana_poly_124, W, greek_upper_1, rand_ana_poly_82, rand_gmm_17, v_lc, korean_26, I, korean_15, rand_gmm_23, rand_gmm_31, rand_ana_poly_16, rand_ana_poly_119
+
+=== DAgger-Runde 2/4  [74.2 min] ===
+  Bedauern (Kreuzvalidierung, 40800 Zeilen): Modell 0.4100  Fest 0.4643
+  7200 neue Zeilen aus 15 selbst gefahrenen Missionen: rand_gmm_76, rand_ana_poly_74, rand_gmm_17, rand_ana_poly_53, rand_gmm_44, rand_ana_poly_68, rand_gmm_156, digit_3, rand_gmm_31, korean_26, greek_upper_16, rand_ana_poly_124, rand_gmm_112, rand_gmm_116, r_lc
+
+=== DAgger-Runde 3/4  [148.8 min] ===
+  Bedauern (Kreuzvalidierung, 48000 Zeilen): Modell 0.4037  Fest 0.4668
+  7200 neue Zeilen aus 15 selbst gefahrenen Missionen: rand_ana_poly_2, rand_gmm_29, rand_gmm_4, rand_ana_poly_54, rand_ana_poly_147, korean_24, W, rand_gmm_17, r_lc, rand_gmm_118, rand_gmm_77, rand_gmm_44, rand_gmm_78, rand_ana_poly_8, rand_gmm_76
+
+=== DAgger-Runde 4/4  [223.6 min] ===
+  Bedauern (Kreuzvalidierung, 55200 Zeilen): Modell 0.3951  Fest 0.4722
+    Abbruch nach 9 von 10 Runden (Zeitbudget erschoepft (291.5 min)) — geschrieben wird, was vorliegt.
+  6480 neue Zeilen aus 15 selbst gefahrenen Missionen: rand_gmm_82, rand_ana_poly_74, greek_upper_10, W, r_lc, v_lc, rand_ana_poly_8, rand_gmm_77, rand_ana_poly_100, rand_ana_poly_2, greek_upper_1, rand_gmm_42, digit_3, rand_ana_poly_53, rand_ana_poly_82
+
+Endmodell auf dem vollstaendig aggregierten Datensatz ...
+Gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/policy/ablage/policy_a_dagger.pt
+Bericht gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_a_dagger.json
+
+==========================================================
+DAgger fertig um 05:25  —  entstanden:
+  [ja  ] exploration_optimierung/results/policy_datensatz_dagger.csv  (3.7M)
+  [ja  ] exploration_optimierung/results/policy_a_dagger.json  (3.5K)
+  [ja  ] exploration_optimierung/policy/ablage/policy_a_dagger.pt  (512)
+==========================================================
+
+Auswertung — volle Holdout-Menge, Budget 29 min  (05:25)
+Auswertung auf 25 Formen (val), n_max = 8, 2 Seed(s)  [cuda]
+  Option A geladen: exploration_optimierung/policy/ablage/policy_a_dagger.pt
+  Option B geladen: exploration_optimierung/policy/ablage/policy_b.pt
+  fest (Studie)          J* = 0.2766 bei n =  6   q = 0.1450   E_erg = 0.05447   [3.3 min]
+  A · Wertmodell         J* = 0.3013 bei n =  8   q = 0.1191   E_erg = 0.05976   [4.7 min]
+  B · PPO                J* = 0.2782 bei n =  6   q = 0.1480   E_erg = 0.06685   [2.9 min]
+  A · Wertmodell         gegen fest bei n = 6: q besser um -0.0225 im Mittel, auf 8/25 Formen
+  B · PPO                gegen fest bei n = 6: q besser um -0.0029 im Mittel, auf 11/25 Formen
+  Orakel (Rollout, aus policy_orakel.json): J* = 0.2392 bei n = 6
+
+  Gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_dagger_metriken.csv  (1200 Zeilen)
+  Gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_dagger_vergleich.json
+  Gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_dagger_panel.png
+  Gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_dagger_kurven.png
+  Gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_dagger_aktionen.png
+
+==========================================================
+Alles fertig um 05:38  —  entstanden:
+  [ja  ] exploration_optimierung/results/policy_datensatz_dagger.csv  (3.7M)
+  [ja  ] exploration_optimierung/results/policy_a_dagger.json  (3.5K)
+  [ja  ] exploration_optimierung/policy/ablage/policy_a_dagger.pt  (28K)
+  [ja  ] exploration_optimierung/results/policy_dagger_vergleich.json  (512)
+  [ja  ] exploration_optimierung/results/policy_dagger_metriken.csv  (512)
+  [ja  ] exploration_optimierung/results/policy_dagger_panel.png  (1.8M)
+  [ja  ] exploration_optimierung/results/policy_dagger_kurven.png  (512)
+==========================================================

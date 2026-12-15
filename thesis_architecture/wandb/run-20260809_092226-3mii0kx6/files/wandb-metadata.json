@@ -1,0 +1,89 @@
+{
+  "os":  "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+  "python":  "CPython 3.13.14",
+  "startedAt":  "2026-08-09T07:22:26.187030Z",
+  "args":  [
+    "--use_wandb",
+    "--wandb_project",
+    "flow-matching",
+    "--resume",
+    "checkpoints/cond_waypoint_crossattn_nxi20_D256_flip0.0_ep0200.pt"
+  ],
+  "program":  "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_waypoint.py",
+  "codePath":  "thesis_architecture/flow_matching_runner_waypoint.py",
+  "codePathLocal":  "flow_matching_runner_waypoint.py",
+  "git":  {
+    "remote":  "git@github.com:Philipp-Schoenfeld/Master_thesis_ergodic_learning.git"
+  },
+  "email":  "philipp.k.schoenfeld@gmail.com",
+  "root":  "/home/stud_schonfeld/Master_thesis/thesis_architecture",
+  "host":  "dgx-station",
+  "executable":  "/home/stud_schonfeld/miniconda3/envs/thesis/bin/python",
+  "cpu_count":  20,
+  "cpu_count_logical":  20,
+  "gpu":  "Tesla V100-DGXS-32GB",
+  "gpu_count":  1,
+  "disk":  {
+    "/":  {
+      "total":  "1888559685632",
+      "used":  "15640731648"
+    }
+  },
+  "memory":  {
+    "total":  "270165008384"
+  },
+  "gpu_nvidia":  [
+    {
+      "name":  "Tesla V100-DGXS-32GB",
+      "memoryTotal":  "34359738368",
+      "cudaCores":  5120,
+      "architecture":  "Volta",
+      "uuid":  "GPU-f5f9f8ae-05c1-108a-5e84-f0f742182251"
+    }
+  ],
+  "cudaVersion":  "13.0",
+  "slurm":  {
+    "cluster_name":  "iascluster",
+    "conf":  "/var/spool/slurmd/conf-cache/slurm.conf",
+    "cpus_on_node":  "4",
+    "cpus_per_task":  "4",
+    "gpus_on_node":  "1",
+    "gtids":  "0",
+    "job_account":  "ias-student",
+    "job_cpus_per_node":  "4",
+    "job_end_time":  "1786346508",
+    "job_exclusive":  "NO",
+    "job_gid":  "2191",
+    "job_gpus":  "1",
+    "job_id":  "126182",
+    "job_name":  "spectral_crossattn",
+    "job_nodelist":  "dgx-station",
+    "job_num_nodes":  "1",
+    "job_oversubscribe":  "NO",
+    "job_partition":  "stud",
+    "job_qos":  "normal",
+    "job_sluid":  "sA1XKZJPCBRE00",
+    "job_start_time":  "1786260108",
+    "job_uid":  "2191",
+    "job_user":  "stud_schonfeld",
+    "jobid":  "126182",
+    "localid":  "0",
+    "mem_per_cpu":  "4096",
+    "nnodes":  "1",
+    "nodeid":  "0",
+    "nodelist":  "dgx-station",
+    "oom_kill_step":  "0",
+    "prio_process":  "0",
+    "procid":  "0",
+    "step_id":  "-5",
+    "stepid":  "-5",
+    "submit_dir":  "/home/stud_schonfeld",
+    "submit_host":  "mn",
+    "task_pid":  "3047753",
+    "tasks_per_node":  "1",
+    "topology_addr":  "dgx-station",
+    "topology_addr_pattern":  "node",
+    "tres_per_task":  "cpu=4"
+  },
+  "writerId":  "fh94q20ecao0a7leb0ujokr1sa331zwo"
+}

@@ -1,0 +1,229 @@
+[job] Wed Nov 25 13:06:56 CET 2026 node=gn10 gpu=NVIDIA RTX A5000
+1 heldout shapes, plane=flat, methods=['rw', 'lawn', 'gpgoal', 'linray', 'tsp', 'tsp_fill', 'linadam', 'lintsvec', 'unet630', 'dit630', 'dits_old', 'nooffset200', 'selfsup'], kernels=['rbf', 'ak'], db=plots/exploration_comparison_3d_flat_obstacles_dice6_r0.08_timingtest/exploration_comparison.db
+  unet630: /home/stud_schonfeld/Master_thesis/3D_ergodic_learning/checkpoints/lm3d_flow3d_particle_ergodic_lm630unet_nxi25_D512_N512_R64_C1_flip0.0_SURF_START-pd0_CPS_INPAINT_SO3_SE3-lookat_ERGLOSS-SINKHORN-w630-blur0.05-tp2-onfootprint_ORILOSS-w0.012-pt0.1-so0.12-cfmrot0.5_ep0750.pt
+  dit630: /home/stud_schonfeld/Master_thesis/3D_ergodic_learning/checkpoints/lm3d_flow3d_particle_ergodic_lm630dit_nxi25_D768_N512_R64_C1_flip0.0_SURF_START-pd0_CPS_INPAINT_DIT-d12-h12_SO3_SE3-lookat_ERGLOSS-SINKHORN-w630-blur0.05-tp2-onfootprint_ORILOSS-w0.012-pt0.1-so0.12-cfmrot0.5_ep0750.pt
+  dits_old: /home/stud_schonfeld/Master_thesis/3D_ergodic_learning/checkpoints/dbcmp_flow3d_particle_ergodic_dbcmpold_nxi25_D384_N512_R64_C1_flip0.0_SURF_START-pd0_CPS_INPAINT_DIT-d12-h6_SO3_SE3-lookat_ERGLOSS-SINKHORN-w630-blur0.05-tp2-onfootprint_ORILOSS-w0.012-pt0.1-so0.12-cfmrot0.5_ep0150.pt
+  nooffset200: /home/stud_schonfeld/Master_thesis/3D_ergodic_learning/checkpoints/nooffset200_flow3d_particle_ergodic_nooffset200_nxi25_D384_N512_R64_C1_flip0.0_SURF_START-pd0.1_WU50-lr2e-05_SO3_SE3-lookat_ERGLOSS-w100-K6-tp2-onfootprint_ORILOSS-w0.012-pt0.1-so0.12-cfmrot0.5_ep0300.pt
+  selfsup: /home/stud_schonfeld/Master_thesis/3D_ergodic_learning/checkpoints/selfsup_3d_selfsup3d_date_08_18_15h57min_nxi25_D128_N128_R48_K1_div0_ergK6_SE3-footprint-pt0.1-so0.12_final.pt
+
+=== rw: 2 missions ===
+    [rbf/rw/A] round 0: kappa=1.000  path_len=4.88  n_obs=64  plane_dev=0.0e+00
+    [rbf/rw/A] round 1: kappa=0.762  path_len=4.95  n_obs=128  plane_dev=0.0e+00
+    [rbf/rw/A] round 2: kappa=0.525  path_len=4.94  n_obs=192  plane_dev=0.0e+00
+    [rbf/rw/A] round 3: kappa=0.288  path_len=4.88  n_obs=256  plane_dev=0.0e+00
+    [rbf/rw/A] round 4: kappa=0.050  path_len=4.95  n_obs=320  plane_dev=0.0e+00
+  [rbf/rw] A v0: 5s  E_truth=3.76  swept=85%  path=24.6
+    [ak/rw/A] round 0: kappa=1.000  path_len=4.88  n_obs=64  plane_dev=0.0e+00
+    [ak/rw/A] round 1: kappa=0.762  path_len=4.95  n_obs=128  plane_dev=0.0e+00
+    [ak/rw/A] round 2: kappa=0.525  path_len=4.94  n_obs=192  plane_dev=0.0e+00
+    [ak/rw/A] round 3: kappa=0.288  path_len=4.88  n_obs=256  plane_dev=0.0e+00
+    [ak/rw/A] round 4: kappa=0.050  path_len=4.95  n_obs=320  plane_dev=0.0e+00
+  [ak/rw] A v0: 20s  E_truth=3.76  swept=85%  path=24.6
+
+=== lawn: 2 missions ===
+    [rbf/lawn/A] round 0: kappa=1.000  path_len=5.23  n_obs=64  plane_dev=0.0e+00
+    [rbf/lawn/A] round 1: kappa=0.762  path_len=5.44  n_obs=128  plane_dev=0.0e+00
+    [rbf/lawn/A] round 2: kappa=0.525  path_len=5.35  n_obs=192  plane_dev=0.0e+00
+    [rbf/lawn/A] round 3: kappa=0.288  path_len=5.40  n_obs=256  plane_dev=0.0e+00
+    [rbf/lawn/A] round 4: kappa=0.050  path_len=5.38  n_obs=320  plane_dev=0.0e+00
+  [rbf/lawn] A v0: 0s  E_truth=9.38  swept=96%  path=26.8
+    [ak/lawn/A] round 0: kappa=1.000  path_len=5.23  n_obs=64  plane_dev=0.0e+00
+    [ak/lawn/A] round 1: kappa=0.762  path_len=5.44  n_obs=128  plane_dev=0.0e+00
+    [ak/lawn/A] round 2: kappa=0.525  path_len=5.35  n_obs=192  plane_dev=0.0e+00
+    [ak/lawn/A] round 3: kappa=0.288  path_len=5.40  n_obs=256  plane_dev=0.0e+00
+    [ak/lawn/A] round 4: kappa=0.050  path_len=5.38  n_obs=320  plane_dev=0.0e+00
+  [ak/lawn] A v0: 7s  E_truth=9.38  swept=96%  path=26.8
+
+=== gpgoal: 2 missions ===
+    [rbf/gpgoal/A] round 0: kappa=1.000  path_len=5.09  n_obs=64  plane_dev=0.0e+00
+    [rbf/gpgoal/A] round 1: kappa=0.762  path_len=5.00  n_obs=128  plane_dev=0.0e+00
+    [rbf/gpgoal/A] round 2: kappa=0.525  path_len=5.00  n_obs=192  plane_dev=0.0e+00
+    [rbf/gpgoal/A] round 3: kappa=0.288  path_len=5.05  n_obs=256  plane_dev=0.0e+00
+    [rbf/gpgoal/A] round 4: kappa=0.050  path_len=5.12  n_obs=320  plane_dev=0.0e+00
+  [rbf/gpgoal] A v0: 0s  E_truth=1.29  swept=92%  path=25.3
+    [ak/gpgoal/A] round 0: kappa=1.000  path_len=5.09  n_obs=64  plane_dev=0.0e+00
+    [ak/gpgoal/A] round 1: kappa=0.762  path_len=5.03  n_obs=128  plane_dev=0.0e+00
+    [ak/gpgoal/A] round 2: kappa=0.525  path_len=5.01  n_obs=192  plane_dev=0.0e+00
+    [ak/gpgoal/A] round 3: kappa=0.288  path_len=5.08  n_obs=256  plane_dev=0.0e+00
+    [ak/gpgoal/A] round 4: kappa=0.050  path_len=5.09  n_obs=320  plane_dev=0.0e+00
+  [ak/gpgoal] A v0: 7s  E_truth=1.79  swept=97%  path=25.3
+
+=== linray: 2 missions ===
+    [rbf/linray/A] round 0: kappa=1.000  path_len=5.01  n_obs=64  plane_dev=0.0e+00
+    [rbf/linray/A] round 1: kappa=0.762  path_len=5.01  n_obs=128  plane_dev=0.0e+00
+    [rbf/linray/A] round 2: kappa=0.525  path_len=4.94  n_obs=192  plane_dev=0.0e+00
+    [rbf/linray/A] round 3: kappa=0.288  path_len=4.89  n_obs=256  plane_dev=0.0e+00
+    [rbf/linray/A] round 4: kappa=0.050  path_len=4.84  n_obs=320  plane_dev=0.0e+00
+  [rbf/linray] A v0: 0s  E_truth=6.13  swept=88%  path=24.7
+    [ak/linray/A] round 0: kappa=1.000  path_len=5.01  n_obs=64  plane_dev=0.0e+00
+    [ak/linray/A] round 1: kappa=0.762  path_len=5.01  n_obs=128  plane_dev=0.0e+00
+    [ak/linray/A] round 2: kappa=0.525  path_len=4.94  n_obs=192  plane_dev=0.0e+00
+    [ak/linray/A] round 3: kappa=0.288  path_len=4.94  n_obs=256  plane_dev=0.0e+00
+    [ak/linray/A] round 4: kappa=0.050  path_len=4.94  n_obs=320  plane_dev=0.0e+00
+  [ak/linray] A v0: 7s  E_truth=3.28  swept=90%  path=24.9
+
+=== tsp: 2 missions ===
+    [rbf/tsp/A] round 0: kappa=1.000  path_len=3.05  n_obs=64  plane_dev=0.0e+00
+    [rbf/tsp/A] round 1: kappa=0.762  path_len=2.08  n_obs=128  plane_dev=0.0e+00
+    [rbf/tsp/A] round 2: kappa=0.525  path_len=1.48  n_obs=192  plane_dev=0.0e+00
+    [rbf/tsp/A] round 3: kappa=0.288  path_len=2.14  n_obs=256  plane_dev=0.0e+00
+    [rbf/tsp/A] round 4: kappa=0.050  path_len=1.55  n_obs=320  plane_dev=0.0e+00
+  [rbf/tsp] A v0: 1s  E_truth=1.59  swept=80%  path=10.3
+    [ak/tsp/A] round 0: kappa=1.000  path_len=3.05  n_obs=64  plane_dev=0.0e+00
+    [ak/tsp/A] round 1: kappa=0.762  path_len=1.79  n_obs=128  plane_dev=0.0e+00
+    [ak/tsp/A] round 2: kappa=0.525  path_len=1.38  n_obs=192  plane_dev=0.0e+00
+    [ak/tsp/A] round 3: kappa=0.288  path_len=1.29  n_obs=256  plane_dev=0.0e+00
+    [ak/tsp/A] round 4: kappa=0.050  path_len=1.37  n_obs=320  plane_dev=0.0e+00
+  [ak/tsp] A v0: 8s  E_truth=2.37  swept=73%  path=8.9
+
+=== tsp_fill: 2 missions ===
+    [rbf/tsp_fill/A] round 0: kappa=1.000  path_len=5.10  n_obs=64  plane_dev=0.0e+00
+    [rbf/tsp_fill/A] round 1: kappa=0.762  path_len=5.04  n_obs=128  plane_dev=0.0e+00
+    [rbf/tsp_fill/A] round 2: kappa=0.525  path_len=5.08  n_obs=192  plane_dev=0.0e+00
+    [rbf/tsp_fill/A] round 3: kappa=0.288  path_len=5.05  n_obs=256  plane_dev=0.0e+00
+    [rbf/tsp_fill/A] round 4: kappa=0.050  path_len=5.07  n_obs=320  plane_dev=0.0e+00
+  [rbf/tsp_fill] A v0: 1s  E_truth=5.22  swept=95%  path=25.3
+    [ak/tsp_fill/A] round 0: kappa=1.000  path_len=5.10  n_obs=64  plane_dev=0.0e+00
+    [ak/tsp_fill/A] round 1: kappa=0.762  path_len=5.09  n_obs=128  plane_dev=0.0e+00
+    [ak/tsp_fill/A] round 2: kappa=0.525  path_len=5.02  n_obs=192  plane_dev=0.0e+00
+    [ak/tsp_fill/A] round 3: kappa=0.288  path_len=5.05  n_obs=256  plane_dev=0.0e+00
+    [ak/tsp_fill/A] round 4: kappa=0.050  path_len=5.03  n_obs=320  plane_dev=0.0e+00
+  [ak/tsp_fill] A v0: 8s  E_truth=4.63  swept=97%  path=25.3
+
+=== linadam: 2 missions ===
+    [rbf/linadam/A] round 0: kappa=1.000  path_len=5.26  n_obs=64  plane_dev=5.0e-07
+    [rbf/linadam/A] round 1: kappa=0.762  path_len=4.82  n_obs=128  plane_dev=1.2e-07
+    [rbf/linadam/A] round 2: kappa=0.525  path_len=5.02  n_obs=192  plane_dev=1.2e-07
+    [rbf/linadam/A] round 3: kappa=0.288  path_len=4.91  n_obs=256  plane_dev=1.2e-07
+    [rbf/linadam/A] round 4: kappa=0.050  path_len=5.22  n_obs=320  plane_dev=1.7e-07
+  [rbf/linadam] A v0: 6s  E_truth=3.94  swept=96%  path=25.2
+    [ak/linadam/A] round 0: kappa=1.000  path_len=5.26  n_obs=64  plane_dev=5.0e-07
+    [ak/linadam/A] round 1: kappa=0.762  path_len=4.83  n_obs=128  plane_dev=1.2e-07
+    [ak/linadam/A] round 2: kappa=0.525  path_len=5.67  n_obs=192  plane_dev=1.7e-07
+    [ak/linadam/A] round 3: kappa=0.288  path_len=5.05  n_obs=256  plane_dev=1.7e-07
+    [ak/linadam/A] round 4: kappa=0.050  path_len=4.97  n_obs=320  plane_dev=1.7e-07
+  [ak/linadam] A v0: 12s  E_truth=2.88  swept=96%  path=25.8
+
+=== lintsvec: 2 missions ===
+    [rbf/lintsvec/A] round 0: kappa=1.000  path_len=5.13  n_obs=64  plane_dev=1.7e-07
+    [rbf/lintsvec/A] round 1: kappa=0.762  path_len=5.28  n_obs=128  plane_dev=1.7e-07
+    [rbf/lintsvec/A] round 2: kappa=0.525  path_len=5.56  n_obs=192  plane_dev=1.7e-07
+    [rbf/lintsvec/A] round 3: kappa=0.288  path_len=5.82  n_obs=256  plane_dev=1.7e-07
+    [rbf/lintsvec/A] round 4: kappa=0.050  path_len=4.57  n_obs=320  plane_dev=1.7e-07
+  [rbf/lintsvec] A v0: 6s  E_truth=2.43  swept=95%  path=26.4
+    [ak/lintsvec/A] round 0: kappa=1.000  path_len=5.13  n_obs=64  plane_dev=1.7e-07
+    [ak/lintsvec/A] round 1: kappa=0.762  path_len=5.35  n_obs=128  plane_dev=1.7e-07
+    [ak/lintsvec/A] round 2: kappa=0.525  path_len=4.18  n_obs=192  plane_dev=1.7e-07
+    [ak/lintsvec/A] round 3: kappa=0.288  path_len=4.52  n_obs=256  plane_dev=1.7e-07
+    [ak/lintsvec/A] round 4: kappa=0.050  path_len=4.86  n_obs=320  plane_dev=1.7e-07
+  [ak/lintsvec] A v0: 13s  E_truth=1.89  swept=94%  path=24.0
+  unet630: {'ckpt': 'lm3d_flow3d_particle_ergodic_lm630unet_nxi25_D512_N512_R64_C1_flip0.0_SURF_START-pd0_CPS_INPAINT_SO3_SE3-lookat_ERGLOSS-SINKHORN-w630-blur0.05-tp2-onfootprint_ORILOSS-w0.012-pt0.1-so0.12-cfmrot0.5_ep0750.pt', 'epoch': 749, 'backbone': 'unet', 'start_cond': True, 'n_particles': 512}
+
+=== unet630: 2 missions ===
+    [rbf/unet630/A] round 0: kappa=1.000  path_len=6.36  n_obs=64  plane_dev=3.5e-05
+    [rbf/unet630/A] round 1: kappa=0.762  path_len=6.45  n_obs=128  plane_dev=3.1e-05
+    [rbf/unet630/A] round 2: kappa=0.525  path_len=5.23  n_obs=192  plane_dev=1.3e-05
+    [rbf/unet630/A] round 3: kappa=0.288  path_len=5.72  n_obs=256  plane_dev=4.0e-05
+    [rbf/unet630/A] round 4: kappa=0.050  path_len=4.87  n_obs=320  plane_dev=1.7e-05
+  [rbf/unet630] A v0: 36s  E_truth=4.13  swept=92%  path=28.6
+    [ak/unet630/A] round 0: kappa=1.000  path_len=6.36  n_obs=64  plane_dev=3.5e-05
+    [ak/unet630/A] round 1: kappa=0.762  path_len=5.67  n_obs=128  plane_dev=3.3e-05
+    [ak/unet630/A] round 2: kappa=0.525  path_len=4.22  n_obs=192  plane_dev=5.5e-04
+    [ak/unet630/A] round 3: kappa=0.288  path_len=4.68  n_obs=256  plane_dev=8.7e-05
+    [ak/unet630/A] round 4: kappa=0.050  path_len=3.60  n_obs=320  plane_dev=5.9e-06
+  [ak/unet630] A v0: 40s  E_truth=2.45  swept=96%  path=24.5
+  dit630: {'ckpt': 'lm3d_flow3d_particle_ergodic_lm630dit_nxi25_D768_N512_R64_C1_flip0.0_SURF_START-pd0_CPS_INPAINT_DIT-d12-h12_SO3_SE3-lookat_ERGLOSS-SINKHORN-w630-blur0.05-tp2-onfootprint_ORILOSS-w0.012-pt0.1-so0.12-cfmrot0.5_ep0750.pt', 'epoch': 749, 'backbone': 'dit', 'start_cond': True, 'n_particles': 512}
+
+=== dit630: 2 missions ===
+    [rbf/dit630/A] round 0: kappa=1.000  path_len=5.74  n_obs=64  plane_dev=7.9e-03
+    [rbf/dit630/A] round 1: kappa=0.762  path_len=5.81  n_obs=128  plane_dev=2.4e-03
+    [rbf/dit630/A] round 2: kappa=0.525  path_len=6.28  n_obs=192  plane_dev=8.6e-03
+    [rbf/dit630/A] round 3: kappa=0.288  path_len=5.23  n_obs=256  plane_dev=4.5e-03
+    [rbf/dit630/A] round 4: kappa=0.050  path_len=4.93  n_obs=320  plane_dev=5.6e-03
+  [rbf/dit630] A v0: 31s  E_truth=4.78  swept=95%  path=28.0
+    [ak/dit630/A] round 0: kappa=1.000  path_len=5.74  n_obs=64  plane_dev=7.9e-03
+    [ak/dit630/A] round 1: kappa=0.762  path_len=5.64  n_obs=128  plane_dev=4.6e-03
+    [ak/dit630/A] round 2: kappa=0.525  path_len=4.49  n_obs=192  plane_dev=6.8e-04
+    [ak/dit630/A] round 3: kappa=0.288  path_len=4.32  n_obs=256  plane_dev=5.3e-04
+    [ak/dit630/A] round 4: kappa=0.050  path_len=4.08  n_obs=320  plane_dev=1.8e-03
+  [ak/dit630] A v0: 35s  E_truth=3.03  swept=96%  path=24.3
+  dits_old: {'ckpt': 'dbcmp_flow3d_particle_ergodic_dbcmpold_nxi25_D384_N512_R64_C1_flip0.0_SURF_START-pd0_CPS_INPAINT_DIT-d12-h6_SO3_SE3-lookat_ERGLOSS-SINKHORN-w630-blur0.05-tp2-onfootprint_ORILOSS-w0.012-pt0.1-so0.12-cfmrot0.5_ep0150.pt', 'epoch': 149, 'backbone': 'dit', 'start_cond': True, 'n_particles': 512}
+
+=== dits_old: 2 missions ===
+    [rbf/dits_old/A] round 0: kappa=1.000  path_len=5.50  n_obs=64  plane_dev=5.8e-07
+    [rbf/dits_old/A] round 1: kappa=0.762  path_len=5.06  n_obs=128  plane_dev=3.9e-06
+    [rbf/dits_old/A] round 2: kappa=0.525  path_len=5.38  n_obs=192  plane_dev=1.7e-06
+    [rbf/dits_old/A] round 3: kappa=0.288  path_len=6.02  n_obs=256  plane_dev=2.1e-05
+    [rbf/dits_old/A] round 4: kappa=0.050  path_len=4.40  n_obs=320  plane_dev=3.1e-05
+  [rbf/dits_old] A v0: 20s  E_truth=4.89  swept=96%  path=26.4
+    [ak/dits_old/A] round 0: kappa=1.000  path_len=5.50  n_obs=64  plane_dev=5.8e-07
+    [ak/dits_old/A] round 1: kappa=0.762  path_len=5.26  n_obs=128  plane_dev=8.0e-06
+    [ak/dits_old/A] round 2: kappa=0.525  path_len=4.86  n_obs=192  plane_dev=6.3e-06
+    [ak/dits_old/A] round 3: kappa=0.288  path_len=4.24  n_obs=256  plane_dev=1.2e-05
+    [ak/dits_old/A] round 4: kappa=0.050  path_len=3.97  n_obs=320  plane_dev=2.0e-04
+  [ak/dits_old] A v0: 28s  E_truth=2.98  swept=95%  path=23.8
+  nooffset200: {'ckpt': 'nooffset200_flow3d_particle_ergodic_nooffset200_nxi25_D384_N512_R64_C1_flip0.0_SURF_START-pd0.1_WU50-lr2e-05_SO3_SE3-lookat_ERGLOSS-w100-K6-tp2-onfootprint_ORILOSS-w0.012-pt0.1-so0.12-cfmrot0.5_ep0300.pt', 'epoch': 299, 'backbone': 'unet', 'start_cond': True, 'n_particles': 512}
+
+=== nooffset200: 2 missions ===
+    [rbf/nooffset200/A] round 0: kappa=1.000  path_len=4.67  n_obs=64  plane_dev=6.1e-05
+    [rbf/nooffset200/A] round 1: kappa=0.762  path_len=4.76  n_obs=128  plane_dev=2.5e-06
+    [rbf/nooffset200/A] round 2: kappa=0.525  path_len=5.53  n_obs=192  plane_dev=2.3e-04
+    [rbf/nooffset200/A] round 3: kappa=0.288  path_len=4.61  n_obs=256  plane_dev=2.1e-03
+    [rbf/nooffset200/A] round 4: kappa=0.050  path_len=3.48  n_obs=320  plane_dev=8.3e-04
+  [rbf/nooffset200] A v0: 24s  E_truth=4.42  swept=91%  path=23.0
+    [ak/nooffset200/A] round 0: kappa=1.000  path_len=4.67  n_obs=64  plane_dev=6.1e-05
+    [ak/nooffset200/A] round 1: kappa=0.762  path_len=4.45  n_obs=128  plane_dev=2.3e-05
+    [ak/nooffset200/A] round 2: kappa=0.525  path_len=4.25  n_obs=192  plane_dev=2.4e-03
+    [ak/nooffset200/A] round 3: kappa=0.288  path_len=4.40  n_obs=256  plane_dev=1.0e-04
+    [ak/nooffset200/A] round 4: kappa=0.050  path_len=3.35  n_obs=320  plane_dev=1.6e-04
+  [ak/nooffset200] A v0: 31s  E_truth=1.87  swept=96%  path=21.1
+  selfsup: {'ckpt': 'selfsup_3d_selfsup3d_date_08_18_15h57min_nxi25_D128_N128_R48_K1_div0_ergK6_SE3-footprint-pt0.1-so0.12_final.pt', 'selfsupervised': True, 'n_particles': 128}
+
+=== selfsup: 2 missions ===
+    [rbf/selfsup/A] round 0: kappa=1.000  path_len=4.29  n_obs=64  plane_dev=2.4e-02
+    [rbf/selfsup/A] round 1: kappa=0.762  path_len=4.85  n_obs=128  plane_dev=1.6e-02
+    [rbf/selfsup/A] round 2: kappa=0.525  path_len=3.72  n_obs=192  plane_dev=2.3e-02
+    [rbf/selfsup/A] round 3: kappa=0.288  path_len=3.79  n_obs=256  plane_dev=1.6e-03
+    [rbf/selfsup/A] round 4: kappa=0.050  path_len=3.38  n_obs=320  plane_dev=1.7e-02
+  [rbf/selfsup] A v0: 6s  E_truth=3.89  swept=89%  path=20.0
+    [ak/selfsup/A] round 0: kappa=1.000  path_len=4.29  n_obs=64  plane_dev=2.4e-02
+    [ak/selfsup/A] round 1: kappa=0.762  path_len=4.40  n_obs=128  plane_dev=9.4e-03
+    [ak/selfsup/A] round 2: kappa=0.525  path_len=3.59  n_obs=192  plane_dev=1.7e-02
+    [ak/selfsup/A] round 3: kappa=0.288  path_len=3.63  n_obs=256  plane_dev=2.5e-03
+    [ak/selfsup/A] round 4: kappa=0.050  path_len=3.45  n_obs=320  plane_dev=1.9e-02
+  [ak/selfsup] A v0: 13s  E_truth=2.89  swept=91%  path=19.4
+
+=== plots + tables ===
+  tables + aggregate plots in plots/exploration_comparison_3d_flat_obstacles_dice6_r0.08_timingtest
+  obstacle summary in plots/exploration_comparison_3d_flat_obstacles_dice6_r0.08_timingtest
+6 spheres, radius 0.08 plane units (0.0576 world), margin 0.01, w_obstacle 1000.0, plane flat
+method        kern  runs  max pen runs hit off-plane s/mission len/round  viol pre-clear detour  E_truth  E_free
+dit630        ak       1   0.0000        0   0.0e+00      34.7      4.85   0.0012/0.003   0.00     3.03    3.62
+dit630        rbf      1   0.0000        0   0.0e+00      30.9      5.60   0.0008/0.002   0.00     4.78    5.41
+dits_old      ak       1   0.0000        0   0.0e+00      27.9      4.77   0.0006/0.001   0.00     2.98    3.57
+dits_old      rbf      1   0.0000        0   0.0e+00      19.9      5.27   0.0020/0.008   0.00     4.89    5.58
+gpgoal        ak       1   0.0000        0   0.0e+00       6.9      5.06      nan/nan    nan     1.79    2.53
+gpgoal        rbf      1   0.0000        0   0.0e+00       0.4      5.05      nan/nan    nan     1.29    1.93
+lawn          ak       1   0.0000        0   0.0e+00       6.9      5.36      nan/nan    nan     9.38   10.74
+lawn          rbf      1   0.0000        0   0.0e+00       0.3      5.36      nan/nan    nan     9.38   10.74
+linadam       ak       1   0.0000        0   0.0e+00      11.9      5.16   0.0012/0.002   0.00     2.88    3.47
+linadam       rbf      1   0.0000        0   0.0e+00       5.6      5.04   0.0011/0.002   0.00     3.94    4.46
+linray        ak       1   0.0000        0   0.0e+00       6.9      4.97      nan/nan    nan     3.28    3.60
+linray        rbf      1   0.0000        0   0.0e+00       0.4      4.94      nan/nan    nan     6.13    6.74
+lintsvec      ak       1   0.0000        0   0.0e+00      12.8      4.81   0.0026/0.004   0.00     1.89    2.04
+lintsvec      rbf      1   0.0000        0   0.0e+00       6.4      5.27   0.0041/0.010   0.00     2.43    2.88
+nooffset200   ak       1   0.0000        0   0.0e+00      31.5      4.22   0.0010/0.002   0.00     1.87    2.23
+nooffset200   rbf      1   0.0000        0   0.0e+00      24.0      4.61   0.0010/0.002   0.00     4.42    5.08
+rw            ak       1   0.0000        0   0.0e+00      20.3      4.92      nan/nan    nan     3.76    3.82
+rw            rbf      1   0.0000        0   0.0e+00       4.8      4.92      nan/nan    nan     3.76    3.82
+selfsup       ak       1   0.0000        0   0.0e+00      12.9      3.87   0.0023/0.003   0.00     2.89    2.96
+selfsup       rbf      1   0.0000        0   0.0e+00       6.4      4.01   0.0014/0.003   0.00     3.89    4.22
+tsp           ak       1   0.0000        0   0.0e+00       7.7      1.78      nan/nan    nan     2.37    2.45
+tsp           rbf      1   0.0000        0   0.0e+00       1.1      2.06      nan/nan    nan     1.59    1.84
+tsp_fill      ak       1   0.0000        0   0.0e+00       8.0      5.06      nan/nan    nan     4.63    5.33
+tsp_fill      rbf      1   0.0000        0   0.0e+00       1.4      5.07      nan/nan    nan     5.22    5.86
+unet630       ak       1   0.0000        0   0.0e+00      40.2      4.91   0.0009/0.001   0.00     2.45    2.82
+unet630       rbf      1   0.0000        0   0.0e+00      35.5      5.73   0.0014/0.004   0.00     4.13    4.62
+
+OK: no driven path enters a physical obstacle (3D world check)
+[job] Wed Nov 25 13:19:12 CET 2026 finished

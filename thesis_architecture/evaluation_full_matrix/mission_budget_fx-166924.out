@@ -1,0 +1,286 @@
+[job] Sun Oct 11 21:56:08 CEST 2026 full budget-matched full-execution run -> results/mission_eval_budget_matched_fullexec_20261011_sun
+[budget] 25 shapes: ['A', 'greek_upper_0', 'korean_5', 'digit_5', 'a_lc', 'rand_gmm_10', 'rand_gmm_20', 'rand_ana_poly_10', 'rand_ana_poly_20', 'rand_ana_poly_30', 'rand_gmm_complex_0', 'rand_gmm_complex_10', 'rand_gmm_complex_20', 'rand_gmm_complex_30', 'rand_ana_poly_complex_0', 'rand_ana_poly_complex_10', 'rand_ana_poly_complex_20', 'rand_ana_poly_complex_30', 'organic_0', 'organic_10', 'organic_20', 'organic_30', 'cjk_0', 'cjk_10', 'cjk_20']
+[budget] 9 (condition, strategy) groups x 25 shapes; cfm plateau rule: window=100, tol=0.05, cfm_run_iters=600; refiner=sun, svgd=mixed, workers=3
+[budget] budget/lse/half_known round 1: 0/75 shapes done, budgets in use: [10, 20, 30, 40]..., 7.0 min
+[budget] budget/lse/half_known round 2: 0/75 shapes done, budgets in use: [10, 50], 12.8 min
+[budget] budget/lse/half_known round 3: 2/75 shapes done, budgets in use: [10], 18.8 min
+[budget] budget/lse/half_known round 4: 7/75 shapes done, budgets in use: [10], 24.1 min
+[budget] budget/lse/half_known round 5: 18/75 shapes done, budgets in use: [10], 29.0 min
+[budget] budget/lse/half_known round 6: 25/75 shapes done, budgets in use: [10], 33.2 min
+[budget] budget/lse/half_known round 7: 29/75 shapes done, budgets in use: [10], 37.3 min
+[budget] budget/lse/half_known round 8: 38/75 shapes done, budgets in use: [10], 41.3 min
+[budget] budget/lse/half_known round 9: 41/75 shapes done, budgets in use: [10], 44.3 min
+[budget] budget/lse/half_known round 10: 44/75 shapes done, budgets in use: [10], 47.1 min
+[budget] budget/lse/half_known round 11: 47/75 shapes done, budgets in use: [10], 49.6 min
+[budget] budget/lse/half_known round 12: 49/75 shapes done, budgets in use: [10], 52.0 min
+[budget] budget/lse/half_known round 13: 52/75 shapes done, budgets in use: [10], 54.2 min
+[budget] budget/lse/half_known round 14: 53/75 shapes done, budgets in use: [10], 56.4 min
+[budget] budget/lse/half_known round 15: 54/75 shapes done, budgets in use: [10], 58.6 min
+[budget] budget/lse/half_known round 16: 55/75 shapes done, budgets in use: [10], 60.8 min
+[budget] budget/lse/half_known round 17: 55/75 shapes done, budgets in use: [10], 63.0 min
+[budget] budget/lse/half_known round 18: 55/75 shapes done, budgets in use: [10], 65.2 min
+[budget] budget/lse/half_known round 19: 56/75 shapes done, budgets in use: [10], 67.3 min
+[budget] budget/lse/half_known round 20: 57/75 shapes done, budgets in use: [10], 69.4 min
+[budget] budget/lse/half_known round 21: 58/75 shapes done, budgets in use: [10], 71.1 min
+[budget] budget/lse/half_known round 22: 58/75 shapes done, budgets in use: [10], 72.9 min
+[budget] budget/lse/half_known round 23: 60/75 shapes done, budgets in use: [10], 74.6 min
+[budget] budget/lse/half_known round 24: 61/75 shapes done, budgets in use: [10], 76.4 min
+[budget] budget/lse/half_known round 25: 62/75 shapes done, budgets in use: [10], 78.1 min
+[budget] budget/lse/half_known round 26: 62/75 shapes done, budgets in use: [10], 79.8 min
+[budget] budget/lse/half_known round 27: 62/75 shapes done, budgets in use: [10], 81.6 min
+[budget] budget/lse/half_known round 28: 62/75 shapes done, budgets in use: [10], 83.3 min
+[budget] budget/lse/half_known round 29: 62/75 shapes done, budgets in use: [10], 85.0 min
+[budget] budget/lse/half_known round 30: 62/75 shapes done, budgets in use: [10], 86.7 min
+[budget] budget/lse/half_known round 31: 62/75 shapes done, budgets in use: [10], 88.4 min
+[budget] budget/lse/half_known round 32: 62/75 shapes done, budgets in use: [10], 90.1 min
+[budget] budget/lse/half_known round 33: 63/75 shapes done, budgets in use: [10], 91.8 min
+[budget] budget/lse/half_known round 34: 63/75 shapes done, budgets in use: [10], 93.5 min
+[budget] budget/lse/half_known round 35: 63/75 shapes done, budgets in use: [10], 95.3 min
+[budget] budget/lse/half_known round 36: 63/75 shapes done, budgets in use: [10], 97.0 min
+[budget] budget/lse/half_known round 37: 63/75 shapes done, budgets in use: [10], 98.7 min
+[budget] budget/lse/half_known round 38: 63/75 shapes done, budgets in use: [10], 100.5 min
+[budget] budget/lse/half_known round 39: 64/75 shapes done, budgets in use: [10], 102.3 min
+[budget] budget/lse/half_known round 40: 64/75 shapes done, budgets in use: [10], 103.9 min
+[budget] budget/lse/half_known FINISHED: 64/75 shapes reached 99%, 103.9 min
+[budget] budget/ucb/half_known round 1: 0/75 shapes done, budgets in use: [10, 20, 30, 40]..., 7.6 min
+[budget] budget/ucb/half_known round 2: 0/75 shapes done, budgets in use: [10, 20, 50, 70]..., 15.9 min
+[budget] budget/ucb/half_known round 3: 7/75 shapes done, budgets in use: [10, 20, 30, 40]..., 23.4 min
+[budget] budget/ucb/half_known round 4: 24/75 shapes done, budgets in use: [10, 20, 30, 40]..., 30.0 min
+[budget] budget/ucb/half_known round 5: 32/75 shapes done, budgets in use: [10, 20, 30, 40]..., 33.3 min
+[budget] budget/ucb/half_known round 6: 40/75 shapes done, budgets in use: [10, 20, 30, 40]..., 36.5 min
+[budget] budget/ucb/half_known round 7: 43/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.9 min
+[budget] budget/ucb/half_known round 8: 45/75 shapes done, budgets in use: [10, 20, 30, 40]..., 42.8 min
+[budget] budget/ucb/half_known round 9: 50/75 shapes done, budgets in use: [10, 20, 30, 40]..., 45.8 min
+[budget] budget/ucb/half_known round 10: 54/75 shapes done, budgets in use: [10, 20, 30, 40]..., 48.6 min
+[budget] budget/ucb/half_known round 11: 56/75 shapes done, budgets in use: [10, 20, 30, 40]..., 51.7 min
+[budget] budget/ucb/half_known round 12: 59/75 shapes done, budgets in use: [10, 20, 30, 40]..., 53.2 min
+[budget] budget/ucb/half_known round 13: 60/75 shapes done, budgets in use: [10, 20, 30, 40]..., 54.6 min
+[budget] budget/ucb/half_known round 14: 61/75 shapes done, budgets in use: [10, 20, 30, 40]..., 55.8 min
+[budget] budget/ucb/half_known round 15: 62/75 shapes done, budgets in use: [10, 20, 30, 40]..., 57.0 min
+[budget] budget/ucb/half_known round 16: 64/75 shapes done, budgets in use: [10, 20, 30, 40]..., 58.1 min
+[budget] budget/ucb/half_known round 17: 66/75 shapes done, budgets in use: [10, 20, 30, 40]..., 59.2 min
+[budget] budget/ucb/half_known round 18: 67/75 shapes done, budgets in use: [10, 20, 30, 40]..., 59.8 min
+[budget] budget/ucb/half_known round 19: 67/75 shapes done, budgets in use: [10, 20, 30, 40]..., 60.1 min
+[budget] budget/ucb/half_known round 20: 68/75 shapes done, budgets in use: [10, 20, 30, 40]..., 60.3 min
+[budget] budget/ucb/half_known round 21: 69/75 shapes done, budgets in use: [10, 20, 30, 40]..., 60.6 min
+[budget] budget/ucb/half_known round 22: 70/75 shapes done, budgets in use: [10, 20, 30, 40]..., 60.8 min
+[budget] budget/ucb/half_known round 23: 70/75 shapes done, budgets in use: [10, 20, 30, 40]..., 61.0 min
+[budget] budget/ucb/half_known round 24: 70/75 shapes done, budgets in use: [10, 20, 30, 40]..., 61.2 min
+[budget] budget/ucb/half_known round 25: 71/75 shapes done, budgets in use: [10, 20, 30, 40]..., 61.3 min
+[budget] budget/ucb/half_known round 26: 71/75 shapes done, budgets in use: [10, 20, 30, 40]..., 61.5 min
+[budget] budget/ucb/half_known round 27: 71/75 shapes done, budgets in use: [10, 20, 30, 40]..., 61.7 min
+[budget] budget/ucb/half_known round 28: 71/75 shapes done, budgets in use: [10, 20, 30, 40]..., 61.8 min
+[budget] budget/ucb/half_known round 29: 71/75 shapes done, budgets in use: [10, 20, 30, 40]..., 62.0 min
+[budget] budget/ucb/half_known round 30: 71/75 shapes done, budgets in use: [10, 20, 30, 40]..., 62.1 min
+[budget] budget/ucb/half_known round 31: 71/75 shapes done, budgets in use: [10, 20, 30, 40]..., 62.3 min
+[budget] budget/ucb/half_known round 32: 71/75 shapes done, budgets in use: [10, 20, 30, 40]..., 62.4 min
+[budget] budget/ucb/half_known round 33: 71/75 shapes done, budgets in use: [10, 20, 30, 40]..., 62.6 min
+[budget] budget/ucb/half_known round 34: 71/75 shapes done, budgets in use: [10, 20, 30, 40]..., 62.8 min
+[budget] budget/ucb/half_known round 35: 71/75 shapes done, budgets in use: [10, 20, 30, 40]..., 62.9 min
+[budget] budget/ucb/half_known round 36: 71/75 shapes done, budgets in use: [10, 20, 30, 40]..., 63.1 min
+[budget] budget/ucb/half_known round 37: 71/75 shapes done, budgets in use: [10, 20, 30, 40]..., 63.3 min
+[budget] budget/ucb/half_known round 38: 71/75 shapes done, budgets in use: [10, 20, 30, 40]..., 63.4 min
+[budget] budget/ucb/half_known round 39: 71/75 shapes done, budgets in use: [10, 20, 30, 40]..., 63.6 min
+[budget] budget/ucb/half_known round 40: 71/75 shapes done, budgets in use: [10, 20, 30, 40]..., 63.7 min
+[budget] budget/ucb/half_known FINISHED: 71/75 shapes reached 99%, 63.7 min
+[budget] budget/eid/half_known round 1: 0/75 shapes done, budgets in use: [10, 20, 30, 40]..., 6.7 min
+[budget] budget/eid/half_known round 2: 3/75 shapes done, budgets in use: [10, 30, 40, 50]..., 14.1 min
+[budget] budget/eid/half_known round 3: 18/75 shapes done, budgets in use: [10, 20, 40, 50]..., 21.1 min
+[budget] budget/eid/half_known round 4: 39/75 shapes done, budgets in use: [10, 40, 50, 60]..., 26.2 min
+[budget] budget/eid/half_known round 5: 57/75 shapes done, budgets in use: [10, 40, 50, 60]..., 29.3 min
+[budget] budget/eid/half_known round 6: 61/75 shapes done, budgets in use: [10, 40, 50, 60]..., 30.6 min
+[budget] budget/eid/half_known round 7: 67/75 shapes done, budgets in use: [10, 40, 50, 60]..., 31.3 min
+[budget] budget/eid/half_known round 8: 72/75 shapes done, budgets in use: [10, 40, 50, 60]..., 31.7 min
+[budget] budget/eid/half_known round 9: 72/75 shapes done, budgets in use: [10, 40, 50, 60]..., 31.7 min
+[budget] budget/eid/half_known round 10: 73/75 shapes done, budgets in use: [10, 40, 50, 60]..., 31.7 min
+[budget] budget/eid/half_known round 11: 74/75 shapes done, budgets in use: [10, 40, 50, 60]..., 31.8 min
+[budget] budget/eid/half_known round 12: 75/75 shapes done, budgets in use: [10, 40, 50, 60]..., 31.8 min
+[budget] budget/eid/half_known FINISHED: 75/75 shapes reached 99%, 31.8 min
+[budget] budget/lse/ten_samples round 1: 0/75 shapes done, budgets in use: [10, 20, 30, 40]..., 8.0 min
+[budget] budget/lse/ten_samples round 2: 0/75 shapes done, budgets in use: [10, 20, 30, 40]..., 14.9 min
+[budget] budget/lse/ten_samples round 3: 5/75 shapes done, budgets in use: [10, 30, 40, 60]..., 20.9 min
+[budget] budget/lse/ten_samples round 4: 19/75 shapes done, budgets in use: [10, 20, 40], 26.0 min
+[budget] budget/lse/ten_samples round 5: 32/75 shapes done, budgets in use: [10, 20, 40], 28.8 min
+[budget] budget/lse/ten_samples round 6: 47/75 shapes done, budgets in use: [10, 20, 40], 30.6 min
+[budget] budget/lse/ten_samples round 7: 57/75 shapes done, budgets in use: [10, 20], 31.8 min
+[budget] budget/lse/ten_samples round 8: 63/75 shapes done, budgets in use: [10, 20, 40], 32.7 min
+[budget] budget/lse/ten_samples round 9: 67/75 shapes done, budgets in use: [10, 20, 40], 33.6 min
+[budget] budget/lse/ten_samples round 10: 68/75 shapes done, budgets in use: [10, 20, 40], 34.1 min
+[budget] budget/lse/ten_samples round 11: 70/75 shapes done, budgets in use: [10, 20, 40], 34.6 min
+[budget] budget/lse/ten_samples round 12: 71/75 shapes done, budgets in use: [10, 20, 40], 35.0 min
+[budget] budget/lse/ten_samples round 13: 71/75 shapes done, budgets in use: [10, 20, 40], 35.0 min
+[budget] budget/lse/ten_samples round 14: 71/75 shapes done, budgets in use: [10, 20, 40], 35.1 min
+[budget] budget/lse/ten_samples round 15: 71/75 shapes done, budgets in use: [10, 20, 40], 35.1 min
+[budget] budget/lse/ten_samples round 16: 71/75 shapes done, budgets in use: [10, 20, 40], 35.2 min
+[budget] budget/lse/ten_samples round 17: 72/75 shapes done, budgets in use: [10, 20, 40], 35.2 min
+[budget] budget/lse/ten_samples round 18: 73/75 shapes done, budgets in use: [10, 20, 40], 35.3 min
+[budget] budget/lse/ten_samples round 19: 73/75 shapes done, budgets in use: [10, 20, 40], 35.3 min
+[budget] budget/lse/ten_samples round 20: 73/75 shapes done, budgets in use: [10, 20, 40], 35.3 min
+[budget] budget/lse/ten_samples round 21: 73/75 shapes done, budgets in use: [10, 20, 40], 35.4 min
+[budget] budget/lse/ten_samples round 22: 75/75 shapes done, budgets in use: [10, 20, 40], 35.4 min
+[budget] budget/lse/ten_samples FINISHED: 75/75 shapes reached 99%, 35.4 min
+[budget] budget/ucb/ten_samples round 1: 0/75 shapes done, budgets in use: [10, 20, 40, 50]..., 7.2 min
+[budget] budget/ucb/ten_samples round 2: 0/75 shapes done, budgets in use: [10, 20, 50, 60]..., 14.3 min
+[budget] budget/ucb/ten_samples round 3: 4/75 shapes done, budgets in use: [10, 20, 40, 50]..., 20.2 min
+[budget] budget/ucb/ten_samples round 4: 18/75 shapes done, budgets in use: [10, 20, 40, 50]..., 26.2 min
+[budget] budget/ucb/ten_samples round 5: 34/75 shapes done, budgets in use: [10, 20, 40, 50]..., 30.6 min
+[budget] budget/ucb/ten_samples round 6: 48/75 shapes done, budgets in use: [10, 20, 30, 40]..., 33.1 min
+[budget] budget/ucb/ten_samples round 7: 56/75 shapes done, budgets in use: [10, 20, 30, 40]..., 34.4 min
+[budget] budget/ucb/ten_samples round 8: 61/75 shapes done, budgets in use: [10, 20, 30, 40]..., 35.0 min
+[budget] budget/ucb/ten_samples round 9: 65/75 shapes done, budgets in use: [10, 20, 30, 40]..., 35.5 min
+[budget] budget/ucb/ten_samples round 10: 67/75 shapes done, budgets in use: [10, 20, 30, 40]..., 35.9 min
+[budget] budget/ucb/ten_samples round 11: 69/75 shapes done, budgets in use: [10, 20, 30, 40]..., 36.1 min
+[budget] budget/ucb/ten_samples round 12: 71/75 shapes done, budgets in use: [10, 20, 30, 40]..., 36.2 min
+[budget] budget/ucb/ten_samples round 13: 73/75 shapes done, budgets in use: [10, 20, 30, 40]..., 36.3 min
+[budget] budget/ucb/ten_samples round 14: 73/75 shapes done, budgets in use: [10, 20, 30, 40]..., 36.3 min
+[budget] budget/ucb/ten_samples round 15: 73/75 shapes done, budgets in use: [10, 20, 30, 40]..., 36.3 min
+[budget] budget/ucb/ten_samples round 16: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 36.3 min
+[budget] budget/ucb/ten_samples round 17: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 36.3 min
+[budget] budget/ucb/ten_samples round 18: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 36.3 min
+[budget] budget/ucb/ten_samples round 19: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 36.3 min
+[budget] budget/ucb/ten_samples round 20: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 36.3 min
+[budget] budget/ucb/ten_samples round 21: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 36.3 min
+[budget] budget/ucb/ten_samples round 22: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 36.4 min
+[budget] budget/ucb/ten_samples round 23: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 36.4 min
+[budget] budget/ucb/ten_samples round 24: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 36.4 min
+[budget] budget/ucb/ten_samples round 25: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 36.4 min
+[budget] budget/ucb/ten_samples round 26: 75/75 shapes done, budgets in use: [10, 20, 30, 40]..., 36.4 min
+[budget] budget/ucb/ten_samples FINISHED: 75/75 shapes reached 99%, 36.4 min
+[budget] budget/eid/ten_samples round 1: 0/75 shapes done, budgets in use: [10, 20, 30, 40]..., 8.2 min
+[budget] budget/eid/ten_samples round 2: 2/75 shapes done, budgets in use: [10, 20, 40, 50]..., 14.6 min
+[budget] budget/eid/ten_samples round 3: 8/75 shapes done, budgets in use: [10, 20, 30, 40]..., 21.0 min
+[budget] budget/eid/ten_samples round 4: 28/75 shapes done, budgets in use: [10, 20, 40, 50]..., 26.7 min
+[budget] budget/eid/ten_samples round 5: 44/75 shapes done, budgets in use: [10, 30, 40, 50]..., 30.1 min
+[budget] budget/eid/ten_samples round 6: 61/75 shapes done, budgets in use: [10, 20, 30, 40]..., 32.2 min
+[budget] budget/eid/ten_samples round 7: 68/75 shapes done, budgets in use: [10, 20, 30, 40]..., 32.8 min
+[budget] budget/eid/ten_samples round 8: 69/75 shapes done, budgets in use: [10, 20, 30, 40]..., 33.1 min
+[budget] budget/eid/ten_samples round 9: 71/75 shapes done, budgets in use: [10, 20, 30, 40]..., 33.3 min
+[budget] budget/eid/ten_samples round 10: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 33.3 min
+[budget] budget/eid/ten_samples round 11: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 33.4 min
+[budget] budget/eid/ten_samples round 12: 75/75 shapes done, budgets in use: [10, 20, 30, 40]..., 33.4 min
+[budget] budget/eid/ten_samples FINISHED: 75/75 shapes reached 99%, 33.4 min
+[budget] budget/lse/none_known round 1: 0/75 shapes done, budgets in use: [10, 30, 130, 220]..., 10.4 min
+[budget] budget/lse/none_known round 2: 0/75 shapes done, budgets in use: [10, 20, 30, 40]..., 18.2 min
+[budget] budget/lse/none_known round 3: 7/75 shapes done, budgets in use: [10, 20, 40, 50], 24.2 min
+[budget] budget/lse/none_known round 4: 24/75 shapes done, budgets in use: [10, 20, 40], 28.8 min
+[budget] budget/lse/none_known round 5: 39/75 shapes done, budgets in use: [10, 20], 31.4 min
+[budget] budget/lse/none_known round 6: 51/75 shapes done, budgets in use: [10, 50], 33.5 min
+[budget] budget/lse/none_known round 7: 61/75 shapes done, budgets in use: [10, 30], 34.6 min
+[budget] budget/lse/none_known round 8: 67/75 shapes done, budgets in use: [10, 30], 35.5 min
+[budget] budget/lse/none_known round 9: 70/75 shapes done, budgets in use: [10, 30], 36.0 min
+[budget] budget/lse/none_known round 10: 72/75 shapes done, budgets in use: [10, 30], 36.1 min
+[budget] budget/lse/none_known round 11: 72/75 shapes done, budgets in use: [10, 30], 36.2 min
+[budget] budget/lse/none_known round 12: 72/75 shapes done, budgets in use: [10, 30], 36.2 min
+[budget] budget/lse/none_known round 13: 72/75 shapes done, budgets in use: [10, 30], 36.3 min
+[budget] budget/lse/none_known round 14: 73/75 shapes done, budgets in use: [10, 30], 36.4 min
+[budget] budget/lse/none_known round 15: 73/75 shapes done, budgets in use: [10, 30], 36.4 min
+[budget] budget/lse/none_known round 16: 74/75 shapes done, budgets in use: [10, 30], 36.4 min
+[budget] budget/lse/none_known round 17: 74/75 shapes done, budgets in use: [10, 30], 36.4 min
+[budget] budget/lse/none_known round 18: 74/75 shapes done, budgets in use: [10, 30], 36.5 min
+[budget] budget/lse/none_known round 19: 74/75 shapes done, budgets in use: [10, 30], 36.5 min
+[budget] budget/lse/none_known round 20: 74/75 shapes done, budgets in use: [10, 30], 36.5 min
+[budget] budget/lse/none_known round 21: 74/75 shapes done, budgets in use: [10, 30], 36.5 min
+[budget] budget/lse/none_known round 22: 74/75 shapes done, budgets in use: [10, 30], 36.5 min
+[budget] budget/lse/none_known round 23: 74/75 shapes done, budgets in use: [10, 30], 36.5 min
+[budget] budget/lse/none_known round 24: 74/75 shapes done, budgets in use: [10, 30], 36.5 min
+[budget] budget/lse/none_known round 25: 74/75 shapes done, budgets in use: [10, 30], 36.5 min
+[budget] budget/lse/none_known round 26: 74/75 shapes done, budgets in use: [10, 30], 36.5 min
+[budget] budget/lse/none_known round 27: 74/75 shapes done, budgets in use: [10, 30], 36.5 min
+[budget] budget/lse/none_known round 28: 74/75 shapes done, budgets in use: [10, 30], 36.5 min
+[budget] budget/lse/none_known round 29: 74/75 shapes done, budgets in use: [10, 30], 36.5 min
+[budget] budget/lse/none_known round 30: 74/75 shapes done, budgets in use: [10, 30], 36.5 min
+[budget] budget/lse/none_known round 31: 74/75 shapes done, budgets in use: [10, 30], 36.6 min
+[budget] budget/lse/none_known round 32: 74/75 shapes done, budgets in use: [10, 30], 36.6 min
+[budget] budget/lse/none_known round 33: 74/75 shapes done, budgets in use: [10, 30], 36.6 min
+[budget] budget/lse/none_known round 34: 74/75 shapes done, budgets in use: [10, 30], 36.6 min
+[budget] budget/lse/none_known round 35: 74/75 shapes done, budgets in use: [10, 30], 36.6 min
+[budget] budget/lse/none_known round 36: 74/75 shapes done, budgets in use: [10, 30], 36.6 min
+[budget] budget/lse/none_known round 37: 74/75 shapes done, budgets in use: [10, 30], 36.6 min
+[budget] budget/lse/none_known round 38: 74/75 shapes done, budgets in use: [10, 30], 36.6 min
+[budget] budget/lse/none_known round 39: 74/75 shapes done, budgets in use: [10, 30], 36.6 min
+[budget] budget/lse/none_known round 40: 74/75 shapes done, budgets in use: [10, 30], 36.6 min
+[budget] budget/lse/none_known FINISHED: 74/75 shapes reached 99%, 36.6 min
+[budget] budget/ucb/none_known round 1: 0/75 shapes done, budgets in use: [10, 20, 40, 110]..., 10.3 min
+[budget] budget/ucb/none_known round 2: 0/75 shapes done, budgets in use: [10, 20, 30, 40]..., 16.7 min
+[budget] budget/ucb/none_known round 3: 6/75 shapes done, budgets in use: [10, 20, 30, 40]..., 24.1 min
+[budget] budget/ucb/none_known round 4: 14/75 shapes done, budgets in use: [10, 20, 30, 40]..., 30.3 min
+[budget] budget/ucb/none_known round 5: 32/75 shapes done, budgets in use: [10, 20, 30, 60]..., 34.5 min
+[budget] budget/ucb/none_known round 6: 47/75 shapes done, budgets in use: [10, 20, 30, 50]..., 37.0 min
+[budget] budget/ucb/none_known round 7: 56/75 shapes done, budgets in use: [10, 20, 30, 40]..., 38.1 min
+[budget] budget/ucb/none_known round 8: 63/75 shapes done, budgets in use: [10, 20, 30, 40]..., 38.5 min
+[budget] budget/ucb/none_known round 9: 69/75 shapes done, budgets in use: [10, 20, 30, 40]..., 38.8 min
+[budget] budget/ucb/none_known round 10: 69/75 shapes done, budgets in use: [10, 20, 30, 40]..., 38.9 min
+[budget] budget/ucb/none_known round 11: 71/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.0 min
+[budget] budget/ucb/none_known round 12: 72/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.1 min
+[budget] budget/ucb/none_known round 13: 73/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.1 min
+[budget] budget/ucb/none_known round 14: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.2 min
+[budget] budget/ucb/none_known round 15: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.2 min
+[budget] budget/ucb/none_known round 16: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.2 min
+[budget] budget/ucb/none_known round 17: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.2 min
+[budget] budget/ucb/none_known round 18: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.2 min
+[budget] budget/ucb/none_known round 19: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.2 min
+[budget] budget/ucb/none_known round 20: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.2 min
+[budget] budget/ucb/none_known round 21: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.2 min
+[budget] budget/ucb/none_known round 22: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.2 min
+[budget] budget/ucb/none_known round 23: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.2 min
+[budget] budget/ucb/none_known round 24: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.2 min
+[budget] budget/ucb/none_known round 25: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.2 min
+[budget] budget/ucb/none_known round 26: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.3 min
+[budget] budget/ucb/none_known round 27: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.3 min
+[budget] budget/ucb/none_known round 28: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.3 min
+[budget] budget/ucb/none_known round 29: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.3 min
+[budget] budget/ucb/none_known round 30: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.3 min
+[budget] budget/ucb/none_known round 31: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.3 min
+[budget] budget/ucb/none_known round 32: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.3 min
+[budget] budget/ucb/none_known round 33: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.3 min
+[budget] budget/ucb/none_known round 34: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.3 min
+[budget] budget/ucb/none_known round 35: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.3 min
+[budget] budget/ucb/none_known round 36: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.3 min
+[budget] budget/ucb/none_known round 37: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.3 min
+[budget] budget/ucb/none_known round 38: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.4 min
+[budget] budget/ucb/none_known round 39: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.4 min
+[budget] budget/ucb/none_known round 40: 74/75 shapes done, budgets in use: [10, 20, 30, 40]..., 39.4 min
+[budget] budget/ucb/none_known FINISHED: 74/75 shapes reached 99%, 39.4 min
+[budget] budget/eid/none_known round 1: 0/75 shapes done, budgets in use: [90, 120, 130, 150]..., 7.6 min
+[budget] budget/eid/none_known round 2: 1/75 shapes done, budgets in use: [10, 20, 40, 60]..., 14.1 min
+[budget] budget/eid/none_known round 3: 10/75 shapes done, budgets in use: [10, 30, 40, 60]..., 20.6 min
+[budget] budget/eid/none_known round 4: 33/75 shapes done, budgets in use: [10, 20, 30, 50]..., 24.9 min
+[budget] budget/eid/none_known round 5: 47/75 shapes done, budgets in use: [10, 20, 30, 40]..., 27.2 min
+[budget] budget/eid/none_known round 6: 59/75 shapes done, budgets in use: [10, 20, 30, 40]..., 28.5 min
+[budget] budget/eid/none_known round 7: 69/75 shapes done, budgets in use: [10, 20, 30, 40]..., 29.4 min
+[budget] budget/eid/none_known round 8: 72/75 shapes done, budgets in use: [10, 20, 30, 40]..., 29.6 min
+[budget] budget/eid/none_known round 9: 75/75 shapes done, budgets in use: [10, 20, 30, 40]..., 29.7 min
+[budget] budget/eid/none_known FINISHED: 75/75 shapes reached 99%, 29.7 min
+[budget] done in 6.84 h -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_budget_matched_fullexec_20261011_sun
+[job] Mon Oct 12 04:47:18 CEST 2026 run finished with exit code 0
+[job] Mon Oct 12 04:47:18 CEST 2026 plots/tables
+[plot_mission_eval] full_execution run: threshold plots use driven distance (length units), cap=133.6
+[plot_mission_eval] wrote threshold box plots to /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_budget_matched_fullexec_20261011_sun/plots/executions_to_threshold
+[continuous] half_known/eid/cfm: 25 missions, 2940 alternatives
+[continuous] half_known/eid/linear: 25 missions, 4260 alternatives
+[continuous] half_known/eid/random_walk: 25 missions, 3720 alternatives
+[continuous] half_known/lse/linear: 25 missions, 9900 alternatives
+[continuous] half_known/lse/cfm: 25 missions, 10440 alternatives
+[continuous] half_known/ucb/cfm: 25 missions, 5280 alternatives
+[continuous] half_known/ucb/linear: 25 missions, 9450 alternatives
+[continuous] half_known/lse/random_walk: 25 missions, 7860 alternatives
+[continuous] none_known/eid/linear: 25 missions, 4530 alternatives
+[continuous] none_known/eid/cfm: 25 missions, 3060 alternatives
+[continuous] half_known/ucb/random_walk: 25 missions, 5760 alternatives
+[continuous] none_known/lse/cfm: 25 missions, 3510 alternatives
+[continuous] none_known/eid/random_walk: 25 missions, 3930 alternatives
+[continuous] none_known/lse/linear: 25 missions, 5940 alternatives
+[continuous] none_known/ucb/cfm: 25 missions, 3540 alternatives
+[continuous] none_known/lse/random_walk: 25 missions, 4320 alternatives
+[continuous] none_known/ucb/linear: 25 missions, 6840 alternatives
+[continuous] ten_samples/eid/cfm: 25 missions, 3120 alternatives
+[continuous] ten_samples/eid/linear: 25 missions, 4620 alternatives
+[continuous] none_known/ucb/random_walk: 25 missions, 4380 alternatives
+[continuous] ten_samples/lse/cfm: 25 missions, 3690 alternatives
+[continuous] ten_samples/eid/random_walk: 25 missions, 4290 alternatives
+[continuous] ten_samples/lse/linear: 25 missions, 6540 alternatives
+[continuous] ten_samples/ucb/cfm: 25 missions, 3480 alternatives
+[continuous] ten_samples/ucb/linear: 25 missions, 6960 alternatives
+[continuous] ten_samples/lse/random_walk: 25 missions, 4860 alternatives
+[continuous] ten_samples/ucb/random_walk: 25 missions, 4500 alternatives
+[continuous] driven path vs. stored E_truth/J_truth: worst relative deviation 8.9e-06; re-rendered selected candidate vs. stored segment: worst 1.0e+00; driven path vs. stored swept_mass: worst absolute deviation 4.7e-04; 141720 alternatives scored

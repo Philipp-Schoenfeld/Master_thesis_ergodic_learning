@@ -1,0 +1,111 @@
+  Resumed from epoch 329 (loss=0.62142)
+Training:  41%|████      | 70/171 [15:52:36<22:53:20, 815.84s/ep, loss=0.61666, lr=3.18e-05]/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_ergodic.py:535: UserWarning: Tight layout not applied. The left and right margins cannot be made large enough to accommodate all Axes decorations.
+  [ep 350] checkpoint saved (loss=0.62009)
+  alter Stand entfernt: cond_spectral_crossattn_ergodic_dfl_flow_matching_ergodic_date_10_14_12h41min_S256_nxi25_D384_C75_flip0.0_ep0350.pt
+  [ep 400] checkpoint saved (loss=0.61501)
+  plt.tight_layout()
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/viz_ergodic_holdout_ergodic_S256_nxi25_D384_C75_flip0.0_ep0400.png
+Training:  60%|██████    | 103/171 [23:56:44<15:48:31, 836.93s/ep, loss=0.61399, lr=1.90e-05]
+
+  [!] Training interrupted at epoch 433. Saving emergency state...
+  alter Stand entfernt: cond_spectral_crossattn_ergodic_dfl_flow_matching_ergodic_date_10_14_12h41min_S256_nxi25_D384_C75_flip0.0_ep0400.pt
+  [!] Emergency checkpoint -> checkpoints/cond_spectral_crossattn_ergodic_dfl_flow_matching_ergodic_date_10_14_12h41min_S256_nxi25_D384_C75_flip0.0_ep0433.pt
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_ergodic.py", line 372, in train
+    loss = loss_fn(
+        model, batch_aug, spec_cond,
+        k_idx_cond_batch[:actual_bs], p_drop=args.p_drop,
+    )
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_cond_spectral_crossattn.py", line 564, in compute_spectral_cfm_loss_dfl
+    dfl_loss, dfl_info = _alm.decision_focused_loss(
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        lambda0_f32, xi0, start, phi_k_target, k_idx_f32, basis_f32, dfl_nxi,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        rho0=dfl_rho0, rho_growth=dfl_rho_growth, w_objective=dfl_w_objective,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/alm_solver_torch.py", line 274, in decision_focused_loss
+    center = torch.as_tensor(obstacle_center, dtype=xi0.dtype, device=device)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_ergodic.py", line 337, in _sigterm_handler
+    def _sigterm_handler(signum, frame): raise TerminateInterrupt()
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+train.<locals>.TerminateInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_ergodic.py", line 798, in <module>
+    run(args)
+    ~~~^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_ergodic.py", line 637, in run
+    train(model, x1, loss_fn, args,
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+          holdout_shapes=holdout_shapes, holdout_spec=holdout_spec, holdout_densities=holdout_densities)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_ergodic.py", line 423, in train
+    _save_viz(model, holdout_shapes, holdout_spec, holdout_densities,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              f"Emergency Holdout - Epoch {ep+1}", ep + 1,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              args, x1_clean.device, tag="emergency")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_ergodic.py", line 303, in _save_viz
+    visualise_set(model, holdout_shapes, holdout_spec, holdout_densities, title, viz_path, args, device, max_cols=5)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_ergodic.py", line 535, in visualise_set
+    plt.tight_layout()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/pyplot.py", line 2992, in tight_layout
+    gcf().tight_layout(pad=pad, h_pad=h_pad, w_pad=w_pad, rect=rect)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/figure.py", line 3665, in tight_layout
+    engine.execute(self)
+    ~~~~~~~~~~~~~~^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/layout_engine.py", line 188, in execute
+    kwargs = get_tight_layout_figure(
+        fig, fig.axes, get_subplotspec_list(fig.axes), renderer,
+        pad=info['pad'], h_pad=info['h_pad'], w_pad=info['w_pad'],
+        rect=info['rect'])
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/_tight_layout.py", line 266, in get_tight_layout_figure
+    kwargs = _auto_adjust_subplotpars(fig, renderer,
+                                      shape=(max_nrows, max_ncols),
+    ...<2 lines>...
+                                      ax_bbox_list=ax_bbox_list,
+                                      pad=pad, h_pad=h_pad, w_pad=w_pad)
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/_tight_layout.py", line 82, in _auto_adjust_subplotpars
+    bb += [martist._get_tightbbox_for_layout_only(ax, renderer)]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/artist.py", line 1485, in _get_tightbbox_for_layout_only
+    return obj.get_tightbbox(*args, **{**kwargs, "for_layout_only": True})
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/axes/_base.py", line 4783, in get_tightbbox
+    bbox = a.get_tightbbox(renderer)
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/text.py", line 1091, in get_tightbbox
+    return super().get_tightbbox(renderer)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/artist.py", line 393, in get_tightbbox
+    bbox = self.get_window_extent(renderer)
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/text.py", line 1076, in get_window_extent
+    bbox, _, _ = self._get_layout(self._renderer)
+                 ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/text.py", line 479, in _get_layout
+    w, h, d = _get_text_metrics_with_cache(
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        renderer, clean_line, self._fontproperties,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        ismath=ismath, dpi=self.get_figure(root=True).dpi)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/text.py", line 59, in _get_text_metrics_with_cache
+    return get_text_metrics(text, fontprop.copy(), ismath, dpi)
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/text.py", line 125, in _text_metrics
+    return local_renderer.get_text_width_height_descent(text, fontprop, ismath)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/backends/backend_agg.py", line 263, in get_text_width_height_descent
+    font.set_text(s, 0.0, flags=get_hinting_flag())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_ergodic.py", line 337, in _sigterm_handler
+    def _sigterm_handler(signum, frame): raise TerminateInterrupt()
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+train.<locals>.TerminateInterrupt

@@ -1,0 +1,54 @@
+Node: dgx-station  GPU: Tesla V100-DGXS-32GB  start: Sat Oct 24 17:47:08 CEST 2026
+  method   : teacher study lm_K16_cont_o2_w15: 30 chords -> LM (K=16, continuation (150.0, 50.0, 15.0), 300 its) on 128 waypoints -> B-spline nxi=25 + polish (100, 300) -> selection eps=0.05, boundary filter
+  output   : ergodic_dataset_lm_test.db  (42 trajectories in this part, done 0)
+  [20/42] flat_ped_54@s1                 bs25_pol100  H=0.376 smooth=0.154  5.21 s/traj, rest ~0.03 h, fallbacks 0
+  [40/42] flat_ped_54#unk0               bs25_pol100  H=0.333 smooth=0.172  5.01 s/traj, rest ~0.00 h, fallbacks 0
+  [42/42] flat_ped_54#unk0@s2            bs25_pol100  H=0.358 smooth=0.136  4.98 s/traj, rest ~0.00 h, fallbacks 0
+  done: 42 trajectories in 3.5 min
+[generate] 230 s for 42 trajectories
+  DB: ergodic_dataset_lm_test.db  (42 rows)
+  [PASS] schema        all extra columns present
+  [PASS] schema        nxi values: [25]
+  [PASS] schema        blob sizes ok (25x2 cps, 401x2 traj)
+  [PASS] schema        all control points / trajectories / errors finite
+  [PASS] schema        control points in [0.011, 0.980]
+  [PASS] complete      0 duplicate names, 0 unexpected names
+  [PASS] splits        splits as expected (extra starts of val -> val_start)
+           split counts: {'train': 36, 'val': 2, 'val_start': 4}
+  [PASS] density       every row carries its source density_params
+  [PASS] density       x0 equals the expected start (source x0 or seeded draw)
+  [PASS] leakage       0 densities appear in train AND a holdout split
+  [PASS] leakage       0 groups of differently named shapes share one density
+  [PASS] start pin     max |cp0 - x0| = 2.9e-08, max |traj[0] - x0| = 2.9e-08
+  [PASS] starts        min start distance within a density: p5 0.093, median 0.309
+  [WARN] starts        x0 4x4 histogram min/mean/max 0/3/7
+  [PASS] solver        converged 100.0%, iteration cap hit 42 (100.0%), iterations median 500 p95 600
+  [PASS] solver        ergodic error init -> final: median 0.1894 -> 1.76e-04 (ratio p50 0.001, p99 0.010)
+           erg base start 0: n=    7 median 1.30e-04  p95 2.83e-04
+           erg base start 1: n=    7 median 1.69e-04  p95 3.18e-04
+           erg base start 2: n=    7 median 1.46e-04  p95 3.20e-04
+           erg unk0 start 0: n=    7 median 3.10e-04  p95 5.22e-04
+           erg unk0 start 1: n=    7 median 1.38e-04  p95 3.26e-04
+           erg unk0 start 2: n=    7 median 2.42e-04  p95 4.44e-04
+  [PASS] solver        0 rows with error > 5x median (8.78e-04); worst: ['flat_ped_54#unk0', 'flat_ped_54#unk0@s2', 'greek_lower_6#unk0', 'rand_gmm_complex_64#unk0', 'flat_ped_54@s2']
+           recomputing 14 density grids ...
+  [PASS] recompute     stored vs recomputed ergodic error: rel. diff median 5.3e-15, max 3.8e-13
+           selected stages: {'bs25_pol300': 21, 'bs25_pol100': 20, 'bs25': 1}; Hellinger median 0.320, smooth median 0.130; 25-CP curve vs LM waypoints: mean distance median 2.5e-02, p99 3.9e-02
+  [PASS] selection     raw LM waypoints of the chosen candidate stored for every row
+  [PASS] selection     boundary-filter fallback in 0 rows (0.0%; no candidate fully inside [0.03, 0.97])
+           path length median 4.57 [p5 2.89, p95 5.39], bending median 232 p95 477, kappa_p95 median 18.4
+  [WARN] geometry      control points on the clip bound: 18.6%
+  [PASS] geometry      no degenerate (too short) trajectories: p1 path length 2.81
+  [PASS] start effect  different starts of one density: Chamfer median 0.0330, route median 0.3980  (different densities: Chamfer 0.0602, route 0.4358)
+  Precomputing 64x64 density grids for all shapes (this takes a moment)...
+  [PASS] runner        _load_shapes: 36 train / 2 val (DB: 36 / 2; val_start/val_flat excluded as intended)
+  [PASS] runner        loaded targets == stored control points (max diff 0.0e+00)
+  [PASS] runner        augmented batch -> CFM+ErgLoss (inpaint) loss 32.952, gradients finite
+           sensitivity same   : to stored trajectory Chamfer 0.0000, route 0.0000 (p90 0.0000); erg ratio 1.00
+           sensitivity dx0.01 : to stored trajectory Chamfer 0.0327, route 0.3187 (p90 0.4168); erg ratio 0.93
+           sensitivity dx0.03 : to stored trajectory Chamfer 0.0323, route 0.2323 (p90 0.4291); erg ratio 1.07
+  [PASS] sensitivity   re-running the pipeline on the stored start reproduces the trajectory (route 0.0000)
+  [WARN] sensitivity   x0 + 0.01 changes the route by 0.3187 vs 0.3980 between different starts of a density
+
+  0 FAIL, 3 WARN, 25 PASS  -> fit for training
+validation exit code 0  end: Sat Oct 24 17:53:47 CEST 2026

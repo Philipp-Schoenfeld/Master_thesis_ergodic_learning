@@ -1,0 +1,200 @@
+_wandb:
+    value:
+        cli_version: 0.28.1
+        e:
+            cbxwqyftoqcnb6i1qe3t6111q22daoa9:
+                args:
+                    - --resume
+                    - checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_08_10_23h38min_nxi25_D384_N256_C75_flip0.0_ep0158.pt
+                    - --D
+                    - "384"
+                    - --n_particles
+                    - "256"
+                    - --copies_per_char
+                    - "75"
+                    - --p_flip
+                    - "0.0"
+                    - --epochs
+                    - "500"
+                    - --mini_batch
+                    - "256"
+                    - --save_every
+                    - "20"
+                    - --viz_every
+                    - "20"
+                    - --use_wandb
+                codePath: thesis_architecture/flow_matching_runner_particles.py
+                codePathLocal: flow_matching_runner_particles.py
+                cpu_count: 16
+                cpu_count_logical: 16
+                cudaVersion: "13.0"
+                disk:
+                    /:
+                        total: "502392942592"
+                        used: "13439807488"
+                executable: /home/stud_schonfeld/miniconda3/envs/thesis/bin/python
+                git:
+                    remote: git@github.com:Philipp-Schoenfeld/Master_thesis_ergodic_learning.git
+                gpu: NVIDIA GeForce RTX 2080 Ti
+                gpu_count: 1
+                gpu_nvidia:
+                    - architecture: Turing
+                      cudaCores: 4352
+                      memoryTotal: "11811160064"
+                      name: NVIDIA GeForce RTX 2080 Ti
+                      uuid: GPU-d6fc0d25-77ab-4d34-84a2-5da89ecf9b01
+                host: cn02
+                memory:
+                    total: "67323461632"
+                os: Linux-6.8.0-124-generic-x86_64-with-glibc2.39
+                program: /home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_particles.py
+                python: CPython 3.13.14
+                root: /home/stud_schonfeld/Master_thesis/thesis_architecture
+                slurm:
+                    cluster_name: iascluster
+                    conf: /var/spool/slurmd/conf-cache/slurm.conf
+                    cpus_on_node: "4"
+                    cpus_per_task: "4"
+                    distribution: block
+                    gpus_on_node: "1"
+                    gtids: "0"
+                    job_account: ias-student
+                    job_cpus_per_node: "4"
+                    job_dependency: afterany:129154
+                    job_end_time: "1786570835"
+                    job_exclusive: "NO"
+                    job_gid: "2191"
+                    job_gpus: "0"
+                    job_group: stud_schonfeld
+                    job_id: "129796"
+                    job_name: flow_particles
+                    job_nodelist: cn02
+                    job_num_nodes: "1"
+                    job_oversubscribe: "NO"
+                    job_partition: stud
+                    job_qos: normal
+                    job_sluid: sA1XKZS13EWQ00
+                    job_start_time: "1786484435"
+                    job_uid: "2191"
+                    job_user: stud_schonfeld
+                    jobid: "129796"
+                    launch_node_ipaddr: 127.0.0.1
+                    localid: "0"
+                    mem_per_node: "32768"
+                    nnodes: "1"
+                    nodeid: "0"
+                    nodelist: cn02
+                    nprocs: "1"
+                    ntasks: "1"
+                    oom_kill_step: "0"
+                    prio_process: "0"
+                    procid: "0"
+                    srun_comm_host: 127.0.0.1
+                    srun_comm_port: "45477"
+                    step_gpus: "0"
+                    step_id: "0"
+                    step_launcher_port: "45477"
+                    step_nodelist: cn02
+                    step_num_nodes: "1"
+                    step_num_tasks: "1"
+                    step_tasks_per_node: "1"
+                    stepid: "0"
+                    submit_dir: /home/stud_schonfeld
+                    submit_host: mn
+                    task_pid: "210601"
+                    tasks_per_node: "1"
+                    topology_addr: cn02
+                    topology_addr_pattern: node
+                    tres_per_task: cpu=4
+                    umask: "0002"
+                startedAt: "2026-08-11T21:42:36.802976Z"
+                writerId: cbxwqyftoqcnb6i1qe3t6111q22daoa9
+        m: []
+        python_version: 3.13.14
+        t:
+            "1":
+                - 1
+                - 12
+            "2":
+                - 1
+                - 12
+            "3":
+                - 5
+                - 13
+                - 14
+                - 16
+                - 62
+            "4": 3.13.14
+            "5": 0.28.1
+            "12": 0.28.1
+            "13": linux-x86_64
+D:
+    value: 384
+bspline_deg:
+    value: 5
+bspline_pts:
+    value: 512
+cfg_weight:
+    value: 2
+copies_per_char:
+    value: 75
+epochs:
+    value: 500
+erg_K:
+    value: 8
+erg_pts:
+    value: 128
+erg_t_power:
+    value: 2
+lambda_erg:
+    value: 0
+load_model:
+    value: null
+lr:
+    value: 0.0001
+mini_batch:
+    value: 256
+n_gen:
+    value: 5
+n_particles:
+    value: 256
+nd:
+    value: 2
+noise_std:
+    value: 0.015
+nxi:
+    value: 25
+p_drop:
+    value: 0.1
+p_flip:
+    value: 0
+resume:
+    value: checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_08_10_23h38min_nxi25_D384_N256_C75_flip0.0_ep0158.pt
+rot_range:
+    value: 20
+run_name:
+    value: null
+run_str:
+    value: flow_matching_particle_ergodic_date_08_11_23h41min_nxi25_D384_N256_C75_flip0.0
+sample_mode:
+    value: uniform
+save_every:
+    value: 20
+save_model:
+    value: /home/stud_schonfeld/Master_thesis/thesis_architecture/checkpoints/cond_particles_crossattn.pt
+scale_range:
+    value:
+        - 0.75
+        - 1.25
+steps:
+    value: 100
+timestamp:
+    value: date_08_11_23h41min
+trans_range:
+    value: 0.08
+use_wandb:
+    value: true
+viz_every:
+    value: 20
+wandb_project:
+    value: flow-matching

@@ -461,7 +461,11 @@ def main():
                    help='Shapes of the mission timing (and the density used by the component tests: first one).')
     p.add_argument('--net_methods', type=str, default='unet630,dit630,old500,unet0,unet1890,lm1300,selfsup',
                    help='Networks of the planner part; a network whose checkpoint is missing is skipped.')
-    p.add_argument('--methods', type=str, default=','.join(rec.METHODS),
+    # default: the method set before 2026-12-01 (the greedy baselines and the budget variants of
+    # run_exploration_comparison.py are opt-in; budget variants are not supported here)
+    p.add_argument('--methods', type=str,
+                   default=','.join(m for m in rec.METHODS
+                                    if m not in ('cgreedy', 'igreedy', 'smc') and m not in rec.BUDGET_VARIANTS),
                    help='Methods of the mission part.')
     p.add_argument('--kernels', type=str, default='rbf,ak')
     p.add_argument('--belief_kernels', type=str, default='rbf,ak,np',

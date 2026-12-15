@@ -10,7 +10,12 @@ so it drops into `run_svgd_convergence.build_planner_curves` and
 `run_mission_eval.MissionSet.network_candidates` wherever a CFM planner is
 expected -- no separate code path.
 
-`start_cond` is always False: the checkpoint has no start conditioning, and
+`start_cond` is read from the checkpoint (opt-in since 2026-12-10, `--start_cond` of the
+self-supervised runner; absent = False). A start-conditioned generator receives the agent
+position and returns candidates whose control point 0 IS that position. Without it (every
+checkpoint before 2026-12-10), the following holds unchanged:
+
+`start_cond` False: the checkpoint has no start conditioning, and
 `.plan` ignores `start` exactly like `CfmPlanner.plan` already does for a
 non-start-conditioned CFM checkpoint ("the value is ignored instead of
 raising"). That is correct here too -- the actual start-point binding happens
@@ -71,12 +76,12 @@ class SelfsupPlanner:
         self.nxi = ck.get('nxi', 25)
         nd = ck.get('nd', 2)
         D = ck.get('D', 384)
-        self.start_cond = False
+        self.start_cond = bool(ck.get('start_cond', False))
         self.cfg_weight = 1.0          # unused, kept for interface parity with CfmPlanner
         self.n_particles = ck.get('n_particles', 256)
 
         self.model = SelfSupervisedParticleGenerator(
-            nxi=self.nxi, nd=nd, D=D).to(self.device)
+            nxi=self.nxi, nd=nd, D=D, start_cond=self.start_cond).to(self.device)
         self.model.load_state_dict(ck['model_state_dict'])
         self.model.eval()
 
@@ -89,15 +94,18 @@ class SelfsupPlanner:
 
     def plan(self, particles, n_candidates=1, start=None, obstacle=None, polish_steps=250,
              **_ignored):
-        """`start` and any other CFM-only kwargs (length, ...) are accepted and ignored -- see
-        module docstring. `obstacle` (opt-in): the generator is a single forward pass, so there
+        """`start` is used by a start-conditioned checkpoint and ignored otherwise; any other
+        CFM-only kwargs (length, ...) are accepted and ignored -- see module docstring. `obstacle` (opt-in): the generator is a single forward pass, so there
         is no flow to guide; its candidates get the same polish step the CFM generator applies
         after its guided integration (`obstacles.polish_out_of_obstacle`, descent on the
         obstacle penalty of the rendered curve)."""
         t0 = time.perf_counter()
         with torch.no_grad():
+            st = None
+            if self.start_cond and start is not None:
+                st = torch.as_tensor(start, dtype=torch.float32, device=self.device).reshape(-1)[:2]
             cps = self.model.generate(particles.to(self.device),
-                                      num_samples=n_candidates, device=str(self.device))
+                                      num_samples=n_candidates, device=str(self.device), start=st)
             if obstacle is not None and polish_steps > 0:
                 from obstacles import polish_out_of_obstacle
                 cps = polish_out_of_obstacle(cps.float(), obstacle, self.B, max_iters=polish_steps)

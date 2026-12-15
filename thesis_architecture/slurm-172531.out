@@ -1,0 +1,68 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+Setze DFL-Training fort von: checkpoints/cond_spectral_crossattn_ergodic_dfl_flow_matching_ergodic_date_10_14_12h41min_S256_nxi25_D384_C75_flip0.0_ep0433.pt
+
+======================================================================
+  Spectral Cross-Attention Flow Matching
+  device=cuda  nxi=25  D=384  S=256
+  epochs=500  predict_lambda=True  n_lambda=127
+  CFG: p_drop=0.1  cfg_weight=2.0
+  DFL (decision-focused lambda0): weight=0.1  n_outer=5  inner_steps=8  obstacle_radius=0.0
+======================================================================
+  Loaded 750 train shapes and 25 val shapes from DB
+  Training: 750 shapes, 56250 samples
+  Spectral dim: S=256
+  Held out: 25 shapes
+  Model params: 87,598,977
+
+WARNING:2026-10-16 14:49:30,062:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /home/stud_schonfeld/.netrc.
+wandb: Currently logged in as: philipp-k-schoenfeld (philipp-k-schoenfeld-tu-darmstadt) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run msjaiuan
+wandb: Tracking run with wandb version 0.28.1
+wandb: Run data is saved locally in /home/stud_schonfeld/Master_thesis/thesis_architecture/wandb/run-20261016_144942-msjaiuan
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Resuming run ergodic_dfl_v1
+wandb: ⭐️ View project at https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching
+wandb: 🚀 View run at https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching/runs/msjaiuan
+  Resumed from epoch 433 (loss=0.61490)
+Training:   0%|          | 0/67 [00:00<?, ?ep/s]Training:   1%|▏         | 1/67 [04:10<4:35:56, 250.86s/ep]Training:   3%|▎         | 2/67 [08:18<4:29:37, 248.88s/ep]Training:   4%|▍         | 3/67 [12:23<4:23:53, 247.40s/ep]Training:   6%|▌         | 4/67 [16:29<4:18:53, 246.57s/ep]Training:   7%|▋         | 5/67 [20:35<4:14:45, 246.54s/ep]Training:   9%|▉         | 6/67 [24:42<4:10:51, 246.74s/ep]Training:  10%|█         | 7/67 [28:48<4:06:13, 246.23s/ep]Training:  10%|█         | 7/67 [32:55<4:06:13, 246.23s/ep, loss=0.61411, lr=1.69e-05]Training:  12%|█▏        | 8/67 [32:55<4:02:34, 246.69s/ep, loss=0.61411, lr=1.69e-05]Training:  13%|█▎        | 9/67 [37:01<3:58:04, 246.28s/ep, loss=0.61411, lr=1.69e-05]Training:  15%|█▍        | 10/67 [41:04<3:53:04, 245.34s/ep, loss=0.61411, lr=1.69e-05]Training:  16%|█▋        | 11/67 [45:08<3:48:37, 244.95s/ep, loss=0.61411, lr=1.69e-05]Training:  18%|█▊        | 12/67 [49:15<3:45:06, 245.57s/ep, loss=0.61411, lr=1.69e-05]Training:  19%|█▉        | 13/67 [53:19<3:40:37, 245.15s/ep, loss=0.61411, lr=1.69e-05]Training:  21%|██        | 14/67 [57:24<3:36:36, 245.21s/ep, loss=0.61411, lr=1.69e-05]Training:  22%|██▏       | 15/67 [1:01:32<3:33:12, 246.00s/ep, loss=0.61411, lr=1.69e-05]Training:  24%|██▍       | 16/67 [1:05:39<3:29:16, 246.21s/ep, loss=0.61411, lr=1.69e-05]  [ep 450] checkpoint saved (loss=0.61294)
+Training:  25%|██▌       | 17/67 [1:09:55<3:27:37, 249.15s/ep, loss=0.61411, lr=1.69e-05]Training:  25%|██▌       | 17/67 [1:13:59<3:27:37, 249.15s/ep, loss=0.61533, lr=1.48e-05]Training:  27%|██▋       | 18/67 [1:13:59<3:22:19, 247.74s/ep, loss=0.61533, lr=1.48e-05]Training:  28%|██▊       | 19/67 [1:18:06<3:17:53, 247.37s/ep, loss=0.61533, lr=1.48e-05]Training:  30%|██▉       | 20/67 [1:22:12<3:13:25, 246.93s/ep, loss=0.61533, lr=1.48e-05]Training:  31%|███▏      | 21/67 [1:26:19<3:09:16, 246.87s/ep, loss=0.61533, lr=1.48e-05]Training:  33%|███▎      | 22/67 [1:30:26<3:05:10, 246.90s/ep, loss=0.61533, lr=1.48e-05]Training:  34%|███▍      | 23/67 [1:34:33<3:01:13, 247.13s/ep, loss=0.61533, lr=1.48e-05]Training:  36%|███▌      | 24/67 [1:38:41<2:57:12, 247.26s/ep, loss=0.61533, lr=1.48e-05]Training:  37%|███▋      | 25/67 [1:42:49<2:53:15, 247.51s/ep, loss=0.61533, lr=1.48e-05]Training:  39%|███▉      | 26/67 [1:46:55<2:48:52, 247.12s/ep, loss=0.61533, lr=1.48e-05]Training:  40%|████      | 27/67 [1:51:02<2:44:46, 247.15s/ep, loss=0.61533, lr=1.48e-05]Training:  40%|████      | 27/67 [1:55:10<2:44:46, 247.15s/ep, loss=0.61498, lr=1.31e-05]Training:  42%|████▏     | 28/67 [1:55:10<2:40:48, 247.41s/ep, loss=0.61498, lr=1.31e-05]Training:  43%|████▎     | 29/67 [1:59:18<2:36:47, 247.57s/ep, loss=0.61498, lr=1.31e-05]Training:  45%|████▍     | 30/67 [2:03:26<2:32:44, 247.69s/ep, loss=0.61498, lr=1.31e-05]Training:  46%|████▋     | 31/67 [2:07:34<2:28:36, 247.67s/ep, loss=0.61498, lr=1.31e-05]Training:  48%|████▊     | 32/67 [2:11:40<2:24:17, 247.35s/ep, loss=0.61498, lr=1.31e-05]Training:  49%|████▉     | 33/67 [2:15:48<2:20:15, 247.51s/ep, loss=0.61498, lr=1.31e-05]Training:  51%|█████     | 34/67 [2:19:53<2:15:42, 246.73s/ep, loss=0.61498, lr=1.31e-05]Training:  52%|█████▏    | 35/67 [2:24:01<2:11:44, 247.01s/ep, loss=0.61498, lr=1.31e-05]Training:  54%|█████▎    | 36/67 [2:28:09<2:07:46, 247.30s/ep, loss=0.61498, lr=1.31e-05]Training:  55%|█████▌    | 37/67 [2:32:17<2:03:41, 247.39s/ep, loss=0.61498, lr=1.31e-05]Training:  55%|█████▌    | 37/67 [2:36:25<2:03:41, 247.39s/ep, loss=0.61352, lr=1.18e-05]Training:  57%|█████▋    | 38/67 [2:36:25<1:59:40, 247.61s/ep, loss=0.61352, lr=1.18e-05]Training:  58%|█████▊    | 39/67 [2:40:31<1:55:25, 247.34s/ep, loss=0.61352, lr=1.18e-05]Training:  60%|█████▉    | 40/67 [2:44:38<1:51:13, 247.15s/ep, loss=0.61352, lr=1.18e-05]Training:  61%|██████    | 41/67 [2:48:42<1:46:38, 246.09s/ep, loss=0.61352, lr=1.18e-05]Training:  63%|██████▎   | 42/67 [2:52:47<1:42:28, 245.94s/ep, loss=0.61352, lr=1.18e-05]Training:  64%|██████▍   | 43/67 [2:56:53<1:38:21, 245.91s/ep, loss=0.61352, lr=1.18e-05]Training:  66%|██████▌   | 44/67 [3:00:56<1:33:52, 244.89s/ep, loss=0.61352, lr=1.18e-05]Training:  67%|██████▋   | 45/67 [3:05:02<1:29:58, 245.40s/ep, loss=0.61352, lr=1.18e-05]Training:  69%|██████▊   | 46/67 [3:09:07<1:25:52, 245.35s/ep, loss=0.61352, lr=1.18e-05]Training:  70%|███████   | 47/67 [3:13:09<1:21:22, 244.13s/ep, loss=0.61352, lr=1.18e-05]Training:  70%|███████   | 47/67 [3:17:11<1:21:22, 244.13s/ep, loss=0.61498, lr=1.08e-05]Training:  72%|███████▏  | 48/67 [3:17:11<1:17:08, 243.62s/ep, loss=0.61498, lr=1.08e-05]Training:  73%|███████▎  | 49/67 [3:21:14<1:13:03, 243.51s/ep, loss=0.61498, lr=1.08e-05]Training:  75%|███████▍  | 50/67 [3:25:21<1:09:17, 244.54s/ep, loss=0.61498, lr=1.08e-05]Training:  76%|███████▌  | 51/67 [3:29:27<1:05:19, 244.96s/ep, loss=0.61498, lr=1.08e-05]Training:  78%|███████▊  | 52/67 [3:33:34<1:01:21, 245.41s/ep, loss=0.61498, lr=1.08e-05]Training:  79%|███████▉  | 53/67 [3:37:38<57:10, 245.01s/ep, loss=0.61498, lr=1.08e-05]  Training:  81%|████████  | 54/67 [3:41:40<52:55, 244.23s/ep, loss=0.61498, lr=1.08e-05]Training:  82%|████████▏ | 55/67 [3:45:43<48:47, 243.92s/ep, loss=0.61498, lr=1.08e-05]Training:  84%|████████▎ | 56/67 [3:49:46<44:39, 243.60s/ep, loss=0.61498, lr=1.08e-05]Training:  85%|████████▌ | 57/67 [3:53:54<40:47, 244.72s/ep, loss=0.61498, lr=1.08e-05]Training:  85%|████████▌ | 57/67 [3:57:57<40:47, 244.72s/ep, loss=0.61348, lr=1.02e-05]Training:  87%|████████▋ | 58/67 [3:57:57<36:40, 244.47s/ep, loss=0.61348, lr=1.02e-05]Training:  88%|████████▊ | 59/67 [4:02:01<32:32, 244.10s/ep, loss=0.61348, lr=1.02e-05]Training:  90%|████████▉ | 60/67 [4:06:07<28:34, 244.87s/ep, loss=0.61348, lr=1.02e-05]Training:  91%|█████████ | 61/67 [4:10:15<24:33, 245.60s/ep, loss=0.61348, lr=1.02e-05]Training:  93%|█████████▎| 62/67 [4:14:22<20:30, 246.13s/ep, loss=0.61348, lr=1.02e-05]  [ep 496] non-finite grad_norm (nan) at batch 217 — skipping optimizer step
+Training:  94%|█████████▍| 63/67 [4:18:27<16:23, 245.85s/ep, loss=0.61348, lr=1.02e-05]Training:  96%|█████████▌| 64/67 [4:22:34<12:18, 246.04s/ep, loss=0.61348, lr=1.02e-05]Training:  97%|█████████▋| 65/67 [4:26:40<08:12, 246.26s/ep, loss=0.61348, lr=1.02e-05]Training:  99%|█████████▊| 66/67 [4:30:47<04:06, 246.19s/ep, loss=0.61348, lr=1.02e-05]Training:  99%|█████████▊| 66/67 [4:34:52<04:06, 246.19s/ep, loss=0.61328, lr=1.00e-05]  alter Stand entfernt: cond_spectral_crossattn_ergodic_dfl_flow_matching_ergodic_date_10_16_14h49min_S256_nxi25_D384_C75_flip0.0_ep0450.pt
+  [ep 500] checkpoint saved (loss=0.61328)
+/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_ergodic.py:535: UserWarning: Tight layout not applied. The left and right margins cannot be made large enough to accommodate all Axes decorations.
+  plt.tight_layout()
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/viz_ergodic_holdout_ergodic_S256_nxi25_D384_C75_flip0.0_ep0500.png
+Training: 100%|██████████| 67/67 [5:07:37<00:00, 835.40s/ep, loss=0.61328, lr=1.00e-05]Training: 100%|██████████| 67/67 [5:07:37<00:00, 275.48s/ep, loss=0.61328, lr=1.00e-05]
+  Training complete!
+wandb: updating run metadata
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: uploading summary, console lines 7-9
+wandb: 
+wandb: Run history:
+wandb:                     epoch ▁▁▁▁▂▂▂▂▂▂▃▃▃▃▃▄▄▄▄▄▄▅▅▅▅▅▆▆▆▆▆▆▇▇▇▇████
+wandb:            train/cfm_loss ▄▆▄▂▂▃▁▆▄▄▆▅▄▅▆▅▆▇▅█▃▅▄▄▆▅▇▅▆▂▃▁▅▇▄▃▄▇▇▇
+wandb: train/dfl_final_objective ▆▂▄▄▆▄▅▆▄▆▅▆▆▁█▅▄▆▅▃▂▆▄▃▅▃▄▅▁▄▄█▆▄▄▄▄▆▄▄
+wandb: train/dfl_final_violation ▅▃▅▅▃▃▅▄▂▆▅▆▅█▄▇▄▃▅▅▆▅▅▄▅▆▆▇▆▄▆▅▅▁▅▄▄▅▅▄
+wandb:            train/dfl_loss ▇▂▄▆▄▅▄▅▆▄▇█▆▆▁▆▄▇▆▅▅▂▃▆▄▅▃▄▅▅▄▄▂▃▆▄▆▄█▃
+wandb:  train/dfl_mean_violation ▄▃▄▄▆▆▃▅▃▅▅▂▆█▄▆▂▁▅▃▄▆▅▅▆▄▅▅▇▅▆▄▂▆▃▄▂▅▄▄
+wandb:                train/loss ▆▅▃▄▆█▆▁▂▇▄▃▆▂▂▁▃▅▃▆▅▁▆▂▄▂▆▅▄▃▅▆▁▂▇▄▃▁▂▂
+wandb:                  train/lr ██▇▇▇▆▆▆▆▅▅▅▅▅▄▄▄▄▃▃▂▂▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁
+wandb: 
+wandb: Run summary:
+wandb:                     epoch 500
+wandb:            train/cfm_loss 0.06105
+wandb: train/dfl_final_objective 5374.3374
+wandb: train/dfl_final_violation 0.05985
+wandb:            train/dfl_loss 5.41026
+wandb:  train/dfl_mean_violation 0.03592
+wandb:                train/loss 0.61328
+wandb:                  train/lr 1e-05
+wandb: 
+wandb: 🚀 View run ergodic_dfl_v1 at: https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching/runs/msjaiuan
+wandb: ⭐️ View project at: https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261016_144942-msjaiuan/logs
+  Checkpoint saved -> checkpoints/cond_spectral_crossattn_ergodic_dfl_flow_matching_ergodic_date_10_16_14h49min_S256_nxi25_D384_C75_flip0.0_final.pt
+  alter Stand entfernt: cond_spectral_crossattn_ergodic_dfl_flow_matching_ergodic_date_10_16_14h49min_S256_nxi25_D384_C75_flip0.0_ep0500.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_ergodic_date_10_16_14h49min_S256_nxi25_D384_C75_flip0.0_train.png
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_ergodic_date_10_16_14h49min_S256_nxi25_D384_C75_flip0.0_holdout.png

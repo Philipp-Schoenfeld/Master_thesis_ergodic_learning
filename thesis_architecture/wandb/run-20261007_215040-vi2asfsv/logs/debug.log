@@ -1,0 +1,25 @@
+2026-10-07 21:50:40,585 INFO    MainThread:161261 [wandb_setup.py:_flush():81] Current SDK version is 0.28.1
+2026-10-07 21:50:40,588 INFO    MainThread:161261 [wandb_setup.py:_flush():81] Configure stats pid to 161261
+2026-10-07 21:50:40,588 INFO    MainThread:161261 [wandb_setup.py:_flush():81] Loading settings from environment variables
+2026-10-07 21:50:40,590 INFO    MainThread:161261 [wandb_init.py:setup_run_log_directory():729] Logging user logs to /home/stud_schonfeld/Master_thesis/thesis_architecture/wandb/run-20261007_215040-vi2asfsv/logs/debug.log
+2026-10-07 21:50:40,591 INFO    MainThread:161261 [wandb_init.py:setup_run_log_directory():730] Logging internal logs to /home/stud_schonfeld/Master_thesis/thesis_architecture/wandb/run-20261007_215040-vi2asfsv/logs/debug-internal.log
+2026-10-07 21:50:40,592 INFO    MainThread:161261 [wandb_init.py:init():772] calling init triggers
+2026-10-07 21:50:40,593 INFO    MainThread:161261 [wandb_init.py:init():777] wandb.init called with sweep_config: {}
+config: {'nxi': 25, 'nd': 2, 'D': 384, 'n_particles': 256, 'sample_mode': 'uniform', 'epochs': 200, 'lr': 0.0001, 'mini_batch': 256, 'copies_per_char': 5, 'noise_std': 0.015, 'p_flip': 0.0, 'rot_range': 20.0, 'scale_range': [0.75, 1.25], 'trans_range': 0.08, 'p_drop': 0.1, 'cfg_weight': 2.0, 'lambda_erg': 1300.0, 'erg_K': 8, 'erg_pts': 128, 'erg_t_power': 2.0, 'erg_metric': 'sinkhorn', 'sinkhorn_blur': 0.05, 'sinkhorn_scaling': 0.5, 'sinkhorn_ratio': 1.0, 'n_gen': 5, 'steps': 100, 'bspline_pts': 512, 'bspline_deg': 5, 'save_model': '/home/stud_schonfeld/Master_thesis/thesis_architecture/checkpoints/cond_particles_crossattn.pt', 'load_model': None, 'resume': 'checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_10_06_21h31min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_FTSHORT15x200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0150.pt', 'finetune_from': None, 'save_every': 10, 'viz_every': 10, 'use_wandb': True, 'wandb_project': 'flow-matching', 'run_name': None, 'tag': 'FTSHORT15x200', 'keep_checkpoints': 1, 'db': 'ergodic_dataset_improved_final.db', 'timestamp': 'date_10_07_21h32min', 'run_str': 'flow_matching_particle_ergodic_date_10_07_21h32min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_FTSHORT15x200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2', 'n_flat': 1200, '_wandb': {}}
+2026-10-07 21:50:40,594 INFO    MainThread:161261 [wandb_init.py:init():820] starting backend
+2026-10-07 21:50:40,595 INFO    MainThread:161261 [wandb_init.py:init():835] sending inform_init request
+2026-10-07 21:50:40,839 INFO    MainThread:161261 [wandb_init.py:init():840] backend started and connected
+2026-10-07 21:50:40,945 INFO    MainThread:161261 [wandb_init.py:init():910] updated telemetry
+2026-10-07 21:50:40,997 INFO    MainThread:161261 [wandb_init.py:init():933] communicating run to backend with 90.0 second timeout
+2026-10-07 21:50:41,756 INFO    MainThread:161261 [wandb_init.py:init():973] run resumed
+2026-10-07 21:50:41,760 INFO    MainThread:161261 [wandb_init.py:init():978] starting run threads in backend
+2026-10-07 21:50:42,504 INFO    MainThread:161261 [wandb_run.py:_console_start():2621] atexit reg
+2026-10-07 21:50:42,505 INFO    MainThread:161261 [wandb_run.py:_redirect():2471] redirect: wrap_raw
+2026-10-07 21:50:42,506 INFO    MainThread:161261 [wandb_run.py:_redirect():2540] Wrapping output streams.
+2026-10-07 21:50:42,507 INFO    MainThread:161261 [wandb_run.py:_redirect():2563] Redirects installed.
+2026-10-07 21:50:42,530 INFO    MainThread:161261 [wandb_init.py:init():1016] run started, returning control to user process
+2026-10-08 10:39:55,355 INFO    MainThread:161261 [wandb_run.py:_finish():2383] finishing run philipp-k-schoenfeld-tu-darmstadt/flow-matching/vi2asfsv
+2026-10-08 10:39:55,359 INFO    MainThread:161261 [wandb_run.py:_atexit_cleanup():2588] got exitcode: 0
+2026-10-08 10:39:55,361 INFO    MainThread:161261 [wandb_run.py:_restore():2570] restore
+2026-10-08 10:39:55,361 INFO    MainThread:161261 [wandb_run.py:_restore():2576] restore done
+2026-10-08 10:39:56,751 INFO    MainThread:161261 [wandb_run.py:_footer_sync_info():3993] logging synced files

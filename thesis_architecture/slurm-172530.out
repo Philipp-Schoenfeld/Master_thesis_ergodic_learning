@@ -1,0 +1,12 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+Evaluating checkpoint: checkpoints/cond_spectral_crossattn_ergodic_dfl_flow_matching_ergodic_date_10_14_12h41min_S256_nxi25_D384_C75_flip0.0_ep0433.pt
+device=cuda
+Loaded checkpoint: checkpoints/cond_spectral_crossattn_ergodic_dfl_flow_matching_ergodic_date_10_14_12h41min_S256_nxi25_D384_C75_flip0.0_ep0433.pt
+  epoch=432  loss=0.614902084326717  dfl_weight=0.1
+  nxi=25 D=384 S=256 n_lambda=127 predict_lambda=True
+  25 holdout shapes
+WARNING:2026-10-16 14:16:35,004:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_ergodic.py:535: UserWarning: Tight layout not applied. The left and right margins cannot be made large enough to accommodate all Axes decorations.
+  plt.tight_layout()
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/viz_ergodic_holdout_ergodic_S256_nxi25_D384_C75_flip0.0_mid_run_eval_ep0433.png
+Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/viz_ergodic_holdout_ergodic_S256_nxi25_D384_C75_flip0.0_mid_run_eval_ep0433.png

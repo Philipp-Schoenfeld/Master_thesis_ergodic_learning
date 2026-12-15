@@ -1,0 +1,45 @@
+Node: gn05  GPU: NVIDIA GeForce RTX 3090  start: Tue Oct 27 11:33:28 CET 2026
+=== 0: s/step U-Net vs DiT ===
+unet   87.5M  ergloss=off  0.479 s/step  -> 319 s/epoch (666 steps)  peak 4.9 GiB
+unet   87.5M  ergloss=on   0.505 s/step  -> 336 s/epoch (666 steps)  peak 4.9 GiB
+dit    40.0M  ergloss=off  0.102 s/step  -> 68 s/epoch (666 steps)  peak 4.6 GiB
+dit    40.0M  ergloss=on   0.126 s/step  -> 84 s/epoch (666 steps)  peak 4.4 GiB
+=== 1: train, SIGTERM to the step 2 min after training started ===
+  Datensatz: /home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/ergodic_dataset_lm_nxi25.db
+
+======================================================================
+  Particle Cross-Attention Flow Matching
+  device=cuda  nxi=25  D=384  n_particles=256
+  epochs=2  sample_mode=uniform
+  CFG: p_drop=0.1  cfg_weight=2.0
+======================================================================
+  Precomputing 128x128 density grids for all shapes (this takes a moment)...
+  Loaded 6816 train shapes and 48 val shapes from DB
+  Training: 6816 shapes, 170400 samples
+  Model params: 39,954,818
+
+  Ergodic loss term active: metric=sinkhorn, weight=630.0, blur=0.05, scaling=0.5, t_power=2.0
+training started: Tue Oct 27 11:43:15 CET 2026
+sending SIGTERM to step 183523.0: Tue Oct 27 11:45:15 CET 2026
+
+  [!] Training interrupted at epoch 1. Saving emergency state...
+exit code 1  Tue Oct 27 11:45:19 CET 2026
+-rw-rw-r-- 1 stud_schonfeld stud_schonfeld 1738 Oct 27 11:45 checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_10_27_11h34min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_DIT-d12-h6_DITTEST_ERGLOSS-SINKHORN-w630-blur0.05-tp2_ep0001.pt
+=== 2: resume from checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_10_27_11h34min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_DIT-d12-h6_DITTEST_ERGLOSS-SINKHORN-w630-blur0.05-tp2_ep0001.pt ===
+  Datensatz: /home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/ergodic_dataset_lm_nxi25.db
+
+======================================================================
+  Particle Cross-Attention Flow Matching
+  device=cuda  nxi=25  D=384  n_particles=256
+  epochs=2  sample_mode=uniform
+  CFG: p_drop=0.1  cfg_weight=2.0
+======================================================================
+  Precomputing 128x128 density grids for all shapes (this takes a moment)...
+  Loaded 6816 train shapes and 48 val shapes from DB
+  Training: 6816 shapes, 170400 samples
+  Model params: 39,954,818
+
+  Ergodic loss term active: metric=sinkhorn, weight=630.0, blur=0.05, scaling=0.5, t_power=2.0
+exit code 1  Tue Oct 27 11:54:03 CET 2026
+-rw-rw-r-- 1 stud_schonfeld stud_schonfeld 1738 Oct 27 11:45 checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_10_27_11h34min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_DIT-d12-h6_DITTEST_ERGLOSS-SINKHORN-w630-blur0.05-tp2_ep0001.pt
+FAIL: no final checkpoint

@@ -1,0 +1,152 @@
+  Ergodic loss term active: metric=sinkhorn, weight=1300.0, blur=0.05, scaling=0.5, t_power=2.0
+Training:  16%|█▌        | 32/200 [23:38:33<124:07:28, 2659.81s/ep, cfm=1.84658, erg=2.23e-03, loss=4.74944, lr=9.48e-05]
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_04_21h30min_nxi25_D384_N256_C15_flip0.0_START_FLAT1200_FTSHORT15x200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0010.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_04_21h30min_nxi25_D384_N256_C15_flip0.0_START_FLAT1200_FTSHORT15x200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0010.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_04_21h30min_nxi25_D384_N256_C15_flip0.0_START_FLAT1200_FTSHORT15x200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0020.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_04_21h30min_nxi25_D384_N256_C15_flip0.0_START_FLAT1200_FTSHORT15x200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0020.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_04_21h30min_nxi25_D384_N256_C15_flip0.0_START_FLAT1200_FTSHORT15x200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0030.png
+
+  [!] Training interrupted at epoch 33. Saving emergency state...
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_04_21h30min_nxi25_D384_N256_C15_flip0.0_START_FLAT1200_FTSHORT15x200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0030.pt
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_start.py", line 368, in train
+    loss, parts = loss_fn(
+                  ~~~~~~~^
+        model, batch_aug, particles_aug,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        p_drop=args.p_drop, ergodic=ergodic,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_cond_particles_start.py", line 314, in compute_particle_cfm_loss
+    v_t, lambda0 = model(xt, t, particle_batch,
+                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+                         cond_drop_mask=cond_drop_mask, start=start)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_cond_particles_start.py", line 281, in forward
+    out = self.backbone(tokens, time_cond, particle_tokens)
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_cond_particles_start.py", line 181, in forward
+    e3 = self.enc3(e2, time_cond)
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_cond_particles_start.py", line 125, in forward
+    h = self.norm1(self.conv1(x))
+                   ~~~~~~~~~~^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/conv.py", line 375, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/conv.py", line 370, in _conv_forward
+    return F.conv1d(
+           ~~~~~~~~^
+        input, weight, bias, self.stride, self.padding, self.dilation, self.groups
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_start.py", line 334, in _sigterm_handler
+    def _sigterm_handler(signum, frame): raise TerminateInterrupt()
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+train.<locals>.TerminateInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_start.py", line 800, in <module>
+    run(args)
+    ~~~^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_start.py", line 647, in run
+    train(model, x1, shape_indices, density_grids_stack, compute_particle_cfm_loss, args,
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          holdout_shapes=holdout_shapes, holdout_particles=holdout_particles, holdout_densities=holdout_densities)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_start.py", line 413, in train
+    _save_viz(model, holdout_shapes, holdout_particles, holdout_densities,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              f"Emergency Holdout - Epoch {ep+1}", ep + 1,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              args, x1_clean.device, tag="emergency")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_start.py", line 297, in _save_viz
+    visualise_set(model, holdout_shapes, holdout_particles, holdout_densities, title, viz_path, args, device, max_cols=5)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_start.py", line 506, in visualise_set
+    gen, lam = generate_particle_trajectories(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        model, cond_t,
+        ^^^^^^^^^^^^^^
+    ...<3 lines>...
+        start=start_t,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_cond_particles_start.py", line 392, in generate_particle_trajectories
+    v_batch, lam_batch = model(
+                         ~~~~~^
+        x_batch, t_batch, particle_batch, cond_drop_mask=mask_batch,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        start=start_batch,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_cond_particles_start.py", line 281, in forward
+    out = self.backbone(tokens, time_cond, particle_tokens)
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_cond_particles_start.py", line 200, in forward
+    d2 = self.dec2_cross_attn(d2, particle_tokens)
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_cond_particles_start.py", line 153, in forward
+    ca_out, _ = self.cross_attn(q_norm, kv_proj, kv_proj)
+                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/activation.py", line 1373, in forward
+    attn_output, attn_output_weights = F.multi_head_attention_forward(
+                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<17 lines>...
+        is_causal=is_causal,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/functional.py", line 6389, in multi_head_attention_forward
+    attn_output_weights = attn_output_weights.mean(dim=1)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_start.py", line 334, in _sigterm_handler
+    def _sigterm_handler(signum, frame): raise TerminateInterrupt()
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+train.<locals>.TerminateInterrupt

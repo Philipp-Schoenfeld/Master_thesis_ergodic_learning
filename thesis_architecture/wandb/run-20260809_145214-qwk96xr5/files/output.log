@@ -1,0 +1,13 @@
+Training:  33%|███▎      | 249/750 [3:09:55<6:20:31, 45.57s/ep, loss=0.05769, lr=1.56e-04]WARNING:2026-08-09 18:03:05,585:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+  [ep 100] checkpoint saved (loss=0.11917)
+  [ep 200] checkpoint saved (loss=0.06740)
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/viz_ergodic_holdout_ergodic_S256_nxi25_D384_flip0.0_ep0250.png
+Training: 100%|██████████| 750/750 [9:32:54<00:00, 45.83s/ep, loss=0.03728, lr=1.00e-05]  
+  [ep 300] checkpoint saved (loss=0.05144)
+  [ep 400] checkpoint saved (loss=0.04603)
+  [ep 500] checkpoint saved (loss=0.04175)
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/viz_ergodic_holdout_ergodic_S256_nxi25_D384_flip0.0_ep0500.png
+  [ep 600] checkpoint saved (loss=0.03922)
+  [ep 700] checkpoint saved (loss=0.03854)
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/viz_ergodic_holdout_ergodic_S256_nxi25_D384_flip0.0_ep0750.png
+  Training complete!

@@ -291,6 +291,10 @@ def _save_checkpoint(model, optimizer, scheduler, epoch, loss, args):
         'erg_pts': getattr(args, 'erg_pts', 0),
         'erg_t_power': getattr(args, 'erg_t_power', 0.0),
     }
+    if getattr(args, 'erg_unroll_steps', 0) > 0:
+        # opt-in solver-aware ErgLoss (2026-12-10); absent from the dict when off
+        ckpt_dict.update(erg_unroll_steps=args.erg_unroll_steps, erg_unroll_weight=args.erg_unroll_weight,
+                         erg_unroll_K=args.erg_unroll_K)
     ckpt_dict['db'] = _DB_PATH
     ckpt_dict['n_flat'] = getattr(args, 'n_flat', 0)
     ckpt_dict['start_cond'] = True
@@ -385,6 +389,9 @@ def train(model, x1_clean, shape_indices, density_grids_stack, loss_fn, args, ho
             metric=args.erg_metric, sinkhorn_blur=args.sinkhorn_blur,
             sinkhorn_scaling=args.sinkhorn_scaling,
             sinkhorn_ratio=args.sinkhorn_ratio,
+            unroll_steps=getattr(args, 'erg_unroll_steps', 0),
+            unroll_weight=getattr(args, 'erg_unroll_weight', 0.0),
+            unroll_K=getattr(args, 'erg_unroll_K', 10),
         ).to(x1_clean.device)
         print(f"  Ergodic loss term active: {ergodic.extra_repr()}")
 
@@ -456,6 +463,9 @@ def train(model, x1_clean, shape_indices, density_grids_stack, loss_fn, args, ho
                 ep_loss += loss.item()
                 for k, v in parts.items():
                     ep_parts[k] = ep_parts.get(k, 0.0) + v.item()
+                if ergodic is not None and getattr(ergodic, 'unroll', None) is not None:
+                    # opt-in solver-aware term: its raw value, logged next to cfm / erg
+                    ep_parts['unroll'] = ep_parts.get('unroll', 0.0) + ergodic.last_unroll.item()
                 nb      += 1
 
             scheduler.step()
@@ -468,6 +478,8 @@ def train(model, x1_clean, shape_indices, density_grids_stack, loss_fn, args, ho
                     main = 'diff' if 'diff' in avg_parts else 'cfm'
                     post[main] = f"{avg_parts[main]:.5f}"
                     post['erg'] = f"{avg_parts['erg']:.2e}"
+                if 'unroll' in avg_parts:
+                    post['unroll'] = f"{avg_parts['unroll']:.2e}"
                 pbar.set_postfix(**post)
 
             if getattr(args, 'use_wandb', False) and _WANDB_OK:
@@ -477,6 +489,8 @@ def train(model, x1_clean, shape_indices, density_grids_stack, loss_fn, args, ho
                 if 'erg' in avg_parts:
                     # Contribution actually added to the total, for tuning lambda.
                     log['train/erg_weighted'] = ergodic.weight * avg_parts['erg']
+                if 'unroll' in avg_parts:
+                    log['train/unroll_weighted'] = ergodic.unroll_weight * avg_parts['unroll']
                 wandb.log(log)
 
             if args.save_every > 0 and (ep + 1) % args.save_every == 0:
@@ -677,6 +691,13 @@ def run(args):
             args.run_str += (f"_ERGLOSS-BOTH-w{args.lambda_erg:g}-K{args.erg_K}"
                              f"-blur{args.sinkhorn_blur:g}-r{args.sinkhorn_ratio:g}"
                              f"-tp{args.erg_t_power:g}")
+    # Opt-in solver-aware ErgLoss (2026-12-10): marker only when active.
+    if getattr(args, 'erg_unroll_steps', 0) > 0 and getattr(args, 'erg_unroll_weight', 0.0) > 0.0:
+        if getattr(args, 'lambda_erg', 0.0) <= 0.0:
+            raise SystemExit('--erg_unroll_* needs the ErgLoss (--lambda_erg > 0)')
+        args.run_str += f"_UNROLL-s{args.erg_unroll_steps}-w{args.erg_unroll_weight:g}"
+        if args.erg_unroll_K != 10:
+            args.run_str += f"-K{args.erg_unroll_K}"
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     if device.type == 'cuda':
         torch.backends.cudnn.benchmark = True
@@ -787,6 +808,8 @@ def run(args):
             'n_flat': getattr(args, 'n_flat', 0),
             'target_cps': args.target_cps,
             'start_inpaint': args.start_inpaint,
+            **({'erg_unroll_steps': args.erg_unroll_steps, 'erg_unroll_weight': args.erg_unroll_weight,
+                'erg_unroll_K': args.erg_unroll_K} if getattr(args, 'erg_unroll_steps', 0) > 0 else {}),
             **_backbone_meta(args),
             **_objective_meta(args),
         }, final_save_path)
@@ -879,6 +902,16 @@ def parse_args():
                         'geomloss default 0.9 at the same gradient.')
     p.add_argument('--sinkhorn_ratio', type=float, default=1.0,
                    help="Factor on the Sinkhorn part when --erg_metric both.")
+    # Opt-in solver-aware ErgLoss (2026-12-10, solver_unroll.py): the endpoint estimate is
+    # taken this many damped Gauss-Newton steps of the TSVEC refiner further (differentiable,
+    # no swarm coupling, start pinned) and the mean spectral error over those states is added
+    # with its own weight and the t-ramp. Default 0 = off, the previous behaviour.
+    p.add_argument('--erg_unroll_steps', type=int, default=0,
+                   help='Refiner steps unrolled after x1_hat (0 = off). Needs --lambda_erg > 0.')
+    p.add_argument('--erg_unroll_weight', type=float, default=0.0,
+                   help='Weight of the unrolled spectral error (same role as --lambda_erg).')
+    p.add_argument('--erg_unroll_K', type=int, default=10,
+                   help='Fourier grid of the unrolled refiner (TSVEC uses 10).')
     
     p.add_argument('--n_gen',       type=int, default=5)
     p.add_argument('--steps',       type=int, default=100)

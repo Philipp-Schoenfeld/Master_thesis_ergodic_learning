@@ -1,0 +1,36 @@
+Tesla V100-DGXS-32GB, 32768 MiB
+[test] Tue Oct  6 10:41:26 CEST 2026 Selbsttest
+ok  solvers vs reference (start pin off): numpy-vs-ref max|d|=5.8e-08, torch (cuda) fp64/mixed within tolerance
+ok  solvers vs reference (start pin on): numpy-vs-ref max|d|=5.8e-08, torch (cuda) fp64/mixed within tolerance
+ok  start pin: first control point within 0.02 of the start (free run drifts away)
+ok  state codec round trip (incl. wide-delta fallback)
+ok  linear_ray_path: starts at the position, stays in the box, length and heading right
+ok  DB round trip (rounds, candidates, states)
+ok  dry-run mission: 6 sets x 2 shapes x 4 rounds; units start where the last ended, one length unit each; resumed run == straight-through run (bit-identical)
+ok  plots and tables written (103 s)
+ok  mission with the real CFM checkpoint (35 s): plans begin at the previous end point, start pin satisfied, 3 rounds stored
+ALL OK (264 s)
+[test] Tue Oct  6 10:46:03 CEST 2026 Mini-Lauf
+[mission] 25 shapes: ['A', 'greek_upper_0', 'korean_5', 'digit_5', 'a_lc', 'rand_gmm_10', 'rand_gmm_20', 'rand_ana_poly_10', 'rand_ana_poly_20', 'rand_ana_poly_30', 'rand_gmm_complex_0', 'rand_gmm_complex_10', 'rand_gmm_complex_20', 'rand_gmm_complex_30', 'rand_ana_poly_complex_0', 'rand_ana_poly_complex_10', 'rand_ana_poly_complex_20', 'rand_ana_poly_complex_30', 'organic_0', 'organic_10', 'organic_20', 'organic_30', 'cjk_0', 'cjk_10', 'cjk_20']
+[mission] 3 mission sets x 25 shapes; 30 candidates x 1500 SVGD iterations per round; svgd=mixed, workers=3
+[mission] random_walk/lse/half_known round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 140 s, 3.2 min
+[mission] linear/lse/half_known round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 132 s, 3.2 min
+[mission] cfm/lse/half_known round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 12 s, 3.3 min
+[mission] random_walk/lse/half_known round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 166 s, 6.5 min
+[mission] linear/lse/half_known round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 158 s, 6.5 min
+[mission] cfm/lse/half_known round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 12 s, 6.5 min
+[mission] random_walk/lse/half_known round 3: 25 shapes planned, 0/25 at >= 99%, SVGD batch 167 s, 9.8 min
+[mission] random_walk/lse/half_known FINISHED: 0/25 shapes reached 99%, 9.8 min (CFM planning 0.0 min, SVGD 0.4 min)
+[mission] linear/lse/half_known round 3: 25 shapes planned, 0/25 at >= 99%, SVGD batch 159 s, 9.7 min
+[mission] linear/lse/half_known FINISHED: 0/25 shapes reached 99%, 9.7 min (CFM planning 0.0 min, SVGD 0.4 min)
+[mission] cfm/lse/half_known round 3: 25 shapes planned, 0/25 at >= 99%, SVGD batch 12 s, 9.8 min
+[mission] cfm/lse/half_known FINISHED: 0/25 shapes reached 99%, 9.8 min (CFM planning 8.4 min, SVGD 0.4 min)
+[mission] done in 0.16 h -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_20261006 (uniform-target fallbacks: 0, rounds without a full-unit plan: 0)
+[test] Tue Oct  6 10:56:24 CEST 2026 Mini-Lauf Exit-Code 0 nach 621 s
+163M	results/mission_eval_20261006
+45M	results/mission_eval_20261006/shards/half_known__lse__cfm.db
+61M	results/mission_eval_20261006/shards/half_known__lse__linear.db
+58M	results/mission_eval_20261006/shards/half_known__lse__random_walk.db
+[test] Tue Oct  6 10:56:24 CEST 2026 Plots
+[plot_mission_eval] wrote figures to /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_20261006/plots and tables to /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_20261006/tables (3 sets, 25 shapes, up to 3 units)
+[test] Tue Oct  6 10:58:02 CEST 2026 fertig

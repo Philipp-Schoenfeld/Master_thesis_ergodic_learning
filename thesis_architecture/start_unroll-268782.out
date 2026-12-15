@@ -1,0 +1,41 @@
+Node: gn02  GPU: NVIDIA GeForce RTX 3090  unroll steps=8 weight=630  start: Thu Dec 10 15:41:51 CET 2026
+  Datensatz: /home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/ergodic_dataset_lm_nxi25.db
+
+======================================================================
+  Particle Cross-Attention Flow Matching
+  device=cuda  nxi=25  D=384  n_particles=256
+  epochs=180  sample_mode=uniform
+  CFG: p_drop=0.1  cfg_weight=2.0
+======================================================================
+  Precomputing 128x128 density grids for all shapes (this takes a moment)...
+  Loaded 6816 train shapes and 48 val shapes from DB
+  Training: 6816 shapes, 170400 samples
+  Model params: 87,494,018
+
+  Ergodic loss term active: metric=sinkhorn, weight=630.0, blur=0.05, scaling=0.5, t_power=2.0, unroll_steps=8, unroll_weight=630.0, unroll_K=10, pin_first=True
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_12_10_15h42min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_UNROLL-s8-w630_ep0010.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_12_10_15h42min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_UNROLL-s8-w630_ep0020.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_12_10_15h42min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_UNROLL-s8-w630_ep0030.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_12_10_15h42min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_UNROLL-s8-w630_ep0040.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_12_10_15h42min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_UNROLL-s8-w630_ep0050.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_12_10_15h42min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_UNROLL-s8-w630_ep0050.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_12_10_15h42min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_UNROLL-s8-w630_ep0060.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_12_10_15h42min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_UNROLL-s8-w630_ep0070.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_12_10_15h42min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_UNROLL-s8-w630_ep0080.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_12_10_15h42min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_UNROLL-s8-w630_ep0090.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_12_10_15h42min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_UNROLL-s8-w630_ep0100.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_12_10_15h42min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_UNROLL-s8-w630_ep0100.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_12_10_15h42min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_UNROLL-s8-w630_ep0110.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_12_10_15h42min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_UNROLL-s8-w630_ep0120.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_12_10_15h42min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_UNROLL-s8-w630_ep0130.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_12_10_15h42min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_UNROLL-s8-w630_ep0140.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_12_10_15h42min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_UNROLL-s8-w630_ep0150.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_12_10_15h42min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_UNROLL-s8-w630_ep0150.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_12_10_15h42min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_UNROLL-s8-w630_ep0160.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_12_10_15h42min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_UNROLL-s8-w630_ep0170.pt
+  Training complete!
+  Checkpoint saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_12_10_15h42min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_UNROLL-s8-w630_final.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_12_10_15h42min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_UNROLL-s8-w630_ep0180.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_12_10_15h42min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_UNROLL-s8-w630_train.png
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_12_10_15h42min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_UNROLL-s8-w630_holdout.png
+end: Fri Dec 11 11:28:09 CET 2026

@@ -1,0 +1,31 @@
+Tesla V100-DGXS-32GB, 32768 MiB
+torch cuda available: True
+[test] Fri Oct  9 12:06:15 CEST 2026 self-test
+[test] exploration/common/test_tsvec_svgd.py: 22.5s
+[test] tsvec_svgd.py self-test: OK
+[test] dynamics='jerk' finite and smoother than 'pointmass': 0.05998 -> 0.001377, OK
+[test] state_codec round trip at n_states=2001: OK (1355.2 KB packed)
+[smooth_v2] 1 shapes: ['A']
+[smooth_v2] block 1/7 (A/cfm_only) done in 0.1s; 1 cells stored, 0.0 min total
+
+WARNING:2026-10-09 12:07:05,030:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/run_smoothness_comparison_v2.py", line 322, in <module>
+    main()
+    ~~~~^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/run_smoothness_comparison_v2.py", line 305, in main
+    rows = run_cell(variant, init_curves, truth_np, args.n_iters,
+                    args.metric_stride, B32, device)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/run_smoothness_comparison_v2.py", line 215, in run_cell
+    return run_cell_tsvec(variant, init_curves, truth_np, n_iters, metric_stride, B32, device)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/run_smoothness_comparison_v2.py", line 146, in run_cell_tsvec
+    out = svgd.run(P0, phi_k, n_iters=n_iters, tau=spec['tau'], record=True)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/exploration/common/tsvec_svgd.py", line 276, in run
+    phi_k = torch.as_tensor(np.asarray(phi_k), dtype=self.dtype, device=self.device)
+                            ~~~~~~~~~~^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/_tensor.py", line 1225, in __array__
+    return self.numpy()
+           ~~~~~~~~~~^^
+TypeError: can't convert cuda:0 device type tensor to numpy. Use Tensor.cpu() to copy the tensor to host memory first.
+
+[test] self-test FAILED

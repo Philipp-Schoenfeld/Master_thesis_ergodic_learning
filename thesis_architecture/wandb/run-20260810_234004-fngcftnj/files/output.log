@@ -1,0 +1,115 @@
+  Resumed from epoch 20 (loss=0.10467)
+Training:  29%|██▊       | 137/480 [23:55:15<59:53:23, 628.58s/ep, loss=0.04727, lr=8.12e-05]
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_08_10_23h38min_nxi25_D384_N256_C75_flip0.0_ep0040.png
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_08_10_23h38min_nxi25_D384_N256_C75_flip0.0_ep0060.png
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_08_10_23h38min_nxi25_D384_N256_C75_flip0.0_ep0080.png
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_08_10_23h38min_nxi25_D384_N256_C75_flip0.0_ep0100.png
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_08_10_23h38min_nxi25_D384_N256_C75_flip0.0_ep0120.png
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_08_10_23h38min_nxi25_D384_N256_C75_flip0.0_ep0140.png
+
+  [!] Training interrupted at epoch 158. Saving emergency state...
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_particles.py", line 305, in train
+    # 2. Augment BOTH trajectory and particles synchronously
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/_tensor.py", line 648, in backward
+    torch.autograd.backward(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        self, gradient, retain_graph, create_graph, inputs=inputs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/autograd/__init__.py", line 353, in backward
+    _engine_run_backward(
+    ~~~~~~~~~~~~~~~~~~~~^
+        tensors,
+        ^^^^^^^^
+    ...<5 lines>...
+        accumulate_grad=True,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/autograd/graph.py", line 824, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_outputs, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_particles.py", line 268, in _sigterm_handler
+train.<locals>.TerminateInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_particles.py", line 583, in <module>
+    model, holdout_shapes, holdout_particles, holdout_densities,
+    ^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_particles.py", line 495, in run
+    torch.backends.cudnn.benchmark = True
+
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_particles.py", line 333, in train
+    if ep % 10 == 0 or ep == args.epochs - 1:
+        post = {'loss': f"{avg:.5f}", 'lr': f"{lr_now:.2e}"}
+        if 'erg' in avg_parts:
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_particles.py", line 245, in _save_viz
+    tag_str  = f"_{tag}" if tag else ""
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_particles.py", line 429, in visualise_set
+    if n == 0:
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/pyplot.py", line 1347, in savefig
+    fig.canvas.draw_idle()  # Need this if 'transparent=True', to reset colors.
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/backend_bases.py", line 1989, in draw_idle
+    self.draw(*args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/backends/backend_agg.py", line 438, in draw
+    self.figure.draw(self.renderer)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/artist.py", line 94, in draw_wrapper
+    result = draw(artist, renderer, *args, **kwargs)
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/artist.py", line 71, in draw_wrapper
+    return draw(artist, renderer)
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/figure.py", line 3282, in draw
+    mimage._draw_list_compositing_images(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        renderer, self, artists, self.suppressComposite)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/image.py", line 133, in _draw_list_compositing_images
+    a.draw(renderer)
+    ~~~~~~^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/artist.py", line 71, in draw_wrapper
+    return draw(artist, renderer)
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/axes/_base.py", line 3367, in draw
+    mimage._draw_list_compositing_images(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        renderer, self, artists, self.get_figure(root=True).suppressComposite)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/image.py", line 133, in _draw_list_compositing_images
+    a.draw(renderer)
+    ~~~~~~^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/artist.py", line 71, in draw_wrapper
+    return draw(artist, renderer)
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/text.py", line 909, in draw
+    textrenderer.draw_text(gc, x, y, clean_line,
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+                           self._fontproperties, angle,
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           ismath=ismath, mtext=mtext)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/backends/backend_agg.py", line 245, in draw_text
+    self._draw_text_glyphs_and_boxes(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        gc, x, y, angle,
+        ^^^^^^^^^^^^^^^^
+        ((item.ft_object, size, item.glyph_index, 0, 1, item.x, item.y)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         for item in items),
+         ^^^^^^^^^^^^^^^^^^^
+        [])
+        ^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/backends/backend_agg.py", line 189, in _draw_text_glyphs_and_boxes
+    bitmap = font._render_glyph(
+        glyph_index, load_flags,
+        RenderMode.NORMAL if gc.get_antialiased() else RenderMode.MONO)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_particles.py", line 268, in _sigterm_handler
+train.<locals>.TerminateInterrupt

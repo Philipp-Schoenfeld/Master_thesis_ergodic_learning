@@ -1,0 +1,11 @@
+  Resumed from epoch 500 (loss=0.04962)
+Training:  50%|████▉     | 249/500 [10:50:20<10:54:28, 156.45s/ep, loss=0.04560, lr=2.41e-05]WARNING:2026-08-06 03:08:11,409:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+  [ep 600] checkpoint saved (loss=0.04614)
+  [ep 700] checkpoint saved (loss=0.04490)
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/viz_holdout_ep0750.png
+Training: 100%|██████████| 500/500 [21:48:30<00:00, 157.02s/ep, loss=0.04242, lr=1.00e-05]   
+  [ep 800] checkpoint saved (loss=0.04303)
+  [ep 900] checkpoint saved (loss=0.04289)
+  [ep 1000] checkpoint saved (loss=0.04242)
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/viz_holdout_ep1000.png
+  Training complete!

@@ -1,0 +1,17 @@
+W1|opt|sun_gmm3|line_sun|fourier_gd||n20|s0-1x2
+W1|opt|sun_gmm3|line_sun|fourier_gn||n20|s0-1x2
+W1|opt|sun_gmm3|line_sun|kernel_erg||n20|s0-1x2
+W1|opt|sun_gmm3|line_sun|mmd||n20|s0-1x2
+W1|opt|sun_gmm3|line_sun|ce||n20|s0-1x2
+W1|opt|sun_gmm3|line_sun|svgd||n20|s0-1x2
+W1|opt|sun_gmm3|line_sun|tsvec||n20|s0-1x2
+W1|opt|sun_gmm3|line_sun|sun_stein||n20|s0-1x2
+W1|opt|sun_gmm3|line_sun|sun_sinkhorn||n20|s0-1x2
+W1|opt|A|point|tsvec|particles=4|n20|s0-1x2
+W2|opt|farmode_0.6|near_line|fourier_gn||n20|s0-1x2
+W4|replan|sun_gmm3+newmode|phase2|fourier_gn||n20|s0-1x2
+W4|replan|blobs_75_25+shift|phase2|svgd|particles=4|n20|s0-1x2
+W7|feedback|quad4|axis|smc||n0|b2|d0|s0-0x1
+W7|feedback|ring|centre|hedac||n0|b2|d0.001|s0-1x2
+W8|feedback|sun_gmm3|x0|smc||n0|b4|d0.001|s0-1x2
+W8|opt|sun_gmm3|tsp|fourier_gn|smooth_order=1;w_smooth=100000|n20|s0-1x2
