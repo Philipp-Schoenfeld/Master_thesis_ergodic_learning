@@ -3,6 +3,20 @@
 ## STATUS 2026-11-16: ALLE CLUSTER-JOBS FERTIG, Ergebnisse ausgewertet (Abschnitte 5-7 unten sind erledigt)
 **Es muss nichts mehr am Cluster gerechnet werden.** Rest ist Auswertung/Schreiben.
 
+**Nachtrag Quellrechner 2026-11-16 (Haupt-DB hier): Zusammenfuehrung ERLEDIGT.** Die drei Extra-DBs aus
+`transfer/2026-11-16_active_sensing_results/` sind per `merge_exploration_dbs.py` in die Haupt-DB gemergt
+(`plots/exploration_comparison/exploration_comparison.db`, jetzt 10 Methoden x 350 = 3500 Missionen; Backup der alten Haupt-DB lag nur im
+Session-Scratchpad). Die 33 lokal vorgerechneten `selfsup`-Missionen blieben erhalten, die uebrigen 317 kamen vom Cluster.
+Danach lokal gelaufen: `run_exploration_comparison.py --plot_only` (-> `plots/exploration_comparison/extended/`),
+`plot_exploration_summary.py --dir .../extended` (alle 7 Summary-Plots mit allen 10 Methoden inkl. Effizienz-Plot 06) und
+`run_convergence_tests.py --parts sweep,trace,analysis --tag main --methods lintsvec,old500,dit630,selfsup,linadam --main_db <Haupt-DB>`
+(rechnete nichts neu; erzeugte zusaetzlich `variant_convergence.*`, `belief_convergence.*`, `coverage_reach.csv`). Das 500-Iterationen-Niveau der
+Sweep-Tabellen kommt jetzt fuer alle Methoden aus der Haupt-DB (dit630/linadam: Erstlauf lokal, selfsup/old500/lintsvec: Cluster), daher
+weichen die 500er-Werte in `sweep_by_iters.csv` minimal von der Cluster-Auswertung ab (Rang/Aussage unveraendert).
+Zeit-Plot repariert (`run_timing_tests.py`: Ticks wurden pro Kernel ueberschrieben; neu `--plot_only`). Hinweis: `mean_seconds_per_mission` in
+`coverage_reach.csv` mischt Rechner (2070 lokal / Cluster, old500 AK mit Preemption) und ist NICHT fuer Zeitvergleiche gedacht, dafuer nur
+`results/timing_tests_cluster_rtx3090/`. Die Einzelplots unter `extended/{ak,rbf,variants}` (293 MB) sind lokal, nicht im Git.
+
 Jobs (alle COMPLETED): Welle 1 = 205936 (selfsup+old500, lief ins `--max_minutes`; old500 mit 208554 nachgeholt),
 205937 (lintsvec), 205938 (gpgoal+linray). Welle 2 = 206044/45/47/48 (lintsvec, old500, selfsup, linadam) + 208555
 (dit630; 206046 war wegen veraltetem `flow_matching_cond_particles_start.py` am Cluster abgestuerzt). Welle 3 = Zeittest 208556

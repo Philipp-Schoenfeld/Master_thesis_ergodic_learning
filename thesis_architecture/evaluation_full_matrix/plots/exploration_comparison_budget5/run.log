@@ -1,0 +1,1839 @@
+25 heldout shapes, methods=['lintsvec', 'unet630', 'dit630', 'selfsup'], kernels=['rbf'], db=C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\exploration_comparison_budget5.db
+
+=== lintsvec: 75 missions ===
+C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\exploration\common\tsvec_svgd.py:424: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\builder\windows\pytorch\torch\csrc\utils\tensor_numpy.cpp:212.)
+  return torch.as_tensor(np.asarray(a), dtype=self.dtype, device=self.device)
+    [rbf/lintsvec/A] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/A] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/A] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/A] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/A] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] A v0: 7s  E_truth=9.87  swept=100%  path=24.9
+    [rbf/lintsvec/greek_upper_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/greek_upper_0] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/lintsvec/greek_upper_0] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/lintsvec/greek_upper_0] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/greek_upper_0] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] greek_upper_0 v0: 7s  E_truth=9.13  swept=100%  path=24.9
+    [rbf/lintsvec/korean_5] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/korean_5] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/korean_5] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/korean_5] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/korean_5] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] korean_5 v0: 7s  E_truth=10.93  swept=100%  path=24.9
+    [rbf/lintsvec/digit_5] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/digit_5] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/lintsvec/digit_5] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/digit_5] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/digit_5] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/lintsvec] digit_5 v0: 8s  E_truth=8.55  swept=100%  path=24.9
+    [rbf/lintsvec/a_lc] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/a_lc] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/lintsvec/a_lc] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/a_lc] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/lintsvec/a_lc] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/lintsvec] a_lc v0: 8s  E_truth=10.53  swept=100%  path=24.9
+    [rbf/lintsvec/rand_gmm_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_gmm_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_gmm_10] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/lintsvec/rand_gmm_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/rand_gmm_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] rand_gmm_10 v0: 7s  E_truth=3.09  swept=99%  path=24.9
+    [rbf/lintsvec/rand_gmm_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_gmm_20] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/lintsvec/rand_gmm_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/rand_gmm_20] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/lintsvec/rand_gmm_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/lintsvec] rand_gmm_20 v0: 7s  E_truth=4.83  swept=98%  path=24.9
+    [rbf/lintsvec/rand_ana_poly_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_ana_poly_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_ana_poly_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/rand_ana_poly_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/rand_ana_poly_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] rand_ana_poly_10 v0: 8s  E_truth=22.66  swept=100%  path=24.9
+    [rbf/lintsvec/rand_ana_poly_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_ana_poly_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_ana_poly_20] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/lintsvec/rand_ana_poly_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/rand_ana_poly_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] rand_ana_poly_20 v0: 6s  E_truth=12.46  swept=100%  path=24.9
+    [rbf/lintsvec/rand_ana_poly_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_ana_poly_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_ana_poly_30] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/rand_ana_poly_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/rand_ana_poly_30] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] rand_ana_poly_30 v0: 6s  E_truth=16.85  swept=97%  path=24.9
+    [rbf/lintsvec/rand_gmm_complex_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_gmm_complex_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_gmm_complex_0] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/lintsvec/rand_gmm_complex_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/rand_gmm_complex_0] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] rand_gmm_complex_0 v0: 6s  E_truth=2.59  swept=97%  path=24.9
+    [rbf/lintsvec/rand_gmm_complex_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_gmm_complex_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_gmm_complex_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/rand_gmm_complex_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/rand_gmm_complex_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/lintsvec] rand_gmm_complex_10 v0: 6s  E_truth=12.90  swept=99%  path=24.9
+    [rbf/lintsvec/rand_gmm_complex_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_gmm_complex_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_gmm_complex_20] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/lintsvec/rand_gmm_complex_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/rand_gmm_complex_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] rand_gmm_complex_20 v0: 6s  E_truth=1.70  swept=99%  path=24.9
+    [rbf/lintsvec/rand_gmm_complex_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_gmm_complex_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_gmm_complex_30] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/rand_gmm_complex_30] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/rand_gmm_complex_30] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/lintsvec] rand_gmm_complex_30 v0: 7s  E_truth=1.72  swept=98%  path=24.9
+    [rbf/lintsvec/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=5.00  n_obs=128
+    [rbf/lintsvec/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=4.97  n_obs=192
+    [rbf/lintsvec/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] rand_ana_poly_complex_0 v0: 6s  E_truth=7.24  swept=100%  path=24.9
+    [rbf/lintsvec/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] rand_ana_poly_complex_10 v0: 6s  E_truth=3.64  swept=100%  path=24.9
+    [rbf/lintsvec/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] rand_ana_poly_complex_20 v0: 6s  E_truth=13.70  swept=94%  path=24.9
+    [rbf/lintsvec/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/lintsvec/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/lintsvec/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/lintsvec] rand_ana_poly_complex_30 v0: 6s  E_truth=10.96  swept=99%  path=24.9
+    [rbf/lintsvec/organic_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/organic_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/organic_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/organic_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/organic_0] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/lintsvec] organic_0 v0: 6s  E_truth=1.09  swept=99%  path=24.9
+    [rbf/lintsvec/organic_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/organic_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/organic_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/organic_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/organic_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] organic_10 v0: 7s  E_truth=5.75  swept=100%  path=24.9
+    [rbf/lintsvec/organic_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/organic_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/organic_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/organic_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/organic_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] organic_20 v0: 6s  E_truth=8.65  swept=100%  path=24.9
+    [rbf/lintsvec/organic_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/organic_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/organic_30] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/lintsvec/organic_30] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/organic_30] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] organic_30 v0: 6s  E_truth=26.50  swept=100%  path=24.9
+    [rbf/lintsvec/cjk_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/cjk_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/cjk_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/cjk_0] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/lintsvec/cjk_0] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] cjk_0 v0: 6s  E_truth=5.14  swept=98%  path=24.9
+    [rbf/lintsvec/cjk_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/cjk_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/cjk_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/cjk_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/cjk_10] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/lintsvec] cjk_10 v0: 7s  E_truth=5.02  swept=100%  path=24.9
+    [rbf/lintsvec/cjk_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/cjk_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/cjk_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/cjk_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/cjk_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] cjk_20 v0: 7s  E_truth=6.34  swept=97%  path=24.9
+    [rbf/lintsvec/A] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/A] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/A] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/A] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/lintsvec/A] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] A v1: 7s  E_truth=9.54  swept=100%  path=24.9
+    [rbf/lintsvec/greek_upper_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/greek_upper_0] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/lintsvec/greek_upper_0] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/lintsvec/greek_upper_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/greek_upper_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/lintsvec] greek_upper_0 v1: 6s  E_truth=11.54  swept=100%  path=24.9
+    [rbf/lintsvec/korean_5] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/korean_5] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/korean_5] round 2: kappa=0.525  path_len=4.96  n_obs=192
+    [rbf/lintsvec/korean_5] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/korean_5] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] korean_5 v1: 6s  E_truth=10.83  swept=97%  path=24.9
+    [rbf/lintsvec/digit_5] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/digit_5] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/lintsvec/digit_5] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/digit_5] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/digit_5] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] digit_5 v1: 6s  E_truth=12.95  swept=99%  path=24.9
+    [rbf/lintsvec/a_lc] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/a_lc] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/a_lc] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/lintsvec/a_lc] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/lintsvec/a_lc] round 4: kappa=0.050  path_len=4.87  n_obs=320
+  [rbf/lintsvec] a_lc v1: 7s  E_truth=10.63  swept=100%  path=24.8
+    [rbf/lintsvec/rand_gmm_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_gmm_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_gmm_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/rand_gmm_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/rand_gmm_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/lintsvec] rand_gmm_10 v1: 7s  E_truth=3.46  swept=98%  path=25.0
+    [rbf/lintsvec/rand_gmm_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_gmm_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_gmm_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/rand_gmm_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/rand_gmm_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/lintsvec] rand_gmm_20 v1: 7s  E_truth=7.73  swept=99%  path=24.9
+    [rbf/lintsvec/rand_ana_poly_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_ana_poly_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_ana_poly_10] round 2: kappa=0.525  path_len=4.96  n_obs=192
+    [rbf/lintsvec/rand_ana_poly_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/rand_ana_poly_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/lintsvec] rand_ana_poly_10 v1: 6s  E_truth=21.47  swept=100%  path=24.9
+    [rbf/lintsvec/rand_ana_poly_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_ana_poly_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_ana_poly_20] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/lintsvec/rand_ana_poly_20] round 3: kappa=0.288  path_len=4.96  n_obs=256
+    [rbf/lintsvec/rand_ana_poly_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] rand_ana_poly_20 v1: 6s  E_truth=11.43  swept=100%  path=24.9
+    [rbf/lintsvec/rand_ana_poly_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_ana_poly_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_ana_poly_30] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/rand_ana_poly_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/rand_ana_poly_30] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/lintsvec] rand_ana_poly_30 v1: 6s  E_truth=10.05  swept=100%  path=24.9
+    [rbf/lintsvec/rand_gmm_complex_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_gmm_complex_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_gmm_complex_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/rand_gmm_complex_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/rand_gmm_complex_0] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] rand_gmm_complex_0 v1: 6s  E_truth=3.61  swept=99%  path=24.9
+    [rbf/lintsvec/rand_gmm_complex_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_gmm_complex_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_gmm_complex_10] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/lintsvec/rand_gmm_complex_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/rand_gmm_complex_10] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/lintsvec] rand_gmm_complex_10 v1: 6s  E_truth=6.99  swept=98%  path=24.9
+    [rbf/lintsvec/rand_gmm_complex_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_gmm_complex_20] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/lintsvec/rand_gmm_complex_20] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/lintsvec/rand_gmm_complex_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/rand_gmm_complex_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/lintsvec] rand_gmm_complex_20 v1: 6s  E_truth=2.40  swept=98%  path=24.9
+    [rbf/lintsvec/rand_gmm_complex_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_gmm_complex_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_gmm_complex_30] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/rand_gmm_complex_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/rand_gmm_complex_30] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/lintsvec] rand_gmm_complex_30 v1: 6s  E_truth=1.54  swept=98%  path=24.9
+    [rbf/lintsvec/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] rand_ana_poly_complex_0 v1: 6s  E_truth=7.12  swept=100%  path=24.9
+    [rbf/lintsvec/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/lintsvec/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/lintsvec] rand_ana_poly_complex_10 v1: 6s  E_truth=4.43  swept=100%  path=24.9
+    [rbf/lintsvec/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/lintsvec/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] rand_ana_poly_complex_20 v1: 6s  E_truth=10.77  swept=100%  path=24.9
+    [rbf/lintsvec/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=4.96  n_obs=256
+    [rbf/lintsvec/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] rand_ana_poly_complex_30 v1: 6s  E_truth=9.61  swept=99%  path=24.9
+    [rbf/lintsvec/organic_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/organic_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/organic_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/organic_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/organic_0] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] organic_0 v1: 6s  E_truth=1.39  swept=100%  path=24.9
+    [rbf/lintsvec/organic_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/organic_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/organic_10] round 2: kappa=0.525  path_len=4.96  n_obs=192
+    [rbf/lintsvec/organic_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/organic_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] organic_10 v1: 6s  E_truth=6.36  swept=100%  path=24.9
+    [rbf/lintsvec/organic_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/organic_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/organic_20] round 2: kappa=0.525  path_len=4.97  n_obs=192
+    [rbf/lintsvec/organic_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/organic_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/lintsvec] organic_20 v1: 6s  E_truth=6.57  swept=100%  path=24.9
+    [rbf/lintsvec/organic_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/organic_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/organic_30] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/organic_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/organic_30] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/lintsvec] organic_30 v1: 6s  E_truth=26.45  swept=100%  path=24.9
+    [rbf/lintsvec/cjk_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/cjk_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/cjk_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/cjk_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/cjk_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/lintsvec] cjk_0 v1: 6s  E_truth=2.37  swept=99%  path=25.0
+    [rbf/lintsvec/cjk_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/cjk_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/cjk_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/cjk_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/cjk_10] round 4: kappa=0.050  path_len=4.96  n_obs=320
+  [rbf/lintsvec] cjk_10 v1: 6s  E_truth=5.66  swept=100%  path=24.9
+    [rbf/lintsvec/cjk_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/cjk_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/cjk_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/cjk_20] round 3: kappa=0.288  path_len=4.96  n_obs=256
+    [rbf/lintsvec/cjk_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/lintsvec] cjk_20 v1: 6s  E_truth=4.24  swept=98%  path=24.9
+    [rbf/lintsvec/A] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/A] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/lintsvec/A] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/lintsvec/A] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/A] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/lintsvec] A v2: 6s  E_truth=9.65  swept=99%  path=24.9
+    [rbf/lintsvec/greek_upper_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/greek_upper_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/greek_upper_0] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/lintsvec/greek_upper_0] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/greek_upper_0] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] greek_upper_0 v2: 6s  E_truth=10.11  swept=100%  path=24.9
+    [rbf/lintsvec/korean_5] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/korean_5] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/korean_5] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/lintsvec/korean_5] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/korean_5] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/lintsvec] korean_5 v2: 6s  E_truth=11.05  swept=100%  path=24.9
+    [rbf/lintsvec/digit_5] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/digit_5] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/digit_5] round 2: kappa=0.525  path_len=4.97  n_obs=192
+    [rbf/lintsvec/digit_5] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/digit_5] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/lintsvec] digit_5 v2: 6s  E_truth=7.06  swept=100%  path=24.9
+    [rbf/lintsvec/a_lc] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/a_lc] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/a_lc] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/a_lc] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/a_lc] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] a_lc v2: 6s  E_truth=6.79  swept=100%  path=24.9
+    [rbf/lintsvec/rand_gmm_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_gmm_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_gmm_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/rand_gmm_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/rand_gmm_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] rand_gmm_10 v2: 6s  E_truth=3.02  swept=98%  path=24.9
+    [rbf/lintsvec/rand_gmm_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_gmm_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_gmm_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/rand_gmm_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/rand_gmm_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] rand_gmm_20 v2: 6s  E_truth=6.22  swept=99%  path=24.9
+    [rbf/lintsvec/rand_ana_poly_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_ana_poly_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_ana_poly_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/rand_ana_poly_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/rand_ana_poly_10] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/lintsvec] rand_ana_poly_10 v2: 6s  E_truth=20.03  swept=100%  path=24.9
+    [rbf/lintsvec/rand_ana_poly_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_ana_poly_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_ana_poly_20] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/lintsvec/rand_ana_poly_20] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/lintsvec/rand_ana_poly_20] round 4: kappa=0.050  path_len=4.95  n_obs=320
+  [rbf/lintsvec] rand_ana_poly_20 v2: 6s  E_truth=11.30  swept=99%  path=24.9
+    [rbf/lintsvec/rand_ana_poly_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_ana_poly_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_ana_poly_30] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/lintsvec/rand_ana_poly_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/rand_ana_poly_30] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] rand_ana_poly_30 v2: 6s  E_truth=11.94  swept=100%  path=24.9
+    [rbf/lintsvec/rand_gmm_complex_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_gmm_complex_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_gmm_complex_0] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/lintsvec/rand_gmm_complex_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/rand_gmm_complex_0] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] rand_gmm_complex_0 v2: 6s  E_truth=1.91  swept=98%  path=24.9
+    [rbf/lintsvec/rand_gmm_complex_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_gmm_complex_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_gmm_complex_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/rand_gmm_complex_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/rand_gmm_complex_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/lintsvec] rand_gmm_complex_10 v2: 6s  E_truth=9.73  swept=99%  path=24.9
+    [rbf/lintsvec/rand_gmm_complex_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_gmm_complex_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_gmm_complex_20] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/lintsvec/rand_gmm_complex_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/rand_gmm_complex_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] rand_gmm_complex_20 v2: 6s  E_truth=1.17  swept=99%  path=24.9
+    [rbf/lintsvec/rand_gmm_complex_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_gmm_complex_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_gmm_complex_30] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/rand_gmm_complex_30] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/rand_gmm_complex_30] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/lintsvec] rand_gmm_complex_30 v2: 6s  E_truth=1.69  swept=98%  path=24.9
+    [rbf/lintsvec/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/lintsvec] rand_ana_poly_complex_0 v2: 6s  E_truth=7.30  swept=100%  path=24.9
+    [rbf/lintsvec/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] rand_ana_poly_complex_10 v2: 6s  E_truth=2.45  swept=100%  path=24.9
+    [rbf/lintsvec/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/lintsvec/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] rand_ana_poly_complex_20 v2: 6s  E_truth=9.64  swept=98%  path=24.9
+    [rbf/lintsvec/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=4.97  n_obs=192
+    [rbf/lintsvec/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/lintsvec] rand_ana_poly_complex_30 v2: 6s  E_truth=13.06  swept=100%  path=24.9
+    [rbf/lintsvec/organic_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/organic_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/organic_0] round 2: kappa=0.525  path_len=4.97  n_obs=192
+    [rbf/lintsvec/organic_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/organic_0] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] organic_0 v2: 6s  E_truth=2.02  swept=99%  path=24.9
+    [rbf/lintsvec/organic_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/organic_10] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/lintsvec/organic_10] round 2: kappa=0.525  path_len=4.97  n_obs=192
+    [rbf/lintsvec/organic_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/organic_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] organic_10 v2: 6s  E_truth=7.99  swept=100%  path=24.9
+    [rbf/lintsvec/organic_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/organic_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/organic_20] round 2: kappa=0.525  path_len=4.97  n_obs=192
+    [rbf/lintsvec/organic_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/organic_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] organic_20 v2: 6s  E_truth=6.18  swept=100%  path=24.9
+    [rbf/lintsvec/organic_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/organic_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/organic_30] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/lintsvec/organic_30] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/organic_30] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] organic_30 v2: 6s  E_truth=22.20  swept=100%  path=24.9
+    [rbf/lintsvec/cjk_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/cjk_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/cjk_0] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/lintsvec/cjk_0] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/lintsvec/cjk_0] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] cjk_0 v2: 6s  E_truth=3.57  swept=100%  path=24.9
+    [rbf/lintsvec/cjk_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/cjk_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/cjk_10] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/lintsvec/cjk_10] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/lintsvec/cjk_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/lintsvec] cjk_10 v2: 6s  E_truth=6.64  swept=100%  path=24.9
+    [rbf/lintsvec/cjk_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/lintsvec/cjk_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/lintsvec/cjk_20] round 2: kappa=0.525  path_len=4.97  n_obs=192
+    [rbf/lintsvec/cjk_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/lintsvec/cjk_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/lintsvec] cjk_20 v2: 6s  E_truth=6.94  swept=99%  path=24.9
+
+=== unet630: 75 missions ===
+    [rbf/unet630/A] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/A] round 1: kappa=0.762  path_len=4.97  n_obs=128
+    [rbf/unet630/A] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/unet630/A] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/A] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] A v0: 20s  E_truth=9.09  swept=100%  path=24.9
+    [rbf/unet630/greek_upper_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/greek_upper_0] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/unet630/greek_upper_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/greek_upper_0] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/greek_upper_0] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/unet630] greek_upper_0 v0: 19s  E_truth=8.72  swept=100%  path=24.9
+    [rbf/unet630/korean_5] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/korean_5] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/korean_5] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/korean_5] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/korean_5] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] korean_5 v0: 19s  E_truth=8.17  swept=100%  path=24.9
+    [rbf/unet630/digit_5] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/digit_5] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/digit_5] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/unet630/digit_5] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/digit_5] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/unet630] digit_5 v0: 19s  E_truth=10.68  swept=100%  path=24.9
+    [rbf/unet630/a_lc] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/a_lc] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/a_lc] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/a_lc] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/a_lc] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] a_lc v0: 19s  E_truth=7.85  swept=100%  path=24.9
+    [rbf/unet630/rand_gmm_10] round 0: kappa=1.000  path_len=4.98  n_obs=64
+    [rbf/unet630/rand_gmm_10] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/unet630/rand_gmm_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_gmm_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/rand_gmm_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/unet630] rand_gmm_10 v0: 19s  E_truth=1.77  swept=99%  path=24.9
+    [rbf/unet630/rand_gmm_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_gmm_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_gmm_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_gmm_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/rand_gmm_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] rand_gmm_20 v0: 19s  E_truth=6.81  swept=99%  path=25.0
+    [rbf/unet630/rand_ana_poly_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_ana_poly_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_ana_poly_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_ana_poly_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/rand_ana_poly_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/unet630] rand_ana_poly_10 v0: 19s  E_truth=28.15  swept=100%  path=24.9
+    [rbf/unet630/rand_ana_poly_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_ana_poly_20] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/unet630/rand_ana_poly_20] round 2: kappa=0.525  path_len=4.97  n_obs=192
+    [rbf/unet630/rand_ana_poly_20] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/unet630/rand_ana_poly_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] rand_ana_poly_20 v0: 19s  E_truth=11.64  swept=100%  path=24.9
+    [rbf/unet630/rand_ana_poly_30] round 0: kappa=1.000  path_len=4.98  n_obs=64
+    [rbf/unet630/rand_ana_poly_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_ana_poly_30] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_ana_poly_30] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/rand_ana_poly_30] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/unet630] rand_ana_poly_30 v0: 19s  E_truth=14.34  swept=100%  path=24.9
+    [rbf/unet630/rand_gmm_complex_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_gmm_complex_0] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/unet630/rand_gmm_complex_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_gmm_complex_0] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/rand_gmm_complex_0] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/unet630] rand_gmm_complex_0 v0: 19s  E_truth=2.95  swept=98%  path=24.9
+    [rbf/unet630/rand_gmm_complex_10] round 0: kappa=1.000  path_len=4.97  n_obs=64
+    [rbf/unet630/rand_gmm_complex_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_gmm_complex_10] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/unet630/rand_gmm_complex_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/rand_gmm_complex_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/unet630] rand_gmm_complex_10 v0: 19s  E_truth=13.58  swept=98%  path=24.9
+    [rbf/unet630/rand_gmm_complex_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_gmm_complex_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_gmm_complex_20] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/unet630/rand_gmm_complex_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/rand_gmm_complex_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] rand_gmm_complex_20 v0: 19s  E_truth=1.08  swept=98%  path=24.9
+    [rbf/unet630/rand_gmm_complex_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_gmm_complex_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_gmm_complex_30] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_gmm_complex_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/rand_gmm_complex_30] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] rand_gmm_complex_30 v0: 19s  E_truth=1.54  swept=98%  path=24.9
+    [rbf/unet630/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=4.97  n_obs=64
+    [rbf/unet630/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/unet630] rand_ana_poly_complex_0 v0: 19s  E_truth=9.54  swept=100%  path=24.9
+    [rbf/unet630/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] rand_ana_poly_complex_10 v0: 19s  E_truth=2.61  swept=99%  path=24.9
+    [rbf/unet630/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/unet630/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=4.95  n_obs=320
+  [rbf/unet630] rand_ana_poly_complex_20 v0: 19s  E_truth=14.54  swept=100%  path=24.9
+    [rbf/unet630/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/unet630/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/unet630] rand_ana_poly_complex_30 v0: 19s  E_truth=10.58  swept=99%  path=24.9
+    [rbf/unet630/organic_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/organic_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/organic_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/organic_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/organic_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] organic_0 v0: 19s  E_truth=0.93  swept=100%  path=24.9
+    [rbf/unet630/organic_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/organic_10] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/unet630/organic_10] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/unet630/organic_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/organic_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/unet630] organic_10 v0: 19s  E_truth=5.34  swept=100%  path=24.9
+    [rbf/unet630/organic_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/organic_20] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/unet630/organic_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/organic_20] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/unet630/organic_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] organic_20 v0: 19s  E_truth=5.83  swept=100%  path=24.9
+    [rbf/unet630/organic_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/organic_30] round 1: kappa=0.762  path_len=4.97  n_obs=128
+    [rbf/unet630/organic_30] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/unet630/organic_30] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/unet630/organic_30] round 4: kappa=0.050  path_len=4.81  n_obs=320
+  [rbf/unet630] organic_30 v0: 19s  E_truth=22.51  swept=100%  path=24.7
+    [rbf/unet630/cjk_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/cjk_0] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/unet630/cjk_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/cjk_0] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/cjk_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] cjk_0 v0: 19s  E_truth=4.83  swept=100%  path=24.9
+    [rbf/unet630/cjk_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/cjk_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/cjk_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/cjk_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/cjk_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] cjk_10 v0: 19s  E_truth=5.69  swept=100%  path=24.9
+    [rbf/unet630/cjk_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/cjk_20] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/unet630/cjk_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/cjk_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/cjk_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/unet630] cjk_20 v0: 19s  E_truth=8.90  swept=97%  path=24.9
+    [rbf/unet630/A] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/A] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/unet630/A] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/A] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/A] round 4: kappa=0.050  path_len=4.87  n_obs=320
+  [rbf/unet630] A v1: 19s  E_truth=8.56  swept=100%  path=24.8
+    [rbf/unet630/greek_upper_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/greek_upper_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/greek_upper_0] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/unet630/greek_upper_0] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/greek_upper_0] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/unet630] greek_upper_0 v1: 19s  E_truth=8.78  swept=100%  path=24.9
+    [rbf/unet630/korean_5] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/korean_5] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/korean_5] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/korean_5] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/korean_5] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] korean_5 v1: 19s  E_truth=8.45  swept=100%  path=24.9
+    [rbf/unet630/digit_5] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/digit_5] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/digit_5] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/unet630/digit_5] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/digit_5] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/unet630] digit_5 v1: 19s  E_truth=8.25  swept=100%  path=24.9
+    [rbf/unet630/a_lc] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/a_lc] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/a_lc] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/a_lc] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/a_lc] round 4: kappa=0.050  path_len=4.96  n_obs=320
+  [rbf/unet630] a_lc v1: 19s  E_truth=8.27  swept=100%  path=24.9
+    [rbf/unet630/rand_gmm_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_gmm_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_gmm_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_gmm_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/rand_gmm_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] rand_gmm_10 v1: 19s  E_truth=2.28  swept=99%  path=25.0
+    [rbf/unet630/rand_gmm_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_gmm_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_gmm_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_gmm_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/rand_gmm_20] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/unet630] rand_gmm_20 v1: 19s  E_truth=6.93  swept=98%  path=24.9
+    [rbf/unet630/rand_ana_poly_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_ana_poly_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_ana_poly_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_ana_poly_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/rand_ana_poly_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/unet630] rand_ana_poly_10 v1: 19s  E_truth=27.96  swept=100%  path=24.9
+    [rbf/unet630/rand_ana_poly_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_ana_poly_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_ana_poly_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_ana_poly_20] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/unet630/rand_ana_poly_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] rand_ana_poly_20 v1: 19s  E_truth=10.14  swept=100%  path=24.9
+    [rbf/unet630/rand_ana_poly_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_ana_poly_30] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/unet630/rand_ana_poly_30] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_ana_poly_30] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/rand_ana_poly_30] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/unet630] rand_ana_poly_30 v1: 19s  E_truth=13.93  swept=100%  path=24.9
+    [rbf/unet630/rand_gmm_complex_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_gmm_complex_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_gmm_complex_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_gmm_complex_0] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/rand_gmm_complex_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] rand_gmm_complex_0 v1: 19s  E_truth=2.81  swept=99%  path=24.9
+    [rbf/unet630/rand_gmm_complex_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_gmm_complex_10] round 1: kappa=0.762  path_len=4.97  n_obs=128
+    [rbf/unet630/rand_gmm_complex_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_gmm_complex_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/rand_gmm_complex_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/unet630] rand_gmm_complex_10 v1: 19s  E_truth=15.11  swept=97%  path=24.9
+    [rbf/unet630/rand_gmm_complex_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_gmm_complex_20] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/unet630/rand_gmm_complex_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_gmm_complex_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/rand_gmm_complex_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] rand_gmm_complex_20 v1: 19s  E_truth=1.57  swept=99%  path=24.9
+    [rbf/unet630/rand_gmm_complex_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_gmm_complex_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_gmm_complex_30] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/unet630/rand_gmm_complex_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/rand_gmm_complex_30] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] rand_gmm_complex_30 v1: 19s  E_truth=1.81  swept=98%  path=24.9
+    [rbf/unet630/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/unet630/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/unet630/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=4.90  n_obs=320
+  [rbf/unet630] rand_ana_poly_complex_0 v1: 19s  E_truth=8.74  swept=100%  path=24.8
+    [rbf/unet630/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] rand_ana_poly_complex_10 v1: 19s  E_truth=3.80  swept=100%  path=24.9
+    [rbf/unet630/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/unet630] rand_ana_poly_complex_20 v1: 19s  E_truth=9.21  swept=100%  path=24.9
+    [rbf/unet630/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/unet630/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/unet630/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/unet630/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/unet630] rand_ana_poly_complex_30 v1: 19s  E_truth=9.84  swept=100%  path=24.9
+    [rbf/unet630/organic_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/organic_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/organic_0] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/unet630/organic_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/organic_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] organic_0 v1: 19s  E_truth=0.71  swept=100%  path=24.9
+    [rbf/unet630/organic_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/organic_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/organic_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/organic_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/organic_10] round 4: kappa=0.050  path_len=4.93  n_obs=320
+  [rbf/unet630] organic_10 v1: 19s  E_truth=8.02  swept=100%  path=24.9
+    [rbf/unet630/organic_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/organic_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/organic_20] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/unet630/organic_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/organic_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] organic_20 v1: 19s  E_truth=5.63  swept=100%  path=24.9
+    [rbf/unet630/organic_30] round 0: kappa=1.000  path_len=4.98  n_obs=64
+    [rbf/unet630/organic_30] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/unet630/organic_30] round 2: kappa=0.525  path_len=4.96  n_obs=192
+    [rbf/unet630/organic_30] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/unet630/organic_30] round 4: kappa=0.050  path_len=4.96  n_obs=320
+  [rbf/unet630] organic_30 v1: 19s  E_truth=21.58  swept=100%  path=24.9
+    [rbf/unet630/cjk_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/cjk_0] round 1: kappa=0.762  path_len=4.97  n_obs=128
+    [rbf/unet630/cjk_0] round 2: kappa=0.525  path_len=4.97  n_obs=192
+    [rbf/unet630/cjk_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/cjk_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] cjk_0 v1: 19s  E_truth=2.39  swept=100%  path=24.9
+    [rbf/unet630/cjk_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/cjk_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/cjk_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/cjk_10] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/unet630/cjk_10] round 4: kappa=0.050  path_len=4.88  n_obs=320
+  [rbf/unet630] cjk_10 v1: 19s  E_truth=4.00  swept=100%  path=24.8
+    [rbf/unet630/cjk_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/cjk_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/cjk_20] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/unet630/cjk_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/cjk_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/unet630] cjk_20 v1: 19s  E_truth=5.63  swept=100%  path=24.9
+    [rbf/unet630/A] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/A] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/A] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/A] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/unet630/A] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] A v2: 19s  E_truth=8.49  swept=100%  path=24.9
+    [rbf/unet630/greek_upper_0] round 0: kappa=1.000  path_len=4.98  n_obs=64
+    [rbf/unet630/greek_upper_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/greek_upper_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/greek_upper_0] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/unet630/greek_upper_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] greek_upper_0 v2: 19s  E_truth=11.82  swept=100%  path=24.9
+    [rbf/unet630/korean_5] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/korean_5] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/unet630/korean_5] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/korean_5] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/korean_5] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/unet630] korean_5 v2: 19s  E_truth=6.38  swept=99%  path=24.9
+    [rbf/unet630/digit_5] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/digit_5] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/digit_5] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/unet630/digit_5] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/digit_5] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] digit_5 v2: 19s  E_truth=10.52  swept=100%  path=24.9
+    [rbf/unet630/a_lc] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/a_lc] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/unet630/a_lc] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/unet630/a_lc] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/a_lc] round 4: kappa=0.050  path_len=4.96  n_obs=320
+  [rbf/unet630] a_lc v2: 19s  E_truth=9.48  swept=100%  path=24.9
+    [rbf/unet630/rand_gmm_10] round 0: kappa=1.000  path_len=4.98  n_obs=64
+    [rbf/unet630/rand_gmm_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_gmm_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_gmm_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/rand_gmm_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] rand_gmm_10 v2: 19s  E_truth=1.90  swept=97%  path=24.9
+    [rbf/unet630/rand_gmm_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_gmm_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_gmm_20] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/unet630/rand_gmm_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/rand_gmm_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] rand_gmm_20 v2: 19s  E_truth=8.79  swept=99%  path=24.9
+    [rbf/unet630/rand_ana_poly_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_ana_poly_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_ana_poly_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_ana_poly_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/rand_ana_poly_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/unet630] rand_ana_poly_10 v2: 19s  E_truth=33.75  swept=100%  path=24.9
+    [rbf/unet630/rand_ana_poly_20] round 0: kappa=1.000  path_len=4.98  n_obs=64
+    [rbf/unet630/rand_ana_poly_20] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/unet630/rand_ana_poly_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_ana_poly_20] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/unet630/rand_ana_poly_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] rand_ana_poly_20 v2: 19s  E_truth=10.06  swept=100%  path=24.9
+    [rbf/unet630/rand_ana_poly_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_ana_poly_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_ana_poly_30] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_ana_poly_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/rand_ana_poly_30] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] rand_ana_poly_30 v2: 19s  E_truth=16.17  swept=100%  path=24.9
+    [rbf/unet630/rand_gmm_complex_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_gmm_complex_0] round 1: kappa=0.762  path_len=4.96  n_obs=128
+    [rbf/unet630/rand_gmm_complex_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_gmm_complex_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/rand_gmm_complex_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] rand_gmm_complex_0 v2: 19s  E_truth=3.60  swept=97%  path=24.9
+    [rbf/unet630/rand_gmm_complex_10] round 0: kappa=1.000  path_len=4.98  n_obs=64
+    [rbf/unet630/rand_gmm_complex_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_gmm_complex_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_gmm_complex_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/rand_gmm_complex_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] rand_gmm_complex_10 v2: 19s  E_truth=6.40  swept=98%  path=24.9
+    [rbf/unet630/rand_gmm_complex_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_gmm_complex_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_gmm_complex_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_gmm_complex_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/rand_gmm_complex_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] rand_gmm_complex_20 v2: 19s  E_truth=1.17  swept=99%  path=25.0
+    [rbf/unet630/rand_gmm_complex_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_gmm_complex_30] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/unet630/rand_gmm_complex_30] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_gmm_complex_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/rand_gmm_complex_30] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] rand_gmm_complex_30 v2: 19s  E_truth=1.28  swept=98%  path=24.9
+    [rbf/unet630/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/unet630/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] rand_ana_poly_complex_0 v2: 19s  E_truth=6.39  swept=100%  path=24.9
+    [rbf/unet630/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/unet630/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/unet630] rand_ana_poly_complex_10 v2: 19s  E_truth=2.39  swept=100%  path=24.9
+    [rbf/unet630/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/unet630/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/unet630] rand_ana_poly_complex_20 v2: 19s  E_truth=12.76  swept=100%  path=24.9
+    [rbf/unet630/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/unet630] rand_ana_poly_complex_30 v2: 19s  E_truth=11.50  swept=100%  path=24.9
+    [rbf/unet630/organic_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/organic_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/organic_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/organic_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/organic_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] organic_0 v2: 19s  E_truth=1.48  swept=100%  path=24.9
+    [rbf/unet630/organic_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/organic_10] round 1: kappa=0.762  path_len=4.97  n_obs=128
+    [rbf/unet630/organic_10] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/unet630/organic_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/organic_10] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/unet630] organic_10 v2: 19s  E_truth=6.91  swept=100%  path=24.9
+    [rbf/unet630/organic_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/organic_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/organic_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/organic_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/organic_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/unet630] organic_20 v2: 19s  E_truth=5.62  swept=100%  path=24.9
+    [rbf/unet630/organic_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/organic_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/organic_30] round 2: kappa=0.525  path_len=4.97  n_obs=192
+    [rbf/unet630/organic_30] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/organic_30] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/unet630] organic_30 v2: 19s  E_truth=23.04  swept=100%  path=24.9
+    [rbf/unet630/cjk_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/cjk_0] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/unet630/cjk_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/cjk_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/cjk_0] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/unet630] cjk_0 v2: 19s  E_truth=5.46  swept=100%  path=24.9
+    [rbf/unet630/cjk_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/cjk_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/cjk_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/cjk_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/unet630/cjk_10] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/unet630] cjk_10 v2: 19s  E_truth=8.88  swept=100%  path=24.9
+    [rbf/unet630/cjk_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/unet630/cjk_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/unet630/cjk_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/unet630/cjk_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/unet630/cjk_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/unet630] cjk_20 v2: 19s  E_truth=6.54  swept=100%  path=24.9
+
+=== dit630: 75 missions ===
+    [rbf/dit630/A] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/A] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/A] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/A] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/A] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] A v0: 12s  E_truth=7.66  swept=100%  path=24.9
+    [rbf/dit630/greek_upper_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/greek_upper_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/greek_upper_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/greek_upper_0] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/greek_upper_0] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/dit630] greek_upper_0 v0: 12s  E_truth=9.22  swept=100%  path=24.9
+    [rbf/dit630/korean_5] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/korean_5] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/korean_5] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/dit630/korean_5] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/korean_5] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] korean_5 v0: 12s  E_truth=8.13  swept=99%  path=24.9
+    [rbf/dit630/digit_5] round 0: kappa=1.000  path_len=4.98  n_obs=64
+    [rbf/dit630/digit_5] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/digit_5] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/digit_5] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/digit_5] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] digit_5 v0: 12s  E_truth=10.34  swept=100%  path=24.9
+    [rbf/dit630/a_lc] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/a_lc] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/dit630/a_lc] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/a_lc] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/dit630/a_lc] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] a_lc v0: 12s  E_truth=7.95  swept=100%  path=24.9
+    [rbf/dit630/rand_gmm_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_gmm_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_gmm_10] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/dit630/rand_gmm_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/rand_gmm_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] rand_gmm_10 v0: 12s  E_truth=1.50  swept=99%  path=24.9
+    [rbf/dit630/rand_gmm_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_gmm_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_gmm_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_gmm_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/rand_gmm_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] rand_gmm_20 v0: 12s  E_truth=6.86  swept=99%  path=24.9
+    [rbf/dit630/rand_ana_poly_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_ana_poly_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_ana_poly_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_ana_poly_10] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/dit630/rand_ana_poly_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] rand_ana_poly_10 v0: 12s  E_truth=22.91  swept=100%  path=24.9
+    [rbf/dit630/rand_ana_poly_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_ana_poly_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_ana_poly_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_ana_poly_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/rand_ana_poly_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] rand_ana_poly_20 v0: 12s  E_truth=9.53  swept=100%  path=24.9
+    [rbf/dit630/rand_ana_poly_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_ana_poly_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_ana_poly_30] round 2: kappa=0.525  path_len=4.97  n_obs=192
+    [rbf/dit630/rand_ana_poly_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/rand_ana_poly_30] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] rand_ana_poly_30 v0: 12s  E_truth=14.71  swept=100%  path=24.9
+    [rbf/dit630/rand_gmm_complex_0] round 0: kappa=1.000  path_len=4.98  n_obs=64
+    [rbf/dit630/rand_gmm_complex_0] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/dit630/rand_gmm_complex_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_gmm_complex_0] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/rand_gmm_complex_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] rand_gmm_complex_0 v0: 12s  E_truth=4.35  swept=99%  path=24.9
+    [rbf/dit630/rand_gmm_complex_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_gmm_complex_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_gmm_complex_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_gmm_complex_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/rand_gmm_complex_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] rand_gmm_complex_10 v0: 12s  E_truth=11.77  swept=99%  path=24.9
+    [rbf/dit630/rand_gmm_complex_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_gmm_complex_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_gmm_complex_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_gmm_complex_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/rand_gmm_complex_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] rand_gmm_complex_20 v0: 12s  E_truth=0.63  swept=98%  path=24.9
+    [rbf/dit630/rand_gmm_complex_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_gmm_complex_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_gmm_complex_30] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_gmm_complex_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/rand_gmm_complex_30] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] rand_gmm_complex_30 v0: 12s  E_truth=1.28  swept=98%  path=24.9
+    [rbf/dit630/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] rand_ana_poly_complex_0 v0: 12s  E_truth=7.58  swept=100%  path=24.9
+    [rbf/dit630/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] rand_ana_poly_complex_10 v0: 12s  E_truth=2.23  swept=100%  path=24.9
+    [rbf/dit630/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=4.97  n_obs=128
+    [rbf/dit630/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=4.97  n_obs=192
+    [rbf/dit630/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/dit630/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] rand_ana_poly_complex_20 v0: 12s  E_truth=11.73  swept=98%  path=24.9
+    [rbf/dit630/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/dit630/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] rand_ana_poly_complex_30 v0: 12s  E_truth=10.31  swept=100%  path=24.9
+    [rbf/dit630/organic_0] round 0: kappa=1.000  path_len=4.98  n_obs=64
+    [rbf/dit630/organic_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/organic_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/organic_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/organic_0] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] organic_0 v0: 12s  E_truth=1.20  swept=99%  path=24.9
+    [rbf/dit630/organic_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/organic_10] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/dit630/organic_10] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/dit630/organic_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/organic_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] organic_10 v0: 12s  E_truth=4.80  swept=100%  path=24.9
+    [rbf/dit630/organic_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/organic_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/organic_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/organic_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/organic_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] organic_20 v0: 12s  E_truth=5.20  swept=100%  path=24.9
+    [rbf/dit630/organic_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/organic_30] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/dit630/organic_30] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/dit630/organic_30] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/organic_30] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] organic_30 v0: 12s  E_truth=23.60  swept=100%  path=24.9
+    [rbf/dit630/cjk_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/cjk_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/cjk_0] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/dit630/cjk_0] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/cjk_0] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] cjk_0 v0: 12s  E_truth=1.85  swept=99%  path=24.9
+    [rbf/dit630/cjk_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/cjk_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/cjk_10] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/dit630/cjk_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/cjk_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] cjk_10 v0: 12s  E_truth=6.00  swept=100%  path=24.9
+    [rbf/dit630/cjk_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/cjk_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/cjk_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/cjk_20] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/dit630/cjk_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] cjk_20 v0: 12s  E_truth=6.00  swept=100%  path=24.9
+    [rbf/dit630/A] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/A] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/A] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/A] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/A] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] A v1: 12s  E_truth=8.09  swept=100%  path=24.9
+    [rbf/dit630/greek_upper_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/greek_upper_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/greek_upper_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/greek_upper_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/greek_upper_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] greek_upper_0 v1: 12s  E_truth=7.45  swept=100%  path=24.9
+    [rbf/dit630/korean_5] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/korean_5] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/korean_5] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/korean_5] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/korean_5] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] korean_5 v1: 12s  E_truth=5.94  swept=100%  path=24.9
+    [rbf/dit630/digit_5] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/digit_5] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/digit_5] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/digit_5] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/digit_5] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] digit_5 v1: 12s  E_truth=10.27  swept=100%  path=24.9
+    [rbf/dit630/a_lc] round 0: kappa=1.000  path_len=4.98  n_obs=64
+    [rbf/dit630/a_lc] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/a_lc] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/dit630/a_lc] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/dit630/a_lc] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] a_lc v1: 12s  E_truth=7.63  swept=100%  path=24.9
+    [rbf/dit630/rand_gmm_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_gmm_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_gmm_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_gmm_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/rand_gmm_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] rand_gmm_10 v1: 12s  E_truth=2.76  swept=98%  path=24.9
+    [rbf/dit630/rand_gmm_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_gmm_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_gmm_20] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/dit630/rand_gmm_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/rand_gmm_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] rand_gmm_20 v1: 12s  E_truth=3.87  swept=99%  path=24.9
+    [rbf/dit630/rand_ana_poly_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_ana_poly_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_ana_poly_10] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/dit630/rand_ana_poly_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/rand_ana_poly_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] rand_ana_poly_10 v1: 12s  E_truth=34.60  swept=100%  path=24.9
+    [rbf/dit630/rand_ana_poly_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_ana_poly_20] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/dit630/rand_ana_poly_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_ana_poly_20] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/dit630/rand_ana_poly_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] rand_ana_poly_20 v1: 12s  E_truth=10.70  swept=100%  path=24.9
+    [rbf/dit630/rand_ana_poly_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_ana_poly_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_ana_poly_30] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/dit630/rand_ana_poly_30] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/dit630/rand_ana_poly_30] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/dit630] rand_ana_poly_30 v1: 12s  E_truth=12.17  swept=100%  path=24.9
+    [rbf/dit630/rand_gmm_complex_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_gmm_complex_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_gmm_complex_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_gmm_complex_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/rand_gmm_complex_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] rand_gmm_complex_0 v1: 12s  E_truth=1.99  swept=99%  path=24.9
+    [rbf/dit630/rand_gmm_complex_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_gmm_complex_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_gmm_complex_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_gmm_complex_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/rand_gmm_complex_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] rand_gmm_complex_10 v1: 12s  E_truth=7.15  swept=98%  path=24.9
+    [rbf/dit630/rand_gmm_complex_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_gmm_complex_20] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/dit630/rand_gmm_complex_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_gmm_complex_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/rand_gmm_complex_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] rand_gmm_complex_20 v1: 12s  E_truth=1.40  swept=98%  path=24.9
+    [rbf/dit630/rand_gmm_complex_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_gmm_complex_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_gmm_complex_30] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/dit630/rand_gmm_complex_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/rand_gmm_complex_30] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] rand_gmm_complex_30 v1: 12s  E_truth=1.09  swept=98%  path=24.9
+    [rbf/dit630/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=4.92  n_obs=320
+  [rbf/dit630] rand_ana_poly_complex_0 v1: 12s  E_truth=11.72  swept=100%  path=24.9
+    [rbf/dit630/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] rand_ana_poly_complex_10 v1: 12s  E_truth=3.28  swept=99%  path=24.9
+    [rbf/dit630/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=4.97  n_obs=128
+    [rbf/dit630/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/dit630/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] rand_ana_poly_complex_20 v1: 12s  E_truth=10.29  swept=100%  path=24.9
+    [rbf/dit630/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/dit630/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=4.96  n_obs=320
+  [rbf/dit630] rand_ana_poly_complex_30 v1: 12s  E_truth=10.58  swept=99%  path=24.9
+    [rbf/dit630/organic_0] round 0: kappa=1.000  path_len=4.98  n_obs=64
+    [rbf/dit630/organic_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/organic_0] round 2: kappa=0.525  path_len=4.97  n_obs=192
+    [rbf/dit630/organic_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/organic_0] round 4: kappa=0.050  path_len=4.71  n_obs=320
+  [rbf/dit630] organic_0 v1: 12s  E_truth=1.58  swept=100%  path=24.6
+    [rbf/dit630/organic_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/organic_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/organic_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/organic_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/organic_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] organic_10 v1: 12s  E_truth=6.69  swept=99%  path=24.9
+    [rbf/dit630/organic_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/organic_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/organic_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/organic_20] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/dit630/organic_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] organic_20 v1: 12s  E_truth=5.41  swept=100%  path=24.9
+    [rbf/dit630/organic_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/organic_30] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/dit630/organic_30] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/organic_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/organic_30] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] organic_30 v1: 12s  E_truth=24.48  swept=100%  path=24.9
+    [rbf/dit630/cjk_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/cjk_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/cjk_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/cjk_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/cjk_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] cjk_0 v1: 12s  E_truth=4.38  swept=99%  path=25.0
+    [rbf/dit630/cjk_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/cjk_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/cjk_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/cjk_10] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/dit630/cjk_10] round 4: kappa=0.050  path_len=4.49  n_obs=320
+  [rbf/dit630] cjk_10 v1: 12s  E_truth=5.61  swept=99%  path=24.4
+    [rbf/dit630/cjk_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/cjk_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/cjk_20] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/dit630/cjk_20] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/dit630/cjk_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] cjk_20 v1: 12s  E_truth=7.79  swept=99%  path=24.9
+    [rbf/dit630/A] round 0: kappa=1.000  path_len=4.98  n_obs=64
+    [rbf/dit630/A] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/dit630/A] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/A] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/dit630/A] round 4: kappa=0.050  path_len=4.82  n_obs=320
+  [rbf/dit630] A v2: 12s  E_truth=9.13  swept=100%  path=24.7
+    [rbf/dit630/greek_upper_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/greek_upper_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/greek_upper_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/greek_upper_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/greek_upper_0] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/dit630] greek_upper_0 v2: 12s  E_truth=9.36  swept=100%  path=24.9
+    [rbf/dit630/korean_5] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/korean_5] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/korean_5] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/dit630/korean_5] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/korean_5] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] korean_5 v2: 12s  E_truth=7.54  swept=100%  path=24.9
+    [rbf/dit630/digit_5] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/digit_5] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/digit_5] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/digit_5] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/dit630/digit_5] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] digit_5 v2: 12s  E_truth=8.51  swept=100%  path=24.9
+    [rbf/dit630/a_lc] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/a_lc] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/a_lc] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/a_lc] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/a_lc] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] a_lc v2: 12s  E_truth=10.47  swept=100%  path=24.9
+    [rbf/dit630/rand_gmm_10] round 0: kappa=1.000  path_len=4.98  n_obs=64
+    [rbf/dit630/rand_gmm_10] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/dit630/rand_gmm_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_gmm_10] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/dit630/rand_gmm_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] rand_gmm_10 v2: 12s  E_truth=2.73  swept=100%  path=24.9
+    [rbf/dit630/rand_gmm_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_gmm_20] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/dit630/rand_gmm_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_gmm_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/rand_gmm_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] rand_gmm_20 v2: 12s  E_truth=7.36  swept=99%  path=24.9
+    [rbf/dit630/rand_ana_poly_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_ana_poly_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_ana_poly_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_ana_poly_10] round 3: kappa=0.288  path_len=4.96  n_obs=256
+    [rbf/dit630/rand_ana_poly_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] rand_ana_poly_10 v2: 12s  E_truth=27.37  swept=100%  path=24.9
+    [rbf/dit630/rand_ana_poly_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_ana_poly_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_ana_poly_20] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/dit630/rand_ana_poly_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/rand_ana_poly_20] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/dit630] rand_ana_poly_20 v2: 12s  E_truth=9.71  swept=100%  path=24.9
+    [rbf/dit630/rand_ana_poly_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_ana_poly_30] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/dit630/rand_ana_poly_30] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_ana_poly_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/rand_ana_poly_30] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] rand_ana_poly_30 v2: 12s  E_truth=10.13  swept=100%  path=24.9
+    [rbf/dit630/rand_gmm_complex_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_gmm_complex_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_gmm_complex_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_gmm_complex_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/rand_gmm_complex_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] rand_gmm_complex_0 v2: 12s  E_truth=2.43  swept=99%  path=25.0
+    [rbf/dit630/rand_gmm_complex_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_gmm_complex_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_gmm_complex_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_gmm_complex_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/rand_gmm_complex_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] rand_gmm_complex_10 v2: 12s  E_truth=9.97  swept=98%  path=25.0
+    [rbf/dit630/rand_gmm_complex_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_gmm_complex_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_gmm_complex_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_gmm_complex_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/rand_gmm_complex_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] rand_gmm_complex_20 v2: 12s  E_truth=2.15  swept=99%  path=24.9
+    [rbf/dit630/rand_gmm_complex_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_gmm_complex_30] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/dit630/rand_gmm_complex_30] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_gmm_complex_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/rand_gmm_complex_30] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] rand_gmm_complex_30 v2: 12s  E_truth=1.91  swept=99%  path=24.9
+    [rbf/dit630/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/dit630/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=4.97  n_obs=192
+    [rbf/dit630/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] rand_ana_poly_complex_0 v2: 12s  E_truth=9.54  swept=99%  path=24.9
+    [rbf/dit630/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/dit630] rand_ana_poly_complex_10 v2: 12s  E_truth=2.75  swept=100%  path=24.9
+    [rbf/dit630/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/dit630] rand_ana_poly_complex_20 v2: 12s  E_truth=10.59  swept=100%  path=24.9
+    [rbf/dit630/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/dit630/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/dit630/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] rand_ana_poly_complex_30 v2: 12s  E_truth=11.33  swept=100%  path=24.9
+    [rbf/dit630/organic_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/organic_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/organic_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/organic_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/organic_0] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] organic_0 v2: 12s  E_truth=1.26  swept=100%  path=24.9
+    [rbf/dit630/organic_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/organic_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/organic_10] round 2: kappa=0.525  path_len=4.96  n_obs=192
+    [rbf/dit630/organic_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/organic_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] organic_10 v2: 12s  E_truth=4.90  swept=100%  path=24.9
+    [rbf/dit630/organic_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/organic_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/organic_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/organic_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/organic_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] organic_20 v2: 12s  E_truth=6.99  swept=100%  path=24.9
+    [rbf/dit630/organic_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/organic_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/organic_30] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/organic_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/organic_30] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/dit630] organic_30 v2: 12s  E_truth=22.81  swept=100%  path=24.9
+    [rbf/dit630/cjk_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/cjk_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/cjk_0] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/dit630/cjk_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/dit630/cjk_0] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] cjk_0 v2: 12s  E_truth=4.07  swept=100%  path=24.9
+    [rbf/dit630/cjk_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/cjk_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/cjk_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/dit630/cjk_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/cjk_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/dit630] cjk_10 v2: 12s  E_truth=5.60  swept=100%  path=24.9
+    [rbf/dit630/cjk_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/dit630/cjk_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/dit630/cjk_20] round 2: kappa=0.525  path_len=4.97  n_obs=192
+    [rbf/dit630/cjk_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/dit630/cjk_20] round 4: kappa=0.050  path_len=4.96  n_obs=320
+  [rbf/dit630] cjk_20 v2: 12s  E_truth=6.13  swept=100%  path=24.9
+
+=== selfsup: 75 missions ===
+    [rbf/selfsup/A] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/A] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/selfsup/A] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/A] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/A] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] A v0: 7s  E_truth=6.89  swept=100%  path=24.9
+    [rbf/selfsup/greek_upper_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/greek_upper_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/greek_upper_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/greek_upper_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/greek_upper_0] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] greek_upper_0 v0: 7s  E_truth=8.48  swept=100%  path=24.9
+    [rbf/selfsup/korean_5] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/korean_5] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/korean_5] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/korean_5] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/korean_5] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] korean_5 v0: 7s  E_truth=6.15  swept=99%  path=24.9
+    [rbf/selfsup/digit_5] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/digit_5] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/digit_5] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/digit_5] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/digit_5] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] digit_5 v0: 7s  E_truth=9.00  swept=100%  path=24.9
+    [rbf/selfsup/a_lc] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/a_lc] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/a_lc] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/a_lc] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/selfsup/a_lc] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] a_lc v0: 7s  E_truth=9.34  swept=100%  path=24.9
+    [rbf/selfsup/rand_gmm_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_gmm_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_gmm_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/rand_gmm_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_gmm_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] rand_gmm_10 v0: 7s  E_truth=1.66  swept=99%  path=24.9
+    [rbf/selfsup/rand_gmm_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_gmm_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_gmm_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/rand_gmm_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_gmm_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] rand_gmm_20 v0: 7s  E_truth=12.12  swept=97%  path=24.9
+    [rbf/selfsup/rand_ana_poly_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_ana_poly_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_ana_poly_10] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/selfsup/rand_ana_poly_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/selfsup/rand_ana_poly_10] round 4: kappa=0.050  path_len=4.89  n_obs=320
+  [rbf/selfsup] rand_ana_poly_10 v0: 7s  E_truth=26.20  swept=100%  path=24.8
+    [rbf/selfsup/rand_ana_poly_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_ana_poly_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_ana_poly_20] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/selfsup/rand_ana_poly_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_ana_poly_20] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/selfsup] rand_ana_poly_20 v0: 7s  E_truth=10.10  swept=100%  path=24.9
+    [rbf/selfsup/rand_ana_poly_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_ana_poly_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_ana_poly_30] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/selfsup/rand_ana_poly_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_ana_poly_30] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/selfsup] rand_ana_poly_30 v0: 7s  E_truth=14.31  swept=100%  path=24.9
+    [rbf/selfsup/rand_gmm_complex_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_gmm_complex_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_gmm_complex_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/rand_gmm_complex_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_gmm_complex_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] rand_gmm_complex_0 v0: 7s  E_truth=4.21  swept=97%  path=24.9
+    [rbf/selfsup/rand_gmm_complex_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_gmm_complex_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_gmm_complex_10] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/selfsup/rand_gmm_complex_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_gmm_complex_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] rand_gmm_complex_10 v0: 7s  E_truth=9.12  swept=99%  path=24.9
+    [rbf/selfsup/rand_gmm_complex_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_gmm_complex_20] round 1: kappa=0.762  path_len=4.97  n_obs=128
+    [rbf/selfsup/rand_gmm_complex_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/rand_gmm_complex_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/selfsup/rand_gmm_complex_20] round 4: kappa=0.050  path_len=4.94  n_obs=320
+  [rbf/selfsup] rand_gmm_complex_20 v0: 7s  E_truth=1.02  swept=98%  path=24.9
+    [rbf/selfsup/rand_gmm_complex_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_gmm_complex_30] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/selfsup/rand_gmm_complex_30] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/selfsup/rand_gmm_complex_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_gmm_complex_30] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/selfsup] rand_gmm_complex_30 v0: 7s  E_truth=1.77  swept=97%  path=24.9
+    [rbf/selfsup/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/selfsup/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/selfsup] rand_ana_poly_complex_0 v0: 7s  E_truth=7.83  swept=100%  path=24.9
+    [rbf/selfsup/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] rand_ana_poly_complex_10 v0: 7s  E_truth=4.60  swept=100%  path=25.0
+    [rbf/selfsup/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] rand_ana_poly_complex_20 v0: 7s  E_truth=12.51  swept=99%  path=24.9
+    [rbf/selfsup/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=4.97  n_obs=192
+    [rbf/selfsup/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/selfsup/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] rand_ana_poly_complex_30 v0: 7s  E_truth=10.18  swept=98%  path=24.9
+    [rbf/selfsup/organic_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/organic_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/organic_0] round 2: kappa=0.525  path_len=4.97  n_obs=192
+    [rbf/selfsup/organic_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/organic_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] organic_0 v0: 7s  E_truth=1.59  swept=98%  path=24.9
+    [rbf/selfsup/organic_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/organic_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/organic_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/organic_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/selfsup/organic_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] organic_10 v0: 7s  E_truth=5.39  swept=100%  path=24.9
+    [rbf/selfsup/organic_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/organic_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/organic_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/organic_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/organic_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] organic_20 v0: 7s  E_truth=9.83  swept=100%  path=24.9
+    [rbf/selfsup/organic_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/organic_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/organic_30] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/selfsup/organic_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/organic_30] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/selfsup] organic_30 v0: 7s  E_truth=24.74  swept=100%  path=24.9
+    [rbf/selfsup/cjk_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/cjk_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/cjk_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/cjk_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/cjk_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] cjk_0 v0: 7s  E_truth=2.71  swept=98%  path=24.9
+    [rbf/selfsup/cjk_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/cjk_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/cjk_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/cjk_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/cjk_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] cjk_10 v0: 7s  E_truth=6.78  swept=100%  path=25.0
+    [rbf/selfsup/cjk_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/cjk_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/cjk_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/cjk_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/cjk_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] cjk_20 v0: 7s  E_truth=4.56  swept=99%  path=24.9
+    [rbf/selfsup/A] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/A] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/selfsup/A] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/A] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/selfsup/A] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] A v1: 7s  E_truth=7.18  swept=100%  path=24.9
+    [rbf/selfsup/greek_upper_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/greek_upper_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/greek_upper_0] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/selfsup/greek_upper_0] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/selfsup/greek_upper_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] greek_upper_0 v1: 7s  E_truth=6.90  swept=100%  path=24.9
+    [rbf/selfsup/korean_5] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/korean_5] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/korean_5] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/korean_5] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/korean_5] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] korean_5 v1: 7s  E_truth=5.54  swept=99%  path=24.9
+    [rbf/selfsup/digit_5] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/digit_5] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/digit_5] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/selfsup/digit_5] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/selfsup/digit_5] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] digit_5 v1: 7s  E_truth=10.25  swept=100%  path=24.9
+    [rbf/selfsup/a_lc] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/a_lc] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/a_lc] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/selfsup/a_lc] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/a_lc] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] a_lc v1: 7s  E_truth=9.66  swept=100%  path=24.9
+    [rbf/selfsup/rand_gmm_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_gmm_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_gmm_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/rand_gmm_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_gmm_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] rand_gmm_10 v1: 7s  E_truth=1.45  swept=98%  path=24.9
+    [rbf/selfsup/rand_gmm_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_gmm_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_gmm_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/rand_gmm_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_gmm_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] rand_gmm_20 v1: 7s  E_truth=7.95  swept=99%  path=24.9
+    [rbf/selfsup/rand_ana_poly_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_ana_poly_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_ana_poly_10] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/selfsup/rand_ana_poly_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_ana_poly_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] rand_ana_poly_10 v1: 7s  E_truth=21.47  swept=100%  path=24.9
+    [rbf/selfsup/rand_ana_poly_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_ana_poly_20] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/selfsup/rand_ana_poly_20] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/selfsup/rand_ana_poly_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/selfsup/rand_ana_poly_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] rand_ana_poly_20 v1: 7s  E_truth=8.61  swept=100%  path=24.9
+    [rbf/selfsup/rand_ana_poly_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_ana_poly_30] round 1: kappa=0.762  path_len=4.97  n_obs=128
+    [rbf/selfsup/rand_ana_poly_30] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/rand_ana_poly_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_ana_poly_30] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/selfsup] rand_ana_poly_30 v1: 7s  E_truth=12.81  swept=100%  path=24.9
+    [rbf/selfsup/rand_gmm_complex_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_gmm_complex_0] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/selfsup/rand_gmm_complex_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/rand_gmm_complex_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_gmm_complex_0] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] rand_gmm_complex_0 v1: 7s  E_truth=4.06  swept=98%  path=24.9
+    [rbf/selfsup/rand_gmm_complex_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_gmm_complex_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_gmm_complex_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/rand_gmm_complex_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_gmm_complex_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] rand_gmm_complex_10 v1: 7s  E_truth=7.75  swept=98%  path=24.9
+    [rbf/selfsup/rand_gmm_complex_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_gmm_complex_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_gmm_complex_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/rand_gmm_complex_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_gmm_complex_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] rand_gmm_complex_20 v1: 7s  E_truth=0.68  swept=98%  path=25.0
+    [rbf/selfsup/rand_gmm_complex_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_gmm_complex_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_gmm_complex_30] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/rand_gmm_complex_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_gmm_complex_30] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] rand_gmm_complex_30 v1: 7s  E_truth=1.41  swept=96%  path=25.0
+    [rbf/selfsup/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/selfsup/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] rand_ana_poly_complex_0 v1: 7s  E_truth=9.67  swept=100%  path=24.9
+    [rbf/selfsup/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/selfsup/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] rand_ana_poly_complex_10 v1: 7s  E_truth=3.47  swept=100%  path=24.9
+    [rbf/selfsup/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/selfsup/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/selfsup/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/selfsup] rand_ana_poly_complex_20 v1: 7s  E_truth=10.98  swept=100%  path=24.9
+    [rbf/selfsup/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/selfsup/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/selfsup/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/selfsup/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/selfsup] rand_ana_poly_complex_30 v1: 7s  E_truth=8.84  swept=100%  path=24.9
+    [rbf/selfsup/organic_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/organic_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/organic_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/organic_0] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/selfsup/organic_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] organic_0 v1: 7s  E_truth=0.91  swept=99%  path=24.9
+    [rbf/selfsup/organic_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/organic_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/organic_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/organic_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/selfsup/organic_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] organic_10 v1: 7s  E_truth=4.95  swept=99%  path=24.9
+    [rbf/selfsup/organic_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/organic_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/organic_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/organic_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/organic_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] organic_20 v1: 7s  E_truth=6.08  swept=100%  path=24.9
+    [rbf/selfsup/organic_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/organic_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/organic_30] round 2: kappa=0.525  path_len=4.97  n_obs=192
+    [rbf/selfsup/organic_30] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/selfsup/organic_30] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/selfsup] organic_30 v1: 7s  E_truth=25.55  swept=100%  path=24.9
+    [rbf/selfsup/cjk_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/cjk_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/cjk_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/cjk_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/cjk_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] cjk_0 v1: 7s  E_truth=1.24  swept=99%  path=25.0
+    [rbf/selfsup/cjk_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/cjk_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/cjk_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/cjk_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/selfsup/cjk_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] cjk_10 v1: 7s  E_truth=3.78  swept=100%  path=24.9
+    [rbf/selfsup/cjk_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/cjk_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/cjk_20] round 2: kappa=0.525  path_len=4.97  n_obs=192
+    [rbf/selfsup/cjk_20] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/selfsup/cjk_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] cjk_20 v1: 7s  E_truth=3.34  swept=100%  path=24.9
+    [rbf/selfsup/A] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/A] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/A] round 2: kappa=0.525  path_len=4.97  n_obs=192
+    [rbf/selfsup/A] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/selfsup/A] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] A v2: 7s  E_truth=8.06  swept=100%  path=24.9
+    [rbf/selfsup/greek_upper_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/greek_upper_0] round 1: kappa=0.762  path_len=4.98  n_obs=128
+    [rbf/selfsup/greek_upper_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/greek_upper_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/greek_upper_0] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/selfsup] greek_upper_0 v2: 7s  E_truth=8.04  swept=99%  path=24.9
+    [rbf/selfsup/korean_5] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/korean_5] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/korean_5] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/korean_5] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/korean_5] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] korean_5 v2: 7s  E_truth=4.41  swept=100%  path=25.0
+    [rbf/selfsup/digit_5] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/digit_5] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/digit_5] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/digit_5] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/digit_5] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] digit_5 v2: 7s  E_truth=7.66  swept=100%  path=24.9
+    [rbf/selfsup/a_lc] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/a_lc] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/a_lc] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/a_lc] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/a_lc] round 4: kappa=0.050  path_len=4.96  n_obs=320
+  [rbf/selfsup] a_lc v2: 7s  E_truth=8.27  swept=100%  path=24.9
+    [rbf/selfsup/rand_gmm_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_gmm_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_gmm_10] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/selfsup/rand_gmm_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_gmm_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] rand_gmm_10 v2: 7s  E_truth=1.55  swept=98%  path=24.9
+    [rbf/selfsup/rand_gmm_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_gmm_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_gmm_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/rand_gmm_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_gmm_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] rand_gmm_20 v2: 7s  E_truth=10.90  swept=95%  path=24.9
+    [rbf/selfsup/rand_ana_poly_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_ana_poly_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_ana_poly_10] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/selfsup/rand_ana_poly_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_ana_poly_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] rand_ana_poly_10 v2: 7s  E_truth=31.19  swept=100%  path=24.9
+    [rbf/selfsup/rand_ana_poly_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_ana_poly_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_ana_poly_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/rand_ana_poly_20] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/selfsup/rand_ana_poly_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] rand_ana_poly_20 v2: 7s  E_truth=9.46  swept=100%  path=24.9
+    [rbf/selfsup/rand_ana_poly_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_ana_poly_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_ana_poly_30] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/selfsup/rand_ana_poly_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_ana_poly_30] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] rand_ana_poly_30 v2: 7s  E_truth=17.02  swept=100%  path=24.9
+    [rbf/selfsup/rand_gmm_complex_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_gmm_complex_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_gmm_complex_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/rand_gmm_complex_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_gmm_complex_0] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] rand_gmm_complex_0 v2: 7s  E_truth=5.15  swept=97%  path=24.9
+    [rbf/selfsup/rand_gmm_complex_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_gmm_complex_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_gmm_complex_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/rand_gmm_complex_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_gmm_complex_10] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] rand_gmm_complex_10 v2: 7s  E_truth=12.42  swept=97%  path=24.9
+    [rbf/selfsup/rand_gmm_complex_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_gmm_complex_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_gmm_complex_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/rand_gmm_complex_20] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_gmm_complex_20] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] rand_gmm_complex_20 v2: 7s  E_truth=1.10  swept=97%  path=24.9
+    [rbf/selfsup/rand_gmm_complex_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_gmm_complex_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_gmm_complex_30] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/rand_gmm_complex_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_gmm_complex_30] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] rand_gmm_complex_30 v2: 7s  E_truth=1.90  swept=97%  path=24.9
+    [rbf/selfsup/rand_ana_poly_complex_0] round 0: kappa=1.000  path_len=4.98  n_obs=64
+    [rbf/selfsup/rand_ana_poly_complex_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_ana_poly_complex_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/rand_ana_poly_complex_0] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/selfsup/rand_ana_poly_complex_0] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/selfsup] rand_ana_poly_complex_0 v2: 7s  E_truth=10.11  swept=100%  path=24.9
+    [rbf/selfsup/rand_ana_poly_complex_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_ana_poly_complex_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_ana_poly_complex_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/rand_ana_poly_complex_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_ana_poly_complex_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] rand_ana_poly_complex_10 v2: 7s  E_truth=3.20  swept=100%  path=24.9
+    [rbf/selfsup/rand_ana_poly_complex_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_ana_poly_complex_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_ana_poly_complex_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/rand_ana_poly_complex_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/selfsup/rand_ana_poly_complex_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] rand_ana_poly_complex_20 v2: 7s  E_truth=14.09  swept=99%  path=24.9
+    [rbf/selfsup/rand_ana_poly_complex_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/rand_ana_poly_complex_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/rand_ana_poly_complex_30] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/rand_ana_poly_complex_30] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/rand_ana_poly_complex_30] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] rand_ana_poly_complex_30 v2: 7s  E_truth=8.47  swept=100%  path=24.9
+    [rbf/selfsup/organic_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/organic_0] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/organic_0] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/selfsup/organic_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/organic_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] organic_0 v2: 7s  E_truth=1.70  swept=99%  path=24.9
+    [rbf/selfsup/organic_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/organic_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/organic_10] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/organic_10] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/organic_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] organic_10 v2: 7s  E_truth=3.18  swept=100%  path=24.9
+    [rbf/selfsup/organic_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/organic_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/organic_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/organic_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/selfsup/organic_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] organic_20 v2: 7s  E_truth=8.02  swept=100%  path=24.9
+    [rbf/selfsup/organic_30] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/organic_30] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/organic_30] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/selfsup/organic_30] round 3: kappa=0.288  path_len=4.97  n_obs=256
+    [rbf/selfsup/organic_30] round 4: kappa=0.050  path_len=4.97  n_obs=320
+  [rbf/selfsup] organic_30 v2: 7s  E_truth=24.19  swept=100%  path=24.9
+    [rbf/selfsup/cjk_0] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/cjk_0] round 1: kappa=0.762  path_len=5.00  n_obs=128
+    [rbf/selfsup/cjk_0] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/cjk_0] round 3: kappa=0.288  path_len=4.99  n_obs=256
+    [rbf/selfsup/cjk_0] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] cjk_0 v2: 7s  E_truth=1.80  swept=100%  path=25.0
+    [rbf/selfsup/cjk_10] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/cjk_10] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/cjk_10] round 2: kappa=0.525  path_len=4.98  n_obs=192
+    [rbf/selfsup/cjk_10] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/selfsup/cjk_10] round 4: kappa=0.050  path_len=4.99  n_obs=320
+  [rbf/selfsup] cjk_10 v2: 7s  E_truth=3.02  swept=99%  path=24.9
+    [rbf/selfsup/cjk_20] round 0: kappa=1.000  path_len=4.99  n_obs=64
+    [rbf/selfsup/cjk_20] round 1: kappa=0.762  path_len=4.99  n_obs=128
+    [rbf/selfsup/cjk_20] round 2: kappa=0.525  path_len=4.99  n_obs=192
+    [rbf/selfsup/cjk_20] round 3: kappa=0.288  path_len=4.98  n_obs=256
+    [rbf/selfsup/cjk_20] round 4: kappa=0.050  path_len=4.98  n_obs=320
+  [rbf/selfsup] cjk_20 v2: 7s  E_truth=3.85  swept=99%  path=24.9
+
+=== plots + tables ===
+  Saved: C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended\rbf\A.png
+  Saved: C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended\rbf\greek_upper_0.png
+  Saved: C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended\rbf\korean_5.png
+  Saved: C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended\rbf\digit_5.png
+  Saved: C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended\rbf\a_lc.png
+  Saved: C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended\rbf\rand_gmm_10.png
+  Saved: C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended\rbf\rand_gmm_20.png
+  Saved: C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended\rbf\rand_ana_poly_10.png
+  Saved: C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended\rbf\rand_ana_poly_20.png
+  Saved: C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended\rbf\rand_ana_poly_30.png
+  Saved: C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended\rbf\rand_gmm_complex_0.png
+  Saved: C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended\rbf\rand_gmm_complex_10.png
+  Saved: C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended\rbf\rand_gmm_complex_20.png
+  Saved: C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended\rbf\rand_gmm_complex_30.png
+  Saved: C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended\rbf\rand_ana_poly_complex_0.png
+  Saved: C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended\rbf\rand_ana_poly_complex_10.png
+  Saved: C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended\rbf\rand_ana_poly_complex_20.png
+  Saved: C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended\rbf\rand_ana_poly_complex_30.png
+  Saved: C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended\rbf\organic_0.png
+  Saved: C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended\rbf\organic_10.png
+  Saved: C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended\rbf\organic_20.png
+  Saved: C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended\rbf\organic_30.png
+  Saved: C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended\rbf\cjk_0.png
+  Saved: C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended\rbf\cjk_10.png
+  Saved: C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended\rbf\cjk_20.png
+  tables + aggregate plots in C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\plots\exploration_comparison_budget5\extended

@@ -419,6 +419,7 @@ def plot_overview(out_dir, comp_rows, mission_rows, hw):
     if mission_rows:
         keys = sorted({(r['method'], r['kernel']) for r in mission_rows})
         stages = [('t_target', '#B0BEC5'), ('t_init', '#1565C0'), ('t_refine', '#E65100'), ('t_belief', '#00897B')]
+        tick_x, tick_labels = [], []
         for ki, kernel in enumerate(sorted({k for _, k in keys})):
             ms = [m for m, k in keys if k == kernel]
             x = np.arange(len(ms)) + ki * (len(ms) + 1)
@@ -430,8 +431,11 @@ def plot_overview(out_dir, comp_rows, mission_rows, hw):
                                                          if r['method'] == m and r['kernel'] == kernel}]) for m in ms])
                 ax.bar(x, vals, bottom=bottom, color=col, label=st if ki == 0 else None, width=0.8)
                 bottom += vals
-            ax.set_xticks(x)
-            ax.set_xticklabels([f'{m}\n({kernel})' for m in ms], rotation=60, fontsize=6.5, ha='right')
+            tick_x.extend(x)
+            tick_labels.extend(f'{rec.METHOD_LABEL.get(m, m)} ({kernel})' for m in ms)
+        # one set of ticks for ALL kernels (setting them inside the loop kept only the last kernel's labels)
+        ax.set_xticks(tick_x)
+        ax.set_xticklabels(tick_labels, rotation=60, fontsize=6.5, ha='right')
     ax.set_ylabel('seconds per mission (all rounds)', color=MUTED)
     ax.set_title('Full mission: where the time goes', fontsize=10, color=TEXT)
     ax.legend(fontsize=7, frameon=False); style(ax)
@@ -447,6 +451,21 @@ def plot_overview(out_dir, comp_rows, mission_rows, hw):
     fig.savefig(path, dpi=120, facecolor='white')
     plt.close(fig)
     print(f'  figure: {path}')
+
+
+def plot_from_files(out_dir):
+    """Re-render the overview figure from the stored CSV / JSON files (no new timing)."""
+    import csv
+    with open(os.path.join(out_dir, 'timing_components.csv'), newline='', encoding='utf-8') as f:
+        comp_rows = list(csv.DictReader(f))
+    with open(os.path.join(out_dir, 'timing_missions_rounds.csv'), newline='', encoding='utf-8') as f:
+        mission_rows = list(csv.DictReader(f))
+    for r in mission_rows:
+        for k in ('t_target', 't_init', 't_refine', 't_belief'):
+            r[k] = float(r[k])
+    with open(os.path.join(out_dir, 'hardware.json'), encoding='utf-8') as f:
+        hw = json.load(f)['hardware']
+    plot_overview(out_dir, comp_rows, mission_rows, hw)
 
 
 # ===========================================================================
@@ -487,6 +506,8 @@ def main():
     p.add_argument('--np_ckpt', type=str, default=None)
     p.add_argument('--gp_goal_source', type=str, default='mean', choices=['mean', 'phi'])
     p.add_argument('--smoke', action='store_true', help='Tiny sizes, separate folder (mechanics only).')
+    p.add_argument('--plot_only', action='store_true',
+                   help='Re-render timing_overview.png from the CSV/JSON files of an existing run (no timing).')
     p.add_argument('--dry_run', action='store_true')
     p.add_argument('--device', type=str, default='cuda' if torch.cuda.is_available() else 'cpu')
     p.add_argument('--obstacles', type=str, default='none', choices=['none'] + sorted(wo.LAYOUTS),
@@ -531,6 +552,9 @@ def main():
           f'  belief:  {a.belief_kernels} x n_obs {a.nobs_sweep}\n'
           f'  missions: {len(a.methods)} methods x {len(a.kernels)} kernels x {len(a.shapes)} shapes x '
           f'{a.mission_reps} reps, {a.n_rounds} rounds, n_init={a.n_init}, n_iters={a.n_iters}')
+    if a.plot_only:
+        plot_from_files(out_dir)
+        return
     if a.dry_run:
         return
     os.makedirs(out_dir, exist_ok=True)
