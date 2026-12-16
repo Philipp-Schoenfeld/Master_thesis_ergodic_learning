@@ -1,0 +1,217 @@
+panel,position,method,metric,mean_rank,mean_value
+Round 1,1,lawn,E_truth,3.051,19.63224
+Round 1,1,lawn,E_belief,3.154,17.65928
+Round 1,1,lawn,belief_rmse,2.423,0.17687
+Round 1,1,lawn,belief_corr,2.571,0.72035
+Round 1,1,lawn,swept03,1.309,0.41349
+Round 1,1,lawn,out_gt_frac,1.800,0.48797
+Round 1,1,lawn,in_hi50_frac,2.017,0.15830
+Round 1,1,lawn,path_len,2.789,5.97801
+Round 1,1,lawn,overall,2.389,
+Round 1,2,unet630,E_truth,2.194,16.18251
+Round 1,2,unet630,E_belief,2.120,13.69748
+Round 1,2,unet630,belief_rmse,2.434,0.17568
+Round 1,2,unet630,belief_corr,2.389,0.72399
+Round 1,2,unet630,swept03,2.400,0.35953
+Round 1,2,unet630,out_gt_frac,2.417,0.50898
+Round 1,2,unet630,in_hi50_frac,2.486,0.14350
+Round 1,2,unet630,path_len,3.074,6.10441
+Round 1,2,unet630,overall,2.439,
+Round 1,3,dit630,E_truth,2.269,16.28397
+Round 1,3,dit630,E_belief,2.194,13.78379
+Round 1,3,dit630,belief_rmse,2.497,0.17588
+Round 1,3,dit630,belief_corr,2.429,0.72379
+Round 1,3,dit630,swept03,2.377,0.35866
+Round 1,3,dit630,out_gt_frac,2.691,0.51500
+Round 1,3,dit630,in_hi50_frac,2.394,0.14379
+Round 1,3,dit630,path_len,3.137,6.10772
+Round 1,3,dit630,overall,2.499,
+Round 1,4,linadam,E_truth,2.486,16.74683
+Round 1,4,linadam,E_belief,2.531,14.30607
+Round 1,4,linadam,belief_rmse,2.646,0.18000
+Round 1,4,linadam,belief_corr,2.611,0.70951
+Round 1,4,linadam,swept03,3.914,0.28514
+Round 1,4,linadam,out_gt_frac,3.091,0.53194
+Round 1,4,linadam,in_hi50_frac,3.103,0.12328
+Round 1,4,linadam,path_len,1.000,5.24807
+Round 1,4,linadam,overall,2.673,
+Round 2,1,unet630,E_truth,2.011,10.94188
+Round 2,1,unet630,E_belief,2.069,8.53302
+Round 2,1,unet630,belief_rmse,2.200,0.12751
+Round 2,1,unet630,belief_corr,2.217,0.85163
+Round 2,1,unet630,swept03,2.606,0.65344
+Round 2,1,unet630,out_gt_frac,2.097,0.46010
+Round 2,1,unet630,in_hi50_frac,2.034,0.17793
+Round 2,1,unet630,path_len,3.023,12.18159
+Round 2,1,unet630,overall,2.282,
+Round 2,2,dit630,E_truth,2.091,11.31224
+Round 2,2,dit630,E_belief,2.097,8.82115
+Round 2,2,dit630,belief_rmse,2.417,0.12981
+Round 2,2,dit630,belief_corr,2.377,0.84601
+Round 2,2,dit630,swept03,2.634,0.64702
+Round 2,2,dit630,out_gt_frac,2.349,0.46655
+Round 2,2,dit630,in_hi50_frac,2.189,0.17327
+Round 2,2,dit630,path_len,3.114,12.21948
+Round 2,2,dit630,overall,2.409,
+Round 2,3,linadam,E_truth,2.160,11.33687
+Round 2,3,linadam,E_belief,2.131,8.81229
+Round 2,3,linadam,belief_rmse,2.743,0.13160
+Round 2,3,linadam,belief_corr,2.783,0.84051
+Round 2,3,linadam,swept03,3.754,0.58256
+Round 2,3,linadam,out_gt_frac,2.400,0.46885
+Round 2,3,linadam,in_hi50_frac,2.543,0.16846
+Round 2,3,linadam,path_len,1.023,10.57124
+Round 2,3,linadam,overall,2.442,
+Round 2,4,lawn,E_truth,3.737,16.16353
+Round 2,4,lawn,E_belief,3.703,13.76932
+Round 2,4,lawn,belief_rmse,2.640,0.13218
+Round 2,4,lawn,belief_corr,2.623,0.84324
+Round 2,4,lawn,swept03,1.006,0.81675
+Round 2,4,lawn,out_gt_frac,3.154,0.49071
+Round 2,4,lawn,in_hi50_frac,3.234,0.15643
+Round 2,4,lawn,path_len,2.840,12.02397
+Round 2,4,lawn,overall,2.867,
+Round 3,1,unet630,E_truth,1.897,9.05007
+Round 3,1,unet630,E_belief,2.069,7.14322
+Round 3,1,unet630,belief_rmse,2.206,0.10644
+Round 3,1,unet630,belief_corr,2.217,0.89684
+Round 3,1,unet630,swept03,2.486,0.81395
+Round 3,1,unet630,out_gt_frac,1.914,0.43157
+Round 3,1,unet630,in_hi50_frac,1.777,0.19808
+Round 3,1,unet630,path_len,2.977,18.11503
+Round 3,1,unet630,overall,2.193,
+Round 3,2,linadam,E_truth,1.926,9.27239
+Round 3,2,linadam,E_belief,1.829,7.04262
+Round 3,2,linadam,belief_rmse,2.434,0.10801
+Round 3,2,linadam,belief_corr,2.469,0.89230
+Round 3,2,linadam,swept03,3.794,0.74413
+Round 3,2,linadam,out_gt_frac,2.097,0.44067
+Round 3,2,linadam,in_hi50_frac,2.354,0.18732
+Round 3,2,linadam,path_len,1.006,15.71866
+Round 3,2,linadam,overall,2.239,
+Round 3,3,dit630,E_truth,2.200,9.53632
+Round 3,3,dit630,E_belief,2.120,7.47669
+Round 3,3,dit630,belief_rmse,2.417,0.10704
+Round 3,3,dit630,belief_corr,2.423,0.89623
+Round 3,3,dit630,swept03,2.543,0.81089
+Round 3,3,dit630,out_gt_frac,2.206,0.43927
+Round 3,3,dit630,in_hi50_frac,2.131,0.19158
+Round 3,3,dit630,path_len,3.069,18.12840
+Round 3,3,dit630,overall,2.389,
+Round 3,4,lawn,E_truth,3.977,16.27116
+Round 3,4,lawn,E_belief,3.983,14.15608
+Round 3,4,lawn,belief_rmse,2.943,0.11156
+Round 3,4,lawn,belief_corr,2.891,0.88812
+Round 3,4,lawn,swept03,1.177,0.88321
+Round 3,4,lawn,out_gt_frac,3.783,0.49381
+Round 3,4,lawn,in_hi50_frac,3.737,0.15593
+Round 3,4,lawn,path_len,2.949,18.03666
+Round 3,4,lawn,overall,3.180,
+Round 4,1,unet630,E_truth,1.920,7.59915
+Round 4,1,unet630,E_belief,1.989,6.02001
+Round 4,1,unet630,belief_rmse,2.040,0.09015
+Round 4,1,unet630,belief_corr,2.074,0.92555
+Round 4,1,unet630,swept03,2.554,0.89800
+Round 4,1,unet630,out_gt_frac,1.869,0.40377
+Round 4,1,unet630,in_hi50_frac,1.726,0.21519
+Round 4,1,unet630,path_len,2.846,23.74121
+Round 4,1,unet630,overall,2.127,
+Round 4,2,linadam,E_truth,1.794,7.55219
+Round 4,2,linadam,E_belief,1.789,5.79327
+Round 4,2,linadam,belief_rmse,2.303,0.09195
+Round 4,2,linadam,belief_corr,2.309,0.92192
+Round 4,2,linadam,swept03,3.777,0.84807
+Round 4,2,linadam,out_gt_frac,2.017,0.40987
+Round 4,2,linadam,in_hi50_frac,2.149,0.20741
+Round 4,2,linadam,path_len,1.006,20.69329
+Round 4,2,linadam,overall,2.143,
+Round 4,3,dit630,E_truth,2.286,7.99917
+Round 4,3,dit630,E_belief,2.234,6.37076
+Round 4,3,dit630,belief_rmse,2.303,0.09141
+Round 4,3,dit630,belief_corr,2.297,0.92375
+Round 4,3,dit630,swept03,2.583,0.89749
+Round 4,3,dit630,out_gt_frac,2.194,0.41117
+Round 4,3,dit630,in_hi50_frac,2.229,0.20820
+Round 4,3,dit630,path_len,2.834,23.76296
+Round 4,3,dit630,overall,2.370,
+Round 4,4,lawn,E_truth,4.000,15.16828
+Round 4,4,lawn,E_belief,3.989,13.12844
+Round 4,4,lawn,belief_rmse,3.354,0.10102
+Round 4,4,lawn,belief_corr,3.320,0.90815
+Round 4,4,lawn,swept03,1.086,0.96550
+Round 4,4,lawn,out_gt_frac,3.920,0.49151
+Round 4,4,lawn,in_hi50_frac,3.897,0.15812
+Round 4,4,lawn,path_len,3.314,24.08262
+Round 4,4,lawn,overall,3.360,
+Round 5 (Final State),1,linadam,E_truth,1.749,6.09397
+Round 5 (Final State),1,linadam,E_belief,1.674,4.64003
+Round 5 (Final State),1,linadam,belief_rmse,2.223,0.07896
+Round 5 (Final State),1,linadam,belief_corr,2.223,0.94215
+Round 5 (Final State),1,linadam,swept03,3.714,0.91124
+Round 5 (Final State),1,linadam,out_gt_frac,1.880,0.37573
+Round 5 (Final State),1,linadam,in_hi50_frac,2.069,0.22743
+Round 5 (Final State),1,linadam,path_len,1.006,25.37027
+Round 5 (Final State),1,linadam,overall,2.067,
+Round 5 (Final State),2,unet630,E_truth,1.943,6.29787
+Round 5 (Final State),2,unet630,E_belief,2.069,4.98150
+Round 5 (Final State),2,unet630,belief_rmse,2.097,0.07822
+Round 5 (Final State),2,unet630,belief_corr,2.069,0.94368
+Round 5 (Final State),2,unet630,swept03,2.451,0.94120
+Round 5 (Final State),2,unet630,out_gt_frac,1.960,0.37360
+Round 5 (Final State),2,unet630,in_hi50_frac,1.857,0.23254
+Round 5 (Final State),2,unet630,path_len,2.686,29.05336
+Round 5 (Final State),2,unet630,overall,2.141,
+Round 5 (Final State),3,dit630,E_truth,2.309,6.56549
+Round 5 (Final State),3,dit630,E_belief,2.257,5.21893
+Round 5 (Final State),3,dit630,belief_rmse,2.131,0.07912
+Round 5 (Final State),3,dit630,belief_corr,2.166,0.94248
+Round 5 (Final State),3,dit630,swept03,2.440,0.94196
+Round 5 (Final State),3,dit630,out_gt_frac,2.177,0.37961
+Round 5 (Final State),3,dit630,in_hi50_frac,2.126,0.22724
+Round 5 (Final State),3,dit630,path_len,2.640,29.04418
+Round 5 (Final State),3,dit630,overall,2.281,
+Round 5 (Final State),4,lawn,E_truth,4.000,15.66071
+Round 5 (Final State),4,lawn,E_belief,4.000,13.91851
+Round 5 (Final State),4,lawn,belief_rmse,3.549,0.09281
+Round 5 (Final State),4,lawn,belief_corr,3.543,0.92238
+Round 5 (Final State),4,lawn,swept03,1.394,0.96553
+Round 5 (Final State),4,lawn,out_gt_frac,3.983,0.49253
+Round 5 (Final State),4,lawn,in_hi50_frac,3.949,0.15751
+Round 5 (Final State),4,lawn,path_len,3.669,30.14532
+Round 5 (Final State),4,lawn,overall,3.511,
+Overall (R1-5),1,unet630,E_truth,1.993,10.01430
+Overall (R1-5),1,unet630,E_belief,2.063,8.07504
+Overall (R1-5),1,unet630,belief_rmse,2.195,0.11560
+Overall (R1-5),1,unet630,belief_corr,2.193,0.86834
+Overall (R1-5),1,unet630,swept03,2.499,0.73322
+Overall (R1-5),1,unet630,out_gt_frac,2.051,0.43560
+Overall (R1-5),1,unet630,in_hi50_frac,1.976,0.19345
+Overall (R1-5),1,unet630,path_len,2.758,5.81067
+Overall (R1-5),1,unet630,overall,2.216,
+Overall (R1-5),2,linadam,E_truth,2.023,10.20045
+Overall (R1-5),2,linadam,E_belief,1.991,8.11886
+Overall (R1-5),2,linadam,belief_rmse,2.470,0.11810
+Overall (R1-5),2,linadam,belief_corr,2.479,0.86128
+Overall (R1-5),2,linadam,swept03,3.791,0.67423
+Overall (R1-5),2,linadam,out_gt_frac,2.297,0.44541
+Overall (R1-5),2,linadam,in_hi50_frac,2.443,0.18278
+Overall (R1-5),2,linadam,path_len,1.189,5.07405
+Overall (R1-5),2,linadam,overall,2.335,
+Overall (R1-5),3,dit630,E_truth,2.231,10.33944
+Overall (R1-5),3,dit630,E_belief,2.181,8.33426
+Overall (R1-5),3,dit630,belief_rmse,2.353,0.11665
+Overall (R1-5),3,dit630,belief_corr,2.338,0.86645
+Overall (R1-5),3,dit630,swept03,2.515,0.73120
+Overall (R1-5),3,dit630,out_gt_frac,2.323,0.44232
+Overall (R1-5),3,dit630,in_hi50_frac,2.214,0.18882
+Overall (R1-5),3,dit630,path_len,2.771,5.80884
+Overall (R1-5),3,dit630,overall,2.366,
+Overall (R1-5),4,lawn,E_truth,3.753,16.57918
+Overall (R1-5),4,lawn,E_belief,3.766,14.52633
+Overall (R1-5),4,lawn,belief_rmse,2.982,0.12289
+Overall (R1-5),4,lawn,belief_corr,2.990,0.85645
+Overall (R1-5),4,lawn,swept03,1.194,0.80890
+Overall (R1-5),4,lawn,out_gt_frac,3.328,0.49131
+Overall (R1-5),4,lawn,in_hi50_frac,3.367,0.15726
+Overall (R1-5),4,lawn,path_len,3.282,6.02906
+Overall (R1-5),4,lawn,overall,3.083,

@@ -1,0 +1,21 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+WARNING:2026-12-16 14:55:24,226:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+Device: cuda Adam beta: 100.0 lr: 0.002
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/adam_choice_1216.py", line 120, in <module>
+    run('--smoke' in sys.argv)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/adam_choice_1216.py", line 101, in run
+    compare(tasks[0], 3, 0)
+    ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/adam_choice_1216.py", line 81, in compare
+    final = solver.run(initial, tc.phi_k10, steps, record=False, start=tc.start)['final']
+            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/exploration/common/adam_svgd.py", line 88, in run
+    start = torch.as_tensor(np.asarray(start), dtype=self.dtype, device=self.device)
+                            ~~~~~~~~~~^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/_tensor.py", line 1225, in __array__
+    return self.numpy()
+           ~~~~~~~~~~^^
+TypeError: can't convert cuda:0 device type tensor to numpy. Use Tensor.cpu() to copy the tensor to host memory first.
+srun: error: gn09: task 0: Exited with exit code 1

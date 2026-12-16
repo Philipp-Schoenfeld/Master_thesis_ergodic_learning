@@ -1,0 +1,175 @@
+1
+00:00:00,580 --> 00:00:03,900
+Was bringt ein neuronales Netz, wenn ein Roboter seine
+Route plant?
+
+2
+00:00:04,090 --> 00:00:08,851
+In den Versuchen der letzten zwei Wochen hat das Netz oft
+den besseren Start gefunden.
+
+3
+00:00:09,040 --> 00:00:13,278
+Doch am Ende der Fahrt lag manchmal eine ganz einfache
+Methode vorn. Wie kommt das?
+
+4
+00:00:13,858 --> 00:00:16,668
+Schauen wir uns zwei echte Fahrten aus dem Stresstest an.
+
+5
+00:00:16,858 --> 00:00:21,061
+Links kennt der Roboter die beiden wichtigen Bereiche schon
+und fährt gezielt dorthin.
+
+6
+00:00:21,251 --> 00:00:25,674
+Rechts muss er sie erst durch Messungen entdecken. Genau
+das bedeutet aktives Erkunden.
+
+7
+00:00:26,254 --> 00:00:30,538
+Für jede neue Runde braucht der Roboter einen ersten
+Vorschlag für seine Bahn.
+
+8
+00:00:30,728 --> 00:00:35,743
+Die einfache Methode startet mit geraden Strahlen. Das Netz
+schlägt direkt geschwungene Bahnen vor.
+
+9
+00:00:35,933 --> 00:00:41,727
+Diesen gelernten Start nennt man Warmstart. Anschließend
+verbessert ein Optimierer die Vorschläge Schritt für
+Schritt.
+
+10
+00:00:42,307 --> 00:00:47,473
+Wie viel hilft der Warmstart? Dafür haben wir über
+dreitausend Runden einzeln nachgespielt.
+
+11
+00:00:47,663 --> 00:00:52,284
+Alle Verfahren starten jeweils mit demselben Wissen und
+derselben bisherigen Fahrt.
+
+12
+00:00:52,474 --> 00:00:57,606
+In etwa jeder zweiten Runde ist das Ziel noch so unscharf,
+dass kaum Struktur zu erkennen ist.
+
+13
+00:00:58,186 --> 00:01:02,098
+Sobald getrennte Zielbereiche sichtbar sind, zeigt sich ein
+Vorteil.
+
+14
+00:01:02,288 --> 00:01:08,128
+Nach fünfundzwanzig Schritten senkt das Netz den
+Missionsfehler gegenüber den Strahlen um zwei Komma vier
+Prozent.
+
+15
+00:01:08,318 --> 00:01:13,705
+Nach fünfhundert Schritten haben die Strahlen aufgeholt.
+Bei diffusen Zielen liegen sie von Anfang an vorn.
+
+16
+00:01:14,285 --> 00:01:16,537
+Warum reicht ein guter Plan allein nicht aus?
+
+17
+00:01:16,727 --> 00:01:22,730
+Im Plan kann der Roboter an wichtigen Stellen langsamer
+werden. Dort liegen die Punkte für gleiche Zeitschritte
+dicht zusammen.
+
+18
+00:01:22,920 --> 00:01:28,771
+Bei der Fahrt bleibt die Geschwindigkeit konstant. Auf
+derselben Kurve verbringt der Roboter dort also weniger
+Zeit.
+
+19
+00:01:29,351 --> 00:01:35,969
+Genau hier setzt die neue Variante des Optimierers an. Sie
+berücksichtigt die konstante Geschwindigkeit schon beim
+Planen.
+
+20
+00:01:36,159 --> 00:01:44,820
+Mit dem Netz sinkt der Missionsfehler gegenüber dem
+bisherigen Standard um rund eineinhalb Prozent. Mit den
+Strahlen sogar um rund zwei Komma drei Prozent.
+
+21
+00:01:45,010 --> 00:01:49,689
+Diese Werte gelten für den Austausch einer einzigen Runde.
+Was passiert über die ganze Mission?
+
+22
+00:01:50,269 --> 00:01:57,316
+Ein Versuch über fünf Runden begrenzt die Weglänge auf vier
+Einheiten pro Runde und erlaubt nur fünfundzwanzig
+Optimierungsschritte.
+
+23
+00:01:57,506 --> 00:02:03,624
+Hier schlägt das Transformer Modell die Strahlen knapp. Die
+Balken zeigen den mittleren Endfehler. Kürzer ist besser.
+
+24
+00:02:03,814 --> 00:02:09,201
+Am besten schneidet aber ein klassisches Verfahren ab. Es
+verbindet ausgewählte Zielpunkte zu einer Tour.
+
+25
+00:02:09,781 --> 00:02:15,122
+Auch die Rechenzeit zählt. Acht Startvorschläge aus geraden
+Strahlen kosten nur zwei Millisekunden.
+
+26
+00:02:15,312 --> 00:02:21,721
+Das U-Netz braucht dafür fast eineinhalb Sekunden. In
+dieser Zeit wären rund neunhundert Optimierungsschritte
+möglich.
+
+27
+00:02:21,911 --> 00:02:24,720
+Weniger Schritte bedeuten also noch keine schnellere
+Planung.
+
+28
+00:02:25,300 --> 00:02:31,895
+Lässt sich das Netz gezielter trainieren? Beim neuen
+Training fließen die ersten Optimierungsschritte direkt in
+das Lernen ein.
+
+29
+00:02:32,085 --> 00:02:35,869
+Der anfängliche Planfehler sinkt dadurch um dreiundzwanzig
+Prozent.
+
+30
+00:02:36,059 --> 00:02:42,085
+Für die gefahrene Bahn ist der Vorteil statistisch
+unsicher. Auch nach tausend Schritten bleibt kein klarer
+Gewinn.
+
+31
+00:02:42,665 --> 00:02:49,376
+Was nehmen wir mit? Ein gelernter Start hilft vor allem
+dann, wenn schon Struktur erkennbar ist und nur wenige
+Schritte bleiben.
+
+32
+00:02:49,566 --> 00:02:55,208
+Der nächste Test sollte die neue Planung mit konstanter
+Geschwindigkeit über fünf vollständige Runden prüfen.
+
+33
+00:02:55,398 --> 00:03:02,190
+Dabei bekommen alle Verfahren gleich viel Rechenzeit. Dann
+sehen wir, ob der bessere Plan auch die ganze Mission
+verbessert.
+

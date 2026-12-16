@@ -1,0 +1,26 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+WARNING:2026-12-16 15:26:27,495:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+Device: cuda Checkpoints: [0, 5, 10, 25, 50, 100, 150, 250, 350, 500]
+Completed 10/216 after 35.7s
+Completed 20/216 after 55.4s
+Completed 30/216 after 75.0s
+Completed 40/216 after 94.7s
+Completed 50/216 after 114.3s
+Completed 60/216 after 134.1s
+Completed 70/216 after 153.8s
+Completed 80/216 after 173.8s
+Completed 90/216 after 193.7s
+Completed 100/216 after 213.4s
+Completed 110/216 after 233.2s
+Completed 120/216 after 253.1s
+Completed 130/216 after 272.9s
+Completed 140/216 after 292.7s
+Completed 150/216 after 312.6s
+Completed 160/216 after 332.5s
+Completed 170/216 after 352.4s
+Completed 180/216 after 372.3s
+Completed 190/216 after 392.1s
+Completed 200/216 after 411.8s
+Completed 210/216 after 431.5s
+Completed 216/216 after 443.4s
+Experiment finished
