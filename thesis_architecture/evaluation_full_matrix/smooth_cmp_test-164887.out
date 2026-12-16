@@ -1,0 +1,45 @@
+NVIDIA GeForce RTX 3080 Ti, 12288 MiB
+[test] Fri Oct  9 09:26:58 CEST 2026 self-test
+[test] _linear_resample_matrix == _resample: OK
+[test] smoothness_weight=0.0 / log_space='cps' defaults: bit-identical, OK
+[test] log_space='raw': correct shapes, finite values, OK
+[test] smoothness_weight=2000 reduces raw-path acceleration cost: 0.1315 -> 0.0319, OK
+[test] state_codec round trip (n_states=1, nxi=128): OK
+[test] smoothness_db round trip: OK
+[test] run_smoothness_comparison.py --dry_run: 18.5s
+[test] plot_smoothness_comparison.py: 68.8s
+[test] end-to-end dry run + plots: OK
+ALL TESTS PASSED
+[test] Fri Oct  9 09:28:46 CEST 2026 mini-run: 2 shapes, all 5 variants, n_init=30, n_iters=600 (real scale)
+[smooth_cmp] 2 shapes: ['A', 'greek_upper_0']
+[smooth_cmp] block 1/10 (A/cfm_only) done in 0.0s; 1 cells stored, 0.1 min total
+[smooth_cmp] block 2/10 (A/cfm_svgd) done in 9.4s; 2 cells stored, 0.3 min total
+[smooth_cmp] block 3/10 (A/linear_svgd_bspline) done in 8.5s; 3 cells stored, 0.4 min total
+[smooth_cmp] block 4/10 (A/linear_svgd_raw) done in 8.9s; 4 cells stored, 0.6 min total
+[smooth_cmp] block 5/10 (A/linear_svgd_raw_smooth) done in 7.6s; 5 cells stored, 0.7 min total
+[smooth_cmp] block 6/10 (greek_upper_0/cfm_only) done in 0.0s; 6 cells stored, 0.8 min total
+[smooth_cmp] block 7/10 (greek_upper_0/cfm_svgd) done in 8.6s; 7 cells stored, 1.0 min total
+[smooth_cmp] block 8/10 (greek_upper_0/linear_svgd_bspline) done in 8.6s; 8 cells stored, 1.1 min total
+[smooth_cmp] block 9/10 (greek_upper_0/linear_svgd_raw) done in 8.3s; 9 cells stored, 1.3 min total
+[smooth_cmp] block 10/10 (greek_upper_0/linear_svgd_raw_smooth) done in 8.4s; 10 cells stored, 1.4 min total
+[smooth_cmp] done: 10 cells stored, 0 already complete, 1.4 min -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_test_20261008/smoothness_comparison.db
+[test] Fri Oct  9 09:30:29 CEST 2026 mini-run exit code 0 after 103 s
+16M	results/smoothness_comparison_test_20261008
+16M	results/smoothness_comparison_test_20261008/smoothness_comparison.db
+[test] Fri Oct  9 09:30:29 CEST 2026 plots/summary
+[plot_smooth] summary.csv written (2 shapes x 5 variants)
+[plot_smooth] aggregate.png written
+[plot_smooth] 2 per-shape plots written -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_test_20261008/plots
+[test] Fri Oct  9 09:32:34 CEST 2026 done -- read the per-cell 'done in Xs' lines above (or
+  %x-%j.out) to extrapolate the full 25-shape run's time/disk budget.
+shape,variant,n_cand,smooth_final_mean,smooth_final_std,path_len_final_mean,path_len_final_std
+A,cfm_only,30,0.11850476264953613,0.033822014927864075,3.4068970680236816,0.3278171718120575
+A,cfm_svgd,30,0.17761631309986115,0.055042341351509094,3.774386405944824,0.35906800627708435
+A,linear_svgd_bspline,30,0.1476331502199173,0.08196787536144257,3.360107421875,0.5023065805435181
+A,linear_svgd_raw,30,0.15991060435771942,0.08251399546861649,3.439915180206299,0.5125139355659485
+A,linear_svgd_raw_smooth,30,0.10911910235881805,0.05306585133075714,3.2193238735198975,0.39614030718803406
+greek_upper_0,cfm_only,30,0.11377231776714325,0.03262730687856674,3.426476240158081,0.27129608392715454
+greek_upper_0,cfm_svgd,30,0.17156942188739777,0.06637655943632126,3.871917247772217,0.3976498246192932
+greek_upper_0,linear_svgd_bspline,30,0.1476331502199173,0.08196787536144257,3.360107421875,0.5023065805435181
+greek_upper_0,linear_svgd_raw,30,0.15991060435771942,0.08251399546861649,3.439915180206299,0.5125139355659485
+greek_upper_0,linear_svgd_raw_smooth,30,0.10911910235881805,0.05306585133075714,3.2193238735198975,0.39614030718803406

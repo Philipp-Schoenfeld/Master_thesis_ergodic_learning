@@ -1,0 +1,7 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/extend_svgd500.py", line 39, in <module>
+    from common.data import load_truth                                 # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'common'
+srun: error: dgx-station: task 0: Exited with exit code 1

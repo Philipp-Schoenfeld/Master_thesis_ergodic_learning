@@ -1,0 +1,12 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+WARNING:2026-08-29 09:14:12,257:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /home/stud_schonfeld/.netrc.
+wandb: Currently logged in as: philipp-k-schoenfeld (philipp-k-schoenfeld-tu-darmstadt) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run t8wuadwe
+wandb: Tracking run with wandb version 0.28.1
+wandb: Run data is saved locally in /home/stud_schonfeld/Master_thesis/thesis_architecture/wandb/run-20260829_091824-t8wuadwe
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Resuming run flow_matching_particle_ergodic_date_08_29_09h14min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARM_ERGLOSS-SINKHORN-w1300-blur0.05-tp2
+wandb: ⭐️ View project at https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching
+wandb: 🚀 View run at https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching/runs/t8wuadwe
+Training:   0%|          | 0/180 [00:00<?, ?ep/s]Training:   0%|          | 0/180 [37:03<?, ?ep/s, cfm=1.37579, erg=1.86e-03, loss=3.80001, lr=9.76e-05]Training:   1%|          | 1/180 [37:03<110:34:29, 2223.85s/ep, cfm=1.37579, erg=1.86e-03, loss=3.80001, lr=9.76e-05]Training:   1%|          | 2/180 [1:18:58<118:25:35, 2395.14s/ep, cfm=1.37579, erg=1.86e-03, loss=3.80001, lr=9.76e-05]Training:   2%|▏         | 3/180 [2:03:05<123:24:18, 2509.93s/ep, cfm=1.37579, erg=1.86e-03, loss=3.80001, lr=9.76e-05]Training:   2%|▏         | 4/180 [2:47:58<126:15:00, 2582.39s/ep, cfm=1.37579, erg=1.86e-03, loss=3.80001, lr=9.76e-05]Training:   3%|▎         | 5/180 [3:32:57<127:34:32, 2624.41s/ep, cfm=1.37579, erg=1.86e-03, loss=3.80001, lr=9.76e-05]Training:   3%|▎         | 6/180 [4:14:04<124:15:06, 2570.73s/ep, cfm=1.37579, erg=1.86e-03, loss=3.80001, lr=9.76e-05]Training:   4%|▍         | 7/180 [4:55:31<122:13:51, 2543.54s/ep, cfm=1.37579, erg=1.86e-03, loss=3.80001, lr=9.76e-05]Training:   4%|▍         | 8/180 [5:41:50<125:05:46, 2618.29s/ep, cfm=1.37579, erg=1.86e-03, loss=3.80001, lr=9.76e-05]Training:   5%|▌         | 9/180 [6:21:50<121:07:51, 2550.12s/ep, cfm=1.37579, erg=1.86e-03, loss=3.80001, lr=9.76e-05][2026-08-29T15:57:41.073] error: *** JOB 138618 ON dgx-station CANCELLED AT 2026-08-29T15:57:41 DUE to SIGNAL Terminated ***

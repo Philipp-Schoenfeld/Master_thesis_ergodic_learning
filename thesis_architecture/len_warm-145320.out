@@ -1,0 +1,28 @@
+Warmstart-Lauf: TAG=WARMFIX  LR=1e-4  CFG=2.0  PDROPLEN=0.1  LENFREQ=linear
+Knoten: dgx-station   Start: Mon Aug 31 12:01:47 CEST 2026
+Erstes Glied: Warmstart aus checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_08_26_04h30min_nxi25_D384_N256_C75_flip0.0_START_FLAT400_L500_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_final.pt
+  Datensatz: /home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/ergodic_dataset_length.db
+
+======================================================================
+  Particle Cross-Attention Flow Matching
+  device=cuda  nxi=64  D=384  n_particles=256
+  epochs=200  sample_mode=uniform
+  CFG: p_drop=0.1  cfg_weight=2.0
+======================================================================
+  Precomputing 128x128 density grids (dedupliziert)...
+  Laenge: 2.14 bis 45.67  log_ref=11.05  log_scale=0.404
+  Loaded 20593 train shapes and 416 val shapes from DB
+  Dichtekarten: 1136 eindeutige fuer 20593 Varianten (71 MB statt 1287 MB)
+  Training: 20593 shapes, 41186 samples
+  Laengenkodierung: linear, Bereich = 0.53 Perioden der niedrigsten Frequenz
+  Warmstart aus cond_particles_crossattn_flow_matching_particle_ergodic_date_08_26_04h30min_nxi25_D384_N256_C75_flip0.0_START_FLAT400_L500_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_final.pt (Epoche ?, nxi=25, Verlust nan)
+  [Warmstart] pos_emb von n_xi=25 auf 64 interpoliert.
+  [Warmstart] 147 Tensoren uebernommen (87,509,186 Parameter).
+  [Warmstart] frisch initialisiert bleiben: ['null_length_token', 'length_emb.net.0.weight', 'length_emb.net.0.bias', 'length_emb.net.2.weight', 'length_emb.net.2.bias']
+  [Laden] Laengenkopf zurueckgesetzt (154,752 Parameter, Ausgang null).
+  Model params: 87,663,746
+
+  Ergodic loss term active: metric=sinkhorn, weight=1300.0, blur=0.05, scaling=0.5, t_power=2.0
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_08_31_12h02min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_FROMSTART_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0010.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_08_31_12h02min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_FROMSTART_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0020.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_08_31_12h02min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_FROMSTART_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0020.pt

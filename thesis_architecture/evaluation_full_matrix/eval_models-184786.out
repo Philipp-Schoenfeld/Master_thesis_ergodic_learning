@@ -1,0 +1,15 @@
+Node: gn05  GPU: NVIDIA GeForce RTX 3090  start: Wed Oct 28 13:23:05 CET 2026
+=== unet-l630 <- cond_particles_crossattn_flow_matching_particle_ergodic_date_10_27_10h43min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG50_ERGLOSS-SINKHORN-w630-blur0.05-tp2_final.pt  13:23
+[eval] baselines ready  0.5 min
+[eval] model unet-l630: unet, lambda=630.0, epoch=179, 87.5M params, NVIDIA GeForce RTX 3090
+[eval] A done  0.6 min
+[eval] C done  0.6 min
+[eval]   B 8/48  22.1 s/density
+[eval]   B 16/48  22.1 s/density
+[eval]   B 24/48  22.1 s/density
+[eval]   B 32/48  22.2 s/density
+[eval]   B 40/48  22.2 s/density
+[eval]   B 48/48  22.2 s/density
+[eval] B done -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/cfm_models_20261028/models/unet-l630  18.3 min
+[report] 3 models -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/cfm_models_20261028
+exit code 0  end: Wed Oct 28 13:42:15 CET 2026

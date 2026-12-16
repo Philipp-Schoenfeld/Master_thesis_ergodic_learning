@@ -93,7 +93,9 @@ SWEEP_CUTS = (0.1, 0.3, 0.75)
 NETS = {
     'unet210': ('U-Net λ=210', r'^(?!.*DIT)(?!.*DIFF).*LAMERG25'),
     'unet0': ('U-Net, no ErgLoss', r'LAMERG0_final'),
-    'unet630': ('U-Net λ=630', r'^(?!.*DIT)(?!.*DIFF).*LAMERG50'),
+    # (?!.*UNROLL) since 2026-12-12: the unroll-trained run (LAMERG50 + _UNROLL-...) must never be
+    # picked as unet630 (find_checkpoint takes the newest match); it has its own key 'unroll630'
+    'unet630': ('U-Net λ=630', r'^(?!.*DIT)(?!.*DIFF)(?!.*UNROLL).*LAMERG50'),
     'unet1890': ('U-Net λ=1890', r'LAMERG75'),
     'dit630': ('DiT λ=630', r'DIT-d12-h6'),
     'diff630': ('Diffusion U-Net λ=630', r'DIFF-v'),
@@ -110,14 +112,33 @@ NETS = {
     'lintsvec': ('Linear init + TSVEC-SVGD', None),     # ergodic search WITHOUT a learned prior
     'gpgoal': ('Line to GP-sampled point', None),       # model-free, no SVGD
     'linray': ('Best straight ray', None),              # model-free, no SVGD
+    # added 2026-11-30: 2D port of the 3D TSP baselines (mission_baselines.tsp_path_fn)
+    'tsp': ('TSP through GP maxima', None),             # model-free, no SVGD
+    'tsp_fill': ('TSP through GP maxima, budget-filled', None),
+    # added 2026-12-01: myopic baselines (mission_baselines.greedy_*_path_fn) and the full-budget
+    # references of the ray searches (run_exploration_comparison.py --full_n_init / --full_n_iters)
+    'cgreedy': ('Greedy coverage (myopic)', None),
+    'igreedy': ('Greedy uncertainty reduction (myopic)', None),
+    'smc': ('Greedy ergodic step (SMC-like)', None),
+    'lintsvec_full': ('Linear init + TSVEC-SVGD, full budget', None),
+    'linadam_full': ('Linear init + Adam-SVGD, full budget', None),
+    # added 2026-12-08: TSVEC-SVGD forces during the flow integration (`svgd_inference.py`), same
+    # checkpoints as unet630 / dit630
+    'unet630_isvgd': ('U-Net λ=630 + SVGD during inference', r'^(?!.*DIT)(?!.*DIFF)(?!.*UNROLL).*LAMERG50'),
+    # added 2026-12-12: unet630's recipe plus the solver-unroll term (`--erg_unroll_steps 8
+    # --erg_unroll_weight 630`, run_job_start_unroll.bash); opt-in, comparison/stress test only
+    'unroll630': ('U-Net λ=630 + unroll', r'^(?!.*DIT)(?!.*DIFF).*LAMERG50.*_UNROLL-s'),
+    'dit630_isvgd': ('DiT λ=630 + SVGD during inference', r'DIT-d12-h6'),
 }
-BASELINES = ('rw', 'lawn', 'gpgoal', 'linray')
+BASELINES = ('rw', 'lawn', 'gpgoal', 'linray', 'tsp', 'tsp_fill', 'cgreedy', 'igreedy', 'smc')
 #: straight-ray initialised, refined by an SVGD backend (no network)
-RAY_REFINED = ('linadam', 'lintsvec')
+RAY_REFINED = ('linadam', 'lintsvec', 'linadam_full', 'lintsvec_full')
 #: nets without a start-conditioned checkpoint in `transfer/` (own loader)
 OWN_LOADER = ('selfsup',)
 #: setups only run by run_exploration_comparison.py (this script's default set excludes them)
-COMPARISON_ONLY = RAY_REFINED + ('gpgoal', 'linray', 'selfsup', 'old500', 'lm1300')
+COMPARISON_ONLY = RAY_REFINED + ('gpgoal', 'linray', 'tsp', 'tsp_fill', 'cgreedy', 'igreedy', 'smc',
+                                 'selfsup', 'old500', 'lm1300', 'unroll630')
+COMPARISON_ONLY = COMPARISON_ONLY + ('unet630_isvgd', 'dit630_isvgd')    # 2026-12-08
 
 
 @dataclass(frozen=True)
@@ -156,11 +177,16 @@ SETUPS = {s.key: s for s in (
     Setup('ak_dit630_mid', 'ak', 'dit630', CUT_MID),
     Setup('ak_diff630_mid', 'ak', 'diff630', CUT_MID),
     *(Setup(f'{k}_{n}', k, n, CUT_MID)
-      for k in ('rbf', 'ak') for n in ('rw', 'lawn', 'linadam', 'lintsvec', 'gpgoal', 'linray')),
+      for k in ('rbf', 'ak') for n in ('rw', 'lawn', 'linadam', 'lintsvec', 'gpgoal', 'linray',
+                                         'tsp', 'tsp_fill', 'cgreedy', 'igreedy', 'smc',
+                                         'lintsvec_full', 'linadam_full')),
     *(Setup(f'{k}_{n}_mid', k, n, CUT_MID)
       for k in ('rbf', 'ak') for n in ('selfsup', 'old500', 'lm1300', 'unet0', 'unet1890')),
     *(Setup(f'{k}_unet630_mid', k, 'unet630', CUT_MID) for k in ('rbf', 'ak')),
     Setup('rbf_dit630_mid', 'rbf', 'dit630', CUT_MID),
+    *(Setup(f'{k}_{n}_mid', k, n, CUT_MID)                       # 2026-12-08, svgd_inference.py
+      for k in ('rbf', 'ak') for n in ('unet630_isvgd', 'dit630_isvgd')),
+    *(Setup(f'{k}_unroll630_mid', k, 'unroll630', CUT_MID) for k in ('rbf', 'ak')),   # 2026-12-12
     Setup('ak_unet210_nocut', 'ak', 'unet210', 0.0),
     Setup('rbf_unet210_nocut', 'rbf', 'unet210', 0.0),
     Setup('ak_unet210_nocut_k0.5', 'ak', 'unet210', 0.0, kappa=0.5),
@@ -326,7 +352,7 @@ def metrics_table(ax, res):
     ax.set_title('Metrics per round (last = final)', fontsize=10, color=TEXT)
 
 
-def plot_rows(results, title, out, shape, obstacles=None):
+def plot_rows(results, title, out, shape, obstacles=None, knowledge='zero prior knowledge'):
     n_rows, n_rounds = len(results), len(results[0]['segments'])
     cmap = sam.white_inferno()
     colors = sam.round_colors(n_rounds)
@@ -352,15 +378,18 @@ def plot_rows(results, title, out, shape, obstacles=None):
     parts = []
     if nets - set(BASELINES) - set(RAY_REFINED):
         parts.append('network init + TSVEC-SVGD refine')
-    if 'linadam' in nets:
+    if nets & {'linadam', 'linadam_full'}:
         parts.append('straight-ray init + Adam-SVGD refine')
-    if 'lintsvec' in nets:
+    if nets & {'lintsvec', 'lintsvec_full'}:
         parts.append('straight-ray init + TSVEC-SVGD refine')
     if nets & set(BASELINES):
-        parts.append('random walk / lawnmower / GP-goal line / best ray: no network, no SVGD')
+        parts.append('random walk / lawnmower / GP-goal line / best ray'
+                     + (' / TSP' if nets & {'tsp', 'tsp_fill'} else '')
+                     + (' / greedy' if nets & {'cgreedy', 'igreedy', 'smc'} else '')
+                     + ': no network, no SVGD')
     method = '; '.join(parts)
     fig.suptitle(f'{title}\nshape {shape}; {method}, {kap_txt}, '
-                 'full execution per round, zero prior knowledge', fontsize=12.5, color=TEXT)
+                 f'full execution per round, {knowledge}', fontsize=12.5, color=TEXT)
     fig.tight_layout(rect=[0, 0, 1, 0.95 if n_rows > 1 else 0.90])
     os.makedirs(os.path.dirname(out), exist_ok=True)
     fig.savefig(out, dpi=110, facecolor='white', bbox_inches='tight')

@@ -1,0 +1,183 @@
+_wandb:
+    value:
+        cli_version: 0.28.1
+        e:
+            dflvpck7ce404w9wmfc55i0p3ci9uzdy:
+                args:
+                    - --D
+                    - "384"
+                    - --n_particles
+                    - "256"
+                    - --copies_per_char
+                    - "75"
+                    - --p_flip
+                    - "0.0"
+                    - --epochs
+                    - "500"
+                    - --viz_every
+                    - "50"
+                    - --use_wandb
+                codePath: thesis_architecture/flow_matching_runner_particles.py
+                codePathLocal: flow_matching_runner_particles.py
+                cpu_count: 20
+                cpu_count_logical: 20
+                cudaVersion: "13.0"
+                disk:
+                    /:
+                        total: "1888559685632"
+                        used: "15727923200"
+                email: philipp.k.schoenfeld@gmail.com
+                executable: /home/stud_schonfeld/miniconda3/envs/thesis/bin/python
+                git:
+                    remote: git@github.com:Philipp-Schoenfeld/Master_thesis_ergodic_learning.git
+                gpu: Tesla V100-DGXS-32GB
+                gpu_count: 1
+                gpu_nvidia:
+                    - architecture: Volta
+                      cudaCores: 5120
+                      memoryTotal: "34359738368"
+                      name: Tesla V100-DGXS-32GB
+                      uuid: GPU-f5f9f8ae-05c1-108a-5e84-f0f742182251
+                host: dgx-station
+                memory:
+                    total: "270165008384"
+                os: Linux-6.8.0-124-generic-x86_64-with-glibc2.39
+                program: /home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_particles.py
+                python: CPython 3.13.14
+                root: /home/stud_schonfeld/Master_thesis/thesis_architecture
+                slurm:
+                    cluster_name: iascluster
+                    conf: /var/spool/slurmd/conf-cache/slurm.conf
+                    cpus_on_node: "4"
+                    cpus_per_task: "4"
+                    distribution: block
+                    gpus_on_node: "1"
+                    gtids: "0"
+                    job_account: ias-student
+                    job_cpus_per_node: "4"
+                    job_end_time: "1786450476"
+                    job_exclusive: "NO"
+                    job_gid: "2191"
+                    job_gpus: "1"
+                    job_group: stud_schonfeld
+                    job_id: "128166"
+                    job_name: flow_particles
+                    job_nodelist: dgx-station
+                    job_num_nodes: "1"
+                    job_oversubscribe: "NO"
+                    job_partition: stud
+                    job_qos: normal
+                    job_sluid: sA1XKZNSH7X200
+                    job_start_time: "1786364076"
+                    job_uid: "2191"
+                    job_user: stud_schonfeld
+                    jobid: "128166"
+                    launch_node_ipaddr: 127.0.0.1
+                    localid: "0"
+                    mem_per_node: "32768"
+                    nnodes: "1"
+                    nodeid: "0"
+                    nodelist: dgx-station
+                    nprocs: "1"
+                    ntasks: "1"
+                    oom_kill_step: "0"
+                    prio_process: "0"
+                    procid: "0"
+                    srun_comm_host: 127.0.0.1
+                    srun_comm_port: "39863"
+                    step_gpus: "1"
+                    step_id: "0"
+                    step_launcher_port: "39863"
+                    step_nodelist: dgx-station
+                    step_num_nodes: "1"
+                    step_num_tasks: "1"
+                    step_tasks_per_node: "1"
+                    stepid: "0"
+                    submit_dir: /home/stud_schonfeld
+                    submit_host: mn
+                    task_pid: "3491840"
+                    tasks_per_node: "1"
+                    topology_addr: dgx-station
+                    topology_addr_pattern: node
+                    tres_per_task: cpu=4
+                    umask: "0002"
+                startedAt: "2026-08-10T12:17:42.274906Z"
+                writerId: dflvpck7ce404w9wmfc55i0p3ci9uzdy
+        m: []
+        python_version: 3.13.14
+        t:
+            "1":
+                - 1
+                - 12
+            "2":
+                - 1
+                - 12
+            "3":
+                - 13
+                - 16
+            "4": 3.13.14
+            "5": 0.28.1
+            "12": 0.28.1
+            "13": linux-x86_64
+D:
+    value: 384
+bspline_deg:
+    value: 5
+bspline_pts:
+    value: 512
+cfg_weight:
+    value: 2
+copies_per_char:
+    value: 75
+epochs:
+    value: 500
+load_model:
+    value: null
+lr:
+    value: 0.0001
+mini_batch:
+    value: 64
+n_gen:
+    value: 5
+n_particles:
+    value: 256
+nd:
+    value: 2
+noise_std:
+    value: 0.015
+nxi:
+    value: 25
+p_drop:
+    value: 0.1
+p_flip:
+    value: 0
+resume:
+    value: null
+rot_range:
+    value: 20
+run_name:
+    value: null
+run_str:
+    value: flow_matching_particle_ergodic_date_08_10_14h15min_nxi25_D384_N256_C75_flip0.0
+sample_mode:
+    value: uniform
+save_every:
+    value: 100
+save_model:
+    value: /home/stud_schonfeld/Master_thesis/thesis_architecture/checkpoints/cond_particles_crossattn.pt
+scale_range:
+    value:
+        - 0.75
+        - 1.25
+steps:
+    value: 100
+timestamp:
+    value: date_08_10_14h15min
+trans_range:
+    value: 0.08
+use_wandb:
+    value: true
+viz_every:
+    value: 50
+wandb_project:
+    value: flow-matching

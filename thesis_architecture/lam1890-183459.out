@@ -1,0 +1,17 @@
+Node: gn09  GPU: NVIDIA RTX A5000  lambda_erg=1890 tag=ERG75  start: Tue Oct 27 10:45:55 CET 2026
+  Datensatz: /home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/ergodic_dataset_lm_nxi25.db
+
+======================================================================
+  Particle Cross-Attention Flow Matching
+  device=cuda  nxi=25  D=384  n_particles=256
+  epochs=180  sample_mode=uniform
+  CFG: p_drop=0.1  cfg_weight=2.0
+======================================================================
+  Precomputing 128x128 density grids for all shapes (this takes a moment)...
+  Loaded 6816 train shapes and 48 val shapes from DB
+  Training: 6816 shapes, 170400 samples
+  Model params: 87,494,018
+
+  Ergodic loss term active: metric=sinkhorn, weight=1890.0, blur=0.05, scaling=0.5, t_power=2.0
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_27_10h46min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG75_ERGLOSS-SINKHORN-w1890-blur0.05-tp2_ep0010.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_27_10h46min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG75_ERGLOSS-SINKHORN-w1890-blur0.05-tp2_ep0020.pt

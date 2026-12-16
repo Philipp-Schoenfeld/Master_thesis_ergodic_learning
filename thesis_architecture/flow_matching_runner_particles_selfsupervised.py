@@ -22,9 +22,20 @@ Usage:
   # Full run
   python -u flow_matching_runner_particles_selfsupervised.py \
       --n_candidates 8 --diversity_weight 100 --epochs 500 --use_wandb
+
+  # Opt-in changes of 2026-12-10 (Kontext/2026-12-10_selfsup_unet_analyse_und_adam_svgd_plan.md,
+  # Sec. 5.4); every one is off by default and marks the run name when on:
+  #   --solver_T 128                 the refiner's curve resolution (benchmark: 128 points)
+  #   --diversity_mode curve_kernel  similarity in TSVEC's fixed kernel on the rendered curves
+  #   --start_cond                   start point as input + hard pin of control point 0
+  #   --residual_frac 0.5            half of the targets as partially covered residuals
+  #   --unroll_steps 8 --unroll_weight 300   solver-aware term (solver_unroll.py)
+  python -u flow_matching_runner_particles_selfsupervised.py --n_candidates 8 \
+      --solver_T 128 --diversity_mode curve_kernel --diversity_weight 1 --start_cond \
+      --residual_frac 0.5 --unroll_steps 8 --unroll_weight 300 --epochs 500
 """
 
-import argparse, os, sys, json, math, random, sqlite3, hashlib
+import argparse, os, re, sys, json, math, random, sqlite3, hashlib
 from datetime import datetime
 import numpy as np
 import torch
@@ -49,6 +60,7 @@ from ergodic_energy_torch import (
     ErgodicEnergy, make_k_grid, target_coeffs_from_grid,
     W_ERGODIC, W_SMOOTH, W_BOUNDARY, W_OBSTACLE, K_DEFAULT,
 )
+from residual_targets import residual_batch
 from flow_matching_particles_selfsupervised import (
     SelfSupervisedParticleGenerator, compute_selfsupervised_loss,
 )
@@ -190,6 +202,21 @@ def solver_reference_energy(names, phi, energy, device, nxi):
 # Checkpointing and visualisation
 # ===========================================================================
 
+def _optin_meta(args):
+    """Settings of the opt-in options of 2026-12-10, for the checkpoint dict. Empty when all are
+    off, so checkpoints of the previous configuration keep their exact key set."""
+    meta = {}
+    if getattr(args, 'diversity_mode', 'cp_median') != 'cp_median':
+        meta.update(diversity_mode=args.diversity_mode, kernel_k_max=args.kernel_k_max)
+    if getattr(args, 'start_cond', False):
+        meta['start_cond'] = True
+    if getattr(args, 'residual_frac', 0.0) > 0.0:
+        meta.update(residual_frac=args.residual_frac, residual_strength=args.residual_strength)
+    if getattr(args, 'unroll_steps', 0) > 0 and getattr(args, 'unroll_weight', 0.0) > 0.0:
+        meta.update(unroll_steps=args.unroll_steps, unroll_weight=args.unroll_weight)
+    return meta
+
+
 def _save_checkpoint(model, optimizer, scheduler, epoch, loss, args):
     os.makedirs(os.path.dirname(args.save_model) or '.', exist_ok=True)
     stem = os.path.splitext(args.save_model)[0]
@@ -209,6 +236,7 @@ def _save_checkpoint(model, optimizer, scheduler, epoch, loss, args):
         'use_obstacle':     args.use_obstacle,
         'erg_K':            args.erg_K,
         'solver_T':         args.solver_T,
+        **_optin_meta(args),
     }
     if getattr(args, 'use_wandb', False) and _WANDB_OK and wandb.run is not None:
         ckpt['wandb_id'] = wandb.run.id
@@ -261,7 +289,7 @@ def _load_gt_for_reference(names, nxi):
 # ===========================================================================
 
 def train(model, densities_t, phi_t, energy, args, device,
-          holdout=None):
+          holdout=None, unroll=None):
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
         opt, T_max=args.epochs, eta_min=1e-6)
@@ -269,6 +297,7 @@ def train(model, densities_t, phi_t, energy, args, device,
 
     S = densities_t.shape[0]
     start_epoch = 0
+    k_idx_t = torch.as_tensor(make_k_grid(args.erg_K)[0], dtype=torch.float32, device=device)
 
     if args.resume and os.path.isfile(args.resume):
         ckpt = torch.load(args.resume, map_location=device, weights_only=True)
@@ -295,15 +324,34 @@ def train(model, densities_t, phi_t, energy, args, device,
 
             for i in range(0, S, args.mini_batch):
                 idx = perm[i:i + args.mini_batch]
-                parts_cond = sample_particles(densities_t, idx, args.n_particles,
-                                              device, mode=args.sample_mode)
-                phi_batch = phi_t[idx]
+                start_b, rmask = None, None
+                if args.residual_frac > 0.0:
+                    # opt-in: part of the batch as residuals of a random partial path
+                    dens_b, rmask, ends = residual_batch(densities_t[idx], args.residual_frac,
+                                                         args.residual_strength)
+                    parts_cond = sample_particles(dens_b, torch.arange(len(idx), device=device),
+                                                  args.n_particles, device, mode=args.sample_mode)
+                    phi_batch = phi_t[idx].clone()
+                    if bool(rmask.any()):
+                        phi_batch[rmask] = target_coeffs_from_grid(dens_b[rmask], k_idx_t).float()
+                else:
+                    parts_cond = sample_particles(densities_t, idx, args.n_particles,
+                                                  device, mode=args.sample_mode)
+                    phi_batch = phi_t[idx]
+                if args.start_cond:
+                    # opt-in: a start point per target; a residual round starts where its path ended
+                    start_b = torch.empty(len(idx), 2, device=device).uniform_(0.05, 0.95)
+                    if rmask is not None and bool(rmask.any()):
+                        start_b[rmask] = ends[rmask]
 
                 opt.zero_grad(set_to_none=True)
                 loss, parts = compute_selfsupervised_loss(
                     model, parts_cond, phi_batch, energy,
                     n_candidates=args.n_candidates,
                     diversity_weight=args.diversity_weight,
+                    diversity_mode=args.diversity_mode, kernel_k_max=args.kernel_k_max,
+                    start=start_b, unroll=unroll, unroll_steps=args.unroll_steps,
+                    unroll_weight=args.unroll_weight,
                 )
                 loss.backward()
                 torch.nn.utils.clip_grad_norm_(model.parameters(), args.clip_grad)
@@ -327,6 +375,10 @@ def train(model, densities_t, phi_t, energy, args, device,
                     'lr': f"{lr_now:.2e}"}
             if 'diversity' in avg_parts:
                 post['div'] = f"{avg_parts['diversity']:.3f}"
+            if 'kernel_sim' in avg_parts:
+                post['ksim'] = f"{avg_parts['kernel_sim']:.3f}"
+            if 'unroll' in avg_parts:
+                post['unroll'] = f"{avg_parts['unroll']:.2e}"
             pbar.set_postfix(**post)
 
             if getattr(args, 'use_wandb', False) and _WANDB_OK:
@@ -368,11 +420,28 @@ def train(model, densities_t, phi_t, energy, args, device,
 def run(args):
     if not hasattr(args, 'timestamp'):
         args.timestamp = datetime.now().strftime("date_%m_%d_%Hh%Mmin")
+        # A resumed run keeps the timestamp of its checkpoint, so it stays the same run
+        # for checkpoint_rotation (otherwise every resume leaves the previous _ep####.pt
+        # behind). Same rule as flow_matching_runner_start.py.
+        m = re.search(r'date_\d{2}_\d{2}_\d{2}h\d{2}min', os.path.basename(args.resume or ''))
+        if m:
+            args.timestamp = m.group(0)
     args.run_str = (f"selfsup_particles_{args.timestamp}_nxi{args.nxi}_D{args.D}"
                     f"_N{args.n_particles}_K{args.n_candidates}"
                     f"_div{args.diversity_weight:g}")
     if args.use_obstacle:
         args.run_str += "_OBST"
+    # Opt-in options of 2026-12-10: a marker each, none when off (name unchanged).
+    if args.solver_T != SOLVER_T:
+        args.run_str += f"_T{args.solver_T}"
+    if args.diversity_mode == 'curve_kernel':
+        args.run_str += f"_DIVKER-k{args.kernel_k_max:g}"
+    if args.start_cond:
+        args.run_str += "_STARTC"
+    if args.residual_frac > 0.0:
+        args.run_str += f"_RESID{args.residual_frac:g}-s{args.residual_strength:g}"
+    if args.unroll_steps > 0 and args.unroll_weight > 0.0:
+        args.run_str += f"_UNROLL-s{args.unroll_steps}-w{args.unroll_weight:g}"
 
     device = torch.device(args.device if args.device else
                           ('cuda' if torch.cuda.is_available() else 'cpu'))
@@ -432,7 +501,12 @@ def run(args):
 
     # ── Model ─────────────────────────────────────────────────────────────────
     model = SelfSupervisedParticleGenerator(
-        nxi=args.nxi, nd=args.nd, D=args.D).to(device)
+        nxi=args.nxi, nd=args.nd, D=args.D, start_cond=args.start_cond).to(device)
+    unroll = None
+    if args.unroll_steps > 0 and args.unroll_weight > 0.0:
+        from solver_unroll import SolverUnroll
+        unroll = SolverUnroll(nxi=args.nxi, pts=128, deg=args.bspline_deg, K=args.erg_K).to(device)
+        print(f"  Solver-aware term: {unroll}  steps={args.unroll_steps}  weight={args.unroll_weight:g}")
     print(f"  Model params: {sum(p.numel() for p in model.parameters()):,}\n")
 
     # ── Holdout for visualisation ─────────────────────────────────────────────
@@ -465,7 +539,7 @@ def run(args):
     elif args.use_wandb:
         print("  Warning: wandb not installed. Skipping.")
 
-    e0, e1 = train(model, densities_t, phi_t, energy, args, device, holdout=holdout)
+    e0, e1 = train(model, densities_t, phi_t, energy, args, device, holdout=holdout, unroll=unroll)
 
     if args.use_wandb and _WANDB_OK:
         wandb.finish()
@@ -479,8 +553,10 @@ def run(args):
                 'n_candidates': args.n_candidates,
                 'diversity_weight': args.diversity_weight,
                 'use_obstacle': args.use_obstacle, 'erg_K': args.erg_K,
-                'solver_T': args.solver_T}, final_path)
+                'solver_T': args.solver_T, **_optin_meta(args)}, final_path)
     print(f"\n  Training complete. Checkpoint -> {final_path}")
+    # Only the `_final` stays: the run's intermediate checkpoints go (checkpoint_rotation.py).
+    nach_endstand(stem, args.run_str, final_path)
 
     if holdout is not None:
         out_dir = os.path.join(_here, 'Trajectory_data_generator')
@@ -532,6 +608,23 @@ def parse_args():
     p.add_argument('--solver_T', type=int, default=SOLVER_T,
                    help='Points the B-spline is rendered to before the energy is '
                         'evaluated. The solver optimises 100.')
+    # Opt-in options of 2026-12-10 (see module docstring); defaults = previous behaviour
+    p.add_argument('--diversity_mode', type=str, default='cp_median', choices=['cp_median', 'curve_kernel'],
+                   help="cp_median: previous reward (median-bandwidth RBF on control points). curve_kernel: "
+                        "similarity in TSVEC's fixed kernel on the rendered curves, hinge above --kernel_k_max.")
+    p.add_argument('--kernel_k_max', type=float, default=0.5,
+                   help='curve_kernel only: pairs more similar than this are pushed apart.')
+    p.add_argument('--start_cond', action='store_true',
+                   help='Start point as an input (FiLM) and hard-set as control point 0.')
+    p.add_argument('--residual_frac', type=float, default=0.0,
+                   help='Fraction of training targets replaced by residuals of a random partial path.')
+    p.add_argument('--residual_strength', type=float, default=0.9,
+                   help='Share of the density removed inside the partial path footprint.')
+    p.add_argument('--unroll_steps', type=int, default=0,
+                   help='Differentiable kernel-free TSVEC steps after the output (0 = off).')
+    p.add_argument('--unroll_weight', type=float, default=0.0,
+                   help='Weight of the mean spectral error over the unrolled steps '
+                        '(300 = the weight of the ergodic term inside the energy, 0.5 * 600).')
     p.add_argument('--w_ergodic',  type=float, default=W_ERGODIC)
     p.add_argument('--w_smooth',   type=float, default=W_SMOOTH)
     p.add_argument('--w_boundary', type=float, default=W_BOUNDARY)

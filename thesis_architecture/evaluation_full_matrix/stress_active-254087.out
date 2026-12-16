@@ -1,0 +1,362 @@
+[job] Wed Dec  2 15:46:48 CET 2026 node=cn04 gpu=NVIDIA GeForce RTX 2080 Ti kernel=ak group=path_b methods=gpgoal,linray n_var=2
+126 heldout shapes, methods=['gpgoal', 'linray'], kernels=['ak'], db=/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/plots/exploration_comparison_stress_active_ak_path_b/exploration_comparison_stress_active_ak_path_b.db
+
+=== gpgoal: 33 missions (n_init=8, n_iters=500) ===
+    [ak/gpgoal/stress_rings_r0.15_s1] round 0: kappa=1.000  path_len=6.01  n_obs=64
+    [ak/gpgoal/stress_rings_r0.15_s1] round 1: kappa=0.762  path_len=5.90  n_obs=128
+    [ak/gpgoal/stress_rings_r0.15_s1] round 2: kappa=0.525  path_len=5.98  n_obs=192
+    [ak/gpgoal/stress_rings_r0.15_s1] round 3: kappa=0.288  path_len=5.88  n_obs=256
+    [ak/gpgoal/stress_rings_r0.15_s1] round 4: kappa=0.050  path_len=5.94  n_obs=320
+  [ak/gpgoal] stress_rings_r0.15_s1 v1: 13s  E_truth=9.16  swept=100%  path=29.7
+    [ak/gpgoal/stress_rings_r0.28_s1] round 0: kappa=1.000  path_len=6.00  n_obs=64
+    [ak/gpgoal/stress_rings_r0.28_s1] round 1: kappa=0.762  path_len=5.97  n_obs=128
+    [ak/gpgoal/stress_rings_r0.28_s1] round 2: kappa=0.525  path_len=5.97  n_obs=192
+    [ak/gpgoal/stress_rings_r0.28_s1] round 3: kappa=0.288  path_len=5.97  n_obs=256
+    [ak/gpgoal/stress_rings_r0.28_s1] round 4: kappa=0.050  path_len=5.93  n_obs=320
+  [ak/gpgoal] stress_rings_r0.28_s1 v1: 3s  E_truth=9.31  swept=92%  path=29.8
+    [ak/gpgoal/stress_rings_r0.4_s1] round 0: kappa=1.000  path_len=5.99  n_obs=64
+    [ak/gpgoal/stress_rings_r0.4_s1] round 1: kappa=0.762  path_len=5.96  n_obs=128
+    [ak/gpgoal/stress_rings_r0.4_s1] round 2: kappa=0.525  path_len=6.01  n_obs=192
+    [ak/gpgoal/stress_rings_r0.4_s1] round 3: kappa=0.288  path_len=6.01  n_obs=256
+    [ak/gpgoal/stress_rings_r0.4_s1] round 4: kappa=0.050  path_len=5.96  n_obs=320
+  [ak/gpgoal] stress_rings_r0.4_s1 v1: 3s  E_truth=9.29  swept=95%  path=29.9
+    [ak/gpgoal/stress_rings_r0.15_s2] round 0: kappa=1.000  path_len=6.03  n_obs=64
+    [ak/gpgoal/stress_rings_r0.15_s2] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/gpgoal/stress_rings_r0.15_s2] round 2: kappa=0.525  path_len=5.88  n_obs=192
+    [ak/gpgoal/stress_rings_r0.15_s2] round 3: kappa=0.288  path_len=5.88  n_obs=256
+    [ak/gpgoal/stress_rings_r0.15_s2] round 4: kappa=0.050  path_len=5.95  n_obs=320
+  [ak/gpgoal] stress_rings_r0.15_s2 v1: 3s  E_truth=11.74  swept=100%  path=29.7
+    [ak/gpgoal/stress_rings_r0.28_s2] round 0: kappa=1.000  path_len=5.98  n_obs=64
+    [ak/gpgoal/stress_rings_r0.28_s2] round 1: kappa=0.762  path_len=5.98  n_obs=128
+    [ak/gpgoal/stress_rings_r0.28_s2] round 2: kappa=0.525  path_len=5.92  n_obs=192
+    [ak/gpgoal/stress_rings_r0.28_s2] round 3: kappa=0.288  path_len=5.99  n_obs=256
+    [ak/gpgoal/stress_rings_r0.28_s2] round 4: kappa=0.050  path_len=5.94  n_obs=320
+  [ak/gpgoal] stress_rings_r0.28_s2 v1: 3s  E_truth=4.29  swept=100%  path=29.8
+    [ak/gpgoal/stress_rings_r0.4_s2] round 0: kappa=1.000  path_len=6.00  n_obs=64
+    [ak/gpgoal/stress_rings_r0.4_s2] round 1: kappa=0.762  path_len=6.02  n_obs=128
+    [ak/gpgoal/stress_rings_r0.4_s2] round 2: kappa=0.525  path_len=5.98  n_obs=192
+    [ak/gpgoal/stress_rings_r0.4_s2] round 3: kappa=0.288  path_len=5.95  n_obs=256
+    [ak/gpgoal/stress_rings_r0.4_s2] round 4: kappa=0.050  path_len=5.97  n_obs=320
+  [ak/gpgoal] stress_rings_r0.4_s2 v1: 3s  E_truth=22.33  swept=83%  path=29.9
+    [ak/gpgoal/stress_rings_r0.15_s3] round 0: kappa=1.000  path_len=5.98  n_obs=64
+    [ak/gpgoal/stress_rings_r0.15_s3] round 1: kappa=0.762  path_len=6.04  n_obs=128
+    [ak/gpgoal/stress_rings_r0.15_s3] round 2: kappa=0.525  path_len=5.86  n_obs=192
+    [ak/gpgoal/stress_rings_r0.15_s3] round 3: kappa=0.288  path_len=5.96  n_obs=256
+    [ak/gpgoal/stress_rings_r0.15_s3] round 4: kappa=0.050  path_len=5.93  n_obs=320
+  [ak/gpgoal] stress_rings_r0.15_s3 v1: 3s  E_truth=13.19  swept=100%  path=29.8
+    [ak/gpgoal/stress_rings_r0.28_s3] round 0: kappa=1.000  path_len=6.03  n_obs=64
+    [ak/gpgoal/stress_rings_r0.28_s3] round 1: kappa=0.762  path_len=6.01  n_obs=128
+    [ak/gpgoal/stress_rings_r0.28_s3] round 2: kappa=0.525  path_len=5.98  n_obs=192
+    [ak/gpgoal/stress_rings_r0.28_s3] round 3: kappa=0.288  path_len=5.97  n_obs=256
+    [ak/gpgoal/stress_rings_r0.28_s3] round 4: kappa=0.050  path_len=5.93  n_obs=320
+  [ak/gpgoal] stress_rings_r0.28_s3 v1: 4s  E_truth=2.72  swept=100%  path=29.9
+    [ak/gpgoal/stress_rings_r0.4_s3] round 0: kappa=1.000  path_len=6.02  n_obs=64
+    [ak/gpgoal/stress_rings_r0.4_s3] round 1: kappa=0.762  path_len=6.01  n_obs=128
+    [ak/gpgoal/stress_rings_r0.4_s3] round 2: kappa=0.525  path_len=5.99  n_obs=192
+    [ak/gpgoal/stress_rings_r0.4_s3] round 3: kappa=0.288  path_len=5.96  n_obs=256
+    [ak/gpgoal/stress_rings_r0.4_s3] round 4: kappa=0.050  path_len=5.96  n_obs=320
+  [ak/gpgoal] stress_rings_r0.4_s3 v1: 3s  E_truth=21.94  swept=68%  path=29.9
+    [ak/gpgoal/stress_rings_r0.15_s4] round 0: kappa=1.000  path_len=6.01  n_obs=64
+    [ak/gpgoal/stress_rings_r0.15_s4] round 1: kappa=0.762  path_len=5.94  n_obs=128
+    [ak/gpgoal/stress_rings_r0.15_s4] round 2: kappa=0.525  path_len=5.91  n_obs=192
+    [ak/gpgoal/stress_rings_r0.15_s4] round 3: kappa=0.288  path_len=5.89  n_obs=256
+    [ak/gpgoal/stress_rings_r0.15_s4] round 4: kappa=0.050  path_len=5.96  n_obs=320
+  [ak/gpgoal] stress_rings_r0.15_s4 v1: 3s  E_truth=10.51  swept=100%  path=29.7
+    [ak/gpgoal/stress_rings_r0.28_s4] round 0: kappa=1.000  path_len=5.99  n_obs=64
+    [ak/gpgoal/stress_rings_r0.28_s4] round 1: kappa=0.762  path_len=5.94  n_obs=128
+    [ak/gpgoal/stress_rings_r0.28_s4] round 2: kappa=0.525  path_len=5.94  n_obs=192
+    [ak/gpgoal/stress_rings_r0.28_s4] round 3: kappa=0.288  path_len=5.97  n_obs=256
+    [ak/gpgoal/stress_rings_r0.28_s4] round 4: kappa=0.050  path_len=5.89  n_obs=320
+  [ak/gpgoal] stress_rings_r0.28_s4 v1: 3s  E_truth=30.70  swept=74%  path=29.7
+    [ak/gpgoal/stress_rings_r0.4_s4] round 0: kappa=1.000  path_len=5.96  n_obs=64
+    [ak/gpgoal/stress_rings_r0.4_s4] round 1: kappa=0.762  path_len=5.97  n_obs=128
+    [ak/gpgoal/stress_rings_r0.4_s4] round 2: kappa=0.525  path_len=6.02  n_obs=192
+    [ak/gpgoal/stress_rings_r0.4_s4] round 3: kappa=0.288  path_len=5.99  n_obs=256
+    [ak/gpgoal/stress_rings_r0.4_s4] round 4: kappa=0.050  path_len=5.99  n_obs=320
+  [ak/gpgoal] stress_rings_r0.4_s4 v1: 3s  E_truth=7.52  swept=99%  path=29.9
+    [ak/gpgoal/stress_rings_r0.15_s5] round 0: kappa=1.000  path_len=6.01  n_obs=64
+    [ak/gpgoal/stress_rings_r0.15_s5] round 1: kappa=0.762  path_len=5.98  n_obs=128
+    [ak/gpgoal/stress_rings_r0.15_s5] round 2: kappa=0.525  path_len=5.84  n_obs=192
+    [ak/gpgoal/stress_rings_r0.15_s5] round 3: kappa=0.288  path_len=5.88  n_obs=256
+    [ak/gpgoal/stress_rings_r0.15_s5] round 4: kappa=0.050  path_len=5.92  n_obs=320
+  [ak/gpgoal] stress_rings_r0.15_s5 v1: 3s  E_truth=9.21  swept=100%  path=29.6
+    [ak/gpgoal/stress_rings_r0.28_s5] round 0: kappa=1.000  path_len=5.96  n_obs=64
+    [ak/gpgoal/stress_rings_r0.28_s5] round 1: kappa=0.762  path_len=5.93  n_obs=128
+    [ak/gpgoal/stress_rings_r0.28_s5] round 2: kappa=0.525  path_len=5.95  n_obs=192
+    [ak/gpgoal/stress_rings_r0.28_s5] round 3: kappa=0.288  path_len=5.96  n_obs=256
+    [ak/gpgoal/stress_rings_r0.28_s5] round 4: kappa=0.050  path_len=5.94  n_obs=320
+  [ak/gpgoal] stress_rings_r0.28_s5 v1: 3s  E_truth=9.20  swept=100%  path=29.7
+    [ak/gpgoal/stress_rings_r0.4_s5] round 0: kappa=1.000  path_len=6.01  n_obs=64
+    [ak/gpgoal/stress_rings_r0.4_s5] round 1: kappa=0.762  path_len=6.02  n_obs=128
+    [ak/gpgoal/stress_rings_r0.4_s5] round 2: kappa=0.525  path_len=6.02  n_obs=192
+    [ak/gpgoal/stress_rings_r0.4_s5] round 3: kappa=0.288  path_len=6.00  n_obs=256
+    [ak/gpgoal/stress_rings_r0.4_s5] round 4: kappa=0.050  path_len=6.00  n_obs=320
+  [ak/gpgoal] stress_rings_r0.4_s5 v1: 3s  E_truth=14.61  swept=83%  path=30.1
+    [ak/gpgoal/stress_multiscale_f0.5_s0] round 0: kappa=1.000  path_len=6.04  n_obs=64
+    [ak/gpgoal/stress_multiscale_f0.5_s0] round 1: kappa=0.762  path_len=5.99  n_obs=128
+    [ak/gpgoal/stress_multiscale_f0.5_s0] round 2: kappa=0.525  path_len=5.95  n_obs=192
+    [ak/gpgoal/stress_multiscale_f0.5_s0] round 3: kappa=0.288  path_len=6.03  n_obs=256
+    [ak/gpgoal/stress_multiscale_f0.5_s0] round 4: kappa=0.050  path_len=5.93  n_obs=320
+  [ak/gpgoal] stress_multiscale_f0.5_s0 v1: 4s  E_truth=18.85  swept=95%  path=29.9
+    [ak/gpgoal/stress_multiscale_f0.25_s0] round 0: kappa=1.000  path_len=5.98  n_obs=64
+    [ak/gpgoal/stress_multiscale_f0.25_s0] round 1: kappa=0.762  path_len=5.93  n_obs=128
+    [ak/gpgoal/stress_multiscale_f0.25_s0] round 2: kappa=0.525  path_len=5.94  n_obs=192
+    [ak/gpgoal/stress_multiscale_f0.25_s0] round 3: kappa=0.288  path_len=5.89  n_obs=256
+    [ak/gpgoal/stress_multiscale_f0.25_s0] round 4: kappa=0.050  path_len=5.96  n_obs=320
+  [ak/gpgoal] stress_multiscale_f0.25_s0 v1: 3s  E_truth=11.22  swept=98%  path=29.7
+    [ak/gpgoal/stress_multiscale_f0.1_s0] round 0: kappa=1.000  path_len=6.01  n_obs=64
+    [ak/gpgoal/stress_multiscale_f0.1_s0] round 1: kappa=0.762  path_len=5.99  n_obs=128
+    [ak/gpgoal/stress_multiscale_f0.1_s0] round 2: kappa=0.525  path_len=6.00  n_obs=192
+    [ak/gpgoal/stress_multiscale_f0.1_s0] round 3: kappa=0.288  path_len=5.96  n_obs=256
+    [ak/gpgoal/stress_multiscale_f0.1_s0] round 4: kappa=0.050  path_len=5.94  n_obs=320
+  [ak/gpgoal] stress_multiscale_f0.1_s0 v1: 3s  E_truth=24.81  swept=99%  path=29.9
+    [ak/gpgoal/stress_multiscale_f0.5_s1] round 0: kappa=1.000  path_len=6.01  n_obs=64
+    [ak/gpgoal/stress_multiscale_f0.5_s1] round 1: kappa=0.762  path_len=6.02  n_obs=128
+    [ak/gpgoal/stress_multiscale_f0.5_s1] round 2: kappa=0.525  path_len=5.98  n_obs=192
+    [ak/gpgoal/stress_multiscale_f0.5_s1] round 3: kappa=0.288  path_len=5.98  n_obs=256
+    [ak/gpgoal/stress_multiscale_f0.5_s1] round 4: kappa=0.050  path_len=5.93  n_obs=320
+  [ak/gpgoal] stress_multiscale_f0.5_s1 v1: 3s  E_truth=8.70  swept=98%  path=29.9
+    [ak/gpgoal/stress_multiscale_f0.25_s1] round 0: kappa=1.000  path_len=6.01  n_obs=64
+    [ak/gpgoal/stress_multiscale_f0.25_s1] round 1: kappa=0.762  path_len=5.94  n_obs=128
+    [ak/gpgoal/stress_multiscale_f0.25_s1] round 2: kappa=0.525  path_len=5.91  n_obs=192
+    [ak/gpgoal/stress_multiscale_f0.25_s1] round 3: kappa=0.288  path_len=5.93  n_obs=256
+    [ak/gpgoal/stress_multiscale_f0.25_s1] round 4: kappa=0.050  path_len=5.87  n_obs=320
+  [ak/gpgoal] stress_multiscale_f0.25_s1 v1: 4s  E_truth=9.69  swept=96%  path=29.7
+    [ak/gpgoal/stress_multiscale_f0.1_s1] round 0: kappa=1.000  path_len=5.96  n_obs=64
+    [ak/gpgoal/stress_multiscale_f0.1_s1] round 1: kappa=0.762  path_len=5.92  n_obs=128
+    [ak/gpgoal/stress_multiscale_f0.1_s1] round 2: kappa=0.525  path_len=5.87  n_obs=192
+    [ak/gpgoal/stress_multiscale_f0.1_s1] round 3: kappa=0.288  path_len=5.96  n_obs=256
+    [ak/gpgoal/stress_multiscale_f0.1_s1] round 4: kappa=0.050  path_len=5.87  n_obs=320
+  [ak/gpgoal] stress_multiscale_f0.1_s1 v1: 3s  E_truth=5.71  swept=96%  path=29.6
+    [ak/gpgoal/stress_multiscale_f0.5_s2] round 0: kappa=1.000  path_len=5.98  n_obs=64
+    [ak/gpgoal/stress_multiscale_f0.5_s2] round 1: kappa=0.762  path_len=5.99  n_obs=128
+    [ak/gpgoal/stress_multiscale_f0.5_s2] round 2: kappa=0.525  path_len=6.02  n_obs=192
+    [ak/gpgoal/stress_multiscale_f0.5_s2] round 3: kappa=0.288  path_len=5.99  n_obs=256
+    [ak/gpgoal/stress_multiscale_f0.5_s2] round 4: kappa=0.050  path_len=5.93  n_obs=320
+  [ak/gpgoal] stress_multiscale_f0.5_s2 v1: 3s  E_truth=34.52  swept=96%  path=29.9
+    [ak/gpgoal/stress_multiscale_f0.25_s2] round 0: kappa=1.000  path_len=6.02  n_obs=64
+    [ak/gpgoal/stress_multiscale_f0.25_s2] round 1: kappa=0.762  path_len=5.97  n_obs=128
+    [ak/gpgoal/stress_multiscale_f0.25_s2] round 2: kappa=0.525  path_len=5.95  n_obs=192
+    [ak/gpgoal/stress_multiscale_f0.25_s2] round 3: kappa=0.288  path_len=5.92  n_obs=256
+    [ak/gpgoal/stress_multiscale_f0.25_s2] round 4: kappa=0.050  path_len=5.94  n_obs=320
+  [ak/gpgoal] stress_multiscale_f0.25_s2 v1: 3s  E_truth=7.66  swept=94%  path=29.8
+    [ak/gpgoal/stress_multiscale_f0.1_s2] round 0: kappa=1.000  path_len=5.99  n_obs=64
+    [ak/gpgoal/stress_multiscale_f0.1_s2] round 1: kappa=0.762  path_len=5.97  n_obs=128
+    [ak/gpgoal/stress_multiscale_f0.1_s2] round 2: kappa=0.525  path_len=5.93  n_obs=192
+    [ak/gpgoal/stress_multiscale_f0.1_s2] round 3: kappa=0.288  path_len=5.87  n_obs=256
+    [ak/gpgoal/stress_multiscale_f0.1_s2] round 4: kappa=0.050  path_len=5.81  n_obs=320
+  [ak/gpgoal] stress_multiscale_f0.1_s2 v1: 3s  E_truth=14.89  swept=98%  path=29.6
+    [ak/gpgoal/stress_multiscale_f0.5_s3] round 0: kappa=1.000  path_len=6.02  n_obs=64
+    [ak/gpgoal/stress_multiscale_f0.5_s3] round 1: kappa=0.762  path_len=5.98  n_obs=128
+    [ak/gpgoal/stress_multiscale_f0.5_s3] round 2: kappa=0.525  path_len=5.96  n_obs=192
+    [ak/gpgoal/stress_multiscale_f0.5_s3] round 3: kappa=0.288  path_len=5.88  n_obs=256
+    [ak/gpgoal/stress_multiscale_f0.5_s3] round 4: kappa=0.050  path_len=5.92  n_obs=320
+  [ak/gpgoal] stress_multiscale_f0.5_s3 v1: 3s  E_truth=6.03  swept=98%  path=29.8
+    [ak/gpgoal/stress_multiscale_f0.25_s3] round 0: kappa=1.000  path_len=6.00  n_obs=64
+    [ak/gpgoal/stress_multiscale_f0.25_s3] round 1: kappa=0.762  path_len=6.01  n_obs=128
+    [ak/gpgoal/stress_multiscale_f0.25_s3] round 2: kappa=0.525  path_len=5.97  n_obs=192
+    [ak/gpgoal/stress_multiscale_f0.25_s3] round 3: kappa=0.288  path_len=5.88  n_obs=256
+    [ak/gpgoal/stress_multiscale_f0.25_s3] round 4: kappa=0.050  path_len=5.95  n_obs=320
+  [ak/gpgoal] stress_multiscale_f0.25_s3 v1: 3s  E_truth=20.79  swept=97%  path=29.8
+    [ak/gpgoal/stress_multiscale_f0.1_s3] round 0: kappa=1.000  path_len=5.98  n_obs=64
+    [ak/gpgoal/stress_multiscale_f0.1_s3] round 1: kappa=0.762  path_len=5.93  n_obs=128
+    [ak/gpgoal/stress_multiscale_f0.1_s3] round 2: kappa=0.525  path_len=5.94  n_obs=192
+    [ak/gpgoal/stress_multiscale_f0.1_s3] round 3: kappa=0.288  path_len=5.88  n_obs=256
+    [ak/gpgoal/stress_multiscale_f0.1_s3] round 4: kappa=0.050  path_len=5.92  n_obs=320
+  [ak/gpgoal] stress_multiscale_f0.1_s3 v1: 3s  E_truth=25.08  swept=97%  path=29.6
+    [ak/gpgoal/stress_multiscale_f0.5_s4] round 0: kappa=1.000  path_len=6.03  n_obs=64
+    [ak/gpgoal/stress_multiscale_f0.5_s4] round 1: kappa=0.762  path_len=5.98  n_obs=128
+    [ak/gpgoal/stress_multiscale_f0.5_s4] round 2: kappa=0.525  path_len=5.91  n_obs=192
+    [ak/gpgoal/stress_multiscale_f0.5_s4] round 3: kappa=0.288  path_len=5.94  n_obs=256
+    [ak/gpgoal/stress_multiscale_f0.5_s4] round 4: kappa=0.050  path_len=5.97  n_obs=320
+  [ak/gpgoal] stress_multiscale_f0.5_s4 v1: 3s  E_truth=16.02  swept=99%  path=29.8
+    [ak/gpgoal/stress_multiscale_f0.25_s4] round 0: kappa=1.000  path_len=5.97  n_obs=64
+    [ak/gpgoal/stress_multiscale_f0.25_s4] round 1: kappa=0.762  path_len=5.99  n_obs=128
+    [ak/gpgoal/stress_multiscale_f0.25_s4] round 2: kappa=0.525  path_len=5.91  n_obs=192
+    [ak/gpgoal/stress_multiscale_f0.25_s4] round 3: kappa=0.288  path_len=5.96  n_obs=256
+    [ak/gpgoal/stress_multiscale_f0.25_s4] round 4: kappa=0.050  path_len=5.95  n_obs=320
+  [ak/gpgoal] stress_multiscale_f0.25_s4 v1: 3s  E_truth=19.21  swept=91%  path=29.8
+    [ak/gpgoal/stress_multiscale_f0.1_s4] round 0: kappa=1.000  path_len=5.98  n_obs=64
+    [ak/gpgoal/stress_multiscale_f0.1_s4] round 1: kappa=0.762  path_len=5.97  n_obs=128
+    [ak/gpgoal/stress_multiscale_f0.1_s4] round 2: kappa=0.525  path_len=5.84  n_obs=192
+    [ak/gpgoal/stress_multiscale_f0.1_s4] round 3: kappa=0.288  path_len=5.86  n_obs=256
+    [ak/gpgoal/stress_multiscale_f0.1_s4] round 4: kappa=0.050  path_len=5.87  n_obs=320
+  [ak/gpgoal] stress_multiscale_f0.1_s4 v1: 3s  E_truth=17.00  swept=98%  path=29.5
+    [ak/gpgoal/stress_multiscale_f0.5_s5] round 0: kappa=1.000  path_len=5.99  n_obs=64
+    [ak/gpgoal/stress_multiscale_f0.5_s5] round 1: kappa=0.762  path_len=5.97  n_obs=128
+    [ak/gpgoal/stress_multiscale_f0.5_s5] round 2: kappa=0.525  path_len=5.92  n_obs=192
+    [ak/gpgoal/stress_multiscale_f0.5_s5] round 3: kappa=0.288  path_len=5.94  n_obs=256
+    [ak/gpgoal/stress_multiscale_f0.5_s5] round 4: kappa=0.050  path_len=5.96  n_obs=320
+  [ak/gpgoal] stress_multiscale_f0.5_s5 v1: 3s  E_truth=11.27  swept=99%  path=29.8
+    [ak/gpgoal/stress_multiscale_f0.25_s5] round 0: kappa=1.000  path_len=5.96  n_obs=64
+    [ak/gpgoal/stress_multiscale_f0.25_s5] round 1: kappa=0.762  path_len=5.94  n_obs=128
+    [ak/gpgoal/stress_multiscale_f0.25_s5] round 2: kappa=0.525  path_len=5.94  n_obs=192
+    [ak/gpgoal/stress_multiscale_f0.25_s5] round 3: kappa=0.288  path_len=5.94  n_obs=256
+    [ak/gpgoal/stress_multiscale_f0.25_s5] round 4: kappa=0.050  path_len=5.96  n_obs=320
+  [ak/gpgoal] stress_multiscale_f0.25_s5 v1: 3s  E_truth=12.23  swept=89%  path=29.7
+    [ak/gpgoal/stress_multiscale_f0.1_s5] round 0: kappa=1.000  path_len=5.98  n_obs=64
+    [ak/gpgoal/stress_multiscale_f0.1_s5] round 1: kappa=0.762  path_len=5.93  n_obs=128
+    [ak/gpgoal/stress_multiscale_f0.1_s5] round 2: kappa=0.525  path_len=5.88  n_obs=192
+    [ak/gpgoal/stress_multiscale_f0.1_s5] round 3: kappa=0.288  path_len=5.96  n_obs=256
+    [ak/gpgoal/stress_multiscale_f0.1_s5] round 4: kappa=0.050  path_len=5.90  n_obs=320
+  [ak/gpgoal] stress_multiscale_f0.1_s5 v1: 3s  E_truth=11.77  swept=95%  path=29.6
+
+=== linray: 252 missions (n_init=8, n_iters=500) ===
+    [ak/linray/stress_islands_k2_s0] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_islands_k2_s0] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_islands_k2_s0] round 2: kappa=0.525  path_len=6.00  n_obs=192
+    [ak/linray/stress_islands_k2_s0] round 3: kappa=0.288  path_len=5.92  n_obs=256
+    [ak/linray/stress_islands_k2_s0] round 4: kappa=0.050  path_len=5.92  n_obs=320
+  [ak/linray] stress_islands_k2_s0 v0: 4s  E_truth=50.64  swept=83%  path=29.8
+    [ak/linray/stress_islands_k4_s0] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_islands_k4_s0] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_islands_k4_s0] round 2: kappa=0.525  path_len=6.00  n_obs=192
+    [ak/linray/stress_islands_k4_s0] round 3: kappa=0.288  path_len=6.00  n_obs=256
+    [ak/linray/stress_islands_k4_s0] round 4: kappa=0.050  path_len=6.00  n_obs=320
+  [ak/linray] stress_islands_k4_s0 v0: 3s  E_truth=12.53  swept=68%  path=29.9
+    [ak/linray/stress_islands_k8_s0] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_islands_k8_s0] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_islands_k8_s0] round 2: kappa=0.525  path_len=6.00  n_obs=192
+    [ak/linray/stress_islands_k8_s0] round 3: kappa=0.288  path_len=5.92  n_obs=256
+    [ak/linray/stress_islands_k8_s0] round 4: kappa=0.050  path_len=5.92  n_obs=320
+  [ak/linray] stress_islands_k8_s0 v0: 3s  E_truth=3.89  swept=73%  path=29.8
+    [ak/linray/stress_islands_k2_s1] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_islands_k2_s1] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_islands_k2_s1] round 2: kappa=0.525  path_len=6.00  n_obs=192
+    [ak/linray/stress_islands_k2_s1] round 3: kappa=0.288  path_len=6.00  n_obs=256
+    [ak/linray/stress_islands_k2_s1] round 4: kappa=0.050  path_len=5.86  n_obs=320
+  [ak/linray] stress_islands_k2_s1 v0: 3s  E_truth=76.54  swept=73%  path=29.8
+    [ak/linray/stress_islands_k4_s1] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_islands_k4_s1] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_islands_k4_s1] round 2: kappa=0.525  path_len=6.00  n_obs=192
+    [ak/linray/stress_islands_k4_s1] round 3: kappa=0.288  path_len=6.00  n_obs=256
+    [ak/linray/stress_islands_k4_s1] round 4: kappa=0.050  path_len=5.96  n_obs=320
+  [ak/linray] stress_islands_k4_s1 v0: 3s  E_truth=35.31  swept=77%  path=29.9
+    [ak/linray/stress_islands_k8_s1] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_islands_k8_s1] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_islands_k8_s1] round 2: kappa=0.525  path_len=5.96  n_obs=192
+    [ak/linray/stress_islands_k8_s1] round 3: kappa=0.288  path_len=6.03  n_obs=256
+    [ak/linray/stress_islands_k8_s1] round 4: kappa=0.050  path_len=6.03  n_obs=320
+  [ak/linray] stress_islands_k8_s1 v0: 3s  E_truth=8.44  swept=80%  path=29.9
+    [ak/linray/stress_islands_k2_s2] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_islands_k2_s2] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_islands_k2_s2] round 2: kappa=0.525  path_len=5.96  n_obs=192
+    [ak/linray/stress_islands_k2_s2] round 3: kappa=0.288  path_len=6.03  n_obs=256
+    [ak/linray/stress_islands_k2_s2] round 4: kappa=0.050  path_len=5.88  n_obs=320
+  [ak/linray] stress_islands_k2_s2 v0: 3s  E_truth=60.46  swept=86%  path=29.8
+    [ak/linray/stress_islands_k4_s2] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_islands_k4_s2] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_islands_k4_s2] round 2: kappa=0.525  path_len=5.96  n_obs=192
+    [ak/linray/stress_islands_k4_s2] round 3: kappa=0.288  path_len=5.96  n_obs=256
+    [ak/linray/stress_islands_k4_s2] round 4: kappa=0.050  path_len=6.00  n_obs=320
+  [ak/linray] stress_islands_k4_s2 v0: 3s  E_truth=20.00  swept=86%  path=29.8
+    [ak/linray/stress_islands_k8_s2] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_islands_k8_s2] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_islands_k8_s2] round 2: kappa=0.525  path_len=5.96  n_obs=192
+    [ak/linray/stress_islands_k8_s2] round 3: kappa=0.288  path_len=5.99  n_obs=256
+    [ak/linray/stress_islands_k8_s2] round 4: kappa=0.050  path_len=5.99  n_obs=320
+  [ak/linray] stress_islands_k8_s2 v0: 3s  E_truth=10.35  swept=75%  path=29.9
+    [ak/linray/stress_islands_k2_s3] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_islands_k2_s3] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_islands_k2_s3] round 2: kappa=0.525  path_len=5.96  n_obs=192
+    [ak/linray/stress_islands_k2_s3] round 3: kappa=0.288  path_len=5.96  n_obs=256
+    [ak/linray/stress_islands_k2_s3] round 4: kappa=0.050  path_len=5.96  n_obs=320
+  [ak/linray] stress_islands_k2_s3 v0: 3s  E_truth=44.96  swept=86%  path=29.8
+    [ak/linray/stress_islands_k4_s3] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_islands_k4_s3] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_islands_k4_s3] round 2: kappa=0.525  path_len=6.00  n_obs=192
+    [ak/linray/stress_islands_k4_s3] round 3: kappa=0.288  path_len=6.00  n_obs=256
+    [ak/linray/stress_islands_k4_s3] round 4: kappa=0.050  path_len=6.00  n_obs=320
+  [ak/linray] stress_islands_k4_s3 v0: 3s  E_truth=28.51  swept=55%  path=29.9
+    [ak/linray/stress_islands_k8_s3] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_islands_k8_s3] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_islands_k8_s3] round 2: kappa=0.525  path_len=6.00  n_obs=192
+    [ak/linray/stress_islands_k8_s3] round 3: kappa=0.288  path_len=6.00  n_obs=256
+    [ak/linray/stress_islands_k8_s3] round 4: kappa=0.050  path_len=5.96  n_obs=320
+  [ak/linray] stress_islands_k8_s3 v0: 4s  E_truth=5.86  swept=58%  path=29.9
+    [ak/linray/stress_islands_k2_s4] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_islands_k2_s4] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_islands_k2_s4] round 2: kappa=0.525  path_len=6.00  n_obs=192
+    [ak/linray/stress_islands_k2_s4] round 3: kappa=0.288  path_len=6.00  n_obs=256
+    [ak/linray/stress_islands_k2_s4] round 4: kappa=0.050  path_len=5.85  n_obs=320
+  [ak/linray] stress_islands_k2_s4 v0: 3s  E_truth=56.31  swept=77%  path=29.8
+    [ak/linray/stress_islands_k4_s4] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_islands_k4_s4] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_islands_k4_s4] round 2: kappa=0.525  path_len=5.96  n_obs=192
+    [ak/linray/stress_islands_k4_s4] round 3: kappa=0.288  path_len=5.96  n_obs=256
+    [ak/linray/stress_islands_k4_s4] round 4: kappa=0.050  path_len=5.96  n_obs=320
+  [ak/linray] stress_islands_k4_s4 v0: 4s  E_truth=15.46  swept=70%  path=29.8
+    [ak/linray/stress_islands_k8_s4] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_islands_k8_s4] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_islands_k8_s4] round 2: kappa=0.525  path_len=5.96  n_obs=192
+    [ak/linray/stress_islands_k8_s4] round 3: kappa=0.288  path_len=6.03  n_obs=256
+    [ak/linray/stress_islands_k8_s4] round 4: kappa=0.050  path_len=5.97  n_obs=320
+  [ak/linray] stress_islands_k8_s4 v0: 3s  E_truth=9.87  swept=79%  path=29.9
+    [ak/linray/stress_islands_k2_s5] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_islands_k2_s5] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_islands_k2_s5] round 2: kappa=0.525  path_len=5.96  n_obs=192
+    [ak/linray/stress_islands_k2_s5] round 3: kappa=0.288  path_len=6.03  n_obs=256
+    [ak/linray/stress_islands_k2_s5] round 4: kappa=0.050  path_len=5.99  n_obs=320
+  [ak/linray] stress_islands_k2_s5 v0: 3s  E_truth=34.77  swept=95%  path=29.9
+    [ak/linray/stress_islands_k4_s5] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_islands_k4_s5] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_islands_k4_s5] round 2: kappa=0.525  path_len=5.96  n_obs=192
+    [ak/linray/stress_islands_k4_s5] round 3: kappa=0.288  path_len=5.99  n_obs=256
+    [ak/linray/stress_islands_k4_s5] round 4: kappa=0.050  path_len=5.99  n_obs=320
+  [ak/linray] stress_islands_k4_s5 v0: 3s  E_truth=27.06  swept=98%  path=29.9
+    [ak/linray/stress_islands_k8_s5] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_islands_k8_s5] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_islands_k8_s5] round 2: kappa=0.525  path_len=5.96  n_obs=192
+    [ak/linray/stress_islands_k8_s5] round 3: kappa=0.288  path_len=5.96  n_obs=256
+    [ak/linray/stress_islands_k8_s5] round 4: kappa=0.050  path_len=5.96  n_obs=320
+  [ak/linray] stress_islands_k8_s5 v0: 3s  E_truth=7.78  swept=76%  path=29.8
+    [ak/linray/stress_far_d0.15_s0] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_far_d0.15_s0] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_far_d0.15_s0] round 2: kappa=0.525  path_len=6.00  n_obs=192
+    [ak/linray/stress_far_d0.15_s0] round 3: kappa=0.288  path_len=6.00  n_obs=256
+    [ak/linray/stress_far_d0.15_s0] round 4: kappa=0.050  path_len=6.00  n_obs=320
+  [ak/linray] stress_far_d0.15_s0 v0: 3s  E_truth=79.57  swept=69%  path=29.9
+    [ak/linray/stress_far_d0.3_s0] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_far_d0.3_s0] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_far_d0.3_s0] round 2: kappa=0.525  path_len=5.96  n_obs=192
+    [ak/linray/stress_far_d0.3_s0] round 3: kappa=0.288  path_len=6.03  n_obs=256
+    [ak/linray/stress_far_d0.3_s0] round 4: kappa=0.050  path_len=6.03  n_obs=320
+  [ak/linray] stress_far_d0.3_s0 v0: 3s  E_truth=110.26  swept=86%  path=29.9
+    [ak/linray/stress_far_d0.45_s0] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_far_d0.45_s0] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_far_d0.45_s0] round 2: kappa=0.525  path_len=6.00  n_obs=192
+    [ak/linray/stress_far_d0.45_s0] round 3: kappa=0.288  path_len=5.92  n_obs=256
+    [ak/linray/stress_far_d0.45_s0] round 4: kappa=0.050  path_len=5.92  n_obs=320
+  [ak/linray] stress_far_d0.45_s0 v0: 3s  E_truth=188.68  swept=96%  path=29.8
+    [ak/linray/stress_far_d0.15_s1] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_far_d0.15_s1] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_far_d0.15_s1] round 2: kappa=0.525  path_len=6.00  n_obs=192
+    [ak/linray/stress_far_d0.15_s1] round 3: kappa=0.288  path_len=6.00  n_obs=256
+    [ak/linray/stress_far_d0.15_s1] round 4: kappa=0.050  path_len=5.99  n_obs=320
+  [ak/linray] stress_far_d0.15_s1 v0: 4s  E_truth=78.91  swept=94%  path=29.9
+    [ak/linray/stress_far_d0.3_s1] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_far_d0.3_s1] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_far_d0.3_s1] round 2: kappa=0.525  path_len=6.00  n_obs=192
+    [ak/linray/stress_far_d0.3_s1] round 3: kappa=0.288  path_len=5.92  n_obs=256
+    [ak/linray/stress_far_d0.3_s1] round 4: kappa=0.050  path_len=5.92  n_obs=320
+  [ak/linray] stress_far_d0.3_s1 v0: 3s  E_truth=108.76  swept=89%  path=29.8
+    [ak/linray/stress_far_d0.45_s1] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_far_d0.45_s1] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_far_d0.45_s1] round 2: kappa=0.525  path_len=5.96  n_obs=192
+    [ak/linray/stress_far_d0.45_s1] round 3: kappa=0.288  path_len=6.03  n_obs=256
+    [ak/linray/stress_far_d0.45_s1] round 4: kappa=0.050  path_len=5.99  n_obs=320
+  [ak/linray] stress_far_d0.45_s1 v0: 3s  E_truth=214.50  swept=98%  path=29.9
+    [ak/linray/stress_far_d0.15_s2] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_far_d0.15_s2] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_far_d0.15_s2] round 2: kappa=0.525  path_len=5.96  n_obs=192
+    [ak/linray/stress_far_d0.15_s2] round 3: kappa=0.288  path_len=5.96  n_obs=256
+    [ak/linray/stress_far_d0.15_s2] round 4: kappa=0.050  path_len=5.96  n_obs=320
+  [ak/linray] stress_far_d0.15_s2 v0: 3s  E_truth=80.68  swept=14%  path=29.8
+    [ak/linray/stress_far_d0.3_s2] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_far_d0.3_s2] round 1: kappa=0.762  path_len=6.00  n_obs=128
+    [ak/linray/stress_far_d0.3_s2] round 2: kappa=0.525  path_len=6.00  n_obs=192
+    [ak/linray/stress_far_d0.3_s2] round 3: kappa=0.288  path_len=6.00  n_obs=256
+    [ak/linray/stress_far_d0.3_s2] round 4: kappa=0.050  path_len=5.96  n_obs=320
+  [ak/linray] stress_far_d0.3_s2 v0: 3s  E_truth=114.44  swept=87%  path=29.9
+    [ak/linray/stress_far_d0.45_s2] round 0: kappa=1.000  path_len=5.92  n_obs=64
+    [ak/linray/stress_far_d0.45_s2] round 1: kappa=0.762  path_len=6.00  n_obs=128

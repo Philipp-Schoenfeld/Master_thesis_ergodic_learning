@@ -1,0 +1,52 @@
+[job] Tue Dec  1 16:12:39 CET 2026 node=gn01 gpu=NVIDIA GeForce RTX 3090
+PASS test_energy_matches_tsvec_residual
+PASS test_every_optimiser_improves_and_pins_start
+PASS test_extreme_inits_are_bad
+PASS test_feedback_beats_nothing_and_loses_to_optimiser
+PASS test_helmholtz_solver
+PASS test_inits_start_inside_deterministic
+PASS test_kernel_metric_prefers_target_samples
+PASS test_lm_callback_is_opt_in
+PASS test_regions_and_mode_ratios
+PASS test_smc_and_hedac_stall_at_symmetry_centre
+PASS test_smc_on_mirror_axis_stays_on_axis
+11/11 passed
+[run_study] tag=smoke worker=all device=cuda: 17/17 tasks to do
+[1/17] W1|opt|sun_gmm3|line_sun|fourier_gd||n20|s0-1x2  5.7s
+[2/17] W1|opt|sun_gmm3|line_sun|fourier_gn||n20|s0-1x2  0.5s
+[3/17] W1|opt|sun_gmm3|line_sun|kernel_erg||n20|s0-1x2  0.8s
+[4/17] W1|opt|sun_gmm3|line_sun|mmd||n20|s0-1x2  0.4s
+[5/17] W1|opt|sun_gmm3|line_sun|ce||n20|s0-1x2  0.4s
+[6/17] W1|opt|sun_gmm3|line_sun|svgd||n20|s0-1x2  0.8s
+[7/17] W1|opt|sun_gmm3|line_sun|tsvec||n20|s0-1x2  0.8s
+[8/17] W1|opt|sun_gmm3|line_sun|sun_stein||n20|s0-1x2  3.0s
+[9/17] W1|opt|sun_gmm3|line_sun|sun_sinkhorn||n20|s0-1x2  1.6s
+[10/17] W1|opt|A|point|tsvec|particles=4|n20|s0-1x2  3.9s
+[11/17] W2|opt|farmode_0.6|near_line|fourier_gn||n20|s0-1x2  0.3s
+[12/17] W4|replan|sun_gmm3+newmode|phase2|fourier_gn||n20|s0-1x2  1.3s
+[13/17] W4|replan|blobs_75_25+shift|phase2|svgd|particles=4|n20|s0-1x2  2.5s
+[14/17] W7|feedback|quad4|axis|smc||n0|b2|d0|s0-0x1  0.2s
+[15/17] W7|feedback|ring|centre|hedac||n0|b2|d0.001|s0-1x2  0.5s
+[16/17] W8|feedback|sun_gmm3|x0|smc||n0|b4|d0.001|s0-1x2  0.7s
+[17/17] W8|opt|sun_gmm3|tsp|fourier_gn|smooth_order=1;w_smooth=100000|n20|s0-1x2  0.3s
+[run_study] finished after 0.4 min
+[run_study] tag=timing worker=all device=cuda: 18/18 tasks to do
+[1/18] W1|opt|sun_gmm3|line_sun|fourier_gd||n1000|s0-9x10  6.1s
+[2/18] W1|opt|sun_gmm3|line_sun|fourier_gn||n1000|s0-9x10  2.3s
+[3/18] W1|opt|sun_gmm3|line_sun|kernel_erg||n1000|s0-9x10  3.4s
+[4/18] W1|opt|sun_gmm3|line_sun|mmd||n1000|s0-9x10  4.1s
+[5/18] W1|opt|sun_gmm3|line_sun|ce||n1000|s0-9x10  1.4s
+[6/18] W1|opt|sun_gmm3|line_sun|svgd||n1000|s0-9x10  22.0s
+[7/18] W1|opt|sun_gmm3|line_sun|tsvec||n1000|s0-9x10  24.0s
+[8/18] W1|opt|sun_gmm3|line_sun|sun_stein||n1000|s0-9x10  17.3s
+[9/18] W1|opt|sun_gmm3|line_sun|sun_sinkhorn||n1000|s0-9x10  40.7s
+[10/18] W1|opt|sun_gmm3|point|fourier_gd||n1000|s0-9x10  1.9s
+[11/18] W1|opt|sun_gmm3|point|fourier_gn||n1000|s0-9x10  2.2s
+[12/18] W1|opt|sun_gmm3|point|kernel_erg||n1000|s0-9x10  2.8s
+[13/18] W1|opt|sun_gmm3|point|mmd||n1000|s0-9x10  2.8s
+[14/18] W1|opt|sun_gmm3|point|ce||n1000|s0-9x10  1.4s
+[15/18] W1|opt|sun_gmm3|point|svgd||n1000|s0-9x10  22.6s
+[16/18] W1|opt|sun_gmm3|point|tsvec||n1000|s0-9x10  24.3s
+[17/18] W1|opt|sun_gmm3|point|sun_stein||n1000|s0-9x10  14.2s
+[18/18] W1|opt|sun_gmm3|point|sun_sinkhorn||n1000|s0-9x10  39.0s
+[run_study] finished after 3.9 min

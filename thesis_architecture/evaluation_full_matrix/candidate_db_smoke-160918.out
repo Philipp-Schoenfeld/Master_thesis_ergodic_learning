@@ -1,0 +1,33 @@
+[best_of_n_matrix] 1 Formen: ['A']  n_candidates=3
+[best_of_n_matrix] Repraesentationen: ['particles', 'spectral']  Strategien: ['niveau_svgd0', 'niveau_svgd25']  Replan-Schemata: ['no_replan', 'replan_1_6']
+[best_of_n_matrix] --save_candidates_db: writing to /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/candidate_db_smoke/candidates.db
+[best_of_n_matrix] [1/1] A fertig, 165.0s seit Start, 44 Zeilen neu, 0 uebersprungen (schon gecacht)
+[best_of_n_matrix] fertig: 44 Zeilen neu in diesem Lauf, 0 uebersprungen (schon gecacht), 44 Zeilen insgesamt im Ordner, 357.7s gesamt -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/candidate_db_smoke
+=== candidates.db row counts ===
+('particles', 'niveau_svgd0', 'no_replan', 0, 12, 4)
+('particles', 'niveau_svgd0', 'replan_1_6', 0, 12, 4)
+('particles', 'niveau_svgd0', 'replan_1_6', 1, 12, 4)
+('particles', 'niveau_svgd0', 'replan_1_6', 2, 12, 4)
+('particles', 'niveau_svgd0', 'replan_1_6', 3, 12, 4)
+('particles', 'niveau_svgd0', 'replan_1_6', 4, 12, 4)
+('particles', 'niveau_svgd0', 'replan_1_6', 5, 12, 4)
+('particles', 'niveau_svgd25', 'replan_1_6', 0, 12, 4)
+('particles', 'niveau_svgd25', 'replan_1_6', 1, 12, 4)
+('particles', 'niveau_svgd25', 'replan_1_6', 2, 12, 4)
+('particles', 'niveau_svgd25', 'replan_1_6', 3, 12, 4)
+('particles', 'niveau_svgd25', 'replan_1_6', 4, 12, 4)
+('particles', 'niveau_svgd25', 'replan_1_6', 5, 12, 4)
+('spectral', 'niveau_svgd0', 'no_replan', 0, 12, 4)
+('spectral', 'niveau_svgd0', 'replan_1_6', 0, 12, 4)
+('spectral', 'niveau_svgd0', 'replan_1_6', 1, 12, 4)
+('spectral', 'niveau_svgd0', 'replan_1_6', 2, 12, 4)
+('spectral', 'niveau_svgd0', 'replan_1_6', 3, 12, 4)
+('spectral', 'niveau_svgd0', 'replan_1_6', 4, 12, 4)
+('spectral', 'niveau_svgd0', 'replan_1_6', 5, 12, 4)
+('spectral', 'niveau_svgd25', 'replan_1_6', 0, 12, 4)
+('spectral', 'niveau_svgd25', 'replan_1_6', 1, 12, 4)
+('spectral', 'niveau_svgd25', 'replan_1_6', 2, 12, 4)
+('spectral', 'niveau_svgd25', 'replan_1_6', 3, 12, 4)
+('spectral', 'niveau_svgd25', 'replan_1_6', 4, 12, 4)
+('spectral', 'niveau_svgd25', 'replan_1_6', 5, 12, 4)
+total rows: 312

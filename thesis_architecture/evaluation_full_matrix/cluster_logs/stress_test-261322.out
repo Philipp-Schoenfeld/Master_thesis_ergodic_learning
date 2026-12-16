@@ -1,0 +1,1170 @@
+[job] Mon Dec  7 14:53:13 CET 2026 node=gn04 gpu=NVIDIA GeForce RTX 3090 part=plan L=4.0 name=groups truth_db=stress_shapes/stress_groups.db n_var=2
+
+=== plan unet630: 72 plans to compute ===
+    [rbf/unet630/stress_letters_s0.3_s0] round 0: kappa=1.000  path_len=2.27  n_obs=64
+  [unet630] stress_letters_s0.3_s0 v0: 4.0s  E_truth=0.389  E_best planned 0.22 -> 0.25, executed 0.20 -> 0.24
+    [rbf/unet630/stress_letters_s0.55_s0] round 0: kappa=1.000  path_len=3.53  n_obs=64
+  [unet630] stress_letters_s0.55_s0 v0: 3.2s  E_truth=0.626  E_best planned 0.16 -> 0.04, executed 0.25 -> 0.22
+    [rbf/unet630/stress_letters_s0.8_s0] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [unet630] stress_letters_s0.8_s0 v0: 3.2s  E_truth=0.403  E_best planned 0.40 -> 0.05, executed 0.90 -> 0.40
+    [rbf/unet630/stress_letters_s0.3_s1] round 0: kappa=1.000  path_len=2.47  n_obs=64
+  [unet630] stress_letters_s0.3_s1 v0: 3.2s  E_truth=0.376  E_best planned 0.33 -> 0.22, executed 0.33 -> 0.18
+    [rbf/unet630/stress_letters_s0.55_s1] round 0: kappa=1.000  path_len=3.74  n_obs=64
+  [unet630] stress_letters_s0.55_s1 v0: 3.2s  E_truth=1.119  E_best planned 0.29 -> 0.12, executed 0.26 -> 0.45
+    [rbf/unet630/stress_letters_s0.8_s1] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [unet630] stress_letters_s0.8_s1 v0: 3.2s  E_truth=2.746  E_best planned 0.66 -> 0.05, executed 1.02 -> 0.84
+    [rbf/unet630/stress_letters_s0.3_s2] round 0: kappa=1.000  path_len=2.42  n_obs=64
+  [unet630] stress_letters_s0.3_s2 v0: 3.2s  E_truth=0.252  E_best planned 0.29 -> 0.23, executed 0.26 -> 0.16
+    [rbf/unet630/stress_letters_s0.55_s2] round 0: kappa=1.000  path_len=3.29  n_obs=64
+  [unet630] stress_letters_s0.55_s2 v0: 3.2s  E_truth=0.433  E_best planned 0.17 -> 0.07, executed 0.21 -> 0.25
+    [rbf/unet630/stress_letters_s0.8_s2] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [unet630] stress_letters_s0.8_s2 v0: 3.2s  E_truth=3.526  E_best planned 0.78 -> 0.07, executed 1.14 -> 1.33
+    [rbf/unet630/stress_letters_s0.3_s3] round 0: kappa=1.000  path_len=2.36  n_obs=64
+  [unet630] stress_letters_s0.3_s3 v0: 3.2s  E_truth=0.620  E_best planned 0.45 -> 0.24, executed 0.39 -> 0.45
+    [rbf/unet630/stress_letters_s0.55_s3] round 0: kappa=1.000  path_len=3.64  n_obs=64
+  [unet630] stress_letters_s0.55_s3 v0: 3.2s  E_truth=0.844  E_best planned 0.42 -> 0.10, executed 0.28 -> 0.37
+    [rbf/unet630/stress_letters_s0.8_s3] round 0: kappa=1.000  path_len=3.97  n_obs=64
+  [unet630] stress_letters_s0.8_s3 v0: 3.2s  E_truth=2.423  E_best planned 0.66 -> 0.07, executed 1.02 -> 1.93
+    [rbf/unet630/stress_letters_s0.3_s4] round 0: kappa=1.000  path_len=2.30  n_obs=64
+  [unet630] stress_letters_s0.3_s4 v0: 3.2s  E_truth=0.258  E_best planned 0.14 -> 0.15, executed 0.14 -> 0.25
+    [rbf/unet630/stress_letters_s0.55_s4] round 0: kappa=1.000  path_len=3.31  n_obs=64
+  [unet630] stress_letters_s0.55_s4 v0: 3.2s  E_truth=1.078  E_best planned 0.38 -> 0.03, executed 0.49 -> 0.37
+    [rbf/unet630/stress_letters_s0.8_s4] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [unet630] stress_letters_s0.8_s4 v0: 3.2s  E_truth=4.085  E_best planned 0.78 -> 0.06, executed 1.47 -> 2.39
+    [rbf/unet630/stress_letters_s0.3_s5] round 0: kappa=1.000  path_len=2.13  n_obs=64
+  [unet630] stress_letters_s0.3_s5 v0: 3.2s  E_truth=1.036  E_best planned 0.51 -> 0.18, executed 0.69 -> 0.28
+    [rbf/unet630/stress_letters_s0.55_s5] round 0: kappa=1.000  path_len=3.20  n_obs=64
+  [unet630] stress_letters_s0.55_s5 v0: 3.2s  E_truth=1.195  E_best planned 0.37 -> 0.04, executed 0.81 -> 0.33
+    [rbf/unet630/stress_letters_s0.8_s5] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [unet630] stress_letters_s0.8_s5 v0: 3.2s  E_truth=3.427  E_best planned 1.70 -> 0.08, executed 0.81 -> 1.06
+    [rbf/unet630/stress_cracks_b0_s0] round 0: kappa=1.000  path_len=2.89  n_obs=64
+  [unet630] stress_cracks_b0_s0 v0: 3.2s  E_truth=0.843  E_best planned 0.34 -> 0.08, executed 0.37 -> 0.26
+    [rbf/unet630/stress_cracks_b2_s0] round 0: kappa=1.000  path_len=3.59  n_obs=64
+  [unet630] stress_cracks_b2_s0 v0: 3.2s  E_truth=0.411  E_best planned 0.53 -> 0.22, executed 0.49 -> 0.41
+    [rbf/unet630/stress_cracks_b5_s0] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [unet630] stress_cracks_b5_s0 v0: 3.2s  E_truth=0.713  E_best planned 0.48 -> 0.19, executed 0.93 -> 0.29
+    [rbf/unet630/stress_cracks_b0_s1] round 0: kappa=1.000  path_len=2.99  n_obs=64
+  [unet630] stress_cracks_b0_s1 v0: 3.2s  E_truth=0.793  E_best planned 0.14 -> 0.09, executed 0.72 -> 0.36
+    [rbf/unet630/stress_cracks_b2_s1] round 0: kappa=1.000  path_len=3.35  n_obs=64
+  [unet630] stress_cracks_b2_s1 v0: 3.2s  E_truth=1.515  E_best planned 0.22 -> 0.17, executed 0.42 -> 0.16
+    [rbf/unet630/stress_cracks_b5_s1] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [unet630] stress_cracks_b5_s1 v0: 3.2s  E_truth=0.592  E_best planned 0.49 -> 0.15, executed 0.70 -> 0.49
+    [rbf/unet630/stress_cracks_b0_s2] round 0: kappa=1.000  path_len=3.57  n_obs=64
+  [unet630] stress_cracks_b0_s2 v0: 3.2s  E_truth=1.359  E_best planned 0.80 -> 0.10, executed 0.74 -> 0.73
+    [rbf/unet630/stress_cracks_b2_s2] round 0: kappa=1.000  path_len=2.93  n_obs=64
+  [unet630] stress_cracks_b2_s2 v0: 3.2s  E_truth=1.198  E_best planned 0.47 -> 0.12, executed 1.08 -> 0.41
+    [rbf/unet630/stress_cracks_b5_s2] round 0: kappa=1.000  path_len=3.96  n_obs=64
+  [unet630] stress_cracks_b5_s2 v0: 3.2s  E_truth=0.613  E_best planned 0.35 -> 0.09, executed 0.45 -> 0.44
+    [rbf/unet630/stress_cracks_b0_s3] round 0: kappa=1.000  path_len=3.40  n_obs=64
+  [unet630] stress_cracks_b0_s3 v0: 3.2s  E_truth=3.366  E_best planned 0.36 -> 0.32, executed 0.87 -> 0.75
+    [rbf/unet630/stress_cracks_b2_s3] round 0: kappa=1.000  path_len=3.47  n_obs=64
+  [unet630] stress_cracks_b2_s3 v0: 3.2s  E_truth=0.697  E_best planned 0.45 -> 0.34, executed 0.71 -> 0.62
+    [rbf/unet630/stress_cracks_b5_s3] round 0: kappa=1.000  path_len=3.12  n_obs=64
+  [unet630] stress_cracks_b5_s3 v0: 3.3s  E_truth=2.778  E_best planned 0.62 -> 0.16, executed 0.77 -> 0.82
+    [rbf/unet630/stress_cracks_b0_s4] round 0: kappa=1.000  path_len=3.73  n_obs=64
+  [unet630] stress_cracks_b0_s4 v0: 3.2s  E_truth=2.870  E_best planned 0.58 -> 0.10, executed 1.06 -> 0.64
+    [rbf/unet630/stress_cracks_b2_s4] round 0: kappa=1.000  path_len=3.18  n_obs=64
+  [unet630] stress_cracks_b2_s4 v0: 3.2s  E_truth=1.286  E_best planned 1.09 -> 0.11, executed 1.69 -> 0.88
+    [rbf/unet630/stress_cracks_b5_s4] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [unet630] stress_cracks_b5_s4 v0: 3.3s  E_truth=0.745  E_best planned 0.32 -> 0.10, executed 0.73 -> 0.42
+    [rbf/unet630/stress_cracks_b0_s5] round 0: kappa=1.000  path_len=2.68  n_obs=64
+  [unet630] stress_cracks_b0_s5 v0: 3.2s  E_truth=1.038  E_best planned 0.28 -> 0.11, executed 0.41 -> 0.64
+    [rbf/unet630/stress_cracks_b2_s5] round 0: kappa=1.000  path_len=3.58  n_obs=64
+  [unet630] stress_cracks_b2_s5 v0: 3.3s  E_truth=0.573  E_best planned 0.47 -> 0.22, executed 0.48 -> 0.35
+    [rbf/unet630/stress_cracks_b5_s5] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [unet630] stress_cracks_b5_s5 v0: 3.2s  E_truth=0.558  E_best planned 0.37 -> 0.16, executed 0.56 -> 0.58
+    [rbf/unet630/stress_letters_s0.3_s0] round 0: kappa=1.000  path_len=2.42  n_obs=64
+  [unet630] stress_letters_s0.3_s0 v1: 3.3s  E_truth=0.195  E_best planned 0.50 -> 0.25, executed 0.22 -> 0.19
+    [rbf/unet630/stress_letters_s0.55_s0] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [unet630] stress_letters_s0.55_s0 v1: 3.3s  E_truth=0.462  E_best planned 0.22 -> 0.05, executed 0.20 -> 0.16
+    [rbf/unet630/stress_letters_s0.8_s0] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [unet630] stress_letters_s0.8_s0 v1: 3.3s  E_truth=1.043  E_best planned 0.24 -> 0.05, executed 0.69 -> 1.08
+    [rbf/unet630/stress_letters_s0.3_s1] round 0: kappa=1.000  path_len=3.11  n_obs=64
+  [unet630] stress_letters_s0.3_s1 v1: 3.3s  E_truth=0.277  E_best planned 0.23 -> 0.24, executed 0.25 -> 0.17
+    [rbf/unet630/stress_letters_s0.55_s1] round 0: kappa=1.000  path_len=3.85  n_obs=64
+  [unet630] stress_letters_s0.55_s1 v1: 3.3s  E_truth=0.461  E_best planned 0.13 -> 0.10, executed 0.28 -> 0.40
+    [rbf/unet630/stress_letters_s0.8_s1] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [unet630] stress_letters_s0.8_s1 v1: 3.3s  E_truth=2.276  E_best planned 0.53 -> 0.07, executed 1.09 -> 1.47
+    [rbf/unet630/stress_letters_s0.3_s2] round 0: kappa=1.000  path_len=2.90  n_obs=64
+  [unet630] stress_letters_s0.3_s2 v1: 3.3s  E_truth=0.314  E_best planned 0.23 -> 0.21, executed 0.39 -> 0.12
+    [rbf/unet630/stress_letters_s0.55_s2] round 0: kappa=1.000  path_len=3.29  n_obs=64
+  [unet630] stress_letters_s0.55_s2 v1: 3.3s  E_truth=0.435  E_best planned 0.26 -> 0.10, executed 0.40 -> 0.42
+    [rbf/unet630/stress_letters_s0.8_s2] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [unet630] stress_letters_s0.8_s2 v1: 3.3s  E_truth=1.730  E_best planned 0.58 -> 0.09, executed 1.16 -> 1.78
+    [rbf/unet630/stress_letters_s0.3_s3] round 0: kappa=1.000  path_len=2.82  n_obs=64
+  [unet630] stress_letters_s0.3_s3 v1: 3.3s  E_truth=0.966  E_best planned 0.63 -> 0.24, executed 0.66 -> 0.39
+    [rbf/unet630/stress_letters_s0.55_s3] round 0: kappa=1.000  path_len=3.63  n_obs=64
+  [unet630] stress_letters_s0.55_s3 v1: 3.3s  E_truth=1.177  E_best planned 0.30 -> 0.07, executed 0.57 -> 0.39
+    [rbf/unet630/stress_letters_s0.8_s3] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [unet630] stress_letters_s0.8_s3 v1: 3.3s  E_truth=0.467  E_best planned 0.59 -> 0.05, executed 0.73 -> 0.50
+    [rbf/unet630/stress_letters_s0.3_s4] round 0: kappa=1.000  path_len=2.56  n_obs=64
+  [unet630] stress_letters_s0.3_s4 v1: 3.3s  E_truth=0.241  E_best planned 0.16 -> 0.15, executed 0.17 -> 0.14
+    [rbf/unet630/stress_letters_s0.55_s4] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [unet630] stress_letters_s0.55_s4 v1: 3.3s  E_truth=0.646  E_best planned 0.85 -> 0.04, executed 0.66 -> 0.37
+    [rbf/unet630/stress_letters_s0.8_s4] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [unet630] stress_letters_s0.8_s4 v1: 3.3s  E_truth=1.191  E_best planned 0.47 -> 0.08, executed 1.66 -> 1.20
+    [rbf/unet630/stress_letters_s0.3_s5] round 0: kappa=1.000  path_len=2.52  n_obs=64
+  [unet630] stress_letters_s0.3_s5 v1: 3.3s  E_truth=0.384  E_best planned 0.45 -> 0.16, executed 0.30 -> 0.37
+    [rbf/unet630/stress_letters_s0.55_s5] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [unet630] stress_letters_s0.55_s5 v1: 3.3s  E_truth=0.646  E_best planned 0.48 -> 0.04, executed 0.52 -> 0.47
+    [rbf/unet630/stress_letters_s0.8_s5] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [unet630] stress_letters_s0.8_s5 v1: 3.3s  E_truth=1.697  E_best planned 0.50 -> 0.07, executed 1.05 -> 0.45
+    [rbf/unet630/stress_cracks_b0_s0] round 0: kappa=1.000  path_len=2.99  n_obs=64
+  [unet630] stress_cracks_b0_s0 v1: 3.3s  E_truth=3.043  E_best planned 0.23 -> 0.08, executed 0.34 -> 0.39
+    [rbf/unet630/stress_cracks_b2_s0] round 0: kappa=1.000  path_len=3.41  n_obs=64
+  [unet630] stress_cracks_b2_s0 v1: 3.3s  E_truth=2.550  E_best planned 0.55 -> 0.12, executed 0.61 -> 0.43
+    [rbf/unet630/stress_cracks_b5_s0] round 0: kappa=1.000  path_len=3.64  n_obs=64
+  [unet630] stress_cracks_b5_s0 v1: 3.3s  E_truth=0.397  E_best planned 0.39 -> 0.19, executed 0.50 -> 0.40
+    [rbf/unet630/stress_cracks_b0_s1] round 0: kappa=1.000  path_len=2.18  n_obs=64
+  [unet630] stress_cracks_b0_s1 v1: 3.3s  E_truth=0.779  E_best planned 0.77 -> 0.06, executed 0.63 -> 0.63
+    [rbf/unet630/stress_cracks_b2_s1] round 0: kappa=1.000  path_len=3.59  n_obs=64
+  [unet630] stress_cracks_b2_s1 v1: 3.3s  E_truth=1.300  E_best planned 0.71 -> 0.14, executed 0.56 -> 0.26
+    [rbf/unet630/stress_cracks_b5_s1] round 0: kappa=1.000  path_len=3.83  n_obs=64
+  [unet630] stress_cracks_b5_s1 v1: 3.3s  E_truth=1.406  E_best planned 0.24 -> 0.18, executed 0.52 -> 0.37
+    [rbf/unet630/stress_cracks_b0_s2] round 0: kappa=1.000  path_len=2.33  n_obs=64
+  [unet630] stress_cracks_b0_s2 v1: 3.3s  E_truth=2.130  E_best planned 0.85 -> 0.05, executed 1.70 -> 0.65
+    [rbf/unet630/stress_cracks_b2_s2] round 0: kappa=1.000  path_len=3.84  n_obs=64
+  [unet630] stress_cracks_b2_s2 v1: 3.3s  E_truth=1.215  E_best planned 0.53 -> 0.14, executed 0.53 -> 0.48
+    [rbf/unet630/stress_cracks_b5_s2] round 0: kappa=1.000  path_len=3.58  n_obs=64
+  [unet630] stress_cracks_b5_s2 v1: 3.3s  E_truth=0.493  E_best planned 0.92 -> 0.10, executed 0.71 -> 0.52
+    [rbf/unet630/stress_cracks_b0_s3] round 0: kappa=1.000  path_len=3.72  n_obs=64
+  [unet630] stress_cracks_b0_s3 v1: 3.3s  E_truth=1.334  E_best planned 0.50 -> 0.27, executed 1.39 -> 0.71
+    [rbf/unet630/stress_cracks_b2_s3] round 0: kappa=1.000  path_len=3.27  n_obs=64
+  [unet630] stress_cracks_b2_s3 v1: 3.3s  E_truth=2.097  E_best planned 0.35 -> 0.38, executed 0.93 -> 0.55
+    [rbf/unet630/stress_cracks_b5_s3] round 0: kappa=1.000  path_len=3.22  n_obs=64
+  [unet630] stress_cracks_b5_s3 v1: 3.3s  E_truth=0.710  E_best planned 0.53 -> 0.33, executed 0.31 -> 0.66
+    [rbf/unet630/stress_cracks_b0_s4] round 0: kappa=1.000  path_len=2.70  n_obs=64
+  [unet630] stress_cracks_b0_s4 v1: 3.3s  E_truth=1.267  E_best planned 0.36 -> 0.08, executed 1.07 -> 1.07
+    [rbf/unet630/stress_cracks_b2_s4] round 0: kappa=1.000  path_len=3.43  n_obs=64
+  [unet630] stress_cracks_b2_s4 v1: 3.3s  E_truth=0.865  E_best planned 1.10 -> 0.13, executed 1.61 -> 0.76
+    [rbf/unet630/stress_cracks_b5_s4] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [unet630] stress_cracks_b5_s4 v1: 3.3s  E_truth=0.503  E_best planned 0.42 -> 0.13, executed 1.06 -> 0.49
+    [rbf/unet630/stress_cracks_b0_s5] round 0: kappa=1.000  path_len=3.69  n_obs=64
+  [unet630] stress_cracks_b0_s5 v1: 3.3s  E_truth=0.589  E_best planned 0.35 -> 0.13, executed 0.38 -> 0.64
+    [rbf/unet630/stress_cracks_b2_s5] round 0: kappa=1.000  path_len=3.91  n_obs=64
+  [unet630] stress_cracks_b2_s5 v1: 3.3s  E_truth=0.712  E_best planned 0.29 -> 0.19, executed 0.29 -> 0.42
+    [rbf/unet630/stress_cracks_b5_s5] round 0: kappa=1.000  path_len=3.97  n_obs=64
+  [unet630] stress_cracks_b5_s5 v1: 3.3s  E_truth=2.999  E_best planned 0.65 -> 0.13, executed 0.42 -> 0.60
+
+=== plan dit630: 72 plans to compute ===
+    [rbf/dit630/stress_letters_s0.3_s0] round 0: kappa=1.000  path_len=2.80  n_obs=64
+  [dit630] stress_letters_s0.3_s0 v0: 2.8s  E_truth=1.205  E_best planned 0.43 -> 0.26, executed 0.28 -> 0.36
+    [rbf/dit630/stress_letters_s0.55_s0] round 0: kappa=1.000  path_len=3.65  n_obs=64
+  [dit630] stress_letters_s0.55_s0 v0: 2.8s  E_truth=0.569  E_best planned 0.18 -> 0.04, executed 0.29 -> 0.16
+    [rbf/dit630/stress_letters_s0.8_s0] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [dit630] stress_letters_s0.8_s0 v0: 2.8s  E_truth=2.292  E_best planned 0.30 -> 0.10, executed 0.53 -> 1.22
+    [rbf/dit630/stress_letters_s0.3_s1] round 0: kappa=1.000  path_len=2.87  n_obs=64
+  [dit630] stress_letters_s0.3_s1 v0: 2.7s  E_truth=0.165  E_best planned 0.17 -> 0.21, executed 0.13 -> 0.23
+    [rbf/dit630/stress_letters_s0.55_s1] round 0: kappa=1.000  path_len=3.52  n_obs=64
+  [dit630] stress_letters_s0.55_s1 v0: 2.7s  E_truth=0.734  E_best planned 0.31 -> 0.12, executed 0.21 -> 0.33
+    [rbf/dit630/stress_letters_s0.8_s1] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [dit630] stress_letters_s0.8_s1 v0: 2.8s  E_truth=2.772  E_best planned 0.54 -> 0.05, executed 0.71 -> 1.49
+    [rbf/dit630/stress_letters_s0.3_s2] round 0: kappa=1.000  path_len=2.25  n_obs=64
+  [dit630] stress_letters_s0.3_s2 v0: 2.8s  E_truth=0.455  E_best planned 0.18 -> 0.23, executed 0.32 -> 0.46
+    [rbf/dit630/stress_letters_s0.55_s2] round 0: kappa=1.000  path_len=3.69  n_obs=64
+  [dit630] stress_letters_s0.55_s2 v0: 2.8s  E_truth=0.747  E_best planned 0.15 -> 0.09, executed 0.13 -> 0.29
+    [rbf/dit630/stress_letters_s0.8_s2] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [dit630] stress_letters_s0.8_s2 v0: 2.8s  E_truth=2.450  E_best planned 0.73 -> 0.08, executed 0.56 -> 1.54
+    [rbf/dit630/stress_letters_s0.3_s3] round 0: kappa=1.000  path_len=2.65  n_obs=64
+  [dit630] stress_letters_s0.3_s3 v0: 2.8s  E_truth=0.951  E_best planned 0.49 -> 0.25, executed 0.23 -> 0.28
+    [rbf/dit630/stress_letters_s0.55_s3] round 0: kappa=1.000  path_len=3.77  n_obs=64
+  [dit630] stress_letters_s0.55_s3 v0: 2.8s  E_truth=0.597  E_best planned 0.25 -> 0.05, executed 0.28 -> 0.43
+    [rbf/dit630/stress_letters_s0.8_s3] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [dit630] stress_letters_s0.8_s3 v0: 2.8s  E_truth=3.893  E_best planned 0.67 -> 0.06, executed 1.41 -> 1.70
+    [rbf/dit630/stress_letters_s0.3_s4] round 0: kappa=1.000  path_len=2.18  n_obs=64
+  [dit630] stress_letters_s0.3_s4 v0: 2.8s  E_truth=0.474  E_best planned 0.19 -> 0.15, executed 0.15 -> 0.20
+    [rbf/dit630/stress_letters_s0.55_s4] round 0: kappa=1.000  path_len=3.57  n_obs=64
+  [dit630] stress_letters_s0.55_s4 v0: 2.8s  E_truth=2.162  E_best planned 0.40 -> 0.04, executed 0.49 -> 0.40
+    [rbf/dit630/stress_letters_s0.8_s4] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [dit630] stress_letters_s0.8_s4 v0: 2.8s  E_truth=4.859  E_best planned 0.85 -> 0.08, executed 1.39 -> 1.36
+    [rbf/dit630/stress_letters_s0.3_s5] round 0: kappa=1.000  path_len=2.20  n_obs=64
+  [dit630] stress_letters_s0.3_s5 v0: 2.8s  E_truth=0.336  E_best planned 0.69 -> 0.18, executed 0.51 -> 0.25
+    [rbf/dit630/stress_letters_s0.55_s5] round 0: kappa=1.000  path_len=3.74  n_obs=64
+  [dit630] stress_letters_s0.55_s5 v0: 2.7s  E_truth=1.567  E_best planned 0.57 -> 0.06, executed 0.69 -> 0.56
+    [rbf/dit630/stress_letters_s0.8_s5] round 0: kappa=1.000  path_len=3.97  n_obs=64
+  [dit630] stress_letters_s0.8_s5 v0: 2.8s  E_truth=8.073  E_best planned 1.45 -> 0.09, executed 1.14 -> 2.13
+    [rbf/dit630/stress_cracks_b0_s0] round 0: kappa=1.000  path_len=2.62  n_obs=64
+  [dit630] stress_cracks_b0_s0 v0: 2.8s  E_truth=0.677  E_best planned 0.27 -> 0.08, executed 0.80 -> 0.69
+    [rbf/dit630/stress_cracks_b2_s0] round 0: kappa=1.000  path_len=3.08  n_obs=64
+  [dit630] stress_cracks_b2_s0 v0: 2.8s  E_truth=1.252  E_best planned 0.51 -> 0.12, executed 0.81 -> 0.56
+    [rbf/dit630/stress_cracks_b5_s0] round 0: kappa=1.000  path_len=3.97  n_obs=64
+  [dit630] stress_cracks_b5_s0 v0: 2.8s  E_truth=0.537  E_best planned 0.71 -> 0.19, executed 0.76 -> 0.56
+    [rbf/dit630/stress_cracks_b0_s1] round 0: kappa=1.000  path_len=3.68  n_obs=64
+  [dit630] stress_cracks_b0_s1 v0: 2.7s  E_truth=0.762  E_best planned 0.76 -> 0.10, executed 1.27 -> 0.66
+    [rbf/dit630/stress_cracks_b2_s1] round 0: kappa=1.000  path_len=3.95  n_obs=64
+  [dit630] stress_cracks_b2_s1 v0: 2.8s  E_truth=0.343  E_best planned 0.20 -> 0.20, executed 0.31 -> 0.23
+    [rbf/dit630/stress_cracks_b5_s1] round 0: kappa=1.000  path_len=3.52  n_obs=64
+  [dit630] stress_cracks_b5_s1 v0: 2.8s  E_truth=0.932  E_best planned 0.50 -> 0.11, executed 0.82 -> 0.49
+    [rbf/dit630/stress_cracks_b0_s2] round 0: kappa=1.000  path_len=2.64  n_obs=64
+  [dit630] stress_cracks_b0_s2 v0: 2.8s  E_truth=2.004  E_best planned 1.66 -> 0.06, executed 2.29 -> 0.49
+    [rbf/dit630/stress_cracks_b2_s2] round 0: kappa=1.000  path_len=3.71  n_obs=64
+  [dit630] stress_cracks_b2_s2 v0: 2.8s  E_truth=0.530  E_best planned 0.87 -> 0.14, executed 1.29 -> 0.55
+    [rbf/dit630/stress_cracks_b5_s2] round 0: kappa=1.000  path_len=3.97  n_obs=64
+  [dit630] stress_cracks_b5_s2 v0: 2.7s  E_truth=1.206  E_best planned 0.40 -> 0.12, executed 0.36 -> 0.40
+    [rbf/dit630/stress_cracks_b0_s3] round 0: kappa=1.000  path_len=2.60  n_obs=64
+  [dit630] stress_cracks_b0_s3 v0: 2.8s  E_truth=1.057  E_best planned 0.59 -> 0.39, executed 1.04 -> 0.87
+    [rbf/dit630/stress_cracks_b2_s3] round 0: kappa=1.000  path_len=3.28  n_obs=64
+  [dit630] stress_cracks_b2_s3 v0: 2.8s  E_truth=2.856  E_best planned 0.60 -> 0.31, executed 1.13 -> 0.43
+    [rbf/dit630/stress_cracks_b5_s3] round 0: kappa=1.000  path_len=3.95  n_obs=64
+  [dit630] stress_cracks_b5_s3 v0: 2.8s  E_truth=0.756  E_best planned 0.53 -> 0.26, executed 0.51 -> 0.58
+    [rbf/dit630/stress_cracks_b0_s4] round 0: kappa=1.000  path_len=2.82  n_obs=64
+  [dit630] stress_cracks_b0_s4 v0: 2.8s  E_truth=1.346  E_best planned 0.63 -> 0.06, executed 1.11 -> 0.66
+    [rbf/dit630/stress_cracks_b2_s4] round 0: kappa=1.000  path_len=3.49  n_obs=64
+  [dit630] stress_cracks_b2_s4 v0: 2.8s  E_truth=0.235  E_best planned 1.26 -> 0.11, executed 1.87 -> 0.25
+    [rbf/dit630/stress_cracks_b5_s4] round 0: kappa=1.000  path_len=3.22  n_obs=64
+  [dit630] stress_cracks_b5_s4 v0: 2.8s  E_truth=0.897  E_best planned 0.34 -> 0.10, executed 0.73 -> 0.38
+    [rbf/dit630/stress_cracks_b0_s5] round 0: kappa=1.000  path_len=2.87  n_obs=64
+  [dit630] stress_cracks_b0_s5 v0: 2.7s  E_truth=2.022  E_best planned 0.43 -> 0.11, executed 0.91 -> 0.76
+    [rbf/dit630/stress_cracks_b2_s5] round 0: kappa=1.000  path_len=3.67  n_obs=64
+  [dit630] stress_cracks_b2_s5 v0: 2.8s  E_truth=1.136  E_best planned 0.68 -> 0.19, executed 0.80 -> 0.49
+    [rbf/dit630/stress_cracks_b5_s5] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [dit630] stress_cracks_b5_s5 v0: 2.8s  E_truth=1.401  E_best planned 0.35 -> 0.19, executed 0.79 -> 0.69
+    [rbf/dit630/stress_letters_s0.3_s0] round 0: kappa=1.000  path_len=2.58  n_obs=64
+  [dit630] stress_letters_s0.3_s0 v1: 2.7s  E_truth=2.134  E_best planned 0.54 -> 0.26, executed 0.45 -> 0.33
+    [rbf/dit630/stress_letters_s0.55_s0] round 0: kappa=1.000  path_len=3.46  n_obs=64
+  [dit630] stress_letters_s0.55_s0 v1: 2.8s  E_truth=0.638  E_best planned 0.17 -> 0.06, executed 0.25 -> 0.15
+    [rbf/dit630/stress_letters_s0.8_s0] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [dit630] stress_letters_s0.8_s0 v1: 2.7s  E_truth=0.758  E_best planned 0.27 -> 0.06, executed 0.66 -> 0.80
+    [rbf/dit630/stress_letters_s0.3_s1] round 0: kappa=1.000  path_len=2.44  n_obs=64
+  [dit630] stress_letters_s0.3_s1 v1: 2.8s  E_truth=0.517  E_best planned 0.09 -> 0.22, executed 0.12 -> 0.14
+    [rbf/dit630/stress_letters_s0.55_s1] round 0: kappa=1.000  path_len=3.86  n_obs=64
+  [dit630] stress_letters_s0.55_s1 v1: 2.8s  E_truth=0.967  E_best planned 0.09 -> 0.09, executed 0.30 -> 0.60
+    [rbf/dit630/stress_letters_s0.8_s1] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [dit630] stress_letters_s0.8_s1 v1: 2.8s  E_truth=0.836  E_best planned 0.35 -> 0.07, executed 0.75 -> 0.84
+    [rbf/dit630/stress_letters_s0.3_s2] round 0: kappa=1.000  path_len=1.97  n_obs=64
+  [dit630] stress_letters_s0.3_s2 v1: 2.7s  E_truth=1.029  E_best planned 0.41 -> 0.21, executed 0.18 -> 0.27
+    [rbf/dit630/stress_letters_s0.55_s2] round 0: kappa=1.000  path_len=3.26  n_obs=64
+  [dit630] stress_letters_s0.55_s2 v1: 2.7s  E_truth=0.814  E_best planned 0.50 -> 0.08, executed 0.43 -> 0.27
+    [rbf/dit630/stress_letters_s0.8_s2] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [dit630] stress_letters_s0.8_s2 v1: 2.8s  E_truth=5.607  E_best planned 0.42 -> 0.07, executed 1.04 -> 0.69
+    [rbf/dit630/stress_letters_s0.3_s3] round 0: kappa=1.000  path_len=2.88  n_obs=64
+  [dit630] stress_letters_s0.3_s3 v1: 2.8s  E_truth=0.844  E_best planned 0.57 -> 0.25, executed 0.39 -> 0.40
+    [rbf/dit630/stress_letters_s0.55_s3] round 0: kappa=1.000  path_len=3.21  n_obs=64
+  [dit630] stress_letters_s0.55_s3 v1: 2.8s  E_truth=0.920  E_best planned 0.44 -> 0.09, executed 0.71 -> 0.41
+    [rbf/dit630/stress_letters_s0.8_s3] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [dit630] stress_letters_s0.8_s3 v1: 2.8s  E_truth=1.729  E_best planned 0.85 -> 0.07, executed 1.49 -> 1.78
+    [rbf/dit630/stress_letters_s0.3_s4] round 0: kappa=1.000  path_len=2.83  n_obs=64
+  [dit630] stress_letters_s0.3_s4 v1: 2.7s  E_truth=0.319  E_best planned 0.13 -> 0.15, executed 0.07 -> 0.21
+    [rbf/dit630/stress_letters_s0.55_s4] round 0: kappa=1.000  path_len=3.47  n_obs=64
+  [dit630] stress_letters_s0.55_s4 v1: 2.8s  E_truth=1.426  E_best planned 0.43 -> 0.04, executed 0.63 -> 0.49
+    [rbf/dit630/stress_letters_s0.8_s4] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [dit630] stress_letters_s0.8_s4 v1: 2.8s  E_truth=6.072  E_best planned 0.80 -> 0.08, executed 1.56 -> 2.80
+    [rbf/dit630/stress_letters_s0.3_s5] round 0: kappa=1.000  path_len=2.52  n_obs=64
+  [dit630] stress_letters_s0.3_s5 v1: 2.8s  E_truth=0.198  E_best planned 0.38 -> 0.16, executed 0.20 -> 0.18
+    [rbf/dit630/stress_letters_s0.55_s5] round 0: kappa=1.000  path_len=3.97  n_obs=64
+  [dit630] stress_letters_s0.55_s5 v1: 2.8s  E_truth=1.336  E_best planned 0.29 -> 0.07, executed 0.81 -> 0.44
+    [rbf/dit630/stress_letters_s0.8_s5] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [dit630] stress_letters_s0.8_s5 v1: 2.8s  E_truth=3.941  E_best planned 0.70 -> 0.13, executed 1.30 -> 1.26
+    [rbf/dit630/stress_cracks_b0_s0] round 0: kappa=1.000  path_len=2.94  n_obs=64
+  [dit630] stress_cracks_b0_s0 v1: 2.8s  E_truth=0.225  E_best planned 0.66 -> 0.09, executed 0.87 -> 0.25
+    [rbf/dit630/stress_cracks_b2_s0] round 0: kappa=1.000  path_len=3.96  n_obs=64
+  [dit630] stress_cracks_b2_s0 v1: 2.7s  E_truth=0.525  E_best planned 0.55 -> 0.11, executed 0.58 -> 0.50
+    [rbf/dit630/stress_cracks_b5_s0] round 0: kappa=1.000  path_len=3.62  n_obs=64
+  [dit630] stress_cracks_b5_s0 v1: 2.8s  E_truth=0.308  E_best planned 0.55 -> 0.17, executed 0.51 -> 0.30
+    [rbf/dit630/stress_cracks_b0_s1] round 0: kappa=1.000  path_len=3.15  n_obs=64
+  [dit630] stress_cracks_b0_s1 v1: 2.8s  E_truth=0.857  E_best planned 1.21 -> 0.07, executed 1.54 -> 0.62
+    [rbf/dit630/stress_cracks_b2_s1] round 0: kappa=1.000  path_len=3.27  n_obs=64
+  [dit630] stress_cracks_b2_s1 v1: 2.8s  E_truth=1.087  E_best planned 0.60 -> 0.16, executed 0.86 -> 0.35
+    [rbf/dit630/stress_cracks_b5_s1] round 0: kappa=1.000  path_len=3.79  n_obs=64
+  [dit630] stress_cracks_b5_s1 v1: 2.7s  E_truth=1.071  E_best planned 0.30 -> 0.10, executed 0.47 -> 0.50
+    [rbf/dit630/stress_cracks_b0_s2] round 0: kappa=1.000  path_len=3.19  n_obs=64
+  [dit630] stress_cracks_b0_s2 v1: 2.7s  E_truth=1.905  E_best planned 1.56 -> 0.08, executed 1.77 -> 0.63
+    [rbf/dit630/stress_cracks_b2_s2] round 0: kappa=1.000  path_len=3.36  n_obs=64
+  [dit630] stress_cracks_b2_s2 v1: 2.7s  E_truth=0.464  E_best planned 1.37 -> 0.13, executed 1.54 -> 0.22
+    [rbf/dit630/stress_cracks_b5_s2] round 0: kappa=1.000  path_len=3.68  n_obs=64
+  [dit630] stress_cracks_b5_s2 v1: 2.7s  E_truth=1.267  E_best planned 0.77 -> 0.12, executed 0.86 -> 0.59
+    [rbf/dit630/stress_cracks_b0_s3] round 0: kappa=1.000  path_len=3.25  n_obs=64
+  [dit630] stress_cracks_b0_s3 v1: 2.7s  E_truth=0.825  E_best planned 0.50 -> 0.26, executed 1.27 -> 0.79
+    [rbf/dit630/stress_cracks_b2_s3] round 0: kappa=1.000  path_len=3.23  n_obs=64
+  [dit630] stress_cracks_b2_s3 v1: 2.8s  E_truth=2.979  E_best planned 0.41 -> 0.39, executed 1.33 -> 0.81
+    [rbf/dit630/stress_cracks_b5_s3] round 0: kappa=1.000  path_len=3.04  n_obs=64
+  [dit630] stress_cracks_b5_s3 v1: 2.8s  E_truth=1.938  E_best planned 0.52 -> 0.27, executed 0.43 -> 0.52
+    [rbf/dit630/stress_cracks_b0_s4] round 0: kappa=1.000  path_len=3.64  n_obs=64
+  [dit630] stress_cracks_b0_s4 v1: 2.8s  E_truth=0.499  E_best planned 0.35 -> 0.09, executed 2.18 -> 0.51
+    [rbf/dit630/stress_cracks_b2_s4] round 0: kappa=1.000  path_len=3.24  n_obs=64
+  [dit630] stress_cracks_b2_s4 v1: 2.8s  E_truth=1.679  E_best planned 1.44 -> 0.10, executed 1.37 -> 1.10
+    [rbf/dit630/stress_cracks_b5_s4] round 0: kappa=1.000  path_len=3.49  n_obs=64
+  [dit630] stress_cracks_b5_s4 v1: 2.8s  E_truth=1.092  E_best planned 0.45 -> 0.15, executed 1.02 -> 0.53
+    [rbf/dit630/stress_cracks_b0_s5] round 0: kappa=1.000  path_len=3.26  n_obs=64
+  [dit630] stress_cracks_b0_s5 v1: 2.7s  E_truth=0.549  E_best planned 0.63 -> 0.10, executed 1.27 -> 0.56
+    [rbf/dit630/stress_cracks_b2_s5] round 0: kappa=1.000  path_len=3.81  n_obs=64
+  [dit630] stress_cracks_b2_s5 v1: 2.7s  E_truth=1.175  E_best planned 0.30 -> 0.17, executed 0.18 -> 0.61
+    [rbf/dit630/stress_cracks_b5_s5] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [dit630] stress_cracks_b5_s5 v1: 2.8s  E_truth=2.072  E_best planned 0.50 -> 0.19, executed 0.55 -> 0.47
+
+=== plan lintsvec: 72 plans to compute ===
+    [rbf/lintsvec/stress_letters_s0.3_s0] round 0: kappa=1.000  path_len=2.92  n_obs=64
+  [lintsvec] stress_letters_s0.3_s0 v0: 1.8s  E_truth=0.474  E_best planned 26.52 -> 0.26, executed 22.51 -> 0.39
+    [rbf/lintsvec/stress_letters_s0.55_s0] round 0: kappa=1.000  path_len=3.36  n_obs=64
+  [lintsvec] stress_letters_s0.55_s0 v0: 1.8s  E_truth=0.259  E_best planned 17.85 -> 0.03, executed 15.29 -> 0.27
+    [rbf/lintsvec/stress_letters_s0.8_s0] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [lintsvec] stress_letters_s0.8_s0 v0: 1.8s  E_truth=8.317  E_best planned 19.02 -> 0.08, executed 16.30 -> 1.68
+    [rbf/lintsvec/stress_letters_s0.3_s1] round 0: kappa=1.000  path_len=2.47  n_obs=64
+  [lintsvec] stress_letters_s0.3_s1 v0: 1.8s  E_truth=0.740  E_best planned 27.57 -> 0.23, executed 23.74 -> 0.30
+    [rbf/lintsvec/stress_letters_s0.55_s1] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [lintsvec] stress_letters_s0.55_s1 v0: 1.9s  E_truth=0.310  E_best planned 16.89 -> 0.12, executed 14.85 -> 0.28
+    [rbf/lintsvec/stress_letters_s0.8_s1] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [lintsvec] stress_letters_s0.8_s1 v0: 1.8s  E_truth=1.238  E_best planned 22.10 -> 0.07, executed 19.63 -> 1.22
+    [rbf/lintsvec/stress_letters_s0.3_s2] round 0: kappa=1.000  path_len=2.67  n_obs=64
+  [lintsvec] stress_letters_s0.3_s2 v0: 1.8s  E_truth=0.289  E_best planned 25.33 -> 0.23, executed 21.45 -> 0.29
+    [rbf/lintsvec/stress_letters_s0.55_s2] round 0: kappa=1.000  path_len=3.69  n_obs=64
+  [lintsvec] stress_letters_s0.55_s2 v0: 1.9s  E_truth=0.739  E_best planned 19.44 -> 0.07, executed 17.39 -> 0.45
+    [rbf/lintsvec/stress_letters_s0.8_s2] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [lintsvec] stress_letters_s0.8_s2 v0: 1.9s  E_truth=1.183  E_best planned 19.61 -> 0.12, executed 17.34 -> 1.19
+    [rbf/lintsvec/stress_letters_s0.3_s3] round 0: kappa=1.000  path_len=2.36  n_obs=64
+  [lintsvec] stress_letters_s0.3_s3 v0: 1.8s  E_truth=0.850  E_best planned 24.49 -> 0.24, executed 20.54 -> 0.33
+    [rbf/lintsvec/stress_letters_s0.55_s3] round 0: kappa=1.000  path_len=3.95  n_obs=64
+  [lintsvec] stress_letters_s0.55_s3 v0: 1.8s  E_truth=1.259  E_best planned 13.53 -> 0.11, executed 11.39 -> 0.51
+    [rbf/lintsvec/stress_letters_s0.8_s3] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [lintsvec] stress_letters_s0.8_s3 v0: 1.8s  E_truth=4.396  E_best planned 17.41 -> 0.10, executed 17.98 -> 0.78
+    [rbf/lintsvec/stress_letters_s0.3_s4] round 0: kappa=1.000  path_len=2.45  n_obs=64
+  [lintsvec] stress_letters_s0.3_s4 v0: 1.8s  E_truth=0.840  E_best planned 23.87 -> 0.14, executed 20.10 -> 0.32
+    [rbf/lintsvec/stress_letters_s0.55_s4] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [lintsvec] stress_letters_s0.55_s4 v0: 1.8s  E_truth=0.948  E_best planned 20.12 -> 0.04, executed 18.23 -> 0.37
+    [rbf/lintsvec/stress_letters_s0.8_s4] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [lintsvec] stress_letters_s0.8_s4 v0: 1.9s  E_truth=8.798  E_best planned 23.02 -> 0.44, executed 20.69 -> 5.17
+    [rbf/lintsvec/stress_letters_s0.3_s5] round 0: kappa=1.000  path_len=2.55  n_obs=64
+  [lintsvec] stress_letters_s0.3_s5 v0: 1.8s  E_truth=0.756  E_best planned 21.78 -> 0.19, executed 17.93 -> 0.28
+    [rbf/lintsvec/stress_letters_s0.55_s5] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [lintsvec] stress_letters_s0.55_s5 v0: 1.9s  E_truth=1.150  E_best planned 12.55 -> 0.05, executed 10.85 -> 0.68
+    [rbf/lintsvec/stress_letters_s0.8_s5] round 0: kappa=1.000  path_len=3.97  n_obs=64
+  [lintsvec] stress_letters_s0.8_s5 v0: 1.8s  E_truth=0.565  E_best planned 18.66 -> 0.19, executed 19.62 -> 0.57
+    [rbf/lintsvec/stress_cracks_b0_s0] round 0: kappa=1.000  path_len=3.22  n_obs=64
+  [lintsvec] stress_cracks_b0_s0 v0: 1.8s  E_truth=0.401  E_best planned 26.50 -> 0.08, executed 24.08 -> 0.42
+    [rbf/lintsvec/stress_cracks_b2_s0] round 0: kappa=1.000  path_len=3.75  n_obs=64
+  [lintsvec] stress_cracks_b2_s0 v0: 1.9s  E_truth=1.361  E_best planned 21.71 -> 0.20, executed 19.68 -> 0.64
+    [rbf/lintsvec/stress_cracks_b5_s0] round 0: kappa=1.000  path_len=3.96  n_obs=64
+  [lintsvec] stress_cracks_b5_s0 v0: 1.8s  E_truth=0.873  E_best planned 14.56 -> 0.21, executed 12.82 -> 0.63
+    [rbf/lintsvec/stress_cracks_b0_s1] round 0: kappa=1.000  path_len=3.02  n_obs=64
+  [lintsvec] stress_cracks_b0_s1 v0: 1.8s  E_truth=0.615  E_best planned 16.33 -> 0.10, executed 13.43 -> 0.26
+    [rbf/lintsvec/stress_cracks_b2_s1] round 0: kappa=1.000  path_len=3.15  n_obs=64
+  [lintsvec] stress_cracks_b2_s1 v0: 1.9s  E_truth=0.740  E_best planned 13.15 -> 0.15, executed 10.44 -> 0.31
+    [rbf/lintsvec/stress_cracks_b5_s1] round 0: kappa=1.000  path_len=3.67  n_obs=64
+  [lintsvec] stress_cracks_b5_s1 v0: 1.8s  E_truth=1.051  E_best planned 13.10 -> 0.14, executed 11.01 -> 0.79
+    [rbf/lintsvec/stress_cracks_b0_s2] round 0: kappa=1.000  path_len=3.87  n_obs=64
+  [lintsvec] stress_cracks_b0_s2 v0: 1.9s  E_truth=0.516  E_best planned 24.07 -> 0.05, executed 20.67 -> 0.48
+    [rbf/lintsvec/stress_cracks_b2_s2] round 0: kappa=1.000  path_len=3.82  n_obs=64
+  [lintsvec] stress_cracks_b2_s2 v0: 1.9s  E_truth=0.369  E_best planned 26.23 -> 0.15, executed 22.33 -> 0.38
+    [rbf/lintsvec/stress_cracks_b5_s2] round 0: kappa=1.000  path_len=3.84  n_obs=64
+  [lintsvec] stress_cracks_b5_s2 v0: 1.9s  E_truth=0.498  E_best planned 29.01 -> 0.08, executed 25.15 -> 0.32
+    [rbf/lintsvec/stress_cracks_b0_s3] round 0: kappa=1.000  path_len=3.68  n_obs=64
+  [lintsvec] stress_cracks_b0_s3 v0: 1.8s  E_truth=3.150  E_best planned 35.76 -> 0.33, executed 34.53 -> 0.68
+    [rbf/lintsvec/stress_cracks_b2_s3] round 0: kappa=1.000  path_len=3.50  n_obs=64
+  [lintsvec] stress_cracks_b2_s3 v0: 1.8s  E_truth=1.795  E_best planned 39.40 -> 0.37, executed 37.68 -> 1.49
+    [rbf/lintsvec/stress_cracks_b5_s3] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [lintsvec] stress_cracks_b5_s3 v0: 1.9s  E_truth=0.854  E_best planned 40.89 -> 0.32, executed 38.85 -> 0.89
+    [rbf/lintsvec/stress_cracks_b0_s4] round 0: kappa=1.000  path_len=3.97  n_obs=64
+  [lintsvec] stress_cracks_b0_s4 v0: 1.9s  E_truth=1.277  E_best planned 46.59 -> 0.13, executed 44.54 -> 0.89
+    [rbf/lintsvec/stress_cracks_b2_s4] round 0: kappa=1.000  path_len=3.96  n_obs=64
+  [lintsvec] stress_cracks_b2_s4 v0: 1.9s  E_truth=1.274  E_best planned 42.91 -> 0.15, executed 40.35 -> 0.44
+    [rbf/lintsvec/stress_cracks_b5_s4] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [lintsvec] stress_cracks_b5_s4 v0: 1.9s  E_truth=0.372  E_best planned 36.11 -> 0.10, executed 33.45 -> 0.36
+    [rbf/lintsvec/stress_cracks_b0_s5] round 0: kappa=1.000  path_len=3.43  n_obs=64
+  [lintsvec] stress_cracks_b0_s5 v0: 1.8s  E_truth=0.482  E_best planned 32.36 -> 0.11, executed 28.66 -> 0.45
+    [rbf/lintsvec/stress_cracks_b2_s5] round 0: kappa=1.000  path_len=3.96  n_obs=64
+  [lintsvec] stress_cracks_b2_s5 v0: 1.8s  E_truth=0.527  E_best planned 35.59 -> 0.17, executed 33.46 -> 0.50
+    [rbf/lintsvec/stress_cracks_b5_s5] round 0: kappa=1.000  path_len=3.96  n_obs=64
+  [lintsvec] stress_cracks_b5_s5 v0: 1.9s  E_truth=0.733  E_best planned 25.84 -> 0.13, executed 22.20 -> 0.76
+    [rbf/lintsvec/stress_letters_s0.3_s0] round 0: kappa=1.000  path_len=2.92  n_obs=64
+  [lintsvec] stress_letters_s0.3_s0 v1: 1.8s  E_truth=0.474  E_best planned 26.52 -> 0.26, executed 22.51 -> 0.39
+    [rbf/lintsvec/stress_letters_s0.55_s0] round 0: kappa=1.000  path_len=3.36  n_obs=64
+  [lintsvec] stress_letters_s0.55_s0 v1: 1.8s  E_truth=0.259  E_best planned 17.85 -> 0.03, executed 15.29 -> 0.27
+    [rbf/lintsvec/stress_letters_s0.8_s0] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [lintsvec] stress_letters_s0.8_s0 v1: 1.9s  E_truth=8.317  E_best planned 19.02 -> 0.08, executed 16.30 -> 1.68
+    [rbf/lintsvec/stress_letters_s0.3_s1] round 0: kappa=1.000  path_len=2.47  n_obs=64
+  [lintsvec] stress_letters_s0.3_s1 v1: 1.8s  E_truth=0.740  E_best planned 27.57 -> 0.23, executed 23.74 -> 0.30
+    [rbf/lintsvec/stress_letters_s0.55_s1] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [lintsvec] stress_letters_s0.55_s1 v1: 1.9s  E_truth=0.310  E_best planned 16.89 -> 0.12, executed 14.85 -> 0.28
+    [rbf/lintsvec/stress_letters_s0.8_s1] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [lintsvec] stress_letters_s0.8_s1 v1: 1.9s  E_truth=1.238  E_best planned 22.10 -> 0.07, executed 19.63 -> 1.22
+    [rbf/lintsvec/stress_letters_s0.3_s2] round 0: kappa=1.000  path_len=2.67  n_obs=64
+  [lintsvec] stress_letters_s0.3_s2 v1: 1.8s  E_truth=0.289  E_best planned 25.33 -> 0.23, executed 21.45 -> 0.29
+    [rbf/lintsvec/stress_letters_s0.55_s2] round 0: kappa=1.000  path_len=3.69  n_obs=64
+  [lintsvec] stress_letters_s0.55_s2 v1: 1.8s  E_truth=0.739  E_best planned 19.44 -> 0.07, executed 17.39 -> 0.45
+    [rbf/lintsvec/stress_letters_s0.8_s2] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [lintsvec] stress_letters_s0.8_s2 v1: 1.8s  E_truth=1.183  E_best planned 19.61 -> 0.12, executed 17.34 -> 1.19
+    [rbf/lintsvec/stress_letters_s0.3_s3] round 0: kappa=1.000  path_len=2.36  n_obs=64
+  [lintsvec] stress_letters_s0.3_s3 v1: 1.8s  E_truth=0.850  E_best planned 24.49 -> 0.24, executed 20.54 -> 0.33
+    [rbf/lintsvec/stress_letters_s0.55_s3] round 0: kappa=1.000  path_len=3.95  n_obs=64
+  [lintsvec] stress_letters_s0.55_s3 v1: 1.9s  E_truth=1.259  E_best planned 13.53 -> 0.11, executed 11.39 -> 0.51
+    [rbf/lintsvec/stress_letters_s0.8_s3] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [lintsvec] stress_letters_s0.8_s3 v1: 1.9s  E_truth=4.396  E_best planned 17.41 -> 0.10, executed 17.98 -> 0.78
+    [rbf/lintsvec/stress_letters_s0.3_s4] round 0: kappa=1.000  path_len=2.45  n_obs=64
+  [lintsvec] stress_letters_s0.3_s4 v1: 1.8s  E_truth=0.840  E_best planned 23.87 -> 0.14, executed 20.10 -> 0.32
+    [rbf/lintsvec/stress_letters_s0.55_s4] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [lintsvec] stress_letters_s0.55_s4 v1: 1.9s  E_truth=0.948  E_best planned 20.12 -> 0.04, executed 18.23 -> 0.37
+    [rbf/lintsvec/stress_letters_s0.8_s4] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [lintsvec] stress_letters_s0.8_s4 v1: 1.9s  E_truth=8.798  E_best planned 23.02 -> 0.44, executed 20.69 -> 5.17
+    [rbf/lintsvec/stress_letters_s0.3_s5] round 0: kappa=1.000  path_len=2.55  n_obs=64
+  [lintsvec] stress_letters_s0.3_s5 v1: 1.8s  E_truth=0.756  E_best planned 21.78 -> 0.19, executed 17.93 -> 0.28
+    [rbf/lintsvec/stress_letters_s0.55_s5] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [lintsvec] stress_letters_s0.55_s5 v1: 1.9s  E_truth=1.150  E_best planned 12.55 -> 0.05, executed 10.85 -> 0.68
+    [rbf/lintsvec/stress_letters_s0.8_s5] round 0: kappa=1.000  path_len=3.97  n_obs=64
+  [lintsvec] stress_letters_s0.8_s5 v1: 1.9s  E_truth=0.565  E_best planned 18.66 -> 0.19, executed 19.62 -> 0.57
+    [rbf/lintsvec/stress_cracks_b0_s0] round 0: kappa=1.000  path_len=3.22  n_obs=64
+  [lintsvec] stress_cracks_b0_s0 v1: 1.8s  E_truth=0.401  E_best planned 26.50 -> 0.08, executed 24.08 -> 0.42
+    [rbf/lintsvec/stress_cracks_b2_s0] round 0: kappa=1.000  path_len=3.75  n_obs=64
+  [lintsvec] stress_cracks_b2_s0 v1: 1.9s  E_truth=1.361  E_best planned 21.71 -> 0.20, executed 19.68 -> 0.64
+    [rbf/lintsvec/stress_cracks_b5_s0] round 0: kappa=1.000  path_len=3.96  n_obs=64
+  [lintsvec] stress_cracks_b5_s0 v1: 1.9s  E_truth=0.873  E_best planned 14.56 -> 0.21, executed 12.82 -> 0.63
+    [rbf/lintsvec/stress_cracks_b0_s1] round 0: kappa=1.000  path_len=3.02  n_obs=64
+  [lintsvec] stress_cracks_b0_s1 v1: 1.8s  E_truth=0.615  E_best planned 16.33 -> 0.10, executed 13.43 -> 0.26
+    [rbf/lintsvec/stress_cracks_b2_s1] round 0: kappa=1.000  path_len=3.15  n_obs=64
+  [lintsvec] stress_cracks_b2_s1 v1: 1.9s  E_truth=0.740  E_best planned 13.15 -> 0.15, executed 10.44 -> 0.31
+    [rbf/lintsvec/stress_cracks_b5_s1] round 0: kappa=1.000  path_len=3.67  n_obs=64
+  [lintsvec] stress_cracks_b5_s1 v1: 1.8s  E_truth=1.051  E_best planned 13.10 -> 0.14, executed 11.01 -> 0.79
+    [rbf/lintsvec/stress_cracks_b0_s2] round 0: kappa=1.000  path_len=3.87  n_obs=64
+  [lintsvec] stress_cracks_b0_s2 v1: 1.9s  E_truth=0.516  E_best planned 24.07 -> 0.05, executed 20.67 -> 0.48
+    [rbf/lintsvec/stress_cracks_b2_s2] round 0: kappa=1.000  path_len=3.82  n_obs=64
+  [lintsvec] stress_cracks_b2_s2 v1: 1.8s  E_truth=0.369  E_best planned 26.23 -> 0.15, executed 22.33 -> 0.38
+    [rbf/lintsvec/stress_cracks_b5_s2] round 0: kappa=1.000  path_len=3.84  n_obs=64
+  [lintsvec] stress_cracks_b5_s2 v1: 1.9s  E_truth=0.498  E_best planned 29.01 -> 0.08, executed 25.15 -> 0.32
+    [rbf/lintsvec/stress_cracks_b0_s3] round 0: kappa=1.000  path_len=3.68  n_obs=64
+  [lintsvec] stress_cracks_b0_s3 v1: 1.8s  E_truth=3.150  E_best planned 35.76 -> 0.33, executed 34.53 -> 0.68
+    [rbf/lintsvec/stress_cracks_b2_s3] round 0: kappa=1.000  path_len=3.50  n_obs=64
+  [lintsvec] stress_cracks_b2_s3 v1: 1.9s  E_truth=1.795  E_best planned 39.40 -> 0.37, executed 37.68 -> 1.49
+    [rbf/lintsvec/stress_cracks_b5_s3] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [lintsvec] stress_cracks_b5_s3 v1: 1.8s  E_truth=0.854  E_best planned 40.89 -> 0.32, executed 38.85 -> 0.89
+    [rbf/lintsvec/stress_cracks_b0_s4] round 0: kappa=1.000  path_len=3.97  n_obs=64
+  [lintsvec] stress_cracks_b0_s4 v1: 1.9s  E_truth=1.277  E_best planned 46.59 -> 0.13, executed 44.54 -> 0.89
+    [rbf/lintsvec/stress_cracks_b2_s4] round 0: kappa=1.000  path_len=3.96  n_obs=64
+  [lintsvec] stress_cracks_b2_s4 v1: 1.9s  E_truth=1.274  E_best planned 42.91 -> 0.15, executed 40.35 -> 0.44
+    [rbf/lintsvec/stress_cracks_b5_s4] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [lintsvec] stress_cracks_b5_s4 v1: 1.9s  E_truth=0.372  E_best planned 36.11 -> 0.10, executed 33.45 -> 0.36
+    [rbf/lintsvec/stress_cracks_b0_s5] round 0: kappa=1.000  path_len=3.43  n_obs=64
+  [lintsvec] stress_cracks_b0_s5 v1: 1.9s  E_truth=0.482  E_best planned 32.36 -> 0.11, executed 28.66 -> 0.45
+    [rbf/lintsvec/stress_cracks_b2_s5] round 0: kappa=1.000  path_len=3.96  n_obs=64
+  [lintsvec] stress_cracks_b2_s5 v1: 1.9s  E_truth=0.527  E_best planned 35.59 -> 0.17, executed 33.46 -> 0.50
+    [rbf/lintsvec/stress_cracks_b5_s5] round 0: kappa=1.000  path_len=3.96  n_obs=64
+  [lintsvec] stress_cracks_b5_s5 v1: 1.9s  E_truth=0.733  E_best planned 25.84 -> 0.13, executed 22.20 -> 0.76
+
+=== plan linadam: 72 plans to compute ===
+    [rbf/linadam/stress_letters_s0.3_s0] round 0: kappa=1.000  path_len=1.78  n_obs=64
+  [linadam] stress_letters_s0.3_s0 v0: 1.7s  E_truth=0.460  E_best planned 26.52 -> 0.00, executed 22.51 -> 0.10
+    [rbf/linadam/stress_letters_s0.55_s0] round 0: kappa=1.000  path_len=3.23  n_obs=64
+  [linadam] stress_letters_s0.55_s0 v0: 1.6s  E_truth=0.524  E_best planned 17.85 -> 0.01, executed 15.29 -> 0.28
+    [rbf/linadam/stress_letters_s0.8_s0] round 0: kappa=1.000  path_len=3.63  n_obs=64
+  [linadam] stress_letters_s0.8_s0 v0: 1.6s  E_truth=0.570  E_best planned 19.02 -> 0.07, executed 16.30 -> 0.46
+    [rbf/linadam/stress_letters_s0.3_s1] round 0: kappa=1.000  path_len=2.05  n_obs=64
+  [linadam] stress_letters_s0.3_s1 v0: 1.6s  E_truth=0.842  E_best planned 27.57 -> 0.00, executed 23.74 -> 0.20
+    [rbf/linadam/stress_letters_s0.55_s1] round 0: kappa=1.000  path_len=2.72  n_obs=64
+  [linadam] stress_letters_s0.55_s1 v0: 1.7s  E_truth=1.504  E_best planned 16.89 -> 0.01, executed 14.85 -> 0.31
+    [rbf/linadam/stress_letters_s0.8_s1] round 0: kappa=1.000  path_len=4.00  n_obs=64
+  [linadam] stress_letters_s0.8_s1 v0: 1.7s  E_truth=1.211  E_best planned 22.10 -> 0.06, executed 19.63 -> 0.76
+    [rbf/linadam/stress_letters_s0.3_s2] round 0: kappa=1.000  path_len=1.91  n_obs=64
+  [linadam] stress_letters_s0.3_s2 v0: 1.6s  E_truth=0.312  E_best planned 25.33 -> 0.00, executed 21.45 -> 0.16
+    [rbf/linadam/stress_letters_s0.55_s2] round 0: kappa=1.000  path_len=3.58  n_obs=64
+  [linadam] stress_letters_s0.55_s2 v0: 1.6s  E_truth=0.466  E_best planned 19.44 -> 0.01, executed 17.39 -> 0.41
+    [rbf/linadam/stress_letters_s0.8_s2] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [linadam] stress_letters_s0.8_s2 v0: 1.7s  E_truth=0.945  E_best planned 19.61 -> 0.09, executed 17.34 -> 0.79
+    [rbf/linadam/stress_letters_s0.3_s3] round 0: kappa=1.000  path_len=1.96  n_obs=64
+  [linadam] stress_letters_s0.3_s3 v0: 1.6s  E_truth=0.476  E_best planned 24.49 -> 0.00, executed 20.54 -> 0.16
+    [rbf/linadam/stress_letters_s0.55_s3] round 0: kappa=1.000  path_len=2.90  n_obs=64
+  [linadam] stress_letters_s0.55_s3 v0: 1.6s  E_truth=0.438  E_best planned 13.53 -> 0.01, executed 11.39 -> 0.24
+    [rbf/linadam/stress_letters_s0.8_s3] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [linadam] stress_letters_s0.8_s3 v0: 1.6s  E_truth=1.216  E_best planned 17.41 -> 0.07, executed 17.98 -> 0.73
+    [rbf/linadam/stress_letters_s0.3_s4] round 0: kappa=1.000  path_len=2.07  n_obs=64
+  [linadam] stress_letters_s0.3_s4 v0: 1.6s  E_truth=0.151  E_best planned 23.87 -> 0.00, executed 20.10 -> 0.17
+    [rbf/linadam/stress_letters_s0.55_s4] round 0: kappa=1.000  path_len=3.53  n_obs=64
+  [linadam] stress_letters_s0.55_s4 v0: 1.6s  E_truth=0.380  E_best planned 20.12 -> 0.01, executed 18.23 -> 0.38
+    [rbf/linadam/stress_letters_s0.8_s4] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [linadam] stress_letters_s0.8_s4 v0: 1.7s  E_truth=0.701  E_best planned 23.02 -> 0.06, executed 20.69 -> 0.72
+    [rbf/linadam/stress_letters_s0.3_s5] round 0: kappa=1.000  path_len=1.68  n_obs=64
+  [linadam] stress_letters_s0.3_s5 v0: 1.6s  E_truth=0.216  E_best planned 21.78 -> 0.00, executed 17.93 -> 0.11
+    [rbf/linadam/stress_letters_s0.55_s5] round 0: kappa=1.000  path_len=3.13  n_obs=64
+  [linadam] stress_letters_s0.55_s5 v0: 1.6s  E_truth=0.603  E_best planned 12.55 -> 0.02, executed 10.85 -> 0.21
+    [rbf/linadam/stress_letters_s0.8_s5] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [linadam] stress_letters_s0.8_s5 v0: 1.7s  E_truth=0.822  E_best planned 18.66 -> 0.09, executed 19.62 -> 0.71
+    [rbf/linadam/stress_cracks_b0_s0] round 0: kappa=1.000  path_len=2.03  n_obs=64
+  [linadam] stress_cracks_b0_s0 v0: 1.6s  E_truth=0.380  E_best planned 26.50 -> 0.01, executed 24.08 -> 0.38
+    [rbf/linadam/stress_cracks_b2_s0] round 0: kappa=1.000  path_len=2.68  n_obs=64
+  [linadam] stress_cracks_b2_s0 v0: 1.6s  E_truth=0.925  E_best planned 21.71 -> 0.02, executed 19.68 -> 0.72
+    [rbf/linadam/stress_cracks_b5_s0] round 0: kappa=1.000  path_len=3.22  n_obs=64
+  [linadam] stress_cracks_b5_s0 v0: 1.6s  E_truth=1.109  E_best planned 14.56 -> 0.07, executed 12.82 -> 0.20
+    [rbf/linadam/stress_cracks_b0_s1] round 0: kappa=1.000  path_len=2.39  n_obs=64
+  [linadam] stress_cracks_b0_s1 v0: 1.6s  E_truth=2.749  E_best planned 16.33 -> 0.01, executed 13.43 -> 0.49
+    [rbf/linadam/stress_cracks_b2_s1] round 0: kappa=1.000  path_len=2.55  n_obs=64
+  [linadam] stress_cracks_b2_s1 v0: 1.7s  E_truth=0.504  E_best planned 13.15 -> 0.01, executed 10.44 -> 0.20
+    [rbf/linadam/stress_cracks_b5_s1] round 0: kappa=1.000  path_len=3.34  n_obs=64
+  [linadam] stress_cracks_b5_s1 v0: 1.6s  E_truth=0.360  E_best planned 13.10 -> 0.02, executed 11.01 -> 0.39
+    [rbf/linadam/stress_cracks_b0_s2] round 0: kappa=1.000  path_len=3.02  n_obs=64
+  [linadam] stress_cracks_b0_s2 v0: 1.6s  E_truth=0.743  E_best planned 24.07 -> 0.03, executed 20.67 -> 0.65
+    [rbf/linadam/stress_cracks_b2_s2] round 0: kappa=1.000  path_len=3.03  n_obs=64
+  [linadam] stress_cracks_b2_s2 v0: 1.6s  E_truth=0.543  E_best planned 26.23 -> 0.04, executed 22.33 -> 0.56
+    [rbf/linadam/stress_cracks_b5_s2] round 0: kappa=1.000  path_len=3.02  n_obs=64
+  [linadam] stress_cracks_b5_s2 v0: 1.6s  E_truth=0.608  E_best planned 29.01 -> 0.03, executed 25.15 -> 0.33
+    [rbf/linadam/stress_cracks_b0_s3] round 0: kappa=1.000  path_len=2.26  n_obs=64
+  [linadam] stress_cracks_b0_s3 v0: 1.6s  E_truth=2.200  E_best planned 35.76 -> 0.01, executed 34.53 -> 0.30
+    [rbf/linadam/stress_cracks_b2_s3] round 0: kappa=1.000  path_len=1.88  n_obs=64
+  [linadam] stress_cracks_b2_s3 v0: 1.6s  E_truth=0.720  E_best planned 39.40 -> 0.02, executed 37.68 -> 0.54
+    [rbf/linadam/stress_cracks_b5_s3] round 0: kappa=1.000  path_len=2.71  n_obs=64
+  [linadam] stress_cracks_b5_s3 v0: 1.6s  E_truth=0.373  E_best planned 40.89 -> 0.03, executed 38.85 -> 0.38
+    [rbf/linadam/stress_cracks_b0_s4] round 0: kappa=1.000  path_len=2.91  n_obs=64
+  [linadam] stress_cracks_b0_s4 v0: 1.7s  E_truth=0.735  E_best planned 46.59 -> 0.05, executed 44.54 -> 0.74
+    [rbf/linadam/stress_cracks_b2_s4] round 0: kappa=1.000  path_len=3.08  n_obs=64
+  [linadam] stress_cracks_b2_s4 v0: 1.6s  E_truth=0.314  E_best planned 42.91 -> 0.09, executed 40.35 -> 0.32
+    [rbf/linadam/stress_cracks_b5_s4] round 0: kappa=1.000  path_len=2.96  n_obs=64
+  [linadam] stress_cracks_b5_s4 v0: 1.6s  E_truth=0.477  E_best planned 36.11 -> 0.04, executed 33.45 -> 0.29
+    [rbf/linadam/stress_cracks_b0_s5] round 0: kappa=1.000  path_len=2.80  n_obs=64
+  [linadam] stress_cracks_b0_s5 v0: 1.6s  E_truth=0.987  E_best planned 32.36 -> 0.01, executed 28.66 -> 0.63
+    [rbf/linadam/stress_cracks_b2_s5] round 0: kappa=1.000  path_len=3.55  n_obs=64
+  [linadam] stress_cracks_b2_s5 v0: 1.7s  E_truth=0.353  E_best planned 35.59 -> 0.02, executed 33.46 -> 0.31
+    [rbf/linadam/stress_cracks_b5_s5] round 0: kappa=1.000  path_len=2.83  n_obs=64
+  [linadam] stress_cracks_b5_s5 v0: 1.6s  E_truth=0.415  E_best planned 25.84 -> 0.04, executed 22.20 -> 0.43
+    [rbf/linadam/stress_letters_s0.3_s0] round 0: kappa=1.000  path_len=1.78  n_obs=64
+  [linadam] stress_letters_s0.3_s0 v1: 1.7s  E_truth=0.460  E_best planned 26.52 -> 0.00, executed 22.51 -> 0.10
+    [rbf/linadam/stress_letters_s0.55_s0] round 0: kappa=1.000  path_len=3.23  n_obs=64
+  [linadam] stress_letters_s0.55_s0 v1: 1.6s  E_truth=0.524  E_best planned 17.85 -> 0.01, executed 15.29 -> 0.28
+    [rbf/linadam/stress_letters_s0.8_s0] round 0: kappa=1.000  path_len=3.63  n_obs=64
+  [linadam] stress_letters_s0.8_s0 v1: 1.7s  E_truth=0.570  E_best planned 19.02 -> 0.07, executed 16.30 -> 0.46
+    [rbf/linadam/stress_letters_s0.3_s1] round 0: kappa=1.000  path_len=2.05  n_obs=64
+  [linadam] stress_letters_s0.3_s1 v1: 1.6s  E_truth=0.842  E_best planned 27.57 -> 0.00, executed 23.74 -> 0.20
+    [rbf/linadam/stress_letters_s0.55_s1] round 0: kappa=1.000  path_len=2.72  n_obs=64
+  [linadam] stress_letters_s0.55_s1 v1: 1.6s  E_truth=1.504  E_best planned 16.89 -> 0.01, executed 14.85 -> 0.31
+    [rbf/linadam/stress_letters_s0.8_s1] round 0: kappa=1.000  path_len=4.00  n_obs=64
+  [linadam] stress_letters_s0.8_s1 v1: 1.6s  E_truth=1.211  E_best planned 22.10 -> 0.06, executed 19.63 -> 0.76
+    [rbf/linadam/stress_letters_s0.3_s2] round 0: kappa=1.000  path_len=1.91  n_obs=64
+  [linadam] stress_letters_s0.3_s2 v1: 1.6s  E_truth=0.312  E_best planned 25.33 -> 0.00, executed 21.45 -> 0.16
+    [rbf/linadam/stress_letters_s0.55_s2] round 0: kappa=1.000  path_len=3.58  n_obs=64
+  [linadam] stress_letters_s0.55_s2 v1: 1.6s  E_truth=0.466  E_best planned 19.44 -> 0.01, executed 17.39 -> 0.41
+    [rbf/linadam/stress_letters_s0.8_s2] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [linadam] stress_letters_s0.8_s2 v1: 1.6s  E_truth=0.945  E_best planned 19.61 -> 0.09, executed 17.34 -> 0.79
+    [rbf/linadam/stress_letters_s0.3_s3] round 0: kappa=1.000  path_len=1.96  n_obs=64
+  [linadam] stress_letters_s0.3_s3 v1: 1.7s  E_truth=0.476  E_best planned 24.49 -> 0.00, executed 20.54 -> 0.16
+    [rbf/linadam/stress_letters_s0.55_s3] round 0: kappa=1.000  path_len=2.90  n_obs=64
+  [linadam] stress_letters_s0.55_s3 v1: 1.6s  E_truth=0.438  E_best planned 13.53 -> 0.01, executed 11.39 -> 0.24
+    [rbf/linadam/stress_letters_s0.8_s3] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [linadam] stress_letters_s0.8_s3 v1: 1.6s  E_truth=1.216  E_best planned 17.41 -> 0.07, executed 17.98 -> 0.73
+    [rbf/linadam/stress_letters_s0.3_s4] round 0: kappa=1.000  path_len=2.07  n_obs=64
+  [linadam] stress_letters_s0.3_s4 v1: 1.6s  E_truth=0.151  E_best planned 23.87 -> 0.00, executed 20.10 -> 0.17
+    [rbf/linadam/stress_letters_s0.55_s4] round 0: kappa=1.000  path_len=3.53  n_obs=64
+  [linadam] stress_letters_s0.55_s4 v1: 1.6s  E_truth=0.380  E_best planned 20.12 -> 0.01, executed 18.23 -> 0.38
+    [rbf/linadam/stress_letters_s0.8_s4] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [linadam] stress_letters_s0.8_s4 v1: 1.7s  E_truth=0.701  E_best planned 23.02 -> 0.06, executed 20.69 -> 0.72
+    [rbf/linadam/stress_letters_s0.3_s5] round 0: kappa=1.000  path_len=1.68  n_obs=64
+  [linadam] stress_letters_s0.3_s5 v1: 1.7s  E_truth=0.216  E_best planned 21.78 -> 0.00, executed 17.93 -> 0.11
+    [rbf/linadam/stress_letters_s0.55_s5] round 0: kappa=1.000  path_len=3.13  n_obs=64
+  [linadam] stress_letters_s0.55_s5 v1: 1.7s  E_truth=0.603  E_best planned 12.55 -> 0.02, executed 10.85 -> 0.21
+    [rbf/linadam/stress_letters_s0.8_s5] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [linadam] stress_letters_s0.8_s5 v1: 1.7s  E_truth=0.822  E_best planned 18.66 -> 0.09, executed 19.62 -> 0.71
+    [rbf/linadam/stress_cracks_b0_s0] round 0: kappa=1.000  path_len=2.03  n_obs=64
+  [linadam] stress_cracks_b0_s0 v1: 1.6s  E_truth=0.380  E_best planned 26.50 -> 0.01, executed 24.08 -> 0.38
+    [rbf/linadam/stress_cracks_b2_s0] round 0: kappa=1.000  path_len=2.68  n_obs=64
+  [linadam] stress_cracks_b2_s0 v1: 1.6s  E_truth=0.925  E_best planned 21.71 -> 0.02, executed 19.68 -> 0.72
+    [rbf/linadam/stress_cracks_b5_s0] round 0: kappa=1.000  path_len=3.22  n_obs=64
+  [linadam] stress_cracks_b5_s0 v1: 1.6s  E_truth=1.109  E_best planned 14.56 -> 0.07, executed 12.82 -> 0.20
+    [rbf/linadam/stress_cracks_b0_s1] round 0: kappa=1.000  path_len=2.39  n_obs=64
+  [linadam] stress_cracks_b0_s1 v1: 1.6s  E_truth=2.749  E_best planned 16.33 -> 0.01, executed 13.43 -> 0.49
+    [rbf/linadam/stress_cracks_b2_s1] round 0: kappa=1.000  path_len=2.55  n_obs=64
+  [linadam] stress_cracks_b2_s1 v1: 1.6s  E_truth=0.504  E_best planned 13.15 -> 0.01, executed 10.44 -> 0.20
+    [rbf/linadam/stress_cracks_b5_s1] round 0: kappa=1.000  path_len=3.34  n_obs=64
+  [linadam] stress_cracks_b5_s1 v1: 1.6s  E_truth=0.360  E_best planned 13.10 -> 0.02, executed 11.01 -> 0.39
+    [rbf/linadam/stress_cracks_b0_s2] round 0: kappa=1.000  path_len=3.02  n_obs=64
+  [linadam] stress_cracks_b0_s2 v1: 1.6s  E_truth=0.743  E_best planned 24.07 -> 0.03, executed 20.67 -> 0.65
+    [rbf/linadam/stress_cracks_b2_s2] round 0: kappa=1.000  path_len=3.03  n_obs=64
+  [linadam] stress_cracks_b2_s2 v1: 1.6s  E_truth=0.543  E_best planned 26.23 -> 0.04, executed 22.33 -> 0.56
+    [rbf/linadam/stress_cracks_b5_s2] round 0: kappa=1.000  path_len=3.02  n_obs=64
+  [linadam] stress_cracks_b5_s2 v1: 1.6s  E_truth=0.608  E_best planned 29.01 -> 0.03, executed 25.15 -> 0.33
+    [rbf/linadam/stress_cracks_b0_s3] round 0: kappa=1.000  path_len=2.26  n_obs=64
+  [linadam] stress_cracks_b0_s3 v1: 1.7s  E_truth=2.200  E_best planned 35.76 -> 0.01, executed 34.53 -> 0.30
+    [rbf/linadam/stress_cracks_b2_s3] round 0: kappa=1.000  path_len=1.88  n_obs=64
+  [linadam] stress_cracks_b2_s3 v1: 1.6s  E_truth=0.720  E_best planned 39.40 -> 0.02, executed 37.68 -> 0.54
+    [rbf/linadam/stress_cracks_b5_s3] round 0: kappa=1.000  path_len=2.71  n_obs=64
+  [linadam] stress_cracks_b5_s3 v1: 1.6s  E_truth=0.373  E_best planned 40.89 -> 0.03, executed 38.85 -> 0.38
+    [rbf/linadam/stress_cracks_b0_s4] round 0: kappa=1.000  path_len=2.91  n_obs=64
+  [linadam] stress_cracks_b0_s4 v1: 1.6s  E_truth=0.735  E_best planned 46.59 -> 0.05, executed 44.54 -> 0.74
+    [rbf/linadam/stress_cracks_b2_s4] round 0: kappa=1.000  path_len=3.08  n_obs=64
+  [linadam] stress_cracks_b2_s4 v1: 1.6s  E_truth=0.314  E_best planned 42.91 -> 0.09, executed 40.35 -> 0.32
+    [rbf/linadam/stress_cracks_b5_s4] round 0: kappa=1.000  path_len=2.96  n_obs=64
+  [linadam] stress_cracks_b5_s4 v1: 1.6s  E_truth=0.477  E_best planned 36.11 -> 0.04, executed 33.45 -> 0.29
+    [rbf/linadam/stress_cracks_b0_s5] round 0: kappa=1.000  path_len=2.80  n_obs=64
+  [linadam] stress_cracks_b0_s5 v1: 1.6s  E_truth=0.987  E_best planned 32.36 -> 0.01, executed 28.66 -> 0.63
+    [rbf/linadam/stress_cracks_b2_s5] round 0: kappa=1.000  path_len=3.55  n_obs=64
+  [linadam] stress_cracks_b2_s5 v1: 1.6s  E_truth=0.353  E_best planned 35.59 -> 0.02, executed 33.46 -> 0.31
+    [rbf/linadam/stress_cracks_b5_s5] round 0: kappa=1.000  path_len=2.83  n_obs=64
+  [linadam] stress_cracks_b5_s5 v1: 1.6s  E_truth=0.415  E_best planned 25.84 -> 0.04, executed 22.20 -> 0.43
+
+=== plan smc: 72 plans to compute ===
+    [rbf/smc/stress_letters_s0.3_s0] round 0: kappa=1.000  path_len=3.82  n_obs=64
+  [smc] stress_letters_s0.3_s0 v0: 0.1s  E_truth=0.164
+    [rbf/smc/stress_letters_s0.55_s0] round 0: kappa=1.000  path_len=3.96  n_obs=64
+  [smc] stress_letters_s0.55_s0 v0: 0.0s  E_truth=0.208
+    [rbf/smc/stress_letters_s0.8_s0] round 0: kappa=1.000  path_len=3.97  n_obs=64
+  [smc] stress_letters_s0.8_s0 v0: 0.0s  E_truth=2.560
+    [rbf/smc/stress_letters_s0.3_s1] round 0: kappa=1.000  path_len=3.91  n_obs=64
+  [smc] stress_letters_s0.3_s1 v0: 0.0s  E_truth=0.150
+    [rbf/smc/stress_letters_s0.55_s1] round 0: kappa=1.000  path_len=3.97  n_obs=64
+  [smc] stress_letters_s0.55_s1 v0: 0.0s  E_truth=0.779
+    [rbf/smc/stress_letters_s0.8_s1] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [smc] stress_letters_s0.8_s1 v0: 0.0s  E_truth=2.156
+    [rbf/smc/stress_letters_s0.3_s2] round 0: kappa=1.000  path_len=3.87  n_obs=64
+  [smc] stress_letters_s0.3_s2 v0: 0.0s  E_truth=0.116
+    [rbf/smc/stress_letters_s0.55_s2] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [smc] stress_letters_s0.55_s2 v0: 0.0s  E_truth=0.807
+    [rbf/smc/stress_letters_s0.8_s2] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [smc] stress_letters_s0.8_s2 v0: 0.0s  E_truth=2.081
+    [rbf/smc/stress_letters_s0.3_s3] round 0: kappa=1.000  path_len=3.89  n_obs=64
+  [smc] stress_letters_s0.3_s3 v0: 0.0s  E_truth=0.049
+    [rbf/smc/stress_letters_s0.55_s3] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [smc] stress_letters_s0.55_s3 v0: 0.0s  E_truth=0.654
+    [rbf/smc/stress_letters_s0.8_s3] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [smc] stress_letters_s0.8_s3 v0: 0.0s  E_truth=1.920
+    [rbf/smc/stress_letters_s0.3_s4] round 0: kappa=1.000  path_len=3.88  n_obs=64
+  [smc] stress_letters_s0.3_s4 v0: 0.0s  E_truth=0.109
+    [rbf/smc/stress_letters_s0.55_s4] round 0: kappa=1.000  path_len=3.94  n_obs=64
+  [smc] stress_letters_s0.55_s4 v0: 0.0s  E_truth=0.370
+    [rbf/smc/stress_letters_s0.8_s4] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [smc] stress_letters_s0.8_s4 v0: 0.0s  E_truth=2.492
+    [rbf/smc/stress_letters_s0.3_s5] round 0: kappa=1.000  path_len=3.91  n_obs=64
+  [smc] stress_letters_s0.3_s5 v0: 0.0s  E_truth=0.262
+    [rbf/smc/stress_letters_s0.55_s5] round 0: kappa=1.000  path_len=3.95  n_obs=64
+  [smc] stress_letters_s0.55_s5 v0: 0.0s  E_truth=0.867
+    [rbf/smc/stress_letters_s0.8_s5] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [smc] stress_letters_s0.8_s5 v0: 0.0s  E_truth=4.145
+    [rbf/smc/stress_cracks_b0_s0] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [smc] stress_cracks_b0_s0 v0: 0.0s  E_truth=0.462
+    [rbf/smc/stress_cracks_b2_s0] round 0: kappa=1.000  path_len=3.96  n_obs=64
+  [smc] stress_cracks_b2_s0 v0: 0.0s  E_truth=0.736
+    [rbf/smc/stress_cracks_b5_s0] round 0: kappa=1.000  path_len=3.96  n_obs=64
+  [smc] stress_cracks_b5_s0 v0: 0.0s  E_truth=1.208
+    [rbf/smc/stress_cracks_b0_s1] round 0: kappa=1.000  path_len=3.91  n_obs=64
+  [smc] stress_cracks_b0_s1 v0: 0.0s  E_truth=0.847
+    [rbf/smc/stress_cracks_b2_s1] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [smc] stress_cracks_b2_s1 v0: 0.0s  E_truth=0.457
+    [rbf/smc/stress_cracks_b5_s1] round 0: kappa=1.000  path_len=3.93  n_obs=64
+  [smc] stress_cracks_b5_s1 v0: 0.0s  E_truth=1.393
+    [rbf/smc/stress_cracks_b0_s2] round 0: kappa=1.000  path_len=3.91  n_obs=64
+  [smc] stress_cracks_b0_s2 v0: 0.0s  E_truth=0.713
+    [rbf/smc/stress_cracks_b2_s2] round 0: kappa=1.000  path_len=3.96  n_obs=64
+  [smc] stress_cracks_b2_s2 v0: 0.0s  E_truth=1.443
+    [rbf/smc/stress_cracks_b5_s2] round 0: kappa=1.000  path_len=3.96  n_obs=64
+  [smc] stress_cracks_b5_s2 v0: 0.0s  E_truth=0.915
+    [rbf/smc/stress_cracks_b0_s3] round 0: kappa=1.000  path_len=3.93  n_obs=64
+  [smc] stress_cracks_b0_s3 v0: 0.0s  E_truth=0.281
+    [rbf/smc/stress_cracks_b2_s3] round 0: kappa=1.000  path_len=3.86  n_obs=64
+  [smc] stress_cracks_b2_s3 v0: 0.0s  E_truth=0.844
+    [rbf/smc/stress_cracks_b5_s3] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [smc] stress_cracks_b5_s3 v0: 0.0s  E_truth=2.149
+    [rbf/smc/stress_cracks_b0_s4] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [smc] stress_cracks_b0_s4 v0: 0.0s  E_truth=0.903
+    [rbf/smc/stress_cracks_b2_s4] round 0: kappa=1.000  path_len=3.97  n_obs=64
+  [smc] stress_cracks_b2_s4 v0: 0.0s  E_truth=0.832
+    [rbf/smc/stress_cracks_b5_s4] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [smc] stress_cracks_b5_s4 v0: 0.0s  E_truth=0.943
+    [rbf/smc/stress_cracks_b0_s5] round 0: kappa=1.000  path_len=3.97  n_obs=64
+  [smc] stress_cracks_b0_s5 v0: 0.0s  E_truth=0.446
+    [rbf/smc/stress_cracks_b2_s5] round 0: kappa=1.000  path_len=3.95  n_obs=64
+  [smc] stress_cracks_b2_s5 v0: 0.0s  E_truth=0.249
+    [rbf/smc/stress_cracks_b5_s5] round 0: kappa=1.000  path_len=3.97  n_obs=64
+  [smc] stress_cracks_b5_s5 v0: 0.0s  E_truth=0.616
+    [rbf/smc/stress_letters_s0.3_s0] round 0: kappa=1.000  path_len=3.82  n_obs=64
+  [smc] stress_letters_s0.3_s0 v1: 0.0s  E_truth=0.164
+    [rbf/smc/stress_letters_s0.55_s0] round 0: kappa=1.000  path_len=3.96  n_obs=64
+  [smc] stress_letters_s0.55_s0 v1: 0.0s  E_truth=0.208
+    [rbf/smc/stress_letters_s0.8_s0] round 0: kappa=1.000  path_len=3.97  n_obs=64
+  [smc] stress_letters_s0.8_s0 v1: 0.0s  E_truth=2.560
+    [rbf/smc/stress_letters_s0.3_s1] round 0: kappa=1.000  path_len=3.91  n_obs=64
+  [smc] stress_letters_s0.3_s1 v1: 0.0s  E_truth=0.150
+    [rbf/smc/stress_letters_s0.55_s1] round 0: kappa=1.000  path_len=3.97  n_obs=64
+  [smc] stress_letters_s0.55_s1 v1: 0.0s  E_truth=0.779
+    [rbf/smc/stress_letters_s0.8_s1] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [smc] stress_letters_s0.8_s1 v1: 0.0s  E_truth=2.156
+    [rbf/smc/stress_letters_s0.3_s2] round 0: kappa=1.000  path_len=3.87  n_obs=64
+  [smc] stress_letters_s0.3_s2 v1: 0.0s  E_truth=0.116
+    [rbf/smc/stress_letters_s0.55_s2] round 0: kappa=1.000  path_len=3.98  n_obs=64
+  [smc] stress_letters_s0.55_s2 v1: 0.0s  E_truth=0.807
+    [rbf/smc/stress_letters_s0.8_s2] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [smc] stress_letters_s0.8_s2 v1: 0.0s  E_truth=2.081
+    [rbf/smc/stress_letters_s0.3_s3] round 0: kappa=1.000  path_len=3.89  n_obs=64
+  [smc] stress_letters_s0.3_s3 v1: 0.0s  E_truth=0.049
+    [rbf/smc/stress_letters_s0.55_s3] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [smc] stress_letters_s0.55_s3 v1: 0.0s  E_truth=0.654
+    [rbf/smc/stress_letters_s0.8_s3] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [smc] stress_letters_s0.8_s3 v1: 0.0s  E_truth=1.920
+    [rbf/smc/stress_letters_s0.3_s4] round 0: kappa=1.000  path_len=3.88  n_obs=64
+  [smc] stress_letters_s0.3_s4 v1: 0.0s  E_truth=0.109
+    [rbf/smc/stress_letters_s0.55_s4] round 0: kappa=1.000  path_len=3.94  n_obs=64
+  [smc] stress_letters_s0.55_s4 v1: 0.0s  E_truth=0.370
+    [rbf/smc/stress_letters_s0.8_s4] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [smc] stress_letters_s0.8_s4 v1: 0.0s  E_truth=2.492
+    [rbf/smc/stress_letters_s0.3_s5] round 0: kappa=1.000  path_len=3.91  n_obs=64
+  [smc] stress_letters_s0.3_s5 v1: 0.0s  E_truth=0.262
+    [rbf/smc/stress_letters_s0.55_s5] round 0: kappa=1.000  path_len=3.95  n_obs=64
+  [smc] stress_letters_s0.55_s5 v1: 0.0s  E_truth=0.867
+    [rbf/smc/stress_letters_s0.8_s5] round 0: kappa=1.000  path_len=3.99  n_obs=64
+  [smc] stress_letters_s0.8_s5 v1: 0.0s  E_truth=4.145
+    [rbf/smc/stress_cracks_b0_s0] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [smc] stress_cracks_b0_s0 v1: 0.0s  E_truth=0.462
+    [rbf/smc/stress_cracks_b2_s0] round 0: kappa=1.000  path_len=3.96  n_obs=64
+  [smc] stress_cracks_b2_s0 v1: 0.0s  E_truth=0.736
+    [rbf/smc/stress_cracks_b5_s0] round 0: kappa=1.000  path_len=3.96  n_obs=64
+  [smc] stress_cracks_b5_s0 v1: 0.0s  E_truth=1.208
+    [rbf/smc/stress_cracks_b0_s1] round 0: kappa=1.000  path_len=3.91  n_obs=64
+  [smc] stress_cracks_b0_s1 v1: 0.0s  E_truth=0.847
+    [rbf/smc/stress_cracks_b2_s1] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [smc] stress_cracks_b2_s1 v1: 0.0s  E_truth=0.457
+    [rbf/smc/stress_cracks_b5_s1] round 0: kappa=1.000  path_len=3.93  n_obs=64
+  [smc] stress_cracks_b5_s1 v1: 0.0s  E_truth=1.393
+    [rbf/smc/stress_cracks_b0_s2] round 0: kappa=1.000  path_len=3.91  n_obs=64
+  [smc] stress_cracks_b0_s2 v1: 0.0s  E_truth=0.713
+    [rbf/smc/stress_cracks_b2_s2] round 0: kappa=1.000  path_len=3.96  n_obs=64
+  [smc] stress_cracks_b2_s2 v1: 0.0s  E_truth=1.443
+    [rbf/smc/stress_cracks_b5_s2] round 0: kappa=1.000  path_len=3.96  n_obs=64
+  [smc] stress_cracks_b5_s2 v1: 0.0s  E_truth=0.915
+    [rbf/smc/stress_cracks_b0_s3] round 0: kappa=1.000  path_len=3.93  n_obs=64
+  [smc] stress_cracks_b0_s3 v1: 0.0s  E_truth=0.281
+    [rbf/smc/stress_cracks_b2_s3] round 0: kappa=1.000  path_len=3.86  n_obs=64
+  [smc] stress_cracks_b2_s3 v1: 0.0s  E_truth=0.844
+    [rbf/smc/stress_cracks_b5_s3] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [smc] stress_cracks_b5_s3 v1: 0.0s  E_truth=2.149
+    [rbf/smc/stress_cracks_b0_s4] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [smc] stress_cracks_b0_s4 v1: 0.0s  E_truth=0.903
+    [rbf/smc/stress_cracks_b2_s4] round 0: kappa=1.000  path_len=3.97  n_obs=64
+  [smc] stress_cracks_b2_s4 v1: 0.0s  E_truth=0.832
+    [rbf/smc/stress_cracks_b5_s4] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [smc] stress_cracks_b5_s4 v1: 0.0s  E_truth=0.943
+    [rbf/smc/stress_cracks_b0_s5] round 0: kappa=1.000  path_len=3.97  n_obs=64
+  [smc] stress_cracks_b0_s5 v1: 0.0s  E_truth=0.446
+    [rbf/smc/stress_cracks_b2_s5] round 0: kappa=1.000  path_len=3.95  n_obs=64
+  [smc] stress_cracks_b2_s5 v1: 0.0s  E_truth=0.249
+    [rbf/smc/stress_cracks_b5_s5] round 0: kappa=1.000  path_len=3.97  n_obs=64
+  [smc] stress_cracks_b5_s5 v1: 0.0s  E_truth=0.616
+
+=== plan tsp_fill: 72 plans to compute ===
+    [rbf/tsp_fill/stress_letters_s0.3_s0] round 0: kappa=1.000  path_len=0.68  n_obs=64
+  [tsp_fill] stress_letters_s0.3_s0 v0: 0.0s  E_truth=0.612
+    [rbf/tsp_fill/stress_letters_s0.55_s0] round 0: kappa=1.000  path_len=1.75  n_obs=64
+  [tsp_fill] stress_letters_s0.55_s0 v0: 0.2s  E_truth=0.410
+    [rbf/tsp_fill/stress_letters_s0.8_s0] round 0: kappa=1.000  path_len=3.72  n_obs=64
+  [tsp_fill] stress_letters_s0.8_s0 v0: 0.2s  E_truth=1.100
+    [rbf/tsp_fill/stress_letters_s0.3_s1] round 0: kappa=1.000  path_len=0.78  n_obs=64
+  [tsp_fill] stress_letters_s0.3_s1 v0: 0.0s  E_truth=1.397
+    [rbf/tsp_fill/stress_letters_s0.55_s1] round 0: kappa=1.000  path_len=2.20  n_obs=64
+  [tsp_fill] stress_letters_s0.55_s1 v0: 0.2s  E_truth=1.409
+    [rbf/tsp_fill/stress_letters_s0.8_s1] round 0: kappa=1.000  path_len=3.75  n_obs=64
+  [tsp_fill] stress_letters_s0.8_s1 v0: 0.2s  E_truth=0.526
+    [rbf/tsp_fill/stress_letters_s0.3_s2] round 0: kappa=1.000  path_len=0.80  n_obs=64
+  [tsp_fill] stress_letters_s0.3_s2 v0: 0.0s  E_truth=0.444
+    [rbf/tsp_fill/stress_letters_s0.55_s2] round 0: kappa=1.000  path_len=2.17  n_obs=64
+  [tsp_fill] stress_letters_s0.55_s2 v0: 0.2s  E_truth=1.908
+    [rbf/tsp_fill/stress_letters_s0.8_s2] round 0: kappa=1.000  path_len=3.78  n_obs=64
+  [tsp_fill] stress_letters_s0.8_s2 v0: 0.2s  E_truth=1.360
+    [rbf/tsp_fill/stress_letters_s0.3_s3] round 0: kappa=1.000  path_len=0.64  n_obs=64
+  [tsp_fill] stress_letters_s0.3_s3 v0: 0.0s  E_truth=1.909
+    [rbf/tsp_fill/stress_letters_s0.55_s3] round 0: kappa=1.000  path_len=2.12  n_obs=64
+  [tsp_fill] stress_letters_s0.55_s3 v0: 0.2s  E_truth=0.409
+    [rbf/tsp_fill/stress_letters_s0.8_s3] round 0: kappa=1.000  path_len=3.79  n_obs=64
+  [tsp_fill] stress_letters_s0.8_s3 v0: 0.2s  E_truth=2.311
+    [rbf/tsp_fill/stress_letters_s0.3_s4] round 0: kappa=1.000  path_len=0.81  n_obs=64
+  [tsp_fill] stress_letters_s0.3_s4 v0: 0.0s  E_truth=0.505
+    [rbf/tsp_fill/stress_letters_s0.55_s4] round 0: kappa=1.000  path_len=2.12  n_obs=64
+  [tsp_fill] stress_letters_s0.55_s4 v0: 0.2s  E_truth=1.095
+    [rbf/tsp_fill/stress_letters_s0.8_s4] round 0: kappa=1.000  path_len=3.74  n_obs=64
+  [tsp_fill] stress_letters_s0.8_s4 v0: 0.2s  E_truth=0.663
+    [rbf/tsp_fill/stress_letters_s0.3_s5] round 0: kappa=1.000  path_len=0.80  n_obs=64
+  [tsp_fill] stress_letters_s0.3_s5 v0: 0.0s  E_truth=0.723
+    [rbf/tsp_fill/stress_letters_s0.55_s5] round 0: kappa=1.000  path_len=2.57  n_obs=64
+  [tsp_fill] stress_letters_s0.55_s5 v0: 0.2s  E_truth=1.751
+    [rbf/tsp_fill/stress_letters_s0.8_s5] round 0: kappa=1.000  path_len=3.83  n_obs=64
+  [tsp_fill] stress_letters_s0.8_s5 v0: 0.2s  E_truth=0.951
+    [rbf/tsp_fill/stress_cracks_b0_s0] round 0: kappa=1.000  path_len=1.06  n_obs=64
+  [tsp_fill] stress_cracks_b0_s0 v0: 0.0s  E_truth=2.752
+    [rbf/tsp_fill/stress_cracks_b2_s0] round 0: kappa=1.000  path_len=1.60  n_obs=64
+  [tsp_fill] stress_cracks_b2_s0 v0: 0.2s  E_truth=1.956
+    [rbf/tsp_fill/stress_cracks_b5_s0] round 0: kappa=1.000  path_len=2.31  n_obs=64
+  [tsp_fill] stress_cracks_b5_s0 v0: 0.2s  E_truth=1.220
+    [rbf/tsp_fill/stress_cracks_b0_s1] round 0: kappa=1.000  path_len=1.16  n_obs=64
+  [tsp_fill] stress_cracks_b0_s1 v0: 0.0s  E_truth=1.360
+    [rbf/tsp_fill/stress_cracks_b2_s1] round 0: kappa=1.000  path_len=1.43  n_obs=64
+  [tsp_fill] stress_cracks_b2_s1 v0: 0.2s  E_truth=0.818
+    [rbf/tsp_fill/stress_cracks_b5_s1] round 0: kappa=1.000  path_len=1.87  n_obs=64
+  [tsp_fill] stress_cracks_b5_s1 v0: 0.2s  E_truth=2.397
+    [rbf/tsp_fill/stress_cracks_b0_s2] round 0: kappa=1.000  path_len=1.36  n_obs=64
+  [tsp_fill] stress_cracks_b0_s2 v0: 0.1s  E_truth=1.014
+    [rbf/tsp_fill/stress_cracks_b2_s2] round 0: kappa=1.000  path_len=1.61  n_obs=64
+  [tsp_fill] stress_cracks_b2_s2 v0: 0.2s  E_truth=0.826
+    [rbf/tsp_fill/stress_cracks_b5_s2] round 0: kappa=1.000  path_len=2.00  n_obs=64
+  [tsp_fill] stress_cracks_b5_s2 v0: 0.2s  E_truth=1.565
+    [rbf/tsp_fill/stress_cracks_b0_s3] round 0: kappa=1.000  path_len=1.03  n_obs=64
+  [tsp_fill] stress_cracks_b0_s3 v0: 0.0s  E_truth=1.624
+    [rbf/tsp_fill/stress_cracks_b2_s3] round 0: kappa=1.000  path_len=1.30  n_obs=64
+  [tsp_fill] stress_cracks_b2_s3 v0: 0.1s  E_truth=1.269
+    [rbf/tsp_fill/stress_cracks_b5_s3] round 0: kappa=1.000  path_len=1.94  n_obs=64
+  [tsp_fill] stress_cracks_b5_s3 v0: 0.2s  E_truth=1.293
+    [rbf/tsp_fill/stress_cracks_b0_s4] round 0: kappa=1.000  path_len=1.25  n_obs=64
+  [tsp_fill] stress_cracks_b0_s4 v0: 0.0s  E_truth=1.557
+    [rbf/tsp_fill/stress_cracks_b2_s4] round 0: kappa=1.000  path_len=1.66  n_obs=64
+  [tsp_fill] stress_cracks_b2_s4 v0: 0.2s  E_truth=3.326
+    [rbf/tsp_fill/stress_cracks_b5_s4] round 0: kappa=1.000  path_len=1.87  n_obs=64
+  [tsp_fill] stress_cracks_b5_s4 v0: 0.2s  E_truth=1.957
+    [rbf/tsp_fill/stress_cracks_b0_s5] round 0: kappa=1.000  path_len=1.20  n_obs=64
+  [tsp_fill] stress_cracks_b0_s5 v0: 0.1s  E_truth=0.605
+    [rbf/tsp_fill/stress_cracks_b2_s5] round 0: kappa=1.000  path_len=1.58  n_obs=64
+  [tsp_fill] stress_cracks_b2_s5 v0: 0.2s  E_truth=1.641
+    [rbf/tsp_fill/stress_cracks_b5_s5] round 0: kappa=1.000  path_len=2.29  n_obs=64
+  [tsp_fill] stress_cracks_b5_s5 v0: 0.2s  E_truth=1.958
+    [rbf/tsp_fill/stress_letters_s0.3_s0] round 0: kappa=1.000  path_len=0.68  n_obs=64
+  [tsp_fill] stress_letters_s0.3_s0 v1: 0.0s  E_truth=0.612
+    [rbf/tsp_fill/stress_letters_s0.55_s0] round 0: kappa=1.000  path_len=1.75  n_obs=64
+  [tsp_fill] stress_letters_s0.55_s0 v1: 0.2s  E_truth=0.410
+    [rbf/tsp_fill/stress_letters_s0.8_s0] round 0: kappa=1.000  path_len=3.72  n_obs=64
+  [tsp_fill] stress_letters_s0.8_s0 v1: 0.2s  E_truth=1.100
+    [rbf/tsp_fill/stress_letters_s0.3_s1] round 0: kappa=1.000  path_len=0.78  n_obs=64
+  [tsp_fill] stress_letters_s0.3_s1 v1: 0.0s  E_truth=1.397
+    [rbf/tsp_fill/stress_letters_s0.55_s1] round 0: kappa=1.000  path_len=2.20  n_obs=64
+  [tsp_fill] stress_letters_s0.55_s1 v1: 0.2s  E_truth=1.409
+    [rbf/tsp_fill/stress_letters_s0.8_s1] round 0: kappa=1.000  path_len=3.75  n_obs=64
+  [tsp_fill] stress_letters_s0.8_s1 v1: 0.2s  E_truth=0.526
+    [rbf/tsp_fill/stress_letters_s0.3_s2] round 0: kappa=1.000  path_len=0.80  n_obs=64
+  [tsp_fill] stress_letters_s0.3_s2 v1: 0.0s  E_truth=0.444
+    [rbf/tsp_fill/stress_letters_s0.55_s2] round 0: kappa=1.000  path_len=2.17  n_obs=64
+  [tsp_fill] stress_letters_s0.55_s2 v1: 0.2s  E_truth=1.908
+    [rbf/tsp_fill/stress_letters_s0.8_s2] round 0: kappa=1.000  path_len=3.78  n_obs=64
+  [tsp_fill] stress_letters_s0.8_s2 v1: 0.2s  E_truth=1.360
+    [rbf/tsp_fill/stress_letters_s0.3_s3] round 0: kappa=1.000  path_len=0.64  n_obs=64
+  [tsp_fill] stress_letters_s0.3_s3 v1: 0.0s  E_truth=1.909
+    [rbf/tsp_fill/stress_letters_s0.55_s3] round 0: kappa=1.000  path_len=2.12  n_obs=64
+  [tsp_fill] stress_letters_s0.55_s3 v1: 0.2s  E_truth=0.409
+    [rbf/tsp_fill/stress_letters_s0.8_s3] round 0: kappa=1.000  path_len=3.79  n_obs=64
+  [tsp_fill] stress_letters_s0.8_s3 v1: 0.2s  E_truth=2.311
+    [rbf/tsp_fill/stress_letters_s0.3_s4] round 0: kappa=1.000  path_len=0.81  n_obs=64
+  [tsp_fill] stress_letters_s0.3_s4 v1: 0.0s  E_truth=0.505
+    [rbf/tsp_fill/stress_letters_s0.55_s4] round 0: kappa=1.000  path_len=2.12  n_obs=64
+  [tsp_fill] stress_letters_s0.55_s4 v1: 0.2s  E_truth=1.095
+    [rbf/tsp_fill/stress_letters_s0.8_s4] round 0: kappa=1.000  path_len=3.74  n_obs=64
+  [tsp_fill] stress_letters_s0.8_s4 v1: 0.2s  E_truth=0.663
+    [rbf/tsp_fill/stress_letters_s0.3_s5] round 0: kappa=1.000  path_len=0.80  n_obs=64
+  [tsp_fill] stress_letters_s0.3_s5 v1: 0.0s  E_truth=0.723
+    [rbf/tsp_fill/stress_letters_s0.55_s5] round 0: kappa=1.000  path_len=2.57  n_obs=64
+  [tsp_fill] stress_letters_s0.55_s5 v1: 0.2s  E_truth=1.751
+    [rbf/tsp_fill/stress_letters_s0.8_s5] round 0: kappa=1.000  path_len=3.83  n_obs=64
+  [tsp_fill] stress_letters_s0.8_s5 v1: 0.2s  E_truth=0.951
+    [rbf/tsp_fill/stress_cracks_b0_s0] round 0: kappa=1.000  path_len=1.06  n_obs=64
+  [tsp_fill] stress_cracks_b0_s0 v1: 0.0s  E_truth=2.752
+    [rbf/tsp_fill/stress_cracks_b2_s0] round 0: kappa=1.000  path_len=1.60  n_obs=64
+  [tsp_fill] stress_cracks_b2_s0 v1: 0.2s  E_truth=1.956
+    [rbf/tsp_fill/stress_cracks_b5_s0] round 0: kappa=1.000  path_len=2.31  n_obs=64
+  [tsp_fill] stress_cracks_b5_s0 v1: 0.2s  E_truth=1.220
+    [rbf/tsp_fill/stress_cracks_b0_s1] round 0: kappa=1.000  path_len=1.16  n_obs=64
+  [tsp_fill] stress_cracks_b0_s1 v1: 0.0s  E_truth=1.360
+    [rbf/tsp_fill/stress_cracks_b2_s1] round 0: kappa=1.000  path_len=1.43  n_obs=64
+  [tsp_fill] stress_cracks_b2_s1 v1: 0.2s  E_truth=0.818
+    [rbf/tsp_fill/stress_cracks_b5_s1] round 0: kappa=1.000  path_len=1.87  n_obs=64
+  [tsp_fill] stress_cracks_b5_s1 v1: 0.2s  E_truth=2.397
+    [rbf/tsp_fill/stress_cracks_b0_s2] round 0: kappa=1.000  path_len=1.36  n_obs=64
+  [tsp_fill] stress_cracks_b0_s2 v1: 0.1s  E_truth=1.014
+    [rbf/tsp_fill/stress_cracks_b2_s2] round 0: kappa=1.000  path_len=1.61  n_obs=64
+  [tsp_fill] stress_cracks_b2_s2 v1: 0.2s  E_truth=0.826
+    [rbf/tsp_fill/stress_cracks_b5_s2] round 0: kappa=1.000  path_len=2.00  n_obs=64
+  [tsp_fill] stress_cracks_b5_s2 v1: 0.2s  E_truth=1.565
+    [rbf/tsp_fill/stress_cracks_b0_s3] round 0: kappa=1.000  path_len=1.03  n_obs=64
+  [tsp_fill] stress_cracks_b0_s3 v1: 0.0s  E_truth=1.624
+    [rbf/tsp_fill/stress_cracks_b2_s3] round 0: kappa=1.000  path_len=1.30  n_obs=64
+  [tsp_fill] stress_cracks_b2_s3 v1: 0.1s  E_truth=1.269
+    [rbf/tsp_fill/stress_cracks_b5_s3] round 0: kappa=1.000  path_len=1.94  n_obs=64
+  [tsp_fill] stress_cracks_b5_s3 v1: 0.2s  E_truth=1.293
+    [rbf/tsp_fill/stress_cracks_b0_s4] round 0: kappa=1.000  path_len=1.25  n_obs=64
+  [tsp_fill] stress_cracks_b0_s4 v1: 0.0s  E_truth=1.557
+    [rbf/tsp_fill/stress_cracks_b2_s4] round 0: kappa=1.000  path_len=1.66  n_obs=64
+  [tsp_fill] stress_cracks_b2_s4 v1: 0.2s  E_truth=3.326
+    [rbf/tsp_fill/stress_cracks_b5_s4] round 0: kappa=1.000  path_len=1.87  n_obs=64
+  [tsp_fill] stress_cracks_b5_s4 v1: 0.2s  E_truth=1.957
+    [rbf/tsp_fill/stress_cracks_b0_s5] round 0: kappa=1.000  path_len=1.20  n_obs=64
+  [tsp_fill] stress_cracks_b0_s5 v1: 0.1s  E_truth=0.605
+    [rbf/tsp_fill/stress_cracks_b2_s5] round 0: kappa=1.000  path_len=1.58  n_obs=64
+  [tsp_fill] stress_cracks_b2_s5 v1: 0.2s  E_truth=1.641
+    [rbf/tsp_fill/stress_cracks_b5_s5] round 0: kappa=1.000  path_len=2.29  n_obs=64
+  [tsp_fill] stress_cracks_b5_s5 v1: 0.2s  E_truth=1.958
+
+=== plan cgreedy: 72 plans to compute ===
+    [rbf/cgreedy/stress_letters_s0.3_s0] round 0: kappa=1.000  path_len=1.24  n_obs=64
+  [cgreedy] stress_letters_s0.3_s0 v0: 0.1s  E_truth=0.209
+    [rbf/cgreedy/stress_letters_s0.55_s0] round 0: kappa=1.000  path_len=3.62  n_obs=64
+  [cgreedy] stress_letters_s0.55_s0 v0: 0.1s  E_truth=1.534
+    [rbf/cgreedy/stress_letters_s0.8_s0] round 0: kappa=1.000  path_len=3.86  n_obs=64
+  [cgreedy] stress_letters_s0.8_s0 v0: 0.1s  E_truth=8.650
+    [rbf/cgreedy/stress_letters_s0.3_s1] round 0: kappa=1.000  path_len=1.43  n_obs=64
+  [cgreedy] stress_letters_s0.3_s1 v0: 0.0s  E_truth=1.603
+    [rbf/cgreedy/stress_letters_s0.55_s1] round 0: kappa=1.000  path_len=3.85  n_obs=64
+  [cgreedy] stress_letters_s0.55_s1 v0: 0.1s  E_truth=0.840
+    [rbf/cgreedy/stress_letters_s0.8_s1] round 0: kappa=1.000  path_len=3.72  n_obs=64
+  [cgreedy] stress_letters_s0.8_s1 v0: 0.1s  E_truth=2.615
+    [rbf/cgreedy/stress_letters_s0.3_s2] round 0: kappa=1.000  path_len=1.15  n_obs=64
+  [cgreedy] stress_letters_s0.3_s2 v0: 0.0s  E_truth=0.720
+    [rbf/cgreedy/stress_letters_s0.55_s2] round 0: kappa=1.000  path_len=3.74  n_obs=64
+  [cgreedy] stress_letters_s0.55_s2 v0: 0.1s  E_truth=1.392
+    [rbf/cgreedy/stress_letters_s0.8_s2] round 0: kappa=1.000  path_len=3.81  n_obs=64
+  [cgreedy] stress_letters_s0.8_s2 v0: 0.1s  E_truth=10.604
+    [rbf/cgreedy/stress_letters_s0.3_s3] round 0: kappa=1.000  path_len=1.22  n_obs=64
+  [cgreedy] stress_letters_s0.3_s3 v0: 0.0s  E_truth=0.845
+    [rbf/cgreedy/stress_letters_s0.55_s3] round 0: kappa=1.000  path_len=3.79  n_obs=64
+  [cgreedy] stress_letters_s0.55_s3 v0: 0.1s  E_truth=1.122
+    [rbf/cgreedy/stress_letters_s0.8_s3] round 0: kappa=1.000  path_len=3.82  n_obs=64
+  [cgreedy] stress_letters_s0.8_s3 v0: 0.1s  E_truth=20.095
+    [rbf/cgreedy/stress_letters_s0.3_s4] round 0: kappa=1.000  path_len=1.57  n_obs=64
+  [cgreedy] stress_letters_s0.3_s4 v0: 0.1s  E_truth=0.648
+    [rbf/cgreedy/stress_letters_s0.55_s4] round 0: kappa=1.000  path_len=3.83  n_obs=64
+  [cgreedy] stress_letters_s0.55_s4 v0: 0.1s  E_truth=1.896
+    [rbf/cgreedy/stress_letters_s0.8_s4] round 0: kappa=1.000  path_len=3.86  n_obs=64
+  [cgreedy] stress_letters_s0.8_s4 v0: 0.1s  E_truth=3.913
+    [rbf/cgreedy/stress_letters_s0.3_s5] round 0: kappa=1.000  path_len=1.55  n_obs=64
+  [cgreedy] stress_letters_s0.3_s5 v0: 0.1s  E_truth=2.484
+    [rbf/cgreedy/stress_letters_s0.55_s5] round 0: kappa=1.000  path_len=3.77  n_obs=64
+  [cgreedy] stress_letters_s0.55_s5 v0: 0.1s  E_truth=1.252
+    [rbf/cgreedy/stress_letters_s0.8_s5] round 0: kappa=1.000  path_len=3.86  n_obs=64
+  [cgreedy] stress_letters_s0.8_s5 v0: 0.1s  E_truth=23.488
+    [rbf/cgreedy/stress_cracks_b0_s0] round 0: kappa=1.000  path_len=1.49  n_obs=64
+  [cgreedy] stress_cracks_b0_s0 v0: 0.0s  E_truth=1.435
+    [rbf/cgreedy/stress_cracks_b2_s0] round 0: kappa=1.000  path_len=3.00  n_obs=64
+  [cgreedy] stress_cracks_b2_s0 v0: 0.1s  E_truth=1.119
+    [rbf/cgreedy/stress_cracks_b5_s0] round 0: kappa=1.000  path_len=3.34  n_obs=64
+  [cgreedy] stress_cracks_b5_s0 v0: 0.1s  E_truth=1.216
+    [rbf/cgreedy/stress_cracks_b0_s1] round 0: kappa=1.000  path_len=1.98  n_obs=64
+  [cgreedy] stress_cracks_b0_s1 v0: 0.1s  E_truth=0.225
+    [rbf/cgreedy/stress_cracks_b2_s1] round 0: kappa=1.000  path_len=2.59  n_obs=64
+  [cgreedy] stress_cracks_b2_s1 v0: 0.1s  E_truth=3.242
+    [rbf/cgreedy/stress_cracks_b5_s1] round 0: kappa=1.000  path_len=3.82  n_obs=64
+  [cgreedy] stress_cracks_b5_s1 v0: 0.1s  E_truth=1.309
+    [rbf/cgreedy/stress_cracks_b0_s2] round 0: kappa=1.000  path_len=2.56  n_obs=64
+  [cgreedy] stress_cracks_b0_s2 v0: 0.1s  E_truth=0.495
+    [rbf/cgreedy/stress_cracks_b2_s2] round 0: kappa=1.000  path_len=3.03  n_obs=64
+  [cgreedy] stress_cracks_b2_s2 v0: 0.1s  E_truth=1.004
+    [rbf/cgreedy/stress_cracks_b5_s2] round 0: kappa=1.000  path_len=3.61  n_obs=64
+  [cgreedy] stress_cracks_b5_s2 v0: 0.1s  E_truth=0.617
+    [rbf/cgreedy/stress_cracks_b0_s3] round 0: kappa=1.000  path_len=2.09  n_obs=64
+  [cgreedy] stress_cracks_b0_s3 v0: 0.1s  E_truth=0.779
+    [rbf/cgreedy/stress_cracks_b2_s3] round 0: kappa=1.000  path_len=2.70  n_obs=64
+  [cgreedy] stress_cracks_b2_s3 v0: 0.1s  E_truth=2.235
+    [rbf/cgreedy/stress_cracks_b5_s3] round 0: kappa=1.000  path_len=3.43  n_obs=64
+  [cgreedy] stress_cracks_b5_s3 v0: 0.1s  E_truth=2.708
+    [rbf/cgreedy/stress_cracks_b0_s4] round 0: kappa=1.000  path_len=2.24  n_obs=64
+  [cgreedy] stress_cracks_b0_s4 v0: 0.1s  E_truth=1.221
+    [rbf/cgreedy/stress_cracks_b2_s4] round 0: kappa=1.000  path_len=2.75  n_obs=64
+  [cgreedy] stress_cracks_b2_s4 v0: 0.1s  E_truth=0.930
+    [rbf/cgreedy/stress_cracks_b5_s4] round 0: kappa=1.000  path_len=3.81  n_obs=64
+  [cgreedy] stress_cracks_b5_s4 v0: 0.1s  E_truth=1.775
+    [rbf/cgreedy/stress_cracks_b0_s5] round 0: kappa=1.000  path_len=2.53  n_obs=64
+  [cgreedy] stress_cracks_b0_s5 v0: 0.1s  E_truth=1.794
+    [rbf/cgreedy/stress_cracks_b2_s5] round 0: kappa=1.000  path_len=3.11  n_obs=64
+  [cgreedy] stress_cracks_b2_s5 v0: 0.1s  E_truth=0.644
+    [rbf/cgreedy/stress_cracks_b5_s5] round 0: kappa=1.000  path_len=3.80  n_obs=64
+  [cgreedy] stress_cracks_b5_s5 v0: 0.1s  E_truth=1.203
+    [rbf/cgreedy/stress_letters_s0.3_s0] round 0: kappa=1.000  path_len=1.36  n_obs=64
+  [cgreedy] stress_letters_s0.3_s0 v1: 0.0s  E_truth=1.368
+    [rbf/cgreedy/stress_letters_s0.55_s0] round 0: kappa=1.000  path_len=3.81  n_obs=64
+  [cgreedy] stress_letters_s0.55_s0 v1: 0.1s  E_truth=1.248
+    [rbf/cgreedy/stress_letters_s0.8_s0] round 0: kappa=1.000  path_len=3.87  n_obs=64
+  [cgreedy] stress_letters_s0.8_s0 v1: 0.1s  E_truth=7.565
+    [rbf/cgreedy/stress_letters_s0.3_s1] round 0: kappa=1.000  path_len=1.34  n_obs=64
+  [cgreedy] stress_letters_s0.3_s1 v1: 0.0s  E_truth=1.274
+    [rbf/cgreedy/stress_letters_s0.55_s1] round 0: kappa=1.000  path_len=3.84  n_obs=64
+  [cgreedy] stress_letters_s0.55_s1 v1: 0.1s  E_truth=0.799
+    [rbf/cgreedy/stress_letters_s0.8_s1] round 0: kappa=1.000  path_len=3.80  n_obs=64
+  [cgreedy] stress_letters_s0.8_s1 v1: 0.1s  E_truth=7.950
+    [rbf/cgreedy/stress_letters_s0.3_s2] round 0: kappa=1.000  path_len=1.19  n_obs=64
+  [cgreedy] stress_letters_s0.3_s2 v1: 0.0s  E_truth=0.838
+    [rbf/cgreedy/stress_letters_s0.55_s2] round 0: kappa=1.000  path_len=3.75  n_obs=64
+  [cgreedy] stress_letters_s0.55_s2 v1: 0.1s  E_truth=1.977
+    [rbf/cgreedy/stress_letters_s0.8_s2] round 0: kappa=1.000  path_len=3.84  n_obs=64
+  [cgreedy] stress_letters_s0.8_s2 v1: 0.1s  E_truth=6.049
+    [rbf/cgreedy/stress_letters_s0.3_s3] round 0: kappa=1.000  path_len=1.24  n_obs=64
+  [cgreedy] stress_letters_s0.3_s3 v1: 0.0s  E_truth=1.493
+    [rbf/cgreedy/stress_letters_s0.55_s3] round 0: kappa=1.000  path_len=3.77  n_obs=64
+  [cgreedy] stress_letters_s0.55_s3 v1: 0.1s  E_truth=0.861
+    [rbf/cgreedy/stress_letters_s0.8_s3] round 0: kappa=1.000  path_len=3.86  n_obs=64
+  [cgreedy] stress_letters_s0.8_s3 v1: 0.1s  E_truth=21.774
+    [rbf/cgreedy/stress_letters_s0.3_s4] round 0: kappa=1.000  path_len=1.44  n_obs=64
+  [cgreedy] stress_letters_s0.3_s4 v1: 0.0s  E_truth=0.522
+    [rbf/cgreedy/stress_letters_s0.55_s4] round 0: kappa=1.000  path_len=3.84  n_obs=64
+  [cgreedy] stress_letters_s0.55_s4 v1: 0.1s  E_truth=2.284
+    [rbf/cgreedy/stress_letters_s0.8_s4] round 0: kappa=1.000  path_len=3.83  n_obs=64
+  [cgreedy] stress_letters_s0.8_s4 v1: 0.1s  E_truth=3.987
+    [rbf/cgreedy/stress_letters_s0.3_s5] round 0: kappa=1.000  path_len=1.61  n_obs=64
+  [cgreedy] stress_letters_s0.3_s5 v1: 0.1s  E_truth=2.421
+    [rbf/cgreedy/stress_letters_s0.55_s5] round 0: kappa=1.000  path_len=3.81  n_obs=64
+  [cgreedy] stress_letters_s0.55_s5 v1: 0.1s  E_truth=0.732
+    [rbf/cgreedy/stress_letters_s0.8_s5] round 0: kappa=1.000  path_len=3.85  n_obs=64
+  [cgreedy] stress_letters_s0.8_s5 v1: 0.4s  E_truth=25.078
+    [rbf/cgreedy/stress_cracks_b0_s0] round 0: kappa=1.000  path_len=2.14  n_obs=64
+  [cgreedy] stress_cracks_b0_s0 v1: 0.1s  E_truth=2.941
+    [rbf/cgreedy/stress_cracks_b2_s0] round 0: kappa=1.000  path_len=3.14  n_obs=64
+  [cgreedy] stress_cracks_b2_s0 v1: 0.1s  E_truth=1.976
+    [rbf/cgreedy/stress_cracks_b5_s0] round 0: kappa=1.000  path_len=3.71  n_obs=64
+  [cgreedy] stress_cracks_b5_s0 v1: 0.1s  E_truth=0.697
+    [rbf/cgreedy/stress_cracks_b0_s1] round 0: kappa=1.000  path_len=2.43  n_obs=64
+  [cgreedy] stress_cracks_b0_s1 v1: 0.1s  E_truth=2.103
+    [rbf/cgreedy/stress_cracks_b2_s1] round 0: kappa=1.000  path_len=2.48  n_obs=64
+  [cgreedy] stress_cracks_b2_s1 v1: 0.1s  E_truth=1.874
+    [rbf/cgreedy/stress_cracks_b5_s1] round 0: kappa=1.000  path_len=3.24  n_obs=64
+  [cgreedy] stress_cracks_b5_s1 v1: 0.1s  E_truth=0.365
+    [rbf/cgreedy/stress_cracks_b0_s2] round 0: kappa=1.000  path_len=2.43  n_obs=64
+  [cgreedy] stress_cracks_b0_s2 v1: 0.1s  E_truth=0.440
+    [rbf/cgreedy/stress_cracks_b2_s2] round 0: kappa=1.000  path_len=2.88  n_obs=64
+  [cgreedy] stress_cracks_b2_s2 v1: 0.1s  E_truth=0.547
+    [rbf/cgreedy/stress_cracks_b5_s2] round 0: kappa=1.000  path_len=3.76  n_obs=64
+  [cgreedy] stress_cracks_b5_s2 v1: 0.1s  E_truth=1.705
+    [rbf/cgreedy/stress_cracks_b0_s3] round 0: kappa=1.000  path_len=2.13  n_obs=64
+  [cgreedy] stress_cracks_b0_s3 v1: 0.1s  E_truth=0.920
+    [rbf/cgreedy/stress_cracks_b2_s3] round 0: kappa=1.000  path_len=2.74  n_obs=64
+  [cgreedy] stress_cracks_b2_s3 v1: 0.1s  E_truth=2.477
+    [rbf/cgreedy/stress_cracks_b5_s3] round 0: kappa=1.000  path_len=3.43  n_obs=64
+  [cgreedy] stress_cracks_b5_s3 v1: 0.1s  E_truth=1.797
+    [rbf/cgreedy/stress_cracks_b0_s4] round 0: kappa=1.000  path_len=2.28  n_obs=64
+  [cgreedy] stress_cracks_b0_s4 v1: 0.1s  E_truth=0.867
+    [rbf/cgreedy/stress_cracks_b2_s4] round 0: kappa=1.000  path_len=2.83  n_obs=64
+  [cgreedy] stress_cracks_b2_s4 v1: 0.1s  E_truth=1.023
+    [rbf/cgreedy/stress_cracks_b5_s4] round 0: kappa=1.000  path_len=3.79  n_obs=64
+  [cgreedy] stress_cracks_b5_s4 v1: 0.1s  E_truth=1.443
+    [rbf/cgreedy/stress_cracks_b0_s5] round 0: kappa=1.000  path_len=2.49  n_obs=64
+  [cgreedy] stress_cracks_b0_s5 v1: 0.1s  E_truth=1.574
+    [rbf/cgreedy/stress_cracks_b2_s5] round 0: kappa=1.000  path_len=3.13  n_obs=64
+  [cgreedy] stress_cracks_b2_s5 v1: 0.1s  E_truth=1.444
+    [rbf/cgreedy/stress_cracks_b5_s5] round 0: kappa=1.000  path_len=3.82  n_obs=64
+  [cgreedy] stress_cracks_b5_s5 v1: 0.1s  E_truth=3.402
+
+=== plan linray: 72 plans to compute ===
+    [rbf/linray/stress_letters_s0.3_s0] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.3_s0 v0: 0.0s  E_truth=25.977
+    [rbf/linray/stress_letters_s0.55_s0] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.55_s0 v0: 0.0s  E_truth=17.294
+    [rbf/linray/stress_letters_s0.8_s0] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_letters_s0.8_s0 v0: 0.0s  E_truth=18.498
+    [rbf/linray/stress_letters_s0.3_s1] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.3_s1 v0: 0.0s  E_truth=27.099
+    [rbf/linray/stress_letters_s0.55_s1] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.55_s1 v0: 0.0s  E_truth=16.329
+    [rbf/linray/stress_letters_s0.8_s1] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.8_s1 v0: 0.0s  E_truth=21.935
+    [rbf/linray/stress_letters_s0.3_s2] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.3_s2 v0: 0.0s  E_truth=24.571
+    [rbf/linray/stress_letters_s0.55_s2] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.55_s2 v0: 0.0s  E_truth=18.952
+    [rbf/linray/stress_letters_s0.8_s2] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_letters_s0.8_s2 v0: 0.0s  E_truth=19.113
+    [rbf/linray/stress_letters_s0.3_s3] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.3_s3 v0: 0.0s  E_truth=23.987
+    [rbf/linray/stress_letters_s0.55_s3] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.55_s3 v0: 0.0s  E_truth=12.967
+    [rbf/linray/stress_letters_s0.8_s3] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.8_s3 v0: 0.0s  E_truth=17.324
+    [rbf/linray/stress_letters_s0.3_s4] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.3_s4 v0: 0.0s  E_truth=23.633
+    [rbf/linray/stress_letters_s0.55_s4] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.55_s4 v0: 0.0s  E_truth=19.500
+    [rbf/linray/stress_letters_s0.8_s4] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_letters_s0.8_s4 v0: 0.0s  E_truth=22.180
+    [rbf/linray/stress_letters_s0.3_s5] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.3_s5 v0: 0.0s  E_truth=21.213
+    [rbf/linray/stress_letters_s0.55_s5] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.55_s5 v0: 0.0s  E_truth=12.058
+    [rbf/linray/stress_letters_s0.8_s5] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.8_s5 v0: 0.0s  E_truth=18.574
+    [rbf/linray/stress_cracks_b0_s0] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_cracks_b0_s0 v0: 0.0s  E_truth=25.962
+    [rbf/linray/stress_cracks_b2_s0] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_cracks_b2_s0 v0: 0.0s  E_truth=21.134
+    [rbf/linray/stress_cracks_b5_s0] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_cracks_b5_s0 v0: 0.0s  E_truth=14.042
+    [rbf/linray/stress_cracks_b0_s1] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_cracks_b0_s1 v0: 0.0s  E_truth=15.617
+    [rbf/linray/stress_cracks_b2_s1] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_cracks_b2_s1 v0: 0.0s  E_truth=12.555
+    [rbf/linray/stress_cracks_b5_s1] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_cracks_b5_s1 v0: 0.0s  E_truth=12.638
+    [rbf/linray/stress_cracks_b0_s2] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_cracks_b0_s2 v0: 0.0s  E_truth=23.641
+    [rbf/linray/stress_cracks_b2_s2] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_cracks_b2_s2 v0: 0.0s  E_truth=25.726
+    [rbf/linray/stress_cracks_b5_s2] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_cracks_b5_s2 v0: 0.0s  E_truth=28.432
+    [rbf/linray/stress_cracks_b0_s3] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_cracks_b0_s3 v0: 0.0s  E_truth=35.798
+    [rbf/linray/stress_cracks_b2_s3] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_cracks_b2_s3 v0: 0.0s  E_truth=39.358
+    [rbf/linray/stress_cracks_b5_s3] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_cracks_b5_s3 v0: 0.0s  E_truth=40.682
+    [rbf/linray/stress_cracks_b0_s4] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_cracks_b0_s4 v0: 0.0s  E_truth=46.536
+    [rbf/linray/stress_cracks_b2_s4] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_cracks_b2_s4 v0: 0.0s  E_truth=42.638
+    [rbf/linray/stress_cracks_b5_s4] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_cracks_b5_s4 v0: 0.0s  E_truth=35.890
+    [rbf/linray/stress_cracks_b0_s5] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_cracks_b0_s5 v0: 0.0s  E_truth=31.879
+    [rbf/linray/stress_cracks_b2_s5] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_cracks_b2_s5 v0: 0.0s  E_truth=35.223
+    [rbf/linray/stress_cracks_b5_s5] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_cracks_b5_s5 v0: 0.0s  E_truth=25.349
+    [rbf/linray/stress_letters_s0.3_s0] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.3_s0 v1: 0.0s  E_truth=25.977
+    [rbf/linray/stress_letters_s0.55_s0] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.55_s0 v1: 0.0s  E_truth=17.294
+    [rbf/linray/stress_letters_s0.8_s0] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_letters_s0.8_s0 v1: 0.0s  E_truth=18.498
+    [rbf/linray/stress_letters_s0.3_s1] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.3_s1 v1: 0.0s  E_truth=27.099
+    [rbf/linray/stress_letters_s0.55_s1] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.55_s1 v1: 0.0s  E_truth=16.329
+    [rbf/linray/stress_letters_s0.8_s1] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.8_s1 v1: 0.0s  E_truth=21.935
+    [rbf/linray/stress_letters_s0.3_s2] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.3_s2 v1: 0.0s  E_truth=24.571
+    [rbf/linray/stress_letters_s0.55_s2] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.55_s2 v1: 0.0s  E_truth=18.952
+    [rbf/linray/stress_letters_s0.8_s2] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_letters_s0.8_s2 v1: 0.0s  E_truth=19.113
+    [rbf/linray/stress_letters_s0.3_s3] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.3_s3 v1: 0.0s  E_truth=23.987
+    [rbf/linray/stress_letters_s0.55_s3] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.55_s3 v1: 0.0s  E_truth=12.967
+    [rbf/linray/stress_letters_s0.8_s3] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.8_s3 v1: 0.0s  E_truth=17.324
+    [rbf/linray/stress_letters_s0.3_s4] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.3_s4 v1: 0.0s  E_truth=23.633
+    [rbf/linray/stress_letters_s0.55_s4] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.55_s4 v1: 0.0s  E_truth=19.500
+    [rbf/linray/stress_letters_s0.8_s4] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_letters_s0.8_s4 v1: 0.0s  E_truth=22.180
+    [rbf/linray/stress_letters_s0.3_s5] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.3_s5 v1: 0.0s  E_truth=21.213
+    [rbf/linray/stress_letters_s0.55_s5] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.55_s5 v1: 0.0s  E_truth=12.058
+    [rbf/linray/stress_letters_s0.8_s5] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_letters_s0.8_s5 v1: 0.0s  E_truth=18.574
+    [rbf/linray/stress_cracks_b0_s0] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_cracks_b0_s0 v1: 0.0s  E_truth=25.962
+    [rbf/linray/stress_cracks_b2_s0] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_cracks_b2_s0 v1: 0.0s  E_truth=21.134
+    [rbf/linray/stress_cracks_b5_s0] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_cracks_b5_s0 v1: 0.0s  E_truth=14.042
+    [rbf/linray/stress_cracks_b0_s1] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_cracks_b0_s1 v1: 0.0s  E_truth=15.617
+    [rbf/linray/stress_cracks_b2_s1] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_cracks_b2_s1 v1: 0.0s  E_truth=12.555
+    [rbf/linray/stress_cracks_b5_s1] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_cracks_b5_s1 v1: 0.0s  E_truth=12.638
+    [rbf/linray/stress_cracks_b0_s2] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_cracks_b0_s2 v1: 0.0s  E_truth=23.641
+    [rbf/linray/stress_cracks_b2_s2] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_cracks_b2_s2 v1: 0.0s  E_truth=25.726
+    [rbf/linray/stress_cracks_b5_s2] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_cracks_b5_s2 v1: 0.0s  E_truth=28.432
+    [rbf/linray/stress_cracks_b0_s3] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_cracks_b0_s3 v1: 0.0s  E_truth=35.798
+    [rbf/linray/stress_cracks_b2_s3] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_cracks_b2_s3 v1: 0.0s  E_truth=39.358
+    [rbf/linray/stress_cracks_b5_s3] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_cracks_b5_s3 v1: 0.0s  E_truth=40.682
+    [rbf/linray/stress_cracks_b0_s4] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_cracks_b0_s4 v1: 0.0s  E_truth=46.536
+    [rbf/linray/stress_cracks_b2_s4] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_cracks_b2_s4 v1: 0.0s  E_truth=42.638
+    [rbf/linray/stress_cracks_b5_s4] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_cracks_b5_s4 v1: 0.0s  E_truth=35.890
+    [rbf/linray/stress_cracks_b0_s5] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_cracks_b0_s5 v1: 0.0s  E_truth=31.879
+    [rbf/linray/stress_cracks_b2_s5] round 0: kappa=1.000  path_len=3.90  n_obs=64
+  [linray] stress_cracks_b2_s5 v1: 0.0s  E_truth=35.223
+    [rbf/linray/stress_cracks_b5_s5] round 0: kappa=1.000  path_len=3.92  n_obs=64
+  [linray] stress_cracks_b5_s5 v1: 0.0s  E_truth=25.349
+[job] Mon Dec  7 15:05:51 CET 2026 finished

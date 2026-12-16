@@ -1,0 +1,55 @@
+  Targets loaded from cache: targets_25shapes_r128_K10_8234b13d5d56.npz (25 shapes)
+  Targets loaded from cache: targets_750shapes_r128_K10_e14ad5488b62.npz (750 shapes)
+  reference runs: 64 targets x 500 iterations
+    tau mean 242.5 / median 334, median plateau 0.102
+  inits saved to /home/stud_schonfeld/Master_thesis/thesis_architecture/results/svgd_variants/inits.pt
+  [tsvec] ref: 3s  rate 0.049 ms/swarm-it  median plateau 0.102
+  [tsvec] grad: 2048 swarms in 53s
+  [tsvec] noise: 1536 swarms in 40s
+  [tsvec] families: 384 swarms in 10s
+  [tsvec] path: 288 swarms in 8s
+  [tsvec] chaos: 256 swarms in 7s
+  [tsvec] done in 2.0 min
+  [tsvec_b10] ref: 3s  rate 0.050 ms/swarm-it  median plateau 0.100
+  [tsvec_b10] grad: 2048 swarms in 53s
+  [tsvec_b10] noise: 1536 swarms in 40s
+  [tsvec_b10] families: 384 swarms in 10s
+  [tsvec_b10] path: 288 swarms in 8s
+  [tsvec_b10] chaos: 256 swarms in 7s
+  [tsvec_b10] done in 2.0 min
+  [tsvec_b100] ref: 3s  rate 0.050 ms/swarm-it  median plateau 0.080
+  [tsvec_b100] grad: 2048 swarms in 53s
+  [tsvec_b100] noise: 1536 swarms in 40s
+  [tsvec_b100] families: 384 swarms in 10s
+  [tsvec_b100] path: 288 swarms in 8s
+  [tsvec_b100] chaos: 256 swarms in 7s
+  [tsvec_b100] done in 2.0 min
+  [tsvec_med] ref: 3s  rate 0.051 ms/swarm-it  median plateau 0.090
+  [tsvec_med] grad: 2048 swarms in 53s
+  [tsvec_med] noise: 1536 swarms in 40s
+  [tsvec_med] families: 384 swarms in 10s
+  [tsvec_med] path: 288 swarms in 8s
+  [tsvec_med] chaos: 256 swarms in 7s
+  [tsvec_med] done in 2.0 min
+  [gn] ref: 3s  rate 0.045 ms/swarm-it  median plateau 0.030
+  [gn] grad: 2048 swarms in 49s
+  [gn] noise: 1536 swarms in 37s
+  [gn] families: 384 swarms in 9s
+  [gn] path: 288 swarms in 7s
+  [gn] chaos: 256 swarms in 6s
+  [gn] done in 1.9 min
+  [sves] ref: 2s  rate 0.029 ms/swarm-it  median plateau 0.036
+  [sves] grad: 2048 swarms in 39s
+  [sves] noise: 1536 swarms in 29s
+  [sves] families: 384 swarms in 7s
+  [sves] path: 288 swarms in 5s
+  [sves] chaos: 256 swarms in 5s
+  [sves] done in 1.5 min
+  [adam] ref: 2s  rate 0.028 ms/swarm-it  median plateau 0.038
+  [adam] grad: 2048 swarms in 39s
+  [adam] noise: 1536 swarms in 29s
+  [adam] families: 384 swarms in 7s
+  [adam] path: 288 swarms in 5s
+  [adam] chaos: 256 swarms in 5s
+  [adam] done in 1.4 min
+  all done in 13.3 min -> /home/stud_schonfeld/Master_thesis/thesis_architecture/results/svgd_variants

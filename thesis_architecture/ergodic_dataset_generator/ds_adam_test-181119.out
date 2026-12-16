@@ -1,0 +1,316 @@
+Node: gn11  GPU: NVIDIA RTX A6000  start: Sat Oct 24 12:25:25 CEST 2026
+  48 densities (24 base + #unk0), grids in 16.5s
+  nxi= 12    20.4s  erg_k10 median 1.14e-03  bending median      242  kappa_p95 median   17.9  iters mean 4674  converged 100%
+  nxi= 16    22.5s  erg_k10 median 6.68e-04  bending median      729  kappa_p95 median   21.5  iters mean 5158  converged 100%
+  nxi= 20    23.4s  erg_k10 median 4.19e-04  bending median     1274  kappa_p95 median   28.7  iters mean 4934  converged 100%
+  nxi= 25    20.3s  erg_k10 median 3.48e-04  bending median     1852  kappa_p95 median   33.4  iters mean 4494  converged 100%
+  nxi= 32    23.6s  erg_k10 median 2.61e-04  bending median     1192  kappa_p95 median   33.5  iters mean 4596  converged 98%
+  nxi= 40    19.9s  erg_k10 median 3.08e-04  bending median      798  kappa_p95 median   28.3  iters mean 3795  converged 100%
+  nxi= 50    19.2s  erg_k10 median 2.83e-04  bending median      699  kappa_p95 median   24.9  iters mean 3727  converged 100%
+  wrote results_adam_svgd_test/nxi_f64/nxi_study.json, nxi_study_summary.csv, *.png
+[study f64] 246 s
+  48 densities (24 base + #unk0), grids in 16.1s
+  nxi= 20    24.5s  erg_k10 median 4.19e-04  bending median     1274  kappa_p95 median   28.7  iters mean 4934  converged 100%
+  nxi= 25    20.5s  erg_k10 median 3.48e-04  bending median     1852  kappa_p95 median   33.4  iters mean 4494  converged 100%
+  nxi= 32    24.0s  erg_k10 median 2.61e-04  bending median     1192  kappa_p95 median   33.5  iters mean 4596  converged 98%
+  wrote results_adam_svgd_test/nxi_f32/nxi_study.json, nxi_study_summary.csv, *.png
+[study f32] 145 s
+  source   : ergodic_dataset_improved_final.db  (2344 densities, variants base,unk0, 3 starts each = 7032 trajectories)
+  output   : ergodic_dataset_adam_svgd_timing_float64.db  (already done: 0)
+  solver   : Adam-SVGD, nxi=25, hard start pin, max_iters=200, plateau tol=-100.0% over 1000 it, float64 on cuda
+  2344 density grids + phi_k in 519.1s for 7032 trajectories
+  [50/7032] rand_ana_poly_complex_38@s1  it=  200 E=0.0310->0.0026  converged 0/50  mean it 200  0.3 min
+  [100/7032] flat_ped_115                 it=  200 E=0.0430->0.0083  converged 0/100  mean it 200  0.3 min
+  [150/7032] flat_broad_13@s2             it=  200 E=0.0678->0.0206  converged 0/150  mean it 200  0.3 min
+  [200/7032] flat_broad_30@s1             it=  200 E=0.0249->0.0035  converged 0/200  mean it 200  0.3 min
+  [250/7032] flat_broad_47                it=  200 E=0.0254->0.0041  converged 0/250  mean it 200  0.3 min
+  [300/7032] flat_broad_63@s2             it=  200 E=0.0424->0.0126  converged 0/300  mean it 200  0.3 min
+  [350/7032] flat_ring_0@s1               it=  200 E=0.0535->0.0084  converged 0/350  mean it 200  0.3 min
+  [400/7032] flat_ring_17                 it=  200 E=0.0587->0.0096  converged 0/400  mean it 200  0.3 min
+  [450/7032] flat_ring_33@s2              it=  200 E=0.0261->0.0018  converged 0/450  mean it 200  0.3 min
+  [500/7032] flat_ring_50@s1              it=  200 E=0.0262->0.0020  converged 0/500  mean it 200  0.3 min
+  [550/7032] flat_val_broad_1             it=  200 E=0.0519->0.0165  converged 0/550  mean it 200  0.3 min
+  [600/7032] rand_gmm_complex_30@s2       it=  200 E=0.0334->0.0041  converged 0/600  mean it 200  0.3 min
+  [650/7032] rand_gmm_complex_74@s1       it=  200 E=0.1189->0.0053  converged 0/650  mean it 200  0.3 min
+  [700/7032] rand_ana_poly_complex_21     it=  200 E=0.0518->0.0042  converged 0/700  mean it 200  0.3 min
+  [750/7032] Q@s2                         it=  200 E=0.0505->0.0060  converged 0/750  mean it 200  0.3 min
+  [800/7032] greek_lower_10@s1            it=  200 E=0.0559->0.0040  converged 0/800  mean it 200  0.3 min
+  [850/7032] L                            it=  200 E=0.0907->0.0106  converged 0/850  mean it 200  0.3 min
+  [900/7032] rand_ana_poly_76@s2          it=  200 E=0.0569->0.0020  converged 0/900  mean it 200  0.3 min
+  [950/7032] organic_39@s1                it=  200 E=0.0556->0.0024  converged 0/950  mean it 200  0.3 min
+  [1000/7032] cjk_61                       it=  200 E=0.0996->0.0245  converged 0/1000  mean it 200  0.3 min
+  [1050/7032] rand_gmm_95@s2               it=  200 E=0.0837->0.0119  converged 0/1050  mean it 200  0.3 min
+  [1100/7032] v_lc@s1                      it=  200 E=0.0366->0.0042  converged 0/1100  mean it 200  0.3 min
+  [1150/7032] rand_gmm_97                  it=  200 E=0.0443->0.0068  converged 0/1150  mean it 200  0.3 min
+  [1200/7032] rand_ana_poly_complex_28@s2  it=  200 E=0.0489->0.0021  converged 0/1200  mean it 200  0.3 min
+  [1250/7032] rand_gmm_4@s1                it=  200 E=0.1919->0.0284  converged 0/1250  mean it 200  0.3 min
+  [1300/7032] z_lc                         it=  200 E=0.0205->0.0007  converged 0/1300  mean it 200  0.3 min
+  [1350/7032] rand_gmm_complex_2@s2        it=  200 E=0.0276->0.0043  converged 0/1350  mean it 200  0.3 min
+  [1400/7032] rand_ana_poly_45@s1          it=  200 E=0.0463->0.0035  converged 0/1400  mean it 200  0.3 min
+  [1450/7032] rand_gmm_45                  it=  200 E=0.0471->0.0050  converged 0/1450  mean it 200  0.3 min
+  [1500/7032] rand_ana_poly_82@s2          it=  200 E=0.0204->0.0004  converged 0/1500  mean it 200  0.3 min
+  [1550/7032] T@s1                         it=  200 E=0.2642->0.0477  converged 0/1550  mean it 200  0.3 min
+  [1600/7032] rand_ana_poly_17             it=  200 E=0.0373->0.0033  converged 0/1600  mean it 200  0.3 min
+  [1650/7032] rand_ana_poly_complex_13@s2  it=  200 E=0.0904->0.0172  converged 0/1650  mean it 200  0.3 min
+  [1700/7032] rand_gmm_83@s1               it=  200 E=0.0304->0.0044  converged 0/1700  mean it 200  0.3 min
+  [1750/7032] rand_gmm_complex_26          it=  200 E=0.0902->0.0177  converged 0/1750  mean it 200  0.3 min
+  [1800/7032] organic_6@s2                 it=  200 E=0.0454->0.0051  converged 0/1800  mean it 200  0.3 min
+  [1850/7032] r_lc@s1                      it=  200 E=0.0592->0.0073  converged 0/1850  mean it 200  0.3 min
+  [1900/7032] f_lc                         it=  200 E=0.1382->0.0152  converged 0/1900  mean it 200  0.3 min
+  [1950/7032] rand_ana_poly_85@s2          it=  200 E=0.0740->0.0016  converged 0/1950  mean it 200  0.3 min
+  [2000/7032] rand_ana_poly_25@s1          it=  200 E=0.0381->0.0025  converged 0/2000  mean it 200  0.3 min
+  [2050/7032] rand_gmm_41                  it=  200 E=0.0398->0.0037  converged 0/2050  mean it 200  0.3 min
+  [2100/7032] rand_gmm_complex_44@s2       it=  200 E=0.0269->0.0052  converged 0/2100  mean it 200  0.3 min
+  [2150/7032] rand_gmm_143@s1              it=  200 E=0.0310->0.0032  converged 0/2150  mean it 200  0.3 min
+  [2200/7032] rand_ana_poly_183            it=  200 E=0.1620->0.0069  converged 0/2200  mean it 200  0.3 min
+  [2250/7032] greek_upper_1@s2             it=  200 E=0.0522->0.0114  converged 0/2250  mean it 200  0.3 min
+  [2300/7032] rand_ana_poly_71@s1          it=  200 E=0.0477->0.0017  converged 0/2300  mean it 200  0.3 min
+  [2350/7032] rand_ana_poly_171            it=  200 E=0.0406->0.0018  converged 0/2350  mean it 200  0.3 min
+  [2400/7032] rand_gmm_complex_32@s2       it=  200 E=0.0289->0.0030  converged 0/2400  mean it 200  0.3 min
+  [2450/7032] rand_gmm_21@s1               it=  200 E=0.0542->0.0088  converged 0/2450  mean it 200  0.3 min
+  [2500/7032] cjk_43                       it=  200 E=0.0220->0.0038  converged 0/2500  mean it 200  0.3 min
+  [2550/7032] organic_32@s2                it=  200 E=0.0587->0.0143  converged 0/2550  mean it 200  0.3 min
+  [2600/7032] rand_ana_poly_101@s1         it=  200 E=0.1824->0.0167  converged 0/2600  mean it 200  0.3 min
+  [2650/7032] cjk_31                       it=  200 E=0.1031->0.0167  converged 0/2650  mean it 200  0.3 min
+  [2700/7032] greek_lower_13@s2            it=  200 E=0.1070->0.0095  converged 0/2700  mean it 200  0.3 min
+  [2750/7032] flat_ped_1@s1                it=  200 E=0.0454->0.0067  converged 0/2750  mean it 200  0.3 min
+  [2800/7032] flat_ped_18                  it=  200 E=0.0516->0.0133  converged 0/2800  mean it 200  0.3 min
+  [2850/7032] flat_ped_34@s2               it=  200 E=0.0374->0.0064  converged 0/2850  mean it 200  0.3 min
+  [2900/7032] flat_ped_51@s1               it=  200 E=0.0690->0.0206  converged 0/2900  mean it 200  0.3 min
+  [2950/7032] flat_ped_68                  it=  200 E=0.0325->0.0041  converged 0/2950  mean it 200  0.3 min
+  [3000/7032] flat_ped_84@s2               it=  200 E=0.0534->0.0091  converged 0/3000  mean it 200  0.3 min
+  [3050/7032] flat_ped_101@s1              it=  200 E=0.0704->0.0135  converged 0/3050  mean it 200  0.3 min
+  [3100/7032] flat_ped_124                 it=  200 E=0.0437->0.0063  converged 0/3100  mean it 200  0.3 min
+  [3150/7032] flat_ped_140@s2              it=  200 E=0.0558->0.0087  converged 0/3150  mean it 200  0.3 min
+  [3200/7032] flat_ped_157@s1              it=  200 E=0.1183->0.0201  converged 0/3200  mean it 200  0.3 min
+  [3250/7032] flat_ped_174                 it=  200 E=0.0240->0.0055  converged 0/3250  mean it 200  0.3 min
+  [3300/7032] flat_blur_10@s2              it=  200 E=0.0363->0.0157  converged 0/3300  mean it 200  0.3 min
+  [3350/7032] flat_blur_27@s1              it=  200 E=0.0985->0.0217  converged 0/3350  mean it 200  0.3 min
+  [3400/7032] flat_blur_44                 it=  200 E=0.0384->0.0077  converged 0/3400  mean it 200  0.3 min
+  [3450/7032] flat_blur_60@s2              it=  200 E=0.0300->0.0074  converged 0/3450  mean it 200  0.3 min
+  [3500/7032] flat_blur_77@s1              it=  200 E=0.0935->0.0196  converged 0/3500  mean it 200  0.3 min
+  [3550/7032] rand_gmm_111#unk0            it=  200 E=0.0405->0.0052  converged 0/3550  mean it 200  0.3 min
+  [3600/7032] V#unk0@s2                    it=  200 E=0.0833->0.0170  converged 0/3600  mean it 200  0.3 min
+  [3650/7032] flat_broad_8#unk0@s1         it=  200 E=0.0359->0.0068  converged 0/3650  mean it 200  0.3 min
+  [3700/7032] flat_broad_25#unk0           it=  200 E=0.0471->0.0136  converged 0/3700  mean it 200  0.3 min
+  [3750/7032] flat_broad_41#unk0@s2        it=  200 E=0.0828->0.0195  converged 0/3750  mean it 200  0.3 min
+  [3800/7032] flat_broad_58#unk0@s1        it=  200 E=0.0559->0.0148  converged 0/3800  mean it 200  0.3 min
+  [3850/7032] flat_broad_75#unk0           it=  200 E=0.1194->0.0141  converged 0/3850  mean it 200  0.3 min
+  [3900/7032] flat_ring_11#unk0@s2         it=  200 E=0.0251->0.0046  converged 0/3900  mean it 200  0.3 min
+  [3950/7032] flat_ring_28#unk0@s1         it=  200 E=0.0483->0.0058  converged 0/3950  mean it 200  0.3 min
+  [4000/7032] flat_ring_45#unk0            it=  200 E=0.0596->0.0085  converged 0/4000  mean it 200  0.3 min
+  [4050/7032] flat_val_ped_1#unk0@s2       it=  200 E=0.1014->0.0125  converged 0/4050  mean it 200  0.3 min
+  [4100/7032] rand_ana_poly_20#unk0@s1     it=  200 E=0.0543->0.0058  converged 0/4100  mean it 200  0.5 min
+  [4150/7032] rand_ana_poly_26#unk0        it=  200 E=0.0329->0.0036  converged 0/4150  mean it 200  0.5 min
+  [4200/7032] rand_ana_poly_90#unk0@s2     it=  200 E=0.0508->0.0053  converged 0/4200  mean it 200  0.5 min
+  [4250/7032] rand_gmm_13#unk0@s1          it=  200 E=0.0338->0.0032  converged 0/4250  mean it 200  0.5 min
+  [4300/7032] rand_ana_poly_28#unk0        it=  200 E=0.0479->0.0029  converged 0/4300  mean it 200  0.5 min
+  [4350/7032] j_lc#unk0@s2                 it=  200 E=0.1396->0.0170  converged 0/4350  mean it 200  0.5 min
+  [4400/7032] rand_gmm_complex_67#unk0@s1  it=  200 E=0.0780->0.0195  converged 0/4400  mean it 200  0.5 min
+  [4450/7032] cjk_3#unk0                   it=  200 E=0.0326->0.0071  converged 0/4450  mean it 200  0.5 min
+  [4500/7032] rand_gmm_121#unk0@s2         it=  200 E=0.0496->0.0029  converged 0/4500  mean it 200  0.5 min
+  [4550/7032] rand_gmm_158#unk0@s1         it=  200 E=0.0380->0.0072  converged 0/4550  mean it 200  0.5 min
+  [4600/7032] rand_ana_poly_34#unk0        it=  200 E=0.0551->0.0118  converged 0/4600  mean it 200  0.5 min
+  [4650/7032] rand_ana_poly_complex_11#unk0@s2 it=  200 E=0.0385->0.0060  converged 0/4650  mean it 200  0.5 min
+  [4700/7032] greek_upper_19#unk0@s1       it=  200 E=0.0575->0.0044  converged 0/4700  mean it 200  0.5 min
+  [4750/7032] korean_14#unk0               it=  200 E=0.0365->0.0107  converged 0/4750  mean it 200  0.5 min
+  [4800/7032] rand_ana_poly_complex_72#unk0@s2 it=  200 E=0.1436->0.0107  converged 0/4800  mean it 200  0.5 min
+  [4850/7032] rand_ana_poly_complex_26#unk0@s1 it=  200 E=0.0527->0.0079  converged 0/4850  mean it 200  0.5 min
+  [4900/7032] rand_gmm_complex_41#unk0     it=  200 E=0.0614->0.0052  converged 0/4900  mean it 200  0.5 min
+  [4950/7032] korean_11#unk0@s2            it=  200 E=0.0615->0.0230  converged 0/4950  mean it 200  0.5 min
+  [5000/7032] rand_gmm_15#unk0@s1          it=  200 E=0.0525->0.0258  converged 0/5000  mean it 200  0.5 min
+  [5050/7032] organic_8#unk0               it=  200 E=0.0876->0.0123  converged 0/5050  mean it 200  0.5 min
+  [5100/7032] rand_gmm_131#unk0@s2         it=  200 E=0.0722->0.0094  converged 0/5100  mean it 200  0.5 min
+  [5150/7032] rand_ana_poly_complex_37#unk0@s1 it=  200 E=0.0448->0.0074  converged 0/5150  mean it 200  0.5 min
+  [5200/7032] rand_ana_poly_complex_73#unk0 it=  200 E=0.0436->0.0114  converged 0/5200  mean it 200  0.5 min
+  [5250/7032] rand_ana_poly_33#unk0@s2     it=  200 E=0.0364->0.0073  converged 0/5250  mean it 200  0.5 min
+  [5300/7032] rand_ana_poly_55#unk0@s1     it=  200 E=0.0680->0.0039  converged 0/5300  mean it 200  0.5 min
+  [5350/7032] k_lc#unk0                    it=  200 E=0.0257->0.0026  converged 0/5350  mean it 200  0.5 min
+  [5400/7032] cjk_28#unk0@s2               it=  200 E=0.0577->0.0116  converged 0/5400  mean it 200  0.6 min
+  [5450/7032] rand_ana_poly_61#unk0@s1     it=  200 E=0.0240->0.0025  converged 0/5450  mean it 200  0.6 min
+  [5500/7032] rand_gmm_12#unk0             it=  200 E=0.0773->0.0078  converged 0/5500  mean it 200  0.6 min
+  [5550/7032] rand_gmm_complex_37#unk0@s2  it=  200 E=0.1068->0.0110  converged 0/5550  mean it 200  0.6 min
+  [5600/7032] rand_gmm_complex_36#unk0@s1  it=  200 E=0.0354->0.0064  converged 0/5600  mean it 200  0.6 min
+  [5650/7032] rand_ana_poly_complex_5#unk0 it=  200 E=0.0364->0.0073  converged 0/5650  mean it 200  0.6 min
+  [5700/7032] rand_gmm_58#unk0@s2          it=  200 E=0.0417->0.0097  converged 0/5700  mean it 200  0.6 min
+  [5750/7032] rand_ana_poly_97#unk0@s1     it=  200 E=0.0622->0.0240  converged 0/5750  mean it 200  0.6 min
+  [5800/7032] rand_ana_poly_174#unk0       it=  200 E=0.0509->0.0067  converged 0/5800  mean it 200  0.6 min
+  [5850/7032] rand_ana_poly_complex_70#unk0@s2 it=  200 E=0.1216->0.0087  converged 0/5850  mean it 200  0.6 min
+  [5900/7032] rand_ana_poly_57#unk0@s1     it=  200 E=0.0931->0.0136  converged 0/5900  mean it 200  0.6 min
+  [5950/7032] rand_gmm_complex_28#unk0     it=  200 E=0.1799->0.0318  converged 0/5950  mean it 200  0.6 min
+  [6000/7032] rand_gmm_81#unk0@s2          it=  200 E=0.0544->0.0081  converged 0/6000  mean it 200  0.6 min
+  [6050/7032] rand_ana_poly_complex_19#unk0@s1 it=  200 E=0.0274->0.0050  converged 0/6050  mean it 200  0.6 min
+  [6100/7032] rand_gmm_105#unk0            it=  200 E=0.0707->0.0154  converged 0/6100  mean it 200  0.6 min
+  [6150/7032] rand_gmm_149#unk0@s2         it=  200 E=0.0687->0.0085  converged 0/6150  mean it 200  0.6 min
+  [6200/7032] d_lc#unk0@s1                 it=  200 E=0.1261->0.0193  converged 0/6200  mean it 200  0.6 min
+  [6250/7032] rand_gmm_86#unk0             it=  200 E=0.0390->0.0043  converged 0/6250  mean it 200  0.6 min
+  [6300/7032] flat_ped_12#unk0@s2          it=  200 E=0.0564->0.0182  converged 0/6300  mean it 200  0.6 min
+  [6350/7032] flat_ped_29#unk0@s1          it=  200 E=0.0641->0.0218  converged 0/6350  mean it 200  0.6 min
+  [6400/7032] flat_ped_46#unk0             it=  200 E=0.1202->0.0241  converged 0/6400  mean it 200  0.6 min
+  [6450/7032] flat_ped_62#unk0@s2          it=  200 E=0.1293->0.0170  converged 0/6450  mean it 200  0.6 min
+  [6500/7032] flat_ped_79#unk0@s1          it=  200 E=0.0291->0.0024  converged 0/6500  mean it 200  0.6 min
+  [6550/7032] flat_ped_96#unk0             it=  200 E=0.1048->0.0192  converged 0/6550  mean it 200  0.6 min
+  [6600/7032] flat_ped_112#unk0@s2         it=  200 E=0.0832->0.0085  converged 0/6600  mean it 200  0.6 min
+  [6650/7032] flat_ped_135#unk0@s1         it=  200 E=0.0420->0.0067  converged 0/6650  mean it 200  0.6 min
+  [6700/7032] flat_ped_152#unk0            it=  200 E=0.0259->0.0027  converged 0/6700  mean it 200  0.6 min
+  [6750/7032] flat_ped_168#unk0@s2         it=  200 E=0.0312->0.0058  converged 0/6750  mean it 200  0.6 min
+  [6800/7032] flat_blur_5#unk0@s1          it=  200 E=0.0498->0.0057  converged 0/6800  mean it 200  0.6 min
+  [6850/7032] flat_blur_22#unk0            it=  200 E=0.0357->0.0049  converged 0/6850  mean it 200  0.6 min
+  [6900/7032] flat_blur_38#unk0@s2         it=  200 E=0.1955->0.0382  converged 0/6900  mean it 200  0.6 min
+  [6950/7032] flat_blur_55#unk0@s1         it=  200 E=0.0431->0.0062  converged 0/6950  mean it 200  0.6 min
+  [7000/7032] flat_blur_72#unk0            it=  200 E=0.0361->0.0035  converged 0/7000  mean it 200  0.6 min
+  [7032/7032] flat_broad_2#unk0@s2         it=  200 E=0.0490->0.0069  converged 0/7032  mean it 200  0.6 min
+
+  solved 7032 trajectories in 0.6 min
+  DB now: 7032 rows, converged 0, mean n_iters 200, mean ergodic error 0.0095, mean path length 2.37
+[timing float64] 569 s for 7032 trajectories x 200 iterations (incl. grids)
+  source   : ergodic_dataset_improved_final.db  (2344 densities, variants base,unk0, 3 starts each = 7032 trajectories)
+  output   : ergodic_dataset_adam_svgd_timing_float32.db  (already done: 0)
+  solver   : Adam-SVGD, nxi=25, hard start pin, max_iters=200, plateau tol=-100.0% over 1000 it, float32 on cuda
+  2344 density grids + phi_k in 519.2s for 7032 trajectories
+  [50/7032] rand_ana_poly_complex_38@s1  it=  200 E=0.0310->0.0026  converged 0/50  mean it 200  0.1 min
+  [100/7032] flat_ped_115                 it=  200 E=0.0430->0.0083  converged 0/100  mean it 200  0.1 min
+  [150/7032] flat_broad_13@s2             it=  200 E=0.0678->0.0206  converged 0/150  mean it 200  0.1 min
+  [200/7032] flat_broad_30@s1             it=  200 E=0.0249->0.0035  converged 0/200  mean it 200  0.1 min
+  [250/7032] flat_broad_47                it=  200 E=0.0254->0.0041  converged 0/250  mean it 200  0.1 min
+  [300/7032] flat_broad_63@s2             it=  200 E=0.0424->0.0126  converged 0/300  mean it 200  0.1 min
+  [350/7032] flat_ring_0@s1               it=  200 E=0.0535->0.0084  converged 0/350  mean it 200  0.1 min
+  [400/7032] flat_ring_17                 it=  200 E=0.0587->0.0096  converged 0/400  mean it 200  0.1 min
+  [450/7032] flat_ring_33@s2              it=  200 E=0.0261->0.0018  converged 0/450  mean it 200  0.1 min
+  [500/7032] flat_ring_50@s1              it=  200 E=0.0262->0.0020  converged 0/500  mean it 200  0.1 min
+  [550/7032] flat_val_broad_1             it=  200 E=0.0519->0.0165  converged 0/550  mean it 200  0.1 min
+  [600/7032] rand_gmm_complex_30@s2       it=  200 E=0.0334->0.0041  converged 0/600  mean it 200  0.1 min
+  [650/7032] rand_gmm_complex_74@s1       it=  200 E=0.1189->0.0053  converged 0/650  mean it 200  0.1 min
+  [700/7032] rand_ana_poly_complex_21     it=  200 E=0.0518->0.0042  converged 0/700  mean it 200  0.1 min
+  [750/7032] Q@s2                         it=  200 E=0.0505->0.0060  converged 0/750  mean it 200  0.1 min
+  [800/7032] greek_lower_10@s1            it=  200 E=0.0559->0.0040  converged 0/800  mean it 200  0.1 min
+  [850/7032] L                            it=  200 E=0.0907->0.0106  converged 0/850  mean it 200  0.1 min
+  [900/7032] rand_ana_poly_76@s2          it=  200 E=0.0569->0.0020  converged 0/900  mean it 200  0.1 min
+  [950/7032] organic_39@s1                it=  200 E=0.0556->0.0024  converged 0/950  mean it 200  0.1 min
+  [1000/7032] cjk_61                       it=  200 E=0.0996->0.0245  converged 0/1000  mean it 200  0.1 min
+  [1050/7032] rand_gmm_95@s2               it=  200 E=0.0837->0.0119  converged 0/1050  mean it 200  0.1 min
+  [1100/7032] v_lc@s1                      it=  200 E=0.0366->0.0042  converged 0/1100  mean it 200  0.1 min
+  [1150/7032] rand_gmm_97                  it=  200 E=0.0443->0.0068  converged 0/1150  mean it 200  0.1 min
+  [1200/7032] rand_ana_poly_complex_28@s2  it=  200 E=0.0489->0.0021  converged 0/1200  mean it 200  0.1 min
+  [1250/7032] rand_gmm_4@s1                it=  200 E=0.1919->0.0284  converged 0/1250  mean it 200  0.1 min
+  [1300/7032] z_lc                         it=  200 E=0.0205->0.0007  converged 0/1300  mean it 200  0.1 min
+  [1350/7032] rand_gmm_complex_2@s2        it=  200 E=0.0276->0.0043  converged 0/1350  mean it 200  0.1 min
+  [1400/7032] rand_ana_poly_45@s1          it=  200 E=0.0463->0.0035  converged 0/1400  mean it 200  0.1 min
+  [1450/7032] rand_gmm_45                  it=  200 E=0.0471->0.0050  converged 0/1450  mean it 200  0.1 min
+  [1500/7032] rand_ana_poly_82@s2          it=  200 E=0.0204->0.0004  converged 0/1500  mean it 200  0.1 min
+  [1550/7032] T@s1                         it=  200 E=0.2642->0.0477  converged 0/1550  mean it 200  0.1 min
+  [1600/7032] rand_ana_poly_17             it=  200 E=0.0373->0.0033  converged 0/1600  mean it 200  0.1 min
+  [1650/7032] rand_ana_poly_complex_13@s2  it=  200 E=0.0904->0.0172  converged 0/1650  mean it 200  0.1 min
+  [1700/7032] rand_gmm_83@s1               it=  200 E=0.0304->0.0044  converged 0/1700  mean it 200  0.1 min
+  [1750/7032] rand_gmm_complex_26          it=  200 E=0.0902->0.0177  converged 0/1750  mean it 200  0.1 min
+  [1800/7032] organic_6@s2                 it=  200 E=0.0454->0.0051  converged 0/1800  mean it 200  0.1 min
+  [1850/7032] r_lc@s1                      it=  200 E=0.0592->0.0073  converged 0/1850  mean it 200  0.1 min
+  [1900/7032] f_lc                         it=  200 E=0.1382->0.0152  converged 0/1900  mean it 200  0.1 min
+  [1950/7032] rand_ana_poly_85@s2          it=  200 E=0.0740->0.0016  converged 0/1950  mean it 200  0.1 min
+  [2000/7032] rand_ana_poly_25@s1          it=  200 E=0.0381->0.0025  converged 0/2000  mean it 200  0.1 min
+  [2050/7032] rand_gmm_41                  it=  200 E=0.0398->0.0037  converged 0/2050  mean it 200  0.1 min
+  [2100/7032] rand_gmm_complex_44@s2       it=  200 E=0.0269->0.0052  converged 0/2100  mean it 200  0.1 min
+  [2150/7032] rand_gmm_143@s1              it=  200 E=0.0310->0.0032  converged 0/2150  mean it 200  0.1 min
+  [2200/7032] rand_ana_poly_183            it=  200 E=0.1620->0.0069  converged 0/2200  mean it 200  0.1 min
+  [2250/7032] greek_upper_1@s2             it=  200 E=0.0522->0.0114  converged 0/2250  mean it 200  0.1 min
+  [2300/7032] rand_ana_poly_71@s1          it=  200 E=0.0477->0.0017  converged 0/2300  mean it 200  0.1 min
+  [2350/7032] rand_ana_poly_171            it=  200 E=0.0406->0.0018  converged 0/2350  mean it 200  0.1 min
+  [2400/7032] rand_gmm_complex_32@s2       it=  200 E=0.0289->0.0030  converged 0/2400  mean it 200  0.1 min
+  [2450/7032] rand_gmm_21@s1               it=  200 E=0.0542->0.0088  converged 0/2450  mean it 200  0.1 min
+  [2500/7032] cjk_43                       it=  200 E=0.0220->0.0038  converged 0/2500  mean it 200  0.1 min
+  [2550/7032] organic_32@s2                it=  200 E=0.0587->0.0143  converged 0/2550  mean it 200  0.1 min
+  [2600/7032] rand_ana_poly_101@s1         it=  200 E=0.1824->0.0167  converged 0/2600  mean it 200  0.1 min
+  [2650/7032] cjk_31                       it=  200 E=0.1031->0.0167  converged 0/2650  mean it 200  0.1 min
+  [2700/7032] greek_lower_13@s2            it=  200 E=0.1070->0.0095  converged 0/2700  mean it 200  0.1 min
+  [2750/7032] flat_ped_1@s1                it=  200 E=0.0454->0.0067  converged 0/2750  mean it 200  0.1 min
+  [2800/7032] flat_ped_18                  it=  200 E=0.0516->0.0133  converged 0/2800  mean it 200  0.1 min
+  [2850/7032] flat_ped_34@s2               it=  200 E=0.0374->0.0064  converged 0/2850  mean it 200  0.1 min
+  [2900/7032] flat_ped_51@s1               it=  200 E=0.0690->0.0206  converged 0/2900  mean it 200  0.1 min
+  [2950/7032] flat_ped_68                  it=  200 E=0.0325->0.0041  converged 0/2950  mean it 200  0.1 min
+  [3000/7032] flat_ped_84@s2               it=  200 E=0.0534->0.0091  converged 0/3000  mean it 200  0.1 min
+  [3050/7032] flat_ped_101@s1              it=  200 E=0.0704->0.0135  converged 0/3050  mean it 200  0.1 min
+  [3100/7032] flat_ped_124                 it=  200 E=0.0437->0.0063  converged 0/3100  mean it 200  0.1 min
+  [3150/7032] flat_ped_140@s2              it=  200 E=0.0558->0.0087  converged 0/3150  mean it 200  0.1 min
+  [3200/7032] flat_ped_157@s1              it=  200 E=0.1183->0.0201  converged 0/3200  mean it 200  0.1 min
+  [3250/7032] flat_ped_174                 it=  200 E=0.0240->0.0055  converged 0/3250  mean it 200  0.1 min
+  [3300/7032] flat_blur_10@s2              it=  200 E=0.0363->0.0157  converged 0/3300  mean it 200  0.1 min
+  [3350/7032] flat_blur_27@s1              it=  200 E=0.0985->0.0217  converged 0/3350  mean it 200  0.1 min
+  [3400/7032] flat_blur_44                 it=  200 E=0.0384->0.0077  converged 0/3400  mean it 200  0.1 min
+  [3450/7032] flat_blur_60@s2              it=  200 E=0.0300->0.0074  converged 0/3450  mean it 200  0.1 min
+  [3500/7032] flat_blur_77@s1              it=  200 E=0.0935->0.0196  converged 0/3500  mean it 200  0.1 min
+  [3550/7032] rand_gmm_111#unk0            it=  200 E=0.0405->0.0052  converged 0/3550  mean it 200  0.1 min
+  [3600/7032] V#unk0@s2                    it=  200 E=0.0833->0.0170  converged 0/3600  mean it 200  0.1 min
+  [3650/7032] flat_broad_8#unk0@s1         it=  200 E=0.0359->0.0068  converged 0/3650  mean it 200  0.1 min
+  [3700/7032] flat_broad_25#unk0           it=  200 E=0.0471->0.0136  converged 0/3700  mean it 200  0.1 min
+  [3750/7032] flat_broad_41#unk0@s2        it=  200 E=0.0828->0.0195  converged 0/3750  mean it 200  0.1 min
+  [3800/7032] flat_broad_58#unk0@s1        it=  200 E=0.0559->0.0148  converged 0/3800  mean it 200  0.1 min
+  [3850/7032] flat_broad_75#unk0           it=  200 E=0.1194->0.0141  converged 0/3850  mean it 200  0.1 min
+  [3900/7032] flat_ring_11#unk0@s2         it=  200 E=0.0251->0.0046  converged 0/3900  mean it 200  0.1 min
+  [3950/7032] flat_ring_28#unk0@s1         it=  200 E=0.0483->0.0058  converged 0/3950  mean it 200  0.1 min
+  [4000/7032] flat_ring_45#unk0            it=  200 E=0.0596->0.0085  converged 0/4000  mean it 200  0.1 min
+  [4050/7032] flat_val_ped_1#unk0@s2       it=  200 E=0.1014->0.0125  converged 0/4050  mean it 200  0.1 min
+  [4100/7032] rand_ana_poly_20#unk0@s1     it=  200 E=0.0543->0.0058  converged 0/4100  mean it 200  0.2 min
+  [4150/7032] rand_ana_poly_26#unk0        it=  200 E=0.0329->0.0036  converged 0/4150  mean it 200  0.2 min
+  [4200/7032] rand_ana_poly_90#unk0@s2     it=  200 E=0.0508->0.0053  converged 0/4200  mean it 200  0.2 min
+  [4250/7032] rand_gmm_13#unk0@s1          it=  200 E=0.0338->0.0032  converged 0/4250  mean it 200  0.2 min
+  [4300/7032] rand_ana_poly_28#unk0        it=  200 E=0.0479->0.0029  converged 0/4300  mean it 200  0.2 min
+  [4350/7032] j_lc#unk0@s2                 it=  200 E=0.1396->0.0170  converged 0/4350  mean it 200  0.2 min
+  [4400/7032] rand_gmm_complex_67#unk0@s1  it=  200 E=0.0780->0.0195  converged 0/4400  mean it 200  0.2 min
+  [4450/7032] cjk_3#unk0                   it=  200 E=0.0326->0.0071  converged 0/4450  mean it 200  0.2 min
+  [4500/7032] rand_gmm_121#unk0@s2         it=  200 E=0.0496->0.0029  converged 0/4500  mean it 200  0.2 min
+  [4550/7032] rand_gmm_158#unk0@s1         it=  200 E=0.0380->0.0072  converged 0/4550  mean it 200  0.2 min
+  [4600/7032] rand_ana_poly_34#unk0        it=  200 E=0.0551->0.0118  converged 0/4600  mean it 200  0.2 min
+  [4650/7032] rand_ana_poly_complex_11#unk0@s2 it=  200 E=0.0385->0.0060  converged 0/4650  mean it 200  0.2 min
+  [4700/7032] greek_upper_19#unk0@s1       it=  200 E=0.0575->0.0044  converged 0/4700  mean it 200  0.2 min
+  [4750/7032] korean_14#unk0               it=  200 E=0.0365->0.0107  converged 0/4750  mean it 200  0.2 min
+  [4800/7032] rand_ana_poly_complex_72#unk0@s2 it=  200 E=0.1436->0.0107  converged 0/4800  mean it 200  0.2 min
+  [4850/7032] rand_ana_poly_complex_26#unk0@s1 it=  200 E=0.0527->0.0079  converged 0/4850  mean it 200  0.2 min
+  [4900/7032] rand_gmm_complex_41#unk0     it=  200 E=0.0614->0.0052  converged 0/4900  mean it 200  0.2 min
+  [4950/7032] korean_11#unk0@s2            it=  200 E=0.0615->0.0230  converged 0/4950  mean it 200  0.2 min
+  [5000/7032] rand_gmm_15#unk0@s1          it=  200 E=0.0525->0.0258  converged 0/5000  mean it 200  0.2 min
+  [5050/7032] organic_8#unk0               it=  200 E=0.0876->0.0123  converged 0/5050  mean it 200  0.2 min
+  [5100/7032] rand_gmm_131#unk0@s2         it=  200 E=0.0722->0.0094  converged 0/5100  mean it 200  0.2 min
+  [5150/7032] rand_ana_poly_complex_37#unk0@s1 it=  200 E=0.0448->0.0074  converged 0/5150  mean it 200  0.2 min
+  [5200/7032] rand_ana_poly_complex_73#unk0 it=  200 E=0.0436->0.0114  converged 0/5200  mean it 200  0.2 min
+  [5250/7032] rand_ana_poly_33#unk0@s2     it=  200 E=0.0364->0.0073  converged 0/5250  mean it 200  0.2 min
+  [5300/7032] rand_ana_poly_55#unk0@s1     it=  200 E=0.0680->0.0039  converged 0/5300  mean it 200  0.2 min
+  [5350/7032] k_lc#unk0                    it=  200 E=0.0257->0.0026  converged 0/5350  mean it 200  0.2 min
+  [5400/7032] cjk_28#unk0@s2               it=  200 E=0.0577->0.0116  converged 0/5400  mean it 200  0.2 min
+  [5450/7032] rand_ana_poly_61#unk0@s1     it=  200 E=0.0240->0.0025  converged 0/5450  mean it 200  0.2 min
+  [5500/7032] rand_gmm_12#unk0             it=  200 E=0.0773->0.0078  converged 0/5500  mean it 200  0.2 min
+  [5550/7032] rand_gmm_complex_37#unk0@s2  it=  200 E=0.1068->0.0110  converged 0/5550  mean it 200  0.2 min
+  [5600/7032] rand_gmm_complex_36#unk0@s1  it=  200 E=0.0354->0.0064  converged 0/5600  mean it 200  0.2 min
+  [5650/7032] rand_ana_poly_complex_5#unk0 it=  200 E=0.0364->0.0073  converged 0/5650  mean it 200  0.2 min
+  [5700/7032] rand_gmm_58#unk0@s2          it=  200 E=0.0417->0.0097  converged 0/5700  mean it 200  0.2 min
+  [5750/7032] rand_ana_poly_97#unk0@s1     it=  200 E=0.0622->0.0240  converged 0/5750  mean it 200  0.2 min
+  [5800/7032] rand_ana_poly_174#unk0       it=  200 E=0.0509->0.0067  converged 0/5800  mean it 200  0.2 min
+  [5850/7032] rand_ana_poly_complex_70#unk0@s2 it=  200 E=0.1216->0.0087  converged 0/5850  mean it 200  0.2 min
+  [5900/7032] rand_ana_poly_57#unk0@s1     it=  200 E=0.0931->0.0136  converged 0/5900  mean it 200  0.2 min
+  [5950/7032] rand_gmm_complex_28#unk0     it=  200 E=0.1799->0.0318  converged 0/5950  mean it 200  0.3 min
+  [6000/7032] rand_gmm_81#unk0@s2          it=  200 E=0.0544->0.0081  converged 0/6000  mean it 200  0.3 min
+  [6050/7032] rand_ana_poly_complex_19#unk0@s1 it=  200 E=0.0274->0.0050  converged 0/6050  mean it 200  0.3 min
+  [6100/7032] rand_gmm_105#unk0            it=  200 E=0.0707->0.0154  converged 0/6100  mean it 200  0.3 min
+  [6150/7032] rand_gmm_149#unk0@s2         it=  200 E=0.0687->0.0085  converged 0/6150  mean it 200  0.3 min
+  [6200/7032] d_lc#unk0@s1                 it=  200 E=0.1261->0.0193  converged 0/6200  mean it 200  0.3 min
+  [6250/7032] rand_gmm_86#unk0             it=  200 E=0.0390->0.0043  converged 0/6250  mean it 200  0.3 min
+  [6300/7032] flat_ped_12#unk0@s2          it=  200 E=0.0564->0.0182  converged 0/6300  mean it 200  0.3 min
+  [6350/7032] flat_ped_29#unk0@s1          it=  200 E=0.0641->0.0218  converged 0/6350  mean it 200  0.3 min
+  [6400/7032] flat_ped_46#unk0             it=  200 E=0.1202->0.0241  converged 0/6400  mean it 200  0.3 min
+  [6450/7032] flat_ped_62#unk0@s2          it=  200 E=0.1293->0.0170  converged 0/6450  mean it 200  0.3 min
+  [6500/7032] flat_ped_79#unk0@s1          it=  200 E=0.0291->0.0024  converged 0/6500  mean it 200  0.3 min
+  [6550/7032] flat_ped_96#unk0             it=  200 E=0.1048->0.0192  converged 0/6550  mean it 200  0.3 min
+  [6600/7032] flat_ped_112#unk0@s2         it=  200 E=0.0832->0.0085  converged 0/6600  mean it 200  0.3 min
+  [6650/7032] flat_ped_135#unk0@s1         it=  200 E=0.0420->0.0067  converged 0/6650  mean it 200  0.3 min
+  [6700/7032] flat_ped_152#unk0            it=  200 E=0.0259->0.0027  converged 0/6700  mean it 200  0.3 min
+  [6750/7032] flat_ped_168#unk0@s2         it=  200 E=0.0312->0.0058  converged 0/6750  mean it 200  0.3 min
+  [6800/7032] flat_blur_5#unk0@s1          it=  200 E=0.0498->0.0057  converged 0/6800  mean it 200  0.3 min
+  [6850/7032] flat_blur_22#unk0            it=  200 E=0.0357->0.0049  converged 0/6850  mean it 200  0.3 min
+  [6900/7032] flat_blur_38#unk0@s2         it=  200 E=0.1955->0.0382  converged 0/6900  mean it 200  0.3 min
+  [6950/7032] flat_blur_55#unk0@s1         it=  200 E=0.0431->0.0062  converged 0/6950  mean it 200  0.3 min
+  [7000/7032] flat_blur_72#unk0            it=  200 E=0.0361->0.0035  converged 0/7000  mean it 200  0.3 min
+  [7032/7032] flat_broad_2#unk0@s2         it=  200 E=0.0490->0.0069  converged 0/7032  mean it 200  0.3 min
+
+  solved 7032 trajectories in 0.3 min
+  DB now: 7032 rows, converged 0, mean n_iters 200, mean ergodic error 0.0095, mean path length 2.37
+[timing float32] 552 s for 7032 trajectories x 200 iterations (incl. grids)
+end: Sat Oct 24 12:50:37 CEST 2026

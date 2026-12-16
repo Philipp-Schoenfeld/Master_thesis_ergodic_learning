@@ -1,0 +1,60 @@
+[job] Thu Dec 10 13:47:11 CET 2026 node=gn04 gpu=NVIDIA GeForce RTX 3090 variant=fix
+  Target definitions from DB: 775 shapes (train=750, val=25)
+
+======================================================================
+  Self-supervised particle generator (solver energy objective)
+  device=cuda  nxi=25  D=384  N=256
+  shapes=750  K=8  div_weight=2.0  obstacle=False
+  weights: erg=600.0 smooth=15.0 bound=30.0 obst=50000.0
+======================================================================
+  Targets loaded from cache: targets_750shapes_r128_K10_e14ad5488b62.npz (750 shapes)
+  Solver reference energy (its own trajectories, as a yardstick):
+    rand_gmm_31                    5.45
+    rand_ana_poly_68               1.18
+    v_lc                           1.94
+    rand_gmm_23                    4.43
+    digit_3                        4.89
+  Model params: 86,902,850
+
+  Targets loaded from cache: targets_25shapes_r128_K10_8234b13d5d56.npz (25 shapes)
+  alter Stand entfernt: selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0020.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0050.png
+  alter Stand entfernt: selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0040.pt
+  alter Stand entfernt: selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0060.pt
+  alter Stand entfernt: selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0080.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0100.png
+  alter Stand entfernt: selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0100.pt
+  alter Stand entfernt: selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0120.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0150.png
+  alter Stand entfernt: selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0140.pt
+  alter Stand entfernt: selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0160.pt
+  alter Stand entfernt: selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0180.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0200.png
+  alter Stand entfernt: selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0200.pt
+  alter Stand entfernt: selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0220.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0250.png
+  alter Stand entfernt: selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0240.pt
+  alter Stand entfernt: selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0260.pt
+  alter Stand entfernt: selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0280.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0300.png
+  alter Stand entfernt: selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0300.pt
+  alter Stand entfernt: selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0320.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0350.png
+  alter Stand entfernt: selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0340.pt
+  alter Stand entfernt: selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0360.pt
+  alter Stand entfernt: selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0380.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0400.png
+  alter Stand entfernt: selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0400.pt
+  alter Stand entfernt: selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0420.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0450.png
+  alter Stand entfernt: selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0440.pt
+  alter Stand entfernt: selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0460.pt
+  alter Stand entfernt: selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0480.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0500.png
+
+  Training complete. Checkpoint -> checkpoints/selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_final.pt
+  alter Stand entfernt: selfsup_selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_ep0500.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_holdout.png
+
+  Energy: 400.358 (first epoch) -> 0.540 (last epoch)
+[job] Thu Dec 10 16:11:46 CET 2026 finished

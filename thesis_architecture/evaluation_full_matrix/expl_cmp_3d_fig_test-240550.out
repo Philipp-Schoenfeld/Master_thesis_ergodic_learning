@@ -1,0 +1,229 @@
+[job] Thu Nov 26 13:49:00 CET 2026 node=gn05 gpu=NVIDIA GeForce RTX 3090 obstacles=fps6
+1 figures, methods=['rw', 'lawn', 'gpgoal', 'linray', 'tsp', 'tsp_fill', 'linadam', 'lintsvec', 'unet630', 'dit630', 'dits_old', 'nooffset200', 'selfsup'], kernels=['rbf', 'ak'], obstacles=fps6, db=plots/exploration_comparison_3d_figures_timingtest_fps6/exploration_comparison.db
+  unet630: /home/stud_schonfeld/Master_thesis/3D_ergodic_learning/checkpoints/lm3d_flow3d_particle_ergodic_lm630unet_nxi25_D512_N512_R64_C1_flip0.0_SURF_START-pd0_CPS_INPAINT_SO3_SE3-lookat_ERGLOSS-SINKHORN-w630-blur0.05-tp2-onfootprint_ORILOSS-w0.012-pt0.1-so0.12-cfmrot0.5_ep0750.pt
+  dit630: /home/stud_schonfeld/Master_thesis/3D_ergodic_learning/checkpoints/lm3d_flow3d_particle_ergodic_lm630dit_nxi25_D768_N512_R64_C1_flip0.0_SURF_START-pd0_CPS_INPAINT_DIT-d12-h12_SO3_SE3-lookat_ERGLOSS-SINKHORN-w630-blur0.05-tp2-onfootprint_ORILOSS-w0.012-pt0.1-so0.12-cfmrot0.5_ep0750.pt
+  dits_old: /home/stud_schonfeld/Master_thesis/3D_ergodic_learning/checkpoints/dbcmp_flow3d_particle_ergodic_dbcmpold_nxi25_D384_N512_R64_C1_flip0.0_SURF_START-pd0_CPS_INPAINT_DIT-d12-h6_SO3_SE3-lookat_ERGLOSS-SINKHORN-w630-blur0.05-tp2-onfootprint_ORILOSS-w0.012-pt0.1-so0.12-cfmrot0.5_ep0150.pt
+  nooffset200: /home/stud_schonfeld/Master_thesis/3D_ergodic_learning/checkpoints/nooffset200_flow3d_particle_ergodic_nooffset200_nxi25_D384_N512_R64_C1_flip0.0_SURF_START-pd0.1_WU50-lr2e-05_SO3_SE3-lookat_ERGLOSS-w100-K6-tp2-onfootprint_ORILOSS-w0.012-pt0.1-so0.12-cfmrot0.5_ep0300.pt
+  selfsup: /home/stud_schonfeld/Master_thesis/3D_ergodic_learning/checkpoints/selfsup_3d_selfsup3d_date_08_18_15h57min_nxi25_D128_N128_R48_K1_div0_ergK6_SE3-footprint-pt0.1-so0.12_final.pt
+
+=== rw: 2 missions ===
+    [rbf/rw/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=4.83  n_obs=64  surf_dev=0.0e+00
+    [rbf/rw/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=4.81  n_obs=128  surf_dev=0.0e+00
+    [rbf/rw/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=4.77  n_obs=192  surf_dev=0.0e+00
+    [rbf/rw/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=4.78  n_obs=256  surf_dev=0.0e+00
+    [rbf/rw/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=4.81  n_obs=320  surf_dev=0.0e+00
+  [rbf/rw] rand_gmm_20@bg_bogen_var#1 v0: 5s  E_truth=8.71  swept=92%  path=24.0  pen=0.0000
+    [ak/rw/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=4.83  n_obs=64  surf_dev=0.0e+00
+    [ak/rw/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=4.81  n_obs=128  surf_dev=0.0e+00
+    [ak/rw/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=4.77  n_obs=192  surf_dev=0.0e+00
+    [ak/rw/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=4.78  n_obs=256  surf_dev=0.0e+00
+    [ak/rw/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=4.81  n_obs=320  surf_dev=0.0e+00
+  [ak/rw] rand_gmm_20@bg_bogen_var#1 v0: 17s  E_truth=8.71  swept=92%  path=24.0  pen=0.0000
+
+=== lawn: 2 missions ===
+    [rbf/lawn/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=8.13  n_obs=64  surf_dev=0.0e+00
+    [rbf/lawn/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=7.31  n_obs=128  surf_dev=0.0e+00
+    [rbf/lawn/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=7.77  n_obs=192  surf_dev=0.0e+00
+    [rbf/lawn/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=7.57  n_obs=256  surf_dev=0.0e+00
+    [rbf/lawn/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=7.63  n_obs=320  surf_dev=0.0e+00
+  [rbf/lawn] rand_gmm_20@bg_bogen_var#1 v0: 1s  E_truth=7.67  swept=96%  path=38.4  pen=0.0000
+    [ak/lawn/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=8.13  n_obs=64  surf_dev=0.0e+00
+    [ak/lawn/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=7.31  n_obs=128  surf_dev=0.0e+00
+    [ak/lawn/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=7.77  n_obs=192  surf_dev=0.0e+00
+    [ak/lawn/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=7.57  n_obs=256  surf_dev=0.0e+00
+    [ak/lawn/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=7.63  n_obs=320  surf_dev=0.0e+00
+  [ak/lawn] rand_gmm_20@bg_bogen_var#1 v0: 6s  E_truth=7.67  swept=96%  path=38.4  pen=0.0000
+
+=== gpgoal: 2 missions ===
+    [rbf/gpgoal/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=4.86  n_obs=64  surf_dev=0.0e+00
+    [rbf/gpgoal/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=4.92  n_obs=128  surf_dev=0.0e+00
+    [rbf/gpgoal/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=4.90  n_obs=192  surf_dev=0.0e+00
+    [rbf/gpgoal/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=4.96  n_obs=256  surf_dev=0.0e+00
+    [rbf/gpgoal/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=4.88  n_obs=320  surf_dev=0.0e+00
+  [rbf/gpgoal] rand_gmm_20@bg_bogen_var#1 v0: 0s  E_truth=4.80  swept=81%  path=24.5  pen=0.0000
+    [ak/gpgoal/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=4.86  n_obs=64  surf_dev=0.0e+00
+    [ak/gpgoal/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=4.94  n_obs=128  surf_dev=0.0e+00
+    [ak/gpgoal/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=4.88  n_obs=192  surf_dev=0.0e+00
+    [ak/gpgoal/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=4.91  n_obs=256  surf_dev=0.0e+00
+    [ak/gpgoal/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=4.85  n_obs=320  surf_dev=0.0e+00
+  [ak/gpgoal] rand_gmm_20@bg_bogen_var#1 v0: 6s  E_truth=4.87  swept=86%  path=24.4  pen=0.0000
+
+=== linray: 2 missions ===
+    [rbf/linray/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=4.92  n_obs=64  surf_dev=0.0e+00
+    [rbf/linray/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=4.88  n_obs=128  surf_dev=0.0e+00
+    [rbf/linray/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=4.84  n_obs=192  surf_dev=0.0e+00
+    [rbf/linray/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=4.98  n_obs=256  surf_dev=0.0e+00
+    [rbf/linray/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=5.01  n_obs=320  surf_dev=0.0e+00
+  [rbf/linray] rand_gmm_20@bg_bogen_var#1 v0: 1s  E_truth=7.89  swept=87%  path=24.6  pen=0.0000
+    [ak/linray/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=4.92  n_obs=64  surf_dev=0.0e+00
+    [ak/linray/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=4.88  n_obs=128  surf_dev=0.0e+00
+    [ak/linray/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=4.97  n_obs=192  surf_dev=0.0e+00
+    [ak/linray/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=4.91  n_obs=256  surf_dev=0.0e+00
+    [ak/linray/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=4.97  n_obs=320  surf_dev=0.0e+00
+  [ak/linray] rand_gmm_20@bg_bogen_var#1 v0: 6s  E_truth=4.22  swept=93%  path=24.7  pen=0.0000
+
+=== tsp: 2 missions ===
+    [rbf/tsp/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=2.28  n_obs=64  surf_dev=0.0e+00
+    [rbf/tsp/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=1.45  n_obs=128  surf_dev=0.0e+00
+    [rbf/tsp/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=1.45  n_obs=192  surf_dev=0.0e+00
+    [rbf/tsp/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=1.79  n_obs=256  surf_dev=0.0e+00
+    [rbf/tsp/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=1.74  n_obs=320  surf_dev=0.0e+00
+  [rbf/tsp] rand_gmm_20@bg_bogen_var#1 v0: 1s  E_truth=1.60  swept=76%  path=8.7  pen=0.0000
+    [ak/tsp/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=2.28  n_obs=64  surf_dev=0.0e+00
+    [ak/tsp/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=1.49  n_obs=128  surf_dev=0.0e+00
+    [ak/tsp/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=1.53  n_obs=192  surf_dev=0.0e+00
+    [ak/tsp/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=1.70  n_obs=256  surf_dev=0.0e+00
+    [ak/tsp/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=1.52  n_obs=320  surf_dev=0.0e+00
+  [ak/tsp] rand_gmm_20@bg_bogen_var#1 v0: 7s  E_truth=1.42  swept=75%  path=8.5  pen=0.0000
+
+=== tsp_fill: 2 missions ===
+    [rbf/tsp_fill/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=4.91  n_obs=64  surf_dev=0.0e+00
+    [rbf/tsp_fill/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=4.88  n_obs=128  surf_dev=0.0e+00
+    [rbf/tsp_fill/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=4.86  n_obs=192  surf_dev=0.0e+00
+    [rbf/tsp_fill/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=4.87  n_obs=256  surf_dev=0.0e+00
+    [rbf/tsp_fill/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=4.87  n_obs=320  surf_dev=0.0e+00
+  [rbf/tsp_fill] rand_gmm_20@bg_bogen_var#1 v0: 1s  E_truth=14.53  swept=98%  path=24.4  pen=0.0000
+    [ak/tsp_fill/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=4.91  n_obs=64  surf_dev=0.0e+00
+    [ak/tsp_fill/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=4.91  n_obs=128  surf_dev=0.0e+00
+    [ak/tsp_fill/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=4.85  n_obs=192  surf_dev=0.0e+00
+    [ak/tsp_fill/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=4.82  n_obs=256  surf_dev=0.0e+00
+    [ak/tsp_fill/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=4.89  n_obs=320  surf_dev=0.0e+00
+  [ak/tsp_fill] rand_gmm_20@bg_bogen_var#1 v0: 7s  E_truth=16.75  swept=98%  path=24.4  pen=0.0000
+
+=== linadam: 2 missions ===
+    [rbf/linadam/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=4.36  n_obs=64  surf_dev=8.1e-02
+    [rbf/linadam/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=4.59  n_obs=128  surf_dev=9.6e-02
+    [rbf/linadam/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=3.08  n_obs=192  surf_dev=3.7e-02
+    [rbf/linadam/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=5.84  n_obs=256  surf_dev=1.2e-01
+    [rbf/linadam/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=3.81  n_obs=320  surf_dev=1.1e-02
+  [rbf/linadam] rand_gmm_20@bg_bogen_var#1 v0: 12s  E_truth=6.75  swept=96%  path=21.7  pen=0.0000
+    [ak/linadam/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=4.36  n_obs=64  surf_dev=8.1e-02
+    [ak/linadam/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=4.22  n_obs=128  surf_dev=9.8e-02
+    [ak/linadam/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=4.18  n_obs=192  surf_dev=5.8e-01
+    [ak/linadam/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=3.51  n_obs=256  surf_dev=4.8e-02
+    [ak/linadam/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=6.73  n_obs=320  surf_dev=8.2e-02
+  [ak/linadam] rand_gmm_20@bg_bogen_var#1 v0: 17s  E_truth=4.07  swept=93%  path=23.0  pen=0.0000
+
+=== lintsvec: 2 missions ===
+    [rbf/lintsvec/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=4.00  n_obs=64  surf_dev=1.1e-01
+    [rbf/lintsvec/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=3.61  n_obs=128  surf_dev=2.4e-01
+    [rbf/lintsvec/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=1.91  n_obs=192  surf_dev=1.2e-02
+    [rbf/lintsvec/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=3.21  n_obs=256  surf_dev=9.1e-02
+    [rbf/lintsvec/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=3.28  n_obs=320  surf_dev=5.2e-02
+  [rbf/lintsvec] rand_gmm_20@bg_bogen_var#1 v0: 9s  E_truth=9.14  swept=86%  path=16.0  pen=0.0000
+    [ak/lintsvec/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=4.00  n_obs=64  surf_dev=1.1e-01
+    [ak/lintsvec/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=3.46  n_obs=128  surf_dev=2.7e-01
+    [ak/lintsvec/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=2.95  n_obs=192  surf_dev=7.3e-02
+    [ak/lintsvec/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=4.32  n_obs=256  surf_dev=5.4e-02
+    [ak/lintsvec/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=3.99  n_obs=320  surf_dev=1.2e-02
+  [ak/lintsvec] rand_gmm_20@bg_bogen_var#1 v0: 14s  E_truth=7.37  swept=88%  path=18.7  pen=0.0000
+  unet630: {'ckpt': 'lm3d_flow3d_particle_ergodic_lm630unet_nxi25_D512_N512_R64_C1_flip0.0_SURF_START-pd0_CPS_INPAINT_SO3_SE3-lookat_ERGLOSS-SINKHORN-w630-blur0.05-tp2-onfootprint_ORILOSS-w0.012-pt0.1-so0.12-cfmrot0.5_ep0750.pt', 'epoch': 749, 'backbone': 'unet', 'start_cond': True, 'n_particles': 512}
+
+=== unet630: 2 missions ===
+    [rbf/unet630/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=5.91  n_obs=64  surf_dev=6.7e-02
+    [rbf/unet630/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=4.23  n_obs=128  surf_dev=7.7e-01
+    [rbf/unet630/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=3.09  n_obs=192  surf_dev=1.3e+00
+    [rbf/unet630/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=5.46  n_obs=256  surf_dev=6.7e-01
+    [rbf/unet630/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=4.45  n_obs=320  surf_dev=4.4e-01
+  [rbf/unet630] rand_gmm_20@bg_bogen_var#1 v0: 32s  E_truth=6.18  swept=93%  path=23.1  pen=0.0000
+    [ak/unet630/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=5.91  n_obs=64  surf_dev=6.7e-02
+    [ak/unet630/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=3.88  n_obs=128  surf_dev=2.7e-01
+    [ak/unet630/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=5.05  n_obs=192  surf_dev=1.1e+00
+    [ak/unet630/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=3.56  n_obs=256  surf_dev=4.1e-02
+    [ak/unet630/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=5.06  n_obs=320  surf_dev=1.4e+00
+  [ak/unet630] rand_gmm_20@bg_bogen_var#1 v0: 34s  E_truth=6.20  swept=95%  path=23.5  pen=0.0000
+  dit630: {'ckpt': 'lm3d_flow3d_particle_ergodic_lm630dit_nxi25_D768_N512_R64_C1_flip0.0_SURF_START-pd0_CPS_INPAINT_DIT-d12-h12_SO3_SE3-lookat_ERGLOSS-SINKHORN-w630-blur0.05-tp2-onfootprint_ORILOSS-w0.012-pt0.1-so0.12-cfmrot0.5_ep0750.pt', 'epoch': 749, 'backbone': 'dit', 'start_cond': True, 'n_particles': 512}
+
+=== dit630: 2 missions ===
+    [rbf/dit630/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=2.98  n_obs=64  surf_dev=4.1e-02
+    [rbf/dit630/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=6.51  n_obs=128  surf_dev=1.0e-01
+    [rbf/dit630/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=4.69  n_obs=192  surf_dev=8.2e-01
+    [rbf/dit630/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=3.52  n_obs=256  surf_dev=1.5e-02
+    [rbf/dit630/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=3.91  n_obs=320  surf_dev=1.3e-02
+  [rbf/dit630] rand_gmm_20@bg_bogen_var#1 v0: 31s  E_truth=4.07  swept=98%  path=21.6  pen=0.0000
+    [ak/dit630/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=2.98  n_obs=64  surf_dev=4.1e-02
+    [ak/dit630/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=3.97  n_obs=128  surf_dev=6.3e-02
+    [ak/dit630/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=5.21  n_obs=192  surf_dev=3.8e-02
+    [ak/dit630/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=2.93  n_obs=256  surf_dev=3.2e-02
+    [ak/dit630/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=1.55  n_obs=320  surf_dev=1.4e-01
+  [ak/dit630] rand_gmm_20@bg_bogen_var#1 v0: 37s  E_truth=6.39  swept=97%  path=16.6  pen=0.0000
+  dits_old: {'ckpt': 'dbcmp_flow3d_particle_ergodic_dbcmpold_nxi25_D384_N512_R64_C1_flip0.0_SURF_START-pd0_CPS_INPAINT_DIT-d12-h6_SO3_SE3-lookat_ERGLOSS-SINKHORN-w630-blur0.05-tp2-onfootprint_ORILOSS-w0.012-pt0.1-so0.12-cfmrot0.5_ep0150.pt', 'epoch': 149, 'backbone': 'dit', 'start_cond': True, 'n_particles': 512}
+
+=== dits_old: 2 missions ===
+    [rbf/dits_old/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=3.87  n_obs=64  surf_dev=9.2e-01
+    [rbf/dits_old/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=4.49  n_obs=128  surf_dev=4.7e-02
+    [rbf/dits_old/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=3.48  n_obs=192  surf_dev=1.5e-01
+    [rbf/dits_old/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=4.17  n_obs=256  surf_dev=5.1e-02
+    [rbf/dits_old/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=4.65  n_obs=320  surf_dev=3.7e-01
+  [rbf/dits_old] rand_gmm_20@bg_bogen_var#1 v0: 19s  E_truth=5.23  swept=97%  path=20.7  pen=0.0000
+    [ak/dits_old/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=3.87  n_obs=64  surf_dev=9.2e-01
+    [ak/dits_old/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=5.03  n_obs=128  surf_dev=3.8e-02
+    [ak/dits_old/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=3.66  n_obs=192  surf_dev=5.8e-02
+    [ak/dits_old/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=3.28  n_obs=256  surf_dev=7.5e-02
+    [ak/dits_old/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=4.69  n_obs=320  surf_dev=2.5e-01
+  [ak/dits_old] rand_gmm_20@bg_bogen_var#1 v0: 24s  E_truth=6.13  swept=94%  path=20.5  pen=0.0000
+  nooffset200: {'ckpt': 'nooffset200_flow3d_particle_ergodic_nooffset200_nxi25_D384_N512_R64_C1_flip0.0_SURF_START-pd0.1_WU50-lr2e-05_SO3_SE3-lookat_ERGLOSS-w100-K6-tp2-onfootprint_ORILOSS-w0.012-pt0.1-so0.12-cfmrot0.5_ep0300.pt', 'epoch': 299, 'backbone': 'unet', 'start_cond': True, 'n_particles': 512}
+
+=== nooffset200: 2 missions ===
+    [rbf/nooffset200/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=3.71  n_obs=64  surf_dev=8.1e-02
+    [rbf/nooffset200/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=3.86  n_obs=128  surf_dev=6.5e-02
+    [rbf/nooffset200/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=3.52  n_obs=192  surf_dev=1.4e-01
+    [rbf/nooffset200/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=3.58  n_obs=256  surf_dev=2.7e-02
+    [rbf/nooffset200/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=2.43  n_obs=320  surf_dev=7.4e-02
+  [rbf/nooffset200] rand_gmm_20@bg_bogen_var#1 v0: 24s  E_truth=6.25  swept=93%  path=17.1  pen=0.0000
+    [ak/nooffset200/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=3.71  n_obs=64  surf_dev=8.1e-02
+    [ak/nooffset200/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=2.94  n_obs=128  surf_dev=1.1e+00
+    [ak/nooffset200/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=3.80  n_obs=192  surf_dev=6.1e-02
+    [ak/nooffset200/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=5.06  n_obs=256  surf_dev=4.2e-01
+    [ak/nooffset200/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=2.61  n_obs=320  surf_dev=3.4e-02
+  [ak/nooffset200] rand_gmm_20@bg_bogen_var#1 v0: 30s  E_truth=6.08  swept=96%  path=18.1  pen=0.0000
+  selfsup: {'ckpt': 'selfsup_3d_selfsup3d_date_08_18_15h57min_nxi25_D128_N128_R48_K1_div0_ergK6_SE3-footprint-pt0.1-so0.12_final.pt', 'selfsupervised': True, 'n_particles': 128}
+
+=== selfsup: 2 missions ===
+    [rbf/selfsup/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=2.27  n_obs=64  surf_dev=2.0e-01
+    [rbf/selfsup/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=2.41  n_obs=128  surf_dev=1.3e-01
+    [rbf/selfsup/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=5.50  n_obs=192  surf_dev=1.7e-01
+    [rbf/selfsup/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=5.37  n_obs=256  surf_dev=4.0e-01
+    [rbf/selfsup/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=3.47  n_obs=320  surf_dev=2.8e-01
+  [rbf/selfsup] rand_gmm_20@bg_bogen_var#1 v0: 14s  E_truth=8.35  swept=89%  path=19.0  pen=0.0000
+    [ak/selfsup/rand_gmm_20@bg_bogen_var#1] round 0: kappa=1.000  path_len=2.27  n_obs=64  surf_dev=2.0e-01
+    [ak/selfsup/rand_gmm_20@bg_bogen_var#1] round 1: kappa=0.762  path_len=4.66  n_obs=128  surf_dev=1.2e-01
+    [ak/selfsup/rand_gmm_20@bg_bogen_var#1] round 2: kappa=0.525  path_len=6.24  n_obs=192  surf_dev=2.0e-01
+    [ak/selfsup/rand_gmm_20@bg_bogen_var#1] round 3: kappa=0.288  path_len=2.90  n_obs=256  surf_dev=2.4e-01
+    [ak/selfsup/rand_gmm_20@bg_bogen_var#1] round 4: kappa=0.050  path_len=2.85  n_obs=320  surf_dev=2.5e-01
+  [ak/selfsup] rand_gmm_20@bg_bogen_var#1 v0: 20s  E_truth=6.84  swept=88%  path=18.9  pen=0.0000
+
+=== plots + tables ===
+  tables + aggregate plots in plots/exploration_comparison_3d_figures_timingtest_fps6
+  obstacle summary in plots/exploration_comparison_3d_figures_timingtest_fps6
+1 figures, spheres per figure: [4]
+method        kern  runs  max pen runs hit max off-surf s/mission len/round  viol pre-snap detour  E_truth  E_free
+dit630        ak       1   0.0000        0        0.008      36.5      3.33   0.0006/0.002   0.20     6.39    5.67
+dit630        rbf      1   0.0000        0        0.008      30.6      4.32   0.0007/0.001   0.00     4.07    3.49
+dits_old      ak       1   0.0000        0        0.008      23.8      4.11   0.0008/0.002   0.20     6.13    5.37
+dits_old      rbf      1   0.0000        0        0.008      19.3      4.13   0.0004/0.001   0.20     5.23    4.54
+gpgoal        ak       1   0.0000        0        0.008       5.9      4.89      nan/nan    nan     4.87    3.94
+gpgoal        rbf      1   0.0000        0        0.008       0.3      4.90      nan/nan    nan     4.80    3.98
+lawn          ak       1   0.0000        0        0.009       6.1      7.68      nan/nan    nan     7.67    7.04
+lawn          rbf      1   0.0000        0        0.009       0.5      7.68      nan/nan    nan     7.67    7.04
+linadam       ak       1   0.0000        0        0.009      17.2      4.60   0.0008/0.002   0.00     4.07    3.44
+linadam       rbf      1   0.0000        0        0.008      11.5      4.34   0.0006/0.001   0.20     6.75    5.97
+linray        ak       1   0.0000        0        0.008       6.4      4.93      nan/nan    nan     4.22    3.75
+linray        rbf      1   0.0000        0        0.008       0.8      4.93      nan/nan    nan     7.89    7.04
+lintsvec      ak       1   0.0000        0        0.008      14.4      3.74   0.0013/0.002   0.00     7.37    6.30
+lintsvec      rbf      1   0.0000        0        0.008       9.4      3.20   0.0013/0.003   0.00     9.14    7.93
+nooffset200   ak       1   0.0000        0        0.008      29.8      3.62   0.0009/0.002   0.20     6.08    5.25
+nooffset200   rbf      1   0.0000        0        0.008      23.7      3.42   0.0007/0.002   0.20     6.25    5.59
+rw            ak       1   0.0000        0        0.008      16.5      4.80      nan/nan    nan     8.71    7.98
+rw            rbf      1   0.0000        0        0.008       5.2      4.80      nan/nan    nan     8.71    7.98
+selfsup       ak       1   0.0000        0        0.007      19.9      3.78   0.0052/0.007   0.00     6.84    6.42
+selfsup       rbf      1   0.0000        0        0.008      14.0      3.80   0.0039/0.006   0.00     8.35    7.89
+tsp           ak       1   0.0000        0        0.008       6.6      1.70      nan/nan    nan     1.42    1.23
+tsp           rbf      1   0.0000        0        0.008       1.0      1.74      nan/nan    nan     1.60    1.49
+tsp_fill      ak       1   0.0000        0        0.009       6.8      4.88      nan/nan    nan    16.75   15.90
+tsp_fill      rbf      1   0.0000        0        0.008       1.2      4.88      nan/nan    nan    14.53   13.72
+unet630       ak       1   0.0000        0        0.008      34.3      4.69   0.0016/0.002   0.00     6.20    5.37
+unet630       rbf      1   0.0000        0        0.008      32.1      4.63   0.0012/0.002   0.00     6.18    5.23
+
+OK: no driven path enters a physical obstacle (3D world check)
+[job] Thu Nov 26 14:00:51 CET 2026 finished

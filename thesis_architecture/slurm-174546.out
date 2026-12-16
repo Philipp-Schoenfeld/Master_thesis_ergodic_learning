@@ -1,0 +1,25 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+device=cuda  n_per_shape=5  n_iters=100  conv_window=12  conv_tol=0.05
+loaded checkpoint epoch=None  (2.2s)
+5 holdout shapes: ['A', 'greek_upper_0', 'korean_5', 'digit_5', 'a_lc']
+WARNING:2026-10-19 12:25:59,089:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+  [A] gen ergodic error: mean=8.294 std=7.061
+  [greek_upper_0] gen ergodic error: mean=10.42 std=7.049
+  [korean_5] gen ergodic error: mean=4.828 std=0.9103
+  [digit_5] gen ergodic error: mean=6.541 std=0.8964
+  [a_lc] gen ergodic error: mean=1.921 std=0.8702
+SVGD batch: C=50 candidates (warm+cold), n_iters=100 — starting run_batch...
+run_batch done in 6.0s (1.193 ms/candidate-iter)
+OVERALL: {
+  "warm": {
+    "conv_iters_median": 9.0,
+    "conv_iters_mean": 17.0,
+    "final_err_median": 2.2115707397460938
+  },
+  "cold": {
+    "conv_iters_median": 12.0,
+    "conv_iters_mean": 24.16,
+    "final_err_median": 23.291961669921875
+  }
+}
+Saved -> eval_results/probe2.json  (total wall 22.1s)

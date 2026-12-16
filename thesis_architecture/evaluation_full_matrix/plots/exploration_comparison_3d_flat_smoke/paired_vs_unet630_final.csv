@@ -1,0 +1,17 @@
+kernel,method,metric,better_is,n_pairs,share_better_than_unet630,mean_diff_vs_unet630
+rbf,tsp,E_truth,lower,1,1.0,-0.4817230887711048
+rbf,tsp,E_belief,lower,1,0.0,1.5293377581983805
+rbf,tsp,swept06,higher,1,0.0,-0.15350735187530518
+rbf,tsp,belief_rmse,lower,1,0.0,0.044561423293445424
+rbf,tsp,belief_corr,higher,1,0.0,-0.09100040986568791
+rbf,tsp,out_gt_frac,lower,1,1.0,-0.07675319910049438
+rbf,tsp,in_hi50_frac,higher,1,1.0,0.058780789375305176
+rbf,tsp,cov,lower,1,0.0,0.012495869770646095
+rbf,tsp_fill,E_truth,lower,1,0.0,0.3674614690244198
+rbf,tsp_fill,E_belief,lower,1,0.0,1.0206639524549246
+rbf,tsp_fill,swept06,higher,1,1.0,0.0690680742263794
+rbf,tsp_fill,belief_rmse,lower,1,1.0,-0.025496187430812306
+rbf,tsp_fill,belief_corr,higher,1,1.0,0.08521632812972546
+rbf,tsp_fill,out_gt_frac,lower,1,0.0,0.03257650136947632
+rbf,tsp_fill,in_hi50_frac,higher,1,0.0,-0.0681050568819046
+rbf,tsp_fill,cov,lower,1,1.0,-0.004273472353816032

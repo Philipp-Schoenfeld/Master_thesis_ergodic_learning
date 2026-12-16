@@ -1,0 +1,129 @@
+/home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/optuna_search.py:525: ExperimentalWarning: Argument ``group`` is an experimental feature. The interface can change in the future.
+  sampler=optuna.samplers.TPESampler(
+[I 2026-09-14 14:27:38,709] A new study created in RDB with name: ideal_v2_gross_cluster
+WARNING:2026-09-14 14:27:43,352:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/multiprocessing/popen_fork.py:73: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = os.fork()
+[I 2026-09-14 14:35:19,884] Trial 0 finished with value: 0.297640838467086 and parameters: {'phi_model': 'eid', 'kappa': 6.347516377955791, 'svgd_iters': 150, 'debt_weight': 0.3834415188257777, 'visit_sat': 0.8125525342743981, 'visit_halflife': 4.466711898146784, 'phi_mode': 'density', 'n_particles': 512, 'gp_lengthscale': 0.1427571691783423, 'gp_variance': 2.789581290052466, 'gp_noise': 0.18759092183177928, 'gp_res': 32, 'max_obs': 93, 'visit_bandwidth': 0.03863592736317603, 'cfg_weight': 3.8340067511487517, 'flow_steps': 125}. Best is trial 0 with value: 0.297640838467086.
+[I 2026-09-14 14:39:03,948] Trial 1 finished with value: 0.32102989739655513 and parameters: {'phi_model': 'mass', 'w': 0.6008861504501792, 'svgd_iters': 100, 'debt_weight': 0.9437480785146242, 'visit_sat': 0.7136382691931351, 'visit_halflife': 3.196309254303395, 'phi_mode': 'density', 'n_particles': 256, 'gp_lengthscale': 0.027698135945578222, 'gp_variance': 0.5994508621030351, 'gp_noise': 0.029730254214469846, 'gp_res': 64, 'max_obs': 28, 'visit_bandwidth': 0.040970237325049515, 'cfg_weight': 2.9593249763961955, 'flow_steps': 75}. Best is trial 0 with value: 0.297640838467086.
+[I 2026-09-14 14:40:03,091] Trial 2 pruned. 
+[I 2026-09-14 14:40:32,450] Trial 3 pruned. 
+[I 2026-09-14 14:41:41,493] Trial 4 finished with value: 0.2779403160249696 and parameters: {'phi_model': 'stretch', 'kappa': 1.914684152633762, 'svgd_iters': 0, 'debt_weight': 0.30157481667454933, 'visit_sat': 0.6941561837434165, 'visit_halflife': 2.6755820540783306, 'phi_mode': 'uniform', 'n_particles': 512, 'gp_lengthscale': 0.0853125870481044, 'gp_variance': 1.529227743814138, 'gp_noise': 0.07053520201970494, 'gp_res': 48, 'max_obs': 189, 'visit_bandwidth': 0.12480521857599115, 'cfg_weight': 3.111665750621099, 'flow_steps': 25}. Best is trial 4 with value: 0.2779403160249696.
+[I 2026-09-14 14:45:44,615] Trial 5 finished with value: 0.28096628355039505 and parameters: {'phi_model': 'mass', 'w': 0.16143798456449737, 'svgd_iters': 125, 'debt_weight': 0.8073189587250107, 'visit_sat': 0.612190664753134, 'visit_halflife': 3.5538747291949973, 'phi_mode': 'density', 'n_particles': 512, 'gp_lengthscale': 0.1736877747437999, 'gp_variance': 0.25825287887475973, 'gp_noise': 0.029399656732859047, 'gp_res': 32, 'max_obs': 27, 'visit_bandwidth': 0.022407833279879816, 'cfg_weight': 3.381093110072262, 'flow_steps': 50}. Best is trial 4 with value: 0.2779403160249696.
+[I 2026-09-14 14:49:19,336] Trial 6 finished with value: 0.2723376214994621 and parameters: {'phi_model': 'eid', 'kappa': 0.40736719756278017, 'svgd_iters': 150, 'debt_weight': 0.613965955965896, 'visit_sat': 0.5820695227224625, 'visit_halflife': 4.924324822659282, 'phi_mode': 'uniform', 'n_particles': 512, 'gp_lengthscale': 0.12949430463642073, 'gp_variance': 0.9738930370209965, 'gp_noise': 0.019763927515830938, 'gp_res': 64, 'max_obs': 109, 'visit_bandwidth': 0.06910773910802252, 'cfg_weight': 1.5388110326789044, 'flow_steps': 25}. Best is trial 6 with value: 0.2723376214994621.
+[I 2026-09-14 14:51:10,827] Trial 7 finished with value: 0.29255187187282616 and parameters: {'phi_model': 'ei', 'xi': 0.06160673326852023, 'svgd_iters': 25, 'debt_weight': 0.02065099946572868, 'visit_sat': 0.7825407884525273, 'visit_halflife': 2.900128631168509, 'phi_mode': 'quantile', 'n_particles': 256, 'phi_quantile': 0.738437467130051, 'gp_lengthscale': 0.031963617264988815, 'gp_variance': 3.509259482751602, 'gp_noise': 0.07842289480185188, 'gp_res': 48, 'max_obs': 28, 'visit_bandwidth': 0.08736609281098623, 'cfg_weight': 1.0769881541635948, 'flow_steps': 50}. Best is trial 6 with value: 0.2723376214994621.
+[I 2026-09-14 14:52:33,457] Trial 8 pruned. 
+[I 2026-09-14 14:53:12,982] Trial 9 pruned. 
+[I 2026-09-14 14:53:24,366] Trial 10 pruned. 
+[I 2026-09-14 14:53:47,950] Trial 11 pruned. 
+[I 2026-09-14 14:58:27,555] Trial 12 finished with value: 0.2895097086986323 and parameters: {'phi_model': 'ei', 'xi': 0.275312277275098, 'svgd_iters': 75, 'debt_weight': 0.4569114216457658, 'visit_sat': 0.8938372692069007, 'visit_halflife': 3.939529713264394, 'phi_mode': 'quantile', 'n_particles': 256, 'phi_quantile': 0.7054229141895114, 'gp_lengthscale': 0.09970839747226987, 'gp_variance': 0.4863548108172117, 'gp_noise': 0.016175802045686367, 'gp_res': 48, 'max_obs': 172, 'visit_bandwidth': 0.07943904893600141, 'cfg_weight': 3.8556234304982087, 'flow_steps': 125}. Best is trial 6 with value: 0.2723376214994621.
+[I 2026-09-14 14:58:38,280] Trial 13 pruned. 
+[I 2026-09-14 15:04:51,853] Trial 14 pruned. 
+[I 2026-09-14 15:12:50,601] Trial 15 pruned. 
+[I 2026-09-14 15:13:05,096] Trial 16 pruned. 
+[I 2026-09-14 15:14:12,901] Trial 17 finished with value: 0.27063827940764695 and parameters: {'phi_model': 'niveau', 'tau': 0.4125992511400977, 'svgd_iters': 0, 'debt_weight': 0.3484759890334971, 'visit_sat': 0.7660877730559142, 'visit_halflife': 5.603858608571194, 'phi_mode': 'density', 'n_particles': 512, 'gp_lengthscale': 0.07895795593083561, 'gp_variance': 0.5474498075908097, 'gp_noise': 0.010948055178314877, 'gp_res': 32, 'max_obs': 206, 'visit_bandwidth': 0.03163429085427701, 'cfg_weight': 2.2178269659048513, 'flow_steps': 25}. Best is trial 17 with value: 0.27063827940764695.
+[I 2026-09-14 15:15:05,970] Trial 18 pruned. 
+[I 2026-09-14 15:15:59,086] Trial 19 pruned. 
+[I 2026-09-14 15:16:58,898] Trial 20 pruned. 
+[I 2026-09-14 15:17:42,063] Trial 21 pruned. 
+[I 2026-09-14 15:18:16,032] Trial 22 pruned. 
+[I 2026-09-14 15:19:30,772] Trial 23 pruned. 
+[I 2026-09-14 15:19:48,139] Trial 24 pruned. 
+[I 2026-09-14 15:21:12,927] Trial 25 pruned. 
+[I 2026-09-14 15:21:47,212] Trial 26 pruned. 
+[I 2026-09-14 15:25:51,250] Trial 27 pruned. 
+[I 2026-09-14 15:27:51,984] Trial 28 pruned. 
+[I 2026-09-14 15:32:26,729] Trial 29 finished with value: 0.2724904342199808 and parameters: {'phi_model': 'ei', 'xi': 0.005799201247183012, 'svgd_iters': 50, 'debt_weight': 0.6002128681312939, 'visit_sat': 0.966877565734342, 'visit_halflife': 1.6085100054904282, 'phi_mode': 'density', 'n_particles': 128, 'gp_lengthscale': 0.04559512625814715, 'gp_variance': 0.6013055749688805, 'gp_noise': 0.038141725340949284, 'gp_res': 64, 'max_obs': 119, 'visit_bandwidth': 0.05768874844695421, 'cfg_weight': 2.733128272950521, 'flow_steps': 175}. Best is trial 17 with value: 0.27063827940764695.
+[I 2026-09-14 15:33:11,562] Trial 30 pruned. 
+[I 2026-09-14 15:33:33,962] Trial 31 pruned. 
+[I 2026-09-14 15:36:05,792] Trial 32 finished with value: 0.27075306649942615 and parameters: {'phi_model': 'mi', 'kappa': 4.601935864614608, 'svgd_iters': 25, 'debt_weight': 0.9738186968459833, 'visit_sat': 0.24612215312140012, 'visit_halflife': 2.681306799925569, 'phi_mode': 'quantile', 'n_particles': 512, 'phi_quantile': 0.2760830886247251, 'gp_lengthscale': 0.0964469940535883, 'gp_variance': 0.34056078580325044, 'gp_noise': 0.039548822278507804, 'gp_res': 96, 'max_obs': 19, 'visit_bandwidth': 0.13429253389936258, 'cfg_weight': 3.2044413238916833, 'flow_steps': 50, 'phi_gamma': 2.77813295966862}. Best is trial 17 with value: 0.27063827940764695.
+[I 2026-09-14 15:36:25,197] Trial 33 pruned. 
+[I 2026-09-14 15:39:13,869] Trial 34 finished with value: 0.2699246515255988 and parameters: {'phi_model': 'niveau', 'tau': 0.8592346128560354, 'svgd_iters': 100, 'debt_weight': 0.10747256776880454, 'visit_sat': 0.35879005205250536, 'visit_halflife': 3.9252771939536313, 'phi_mode': 'quantile', 'n_particles': 512, 'phi_quantile': 0.28866737928450836, 'gp_lengthscale': 0.09586554582917975, 'gp_variance': 1.472725927796707, 'gp_noise': 0.17142706271490596, 'gp_res': 48, 'max_obs': 254, 'visit_bandwidth': 0.03681624893503095, 'cfg_weight': 2.4143719580627963, 'flow_steps': 25}. Best is trial 34 with value: 0.2699246515255988.
+[I 2026-09-14 15:39:41,252] Trial 35 pruned. 
+[W 2026-09-14 15:40:11,820] Trial 36 failed with parameters: {'phi_model': 'ei', 'xi': 0.0025722722117922695, 'svgd_iters': 0, 'debt_weight': 0.9416677953897564, 'visit_sat': 0.35049276848810296, 'visit_halflife': 1.8942320214162311, 'phi_mode': 'uniform', 'n_particles': 128, 'gp_lengthscale': 0.054640027422922545, 'gp_variance': 2.1405830640419117, 'gp_noise': 0.015254216469108978, 'gp_res': 32, 'max_obs': 111, 'visit_bandwidth': 0.1387269643151125, 'cfg_weight': 2.573731202435878, 'flow_steps': 75} because of the following error: ValueError('cannot convert float NaN to integer').
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/optuna/study/_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/optuna_search.py", line 355, in _objective
+    _J, best, rows = run_trial(
+                     ~~~~~~~~~^
+        cfg, planner, truths, names, args_ns.n_max, seed, pool,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        # Stufen unterschiedlich teuer sind.
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        step_base=i * args_ns.n_max, js_done=js)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/optuna_search.py", line 292, in run_trial
+    rows += m.round(r, n_max=n_max)
+            ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/mission.py", line 620, in round
+    seg = self._execute_one_unit(curve, i)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/mission.py", line 518, in _execute_one_unit
+    n_pts = max(8, int(round(PTS_PER_UNIT * path_length(seg) / LENGTH_UNIT)))
+                       ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: cannot convert float NaN to integer
+[W 2026-09-14 15:40:11,826] Trial 36 failed with value None.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/optuna_search.py", line 602, in <module>
+    main()
+    ~~~~^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/optuna_search.py", line 581, in main
+    study.optimize(make_objective(planner, truths, names, a, pool),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   n_trials=a.trials,
+                   ^^^^^^^^^^^^^^^^^^
+                   timeout=(a.timeout_h * 3600 if a.timeout_h else None),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   gc_after_trial=True,
+                   ^^^^^^^^^^^^^^^^^^^^
+                   callbacks=[_pause_callback])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/optuna/study/study.py", line 502, in optimize
+    _optimize(
+    ~~~~~~~~~^
+        study=self,
+        ^^^^^^^^^^^
+    ...<7 lines>...
+        show_progress_bar=show_progress_bar,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/optuna/study/_optimize.py", line 68, in _optimize
+    _optimize_sequential(
+    ~~~~~~~~~~~~~~~~~~~~^
+        study,
+        ^^^^^^
+    ...<8 lines>...
+        progress_bar=progress_bar,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/optuna/study/_optimize.py", line 165, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/optuna/study/_optimize.py", line 263, in _run_trial
+    raise func_err
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/optuna/study/_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/optuna_search.py", line 355, in _objective
+    _J, best, rows = run_trial(
+                     ~~~~~~~~~^
+        cfg, planner, truths, names, args_ns.n_max, seed, pool,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        # Stufen unterschiedlich teuer sind.
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        step_base=i * args_ns.n_max, js_done=js)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/optuna_search.py", line 292, in run_trial
+    rows += m.round(r, n_max=n_max)
+            ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/mission.py", line 620, in round
+    seg = self._execute_one_unit(curve, i)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/mission.py", line 518, in _execute_one_unit
+    n_pts = max(8, int(round(PTS_PER_UNIT * path_length(seg) / LENGTH_UNIT)))
+                       ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: cannot convert float NaN to integer
+srun: error: cn14: task 0: Exited with exit code 1

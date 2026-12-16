@@ -1,0 +1,45 @@
+[10:30:49] NP pretraining test start
+  Loading density grids... (device=cuda)
+  750 train / 25 val shapes
+  AK reference K=32: rel. L2 0.785, corr 0.597
+  AK reference K=128: rel. L2 0.495, corr 0.838
+  NP params: 614,146
+  step 500: nll -1.2540  K32_rel_l2 0.924  K32_corr 0.629  K128_rel_l2 0.815  K128_corr 0.762
+  step 1000: nll -1.4623  K32_rel_l2 0.923  K32_corr 0.658  K128_rel_l2 0.809  K128_corr 0.794
+  step 1500: nll -1.5444  K32_rel_l2 0.852  K32_corr 0.663  K128_rel_l2 0.746  K128_corr 0.802
+  step 2000: nll -1.5915  K32_rel_l2 0.861  K32_corr 0.672  K128_rel_l2 0.717  K128_corr 0.813
+  step 2500: nll -1.4569  K32_rel_l2 0.844  K32_corr 0.680  K128_rel_l2 0.699  K128_corr 0.817
+  step 3000: nll -1.9027  K32_rel_l2 0.834  K32_corr 0.681  K128_rel_l2 0.687  K128_corr 0.818
+  Final: val/K32_rel_l2 0.834  val/K32_corr 0.681  val/K128_rel_l2 0.687  val/K128_corr 0.818
+  Saved -> checkpoints/test/belief_np_date_10_23_10h31min_D128_K32-128_n0.01_final.pt
+[10:35:38] NP pretraining test done
+Using NP belief: checkpoints/test/belief_np_date_10_23_10h31min_D128_K32-128_n0.01_final.pt
+[10:35:38] Flow training test start
+
+======================================================================
+  Particle Cross-Attention Flow Matching
+  device=cuda  nxi=25  D=384  n_particles=256
+  epochs=3  sample_mode=uniform
+  CFG: p_drop=0.1  cfg_weight=2.0
+======================================================================
+  Precomputing 128x128 density grids for all shapes (this takes a moment)...
+  Loaded 750 train shapes and 25 val shapes from DB
+  Training: 750 shapes, 11250 samples
+  Predicting NP beliefs from 32-128 measurements (noise std 0.01); NP trained on K 32-128, noise 0.01: checkpoints/test/belief_np_date_10_23_10h31min_D128_K32-128_n0.01_final.pt
+  Belief pool 1/8: 750 shapes, K=81 measurements each
+  Belief pool 2/8: 750 shapes, K=85 measurements each
+  Belief pool 3/8: 750 shapes, K=37 measurements each
+  Belief pool 4/8: 750 shapes, K=65 measurements each
+  Belief pool 5/8: 750 shapes, K=97 measurements each
+  Belief pool 6/8: 750 shapes, K=94 measurements each
+  Belief pool 7/8: 750 shapes, K=83 measurements each
+  Belief pool 8/8: 750 shapes, K=70 measurements each
+  Belief pool 1/1: 25 shapes, K=93 measurements each
+  Model params: 87,333,506
+
+  Ergodic loss term active: metric=fourier, K=8 (64 modes), weight=300.0, t_power=2.0
+  Training complete!
+  Checkpoint saved -> checkpoints/test/cond_particles_crossattn_flow_matching_particle_ergodic_date_10_23_10h35min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_final.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_10h35min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_train.png
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_23_10h35min_nxi25_D384_N256_C15_flip0.0_ERGLOSS-w300-K8-tp2_BELIEF-NP-K32-128-n0.01-P8_holdout.png
+[10:48:44] Flow training test done

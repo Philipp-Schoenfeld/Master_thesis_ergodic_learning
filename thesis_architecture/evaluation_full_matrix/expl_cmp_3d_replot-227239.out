@@ -1,0 +1,14 @@
+[job] Mon Nov 23 09:58:57 CET 2026 node=gn02 plane=flat
+25 heldout shapes, plane=flat, methods=['rw', 'lawn', 'gpgoal', 'linray', 'tsp', 'tsp_fill', 'linadam', 'lintsvec', 'unet630', 'dit630', 'dits_old', 'nooffset200', 'selfsup'], kernels=['rbf', 'ak'], db=/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/plots/exploration_comparison_3d_flat/exploration_comparison.db
+
+=== plots + tables ===
+  tables + aggregate plots in /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/plots/exploration_comparison_3d_flat
+12 methods, 25 shapes, 7 variants, 5 rounds
+  saved plots/exploration_comparison_3d_flat/summary/01_rank_scorecard.png
+  saved plots/exploration_comparison_3d_flat/summary/02_winrate_matrix.png
+  saved plots/exploration_comparison_3d_flat/summary/03_final_metrics_dots.png
+  saved plots/exploration_comparison_3d_flat/summary/04_per_shape_heatmap.png
+  saved plots/exploration_comparison_3d_flat/summary/05_rank_over_rounds.png
+  saved plots/exploration_comparison_3d_flat/summary/06_efficiency.png
+  saved plots/exploration_comparison_3d_flat/summary/07_distributions.png
+[job] Mon Nov 23 11:47:18 CET 2026 finished

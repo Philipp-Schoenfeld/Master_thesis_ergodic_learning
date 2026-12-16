@@ -1,0 +1,448 @@
+[job] Fri Oct  9 13:08:11 CEST 2026 selfsup additive run (9 sets) -> results/mission_eval_20261006
+[mission] 25 shapes: ['A', 'greek_upper_0', 'korean_5', 'digit_5', 'a_lc', 'rand_gmm_10', 'rand_gmm_20', 'rand_ana_poly_10', 'rand_ana_poly_20', 'rand_ana_poly_30', 'rand_gmm_complex_0', 'rand_gmm_complex_10', 'rand_gmm_complex_20', 'rand_gmm_complex_30', 'rand_ana_poly_complex_0', 'rand_ana_poly_complex_10', 'rand_ana_poly_complex_20', 'rand_ana_poly_complex_30', 'organic_0', 'organic_10', 'organic_20', 'organic_30', 'cjk_0', 'cjk_10', 'cjk_20']
+[mission] 9 mission sets x 25 shapes; 30 candidates x 1500 refinement iterations per round; refiner=tsvec, svgd=mixed, workers=2
+[mission] selfsup/lse/half_known: resumed, replayed 75 stored rounds
+[mission] selfsup/lse/half_known round 4: 25 shapes planned, 0/25 at >= 99%, SVGD batch 37 s, 0.7 min
+[mission] selfsup/ucb/half_known round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 41 s, 0.9 min
+[mission] selfsup/eid/half_known round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 34 s, 0.9 min
+[mission] selfsup/lse/ten_samples round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 44 s, 1.2 min
+[mission] selfsup/lse/half_known round 5: 25 shapes planned, 0/25 at >= 99%, SVGD batch 41 s, 1.4 min
+[mission] selfsup/ucb/half_known round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 37 s, 1.6 min
+[mission] selfsup/eid/half_known round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 29 s, 1.6 min
+[mission] selfsup/lse/ten_samples round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 38 s, 1.9 min
+[mission] selfsup/lse/half_known round 6: 25 shapes planned, 0/25 at >= 99%, SVGD batch 37 s, 2.0 min
+[mission] selfsup/ucb/half_known round 3: 25 shapes planned, 0/25 at >= 99%, SVGD batch 38 s, 2.2 min
+[mission] selfsup/eid/half_known round 3: 25 shapes planned, 0/25 at >= 99%, SVGD batch 30 s, 2.2 min
+[mission] selfsup/lse/ten_samples round 3: 25 shapes planned, 0/25 at >= 99%, SVGD batch 38 s, 2.5 min
+[mission] selfsup/lse/half_known round 7: 25 shapes planned, 0/25 at >= 99%, SVGD batch 38 s, 2.7 min
+[mission] selfsup/ucb/half_known round 4: 25 shapes planned, 0/25 at >= 99%, SVGD batch 37 s, 2.9 min
+[mission] selfsup/eid/half_known round 4: 25 shapes planned, 0/25 at >= 99%, SVGD batch 29 s, 2.9 min
+[mission] selfsup/lse/ten_samples round 4: 25 shapes planned, 0/25 at >= 99%, SVGD batch 39 s, 3.2 min
+[mission] selfsup/lse/half_known round 8: 25 shapes planned, 1/25 at >= 99%, SVGD batch 37 s, 3.4 min
+[mission] selfsup/ucb/half_known round 5: 25 shapes planned, 1/25 at >= 99%, SVGD batch 38 s, 3.5 min
+[mission] selfsup/eid/half_known round 5: 25 shapes planned, 1/25 at >= 99%, SVGD batch 30 s, 3.6 min
+[mission] selfsup/lse/ten_samples round 5: 25 shapes planned, 0/25 at >= 99%, SVGD batch 38 s, 3.8 min
+[mission] selfsup/lse/half_known round 9: 24 shapes planned, 1/25 at >= 99%, SVGD batch 38 s, 4.0 min
+[mission] selfsup/ucb/half_known round 6: 24 shapes planned, 1/25 at >= 99%, SVGD batch 37 s, 4.2 min
+[mission] selfsup/eid/half_known round 6: 24 shapes planned, 2/25 at >= 99%, SVGD batch 30 s, 4.2 min
+[mission] selfsup/lse/ten_samples round 6: 25 shapes planned, 0/25 at >= 99%, SVGD batch 38 s, 4.5 min
+[mission] selfsup/lse/half_known round 10: 24 shapes planned, 1/25 at >= 99%, SVGD batch 37 s, 4.7 min
+[mission] selfsup/eid/half_known round 7: 23 shapes planned, 4/25 at >= 99%, SVGD batch 30 s, 4.9 min
+[mission] selfsup/ucb/half_known round 7: 24 shapes planned, 1/25 at >= 99%, SVGD batch 38 s, 4.9 min
+[mission] selfsup/lse/ten_samples round 7: 25 shapes planned, 1/25 at >= 99%, SVGD batch 38 s, 5.2 min
+[mission] selfsup/lse/half_known round 11: 24 shapes planned, 2/25 at >= 99%, SVGD batch 39 s, 5.3 min
+[mission] selfsup/eid/half_known round 8: 21 shapes planned, 5/25 at >= 99%, SVGD batch 37 s, 5.5 min
+[mission] selfsup/ucb/half_known round 8: 24 shapes planned, 1/25 at >= 99%, SVGD batch 30 s, 5.5 min
+[mission] selfsup/lse/ten_samples round 8: 24 shapes planned, 1/25 at >= 99%, SVGD batch 39 s, 5.8 min
+[mission] selfsup/lse/half_known round 12: 23 shapes planned, 2/25 at >= 99%, SVGD batch 37 s, 6.0 min
+[mission] selfsup/eid/half_known round 9: 20 shapes planned, 6/25 at >= 99%, SVGD batch 27 s, 6.0 min
+[mission] selfsup/ucb/half_known round 9: 24 shapes planned, 1/25 at >= 99%, SVGD batch 37 s, 6.3 min
+[mission] selfsup/lse/ten_samples round 9: 24 shapes planned, 1/25 at >= 99%, SVGD batch 36 s, 6.4 min
+[mission] selfsup/eid/half_known round 10: 19 shapes planned, 6/25 at >= 99%, SVGD batch 37 s, 6.6 min
+[mission] selfsup/lse/half_known round 13: 23 shapes planned, 2/25 at >= 99%, SVGD batch 31 s, 6.6 min
+[mission] selfsup/ucb/half_known round 10: 24 shapes planned, 1/25 at >= 99%, SVGD batch 37 s, 6.9 min
+[mission] selfsup/lse/ten_samples round 10: 24 shapes planned, 1/25 at >= 99%, SVGD batch 38 s, 7.1 min
+[mission] selfsup/eid/half_known round 11: 19 shapes planned, 7/25 at >= 99%, SVGD batch 27 s, 7.1 min
+[mission] selfsup/lse/half_known round 14: 23 shapes planned, 2/25 at >= 99%, SVGD batch 36 s, 7.4 min
+[mission] selfsup/ucb/half_known round 11: 24 shapes planned, 4/25 at >= 99%, SVGD batch 38 s, 7.6 min
+[mission] selfsup/eid/half_known round 12: 18 shapes planned, 8/25 at >= 99%, SVGD batch 35 s, 7.7 min
+[mission] selfsup/lse/ten_samples round 11: 24 shapes planned, 2/25 at >= 99%, SVGD batch 36 s, 7.8 min
+[mission] selfsup/lse/half_known round 15: 23 shapes planned, 2/25 at >= 99%, SVGD batch 37 s, 8.0 min
+[mission] selfsup/ucb/half_known round 12: 21 shapes planned, 4/25 at >= 99%, SVGD batch 27 s, 8.0 min
+[mission] selfsup/eid/half_known round 13: 17 shapes planned, 9/25 at >= 99%, SVGD batch 27 s, 8.2 min
+[mission] selfsup/lse/ten_samples round 12: 23 shapes planned, 2/25 at >= 99%, SVGD batch 37 s, 8.5 min
+[mission] selfsup/ucb/half_known round 13: 21 shapes planned, 4/25 at >= 99%, SVGD batch 19 s, 8.5 min
+[mission] selfsup/lse/half_known round 16: 23 shapes planned, 2/25 at >= 99%, SVGD batch 28 s, 8.5 min
+[mission] selfsup/eid/half_known round 14: 16 shapes planned, 9/25 at >= 99%, SVGD batch 36 s, 8.9 min
+[mission] selfsup/lse/ten_samples round 13: 23 shapes planned, 3/25 at >= 99%, SVGD batch 35 s, 9.1 min
+[mission] selfsup/ucb/half_known round 14: 21 shapes planned, 4/25 at >= 99%, SVGD batch 36 s, 9.3 min
+[mission] selfsup/lse/half_known round 17: 23 shapes planned, 2/25 at >= 99%, SVGD batch 29 s, 9.3 min
+[mission] selfsup/eid/half_known round 15: 16 shapes planned, 10/25 at >= 99%, SVGD batch 37 s, 9.5 min
+[mission] selfsup/lse/ten_samples round 14: 22 shapes planned, 3/25 at >= 99%, SVGD batch 35 s, 9.7 min
+[mission] selfsup/ucb/half_known round 15: 21 shapes planned, 5/25 at >= 99%, SVGD batch 26 s, 9.7 min
+[mission] selfsup/lse/half_known round 18: 23 shapes planned, 2/25 at >= 99%, SVGD batch 35 s, 10.0 min
+[mission] selfsup/eid/half_known round 16: 15 shapes planned, 11/25 at >= 99%, SVGD batch 36 s, 10.1 min
+[mission] selfsup/ucb/half_known round 16: 20 shapes planned, 5/25 at >= 99%, SVGD batch 34 s, 10.3 min
+[mission] selfsup/lse/ten_samples round 15: 22 shapes planned, 4/25 at >= 99%, SVGD batch 28 s, 10.3 min
+[mission] selfsup/lse/half_known round 19: 23 shapes planned, 2/25 at >= 99%, SVGD batch 35 s, 10.6 min
+[mission] selfsup/eid/half_known round 17: 14 shapes planned, 11/25 at >= 99%, SVGD batch 28 s, 10.6 min
+[mission] selfsup/ucb/half_known round 17: 20 shapes planned, 6/25 at >= 99%, SVGD batch 33 s, 10.9 min
+[mission] selfsup/lse/ten_samples round 16: 21 shapes planned, 5/25 at >= 99%, SVGD batch 34 s, 11.0 min
+[mission] selfsup/lse/half_known round 20: 23 shapes planned, 3/25 at >= 99%, SVGD batch 34 s, 11.2 min
+[mission] selfsup/eid/half_known round 18: 14 shapes planned, 11/25 at >= 99%, SVGD batch 27 s, 11.2 min
+[mission] selfsup/ucb/half_known round 18: 19 shapes planned, 6/25 at >= 99%, SVGD batch 35 s, 11.5 min
+[mission] selfsup/lse/ten_samples round 17: 20 shapes planned, 5/25 at >= 99%, SVGD batch 35 s, 11.6 min
+[mission] selfsup/lse/half_known round 21: 22 shapes planned, 3/25 at >= 99%, SVGD batch 27 s, 11.7 min
+[mission] selfsup/eid/half_known round 19: 14 shapes planned, 11/25 at >= 99%, SVGD batch 28 s, 11.8 min
+[mission] selfsup/ucb/half_known round 19: 19 shapes planned, 6/25 at >= 99%, SVGD batch 34 s, 12.1 min
+[mission] selfsup/lse/ten_samples round 18: 20 shapes planned, 5/25 at >= 99%, SVGD batch 34 s, 12.2 min
+[mission] selfsup/lse/half_known round 22: 22 shapes planned, 3/25 at >= 99%, SVGD batch 34 s, 12.4 min
+[mission] selfsup/eid/half_known round 20: 14 shapes planned, 11/25 at >= 99%, SVGD batch 27 s, 12.4 min
+[mission] selfsup/ucb/half_known round 20: 19 shapes planned, 6/25 at >= 99%, SVGD batch 34 s, 12.7 min
+[mission] selfsup/lse/ten_samples round 19: 20 shapes planned, 6/25 at >= 99%, SVGD batch 35 s, 12.8 min
+[mission] selfsup/lse/half_known round 23: 22 shapes planned, 3/25 at >= 99%, SVGD batch 27 s, 12.9 min
+[mission] selfsup/eid/half_known round 21: 14 shapes planned, 11/25 at >= 99%, SVGD batch 27 s, 13.0 min
+[mission] selfsup/ucb/half_known round 21: 19 shapes planned, 6/25 at >= 99%, SVGD batch 34 s, 13.3 min
+[mission] selfsup/lse/ten_samples round 20: 19 shapes planned, 6/25 at >= 99%, SVGD batch 34 s, 13.4 min
+[mission] selfsup/lse/half_known round 24: 22 shapes planned, 4/25 at >= 99%, SVGD batch 27 s, 13.4 min
+[mission] selfsup/eid/half_known round 22: 14 shapes planned, 11/25 at >= 99%, SVGD batch 28 s, 13.6 min
+[mission] selfsup/ucb/half_known round 22: 19 shapes planned, 6/25 at >= 99%, SVGD batch 34 s, 13.9 min
+[mission] selfsup/lse/ten_samples round 21: 19 shapes planned, 7/25 at >= 99%, SVGD batch 34 s, 14.0 min
+[mission] selfsup/lse/half_known round 25: 21 shapes planned, 4/25 at >= 99%, SVGD batch 34 s, 14.2 min
+[mission] selfsup/eid/half_known round 23: 14 shapes planned, 11/25 at >= 99%, SVGD batch 27 s, 14.2 min
+[mission] selfsup/ucb/half_known round 23: 19 shapes planned, 6/25 at >= 99%, SVGD batch 34 s, 14.5 min
+[mission] selfsup/lse/ten_samples round 22: 18 shapes planned, 7/25 at >= 99%, SVGD batch 35 s, 14.6 min
+[mission] selfsup/lse/half_known round 26: 21 shapes planned, 4/25 at >= 99%, SVGD batch 35 s, 14.8 min
+[mission] selfsup/eid/half_known round 24: 14 shapes planned, 11/25 at >= 99%, SVGD batch 28 s, 14.8 min
+[mission] selfsup/ucb/half_known round 24: 19 shapes planned, 6/25 at >= 99%, SVGD batch 34 s, 15.1 min
+[mission] selfsup/lse/ten_samples round 23: 18 shapes planned, 7/25 at >= 99%, SVGD batch 34 s, 15.2 min
+[mission] selfsup/lse/half_known round 27: 21 shapes planned, 4/25 at >= 99%, SVGD batch 26 s, 15.2 min
+[mission] selfsup/eid/half_known round 25: 14 shapes planned, 11/25 at >= 99%, SVGD batch 27 s, 15.4 min
+[mission] selfsup/ucb/half_known round 25: 19 shapes planned, 6/25 at >= 99%, SVGD batch 34 s, 15.6 min
+[mission] selfsup/lse/ten_samples round 24: 18 shapes planned, 7/25 at >= 99%, SVGD batch 27 s, 15.7 min
+[mission] selfsup/lse/half_known round 28: 21 shapes planned, 4/25 at >= 99%, SVGD batch 34 s, 15.9 min
+[mission] selfsup/eid/half_known round 26: 14 shapes planned, 11/25 at >= 99%, SVGD batch 27 s, 16.0 min
+[mission] selfsup/ucb/half_known round 26: 19 shapes planned, 6/25 at >= 99%, SVGD batch 33 s, 16.2 min
+[mission] selfsup/lse/ten_samples round 25: 18 shapes planned, 7/25 at >= 99%, SVGD batch 34 s, 16.4 min
+[mission] selfsup/lse/half_known round 29: 21 shapes planned, 4/25 at >= 99%, SVGD batch 34 s, 16.5 min
+[mission] selfsup/eid/half_known round 27: 14 shapes planned, 12/25 at >= 99%, SVGD batch 27 s, 16.5 min
+[mission] selfsup/ucb/half_known round 27: 19 shapes planned, 6/25 at >= 99%, SVGD batch 35 s, 16.8 min
+[mission] selfsup/lse/ten_samples round 26: 18 shapes planned, 7/25 at >= 99%, SVGD batch 36 s, 17.0 min
+[mission] selfsup/lse/half_known round 30: 21 shapes planned, 4/25 at >= 99%, SVGD batch 35 s, 17.1 min
+[mission] selfsup/eid/half_known round 28: 13 shapes planned, 12/25 at >= 99%, SVGD batch 28 s, 17.1 min
+[mission] selfsup/ucb/half_known round 28: 19 shapes planned, 6/25 at >= 99%, SVGD batch 34 s, 17.4 min
+[mission] selfsup/lse/ten_samples round 27: 18 shapes planned, 7/25 at >= 99%, SVGD batch 33 s, 17.6 min
+[mission] selfsup/eid/half_known round 29: 13 shapes planned, 12/25 at >= 99%, SVGD batch 34 s, 17.7 min
+[mission] selfsup/lse/half_known round 31: 21 shapes planned, 4/25 at >= 99%, SVGD batch 35 s, 17.9 min
+[mission] selfsup/ucb/half_known round 29: 19 shapes planned, 6/25 at >= 99%, SVGD batch 26 s, 17.9 min
+[mission] selfsup/lse/ten_samples round 28: 18 shapes planned, 8/25 at >= 99%, SVGD batch 35 s, 18.2 min
+[mission] selfsup/eid/half_known round 30: 13 shapes planned, 12/25 at >= 99%, SVGD batch 26 s, 18.2 min
+[mission] selfsup/lse/half_known round 32: 21 shapes planned, 4/25 at >= 99%, SVGD batch 33 s, 18.4 min
+[mission] selfsup/ucb/half_known round 30: 19 shapes planned, 6/25 at >= 99%, SVGD batch 35 s, 18.6 min
+[mission] selfsup/lse/ten_samples round 29: 17 shapes planned, 8/25 at >= 99%, SVGD batch 26 s, 18.6 min
+[mission] selfsup/eid/half_known round 31: 13 shapes planned, 12/25 at >= 99%, SVGD batch 34 s, 18.9 min
+[mission] selfsup/ucb/half_known round 31: 19 shapes planned, 6/25 at >= 99%, SVGD batch 25 s, 19.0 min
+[mission] selfsup/lse/half_known round 33: 21 shapes planned, 4/25 at >= 99%, SVGD batch 35 s, 19.1 min
+[mission] selfsup/lse/ten_samples round 30: 17 shapes planned, 8/25 at >= 99%, SVGD batch 19 s, 19.1 min
+[mission] selfsup/eid/half_known round 32: 13 shapes planned, 12/25 at >= 99%, SVGD batch 35 s, 19.5 min
+[mission] selfsup/ucb/half_known round 32: 19 shapes planned, 6/25 at >= 99%, SVGD batch 33 s, 19.6 min
+[mission] selfsup/lse/half_known round 34: 21 shapes planned, 4/25 at >= 99%, SVGD batch 27 s, 19.7 min
+[mission] selfsup/lse/ten_samples round 31: 17 shapes planned, 8/25 at >= 99%, SVGD batch 27 s, 19.8 min
+[mission] selfsup/eid/half_known round 33: 13 shapes planned, 12/25 at >= 99%, SVGD batch 35 s, 20.1 min
+[mission] selfsup/ucb/half_known round 33: 19 shapes planned, 7/25 at >= 99%, SVGD batch 34 s, 20.2 min
+[mission] selfsup/lse/half_known round 35: 21 shapes planned, 4/25 at >= 99%, SVGD batch 27 s, 20.3 min
+[mission] selfsup/lse/ten_samples round 32: 17 shapes planned, 8/25 at >= 99%, SVGD batch 27 s, 20.4 min
+[mission] selfsup/eid/half_known round 34: 13 shapes planned, 12/25 at >= 99%, SVGD batch 35 s, 20.7 min
+[mission] selfsup/ucb/half_known round 34: 18 shapes planned, 7/25 at >= 99%, SVGD batch 34 s, 20.8 min
+[mission] selfsup/lse/half_known round 36: 21 shapes planned, 4/25 at >= 99%, SVGD batch 27 s, 20.9 min
+[mission] selfsup/lse/ten_samples round 33: 17 shapes planned, 8/25 at >= 99%, SVGD batch 27 s, 21.0 min
+[mission] selfsup/eid/half_known round 35: 13 shapes planned, 12/25 at >= 99%, SVGD batch 35 s, 21.3 min
+[mission] selfsup/ucb/half_known round 35: 18 shapes planned, 7/25 at >= 99%, SVGD batch 34 s, 21.4 min
+[mission] selfsup/lse/ten_samples round 34: 17 shapes planned, 8/25 at >= 99%, SVGD batch 26 s, 21.6 min
+[mission] selfsup/lse/half_known round 37: 21 shapes planned, 4/25 at >= 99%, SVGD batch 35 s, 21.6 min
+[mission] selfsup/eid/half_known round 36: 13 shapes planned, 12/25 at >= 99%, SVGD batch 28 s, 21.7 min
+[mission] selfsup/ucb/half_known round 36: 18 shapes planned, 7/25 at >= 99%, SVGD batch 35 s, 22.0 min
+[mission] selfsup/lse/ten_samples round 35: 17 shapes planned, 8/25 at >= 99%, SVGD batch 27 s, 22.0 min
+[mission] selfsup/lse/half_known round 38: 21 shapes planned, 4/25 at >= 99%, SVGD batch 34 s, 22.3 min
+[mission] selfsup/eid/half_known round 37: 13 shapes planned, 12/25 at >= 99%, SVGD batch 28 s, 22.3 min
+[mission] selfsup/ucb/half_known round 37: 18 shapes planned, 7/25 at >= 99%, SVGD batch 34 s, 22.6 min
+[mission] selfsup/lse/ten_samples round 36: 17 shapes planned, 8/25 at >= 99%, SVGD batch 34 s, 22.8 min
+[mission] selfsup/lse/half_known round 39: 21 shapes planned, 4/25 at >= 99%, SVGD batch 34 s, 22.9 min
+[mission] selfsup/eid/half_known round 38: 13 shapes planned, 12/25 at >= 99%, SVGD batch 28 s, 22.9 min
+[mission] selfsup/ucb/half_known round 38: 18 shapes planned, 7/25 at >= 99%, SVGD batch 34 s, 23.2 min
+[mission] selfsup/lse/ten_samples round 37: 17 shapes planned, 9/25 at >= 99%, SVGD batch 34 s, 23.4 min
+[mission] selfsup/lse/half_known round 40: 21 shapes planned, 4/25 at >= 99%, SVGD batch 34 s, 23.5 min
+[mission] selfsup/lse/half_known FINISHED: 4/25 shapes reached 99%, 23.5 min (planning 0.5 min, SVGD 4.2 min)
+[mission] selfsup/eid/half_known round 39: 13 shapes planned, 12/25 at >= 99%, SVGD batch 26 s, 23.5 min
+[mission] selfsup/ucb/half_known round 39: 18 shapes planned, 7/25 at >= 99%, SVGD batch 25 s, 23.7 min
+[mission] selfsup/lse/ten_samples round 38: 16 shapes planned, 9/25 at >= 99%, SVGD batch 25 s, 23.8 min
+[mission] selfsup/eid/half_known round 40: 13 shapes planned, 12/25 at >= 99%, SVGD batch 35 s, 24.1 min
+[mission] selfsup/eid/half_known FINISHED: 12/25 shapes reached 99%, 24.1 min (planning 0.3 min, SVGD 4.5 min)
+[mission] selfsup/ucb/half_known round 40: 18 shapes planned, 7/25 at >= 99%, SVGD batch 27 s, 24.1 min
+[mission] selfsup/ucb/half_known FINISHED: 7/25 shapes reached 99%, 24.1 min (planning 0.5 min, SVGD 4.5 min)
+[mission] selfsup/lse/ten_samples round 39: 16 shapes planned, 9/25 at >= 99%, SVGD batch 19 s, 24.1 min
+[mission] selfsup/ucb/ten_samples round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 29 s, 24.4 min
+[mission] selfsup/lse/ten_samples round 40: 16 shapes planned, 9/25 at >= 99%, SVGD batch 28 s, 24.6 min
+[mission] selfsup/lse/ten_samples FINISHED: 9/25 shapes reached 99%, 24.6 min (planning 0.5 min, SVGD 4.6 min)
+[mission] selfsup/eid/ten_samples round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 29 s, 24.8 min
+[mission] selfsup/lse/none_known round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 20 s, 24.8 min
+[mission] selfsup/ucb/ten_samples round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 39 s, 25.2 min
+[mission] selfsup/eid/ten_samples round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 28 s, 25.3 min
+[mission] selfsup/ucb/none_known round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 20 s, 25.3 min
+[mission] selfsup/lse/none_known round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 40 s, 25.7 min
+[mission] selfsup/ucb/ten_samples round 3: 25 shapes planned, 0/25 at >= 99%, SVGD batch 29 s, 25.8 min
+[mission] selfsup/eid/ten_samples round 3: 25 shapes planned, 0/25 at >= 99%, SVGD batch 29 s, 25.9 min
+[mission] selfsup/ucb/none_known round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 40 s, 26.2 min
+[mission] selfsup/lse/none_known round 3: 25 shapes planned, 0/25 at >= 99%, SVGD batch 29 s, 26.3 min
+[mission] selfsup/ucb/ten_samples round 4: 25 shapes planned, 0/25 at >= 99%, SVGD batch 28 s, 26.4 min
+[mission] selfsup/eid/ten_samples round 4: 25 shapes planned, 0/25 at >= 99%, SVGD batch 40 s, 26.7 min
+[mission] selfsup/ucb/none_known round 3: 25 shapes planned, 0/25 at >= 99%, SVGD batch 29 s, 26.7 min
+[mission] selfsup/lse/none_known round 4: 25 shapes planned, 0/25 at >= 99%, SVGD batch 28 s, 26.9 min
+[mission] selfsup/ucb/ten_samples round 5: 25 shapes planned, 0/25 at >= 99%, SVGD batch 40 s, 27.2 min
+[mission] selfsup/eid/ten_samples round 5: 25 shapes planned, 0/25 at >= 99%, SVGD batch 30 s, 27.2 min
+[mission] selfsup/ucb/none_known round 4: 25 shapes planned, 0/25 at >= 99%, SVGD batch 28 s, 27.4 min
+[mission] selfsup/lse/none_known round 5: 25 shapes planned, 0/25 at >= 99%, SVGD batch 40 s, 27.7 min
+[mission] selfsup/ucb/ten_samples round 6: 25 shapes planned, 0/25 at >= 99%, SVGD batch 37 s, 27.9 min
+[mission] selfsup/eid/ten_samples round 6: 25 shapes planned, 0/25 at >= 99%, SVGD batch 28 s, 27.9 min
+[mission] selfsup/ucb/none_known round 5: 25 shapes planned, 0/25 at >= 99%, SVGD batch 39 s, 28.2 min
+[mission] selfsup/lse/none_known round 6: 25 shapes planned, 0/25 at >= 99%, SVGD batch 37 s, 28.4 min
+[mission] selfsup/ucb/ten_samples round 7: 25 shapes planned, 0/25 at >= 99%, SVGD batch 28 s, 28.4 min
+[mission] selfsup/eid/ten_samples round 7: 25 shapes planned, 2/25 at >= 99%, SVGD batch 40 s, 28.7 min
+[mission] selfsup/ucb/none_known round 6: 25 shapes planned, 1/25 at >= 99%, SVGD batch 38 s, 28.8 min
+[mission] selfsup/lse/none_known round 7: 25 shapes planned, 1/25 at >= 99%, SVGD batch 28 s, 28.9 min
+[mission] selfsup/ucb/ten_samples round 8: 25 shapes planned, 1/25 at >= 99%, SVGD batch 40 s, 29.2 min
+[mission] selfsup/eid/ten_samples round 8: 23 shapes planned, 2/25 at >= 99%, SVGD batch 29 s, 29.2 min
+[mission] selfsup/ucb/none_known round 7: 24 shapes planned, 1/25 at >= 99%, SVGD batch 28 s, 29.3 min
+[mission] selfsup/lse/none_known round 8: 24 shapes planned, 2/25 at >= 99%, SVGD batch 39 s, 29.7 min
+[mission] selfsup/ucb/ten_samples round 9: 24 shapes planned, 1/25 at >= 99%, SVGD batch 36 s, 29.8 min
+[mission] selfsup/eid/ten_samples round 9: 23 shapes planned, 3/25 at >= 99%, SVGD batch 28 s, 29.8 min
+[mission] selfsup/ucb/none_known round 8: 24 shapes planned, 2/25 at >= 99%, SVGD batch 39 s, 30.1 min
+[mission] selfsup/lse/none_known round 9: 23 shapes planned, 2/25 at >= 99%, SVGD batch 29 s, 30.2 min
+[mission] selfsup/ucb/ten_samples round 10: 24 shapes planned, 1/25 at >= 99%, SVGD batch 28 s, 30.3 min
+[mission] selfsup/eid/ten_samples round 10: 22 shapes planned, 4/25 at >= 99%, SVGD batch 38 s, 30.6 min
+[mission] selfsup/ucb/none_known round 9: 23 shapes planned, 3/25 at >= 99%, SVGD batch 36 s, 30.8 min
+[mission] selfsup/lse/none_known round 10: 23 shapes planned, 2/25 at >= 99%, SVGD batch 28 s, 30.8 min
+[mission] selfsup/ucb/ten_samples round 11: 24 shapes planned, 2/25 at >= 99%, SVGD batch 38 s, 31.1 min
+[mission] selfsup/eid/ten_samples round 11: 21 shapes planned, 4/25 at >= 99%, SVGD batch 28 s, 31.1 min
+[mission] selfsup/ucb/none_known round 10: 22 shapes planned, 3/25 at >= 99%, SVGD batch 27 s, 31.3 min
+[mission] selfsup/lse/none_known round 11: 23 shapes planned, 4/25 at >= 99%, SVGD batch 38 s, 31.6 min
+[mission] selfsup/ucb/ten_samples round 12: 23 shapes planned, 3/25 at >= 99%, SVGD batch 28 s, 31.6 min
+[mission] selfsup/eid/ten_samples round 12: 21 shapes planned, 4/25 at >= 99%, SVGD batch 27 s, 31.7 min
+[mission] selfsup/ucb/none_known round 11: 22 shapes planned, 5/25 at >= 99%, SVGD batch 37 s, 32.0 min
+[mission] selfsup/lse/none_known round 12: 21 shapes planned, 4/25 at >= 99%, SVGD batch 27 s, 32.0 min
+[mission] selfsup/ucb/ten_samples round 13: 22 shapes planned, 3/25 at >= 99%, SVGD batch 26 s, 32.2 min
+[mission] selfsup/eid/ten_samples round 13: 21 shapes planned, 4/25 at >= 99%, SVGD batch 37 s, 32.5 min
+[mission] selfsup/ucb/none_known round 12: 20 shapes planned, 5/25 at >= 99%, SVGD batch 27 s, 32.5 min
+[mission] selfsup/lse/none_known round 13: 21 shapes planned, 4/25 at >= 99%, SVGD batch 26 s, 32.6 min
+[mission] selfsup/ucb/ten_samples round 14: 22 shapes planned, 3/25 at >= 99%, SVGD batch 37 s, 32.9 min
+[mission] selfsup/eid/ten_samples round 14: 21 shapes planned, 6/25 at >= 99%, SVGD batch 27 s, 32.9 min
+[mission] selfsup/ucb/none_known round 13: 20 shapes planned, 5/25 at >= 99%, SVGD batch 27 s, 33.1 min
+[mission] selfsup/lse/none_known round 14: 21 shapes planned, 4/25 at >= 99%, SVGD batch 36 s, 33.4 min
+[mission] selfsup/ucb/ten_samples round 15: 22 shapes planned, 3/25 at >= 99%, SVGD batch 26 s, 33.4 min
+[mission] selfsup/eid/ten_samples round 15: 19 shapes planned, 7/25 at >= 99%, SVGD batch 26 s, 33.5 min
+[mission] selfsup/ucb/none_known round 14: 20 shapes planned, 5/25 at >= 99%, SVGD batch 35 s, 33.8 min
+[mission] selfsup/lse/none_known round 15: 21 shapes planned, 4/25 at >= 99%, SVGD batch 33 s, 34.0 min
+[mission] selfsup/eid/ten_samples round 16: 18 shapes planned, 8/25 at >= 99%, SVGD batch 28 s, 34.1 min
+[mission] selfsup/ucb/ten_samples round 16: 22 shapes planned, 5/25 at >= 99%, SVGD batch 36 s, 34.1 min
+[mission] selfsup/ucb/none_known round 15: 20 shapes planned, 6/25 at >= 99%, SVGD batch 35 s, 34.4 min
+[mission] selfsup/eid/ten_samples round 17: 17 shapes planned, 8/25 at >= 99%, SVGD batch 25 s, 34.6 min
+[mission] selfsup/lse/none_known round 16: 21 shapes planned, 4/25 at >= 99%, SVGD batch 36 s, 34.6 min
+[mission] selfsup/ucb/ten_samples round 17: 20 shapes planned, 7/25 at >= 99%, SVGD batch 35 s, 34.9 min
+[mission] selfsup/ucb/none_known round 16: 19 shapes planned, 6/25 at >= 99%, SVGD batch 36 s, 35.0 min
+[mission] selfsup/eid/ten_samples round 18: 17 shapes planned, 8/25 at >= 99%, SVGD batch 26 s, 35.0 min
+[mission] selfsup/lse/none_known round 17: 21 shapes planned, 4/25 at >= 99%, SVGD batch 35 s, 35.3 min
+[mission] selfsup/ucb/ten_samples round 18: 18 shapes planned, 7/25 at >= 99%, SVGD batch 35 s, 35.5 min
+[mission] selfsup/eid/ten_samples round 19: 17 shapes planned, 8/25 at >= 99%, SVGD batch 27 s, 35.6 min
+[mission] selfsup/ucb/none_known round 17: 19 shapes planned, 6/25 at >= 99%, SVGD batch 35 s, 35.6 min
+[mission] selfsup/lse/none_known round 18: 21 shapes planned, 5/25 at >= 99%, SVGD batch 35 s, 35.9 min
+[mission] selfsup/ucb/ten_samples round 19: 18 shapes planned, 7/25 at >= 99%, SVGD batch 36 s, 36.1 min
+[mission] selfsup/eid/ten_samples round 20: 17 shapes planned, 8/25 at >= 99%, SVGD batch 26 s, 36.1 min
+[mission] selfsup/ucb/none_known round 18: 19 shapes planned, 7/25 at >= 99%, SVGD batch 35 s, 36.4 min
+[mission] selfsup/lse/none_known round 19: 20 shapes planned, 6/25 at >= 99%, SVGD batch 35 s, 36.5 min
+[mission] selfsup/eid/ten_samples round 21: 17 shapes planned, 8/25 at >= 99%, SVGD batch 28 s, 36.7 min
+[mission] selfsup/ucb/ten_samples round 20: 18 shapes planned, 7/25 at >= 99%, SVGD batch 35 s, 36.7 min
+[mission] selfsup/ucb/none_known round 19: 18 shapes planned, 7/25 at >= 99%, SVGD batch 35 s, 37.0 min
+[mission] selfsup/lse/none_known round 20: 19 shapes planned, 6/25 at >= 99%, SVGD batch 34 s, 37.1 min
+[mission] selfsup/eid/ten_samples round 22: 17 shapes planned, 8/25 at >= 99%, SVGD batch 34 s, 37.3 min
+[mission] selfsup/ucb/ten_samples round 21: 18 shapes planned, 7/25 at >= 99%, SVGD batch 27 s, 37.3 min
+[mission] selfsup/ucb/none_known round 20: 18 shapes planned, 7/25 at >= 99%, SVGD batch 35 s, 37.6 min
+[mission] selfsup/lse/none_known round 21: 19 shapes planned, 6/25 at >= 99%, SVGD batch 34 s, 37.7 min
+[mission] selfsup/eid/ten_samples round 23: 17 shapes planned, 8/25 at >= 99%, SVGD batch 34 s, 37.9 min
+[mission] selfsup/ucb/ten_samples round 22: 18 shapes planned, 8/25 at >= 99%, SVGD batch 27 s, 37.9 min
+[mission] selfsup/ucb/none_known round 21: 18 shapes planned, 8/25 at >= 99%, SVGD batch 35 s, 38.1 min
+[mission] selfsup/lse/none_known round 22: 19 shapes planned, 7/25 at >= 99%, SVGD batch 35 s, 38.3 min
+[mission] selfsup/ucb/ten_samples round 23: 17 shapes planned, 8/25 at >= 99%, SVGD batch 27 s, 38.5 min
+[mission] selfsup/eid/ten_samples round 24: 17 shapes planned, 8/25 at >= 99%, SVGD batch 34 s, 38.5 min
+[mission] selfsup/ucb/none_known round 22: 17 shapes planned, 8/25 at >= 99%, SVGD batch 35 s, 38.7 min
+[mission] selfsup/lse/none_known round 23: 18 shapes planned, 7/25 at >= 99%, SVGD batch 34 s, 38.9 min
+[mission] selfsup/ucb/ten_samples round 24: 17 shapes planned, 9/25 at >= 99%, SVGD batch 34 s, 39.1 min
+[mission] selfsup/eid/ten_samples round 25: 17 shapes planned, 8/25 at >= 99%, SVGD batch 27 s, 39.1 min
+[mission] selfsup/ucb/none_known round 23: 17 shapes planned, 9/25 at >= 99%, SVGD batch 35 s, 39.3 min
+[mission] selfsup/ucb/ten_samples round 25: 16 shapes planned, 9/25 at >= 99%, SVGD batch 24 s, 39.5 min
+[mission] selfsup/lse/none_known round 24: 18 shapes planned, 7/25 at >= 99%, SVGD batch 34 s, 39.5 min
+[mission] selfsup/eid/ten_samples round 26: 17 shapes planned, 9/25 at >= 99%, SVGD batch 34 s, 39.8 min
+[mission] selfsup/ucb/none_known round 24: 16 shapes planned, 9/25 at >= 99%, SVGD batch 33 s, 39.9 min
+[mission] selfsup/ucb/ten_samples round 26: 16 shapes planned, 9/25 at >= 99%, SVGD batch 25 s, 39.9 min
+[mission] selfsup/lse/none_known round 25: 18 shapes planned, 8/25 at >= 99%, SVGD batch 34 s, 40.2 min
+[mission] selfsup/eid/ten_samples round 27: 16 shapes planned, 9/25 at >= 99%, SVGD batch 33 s, 40.3 min
+[mission] selfsup/ucb/none_known round 25: 16 shapes planned, 10/25 at >= 99%, SVGD batch 25 s, 40.3 min
+[mission] selfsup/ucb/ten_samples round 27: 16 shapes planned, 9/25 at >= 99%, SVGD batch 34 s, 40.6 min
+[mission] selfsup/lse/none_known round 26: 17 shapes planned, 9/25 at >= 99%, SVGD batch 33 s, 40.8 min
+[mission] selfsup/eid/ten_samples round 28: 16 shapes planned, 9/25 at >= 99%, SVGD batch 25 s, 40.8 min
+[mission] selfsup/ucb/none_known round 26: 15 shapes planned, 10/25 at >= 99%, SVGD batch 34 s, 41.0 min
+[mission] selfsup/ucb/ten_samples round 28: 16 shapes planned, 9/25 at >= 99%, SVGD batch 33 s, 41.2 min
+[mission] selfsup/eid/ten_samples round 29: 16 shapes planned, 11/25 at >= 99%, SVGD batch 26 s, 41.3 min
+[mission] selfsup/lse/none_known round 27: 16 shapes planned, 9/25 at >= 99%, SVGD batch 34 s, 41.3 min
+[mission] selfsup/ucb/none_known round 27: 15 shapes planned, 10/25 at >= 99%, SVGD batch 33 s, 41.6 min
+[mission] selfsup/ucb/ten_samples round 29: 16 shapes planned, 9/25 at >= 99%, SVGD batch 33 s, 41.8 min
+[mission] selfsup/eid/ten_samples round 30: 14 shapes planned, 11/25 at >= 99%, SVGD batch 32 s, 41.9 min
+[mission] selfsup/lse/none_known round 28: 16 shapes planned, 9/25 at >= 99%, SVGD batch 26 s, 41.9 min
+[mission] selfsup/ucb/none_known round 28: 15 shapes planned, 10/25 at >= 99%, SVGD batch 34 s, 42.2 min
+[mission] selfsup/ucb/ten_samples round 30: 16 shapes planned, 9/25 at >= 99%, SVGD batch 33 s, 42.3 min
+[mission] selfsup/eid/ten_samples round 31: 14 shapes planned, 11/25 at >= 99%, SVGD batch 24 s, 42.3 min
+[mission] selfsup/lse/none_known round 29: 16 shapes planned, 9/25 at >= 99%, SVGD batch 33 s, 42.6 min
+[mission] selfsup/ucb/none_known round 29: 15 shapes planned, 10/25 at >= 99%, SVGD batch 32 s, 42.7 min
+[mission] selfsup/eid/ten_samples round 32: 14 shapes planned, 11/25 at >= 99%, SVGD batch 26 s, 42.9 min
+[mission] selfsup/ucb/ten_samples round 31: 16 shapes planned, 9/25 at >= 99%, SVGD batch 33 s, 42.9 min
+[mission] selfsup/lse/none_known round 30: 16 shapes planned, 9/25 at >= 99%, SVGD batch 33 s, 43.2 min
+[mission] selfsup/ucb/none_known round 30: 15 shapes planned, 11/25 at >= 99%, SVGD batch 34 s, 43.3 min
+[mission] selfsup/eid/ten_samples round 33: 14 shapes planned, 11/25 at >= 99%, SVGD batch 25 s, 43.3 min
+[mission] selfsup/ucb/ten_samples round 32: 16 shapes planned, 10/25 at >= 99%, SVGD batch 33 s, 43.6 min
+[mission] selfsup/lse/none_known round 31: 16 shapes planned, 9/25 at >= 99%, SVGD batch 34 s, 43.7 min
+[mission] selfsup/eid/ten_samples round 34: 14 shapes planned, 11/25 at >= 99%, SVGD batch 26 s, 43.9 min
+[mission] selfsup/ucb/none_known round 31: 14 shapes planned, 11/25 at >= 99%, SVGD batch 33 s, 43.9 min
+[mission] selfsup/ucb/ten_samples round 33: 15 shapes planned, 10/25 at >= 99%, SVGD batch 33 s, 44.2 min
+[mission] selfsup/lse/none_known round 32: 16 shapes planned, 9/25 at >= 99%, SVGD batch 33 s, 44.3 min
+[mission] selfsup/eid/ten_samples round 35: 14 shapes planned, 11/25 at >= 99%, SVGD batch 32 s, 44.5 min
+[mission] selfsup/ucb/none_known round 32: 14 shapes planned, 11/25 at >= 99%, SVGD batch 25 s, 44.5 min
+[mission] selfsup/ucb/ten_samples round 34: 15 shapes planned, 10/25 at >= 99%, SVGD batch 33 s, 44.7 min
+[mission] selfsup/lse/none_known round 33: 16 shapes planned, 9/25 at >= 99%, SVGD batch 33 s, 44.9 min
+[mission] selfsup/eid/ten_samples round 36: 14 shapes planned, 11/25 at >= 99%, SVGD batch 33 s, 45.0 min
+[mission] selfsup/ucb/none_known round 33: 14 shapes planned, 11/25 at >= 99%, SVGD batch 26 s, 45.0 min
+[mission] selfsup/ucb/ten_samples round 35: 15 shapes planned, 10/25 at >= 99%, SVGD batch 33 s, 45.3 min
+[mission] selfsup/lse/none_known round 34: 16 shapes planned, 9/25 at >= 99%, SVGD batch 33 s, 45.4 min
+[mission] selfsup/eid/ten_samples round 37: 14 shapes planned, 11/25 at >= 99%, SVGD batch 33 s, 45.6 min
+[mission] selfsup/ucb/none_known round 34: 14 shapes planned, 11/25 at >= 99%, SVGD batch 26 s, 45.6 min
+[mission] selfsup/ucb/ten_samples round 36: 15 shapes planned, 10/25 at >= 99%, SVGD batch 33 s, 45.8 min
+[mission] selfsup/lse/none_known round 35: 16 shapes planned, 11/25 at >= 99%, SVGD batch 33 s, 46.0 min
+[mission] selfsup/eid/ten_samples round 38: 14 shapes planned, 11/25 at >= 99%, SVGD batch 33 s, 46.2 min
+[mission] selfsup/ucb/none_known round 35: 14 shapes planned, 11/25 at >= 99%, SVGD batch 26 s, 46.2 min
+[mission] selfsup/ucb/ten_samples round 37: 15 shapes planned, 10/25 at >= 99%, SVGD batch 33 s, 46.4 min
+[mission] selfsup/lse/none_known round 36: 14 shapes planned, 11/25 at >= 99%, SVGD batch 33 s, 46.6 min
+[mission] selfsup/eid/ten_samples round 39: 14 shapes planned, 11/25 at >= 99%, SVGD batch 33 s, 46.7 min
+[mission] selfsup/ucb/none_known round 36: 14 shapes planned, 12/25 at >= 99%, SVGD batch 26 s, 46.7 min
+[mission] selfsup/ucb/ten_samples round 38: 15 shapes planned, 10/25 at >= 99%, SVGD batch 33 s, 47.0 min
+[mission] selfsup/lse/none_known round 37: 14 shapes planned, 11/25 at >= 99%, SVGD batch 33 s, 47.1 min
+[mission] selfsup/ucb/none_known round 37: 13 shapes planned, 12/25 at >= 99%, SVGD batch 25 s, 47.3 min
+[mission] selfsup/eid/ten_samples round 40: 14 shapes planned, 11/25 at >= 99%, SVGD batch 33 s, 47.3 min
+[mission] selfsup/eid/ten_samples FINISHED: 11/25 shapes reached 99%, 47.3 min (planning 0.3 min, SVGD 4.5 min)
+[mission] selfsup/ucb/ten_samples round 39: 15 shapes planned, 11/25 at >= 99%, SVGD batch 26 s, 47.4 min
+[mission] selfsup/lse/none_known round 38: 14 shapes planned, 11/25 at >= 99%, SVGD batch 25 s, 47.6 min
+[mission] selfsup/ucb/none_known round 38: 13 shapes planned, 12/25 at >= 99%, SVGD batch 25 s, 47.7 min
+[mission] selfsup/ucb/ten_samples round 40: 14 shapes planned, 11/25 at >= 99%, SVGD batch 33 s, 48.0 min
+[mission] selfsup/ucb/ten_samples FINISHED: 11/25 shapes reached 99%, 48.0 min (planning 0.4 min, SVGD 4.5 min)
+[mission] selfsup/lse/none_known round 39: 14 shapes planned, 11/25 at >= 99%, SVGD batch 26 s, 48.0 min
+[mission] selfsup/ucb/none_known round 39: 13 shapes planned, 12/25 at >= 99%, SVGD batch 17 s, 48.0 min
+[mission] selfsup/eid/none_known round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 26 s, 48.3 min
+[mission] selfsup/ucb/none_known round 40: 13 shapes planned, 12/25 at >= 99%, SVGD batch 18 s, 48.4 min
+[mission] selfsup/ucb/none_known FINISHED: 12/25 shapes reached 99%, 48.4 min (planning 0.4 min, SVGD 4.5 min)
+[mission] selfsup/lse/none_known round 40: 14 shapes planned, 11/25 at >= 99%, SVGD batch 25 s, 48.4 min
+[mission] selfsup/lse/none_known FINISHED: 11/25 shapes reached 99%, 48.4 min (planning 0.4 min, SVGD 4.5 min)
+[mission] selfsup/eid/none_known round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 13 s, 48.5 min
+[mission] selfsup/eid/none_known round 3: 25 shapes planned, 0/25 at >= 99%, SVGD batch 13 s, 48.7 min
+[mission] selfsup/eid/none_known round 4: 25 shapes planned, 0/25 at >= 99%, SVGD batch 13 s, 49.0 min
+[mission] selfsup/eid/none_known round 5: 25 shapes planned, 0/25 at >= 99%, SVGD batch 13 s, 49.2 min
+[mission] selfsup/eid/none_known round 6: 25 shapes planned, 0/25 at >= 99%, SVGD batch 13 s, 49.4 min
+[mission] selfsup/eid/none_known round 7: 25 shapes planned, 1/25 at >= 99%, SVGD batch 13 s, 49.6 min
+[mission] selfsup/eid/none_known round 8: 24 shapes planned, 2/25 at >= 99%, SVGD batch 12 s, 49.9 min
+[mission] selfsup/eid/none_known round 9: 23 shapes planned, 3/25 at >= 99%, SVGD batch 12 s, 50.1 min
+[mission] selfsup/eid/none_known round 10: 22 shapes planned, 4/25 at >= 99%, SVGD batch 12 s, 50.3 min
+[mission] selfsup/eid/none_known round 11: 21 shapes planned, 4/25 at >= 99%, SVGD batch 11 s, 50.5 min
+[mission] selfsup/eid/none_known round 12: 21 shapes planned, 5/25 at >= 99%, SVGD batch 11 s, 50.7 min
+[mission] selfsup/eid/none_known round 13: 20 shapes planned, 7/25 at >= 99%, SVGD batch 11 s, 50.9 min
+[mission] selfsup/eid/none_known round 14: 18 shapes planned, 7/25 at >= 99%, SVGD batch 11 s, 51.0 min
+[mission] selfsup/eid/none_known round 15: 18 shapes planned, 8/25 at >= 99%, SVGD batch 11 s, 51.2 min
+[mission] selfsup/eid/none_known round 16: 17 shapes planned, 8/25 at >= 99%, SVGD batch 10 s, 51.4 min
+[mission] selfsup/eid/none_known round 17: 17 shapes planned, 8/25 at >= 99%, SVGD batch 10 s, 51.6 min
+[mission] selfsup/eid/none_known round 18: 17 shapes planned, 10/25 at >= 99%, SVGD batch 10 s, 51.8 min
+[mission] selfsup/eid/none_known round 19: 15 shapes planned, 10/25 at >= 99%, SVGD batch 10 s, 52.0 min
+[mission] selfsup/eid/none_known round 20: 15 shapes planned, 10/25 at >= 99%, SVGD batch 10 s, 52.1 min
+[mission] selfsup/eid/none_known round 21: 15 shapes planned, 10/25 at >= 99%, SVGD batch 10 s, 52.3 min
+[mission] selfsup/eid/none_known round 22: 15 shapes planned, 10/25 at >= 99%, SVGD batch 10 s, 52.5 min
+[mission] selfsup/eid/none_known round 23: 15 shapes planned, 10/25 at >= 99%, SVGD batch 10 s, 52.7 min
+[mission] selfsup/eid/none_known round 24: 15 shapes planned, 10/25 at >= 99%, SVGD batch 10 s, 52.9 min
+[mission] selfsup/eid/none_known round 25: 15 shapes planned, 10/25 at >= 99%, SVGD batch 10 s, 53.0 min
+[mission] selfsup/eid/none_known round 26: 15 shapes planned, 10/25 at >= 99%, SVGD batch 10 s, 53.2 min
+[mission] selfsup/eid/none_known round 27: 15 shapes planned, 10/25 at >= 99%, SVGD batch 10 s, 53.4 min
+[mission] selfsup/eid/none_known round 28: 15 shapes planned, 10/25 at >= 99%, SVGD batch 10 s, 53.6 min
+[mission] selfsup/eid/none_known round 29: 15 shapes planned, 11/25 at >= 99%, SVGD batch 10 s, 53.7 min
+[mission] selfsup/eid/none_known round 30: 14 shapes planned, 11/25 at >= 99%, SVGD batch 10 s, 53.9 min
+[mission] selfsup/eid/none_known round 31: 14 shapes planned, 11/25 at >= 99%, SVGD batch 10 s, 54.1 min
+[mission] selfsup/eid/none_known round 32: 14 shapes planned, 11/25 at >= 99%, SVGD batch 10 s, 54.3 min
+[mission] selfsup/eid/none_known round 33: 14 shapes planned, 11/25 at >= 99%, SVGD batch 10 s, 54.4 min
+[mission] selfsup/eid/none_known round 34: 14 shapes planned, 11/25 at >= 99%, SVGD batch 10 s, 54.6 min
+[mission] selfsup/eid/none_known round 35: 14 shapes planned, 11/25 at >= 99%, SVGD batch 10 s, 54.8 min
+[mission] selfsup/eid/none_known round 36: 14 shapes planned, 11/25 at >= 99%, SVGD batch 10 s, 54.9 min
+[mission] selfsup/eid/none_known round 37: 14 shapes planned, 11/25 at >= 99%, SVGD batch 10 s, 55.1 min
+[mission] selfsup/eid/none_known round 38: 14 shapes planned, 11/25 at >= 99%, SVGD batch 10 s, 55.3 min
+[mission] selfsup/eid/none_known round 39: 14 shapes planned, 11/25 at >= 99%, SVGD batch 10 s, 55.5 min
+[mission] selfsup/eid/none_known round 40: 14 shapes planned, 11/25 at >= 99%, SVGD batch 10 s, 55.6 min
+[mission] selfsup/eid/none_known FINISHED: 11/25 shapes reached 99%, 55.6 min (planning 0.3 min, SVGD 4.4 min)
+[mission] done in 0.93 h -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_20261006 (uniform-target fallbacks: 0, rounds without a full-unit plan: 0)
+[job] Fri Oct  9 14:04:21 CEST 2026 run finished with exit code 0
+[job] Fri Oct  9 14:04:21 CEST 2026 plots/tables (now include selfsup in every panel)
+[plot_mission_eval] wrote figures to /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_20261006/plots and tables to /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_20261006/tables (36 sets, 25 shapes, up to 40 units)
+[continuous] half_known/eid/selfsup: 25 missions, 5790 alternatives
+[continuous] half_known/lse/cfm: 25 missions, 5910 alternatives
+[continuous] half_known/lse/linear: 25 missions, 5940 alternatives
+[continuous] half_known/eid/linear: 25 missions, 5910 alternatives
+[continuous] half_known/eid/cfm: 25 missions, 5880 alternatives
+[continuous] half_known/eid/random_walk: 25 missions, 5910 alternatives
+[continuous] half_known/lse/random_walk: 25 missions, 5940 alternatives
+[continuous] half_known/ucb/cfm: 25 missions, 5850 alternatives
+[continuous] half_known/lse/selfsup: 25 missions, 6000 alternatives
+[continuous] half_known/ucb/linear: 25 missions, 6000 alternatives
+[continuous] half_known/ucb/random_walk: 25 missions, 5940 alternatives
+[continuous] half_known/ucb/selfsup: 25 missions, 5910 alternatives
+[continuous] none_known/eid/cfm: 25 missions, 6000 alternatives
+[continuous] none_known/eid/linear: 25 missions, 5880 alternatives
+[continuous] none_known/eid/random_walk: 25 missions, 6000 alternatives
+[continuous] none_known/eid/selfsup: 25 missions, 5970 alternatives
+[continuous] none_known/lse/cfm: 25 missions, 6000 alternatives
+[continuous] none_known/lse/linear: 25 missions, 5970 alternatives
+[continuous] none_known/lse/random_walk: 25 missions, 6000 alternatives
+[continuous] none_known/ucb/cfm: 25 missions, 6000 alternatives
+[continuous] none_known/lse/selfsup: 25 missions, 5970 alternatives
+[continuous] none_known/ucb/linear: 25 missions, 5940 alternatives
+[continuous] none_known/ucb/random_walk: 25 missions, 6000 alternatives
+[continuous] none_known/ucb/selfsup: 25 missions, 5940 alternatives
+[continuous] ten_samples/eid/cfm: 25 missions, 5910 alternatives
+[continuous] ten_samples/eid/linear: 25 missions, 5970 alternatives
+[continuous] ten_samples/eid/random_walk: 25 missions, 6000 alternatives
+[continuous] ten_samples/lse/cfm: 25 missions, 5880 alternatives
+[continuous] ten_samples/eid/selfsup: 25 missions, 5940 alternatives
+[continuous] ten_samples/lse/linear: 25 missions, 6000 alternatives
+[continuous] ten_samples/lse/random_walk: 25 missions, 5970 alternatives
+[continuous] ten_samples/ucb/cfm: 25 missions, 5970 alternatives
+[continuous] ten_samples/lse/selfsup: 25 missions, 5970 alternatives
+[continuous] ten_samples/ucb/linear: 25 missions, 6000 alternatives
+[continuous] ten_samples/ucb/random_walk: 25 missions, 6000 alternatives
+[continuous] ten_samples/ucb/selfsup: 25 missions, 6000 alternatives
+[continuous] driven path vs. stored E_truth/J_truth: worst relative deviation 1.4e-03; re-rendered selected candidate vs. stored segment: worst 5.9e-05; 214260 alternatives scored
+[continuous] half_known/eid/selfsup: 25 missions, 5790 alternatives
+[continuous] half_known/lse/cfm: 25 missions, 5910 alternatives
+[continuous] half_known/lse/linear: 25 missions, 5940 alternatives
+[continuous] half_known/eid/linear: 25 missions, 5910 alternatives
+[continuous] half_known/eid/cfm: 25 missions, 5880 alternatives
+[continuous] half_known/eid/random_walk: 25 missions, 5910 alternatives
+[continuous] half_known/lse/random_walk: 25 missions, 5940 alternatives
+[continuous] half_known/ucb/cfm: 25 missions, 5850 alternatives
+[continuous] half_known/lse/selfsup: 25 missions, 6000 alternatives
+[continuous] half_known/ucb/linear: 25 missions, 6000 alternatives
+[continuous] half_known/ucb/random_walk: 25 missions, 5940 alternatives
+[continuous] half_known/ucb/selfsup: 25 missions, 5910 alternatives
+[continuous] none_known/eid/cfm: 25 missions, 6000 alternatives
+[continuous] none_known/eid/linear: 25 missions, 5880 alternatives
+[continuous] none_known/eid/random_walk: 25 missions, 6000 alternatives
+[continuous] none_known/eid/selfsup: 25 missions, 5970 alternatives
+[continuous] none_known/lse/cfm: 25 missions, 6000 alternatives
+[continuous] none_known/lse/linear: 25 missions, 5970 alternatives
+[continuous] none_known/lse/random_walk: 25 missions, 6000 alternatives
+[continuous] none_known/lse/selfsup: 25 missions, 5970 alternatives
+[continuous] none_known/ucb/cfm: 25 missions, 6000 alternatives
+[continuous] none_known/ucb/linear: 25 missions, 5940 alternatives
+[continuous] none_known/ucb/random_walk: 25 missions, 6000 alternatives
+[continuous] none_known/ucb/selfsup: 25 missions, 5940 alternatives
+[continuous] ten_samples/eid/cfm: 25 missions, 5910 alternatives
+[continuous] ten_samples/eid/linear: 25 missions, 5970 alternatives
+[continuous] ten_samples/eid/random_walk: 25 missions, 6000 alternatives
+[continuous] ten_samples/eid/selfsup: 25 missions, 5940 alternatives
+[continuous] ten_samples/lse/cfm: 25 missions, 5880 alternatives
+[continuous] ten_samples/lse/linear: 25 missions, 6000 alternatives
+[continuous] ten_samples/lse/random_walk: 25 missions, 5970 alternatives
+[continuous] ten_samples/ucb/cfm: 25 missions, 5970 alternatives
+[continuous] ten_samples/lse/selfsup: 25 missions, 5970 alternatives
+[continuous] ten_samples/ucb/linear: 25 missions, 6000 alternatives
+[continuous] ten_samples/ucb/random_walk: 25 missions, 6000 alternatives
+[continuous] ten_samples/ucb/selfsup: 25 missions, 6000 alternatives
+[continuous] driven path vs. stored E_truth/J_truth: worst relative deviation 1.4e-03; re-rendered selected candidate vs. stored segment: worst 5.9e-05; 214260 alternatives scored

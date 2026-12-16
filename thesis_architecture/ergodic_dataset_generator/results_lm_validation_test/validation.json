@@ -1,0 +1,178 @@
+{
+ "db": "ergodic_dataset_lm_test.db",
+ "results": [
+  {
+   "status": "PASS",
+   "check": "schema",
+   "msg": "all extra columns present"
+  },
+  {
+   "status": "PASS",
+   "check": "schema",
+   "msg": "nxi values: [25]"
+  },
+  {
+   "status": "PASS",
+   "check": "schema",
+   "msg": "blob sizes ok (25x2 cps, 401x2 traj)"
+  },
+  {
+   "status": "PASS",
+   "check": "schema",
+   "msg": "all control points / trajectories / errors finite"
+  },
+  {
+   "status": "PASS",
+   "check": "schema",
+   "msg": "control points in [0.011, 0.980]"
+  },
+  {
+   "status": "PASS",
+   "check": "complete",
+   "msg": "0 duplicate names, 0 unexpected names"
+  },
+  {
+   "status": "PASS",
+   "check": "splits",
+   "msg": "splits as expected (extra starts of val -> val_start)"
+  },
+  {
+   "status": "PASS",
+   "check": "density",
+   "msg": "every row carries its source density_params"
+  },
+  {
+   "status": "PASS",
+   "check": "density",
+   "msg": "x0 equals the expected start (source x0 or seeded draw)"
+  },
+  {
+   "status": "PASS",
+   "check": "leakage",
+   "msg": "0 densities appear in train AND a holdout split"
+  },
+  {
+   "status": "PASS",
+   "check": "leakage",
+   "msg": "0 groups of differently named shapes share one density"
+  },
+  {
+   "status": "PASS",
+   "check": "start pin",
+   "msg": "max |cp0 - x0| = 2.9e-08, max |traj[0] - x0| = 2.9e-08"
+  },
+  {
+   "status": "PASS",
+   "check": "starts",
+   "msg": "min start distance within a density: p5 0.093, median 0.309"
+  },
+  {
+   "status": "WARN",
+   "check": "starts",
+   "msg": "x0 4x4 histogram min/mean/max 0/3/7"
+  },
+  {
+   "status": "PASS",
+   "check": "solver",
+   "msg": "converged 100.0%, iteration cap hit 42 (100.0%), iterations median 500 p95 600"
+  },
+  {
+   "status": "PASS",
+   "check": "solver",
+   "msg": "ergodic error init -> final: median 0.1894 -> 1.76e-04 (ratio p50 0.001, p99 0.010)"
+  },
+  {
+   "status": "PASS",
+   "check": "solver",
+   "msg": "0 rows with error > 5x median (8.78e-04); worst: ['flat_ped_54#unk0', 'flat_ped_54#unk0@s2', 'greek_lower_6#unk0', 'rand_gmm_complex_64#unk0', 'flat_ped_54@s2']"
+  },
+  {
+   "status": "PASS",
+   "check": "recompute",
+   "msg": "stored vs recomputed ergodic error: rel. diff median 5.3e-15, max 3.8e-13"
+  },
+  {
+   "status": "PASS",
+   "check": "selection",
+   "msg": "raw LM waypoints of the chosen candidate stored for every row"
+  },
+  {
+   "status": "PASS",
+   "check": "selection",
+   "msg": "boundary-filter fallback in 0 rows (0.0%; no candidate fully inside [0.03, 0.97])"
+  },
+  {
+   "status": "WARN",
+   "check": "geometry",
+   "msg": "control points on the clip bound: 18.6%"
+  },
+  {
+   "status": "PASS",
+   "check": "geometry",
+   "msg": "no degenerate (too short) trajectories: p1 path length 2.81"
+  },
+  {
+   "status": "PASS",
+   "check": "start effect",
+   "msg": "different starts of one density: Chamfer median 0.0330, route median 0.3980  (different densities: Chamfer 0.0602, route 0.4358)"
+  },
+  {
+   "status": "PASS",
+   "check": "runner",
+   "msg": "_load_shapes: 36 train / 2 val (DB: 36 / 2; val_start/val_flat excluded as intended)"
+  },
+  {
+   "status": "PASS",
+   "check": "runner",
+   "msg": "loaded targets == stored control points (max diff 0.0e+00)"
+  },
+  {
+   "status": "PASS",
+   "check": "runner",
+   "msg": "augmented batch -> CFM+ErgLoss (inpaint) loss 32.952, gradients finite"
+  },
+  {
+   "status": "PASS",
+   "check": "sensitivity",
+   "msg": "re-running the pipeline on the stored start reproduces the trajectory (route 0.0000)"
+  },
+  {
+   "status": "WARN",
+   "check": "sensitivity",
+   "msg": "x0 + 0.01 changes the route by 0.3187 vs 0.3980 between different starts of a density"
+  }
+ ],
+ "sensitivity": {
+  "same": {
+   "chamfer_median": 0.0,
+   "route_median": 0.0,
+   "route_p90": 0.0,
+   "erg_ratio_median": 1.0
+  },
+  "dx0.01": {
+   "chamfer_median": 0.032713814458360344,
+   "route_median": 0.3186809737375009,
+   "route_p90": 0.4168161746487802,
+   "erg_ratio_median": 0.9317131405281673
+  },
+  "dx0.03": {
+   "chamfer_median": 0.03226045810137442,
+   "route_median": 0.2322817655169198,
+   "route_p90": 0.42905101439925,
+   "erg_ratio_median": 1.0679947042722615
+  }
+ },
+ "stats": {
+  "n": 42,
+  "converged": 1.0,
+  "iters_median": 500.0,
+  "erg_median": 0.00017554987720242135,
+  "path_len_median": 4.574901255587136,
+  "distances": {
+   "chamfer_starts": 0.03300334461600933,
+   "route_starts": 0.39797357215448625,
+   "chamfer_densities": 0.06024858614199381,
+   "route_densities": 0.43577872980284593
+  }
+ }
+}

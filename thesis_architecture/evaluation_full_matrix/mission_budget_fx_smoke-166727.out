@@ -1,0 +1,40 @@
+[job] Sun Oct 11 15:46:04 CEST 2026 budget-matched full-execution smoke run -> results/mission_eval_budget_matched_fullexec_smoke_20261011_sun
+[budget] 4 shapes: ['A', 'digit_5', 'rand_gmm_10', 'organic_10']
+[budget] 1 (condition, strategy) groups x 4 shapes; cfm plateau rule: window=100, tol=0.05, cfm_run_iters=600; refiner=sun, svgd=mixed, workers=3
+[budget] budget/eid/none_known round 1: 0/12 shapes done, budgets in use: [150, 230, 240, 320], 1.8 min
+[budget] budget/eid/none_known round 2: 0/12 shapes done, budgets in use: [10, 30, 40, 80], 3.0 min
+[budget] budget/eid/none_known round 3: 2/12 shapes done, budgets in use: [10, 20, 60], 4.2 min
+[budget] budget/eid/none_known round 4: 5/12 shapes done, budgets in use: [10, 40, 60, 200], 5.5 min
+[budget] budget/eid/none_known round 5: 8/12 shapes done, budgets in use: [10, 40, 160, 200], 6.3 min
+[budget] budget/eid/none_known round 6: 10/12 shapes done, budgets in use: [10, 40, 160, 200], 6.6 min
+[budget] budget/eid/none_known round 7: 11/12 shapes done, budgets in use: [10, 40, 160, 200], 6.7 min
+[budget] budget/eid/none_known round 8: 12/12 shapes done, budgets in use: [10, 40, 160, 200], 6.8 min
+[budget] budget/eid/none_known FINISHED: 12/12 shapes reached 99%, 6.8 min
+[budget] done in 0.11 h -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_budget_matched_fullexec_smoke_20261011_sun
+[job] Sun Oct 11 15:53:25 CEST 2026 run finished with exit code 0
+[job] Sun Oct 11 15:53:25 CEST 2026 plots
+[plot_mission_eval] full_execution run: threshold plots use driven distance (length units), cap=24.2
+[plot_mission_eval] wrote threshold box plots to /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_budget_matched_fullexec_smoke_20261011_sun/plots/executions_to_threshold
+[continuous] none_known/eid/linear: 4 missions, 780 alternatives
+[continuous] none_known/eid/cfm: 4 missions, 480 alternatives
+[continuous] none_known/eid/random_walk: 4 missions, 540 alternatives
+[continuous] driven path vs. stored E_truth/J_truth: worst relative deviation 2.3e-06; re-rendered selected candidate vs. stored segment: worst 1.4e-04; driven path vs. stored swept_mass: worst absolute deviation 8.3e-05; 1800 alternatives scored
+[continuous] conv plateau E cfm        : median     60 iters, not converged within 600:   0.0 %
+[continuous] conv plateau E linear     : median     40 iters, not converged within 600:   0.0 %
+[continuous] conv plateau E random_walk: median     30 iters, not converged within 600:   0.0 %
+[continuous] conv plateau J cfm        : median     60 iters, not converged within 600:   0.0 %
+[continuous] conv plateau J linear     : median     40 iters, not converged within 600:   0.0 %
+[continuous] conv plateau J random_walk: median     30 iters, not converged within 600:   0.0 %
+[continuous] conv target  E cfm        : median      0 iters, not converged within 600:   0.0 %
+[continuous] conv target  E linear     : median     10 iters, not converged within 600:   0.0 %
+[continuous] conv target  E random_walk: median     40 iters, not converged within 600:   0.0 %
+[continuous] conv target  J cfm        : median      0 iters, not converged within 600:   0.0 %
+[continuous] conv target  J linear     : median     10 iters, not converged within 600:   0.0 %
+[continuous] conv target  J random_walk: median     40 iters, not converged within 600:   0.0 %
+[continuous] time-to-target levels E (median final value of all candidates per round): r1 9.426, r2 13.741, r3 14.898, r4 16.184, r5 19.044, r6 22.804, r7 16.875, r8 15.146
+[continuous] time-to-target levels J (median final value of all candidates per round): r1 9.516, r2 13.800, r3 14.995, r4 16.245, r5 19.120, r6 22.879, r7 16.952, r8 15.218
+[continuous] wrote /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_budget_matched_fullexec_smoke_20261011_sun/plots/overview_E_truth_continuous_20units_svgd_conv_plateau.png
+[continuous] wrote /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_budget_matched_fullexec_smoke_20261011_sun/plots/overview_J_truth_continuous_20units_svgd_conv_plateau.png
+[continuous] wrote /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_budget_matched_fullexec_smoke_20261011_sun/plots/overview_E_truth_continuous_20units_svgd_conv_target.png
+[continuous] wrote /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_budget_matched_fullexec_smoke_20261011_sun/plots/overview_J_truth_continuous_20units_svgd_conv_target.png
+[continuous] wrote /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_eval_budget_matched_fullexec_smoke_20261011_sun/plots/overview_swept_truth_continuous_20units.png

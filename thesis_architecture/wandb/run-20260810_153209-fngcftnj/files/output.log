@@ -1,0 +1,46 @@
+Training:   4%|▍         | 19/500 [3:32:42<89:44:55, 671.72s/ep, loss=0.16049, lr=9.99e-05]
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_particles.py", line 579, in <module>
+    run(args)
+    ~~~^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_particles.py", line 491, in run
+    train(model, x1, shape_indices, density_grids_stack, compute_particle_cfm_loss, args,
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          holdout_shapes=holdout_shapes, holdout_particles=holdout_particles, holdout_densities=holdout_densities)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_particles.py", line 326, in train
+    _save_viz(model, holdout_shapes, holdout_particles, holdout_densities,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              f"Holdout Shapes - Epoch {ep+1}", ep + 1, args, x1_clean.device)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_particles.py", line 245, in _save_viz
+    visualise_set(model, holdout_shapes, holdout_particles, holdout_densities, title, viz_path, args, device, max_cols=5)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_particles.py", line 407, in visualise_set
+    gen, lam = generate_particle_trajectories(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        model, cond_t,
+        ^^^^^^^^^^^^^^
+    ...<2 lines>...
+        cfg_weight=args.cfg_weight,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_cond_particles_crossattn.py", line 278, in generate_particle_trajectories
+    v_batch, lam_batch = model(
+                         ~~~~~^
+        x_batch, t_batch, particle_batch, cond_drop_mask=mask_batch,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_cond_particles_crossattn.py", line 220, in forward
+    particle_tokens = particle_tokens * (1.0 - mask) + self.null_particle_token * mask
+                      ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+RuntimeError: The size of tensor a (2) must match the size of tensor b (10) at non-singleton dimension 0

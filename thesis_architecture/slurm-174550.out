@@ -1,0 +1,34 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+device=cuda  n_per_shape=30  n_outer=30  tol=0.001
+loaded checkpoint epoch=None  nxi=25  n_lambda=127  (2.4s)
+25 holdout shapes: ['A', 'greek_upper_0', 'korean_5', 'digit_5', 'a_lc', 'rand_gmm_10', 'rand_gmm_20', 'rand_ana_poly_10', 'rand_ana_poly_20', 'rand_ana_poly_30', 'rand_gmm_complex_0', 'rand_gmm_complex_10', 'rand_gmm_complex_20', 'rand_gmm_complex_30', 'rand_ana_poly_complex_0', 'rand_ana_poly_complex_10', 'rand_ana_poly_complex_20', 'rand_ana_poly_complex_30', 'organic_0', 'organic_10', 'organic_20', 'organic_30', 'cjk_0', 'cjk_10', 'cjk_20']
+WARNING:2026-10-19 13:11:17,827:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+ALM batch: C=1500 candidates (warm+cold), n_outer=30 — running...
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/eval_alm_warmstart_convergence.py", line 230, in <module>
+    main()
+    ~~~~^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/eval_alm_warmstart_convergence.py", line 159, in main
+    xi, lam, mu, rho = alm._outer_step(
+                       ~~~~~~~~~~~~~~~^
+        xi, lam, mu, rho, basis, phik_all, kidx_all, start_all, center, 0.0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        args.inner_lr, args.inner_steps, args.rho_growth, args.rho_max,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/alm_solver_torch.py", line 213, in _outer_step
+    xi = _inner_minimise(xi, lam, mu, rho, basis, phi_k_target, k_idx, start, center,
+                         radius, inner_lr, inner_steps)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/alm_solver_torch.py", line 199, in _inner_minimise
+    L = _lagrangian(x, lam, mu, rho, basis, phi_k_target, k_idx, start, center, radius).sum()
+        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/alm_solver_torch.py", line 150, in _lagrangian
+    f = objective(xi, basis, phi_k_target, k_idx)             # (B,)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/alm_solver_torch.py", line 136, in objective
+    c_k = _fourier_coeffs(curve, k_idx)               # (B, S)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/alm_solver_torch.py", line 122, in _fourier_coeffs
+    Fk = torch.cos(torch.pi * kx * cx) * torch.cos(torch.pi * ky * cy)   # (B, T, S)
+                                         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 188.00 MiB. GPU 0 has a total capacity of 31.73 GiB of which 173.12 MiB is free. Including non-PyTorch memory, this process has 31.55 GiB memory in use. Of the allocated memory 31.16 GiB is allocated by PyTorch, and 22.40 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+srun: error: dgx-station: task 0: Exited with exit code 1

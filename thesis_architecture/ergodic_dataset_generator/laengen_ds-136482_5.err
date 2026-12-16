@@ -1,0 +1,66 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+WARNING:2026-08-25 16:48:06,275:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/generate_dataset_length.py", line 183, in <module>
+    main()
+    ~~~~^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/generate_dataset_length.py", line 155, in main
+    shape_def = get_shape(name)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/shape_library.py", line 887, in get_shape
+    _CACHE[name] = _BUILDERS[name]()
+                   ~~~~~~~~~~~~~~~^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/shape_library.py", line 876, in <lambda>
+    **{f'cjk_{i}': (lambda ch=c: _letter(ch, fontproperties=_CJK_FONT)) for i, c in enumerate(CJK_CHARS)},
+                                 ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/shape_library.py", line 194, in _letter
+    pts = render_text(char, n_points=n, fontproperties=fontproperties)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/shape_rasterizer.py", line 55, in render_text
+    fig.tight_layout(pad=0)
+    ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/figure.py", line 3665, in tight_layout
+    engine.execute(self)
+    ~~~~~~~~~~~~~~^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/layout_engine.py", line 188, in execute
+    kwargs = get_tight_layout_figure(
+        fig, fig.axes, get_subplotspec_list(fig.axes), renderer,
+        pad=info['pad'], h_pad=info['h_pad'], w_pad=info['w_pad'],
+        rect=info['rect'])
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/_tight_layout.py", line 266, in get_tight_layout_figure
+    kwargs = _auto_adjust_subplotpars(fig, renderer,
+                                      shape=(max_nrows, max_ncols),
+    ...<2 lines>...
+                                      ax_bbox_list=ax_bbox_list,
+                                      pad=pad, h_pad=h_pad, w_pad=w_pad)
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/_tight_layout.py", line 82, in _auto_adjust_subplotpars
+    bb += [martist._get_tightbbox_for_layout_only(ax, renderer)]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/artist.py", line 1485, in _get_tightbbox_for_layout_only
+    return obj.get_tightbbox(*args, **{**kwargs, "for_layout_only": True})
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/axes/_base.py", line 4783, in get_tightbbox
+    bbox = a.get_tightbbox(renderer)
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/text.py", line 1091, in get_tightbbox
+    return super().get_tightbbox(renderer)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/artist.py", line 393, in get_tightbbox
+    bbox = self.get_window_extent(renderer)
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/text.py", line 1076, in get_window_extent
+    bbox, _, _ = self._get_layout(self._renderer)
+                 ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/text.py", line 446, in _get_layout
+    font = get_font(fontManager._find_fonts_by_props(self._fontproperties))
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/_api/deprecation.py", line 387, in wrapper
+    return func(*inner_args, **inner_kwargs)
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/font_manager.py", line 1820, in get_font
+    font = _get_font(
+        # must be a tuple to be cached
+    ...<4 lines>...
+        enable_last_resort=mpl.rcParams['font.enable_last_resort'],
+    )
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/matplotlib/font_manager.py", line 1756, in _get_font
+    font = ft2font.FT2Font(
+        first_fontpath, face_index=first_fontindex,
+        _fallback_list=fallback_list,
+        _kerning_factor=_kerning_factor
+    )
+FileNotFoundError: [Errno 2] No such file or directory: '/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc'

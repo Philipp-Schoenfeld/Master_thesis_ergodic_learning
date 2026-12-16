@@ -1,0 +1,16 @@
+{
+ "device": "cuda",
+ "host": "gn05",
+ "torch": "2.7.1+cu118",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "isvgd": {
+  "t_start": 0.3,
+  "n_svgd": 1,
+  "tau": 0.1,
+  "weight": 3.0,
+  "mode": "velocity"
+ },
+ "n_iters": 200,
+ "truth_db": "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/stress_shapes/showcase_25.db",
+ "created": "2026-12-08 18:27:36"
+}

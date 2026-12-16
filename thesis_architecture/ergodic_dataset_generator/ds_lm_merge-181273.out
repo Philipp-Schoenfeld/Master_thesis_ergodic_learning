@@ -1,0 +1,53 @@
+Node: dgx-station  start: Sat Oct 24 21:15:24 CEST 2026
+  ergodic_dataset_lm_nxi25.db.part0.db               2344 rows
+  ergodic_dataset_lm_nxi25.db.part1.db               2344 rows
+  ergodic_dataset_lm_nxi25.db.part2.db               2344 rows
+  merged 7032 rows -> ergodic_dataset_lm_nxi25.db
+-rw-r--r-- 1 stud_schonfeld stud_schonfeld 182153216 Oct 24 21:15 ergodic_dataset_lm_nxi25.db
+  DB: ergodic_dataset_lm_nxi25.db  (7032 rows)
+  [PASS] schema        all extra columns present
+  [PASS] schema        nxi values: [25]
+  [PASS] schema        blob sizes ok (25x2 cps, 401x2 traj)
+  [PASS] schema        all control points / trajectories / errors finite
+  [PASS] schema        control points in [0.001, 1.000]
+  [PASS] complete      0 duplicate names, 0 unexpected names
+  [PASS] complete      7032/7032 expected trajectories present
+  [PASS] splits        splits as expected (extra starts of val -> val_start)
+           split counts: {'val': 48, 'train': 6816, 'val_flat': 72, 'val_start': 96}
+  [PASS] density       every row carries its source density_params
+  [PASS] density       x0 equals the expected start (source x0 or seeded draw)
+  [PASS] leakage       0 densities appear in train AND a holdout split
+  [PASS] leakage       0 groups of differently named shapes share one density
+  [PASS] start pin     max |cp0 - x0| = 3.0e-08, max |traj[0] - x0| = 3.0e-08
+  [PASS] starts        min start distance within a density: p5 0.068, median 0.278
+  [PASS] starts        x0 4x4 histogram min/mean/max 387/440/495
+  [PASS] solver        converged 100.0%, iteration cap hit 7032 (100.0%), iterations median 600 p95 600
+  [PASS] solver        ergodic error init -> final: median 0.2025 -> 1.73e-04 (ratio p50 0.001, p99 0.009)
+           erg base start 0: n= 1172 median 1.60e-04  p95 5.90e-04
+           erg base start 1: n= 1172 median 1.53e-04  p95 5.71e-04
+           erg base start 2: n= 1172 median 1.65e-04  p95 5.73e-04
+           erg unk0 start 0: n= 1172 median 1.75e-04  p95 4.15e-04
+           erg unk0 start 1: n= 1172 median 1.80e-04  p95 4.11e-04
+           erg unk0 start 2: n= 1172 median 1.78e-04  p95 4.22e-04
+  [PASS] solver        59 rows with error > 5x median (8.63e-04); worst: ['flat_ped_66@s1', 'flat_broad_70@s1', 'flat_broad_64@s1', 'flat_ped_16', 'flat_ped_71']
+           recomputing 2344 density grids ...
+  [PASS] recompute     stored vs recomputed ergodic error: rel. diff median 5.3e-15, max 6.4e-12
+           selected stages: {'bs25_pol100': 2600, 'bs25_pol300': 4282, 'bs25': 150}; Hellinger median 0.315, smooth median 0.123; 25-CP curve vs LM waypoints: mean distance median 2.5e-02, p99 4.9e-02
+  [PASS] selection     raw LM waypoints of the chosen candidate stored for every row
+  [PASS] selection     boundary-filter fallback in 1 rows (0.0%; no candidate fully inside [0.03, 0.97])
+           path length median 4.49 [p5 2.40, p95 5.47], bending median 234 p95 898, kappa_p95 median 18.3
+  [WARN] geometry      control points on the clip bound: 16.6%
+  [PASS] geometry      no degenerate (too short) trajectories: p1 path length 1.65
+  [PASS] start effect  different starts of one density: Chamfer median 0.0336, route median 0.3907  (different densities: Chamfer 0.0613, route 0.4217)
+  Precomputing 64x64 density grids for all shapes (this takes a moment)...
+  [PASS] runner        _load_shapes: 6816 train / 48 val (DB: 6816 / 48; val_start/val_flat excluded as intended)
+  [PASS] runner        loaded targets == stored control points (max diff 0.0e+00)
+  [PASS] runner        augmented batch -> CFM+ErgLoss (inpaint) loss 33.746, gradients finite
+           sensitivity same   : to stored trajectory Chamfer 0.0000, route 0.0000 (p90 0.0000); erg ratio 1.00
+           sensitivity dx0.01 : to stored trajectory Chamfer 0.0340, route 0.3721 (p90 0.4687); erg ratio 0.82
+           sensitivity dx0.03 : to stored trajectory Chamfer 0.0329, route 0.2950 (p90 0.4264); erg ratio 0.96
+  [PASS] sensitivity   re-running the pipeline on the stored start reproduces the trajectory (route 0.0000)
+  [WARN] sensitivity   x0 + 0.01 changes the route by 0.3721 vs 0.3907 between different starts of a density
+
+  0 FAIL, 2 WARN, 27 PASS  -> fit for training
+validation exit code 0  end: Sat Oct 24 21:46:43 CEST 2026

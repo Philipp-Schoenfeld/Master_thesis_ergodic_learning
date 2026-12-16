@@ -1,0 +1,196 @@
+_wandb:
+    value:
+        cli_version: 0.28.1
+        e:
+            qct0bll3sbq0k2njqwqlubn1vtgk0iq0:
+                args:
+                    - --epochs
+                    - "40"
+                    - --timestamp
+                    - v1
+                    - --use_wandb
+                codePath: thesis_architecture/flow_matching_runner_particles_svgditers.py
+                codePathLocal: flow_matching_runner_particles_svgditers.py
+                cpu_count: 16
+                cpu_count_logical: 32
+                cudaVersion: "13.0"
+                disk:
+                    /:
+                        total: "502392942592"
+                        used: "12419870720"
+                email: philipp.k.schoenfeld@gmail.com
+                executable: /home/stud_schonfeld/miniconda3/envs/thesis/bin/python
+                git:
+                    remote: git@github.com:Philipp-Schoenfeld/Master_thesis_ergodic_learning.git
+                gpu: NVIDIA GeForce RTX 2080 Ti
+                gpu_count: 1
+                gpu_nvidia:
+                    - architecture: Turing
+                      cudaCores: 4352
+                      memoryTotal: "11811160064"
+                      name: NVIDIA GeForce RTX 2080 Ti
+                      uuid: GPU-d6fc0d25-77ab-4d34-84a2-5da89ecf9b01
+                host: cn02
+                memory:
+                    total: "65174392832"
+                os: Linux-6.8.0-149-generic-x86_64-with-glibc2.39
+                program: /home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_particles_svgditers.py
+                python: CPython 3.13.14
+                root: /home/stud_schonfeld/Master_thesis/thesis_architecture
+                slurm:
+                    cluster_name: iascluster
+                    conf: /var/spool/slurmd/conf-cache/slurm.conf
+                    cpus_on_node: "4"
+                    cpus_per_task: "4"
+                    distribution: block
+                    gpus_on_node: "1"
+                    gtids: "0"
+                    job_account: ias-student
+                    job_cpus_per_node: "4"
+                    job_end_time: "1796765602"
+                    job_exclusive: "NO"
+                    job_gid: "2191"
+                    job_gpus: "0"
+                    job_group: stud_schonfeld
+                    job_id: "262025"
+                    job_name: svgditers_base
+                    job_nodelist: cn02
+                    job_num_nodes: "1"
+                    job_oversubscribe: "NO"
+                    job_partition: main
+                    job_qos: student
+                    job_sluid: sA1XM9BBDAPW00
+                    job_start_time: "1796751202"
+                    job_uid: "2191"
+                    job_user: stud_schonfeld
+                    jobid: "262025"
+                    launch_node_ipaddr: 127.0.0.1
+                    localid: "0"
+                    mem_per_node: "16384"
+                    nnodes: "1"
+                    nodeid: "0"
+                    nodelist: cn02
+                    nprocs: "1"
+                    ntasks: "1"
+                    oom_kill_step: "0"
+                    prio_process: "0"
+                    procid: "0"
+                    srun_comm_host: 127.0.0.1
+                    srun_comm_port: "46267"
+                    step_gpus: "0"
+                    step_id: "0"
+                    step_launcher_port: "46267"
+                    step_nodelist: cn02
+                    step_num_nodes: "1"
+                    step_num_tasks: "1"
+                    step_tasks_per_node: "1"
+                    stepid: "0"
+                    submit_dir: /home/stud_schonfeld/Master_thesis/thesis_architecture
+                    submit_host: mn
+                    task_pid: "312397"
+                    tasks_per_node: "1"
+                    topology_addr: cn02
+                    topology_addr_pattern: node
+                    tres_per_task: cpu=4
+                    umask: "0002"
+                startedAt: "2026-12-08T17:34:27.293068Z"
+                writerId: qct0bll3sbq0k2njqwqlubn1vtgk0iq0
+        m: []
+        python_version: 3.13.14
+        t:
+            "1":
+                - 1
+                - 12
+            "2":
+                - 1
+                - 12
+            "3":
+                - 2
+                - 13
+                - 16
+            "4": 3.13.14
+            "5": 0.28.1
+            "12": 0.28.1
+            "13": linux-x86_64
+D:
+    value: 384
+band:
+    value: 3
+bspline_deg:
+    value: 5
+censor_weight:
+    value: 1
+clip_grad:
+    value: 1
+delta:
+    value: 0.1
+device:
+    value: null
+energy_weight:
+    value: 0
+epochs:
+    value: 40
+eval_every:
+    value: 1
+grid_res:
+    value: 128
+init_ckpt:
+    value: /home/stud_schonfeld/Master_thesis/thesis_architecture/checkpoints/selfsup_selfsup_particles_date_08_12_10h13min_nxi25_D384_N256_K8_div10_final.pt
+kappa:
+    value: 0.05
+keep_checkpoints:
+    value: 1
+kl_weight:
+    value: 0
+level_mode:
+    value: reference
+lr:
+    value: 1e-05
+mini_batch:
+    value: 8
+n_gen:
+    value: 5
+n_iters:
+    value: 500
+n_particles:
+    value: 256
+n_swarms:
+    value: 4
+n_train_shapes:
+    value: 750
+no_cache:
+    value: false
+nxi:
+    value: 25
+ref_seed:
+    value: 1234
+resume:
+    value: null
+run_name:
+    value: null
+run_str:
+    value: svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05
+sample_mode:
+    value: uniform
+save_every:
+    value: 1
+save_model:
+    value: checkpoints/selfsup.pt
+seed:
+    value: 0
+shapes:
+    value: null
+sigma:
+    value: 0.02
+solver_points:
+    value: 128
+swarm:
+    value: 8
+timestamp:
+    value: v1
+use_wandb:
+    value: true
+viz_every:
+    value: 5
+wandb_project:
+    value: flow-matching

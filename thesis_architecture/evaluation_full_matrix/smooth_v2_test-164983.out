@@ -1,0 +1,53 @@
+Tesla V100-DGXS-32GB, 32768 MiB
+torch cuda available: True
+[test] Fri Oct  9 12:46:37 CEST 2026 self-test
+[test] exploration/common/test_tsvec_svgd.py: 21.3s
+[test] tsvec_svgd.py self-test: OK
+[test] dynamics='jerk' finite and smoother than 'pointmass': 0.05998 -> 0.001377, OK
+[test] state_codec round trip at n_states=2001: OK (1355.2 KB packed)
+[test] run_smoothness_comparison_v2.py --dry_run: 22.3s
+[test] plot_smoothness_comparison.py: 36.0s
+[test] end-to-end dry run + plots: OK
+ALL TESTS PASSED
+[test] Fri Oct  9 12:48:13 CEST 2026 mini-run: 2 shapes, all 7 variants, n_init=30, n_iters=2000 (real scale)
+[smooth_v2] 2 shapes: ['A', 'greek_upper_0']
+[smooth_v2] block 1/14 (A/cfm_only) done in 0.0s; 1 cells stored, 0.2 min total
+[smooth_v2] block 2/14 (A/cfm_bspline_svgd) done in 25.0s; 2 cells stored, 0.6 min total
+[smooth_v2] block 3/14 (A/linear_bspline_svgd) done in 24.6s; 3 cells stored, 1.0 min total
+[smooth_v2] block 4/14 (A/linear_waypoint_svgd) done in 37.6s; 4 cells stored, 1.6 min total
+[smooth_v2] block 5/14 (A/linear_waypoint_svgd_smooth) done in 38.2s; 5 cells stored, 2.3 min total
+[smooth_v2] block 6/14 (A/linear_sun_pointmass) done in 73.2s; 6 cells stored, 3.5 min total
+[smooth_v2] block 7/14 (A/linear_sun_jerk) done in 77.7s; 7 cells stored, 4.8 min total
+[smooth_v2] block 8/14 (greek_upper_0/cfm_only) done in 0.0s; 8 cells stored, 5.6 min total
+[smooth_v2] block 9/14 (greek_upper_0/cfm_bspline_svgd) done in 25.9s; 9 cells stored, 6.0 min total
+[smooth_v2] block 10/14 (greek_upper_0/linear_bspline_svgd) done in 25.9s; 10 cells stored, 6.4 min total
+[smooth_v2] block 11/14 (greek_upper_0/linear_waypoint_svgd) done in 44.5s; 11 cells stored, 7.2 min total
+[smooth_v2] block 12/14 (greek_upper_0/linear_waypoint_svgd_smooth) done in 45.7s; 12 cells stored, 8.0 min total
+[smooth_v2] block 13/14 (greek_upper_0/linear_sun_pointmass) done in 72.2s; 13 cells stored, 9.2 min total
+[smooth_v2] block 14/14 (greek_upper_0/linear_sun_jerk) done in 77.8s; 14 cells stored, 10.5 min total
+[smooth_v2] done: 14 cells stored, 0 already complete, 10.5 min -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v2_test_20261009b/smoothness_comparison.db
+[test] Fri Oct  9 12:58:59 CEST 2026 mini-run exit code 0 after 646 s
+53M	results/smoothness_comparison_v2_test_20261009b
+53M	results/smoothness_comparison_v2_test_20261009b/smoothness_comparison.db
+[test] Fri Oct  9 12:58:59 CEST 2026 plots/summary
+[plot_smooth] summary.csv written (2 shapes x 7 variants)
+[plot_smooth] aggregate.png written
+[plot_smooth] 2 per-shape plots written -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v2_test_20261009b/plots
+[test] Fri Oct  9 13:01:33 CEST 2026 plotting took 154 s
+[test] Fri Oct  9 13:01:33 CEST 2026 done -- read the per-cell 'done in Xs' lines above (or
+  %x-%j.out) to extrapolate the full 25-shape run's time/disk budget.
+shape,variant,n_cand,smooth_final_mean,smooth_final_std,path_len_final_mean,path_len_final_std,ergodic_final_mean,ergodic_final_std
+A,cfm_only,30,0.11843632906675339,0.03371545672416687,3.4069714546203613,0.32770615816116333,3.612837553024292,0.8559039831161499
+A,cfm_bspline_svgd,30,0.22028064727783203,0.0436653196811676,3.877952814102173,0.25116220116615295,2.5974297523498535,0.8876162171363831
+A,linear_bspline_svgd,30,0.29109808802604675,0.04633617028594017,2.679410219192505,0.2271588146686554,18.942712783813477,3.1962509155273438
+A,linear_waypoint_svgd,30,19.954904556274414,3.0022592544555664,8.857206344604492,0.5224795341491699,21.48686981201172,2.6798179149627686
+A,linear_waypoint_svgd_smooth,30,3.46807599067688,0.4865500032901764,5.47221565246582,0.23103639483451843,21.23647689819336,2.6518404483795166
+A,linear_sun_pointmass,30,0.25385361909866333,0.12129165232181549,3.8219809532165527,0.5708682537078857,3.6526455879211426,1.8571337461471558
+A,linear_sun_jerk,30,0.043032340705394745,0.01704312302172184,2.7266812324523926,0.30448397994041443,6.304966449737549,3.171010971069336
+greek_upper_0,cfm_only,30,0.11382841318845749,0.0327189639210701,3.4263718128204346,0.27126818895339966,3.4461140632629395,0.9914895296096802
+greek_upper_0,cfm_bspline_svgd,30,0.1975485235452652,0.05488373339176178,3.8670670986175537,0.28883782029151917,2.494969129562378,0.9003317356109619
+greek_upper_0,linear_bspline_svgd,30,0.29109808802604675,0.04633617028594017,2.679410219192505,0.2271588146686554,18.942712783813477,3.1962509155273438
+greek_upper_0,linear_waypoint_svgd,30,19.954904556274414,3.0022592544555664,8.857206344604492,0.5224795341491699,21.48686981201172,2.6798179149627686
+greek_upper_0,linear_waypoint_svgd_smooth,30,3.46807599067688,0.4865500032901764,5.47221565246582,0.23103639483451843,21.23647689819336,2.6518404483795166
+greek_upper_0,linear_sun_pointmass,30,0.25385361909866333,0.12129165232181549,3.8219809532165527,0.5708682537078857,3.6526455879211426,1.8571337461471558
+greek_upper_0,linear_sun_jerk,30,0.043032340705394745,0.01704312302172184,2.7266812324523926,0.30448397994041443,6.304966449737549,3.171010971069336

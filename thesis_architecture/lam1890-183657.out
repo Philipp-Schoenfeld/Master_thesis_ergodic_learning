@@ -1,0 +1,11 @@
+Node: gn03  GPU: NVIDIA GeForce RTX 3090  lambda_erg=1890 tag=ERG75  start: Tue Oct 27 15:42:37 CET 2026
+Resuming from: checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_10_27_10h46min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG75_ERGLOSS-SINKHORN-w1890-blur0.05-tp2_ep0030.pt
+  Datensatz: /home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/ergodic_dataset_lm_nxi25.db
+
+======================================================================
+  Particle Cross-Attention Flow Matching
+  device=cuda  nxi=25  D=384  n_particles=256
+  epochs=180  sample_mode=uniform
+  CFG: p_drop=0.1  cfg_weight=2.0
+======================================================================
+  Precomputing 128x128 density grids for all shapes (this takes a moment)...

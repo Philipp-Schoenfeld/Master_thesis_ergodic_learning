@@ -1,0 +1,89 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+  loaded rand_gmm_31: raw len=200  range=(0.006,0.836)
+  loaded rand_ana_poly_68: raw len=200  range=(0.197,0.749)
+  loaded v_lc: raw len=200  range=(0.203,0.794)
+  loaded rand_gmm_23: raw len=200  range=(0.056,1.015)
+x1 range: 0.06647636741399765 1.0153199434280396
+c_k range: -0.6011428236961365 1.0
+WARNING:2026-10-12 13:03:05,872:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+basis row sums (should be ~1): 0.9999998807907104 1.0000001192092896
+
+=== lambda0 mode=zero scale=0.0 ===
+  initial mu range: 0.6931 .. 0.6931  lam range: 0 .. 0
+  outer 0: rho=13.000  violation=[0.016062326729297638, 0.014219850301742554, 0.015495240688323975, 0.014534495770931244]  objective=[15480.3798828125, 18245.7890625, 18719.21484375, 17404.861328125]  xi_nan=False  mu_max=0.6931
+  outer 1: rho=16.900  violation=[0.025808561593294144, 0.012520745396614075, 0.02968764305114746, 0.013548649847507477]  objective=[14798.400390625, 18172.2578125, 18298.439453125, 17334.884765625]  xi_nan=False  mu_max=0.6931
+  outer 2: rho=21.970  violation=[0.023250136524438858, 0.005461692810058594, 0.02411152422428131, 0.008880510926246643]  objective=[14623.4560546875, 17552.87109375, 18159.533203125, 16943.47265625]  xi_nan=False  mu_max=0.6931
+  outer 3: rho=28.561  violation=[0.02103075012564659, 0.021402329206466675, 0.01451253890991211, 0.022870689630508423]  objective=[14553.3681640625, 13366.9609375, 14568.236328125, 13343.3544921875]  xi_nan=False  mu_max=0.6931
+  outer 4: rho=37.129  violation=[0.012332230806350708, 0.03678569197654724, 0.029664725065231323, 0.03810921311378479]  objective=[12900.7763671875, 9889.126953125, 10628.8486328125, 7926.05224609375]  xi_nan=False  mu_max=0.6931
+
+=== lambda0 mode=random scale=0.1 ===
+  initial mu range: 0.5404 .. 0.8292  lam range: -0.1526 .. 0.07124
+  outer 0: rho=13.000  violation=[0.01606232300400734, 0.014220252633094788, 0.0154951810836792, 0.01453430950641632]  objective=[15480.3798828125, 18245.791015625, 18719.21484375, 17404.861328125]  xi_nan=False  mu_max=0.8292
+  outer 1: rho=16.900  violation=[0.025807738304138184, 0.012644752860069275, 0.029687732458114624, 0.013524755835533142]  objective=[14798.40234375, 18172.26953125, 18298.439453125, 17334.884765625]  xi_nan=False  mu_max=0.8292
+  outer 2: rho=21.970  violation=[0.02324620634317398, 0.005412757396697998, 0.024720415472984314, 0.007643438875675201]  objective=[14623.4755859375, 17752.619140625, 18187.861328125, 17072.150390625]  xi_nan=False  mu_max=0.8292
+  outer 3: rho=28.561  violation=[0.021073229610919952, 0.021457314491271973, 0.013506770133972168, 0.022716164588928223]  objective=[14563.7568359375, 13092.30078125, 14697.6474609375, 13045.298828125]  xi_nan=False  mu_max=0.8292
+  outer 4: rho=37.129  violation=[0.01247604563832283, 0.036868125200271606, 0.028681248426437378, 0.038071662187576294]  objective=[13063.7109375, 8422.3671875, 10755.236328125, 7119.31103515625]  xi_nan=False  mu_max=0.8292
+
+=== lambda0 mode=random scale=0.5 ===
+  initial mu range: 0.1732 .. 1.525  lam range: -0.7628 .. 0.3562
+  outer 0: rho=13.000  violation=[0.016062334179878235, 0.014221623539924622, 0.015495002269744873, 0.014533601701259613]  objective=[15480.3798828125, 18245.7890625, 18719.212890625, 17404.86328125]  xi_nan=False  mu_max=1.525
+  outer 1: rho=16.900  violation=[0.025804467499256134, 0.013072684407234192, 0.02968837320804596, 0.013432078063488007]  objective=[14798.3994140625, 18172.26953125, 18298.439453125, 17334.876953125]  xi_nan=False  mu_max=1.525
+  outer 2: rho=21.970  violation=[0.023230407387018204, 0.022127971053123474, 0.02829989790916443, 0.01887798309326172]  objective=[14623.5263671875, 17923.400390625, 18148.54296875, 17077.703125]  xi_nan=False  mu_max=1.525
+  outer 3: rho=28.561  violation=[0.021375395357608795, 0.03825420141220093, 0.043112218379974365, 0.03496167063713074]  objective=[14610.7861328125, 13212.255859375, 15214.0380859375, 12503.66015625]  xi_nan=False  mu_max=1.525
+  outer 4: rho=37.129  violation=[0.014156237244606018, 0.05383427441120148, 0.057151541113853455, 0.05038344860076904]  objective=[13462.1494140625, 8281.625, 11999.3564453125, 6469.32177734375]  xi_nan=False  mu_max=1.525
+
+=== lambda0 mode=random scale=1.0 ===
+  initial mu range: 0.03513 .. 2.633  lam range: -1.526 .. 0.7124
+    outer 0 inner 0: g_absmax=1.075e+04  x_absmax=0.3765  x_nan=False  L=7.962e+04
+    outer 0 inner 1: g_absmax=1.226e+04  x_absmax=0.3745  x_nan=False  L=7.793e+04
+    outer 0 inner 2: g_absmax=1.333e+04  x_absmax=0.3726  x_nan=False  L=7.627e+04
+    outer 0 inner 3: g_absmax=1.392e+04  x_absmax=0.3708  x_nan=False  L=7.472e+04
+    outer 0 inner 4: g_absmax=1.401e+04  x_absmax=0.3692  x_nan=False  L=7.334e+04
+    outer 0 inner 5: g_absmax=1.36e+04  x_absmax=0.3679  x_nan=False  L=7.215e+04
+    outer 0 inner 6: g_absmax=1.268e+04  x_absmax=0.367  x_nan=False  L=7.118e+04
+    outer 0 inner 7: g_absmax=1.128e+04  x_absmax=0.3664  x_nan=False  L=7.042e+04
+  outer 0: rho=13.000  violation=[0.016062334179878235, 0.014223366975784302, 0.015494853258132935, 0.014531657099723816]  objective=[15480.3779296875, 18245.79296875, 18719.21484375, 17404.86328125]  xi_nan=False  mu_max=2.633
+    outer 1 inner 0: g_absmax=9426  x_absmax=0.3684  x_nan=False  L=6.985e+04
+    outer 1 inner 1: g_absmax=7128  x_absmax=0.3703  x_nan=False  L=6.912e+04
+    outer 1 inner 2: g_absmax=4472  x_absmax=0.3716  x_nan=False  L=6.873e+04
+    outer 1 inner 3: g_absmax=1848  x_absmax=0.3722  x_nan=False  L=6.858e+04
+    outer 1 inner 4: g_absmax=1303  x_absmax=0.3721  x_nan=False  L=6.853e+04
+    outer 1 inner 5: g_absmax=3600  x_absmax=0.3717  x_nan=False  L=6.855e+04
+    outer 1 inner 6: g_absmax=5107  x_absmax=0.371  x_nan=False  L=6.859e+04
+    outer 1 inner 7: g_absmax=5661  x_absmax=0.3703  x_nan=False  L=6.861e+04
+  outer 1: rho=16.900  violation=[0.025800395756959915, 0.013562098145484924, 0.029688790440559387, 0.01328323781490326]  objective=[14798.3857421875, 18172.189453125, 18298.427734375, 17334.818359375]  xi_nan=False  mu_max=2.633
+    outer 2 inner 0: g_absmax=5411  x_absmax=0.3683  x_nan=False  L=6.86e+04
+    outer 2 inner 1: g_absmax=1721  x_absmax=0.3697  x_nan=False  L=6.844e+04
+    outer 2 inner 2: g_absmax=1723  x_absmax=0.3712  x_nan=False  L=6.841e+04
+    outer 2 inner 3: g_absmax=2918  x_absmax=0.3726  x_nan=False  L=6.844e+04
+    outer 2 inner 4: g_absmax=3285  x_absmax=0.3741  x_nan=False  L=6.841e+04
+    outer 2 inner 5: g_absmax=4240  x_absmax=0.3757  x_nan=False  L=6.83e+04
+    outer 2 inner 6: g_absmax=5982  x_absmax=0.3773  x_nan=False  L=6.809e+04
+    outer 2 inner 7: g_absmax=7976  x_absmax=0.379  x_nan=False  L=6.779e+04
+  outer 2: rho=21.970  violation=[0.023211412131786346, 0.028407961130142212, 0.03151337802410126, 0.02220931649208069]  objective=[14623.509765625, 17793.3515625, 17983.45703125, 16972.482421875]  xi_nan=False  mu_max=2.633
+    outer 3 inner 0: g_absmax=1.031e+04  x_absmax=0.381  x_nan=False  L=6.737e+04
+    outer 3 inner 1: g_absmax=1.35e+04  x_absmax=0.383  x_nan=False  L=6.66e+04
+    outer 3 inner 2: g_absmax=1.614e+04  x_absmax=0.385  x_nan=False  L=6.548e+04
+    outer 3 inner 3: g_absmax=1.808e+04  x_absmax=0.387  x_nan=False  L=6.416e+04
+    outer 3 inner 4: g_absmax=1.936e+04  x_absmax=0.389  x_nan=False  L=6.265e+04
+    outer 3 inner 5: g_absmax=2.017e+04  x_absmax=0.3911  x_nan=False  L=6.096e+04
+    outer 3 inner 6: g_absmax=2.014e+04  x_absmax=0.3931  x_nan=False  L=5.916e+04
+    outer 3 inner 7: g_absmax=1.933e+04  x_absmax=0.3952  x_nan=False  L=5.732e+04
+  outer 3: rho=28.561  violation=[0.031453147530555725, 0.044407591223716736, 0.04734733700752258, 0.03821593523025513]  objective=[14555.697265625, 14311.5361328125, 14488.1826171875, 12133.701171875]  xi_nan=False  mu_max=2.633
+    outer 4 inner 0: g_absmax=1.815e+04  x_absmax=0.3972  x_nan=False  L=5.549e+04
+    outer 4 inner 1: g_absmax=1.691e+04  x_absmax=0.3992  x_nan=False  L=5.368e+04
+    outer 4 inner 2: g_absmax=1.639e+04  x_absmax=0.4012  x_nan=False  L=5.189e+04
+    outer 4 inner 3: g_absmax=1.631e+04  x_absmax=0.4032  x_nan=False  L=5.02e+04
+    outer 4 inner 4: g_absmax=1.589e+04  x_absmax=0.4052  x_nan=False  L=4.86e+04
+    outer 4 inner 5: g_absmax=1.52e+04  x_absmax=0.4071  x_nan=False  L=4.706e+04
+    outer 4 inner 6: g_absmax=1.434e+04  x_absmax=0.4091  x_nan=False  L=4.559e+04
+    outer 4 inner 7: g_absmax=1.555e+04  x_absmax=0.411  x_nan=False  L=4.419e+04
+  outer 4: rho=37.129  violation=[0.047602057456970215, 0.05953149497509003, 0.06059741973876953, 0.05351436138153076]  objective=[12849.9296875, 11964.310546875, 11647.61328125, 6387.86865234375]  xi_nan=False  mu_max=2.633
+
+=== lambda0 mode=random scale=3.0 ===
+  initial mu range: 4.57e-05 .. 7.675  lam range: -4.577 .. 2.137
+  outer 0: rho=13.000  violation=[0.016062341630458832, 0.014230340719223022, 0.015493959188461304, 0.014523059129714966]  objective=[15480.376953125, 18245.732421875, 18719.220703125, 17404.845703125]  xi_nan=False  mu_max=7.675
+  outer 1: rho=16.900  violation=[0.025777705013751984, 0.014830023050308228, 0.02967260777950287, 0.012372083961963654]  objective=[14798.33203125, 18170.13671875, 18297.92578125, 17334.150390625]  xi_nan=False  mu_max=7.675
+  outer 2: rho=21.970  violation=[0.02514791488647461, 0.030203357338905334, 0.019099831581115723, 0.024892747402191162]  objective=[14619.353515625, 15162.6455078125, 17614.921875, 15187.59765625]  xi_nan=False  mu_max=7.675
+  outer 3: rho=28.561  violation=[0.040712639689445496, 0.046157002449035645, 0.020734310150146484, 0.04078572988510132]  objective=[13511.0751953125, 9290.33203125, 12956.7353515625, 9033.5048828125]  xi_nan=False  mu_max=7.675
+  outer 4: rho=37.129  violation=[0.05670669674873352, 0.06111206114292145, 0.036237746477127075, 0.05626481771469116]  objective=[10165.7705078125, 5466.86328125, 10070.9453125, 4943.357421875]  xi_nan=False  mu_max=7.675

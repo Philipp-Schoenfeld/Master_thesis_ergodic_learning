@@ -1,0 +1,1134 @@
+% =====================================================================
+% related_work.bib -- Related Work, "Learned smooth trajectories for
+% ergodic exploration (and exploitation)".  Stand 2026-12-01.
+%
+% Herkunft der Angaben: Literaturverzeichnis des Reviews
+% sun2026ergodic (arXiv:2609.13295), Titelseiten der PDFs in papers/,
+% arXiv/Proceedings-Seiten (Web-Recherche 2026-12-01) und Standardwissen
+% fuer kanonische ML-/Robotik-Arbeiten.
+% Eintraege mit "% CHECK" vor dem Zitieren gegenpruefen (Autorenliste
+% gekuerzt mit "and others" oder Venue noch offen).
+% Seitenzahlen nur dort, wo sie verifiziert sind.
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% 1  Ergodic coverage: foundations, metrics, classic solvers
+% ---------------------------------------------------------------------
+@article{mathew2011metrics,
+  author  = {Mathew, George and Mezi{\'c}, Igor},
+  title   = {Metrics for ergodicity and design of ergodic dynamics for multi-agent systems},
+  journal = {Physica D: Nonlinear Phenomena},
+  volume  = {240}, number = {4-5}, pages = {432--442}, year = {2011},
+  doi     = {10.1016/j.physd.2010.10.010}
+}
+@inproceedings{miller2013trajectory,
+  author    = {Miller, Lauren M. and Murphey, Todd D.},
+  title     = {Trajectory optimization for continuous ergodic exploration on the motion group {SE(2)}},
+  booktitle = {IEEE Conference on Decision and Control (CDC)},
+  pages     = {4517--4522}, year = {2013},
+  doi       = {10.1109/CDC.2013.6760585}
+}
+@article{miller2016ergodic,
+  author  = {Miller, Lauren M. and Silverman, Yonatan and MacIver, Malcolm A. and Murphey, Todd D.},
+  title   = {Ergodic Exploration of Distributed Information},
+  journal = {IEEE Transactions on Robotics},
+  volume  = {32}, number = {1}, pages = {36--52}, year = {2016},
+  doi     = {10.1109/TRO.2015.2500441}
+}
+@article{mavrommati2018realtime,
+  author  = {Mavrommati, Anastasia and Tzorakoleftherakis, Emmanouil and Abraham, Ian and Murphey, Todd D.},
+  title   = {Real-Time Area Coverage and Target Localization Using Receding-Horizon Ergodic Exploration},
+  journal = {IEEE Transactions on Robotics},
+  volume  = {34}, number = {1}, pages = {62--80}, year = {2018},
+  doi     = {10.1109/TRO.2017.2766265}
+}
+@article{ivic2017ergodicity,
+  author  = {Ivi{\'c}, Stefan and Crnkovi{\'c}, Bojan and Mezi{\'c}, Igor},
+  title   = {Ergodicity-Based Cooperative Multiagent Area Coverage via a Potential Field},
+  journal = {IEEE Transactions on Cybernetics},
+  volume  = {47}, number = {8}, pages = {1983--1993}, year = {2017},
+  doi     = {10.1109/TCYB.2016.2634400}
+}
+@article{abraham2017binary,
+  author  = {Abraham, Ian and Prabhakar, Ahalya and Hartmann, Mitra J. Z. and Murphey, Todd D.},
+  title   = {Ergodic Exploration Using Binary Sensing for Nonparametric Shape Estimation},
+  journal = {IEEE Robotics and Automation Letters},
+  volume  = {2}, number = {2}, pages = {827--834}, year = {2017},
+  doi     = {10.1109/LRA.2017.2654542}
+}
+@article{abraham2018decentralized,
+  author  = {Abraham, Ian and Murphey, Todd D.},
+  title   = {Decentralized Ergodic Control: Distribution-Driven Sensing and Exploration for Multiagent Systems},
+  journal = {IEEE Robotics and Automation Letters},
+  volume  = {3}, number = {4}, pages = {2987--2994}, year = {2018},
+  doi     = {10.1109/LRA.2018.2849588}
+}
+@article{abraham2021ergodic,
+  author  = {Abraham, Ian and Prabhakar, Ahalya and Murphey, Todd D.},
+  title   = {An Ergodic Measure for Active Learning From Equilibrium},
+  journal = {IEEE Transactions on Automation Science and Engineering},
+  volume  = {18}, number = {3}, pages = {917--931}, year = {2021},
+  doi     = {10.1109/TASE.2020.3043636}
+}
+@inproceedings{dressel2018optimality,
+  author    = {Dressel, Louis and Kochenderfer, Mykel J.},
+  title     = {On the Optimality of Ergodic Trajectories for Information Gathering Tasks},
+  booktitle = {American Control Conference (ACC)},
+  pages     = {1855--1861}, year = {2018},
+  doi       = {10.23919/ACC.2018.8430857}
+}
+@inproceedings{dressel2018neural,
+  author    = {Dressel, Louis and Kochenderfer, Mykel J.},
+  title     = {Using Neural Networks to Generate Information Maps for Mobile Sensors},
+  booktitle = {IEEE Conference on Decision and Control (CDC)},
+  pages     = {2555--2560}, year = {2018},
+  eprint    = {1809.10012}, archivePrefix = {arXiv}
+}
+@article{shetty2022ergodic,
+  author  = {Shetty, Suhan and Silv{\'e}rio, Jo{\~a}o and Calinon, Sylvain},
+  title   = {Ergodic Exploration Using Tensor Train: Applications in Insertion Tasks},
+  journal = {IEEE Transactions on Robotics},
+  volume  = {38}, number = {2}, pages = {906--921}, year = {2022},
+  doi     = {10.1109/TRO.2021.3087317}
+}
+@article{sun2025fast,
+  author  = {Sun, Max Muchen and Gaggar, Ayush and Trautman, Peter and Murphey, Todd},
+  title   = {Fast Ergodic Search With Kernel Functions},
+  journal = {IEEE Transactions on Robotics},
+  volume  = {41}, pages = {1841--1860}, year = {2025},
+  doi     = {10.1109/TRO.2025.3543298}
+}
+@inproceedings{sun2025flow,
+  author    = {Sun, Max Muchen and Pinosky, Allison and Murphey, Todd},
+  title     = {Flow Matching Ergodic Coverage},
+  booktitle = {Robotics: Science and Systems (RSS)},
+  year      = {2025},
+  doi       = {10.15607/RSS.2025.XXI.051},
+  eprint    = {2504.17872}, archivePrefix = {arXiv}
+}
+@inproceedings{hughes2025ergodic,
+  author    = {Hughes, Christian and Warren, Houston and Lee, Darrick and Ramos, Fabio and Abraham, Ian},
+  title     = {Ergodic Trajectory Optimization on Generalized Domains Using Maximum Mean Discrepancy},
+  booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
+  year      = {2025},
+  eprint    = {2410.10599}, archivePrefix = {arXiv}
+}
+@inproceedings{hughes2026asymptotically,
+  author    = {Hughes, Christian and Liu, Yilang and Lahrach, Yanis and Engdahl, Julia and Warren, Houston and Lee, Darrick and Ramos, Fabio and Miles, Travis and Abraham, Ian},
+  title     = {Asymptotically Optimal Ergodic Coverage on Generalized Motion Fields},
+  booktitle = {Robotics: Science and Systems (RSS)},
+  year      = {2026},
+  eprint    = {2605.13442}, archivePrefix = {arXiv}
+}
+@misc{hughes2026infinite,
+  author = {Hughes, Christian and Abraham, Ian},
+  title  = {Infinite-Horizon Ergodic Control via Kernel Mean Embeddings},
+  year   = {2026},
+  eprint = {2604.01023}, archivePrefix = {arXiv}
+}
+@misc{lahrach2025search,
+  author = {Lahrach, Yanis and Hughes, Christian and Abraham, Ian},
+  title  = {Search at Scale: Improving Numerical Conditioning of Ergodic Coverage Optimization for Multi-Scale Domains},
+  year   = {2025},
+  eprint = {2512.05229}, archivePrefix = {arXiv}
+}
+@misc{sun2026ergodic,
+  author = {Sun, Max Muchen and Bilaloglu, Cem and Rao, Ananya and Ivi{\'c}, Stefan and Sartoretti, Guillaume and Fitzsimons, Kathleen and Abraham, Ian and Calinon, Sylvain and Murphey, Todd},
+  title  = {Ergodic Control and Controlled Diffusion for Robot Learning: Review and Tutorial},
+  year   = {2026},
+  eprint = {2609.13295}, archivePrefix = {arXiv}
+}
+
+% ---------------------------------------------------------------------
+% 2  Sampling-based / parallel ergodic search (SVGD family)
+% ---------------------------------------------------------------------
+@inproceedings{lee2024stein,
+  author    = {Lee, Darrick and Lerch, Cameron and Ramos, Fabio and Abraham, Ian},
+  title     = {Stein Variational Ergodic Search},
+  booktitle = {Robotics: Science and Systems (RSS)},
+  year      = {2024},
+  eprint    = {2406.11767}, archivePrefix = {arXiv}
+}
+@inproceedings{sirigiri2025diversifying,
+  author    = {Sirigiri, Sreevardhan and Hughes, Christian and Abraham, Ian and Ramos, Fabio},
+  title     = {Diversifying Parallel Ergodic Search: A Signature Kernel Evolution Strategy},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2025}
+}
+@misc{li2026stein,
+  author = {Li, Jiayun and Jin, Yufeng and Teng, Sangli and Gong, Dejian and Chalvatzaki, Georgia},
+  title  = {Stein Variational Ergodic Surface Coverage with {SE(3)} Constraints},
+  year   = {2026},
+  eprint = {2603.09458}, archivePrefix = {arXiv}
+}
+@inproceedings{ayvali2017ergodic,
+  author    = {Ayvali, Elif and Salman, Hadi and Choset, Howie},
+  title     = {Ergodic Coverage In Constrained Environments Using Stochastic Trajectory Optimization},
+  booktitle = {IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  year      = {2017},
+  eprint    = {1707.04294}, archivePrefix = {arXiv}
+}
+@mastersthesis{salman2018ergodic,
+  author = {Salman, Hadi},
+  title  = {Ergodic Coverage and Active Search in Constrained Environments},
+  school = {Carnegie Mellon University, The Robotics Institute},
+  note   = {CMU-RI-TR-18-11},
+  year   = {2018}
+}
+
+% ---------------------------------------------------------------------
+% 3  Constraints, obstacles, time/energy, surfaces, 3D
+% ---------------------------------------------------------------------
+@inproceedings{lerch2023safety,
+  author    = {Lerch, Cameron and Dong, Dayi and Abraham, Ian},
+  title     = {Safety-Critical Ergodic Exploration in Cluttered Environments via Control Barrier Functions},
+  booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {10205--10211}, year = {2023},
+  doi       = {10.1109/ICRA48891.2023.10161032}
+}
+@inproceedings{xu2026measure,
+  author    = {Xu, Albert and Vundurthy, Bhaskar and Gutow, Geordan and Abraham, Ian and Schneider, Jeff and Choset, Howie},
+  title     = {Measure Preserving Flows for Ergodic Search in Convoluted Environments},
+  booktitle = {Distributed Autonomous Robotic Systems (DARS)},
+  publisher = {Springer},
+  year      = {2026},
+  eprint    = {2409.09164}, archivePrefix = {arXiv}
+}
+@inproceedings{dong2023time,
+  author    = {Dong, Dayi Ethan and Berger, Henry and Abraham, Ian},
+  title     = {Time Optimal Ergodic Search},
+  booktitle = {Robotics: Science and Systems (RSS)},
+  year      = {2023},
+  doi       = {10.15607/RSS.2023.XIX.082}
+}
+@article{dong2024timeoptimal,
+  author  = {Dong, Dayi Ethan and Berger, Henry and Abraham, Ian},
+  title   = {Time-optimal ergodic search: Multiscale coverage in minimum time},
+  journal = {The International Journal of Robotics Research},
+  year    = {2024},
+  doi     = {10.1177/02783649241273597}
+}
+@inproceedings{seewald2024energy,
+  author    = {Seewald, Adam and Lerch, Cameron J. and Chanc{\'a}n, Marvin and Dollar, Aaron M. and Abraham, Ian},
+  title     = {Energy-Aware Ergodic Search: Continuous Exploration for Multi-Agent Systems with Battery Constraints},
+  booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {7048--7054}, year = {2024},
+  doi       = {10.1109/ICRA57147.2024.10609871}
+}
+@article{bilaloglu2023whole,
+  author  = {Bilaloglu, Cem and L{\"o}w, Tobias and Calinon, Sylvain},
+  title   = {Whole-Body Ergodic Exploration With a Manipulator Using Diffusion},
+  journal = {IEEE Robotics and Automation Letters},
+  volume  = {8}, number = {12}, pages = {8581--8587}, year = {2023},
+  doi     = {10.1109/LRA.2023.3329755}
+}
+@article{bilaloglu2025tactile,
+  author  = {Bilaloglu, Cem and L{\"o}w, Tobias and Calinon, Sylvain},
+  title   = {Tactile Ergodic Coverage on Curved Surfaces},
+  journal = {IEEE Transactions on Robotics},
+  volume  = {41}, pages = {1421--1435}, year = {2025},
+  doi     = {10.1109/TRO.2025.3532513}
+}
+@inproceedings{dong2025meshable,
+  author    = {Dong, Dayi and Xu, Albert and Gutow, Geordan and Choset, Howie and Abraham, Ian},
+  title     = {Ergodic Exploration over Meshable Surfaces},
+  booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {13088--13094}, year = {2025},
+  doi       = {10.1109/ICRA55743.2025.11127626}
+}
+@misc{kwon2025volumetric,
+  author = {Kwon, Jueun and Sun, Max Muchen and Murphey, Todd},
+  title  = {Volumetric Ergodic Control},
+  year   = {2025},
+  eprint = {2511.11533}, archivePrefix = {arXiv}
+}
+@misc{schneyer2026ergosurf,
+  author = {Schneyer, Stefan and Bachmann, Timo and Iskandar, Maged and Nottensteiner, Korbinian and Albu-Sch{\"a}ffer, Alin and Stulp, Freek and Silv{\'e}rio, Jo{\~a}o},
+  title  = {{ErgoSurf}: Ergodic Control for the Coverage of Unknown Surfaces},
+  year   = {2026},
+  eprint = {2608.06208}, archivePrefix = {arXiv}
+}
+@misc{zheng2026trace,
+  author = {Zheng, Ziyue and Shi, Linli and He, Bingkun and Jiang, Wen and Wang, Ziyun},
+  title  = {{TRACE}: Ergodic Trajectory Optimization for Active Scene Reconstruction},
+  year   = {2026},
+  eprint = {2608.02304}, archivePrefix = {arXiv}
+}
+
+% ---------------------------------------------------------------------
+% 4  Exploration-exploitation, dynamic targets, multi-agent
+% ---------------------------------------------------------------------
+@article{lanca2025ergodic,
+  author  = {Lan{\v{c}}a, Luka and Jakac, Karlo and Calinon, Sylvain and Ivi{\'c}, Stefan},
+  title   = {Ergodic Exploration of Dynamic Distribution},
+  journal = {IEEE Robotics and Automation Letters},
+  volume  = {10}, number = {12}, pages = {12915--12922}, year = {2025},
+  doi     = {10.1109/LRA.2025.3625516}
+}
+@article{wei2026adaptive,
+  author  = {Wei, Shaozhun and Shi, Yangxi and Fang, Hao and Chen, Jie},
+  title   = {Adaptive ergodic surveillance control of {UAV} against multiple unknown targets},
+  journal = {Science China Technological Sciences},
+  volume  = {69}, number = {8}, pages = {1800402}, year = {2026},
+  doi     = {10.1007/s11431-025-3386-6}
+}
+@inproceedings{coffin2022multi,
+  author    = {Coffin, Howard and Abraham, Ian and Sartoretti, Guillaume and Dillstrom, Tyler and Choset, Howie},
+  title     = {Multi-Agent Dynamic Ergodic Search with Low-Information Sensors},
+  booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {11480--11486}, year = {2022},
+  doi       = {10.1109/ICRA46639.2022.9812037}
+}
+@inproceedings{sartoretti2022spectral,
+  author    = {Sartoretti, Guillaume and Rao, Ananya and Choset, Howie},
+  title     = {Spectral-Based Distributed Ergodic Coverage for Heterogeneous Multi-agent Search},
+  booktitle = {Distributed Autonomous Robotic Systems (DARS)},
+  publisher = {Springer},
+  pages     = {227--241}, year = {2022},
+  doi       = {10.1007/978-3-030-92790-5_18}
+}
+
+% ---------------------------------------------------------------------
+% 5  Learning + ergodicity (closest prior work to this thesis)
+% ---------------------------------------------------------------------
+% Accepted at NeurIPS 2026 according to the conference poster page.
+@misc{aghazadeh2026ergodic,
+  author = {Aghazadeh, Ehsan and Malekzadeh, Masoud and Ghasemi, Ahmad and Pishro-Nik, Hossein},
+  title  = {Ergodic Trajectory Design by Learned Pushforward Maps: Provable Coverage via Conditional Flow Matching},
+  year   = {2026},
+  eprint = {2605.13063}, archivePrefix = {arXiv}
+}
+@inproceedings{rao2024learning,
+  author    = {Rao, Ananya and Sartoretti, Guillaume and Choset, Howie},
+  title     = {Learning Heterogeneous Multi-Agent Allocations for Ergodic Search},
+  booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {12345--12352}, year = {2024},
+  doi       = {10.1109/ICRA57147.2024.10611297}
+}
+@inproceedings{kalinowska2021ergodic,
+  author    = {Kalinowska, Aleksandra and Prabhakar, Ahalya and Fitzsimons, Kathleen and Murphey, Todd},
+  title     = {Ergodic imitation: Learning from what to do and what not to do},
+  booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {3648--3654}, year = {2021},
+  doi       = {10.1109/ICRA48506.2021.9561746}
+}
+@misc{xu2026ergodic,
+  author = {Xu, Ziyi and Bilaloglu, Cem and Li, Yiming and Calinon, Sylvain},
+  title  = {Ergodic Imitation for Adaptive Exploration around Demonstrations},
+  year   = {2026},
+  eprint = {2605.13996}, archivePrefix = {arXiv}
+}
+@article{prabhakar2022mechanical,
+  author  = {Prabhakar, Ahalya and Murphey, Todd},
+  title   = {Mechanical intelligence for learning embodied sensor-object relationships},
+  journal = {Nature Communications},
+  volume  = {13}, number = {1}, pages = {4108}, year = {2022},
+  doi     = {10.1038/s41467-022-31795-2}
+}
+@article{berrueta2024maximum,
+  author  = {Berrueta, Thomas A. and Pinosky, Allison and Murphey, Todd D.},
+  title   = {Maximum diffusion reinforcement learning},
+  journal = {Nature Machine Intelligence},
+  volume  = {6}, number = {5}, pages = {504--514}, year = {2024},
+  doi     = {10.1038/s42256-024-00829-3}
+}
+
+% ---------------------------------------------------------------------
+% 6  Coverage path planning, IPP, active sensing, belief models
+% ---------------------------------------------------------------------
+@article{choset2001coverage,
+  author  = {Choset, Howie},
+  title   = {Coverage for robotics -- A survey of recent results},
+  journal = {Annals of Mathematics and Artificial Intelligence},
+  volume  = {31}, number = {1}, pages = {113--126}, year = {2001},
+  doi     = {10.1023/A:1016639210559}
+}
+@article{choset2000coverage,
+  author  = {Choset, Howie},
+  title   = {Coverage of Known Spaces: The Boustrophedon Cellular Decomposition},
+  journal = {Autonomous Robots},
+  volume  = {9}, number = {3}, pages = {247--253}, year = {2000}
+}
+@article{galceran2013survey,
+  author  = {Galceran, Enric and Carreras, Marc},
+  title   = {A survey on coverage path planning for robotics},
+  journal = {Robotics and Autonomous Systems},
+  volume  = {61}, number = {12}, pages = {1258--1276}, year = {2013},
+  doi     = {10.1016/j.robot.2013.09.004}
+}
+@article{hollinger2014sampling,
+  author  = {Hollinger, Geoffrey A. and Sukhatme, Gaurav S.},
+  title   = {Sampling-based robotic information gathering algorithms},
+  journal = {The International Journal of Robotics Research},
+  volume  = {33}, number = {9}, pages = {1271--1287}, year = {2014}
+}
+@article{popovic2020informative,
+  author  = {Popovi{\'c}, Marija and Vidal-Calleja, Teresa and Hitz, Gregory and Chung, Jen Jen and Sa, Inkyu and Siegwart, Roland and Nieto, Juan},
+  title   = {An informative path planning framework for {UAV}-based terrain monitoring},
+  journal = {Autonomous Robots},
+  volume  = {44}, pages = {889--911}, year = {2020}
+}
+@inproceedings{srinivas2010gaussian,
+  author    = {Srinivas, Niranjan and Krause, Andreas and Kakade, Sham and Seeger, Matthias},
+  title     = {Gaussian Process Optimization in the Bandit Setting: No Regret and Experimental Design},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2010}
+}
+@inproceedings{gotovos2013active,
+  author    = {Gotovos, Alkis and Casati, Nathalie and Hitz, Gregory and Krause, Andreas},
+  title     = {Active Learning for Level Set Estimation},
+  booktitle = {International Joint Conference on Artificial Intelligence (IJCAI)},
+  year      = {2013}
+}
+@book{rasmussen2006gaussian,
+  author    = {Rasmussen, Carl Edward and Williams, Christopher K. I.},
+  title     = {Gaussian Processes for Machine Learning},
+  publisher = {MIT Press}, year = {2006}
+}
+@inproceedings{chen2022ak,
+  author    = {Chen, Weizhe and Khardon, Roni and Liu, Lantao},
+  title     = {{AK}: Attentive Kernel for Information Gathering},
+  booktitle = {Robotics: Science and Systems (RSS)},
+  year      = {2022},
+  eprint    = {2205.06426}, archivePrefix = {arXiv}
+}
+@inproceedings{garnelo2018conditional,
+  author    = {Garnelo, Marta and Rosenbaum, Dan and Maddison, Chris J. and Ramalho, Tiago and Saxton, David and Shanahan, Murray and Teh, Yee Whye and Rezende, Danilo J. and Eslami, S. M. Ali},
+  title     = {Conditional Neural Processes},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2018}
+}
+@inproceedings{kim2019attentive,
+  author    = {Kim, Hyunjik and Mnih, Andriy and Schwarz, Jonathan and Garnelo, Marta and Eslami, Ali and Rosenbaum, Dan and Vinyals, Oriol and Teh, Yee Whye},
+  title     = {Attentive Neural Processes},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2019}
+}
+@inproceedings{ruckin2022adaptive,
+  author    = {R{\"u}ckin, Julius and Jin, Liren and Popovi{\'c}, Marija},
+  title     = {Adaptive Informative Path Planning Using Deep Reinforcement Learning for {UAV}-based Active Sensing},
+  booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {4473--4479}, year = {2022},
+  doi       = {10.1109/ICRA46639.2022.9812025}
+}
+% CHECK: full author list (PMLR v205, cao23b)
+@inproceedings{cao2023catnipp,
+  author    = {Cao, Yuhong and others},
+  title     = {{CAtNIPP}: Context-Aware Attention-based Network for Informative Path Planning},
+  booktitle = {Conference on Robot Learning (CoRL)},
+  series    = {PMLR}, volume = {205}, year = {2023},
+  url       = {https://proceedings.mlr.press/v205/cao23b.html}
+}
+% CHECK: full author list
+@inproceedings{cao2023ariadne,
+  author    = {Cao, Yuhong and others},
+  title     = {{ARiADNE}: A Reinforcement learning approach using Attention-based Deep Networks for Exploration},
+  booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
+  year      = {2023},
+  eprint    = {2301.11575}, archivePrefix = {arXiv}
+}
+@misc{lew2025aid,
+  author = {Lew, Jeric and Cao, Yuhong and Tan, Derek Ming Siang and Sartoretti, Guillaume},
+  title  = {{AID}: Agent Intent from Diffusion for Multi-Agent Informative Path Planning},
+  year   = {2025},
+  eprint = {2512.02535}, archivePrefix = {arXiv}
+}
+@misc{karaf2026diffippo,
+  author = {Karaf, Sausar and Sautenkov, Oleg and Martynov, Mikhail and Tsetserukou, Dzmitry},
+  title  = {{DIFF-IPPO}: Diffusion-Based Informative Path Planning with Open-Vocabulary Belief Maps},
+  year   = {2026},
+  eprint = {2606.16780}, archivePrefix = {arXiv}
+}
+@misc{banerjee2026cost,
+  author = {Banerjee, Arundhati and Schneider, Jeff},
+  title  = {Cost-Aware Diffusion Active Search},
+  year   = {2026},
+  eprint = {2602.19538}, archivePrefix = {arXiv}
+}
+@article{held1962dynamic,
+  author  = {Held, Michael and Karp, Richard M.},
+  title   = {A Dynamic Programming Approach to Sequencing Problems},
+  journal = {Journal of the Society for Industrial and Applied Mathematics},
+  volume  = {10}, number = {1}, pages = {196--210}, year = {1962}
+}
+@article{croes1958method,
+  author  = {Croes, G. A.},
+  title   = {A Method for Solving Traveling-Salesman Problems},
+  journal = {Operations Research},
+  volume  = {6}, number = {6}, pages = {791--812}, year = {1958}
+}
+
+% ---------------------------------------------------------------------
+% 7  Generative models: diffusion and flow matching
+% ---------------------------------------------------------------------
+@inproceedings{ho2020denoising,
+  author    = {Ho, Jonathan and Jain, Ajay and Abbeel, Pieter},
+  title     = {Denoising Diffusion Probabilistic Models},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {33}, pages = {6840--6851}, year = {2020}
+}
+@inproceedings{song2021score,
+  author    = {Song, Yang and Sohl-Dickstein, Jascha and Kingma, Diederik P. and Kumar, Abhishek and Ermon, Stefano and Poole, Ben},
+  title     = {Score-Based Generative Modeling through Stochastic Differential Equations},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2021}
+}
+@inproceedings{song2021denoising,
+  author    = {Song, Jiaming and Meng, Chenlin and Ermon, Stefano},
+  title     = {Denoising Diffusion Implicit Models},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2021}
+}
+@inproceedings{nichol2021improved,
+  author    = {Nichol, Alexander Quinn and Dhariwal, Prafulla},
+  title     = {Improved Denoising Diffusion Probabilistic Models},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2021}
+}
+@inproceedings{kingma2021variational,
+  author    = {Kingma, Diederik and Salimans, Tim and Poole, Ben and Ho, Jonathan},
+  title     = {Variational Diffusion Models},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2021}
+}
+@inproceedings{salimans2022progressive,
+  author    = {Salimans, Tim and Ho, Jonathan},
+  title     = {Progressive Distillation for Fast Sampling of Diffusion Models},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2022}
+}
+@inproceedings{dhariwal2021diffusion,
+  author    = {Dhariwal, Prafulla and Nichol, Alexander},
+  title     = {Diffusion Models Beat {GANs} on Image Synthesis},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2021}
+}
+@misc{ho2022classifier,
+  author = {Ho, Jonathan and Salimans, Tim},
+  title  = {Classifier-Free Diffusion Guidance},
+  year   = {2022},
+  eprint = {2207.12598}, archivePrefix = {arXiv}
+}
+@inproceedings{lipman2023flow,
+  author    = {Lipman, Yaron and Chen, Ricky T. Q. and Ben-Hamu, Heli and Nickel, Maximilian and Le, Matthew},
+  title     = {Flow Matching for Generative Modeling},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2023}
+}
+@inproceedings{liu2023flow,
+  author    = {Liu, Xingchao and Gong, Chengyue and Liu, Qiang},
+  title     = {Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2023}
+}
+@inproceedings{albergo2023building,
+  author    = {Albergo, Michael S. and Vanden-Eijnden, Eric},
+  title     = {Building Normalizing Flows with Stochastic Interpolants},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2023}
+}
+@article{tong2024improving,
+  author  = {Tong, Alexander and Fatras, Kilian and Malkin, Nikolay and Huguet, Guillaume and Zhang, Yanlei and Rector-Brooks, Jarrid and Wolf, Guy and Bengio, Yoshua},
+  title   = {Improving and generalizing flow-based generative models with minibatch optimal transport},
+  journal = {Transactions on Machine Learning Research (TMLR)},
+  year    = {2024}
+}
+@inproceedings{pooladian2023multisample,
+  author    = {Pooladian, Aram-Alexandre and Ben-Hamu, Heli and Domingo-Enrich, Carles and Amos, Brandon and Lipman, Yaron and Chen, Ricky T. Q.},
+  title     = {Multisample Flow Matching: Straightening Flows with Minibatch Couplings},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2023}
+}
+@misc{lipman2024flowguide,
+  author = {Lipman, Yaron and Havasi, Marton and Holderrieth, Peter and Shaul, Neta and Le, Matt and Karrer, Brian and Chen, Ricky T. Q. and Lopez-Paz, David and Ben-Hamu, Heli and Gat, Itai},
+  title  = {Flow Matching Guide and Code},
+  year   = {2024},
+  eprint = {2412.06264}, archivePrefix = {arXiv}
+}
+@inproceedings{kerrigan2024functional,
+  author    = {Kerrigan, Gavin and Migliorini, Giosue and Smyth, Padhraic},
+  title     = {Functional Flow Matching},
+  booktitle = {International Conference on Artificial Intelligence and Statistics (AISTATS)},
+  year      = {2024}
+}
+@inproceedings{rombach2022high,
+  author    = {Rombach, Robin and Blattmann, Andreas and Lorenz, Dominik and Esser, Patrick and Ommer, Bj{\"o}rn},
+  title     = {High-Resolution Image Synthesis with Latent Diffusion Models},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {10684--10695}, year = {2022}
+}
+@inproceedings{song2023consistency,
+  author    = {Song, Yang and Dhariwal, Prafulla and Chen, Mark and Sutskever, Ilya},
+  title     = {Consistency Models},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2023}
+}
+@inproceedings{frans2025one,
+  author    = {Frans, Kevin and Hafner, Danijar and Levine, Sergey and Abbeel, Pieter},
+  title     = {One Step Diffusion via Shortcut Models},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2025}
+}
+@inproceedings{bastek2025physics,
+  author    = {Bastek, Jan-Hendrik and Sun, WaiChing and Kochmann, Dennis M.},
+  title     = {Physics-Informed Diffusion Models},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2025},
+  eprint    = {2403.14404}, archivePrefix = {arXiv}
+}
+@inproceedings{tenbrinke2026stflow,
+  author    = {ten Brinke, Kiet Bennema and Minartz, Koen and Menkovski, Vlado},
+  title     = {{STFlow}: Data-Coupled Flow Matching for Geometric Trajectory Simulation},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  series    = {PMLR}, volume = {306}, pages = {9856--9873}, year = {2026}
+}
+
+% ---------------------------------------------------------------------
+% 8  Diffusion / flow planners and policies
+% ---------------------------------------------------------------------
+@inproceedings{janner2022planning,
+  author    = {Janner, Michael and Du, Yilun and Tenenbaum, Joshua B. and Levine, Sergey},
+  title     = {Planning with Diffusion for Flexible Behavior Synthesis},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2022}
+}
+@inproceedings{ajay2023conditional,
+  author    = {Ajay, Anurag and Du, Yilun and Gupta, Abhi and Tenenbaum, Joshua and Jaakkola, Tommi and Agrawal, Pulkit},
+  title     = {Is Conditional Generative Modeling all you need for Decision-Making?},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2023}
+}
+@inproceedings{chi2023diffusion,
+  author    = {Chi, Cheng and Feng, Siyuan and Du, Yilun and Xu, Zhenjia and Cousineau, Eric and Burchfiel, Benjamin and Song, Shuran},
+  title     = {Diffusion Policy: Visuomotor Policy Learning via Action Diffusion},
+  booktitle = {Robotics: Science and Systems (RSS)},
+  year      = {2023}
+}
+@article{chi2024diffusion,
+  author  = {Chi, Cheng and Xu, Zhenjia and Feng, Siyuan and Cousineau, Eric and Du, Yilun and Burchfiel, Benjamin and Tedrake, Russ and Song, Shuran},
+  title   = {Diffusion policy: Visuomotor policy learning via action diffusion},
+  journal = {The International Journal of Robotics Research},
+  year    = {2024},
+  doi     = {10.1177/02783649241273668}
+}
+@inproceedings{carvalho2023motion,
+  author    = {Carvalho, Jo{\~a}o and Le, An T. and Baierl, Mark and Koert, Dorothea and Peters, Jan},
+  title     = {Motion Planning Diffusion: Learning and Planning of Robot Motions with Diffusion Models},
+  booktitle = {IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  year      = {2023},
+  eprint    = {2308.01557}, archivePrefix = {arXiv}
+}
+@article{carvalho2025motion,
+  author  = {Carvalho, Jo{\~a}o and Le, An Thai and Kicki, Piotr and Koert, Dorothea and Peters, Jan},
+  title   = {Motion Planning Diffusion: Learning and Adapting Robot Motion Planning with Diffusion Models},
+  journal = {IEEE Transactions on Robotics},
+  volume  = {41}, pages = {4881--4901}, year = {2025},
+  eprint  = {2412.19948}, archivePrefix = {arXiv}
+}
+@inproceedings{nguyen2025flowmp,
+  author    = {Nguyen, Khang and Le, An T. and Pham, Tien and Huber, Manfred and Peters, Jan and Vu, Minh Nhat},
+  title     = {{FlowMP}: Learning Motion Fields for Robot Planning with Conditional Flow Matching},
+  booktitle = {IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  pages     = {11291--11297}, year = {2025},
+  doi       = {10.1109/IROS60139.2025.11246537}
+}
+@inproceedings{ye2024efficient,
+  author    = {Ye, Sean and Gombolay, Matthew C.},
+  title     = {Efficient Trajectory Forecasting and Generation with Conditional Flow Matching},
+  booktitle = {IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  pages     = {2816--2823}, year = {2024},
+  eprint    = {2403.10809}, archivePrefix = {arXiv}
+}
+@inproceedings{jiang2025streaming,
+  author    = {Jiang, Sunshine and Fang, Xiaolin and Roy, Nicholas and Lozano-P{\'e}rez, Tom{\'a}s and Kaelbling, Leslie Pack and Ancha, Siddharth},
+  title     = {Streaming Flow Policy: Simplifying diffusion/flow-matching policies by treating action trajectories as flow trajectories},
+  booktitle = {Conference on Robot Learning (CoRL)},
+  series    = {PMLR}, volume = {305}, pages = {238--257}, year = {2025}
+}
+@inproceedings{gao2026vita,
+  author    = {Gao, Dechen and Zhao, Boqi and Lee, Andrew and Chuang, Ian and Zhou, Hanchu and Wang, Hang and Zhao, Zhe and Zhang, Junshan and Soltani, Iman},
+  title     = {{VITA}: Vision-to-Action Flow Matching Policy},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2026},
+  eprint    = {2507.13231}, archivePrefix = {arXiv}
+}
+% CHECK: full author list
+@misc{black2024pi0,
+  author = {Black, Kevin and others},
+  title  = {$\pi_0$: A Vision-Language-Action Flow Model for General Robot Control},
+  year   = {2024},
+  eprint = {2410.24164}, archivePrefix = {arXiv}
+}
+@inproceedings{ze2024dp3,
+  author    = {Ze, Yanjie and Zhang, Gu and Zhang, Kangning and Hu, Chenyuan and Wang, Muhan and Xu, Huazhe},
+  title     = {{3D} Diffusion Policy: Generalizable Visuomotor Policy Learning via Simple {3D} Representations},
+  booktitle = {Robotics: Science and Systems (RSS)},
+  year      = {2024}
+}
+% CHECK: full author list
+@inproceedings{florence2022implicit,
+  author    = {Florence, Pete and others},
+  title     = {Implicit Behavioral Cloning},
+  booktitle = {Conference on Robot Learning (CoRL)},
+  series    = {PMLR}, volume = {164}, year = {2022}
+}
+@inproceedings{ma2018noise,
+  author    = {Ma, Zhuang and Collins, Michael},
+  title     = {Noise Contrastive Estimation and Negative Sampling for Conditional Models: Consistency and Statistical Efficiency},
+  booktitle = {Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year      = {2018}
+}
+% CHECK: title/authors (arXiv ID taken from EBM_RankingNCE/ebm_ranking_nce_core.py)
+@misc{singh2023revisiting,
+  author = {Singh, Sumeet and Tu, Stephen and Sindhwani, Vikas},
+  title  = {Revisiting Energy Based Models as Policies: Ranking Noise Contrastive Estimation and Interpolating Energy Models},
+  year   = {2023},
+  eprint = {2309.05803}, archivePrefix = {arXiv}
+}
+
+% ---------------------------------------------------------------------
+% 9  Conditioning architectures, set/point encoders, spectral bases
+% ---------------------------------------------------------------------
+@inproceedings{ronneberger2015unet,
+  author    = {Ronneberger, Olaf and Fischer, Philipp and Brox, Thomas},
+  title     = {{U-Net}: Convolutional Networks for Biomedical Image Segmentation},
+  booktitle = {Medical Image Computing and Computer-Assisted Intervention (MICCAI)},
+  year      = {2015}
+}
+@inproceedings{vaswani2017attention,
+  author    = {Vaswani, Ashish and others},
+  title     = {Attention Is All You Need},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2017}
+}
+@inproceedings{perez2018film,
+  author    = {Perez, Ethan and Strub, Florian and de Vries, Harm and Dumoulin, Vincent and Courville, Aaron},
+  title     = {{FiLM}: Visual Reasoning with a General Conditioning Layer},
+  booktitle = {AAAI Conference on Artificial Intelligence},
+  year      = {2018}
+}
+@inproceedings{peebles2023scalable,
+  author    = {Peebles, William and Xie, Saining},
+  title     = {Scalable Diffusion Models with Transformers},
+  booktitle = {IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pages     = {4195--4205}, year = {2023}
+}
+% CHECK: full author list
+@inproceedings{chen2024pixart,
+  author    = {Chen, Junsong and others},
+  title     = {{PixArt-$\alpha$}: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2024}
+}
+% CHECK: full author list
+@inproceedings{liu2025rdt,
+  author    = {Liu, Songming and others},
+  title     = {{RDT-1B}: a Diffusion Foundation Model for Bimanual Manipulation},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2025}
+}
+% CHECK: full author list
+@misc{dasari2024ingredients,
+  author = {Dasari, Sudeep and others},
+  title  = {The Ingredients for Robotic Diffusion Transformers},
+  year   = {2024},
+  eprint = {2410.10088}, archivePrefix = {arXiv}
+}
+% CHECK: full author list
+@inproceedings{tancik2020fourier,
+  author    = {Tancik, Matthew and others},
+  title     = {Fourier Features Let Networks Learn High Frequency Functions in Low Dimensional Domains},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2020}
+}
+@inproceedings{qi2017pointnet,
+  author    = {Qi, Charles R. and Su, Hao and Mo, Kaichun and Guibas, Leonidas J.},
+  title     = {{PointNet}: Deep Learning on Point Sets for {3D} Classification and Segmentation},
+  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2017}
+}
+@inproceedings{zaheer2017deep,
+  author    = {Zaheer, Manzil and Kottur, Satwik and Ravanbakhsh, Siamak and P{\'o}czos, Barnab{\'a}s and Salakhutdinov, Ruslan and Smola, Alexander},
+  title     = {Deep Sets},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2017}
+}
+@inproceedings{lee2019set,
+  author    = {Lee, Juho and Lee, Yoonho and Kim, Jungtaek and Kosiorek, Adam and Choi, Seungjin and Teh, Yee Whye},
+  title     = {Set Transformer: A Framework for Attention-based Permutation-Invariant Neural Networks},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2019}
+}
+@inproceedings{jaegle2021perceiver,
+  author    = {Jaegle, Andrew and Gimeno, Felix and Brock, Andy and Zisserman, Andrew and Vinyals, Oriol and Carreira, Joao},
+  title     = {Perceiver: General Perception with Iterative Attention},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2021}
+}
+@inproceedings{levy2006laplace,
+  author    = {L{\'e}vy, Bruno},
+  title     = {Laplace-Beltrami Eigenfunctions Towards an Algorithm That ``Understands'' Geometry},
+  booktitle = {IEEE International Conference on Shape Modeling and Applications (SMI)},
+  year      = {2006}
+}
+@article{reuter2006laplace,
+  author  = {Reuter, Martin and Wolter, Franz-Erich and Peinecke, Niklas},
+  title   = {Laplace--Beltrami spectra as ``Shape-{DNA}'' of surfaces and solids},
+  journal = {Computer-Aided Design},
+  volume  = {38}, number = {4}, pages = {342--366}, year = {2006}
+}
+@article{shuman2013emerging,
+  author  = {Shuman, David I and Narang, Sunil K. and Frossard, Pascal and Ortega, Antonio and Vandergheynst, Pierre},
+  title   = {The emerging field of signal processing on graphs: Extending high-dimensional data analysis to networks and other irregular domains},
+  journal = {IEEE Signal Processing Magazine},
+  volume  = {30}, number = {3}, pages = {83--98}, year = {2013}
+}
+@article{belkin2003laplacian,
+  author  = {Belkin, Mikhail and Niyogi, Partha},
+  title   = {Laplacian Eigenmaps for Dimensionality Reduction and Data Representation},
+  journal = {Neural Computation},
+  volume  = {15}, number = {6}, pages = {1373--1396}, year = {2003}
+}
+
+% ---------------------------------------------------------------------
+% 10  Optimal transport, kernels, Stein variational inference
+% ---------------------------------------------------------------------
+@inproceedings{cuturi2013sinkhorn,
+  author    = {Cuturi, Marco},
+  title     = {Sinkhorn Distances: Lightspeed Computation of Optimal Transport},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2013}
+}
+@inproceedings{feydy2019interpolating,
+  author    = {Feydy, Jean and S{\'e}journ{\'e}, Thibault and Vialard, Fran{\c{c}}ois-Xavier and Amari, Shun-ichi and Trouv{\'e}, Alain and Peyr{\'e}, Gabriel},
+  title     = {Interpolating between Optimal Transport and {MMD} using Sinkhorn Divergences},
+  booktitle = {International Conference on Artificial Intelligence and Statistics (AISTATS)},
+  series    = {PMLR}, volume = {89}, pages = {2681--2690}, year = {2019}
+}
+@article{peyre2019computational,
+  author  = {Peyr{\'e}, Gabriel and Cuturi, Marco},
+  title   = {Computational Optimal Transport},
+  journal = {Foundations and Trends in Machine Learning},
+  volume  = {11}, number = {5-6}, pages = {355--607}, year = {2019}
+}
+@article{gretton2012kernel,
+  author  = {Gretton, Arthur and Borgwardt, Karsten M. and Rasch, Malte J. and Sch{\"o}lkopf, Bernhard and Smola, Alexander},
+  title   = {A Kernel Two-Sample Test},
+  journal = {Journal of Machine Learning Research},
+  volume  = {13}, pages = {723--773}, year = {2012}
+}
+@inproceedings{liu2016stein,
+  author    = {Liu, Qiang and Wang, Dilin},
+  title     = {Stein Variational Gradient Descent: A General Purpose Bayesian Inference Algorithm},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {29}, year = {2016}
+}
+@inproceedings{detommaso2018stein,
+  author    = {Detommaso, Gianluca and Cui, Tiangang and Marzouk, Youssef and Spantini, Alessio and Scheichl, Robert},
+  title     = {A Stein variational {Newton} method},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2018}
+}
+@inproceedings{lambert2020stein,
+  author    = {Lambert, Alexander and Fishman, Adam and Fox, Dieter and Boots, Byron and Ramos, Fabio},
+  title     = {Stein Variational Model Predictive Control},
+  booktitle = {Conference on Robot Learning (CoRL)},
+  year      = {2020}
+}
+@article{power2024constrained,
+  author  = {Power, Thomas and Berenson, Dmitry},
+  title   = {Constrained Stein Variational Trajectory Optimization},
+  journal = {IEEE Transactions on Robotics},
+  volume  = {40}, year = {2024},
+  eprint  = {2308.12110}, archivePrefix = {arXiv}
+}
+@misc{hansen2016cma,
+  author = {Hansen, Nikolaus},
+  title  = {The {CMA} Evolution Strategy: A Tutorial},
+  year   = {2016},
+  eprint = {1604.00772}, archivePrefix = {arXiv}
+}
+@article{deboer2005tutorial,
+  author  = {de Boer, Pieter-Tjerk and Kroese, Dirk P. and Mannor, Shie and Rubinstein, Reuven Y.},
+  title   = {A Tutorial on the Cross-Entropy Method},
+  journal = {Annals of Operations Research},
+  volume  = {134}, number = {1}, pages = {19--67}, year = {2005}
+}
+
+% ---------------------------------------------------------------------
+% 11  Smooth trajectory representations
+% ---------------------------------------------------------------------
+@book{deboor1978practical,
+  author    = {de Boor, Carl},
+  title     = {A Practical Guide to Splines},
+  publisher = {Springer}, year = {1978}
+}
+@book{piegl1997nurbs,
+  author    = {Piegl, Les and Tiller, Wayne},
+  title     = {The {NURBS} Book},
+  edition   = {2nd},
+  publisher = {Springer}, year = {1997}
+}
+@article{flash1985coordination,
+  author  = {Flash, Tamar and Hogan, Neville},
+  title   = {The coordination of arm movements: an experimentally confirmed mathematical model},
+  journal = {Journal of Neuroscience},
+  volume  = {5}, number = {7}, pages = {1688--1703}, year = {1985}
+}
+@inproceedings{mellinger2011minimum,
+  author    = {Mellinger, Daniel and Kumar, Vijay},
+  title     = {Minimum snap trajectory generation and control for quadrotors},
+  booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {2520--2525}, year = {2011}
+}
+@inproceedings{usenko2017real,
+  author    = {Usenko, Vladyslav and von Stumberg, Lukas and Pangercic, Andrej and Cremers, Daniel},
+  title     = {Real-time trajectory replanning for {MAVs} using uniform {B}-splines and a {3D} circular buffer},
+  booktitle = {IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  year      = {2017}
+}
+@article{zhou2019robust,
+  author  = {Zhou, Boyu and Gao, Fei and Wang, Luqi and Liu, Chuhao and Shen, Shaojie},
+  title   = {Robust and Efficient Quadrotor Trajectory Generation for Fast Autonomous Flight},
+  journal = {IEEE Robotics and Automation Letters},
+  volume  = {4}, number = {4}, pages = {3529--3536}, year = {2019}
+}
+@inproceedings{ratliff2009chomp,
+  author    = {Ratliff, Nathan and Zucker, Matt and Bagnell, J. Andrew and Srinivasa, Siddhartha},
+  title     = {{CHOMP}: Gradient optimization techniques for efficient motion planning},
+  booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
+  year      = {2009}
+}
+@inproceedings{kalakrishnan2011stomp,
+  author    = {Kalakrishnan, Mrinal and Chitta, Sachin and Theodorou, Evangelos and Pastor, Peter and Schaal, Stefan},
+  title     = {{STOMP}: Stochastic trajectory optimization for motion planning},
+  booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
+  year      = {2011}
+}
+% CHECK: full author list
+@article{schulman2014motion,
+  author  = {Schulman, John and others},
+  title   = {Motion planning with sequential convex optimization and convex collision checking},
+  journal = {The International Journal of Robotics Research},
+  volume  = {33}, number = {9}, pages = {1251--1270}, year = {2014}
+}
+@article{mukadam2018continuous,
+  author  = {Mukadam, Mustafa and Dong, Jing and Yan, Xinyan and Dellaert, Frank and Boots, Byron},
+  title   = {Continuous-time {Gaussian} process motion planning via probabilistic inference},
+  journal = {The International Journal of Robotics Research},
+  volume  = {37}, number = {11}, pages = {1319--1340}, year = {2018}
+}
+@article{ijspeert2013dynamical,
+  author  = {Ijspeert, Auke Jan and Nakanishi, Jun and Hoffmann, Heiko and Pastor, Peter and Schaal, Stefan},
+  title   = {Dynamical Movement Primitives: Learning Attractor Models for Motor Behaviors},
+  journal = {Neural Computation},
+  volume  = {25}, number = {2}, pages = {328--373}, year = {2013}
+}
+@inproceedings{paraschos2013probabilistic,
+  author    = {Paraschos, Alexandros and Daniel, Christian and Peters, Jan and Neumann, Gerhard},
+  title     = {Probabilistic Movement Primitives},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2013}
+}
+% CHECK: full author list
+@article{li2023prodmp,
+  author  = {Li, Ge and others},
+  title   = {{ProDMP}: A Unified Perspective on Dynamic and Probabilistic Movement Primitives},
+  journal = {IEEE Robotics and Automation Letters},
+  year    = {2023}
+}
+@misc{yang2026abpolicy,
+  author = {Yang, Fan and Jing, Peiguang and Qu, Kaihua and Zhao, Ningyuan and Su, Yuting},
+  title  = {{ABPolicy}: Asynchronous {B}-Spline Flow Policy for Real-Time and Smooth Robotic Manipulation},
+  year   = {2026},
+  eprint = {2602.23901}, archivePrefix = {arXiv}
+}
+% CHECK: full author list
+@inproceedings{zhou2025beast,
+  author    = {Zhou, Hongyi and others},
+  title     = {{BEAST}: Efficient Tokenization of {B}-Splines Encoded Action Sequences for Imitation Learning},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2025},
+  eprint    = {2506.06072}, archivePrefix = {arXiv}
+}
+@article{balasubramanian2015analysis,
+  author  = {Balasubramanian, Sivakumar and Melendez-Calderon, Alejandro and Roby-Brami, Agnes and Burdet, Etienne},
+  title   = {On the analysis of movement smoothness},
+  journal = {Journal of NeuroEngineering and Rehabilitation},
+  volume  = {12}, pages = {112}, year = {2015}
+}
+@inproceedings{sommer2020efficient,
+  author    = {Sommer, Christiane and Usenko, Vladyslav and Schubert, David and Demmel, Nikolaus and Cremers, Daniel},
+  title     = {Efficient Derivative Computation for Cumulative {B}-Splines on {Lie} Groups},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2020}
+}
+@inproceedings{zhou2019continuity,
+  author    = {Zhou, Yi and Barnes, Connelly and Lu, Jingwan and Yang, Jimei and Li, Hao},
+  title     = {On the Continuity of Rotation Representations in Neural Networks},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2019}
+}
+@article{wang2008computation,
+  author  = {Wang, Wenping and J{\"u}ttler, Bert and Zheng, Dayue and Liu, Yang},
+  title   = {Computation of rotation minimizing frames},
+  journal = {ACM Transactions on Graphics},
+  volume  = {27}, number = {1}, year = {2008}
+}
+
+% ---------------------------------------------------------------------
+% 12  Learned warm starts, amortized optimization, dual prediction
+% ---------------------------------------------------------------------
+@inproceedings{mansard2018using,
+  author    = {Mansard, Nicolas and Del Prete, Andrea and Geisert, Mathieu and Tonneau, Steve and Stasse, Olivier},
+  title     = {Using a Memory of Motion to Efficiently Warm-Start a Nonlinear Predictive Controller},
+  booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
+  year      = {2018}
+}
+@article{lembono2020memory,
+  author  = {Lembono, Teguh Santoso and Paolillo, Antonio and Pignat, Emmanuel and Calinon, Sylvain},
+  title   = {Memory of Motion for Warm-Starting Trajectory Optimization},
+  journal = {IEEE Robotics and Automation Letters},
+  volume  = {5}, number = {2}, pages = {2594--2601}, year = {2020}
+}
+@inproceedings{ichter2018learning,
+  author    = {Ichter, Brian and Harrison, James and Pavone, Marco},
+  title     = {Learning Sampling Distributions for Robot Motion Planning},
+  booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
+  year      = {2018}
+}
+@inproceedings{qureshi2019motion,
+  author    = {Qureshi, Ahmed H. and Simeonov, Anthony and Bency, Mayur J. and Yip, Michael C.},
+  title     = {Motion Planning Networks},
+  booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
+  year      = {2019}
+}
+@inproceedings{huang2024diffusionseeder,
+  author    = {Huang, Huang and Sundaralingam, Balakumar and Mousavian, Arsalan and Murali, Adithyavairavan and Goldberg, Ken and Fox, Dieter},
+  title     = {{DiffusionSeeder}: Seeding Motion Optimization with Diffusion for Rapid Motion Planning},
+  booktitle = {Conference on Robot Learning (CoRL)},
+  series    = {PMLR}, volume = {270}, year = {2024}
+}
+% CHECK: author first names / venue
+@misc{li2024diffusolve,
+  author = {Li, Anjian and Ding, Zihan and Dieng, Adji Bousso and Beeson, Ryne},
+  title  = {{DiffuSolve}: Diffusion-based Solver for Non-convex Trajectory Optimization},
+  year   = {2024},
+  eprint = {2403.05571}, archivePrefix = {arXiv}
+}
+@misc{tian2025warm,
+  author = {Tian, Sibo and Zheng, Minghui and Liang, Xiao},
+  title  = {Warm-Starting Optimization-Based Motion Planning for Robotic Manipulators via Point Cloud-Conditioned Flow Matching},
+  year   = {2025},
+  eprint = {2510.03460}, archivePrefix = {arXiv}
+}
+@article{idoko2026flowopt,
+  author  = {Idoko, Simon and Jadhav, Prajyot and Singh, Arun Kumar},
+  title   = {{Flow-Opt}: Scalable Centralized Multi-Robot Trajectory Optimization With Flow Matching and Differentiable Optimization},
+  journal = {IEEE Transactions on Automation Science and Engineering},
+  volume  = {23}, pages = {10656--10675}, year = {2026},
+  doi     = {10.1109/TASE.2026.3696443}
+}
+% CHECK: full author list
+@misc{briden2023constraint,
+  author = {Briden, Julia and others},
+  title  = {Constraint-Informed Learning for Warm Starting Trajectory Optimization},
+  year   = {2023},
+  eprint = {2312.14336}, archivePrefix = {arXiv}
+}
+@article{sambharya2024learning,
+  author  = {Sambharya, Rajiv and Hall, Georgina and Amos, Brandon and Stellato, Bartolomeo},
+  title   = {Learning to Warm-Start Fixed-Point Optimization Algorithms},
+  journal = {Journal of Machine Learning Research},
+  volume  = {25}, number = {166}, pages = {1--46}, year = {2024}
+}
+@inproceedings{sambharya2023end,
+  author    = {Sambharya, Rajiv and Hall, Georgina and Amos, Brandon and Stellato, Bartolomeo},
+  title     = {End-to-End Learning to Warm-Start for Real-Time Quadratic Optimization},
+  booktitle = {Learning for Dynamics and Control Conference (L4DC)},
+  year      = {2023}
+}
+@article{amos2023tutorial,
+  author  = {Amos, Brandon},
+  title   = {Tutorial on Amortized Optimization},
+  journal = {Foundations and Trends in Machine Learning},
+  volume  = {16}, number = {5}, pages = {592--732}, year = {2023}
+}
+@inproceedings{amos2017optnet,
+  author    = {Amos, Brandon and Kolter, J. Zico},
+  title     = {{OptNet}: Differentiable Optimization as a Layer in Neural Networks},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2017}
+}
+@inproceedings{amos2018differentiable,
+  author    = {Amos, Brandon and Rodriguez, Ivan Dario Jimenez and Sacks, Jacob and Boots, Byron and Kolter, J. Zico},
+  title     = {Differentiable {MPC} for End-to-end Planning and Control},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2018}
+}
+@article{mandi2024decision,
+  author  = {Mandi, Jayanta and Kotary, James and Berden, Senne and Mulamba, Maxime and Bucarey, Victor and Guns, Tias and Fioretto, Ferdinando},
+  title   = {Decision-Focused Learning: Foundations, State of the Art, Benchmark and Future Opportunities},
+  journal = {Journal of Artificial Intelligence Research},
+  volume  = {80}, year = {2024}
+}
+@inproceedings{donti2021dc3,
+  author    = {Donti, Priya L. and Rolnick, David and Kolter, J. Zico},
+  title     = {{DC3}: A learning method for optimization with hard constraints},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2021}
+}
+@inproceedings{demelas2024predicting,
+  author    = {Demelas, Francesco and Le Roux, Joseph and Lacroix, Mathieu and Parmentier, Axel},
+  title     = {Predicting Lagrangian Multipliers for Mixed Integer Linear Programs},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  series    = {PMLR}, volume = {235}, year = {2024}
+}
+@book{nocedal2006numerical,
+  author    = {Nocedal, Jorge and Wright, Stephen J.},
+  title     = {Numerical Optimization},
+  edition   = {2nd},
+  publisher = {Springer}, year = {2006}
+}
+@inproceedings{kingma2015adam,
+  author    = {Kingma, Diederik P. and Ba, Jimmy},
+  title     = {Adam: A Method for Stochastic Optimization},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2015}
+}
+
+% ---------------------------------------------------------------------
+% 13  Added 2026-12-01 for the Foundations chapter
+% ---------------------------------------------------------------------
+@inproceedings{mathew2009spectral,
+  author    = {Mathew, George and Mezi{\'c}, Igor},
+  title     = {Spectral Multiscale Coverage: A uniform coverage algorithm for mobile sensor networks},
+  booktitle = {IEEE Conference on Decision and Control (CDC), held jointly with the 28th Chinese Control Conference},
+  pages     = {7872--7877}, year = {2009},
+  doi       = {10.1109/CDC.2009.5400401}
+}
+@book{villani2009optimal,
+  author    = {Villani, C{\'e}dric},
+  title     = {Optimal Transport: Old and New},
+  series    = {Grundlehren der mathematischen Wissenschaften},
+  volume    = {338},
+  publisher = {Springer}, year = {2009}
+}
+@article{varadhan1967behavior,
+  author  = {Varadhan, S. R. S.},
+  title   = {On the behavior of the fundamental solution of the heat equation with variable coefficients},
+  journal = {Communications on Pure and Applied Mathematics},
+  volume  = {20}, number = {2}, pages = {431--455}, year = {1967}
+}
+@article{crane2013geodesics,
+  author  = {Crane, Keenan and Weischedel, Clarisse and Wardetzky, Max},
+  title   = {Geodesics in Heat: A New Approach to Computing Distance Based on Heat Flow},
+  journal = {ACM Transactions on Graphics},
+  volume  = {32}, number = {5}, year = {2013}
+}
+@article{solomon2015convolutional,
+  author  = {Solomon, Justin and de Goes, Fernando and Peyr{\'e}, Gabriel and Cuturi, Marco and Butscher, Adrian and Nguyen, Andy and Du, Tao and Guibas, Leonidas},
+  title   = {Convolutional {Wasserstein} Distances: Efficient Optimal Transportation on Geometric Domains},
+  journal = {ACM Transactions on Graphics},
+  volume  = {34}, number = {4}, year = {2015}
+}

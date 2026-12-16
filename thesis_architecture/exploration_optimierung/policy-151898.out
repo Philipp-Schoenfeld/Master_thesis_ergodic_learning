@@ -1,0 +1,42 @@
+==========================================================
+Gelernte Regler — ganze Kette
+  Budget      : 690 min (Ende 18:28)
+  Formen      : 25 (Split 'val'), n_max 10, Seeds 2
+  Kandidaten  : 4 Modelle x 4 Parameter x [0 25 100]
+  Job         : 151898   Knoten: cn04
+==========================================================
+NVIDIA GeForce RTX 2080 Ti, 11264 MiB
+torch 2.7.1+cu118 cuda True
+  Kandidaten je Entscheidung: 48
+  Erwartung (Massstab RTX 2070 SUPER, schnellere Karte entsprechend weniger):
+    Stufe 1 Orakel        ~152 min  (24000 geplante Wolken)
+    Stufe 2 Option A      ~10 min
+    Stufe 3 PPO           bis 216 min (200 Iterationen; Budget bremst frueher)
+    Stufe 4 Auswertung    ~10 min + ~121 min fuer die Orakelspalte
+    Summe                 ~509 min von 690 min
+
+[1/4] Orakel — Budget 409 min  (06:58)
+      Orakel mit Fehler beendet — weiter mit dem, was vorliegt
+
+[2/4] Option A uebersprungen — kein Datensatz vorhanden.
+
+[3/4] Option B — Verhaltensklonen + PPO, Budget 579 min  (06:58)
+      Option B mit Fehler beendet — weiter
+
+[4/4] Auswertung — volle Holdout-Menge, Budget 684 min  (06:58)
+      Auswertung mit Fehler beendet
+
+==========================================================
+Fertig um 06:58  —  entstanden:
+  [nein] exploration_optimierung/results/policy_datensatz.csv
+  [nein] exploration_optimierung/results/policy_orakel.json
+  [nein] exploration_optimierung/results/policy_a_training.json
+  [nein] exploration_optimierung/results/policy_b_training.json
+  [nein] exploration_optimierung/results/policy_metriken.csv
+  [nein] exploration_optimierung/results/policy_vergleich.json
+  [nein] exploration_optimierung/results/policy_panel.png
+  [nein] exploration_optimierung/results/policy_kurven.png
+  [nein] exploration_optimierung/results/policy_aktionen.png
+  [nein] exploration_optimierung/policy/ablage/policy_a.pt
+  [nein] exploration_optimierung/policy/ablage/policy_b.pt
+==========================================================

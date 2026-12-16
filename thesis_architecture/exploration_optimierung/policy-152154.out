@@ -1,0 +1,332 @@
+==========================================================
+Gelernte Regler — ganze Kette
+  Budget      : 1380 min (Ende 13:31)
+  Formen      : 25 (Split 'val'), n_max 10, Seeds 4
+  Kandidaten  : 4 Modelle x 4 Parameter x [0 25 100]
+  Job         : 152154   Knoten: dgx-station
+==========================================================
+Tesla V100-DGXS-32GB, 32768 MiB
+torch 2.7.1+cu118 cuda True
+  Kandidaten je Entscheidung: 48
+  Erwartung (Massstab RTX 2070 SUPER, schnellere Karte entsprechend weniger):
+    Stufe 1 Orakel        ~304 min  (48000 geplante Wolken)
+    Stufe 2 Option A      ~10 min
+    Stufe 3 PPO           bis 433 min (400 Iterationen; Budget bremst frueher)
+    Stufe 4 Auswertung    ~10 min + ~243 min fuer die Orakelspalte
+    Summe                 ~1000 min von 1380 min
+
+[1/4] Orakel — Budget 659 min  (14:31)
+Device: cuda   Kandidaten/Runde: 48 (4 Modelle x 4 Parameter x 3 SVGD-Budgets)
+Formen (25, Split 'val'): A, greek_upper_0, korean_5, digit_5, a_lc, rand_gmm_10, rand_gmm_20, rand_ana_poly_10, rand_ana_poly_20, rand_ana_poly_30, rand_gmm_complex_0, rand_gmm_complex_10, rand_gmm_complex_20, rand_gmm_complex_30, rand_ana_poly_complex_0, rand_ana_poly_complex_10, rand_ana_poly_complex_20, rand_ana_poly_complex_30, organic_0, organic_10, organic_20, organic_30, cjk_0, cjk_10, cjk_20
+  Seed 0: Runde 1/10  (1685.4s/Runde, noch 252.8 min)
+  Seed 0: Runde 2/10  (1681.0s/Runde, noch 224.1 min)
+  Seed 0: Runde 3/10  (1679.4s/Runde, noch 195.9 min)
+  Seed 0: Runde 4/10  (1676.2s/Runde, noch 167.6 min)
+  Seed 0: Runde 5/10  (1673.1s/Runde, noch 139.4 min)
+  Seed 0: Runde 6/10  (1671.8s/Runde, noch 111.5 min)
+  Seed 0: Runde 7/10  (1670.6s/Runde, noch 83.5 min)
+  Seed 0: Runde 8/10  (1669.1s/Runde, noch 55.6 min)
+  Seed 0: Runde 9/10  (1668.4s/Runde, noch 27.8 min)
+  Seed 0: Runde 10/10  (1667.8s/Runde, noch 0.0 min)
+  Seed 0: J* = 0.2657 bei n = 5  (q = 0.1380, 278.0 min)
+  Seed 1: Runde 1/10  (1680.3s/Runde, noch 252.0 min)
+  Seed 1: Runde 2/10  (1677.1s/Runde, noch 223.6 min)
+  Seed 1: Runde 3/10  (1677.8s/Runde, noch 195.7 min)
+  Seed 1: Runde 4/10  (1676.7s/Runde, noch 167.7 min)
+  Seed 1: Runde 5/10  (1674.3s/Runde, noch 139.5 min)
+  Seed 1: Runde 6/10  (1672.6s/Runde, noch 111.5 min)
+  Seed 1: Runde 7/10  (1670.7s/Runde, noch 83.5 min)
+  Seed 1: Runde 8/10  (1670.1s/Runde, noch 55.7 min)
+  Seed 1: Runde 9/10  (1669.2s/Runde, noch 27.8 min)
+  Seed 1: Runde 10/10  (1669.2s/Runde, noch 0.0 min)
+  Seed 1: J* = 0.2671 bei n = 6  (q = 0.1138, 278.2 min)
+  Seed 2: Runde 1/10  (1690.4s/Runde, noch 253.6 min)
+  Seed 2: Runde 2/10  (1687.8s/Runde, noch 225.0 min)
+  Seed 2: Runde 3/10  (1684.1s/Runde, noch 196.5 min)
+    Abbruch nach 3 von 10 Runden (Zeitbudget erschoepft (640.4 min)) — geschrieben wird, was vorliegt.
+  Seed 2: J* = 0.3794 bei n = 3  (q = 0.3026, 84.2 min)
+  Seed 3: Runde 1/10  (1689.2s/Runde, noch 253.4 min)
+    Abbruch nach 1 von 10 Runden (Zeitbudget erschoepft (668.5 min)) — geschrieben wird, was vorliegt.
+  Seed 3: J* = 0.6567 bei n = 1  (q = 0.6310, 28.2 min)
+
+Datensatz: /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_datensatz.csv  (28800 Zeilen, 48 Kandidaten je Entscheidung)
+Zusammenfassung: /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_orakel.json
+
+Orakel ueber alle Seeds: J* = 0.2671 bei n = 5  (q = 0.1394)
+
+[2/4] Option A — Wertmodell, 5 Falten  (01:40)
+Datensatz: 28800 Zeilen, 600 Entscheidungen, 25 Formen, 23 Merkmale  [cuda]
+
+Falte 1/5 — zurueckgehalten: A, digit_5, organic_20, rand_ana_poly_complex_0, rand_gmm_20
+    Epoche   0  Training 0.1204  Validierung 0.0671
+    Epoche  25  Training 0.0567  Validierung 0.0580
+    Epoche  50  Training 0.0548  Validierung 0.0586
+    Epoche  75  Training 0.0535  Validierung 0.0588
+    Epoche 100  Training 0.0527  Validierung 0.0591
+    Epoche 125  Training 0.0520  Validierung 0.0596
+    Epoche 150  Training 0.0515  Validierung 0.0598
+    Epoche 175  Training 0.0512  Validierung 0.0598
+    Epoche 199  Training 0.0512  Validierung 0.0598
+  Bedauern  Modell 0.3774   Fest 0.4641   Zufall 0.4560   (Orakel 0,0)   Treffer 20.8%
+
+Falte 2/5 — zurueckgehalten: a_lc, greek_upper_0, organic_30, rand_ana_poly_complex_10, rand_gmm_complex_0
+    Epoche   0  Training 0.1707  Validierung 0.0820
+    Epoche  25  Training 0.0564  Validierung 0.0605
+    Epoche  50  Training 0.0554  Validierung 0.0603
+    Epoche  75  Training 0.0545  Validierung 0.0602
+    Epoche 100  Training 0.0533  Validierung 0.0606
+    Epoche 125  Training 0.0526  Validierung 0.0610
+    Epoche 150  Training 0.0521  Validierung 0.0616
+    Epoche 175  Training 0.0517  Validierung 0.0616
+    Epoche 199  Training 0.0516  Validierung 0.0616
+  Bedauern  Modell 0.3522   Fest 0.3970   Zufall 0.4534   (Orakel 0,0)   Treffer 20.0%
+
+Falte 3/5 — zurueckgehalten: cjk_0, korean_5, rand_ana_poly_10, rand_ana_poly_complex_20, rand_gmm_complex_10
+    Epoche   0  Training 0.1339  Validierung 0.0688
+    Epoche  25  Training 0.0566  Validierung 0.0589
+    Epoche  50  Training 0.0552  Validierung 0.0592
+    Epoche  75  Training 0.0541  Validierung 0.0596
+    Epoche 100  Training 0.0533  Validierung 0.0602
+    Epoche 125  Training 0.0525  Validierung 0.0609
+    Epoche 150  Training 0.0520  Validierung 0.0611
+    Epoche 175  Training 0.0517  Validierung 0.0615
+    Epoche 199  Training 0.0517  Validierung 0.0615
+  Bedauern  Modell 0.3562   Fest 0.4071   Zufall 0.4462   (Orakel 0,0)   Treffer 20.8%
+
+Falte 4/5 — zurueckgehalten: cjk_10, organic_0, rand_ana_poly_20, rand_ana_poly_complex_30, rand_gmm_complex_20
+    Epoche   0  Training 0.1696  Validierung 0.0776
+    Epoche  25  Training 0.0562  Validierung 0.0601
+    Epoche  50  Training 0.0549  Validierung 0.0611
+    Epoche  75  Training 0.0536  Validierung 0.0623
+    Epoche 100  Training 0.0525  Validierung 0.0638
+    Epoche 125  Training 0.0517  Validierung 0.0645
+    Epoche 150  Training 0.0512  Validierung 0.0654
+    Epoche 175  Training 0.0509  Validierung 0.0662
+    Epoche 199  Training 0.0508  Validierung 0.0663
+  Bedauern  Modell 0.3977   Fest 0.4480   Zufall 0.4684   (Orakel 0,0)   Treffer 19.2%
+
+Falte 5/5 — zurueckgehalten: cjk_20, organic_10, rand_ana_poly_30, rand_gmm_10, rand_gmm_complex_30
+    Epoche   0  Training 0.1438  Validierung 0.0784
+    Epoche  25  Training 0.0572  Validierung 0.0568
+    Epoche  50  Training 0.0555  Validierung 0.0561
+    Epoche  75  Training 0.0545  Validierung 0.0571
+    Epoche 100  Training 0.0534  Validierung 0.0582
+    Epoche 125  Training 0.0528  Validierung 0.0585
+    Epoche 150  Training 0.0522  Validierung 0.0594
+    Epoche 175  Training 0.0519  Validierung 0.0594
+    Epoche 199  Training 0.0519  Validierung 0.0594
+  Bedauern  Modell 0.3376   Fest 0.4118   Zufall 0.4350   (Orakel 0,0)   Treffer 21.7%
+
+Mittel ueber die Falten:
+  Bedauern   Modell 0.3642   Fest 0.4256   Zufall 0.4518
+  Vorsprung vor der festen Einstellung: +0.0614 (positiv = gelernte Richtlinie waehlt besser)
+
+Endmodell auf allen Formen ...
+Modell gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/policy/ablage/policy_a.pt
+Bericht gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_a_training.json
+
+[3/4] Option B — Verhaltensklonen + PPO, Budget 448 min  (01:42)
+Verhaltensklonen auf 600 Orakel-Entscheidungen ...
+    BC Epoche   0  CE 2.4749  MSE 0.1560  Trefferquote 29.3%
+    BC Epoche  25  CE 1.8947  MSE 0.0918  Trefferquote 34.2%
+    BC Epoche  50  CE 1.8411  MSE 0.0849  Trefferquote 37.0%
+    BC Epoche  75  CE 1.7850  MSE 0.0800  Trefferquote 39.3%
+    BC Epoche 100  CE 1.7045  MSE 0.0745  Trefferquote 41.7%
+    BC Epoche 125  CE 1.5962  MSE 0.0683  Trefferquote 46.0%
+    BC Epoche 150  CE 1.4729  MSE 0.0619  Trefferquote 50.0%
+    BC Epoche 175  CE 1.3372  MSE 0.0558  Trefferquote 57.2%
+    BC Epoche 199  CE 1.2042  MSE 0.0501  Trefferquote 63.0%
+PPO: 400 Iterationen x 2 Episoden x 8 Runden x 8 Formen = 51200 Uebergaenge  [cuda, Split 'val', 25 Formen]
+  Iter   0  Rueckkehr +1.3239  J~-0.3239  q(n) 0.1149  Entropie 2.093  [3.0 min]
+  Iter   1  Rueckkehr +1.3185  J~-0.3185  q(n) 0.1194  Entropie 2.090  [5.5 min]
+  Iter   2  Rueckkehr +1.3511  J~-0.3511  q(n) 0.1029  Entropie 2.070  [8.0 min]
+  Iter   3  Rueckkehr +1.3337  J~-0.3337  q(n) 0.1118  Entropie 2.100  [10.5 min]
+  Iter   4  Rueckkehr +1.2716  J~-0.2716  q(n) 0.1407  Entropie 2.065  [13.5 min]
+  Iter   5  Rueckkehr +1.3059  J~-0.3059  q(n) 0.1236  Entropie 2.083  [16.5 min]
+  Iter   6  Rueckkehr +1.3154  J~-0.3154  q(n) 0.1197  Entropie 2.110  [19.3 min]
+  Iter   7  Rueckkehr +1.2998  J~-0.2998  q(n) 0.1284  Entropie 2.021  [21.9 min]
+  Iter   8  Rueckkehr +1.2810  J~-0.2810  q(n) 0.1377  Entropie 2.121  [24.4 min]
+  Iter   9  Rueckkehr +1.3285  J~-0.3285  q(n) 0.1134  Entropie 2.059  [27.2 min]
+  Iter  10  Rueckkehr +1.3453  J~-0.3453  q(n) 0.1032  Entropie 2.059  [30.3 min]
+  Iter  11  Rueckkehr +1.3263  J~-0.3263  q(n) 0.1143  Entropie 2.077  [33.1 min]
+  Iter  12  Rueckkehr +1.3262  J~-0.3262  q(n) 0.1134  Entropie 1.991  [36.1 min]
+  Iter  13  Rueckkehr +1.2958  J~-0.2958  q(n) 0.1311  Entropie 2.110  [38.5 min]
+  Iter  14  Rueckkehr +1.3243  J~-0.3243  q(n) 0.1160  Entropie 2.088  [41.1 min]
+  Iter  15  Rueckkehr +1.3233  J~-0.3233  q(n) 0.1154  Entropie 2.047  [44.0 min]
+  Iter  16  Rueckkehr +1.3202  J~-0.3202  q(n) 0.1170  Entropie 2.039  [46.8 min]
+  Iter  17  Rueckkehr +1.3183  J~-0.3183  q(n) 0.1181  Entropie 2.095  [49.7 min]
+  Iter  18  Rueckkehr +1.2983  J~-0.2983  q(n) 0.1287  Entropie 2.085  [52.4 min]
+  Iter  19  Rueckkehr +1.3204  J~-0.3204  q(n) 0.1171  Entropie 2.015  [55.2 min]
+  Iter  20  Rueckkehr +1.3120  J~-0.3120  q(n) 0.1199  Entropie 2.026  [58.4 min]
+  Iter  21  Rueckkehr +1.3356  J~-0.3356  q(n) 0.1082  Entropie 2.038  [61.5 min]
+  Iter  22  Rueckkehr +1.3040  J~-0.3040  q(n) 0.1261  Entropie 2.041  [64.1 min]
+  Iter  23  Rueckkehr +1.3305  J~-0.3305  q(n) 0.1121  Entropie 2.075  [66.9 min]
+  Iter  24  Rueckkehr +1.3313  J~-0.3313  q(n) 0.1116  Entropie 2.019  [69.7 min]
+  Iter  25  Rueckkehr +1.3326  J~-0.3326  q(n) 0.1098  Entropie 2.069  [72.9 min]
+  Iter  26  Rueckkehr +1.3306  J~-0.3306  q(n) 0.1131  Entropie 2.096  [75.4 min]
+  Iter  27  Rueckkehr +1.2968  J~-0.2968  q(n) 0.1298  Entropie 2.081  [78.0 min]
+  Iter  28  Rueckkehr +1.3324  J~-0.3324  q(n) 0.1108  Entropie 2.059  [80.9 min]
+  Iter  29  Rueckkehr +1.3051  J~-0.3051  q(n) 0.1244  Entropie 2.052  [83.9 min]
+  Iter  30  Rueckkehr +1.3379  J~-0.3379  q(n) 0.1059  Entropie 2.001  [87.3 min]
+  Iter  31  Rueckkehr +1.3255  J~-0.3255  q(n) 0.1141  Entropie 2.095  [90.2 min]
+  Iter  32  Rueckkehr +1.3092  J~-0.3092  q(n) 0.1219  Entropie 2.056  [93.2 min]
+  Iter  33  Rueckkehr +1.3053  J~-0.3053  q(n) 0.1237  Entropie 2.054  [96.3 min]
+  Iter  34  Rueckkehr +1.2985  J~-0.2985  q(n) 0.1285  Entropie 2.019  [99.0 min]
+  Iter  35  Rueckkehr +1.3230  J~-0.3230  q(n) 0.1155  Entropie 2.057  [101.9 min]
+  Iter  36  Rueckkehr +1.3407  J~-0.3407  q(n) 0.1070  Entropie 2.050  [104.7 min]
+  Iter  37  Rueckkehr +1.3235  J~-0.3235  q(n) 0.1132  Entropie 2.031  [108.1 min]
+  Iter  38  Rueckkehr +1.3376  J~-0.3376  q(n) 0.1071  Entropie 2.064  [111.3 min]
+  Iter  39  Rueckkehr +1.3022  J~-0.3022  q(n) 0.1266  Entropie 2.025  [114.0 min]
+  Iter  40  Rueckkehr +1.3139  J~-0.3139  q(n) 0.1173  Entropie 2.049  [117.5 min]
+  Iter  41  Rueckkehr +1.3163  J~-0.3163  q(n) 0.1183  Entropie 2.096  [120.6 min]
+  Iter  42  Rueckkehr +1.3150  J~-0.3150  q(n) 0.1184  Entropie 1.988  [123.7 min]
+  Iter  43  Rueckkehr +1.3286  J~-0.3286  q(n) 0.1122  Entropie 2.023  [126.8 min]
+  Iter  44  Rueckkehr +1.2987  J~-0.2987  q(n) 0.1286  Entropie 2.044  [129.4 min]
+  Iter  45  Rueckkehr +1.3292  J~-0.3292  q(n) 0.1134  Entropie 2.033  [132.1 min]
+  Iter  46  Rueckkehr +1.3001  J~-0.3001  q(n) 0.1279  Entropie 2.039  [134.8 min]
+  Iter  47  Rueckkehr +1.3108  J~-0.3108  q(n) 0.1216  Entropie 2.007  [137.7 min]
+  Iter  48  Rueckkehr +1.3341  J~-0.3341  q(n) 0.1092  Entropie 1.997  [140.8 min]
+  Iter  49  Rueckkehr +1.3368  J~-0.3368  q(n) 0.1084  Entropie 2.043  [143.7 min]
+  Iter  50  Rueckkehr +1.3164  J~-0.3164  q(n) 0.1188  Entropie 2.014  [146.6 min]
+  Iter  51  Rueckkehr +1.3264  J~-0.3264  q(n) 0.1125  Entropie 2.000  [149.8 min]
+  Iter  52  Rueckkehr +1.3141  J~-0.3141  q(n) 0.1205  Entropie 2.046  [152.6 min]
+  Iter  53  Rueckkehr +1.3120  J~-0.3120  q(n) 0.1223  Entropie 2.012  [155.2 min]
+  Iter  54  Rueckkehr +1.3079  J~-0.3079  q(n) 0.1234  Entropie 2.020  [158.0 min]
+  Iter  55  Rueckkehr +1.3201  J~-0.3201  q(n) 0.1178  Entropie 1.971  [160.7 min]
+  Iter  56  Rueckkehr +1.3216  J~-0.3216  q(n) 0.1155  Entropie 2.054  [163.8 min]
+  Iter  57  Rueckkehr +1.3340  J~-0.3340  q(n) 0.1118  Entropie 2.005  [166.3 min]
+  Iter  58  Rueckkehr +1.3208  J~-0.3208  q(n) 0.1158  Entropie 2.056  [169.4 min]
+  Iter  59  Rueckkehr +1.3334  J~-0.3334  q(n) 0.1078  Entropie 2.060  [172.9 min]
+  Iter  60  Rueckkehr +1.3325  J~-0.3325  q(n) 0.1102  Entropie 2.038  [175.9 min]
+  Iter  61  Rueckkehr +1.3278  J~-0.3278  q(n) 0.1130  Entropie 2.032  [178.8 min]
+  Iter  62  Rueckkehr +1.3292  J~-0.3292  q(n) 0.1111  Entropie 2.023  [182.1 min]
+  Iter  63  Rueckkehr +1.3125  J~-0.3125  q(n) 0.1187  Entropie 2.045  [185.5 min]
+  Iter  64  Rueckkehr +1.3362  J~-0.3362  q(n) 0.1093  Entropie 2.072  [188.3 min]
+  Iter  65  Rueckkehr +1.3181  J~-0.3181  q(n) 0.1169  Entropie 2.033  [191.4 min]
+  Iter  66  Rueckkehr +1.3266  J~-0.3266  q(n) 0.1145  Entropie 2.013  [194.2 min]
+  Iter  67  Rueckkehr +1.3237  J~-0.3237  q(n) 0.1157  Entropie 2.038  [196.9 min]
+  Iter  68  Rueckkehr +1.3424  J~-0.3424  q(n) 0.1070  Entropie 2.016  [199.5 min]
+  Iter  69  Rueckkehr +1.2895  J~-0.2895  q(n) 0.1327  Entropie 2.053  [202.3 min]
+  Iter  70  Rueckkehr +1.3236  J~-0.3236  q(n) 0.1159  Entropie 2.055  [205.1 min]
+  Iter  71  Rueckkehr +1.3333  J~-0.3333  q(n) 0.1114  Entropie 2.032  [207.7 min]
+  Iter  72  Rueckkehr +1.3163  J~-0.3163  q(n) 0.1196  Entropie 1.988  [210.4 min]
+  Iter  73  Rueckkehr +1.3213  J~-0.3213  q(n) 0.1159  Entropie 2.048  [213.4 min]
+  Iter  74  Rueckkehr +1.3039  J~-0.3039  q(n) 0.1256  Entropie 2.022  [216.2 min]
+  Iter  75  Rueckkehr +1.3405  J~-0.3405  q(n) 0.1068  Entropie 1.975  [219.1 min]
+  Iter  76  Rueckkehr +1.3129  J~-0.3129  q(n) 0.1193  Entropie 2.055  [222.3 min]
+  Iter  77  Rueckkehr +1.3372  J~-0.3372  q(n) 0.1083  Entropie 2.034  [225.2 min]
+  Iter  78  Rueckkehr +1.3087  J~-0.3087  q(n) 0.1234  Entropie 2.014  [227.9 min]
+  Iter  79  Rueckkehr +1.3196  J~-0.3196  q(n) 0.1165  Entropie 2.031  [230.9 min]
+  Iter  80  Rueckkehr +1.3130  J~-0.3130  q(n) 0.1195  Entropie 1.993  [234.1 min]
+  Iter  81  Rueckkehr +1.3053  J~-0.3053  q(n) 0.1235  Entropie 2.002  [237.2 min]
+  Iter  82  Rueckkehr +1.3129  J~-0.3129  q(n) 0.1187  Entropie 2.013  [240.6 min]
+  Iter  83  Rueckkehr +1.3110  J~-0.3110  q(n) 0.1222  Entropie 1.998  [243.3 min]
+  Iter  84  Rueckkehr +1.3074  J~-0.3074  q(n) 0.1228  Entropie 2.039  [246.3 min]
+  Iter  85  Rueckkehr +1.3064  J~-0.3064  q(n) 0.1227  Entropie 2.066  [249.5 min]
+  Iter  86  Rueckkehr +1.3042  J~-0.3042  q(n) 0.1261  Entropie 1.986  [252.1 min]
+  Iter  87  Rueckkehr +1.3095  J~-0.3095  q(n) 0.1217  Entropie 2.035  [255.2 min]
+  Iter  88  Rueckkehr +1.3233  J~-0.3233  q(n) 0.1158  Entropie 2.020  [258.0 min]
+  Iter  89  Rueckkehr +1.3078  J~-0.3078  q(n) 0.1230  Entropie 2.015  [260.9 min]
+  Iter  90  Rueckkehr +1.3078  J~-0.3078  q(n) 0.1238  Entropie 2.044  [263.6 min]
+  Iter  91  Rueckkehr +1.3226  J~-0.3226  q(n) 0.1166  Entropie 2.047  [266.3 min]
+  Iter  92  Rueckkehr +1.3017  J~-0.3017  q(n) 0.1266  Entropie 2.017  [269.1 min]
+  Iter  93  Rueckkehr +1.3048  J~-0.3048  q(n) 0.1246  Entropie 1.995  [272.0 min]
+  Iter  94  Rueckkehr +1.3134  J~-0.3134  q(n) 0.1204  Entropie 2.005  [274.9 min]
+  Iter  95  Rueckkehr +1.3233  J~-0.3233  q(n) 0.1158  Entropie 2.002  [277.7 min]
+  Iter  96  Rueckkehr +1.3271  J~-0.3271  q(n) 0.1136  Entropie 2.005  [280.6 min]
+  Iter  97  Rueckkehr +1.3276  J~-0.3276  q(n) 0.1136  Entropie 2.022  [283.4 min]
+  Iter  98  Rueckkehr +1.3367  J~-0.3367  q(n) 0.1082  Entropie 2.015  [286.4 min]
+  Iter  99  Rueckkehr +1.3414  J~-0.3414  q(n) 0.1079  Entropie 1.962  [289.0 min]
+  Iter 100  Rueckkehr +1.2974  J~-0.2974  q(n) 0.1283  Entropie 1.974  [291.9 min]
+  Iter 101  Rueckkehr +1.3074  J~-0.3074  q(n) 0.1226  Entropie 2.015  [295.0 min]
+  Iter 102  Rueckkehr +1.3048  J~-0.3048  q(n) 0.1252  Entropie 1.967  [297.7 min]
+  Iter 103  Rueckkehr +1.3114  J~-0.3114  q(n) 0.1207  Entropie 2.005  [300.8 min]
+  Iter 104  Rueckkehr +1.2784  J~-0.2784  q(n) 0.1386  Entropie 2.058  [303.5 min]
+  Iter 105  Rueckkehr +1.3039  J~-0.3039  q(n) 0.1254  Entropie 1.948  [306.3 min]
+  Iter 106  Rueckkehr +1.3152  J~-0.3152  q(n) 0.1193  Entropie 1.948  [309.2 min]
+  Iter 107  Rueckkehr +1.3249  J~-0.3249  q(n) 0.1156  Entropie 1.926  [311.9 min]
+  Iter 108  Rueckkehr +1.3390  J~-0.3390  q(n) 0.1083  Entropie 1.892  [314.6 min]
+  Iter 109  Rueckkehr +1.3254  J~-0.3254  q(n) 0.1146  Entropie 1.864  [317.5 min]
+  Iter 110  Rueckkehr +1.3085  J~-0.3085  q(n) 0.1222  Entropie 1.919  [320.5 min]
+  Iter 111  Rueckkehr +1.3427  J~-0.3427  q(n) 0.1057  Entropie 1.928  [323.4 min]
+  Iter 112  Rueckkehr +1.3303  J~-0.3303  q(n) 0.1127  Entropie 1.978  [326.1 min]
+  Iter 113  Rueckkehr +1.3235  J~-0.3235  q(n) 0.1162  Entropie 1.905  [328.8 min]
+  Iter 114  Rueckkehr +1.2981  J~-0.2981  q(n) 0.1283  Entropie 1.904  [331.7 min]
+  Iter 115  Rueckkehr +1.2998  J~-0.2998  q(n) 0.1285  Entropie 1.918  [334.2 min]
+  Iter 116  Rueckkehr +1.3310  J~-0.3310  q(n) 0.1117  Entropie 1.960  [337.1 min]
+  Iter 117  Rueckkehr +1.3300  J~-0.3300  q(n) 0.1124  Entropie 1.938  [340.0 min]
+  Iter 118  Rueckkehr +1.3148  J~-0.3148  q(n) 0.1201  Entropie 1.982  [342.7 min]
+  Iter 119  Rueckkehr +1.3397  J~-0.3397  q(n) 0.1092  Entropie 1.875  [345.2 min]
+  Iter 120  Rueckkehr +1.2946  J~-0.2946  q(n) 0.1309  Entropie 1.940  [347.8 min]
+  Iter 121  Rueckkehr +1.3120  J~-0.3120  q(n) 0.1223  Entropie 1.991  [350.4 min]
+  Iter 122  Rueckkehr +1.3342  J~-0.3342  q(n) 0.1098  Entropie 1.969  [353.4 min]
+  Iter 123  Rueckkehr +1.3310  J~-0.3310  q(n) 0.1114  Entropie 1.944  [356.3 min]
+  Iter 124  Rueckkehr +1.3190  J~-0.3190  q(n) 0.1174  Entropie 1.929  [359.3 min]
+  Iter 125  Rueckkehr +1.3093  J~-0.3093  q(n) 0.1230  Entropie 1.967  [362.0 min]
+  Iter 126  Rueckkehr +1.3103  J~-0.3103  q(n) 0.1238  Entropie 1.926  [364.5 min]
+  Iter 127  Rueckkehr +1.3232  J~-0.3232  q(n) 0.1145  Entropie 1.902  [367.6 min]
+  Iter 128  Rueckkehr +1.3287  J~-0.3287  q(n) 0.1138  Entropie 1.878  [370.3 min]
+  Iter 129  Rueckkehr +1.3497  J~-0.3497  q(n) 0.1036  Entropie 1.897  [372.8 min]
+  Iter 130  Rueckkehr +1.3246  J~-0.3246  q(n) 0.1155  Entropie 1.922  [375.6 min]
+  Iter 131  Rueckkehr +1.3140  J~-0.3140  q(n) 0.1196  Entropie 1.951  [378.6 min]
+  Iter 132  Rueckkehr +1.3387  J~-0.3387  q(n) 0.1079  Entropie 1.911  [381.4 min]
+  Iter 133  Rueckkehr +1.3075  J~-0.3075  q(n) 0.1252  Entropie 1.880  [383.8 min]
+  Iter 134  Rueckkehr +1.2881  J~-0.2881  q(n) 0.1345  Entropie 1.925  [386.4 min]
+  Iter 135  Rueckkehr +1.3066  J~-0.3066  q(n) 0.1233  Entropie 1.888  [389.4 min]
+  Iter 136  Rueckkehr +1.3366  J~-0.3366  q(n) 0.1093  Entropie 1.878  [392.2 min]
+  Iter 137  Rueckkehr +1.3195  J~-0.3195  q(n) 0.1169  Entropie 1.926  [395.1 min]
+  Iter 138  Rueckkehr +1.3248  J~-0.3248  q(n) 0.1171  Entropie 1.902  [397.4 min]
+  Iter 139  Rueckkehr +1.3367  J~-0.3367  q(n) 0.1102  Entropie 1.905  [400.0 min]
+  Iter 140  Rueckkehr +1.3249  J~-0.3249  q(n) 0.1168  Entropie 1.913  [402.3 min]
+  Iter 141  Rueckkehr +1.3006  J~-0.3006  q(n) 0.1275  Entropie 1.826  [405.0 min]
+  Iter 142  Rueckkehr +1.3188  J~-0.3188  q(n) 0.1179  Entropie 1.929  [407.9 min]
+  Iter 143  Rueckkehr +1.3155  J~-0.3155  q(n) 0.1204  Entropie 1.896  [410.5 min]
+  Iter 144  Rueckkehr +1.3234  J~-0.3234  q(n) 0.1167  Entropie 1.888  [413.1 min]
+  Iter 145  Rueckkehr +1.3201  J~-0.3201  q(n) 0.1185  Entropie 1.847  [415.6 min]
+  Iter 146  Rueckkehr +1.3117  J~-0.3117  q(n) 0.1212  Entropie 1.946  [418.6 min]
+  Iter 147  Rueckkehr +1.2811  J~-0.2811  q(n) 0.1374  Entropie 1.911  [421.2 min]
+  Iter 148  Rueckkehr +1.3224  J~-0.3224  q(n) 0.1162  Entropie 1.871  [424.0 min]
+  Iter 149  Rueckkehr +1.3167  J~-0.3167  q(n) 0.1182  Entropie 1.914  [427.1 min]
+  Iter 150  Rueckkehr +1.3503  J~-0.3503  q(n) 0.1022  Entropie 1.854  [429.9 min]
+  Iter 151  Rueckkehr +1.3070  J~-0.3070  q(n) 0.1255  Entropie 1.828  [432.4 min]
+  Iter 152  Rueckkehr +1.3021  J~-0.3021  q(n) 0.1266  Entropie 1.890  [435.1 min]
+  Iter 153  Rueckkehr +1.3285  J~-0.3285  q(n) 0.1145  Entropie 1.898  [437.6 min]
+  Iter 154  Rueckkehr +1.3373  J~-0.3373  q(n) 0.1095  Entropie 1.902  [440.2 min]
+  Iter 155  Rueckkehr +1.3026  J~-0.3026  q(n) 0.1272  Entropie 1.897  [442.8 min]
+  Abbruch nach 156 von 400 Iterationen (Zeitbudget erschoepft (442.8 min)) — die beste Politik wird gespeichert.
+Politik gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/policy/ablage/policy_b.pt
+Bericht gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_b_training.json
+
+[4/4] Auswertung — volle Holdout-Menge, Budget 260 min  (09:06)
+Auswertung auf 25 Formen (val), n_max = 8, 4 Seed(s)  [cuda]
+  Option A geladen: /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/policy/ablage/policy_a.pt
+  Option B geladen: /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/policy/ablage/policy_b.pt
+  Orakel mit 48 Kandidaten je Entscheidung (teuer)
+  fest (Studie)          J* = 0.2810 bei n =  6   q = 0.1383   E_erg = 0.05145   [12.8 min]
+  A · Wertmodell         J* = 0.3062 bei n =  8   q = 0.1259   E_erg = 0.06975   [8.6 min]
+  B · PPO                J* = 0.3250 bei n =  7   q = 0.1465   E_erg = 0.06909   [18.5 min]
+  Orakel (Obergrenze) ausgelassen (Zeitbudget erschoepft (39.9 min); geschaetzt 888 min noetig)
+  A · Wertmodell         gegen fest bei n = 6: q besser um -0.0404 im Mittel, auf 5/25 Formen
+  B · PPO                gegen fest bei n = 6: q besser um -0.0361 im Mittel, auf 2/25 Formen
+  Orakel (Rollout, aus policy_orakel.json): J* = 0.2671 bei n = 5
+
+  Gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_metriken.csv  (2400 Zeilen)
+  Gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_vergleich.json
+  Gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_panel.png
+  Gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_kurven.png
+  Gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_aktionen.png
+
+==========================================================
+Fertig um 09:47  —  entstanden:
+  [ja  ] exploration_optimierung/results/policy_datensatz.csv  (1.7M)
+  [ja  ] exploration_optimierung/results/policy_orakel.json  (17K)
+  [ja  ] exploration_optimierung/results/policy_a_training.json  (9.0K)
+  [ja  ] exploration_optimierung/results/policy_b_training.json  (17K)
+  [ja  ] exploration_optimierung/results/policy_metriken.csv  (65K)
+  [ja  ] exploration_optimierung/results/policy_vergleich.json  (16K)
+  [ja  ] exploration_optimierung/results/policy_panel.png  (1.8M)
+  [ja  ] exploration_optimierung/results/policy_kurven.png  (127K)
+  [ja  ] exploration_optimierung/results/policy_aktionen.png  (97K)
+  [ja  ] exploration_optimierung/policy/ablage/policy_a.pt  (29K)
+  [ja  ] exploration_optimierung/policy/ablage/policy_b.pt  (92K)
+==========================================================

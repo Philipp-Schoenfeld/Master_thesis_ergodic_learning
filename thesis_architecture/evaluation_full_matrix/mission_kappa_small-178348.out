@@ -1,0 +1,168 @@
+[job] Thu Oct 22 13:15:39 CEST 2026 generation: n_init=5, n_iters=50
+[mission] 25 shapes: ['A', 'greek_upper_0', 'korean_5', 'digit_5', 'a_lc', 'rand_gmm_10', 'rand_gmm_20', 'rand_ana_poly_10', 'rand_ana_poly_20', 'rand_ana_poly_30', 'rand_gmm_complex_0', 'rand_gmm_complex_10', 'rand_gmm_complex_20', 'rand_gmm_complex_30', 'rand_ana_poly_complex_0', 'rand_ana_poly_complex_10', 'rand_ana_poly_complex_20', 'rand_ana_poly_complex_30', 'organic_0', 'organic_10', 'organic_20', 'organic_30', 'cjk_0', 'cjk_10', 'cjk_20']
+[mission] 18 mission sets x 25 shapes; 5 candidates x 50 refinement iterations per round; refiner=tsvec_svgd, svgd=mixed, workers=6
+[mission] linear/ucb/none_known round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 3 s, 0.6 min
+[mission] cfm/ucb/none_known round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 2 s, 0.6 min
+[mission] selfsup/ucb/none_known round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 29 s, 1.1 min
+[mission] ebm/ucb/none_known round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 29 s, 1.1 min
+[mission] linear/ucb/none_known round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 10 s, 1.2 min
+[mission] cfm/ucb/none_known round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 9 s, 1.3 min
+[mission] selfsup/ucb/none_known round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 34 s, 1.7 min
+[mission] ebm/ucb/none_known round 2: 25 shapes planned, 1/25 at >= 99%, SVGD batch 32 s, 1.7 min
+[mission] linear/ucb/none_known round 3: 25 shapes planned, 2/25 at >= 99%, SVGD batch 38 s, 1.9 min
+[mission] ebm/ucb/none_known round 3: 24 shapes planned, 12/25 at >= 99%, SVGD batch 9 s, 1.9 min
+[mission] cfm/ucb/none_known round 3: 25 shapes planned, 1/25 at >= 99%, SVGD batch 8 s, 1.9 min
+[mission] selfsup/ucb/none_known round 3: 25 shapes planned, 0/25 at >= 99%, SVGD batch 33 s, 2.4 min
+[mission] ebm/ucb/none_known round 4: 13 shapes planned, 21/25 at >= 99%, SVGD batch 33 s, 2.5 min
+[mission] ebm/ucb/none_known round 5: 4 shapes planned, 24/25 at >= 99%, SVGD batch 1 s, 2.5 min
+[mission] ebm/ucb/none_known FINISHED: 24/25 shapes reached 99%, 2.5 min (planning 0.0 min, SVGD 0.1 min)
+[mission] linear/ucb/none_known round 4: 23 shapes planned, 13/25 at >= 99%, SVGD batch 36 s, 2.5 min
+[mission] cfm/ucb/none_known round 4: 24 shapes planned, 8/25 at >= 99%, SVGD batch 6 s, 2.5 min
+[mission] selfsup/ucb/none_known round 4: 25 shapes planned, 5/25 at >= 99%, SVGD batch 25 s, 2.8 min
+[mission] linear/ucb/none_known round 5: 12 shapes planned, 19/25 at >= 99%, SVGD batch 24 s, 2.9 min
+[mission] linear/ucb/none_known FINISHED: 19/25 shapes reached 99%, 2.9 min (planning 0.0 min, SVGD 0.1 min)
+[mission] cfm/ucb/none_known round 5: 17 shapes planned, 16/25 at >= 99%, SVGD batch 4 s, 2.9 min
+[mission] cfm/ucb/none_known FINISHED: 16/25 shapes reached 99%, 2.9 min (planning 2.2 min, SVGD 0.1 min)
+[mission] selfsup/ucb/none_known round 5: 20 shapes planned, 9/25 at >= 99%, SVGD batch 3 s, 2.9 min
+[mission] selfsup/ucb/none_known FINISHED: 9/25 shapes reached 99%, 2.9 min (planning 0.0 min, SVGD 0.1 min)
+[mission] random_walk/ucb/none_known round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 6 s, 3.4 min
+[mission] heuristic/ucb/none_known round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 6 s, 3.4 min
+[mission] cfm/ucb/half_known round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 5 s, 3.4 min
+[mission] selfsup/ucb/half_known round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 37 s, 4.0 min
+[mission] random_walk/ucb/none_known round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 10 s, 4.1 min
+[mission] heuristic/ucb/none_known round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 9 s, 4.1 min
+[mission] cfm/ucb/half_known round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 5 s, 4.1 min
+[mission] selfsup/ucb/half_known round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 37 s, 4.6 min
+[mission] random_walk/ucb/none_known round 3: 25 shapes planned, 12/25 at >= 99%, SVGD batch 10 s, 4.7 min
+[mission] heuristic/ucb/none_known round 3: 25 shapes planned, 1/25 at >= 99%, SVGD batch 9 s, 4.7 min
+[mission] cfm/ucb/half_known round 3: 25 shapes planned, 3/25 at >= 99%, SVGD batch 5 s, 4.7 min
+[mission] selfsup/ucb/half_known round 3: 25 shapes planned, 1/25 at >= 99%, SVGD batch 32 s, 5.2 min
+[mission] random_walk/ucb/none_known round 4: 13 shapes planned, 24/25 at >= 99%, SVGD batch 7 s, 5.2 min
+[mission] random_walk/ucb/none_known round 5: 1 shapes planned, 25/25 at >= 99%, SVGD batch 0 s, 5.2 min
+[mission] random_walk/ucb/none_known FINISHED: 25/25 shapes reached 99%, 5.2 min (planning 0.0 min, SVGD 0.1 min)
+[mission] cfm/ucb/half_known round 4: 22 shapes planned, 11/25 at >= 99%, SVGD batch 5 s, 5.2 min
+[mission] heuristic/ucb/none_known round 4: 24 shapes planned, 10/25 at >= 99%, SVGD batch 24 s, 5.5 min
+[mission] selfsup/ucb/half_known round 4: 24 shapes planned, 5/25 at >= 99%, SVGD batch 21 s, 5.5 min
+[mission] cfm/ucb/half_known round 5: 14 shapes planned, 16/25 at >= 99%, SVGD batch 4 s, 5.6 min
+[mission] cfm/ucb/half_known FINISHED: 16/25 shapes reached 99%, 5.6 min (planning 2.1 min, SVGD 0.1 min)
+[mission] heuristic/ucb/none_known round 5: 15 shapes planned, 17/25 at >= 99%, SVGD batch 4 s, 5.6 min
+[mission] heuristic/ucb/none_known FINISHED: 17/25 shapes reached 99%, 5.6 min (planning 0.0 min, SVGD 0.1 min)
+[mission] selfsup/ucb/half_known round 5: 20 shapes planned, 11/25 at >= 99%, SVGD batch 5 s, 5.6 min
+[mission] selfsup/ucb/half_known FINISHED: 11/25 shapes reached 99%, 5.6 min (planning 0.0 min, SVGD 0.1 min)
+[mission] ebm/ucb/half_known round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 4 s, 5.7 min
+[mission] linear/ucb/half_known round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 9 s, 5.8 min
+[mission] random_walk/ucb/half_known round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 9 s, 5.8 min
+[mission] ebm/ucb/half_known round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 7 s, 5.8 min
+[mission] heuristic/ucb/half_known round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 8 s, 5.9 min
+[mission] linear/ucb/half_known round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 10 s, 5.9 min
+[mission] random_walk/ucb/half_known round 2: 25 shapes planned, 1/25 at >= 99%, SVGD batch 9 s, 6.0 min
+[mission] ebm/ucb/half_known round 3: 25 shapes planned, 2/25 at >= 99%, SVGD batch 7 s, 6.0 min
+[mission] heuristic/ucb/half_known round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 8 s, 6.0 min
+[mission] linear/ucb/half_known round 3: 25 shapes planned, 2/25 at >= 99%, SVGD batch 9 s, 6.1 min
+[mission] ebm/ucb/half_known round 4: 23 shapes planned, 10/25 at >= 99%, SVGD batch 7 s, 6.1 min
+[mission] random_walk/ucb/half_known round 3: 24 shapes planned, 5/25 at >= 99%, SVGD batch 9 s, 6.1 min
+[mission] heuristic/ucb/half_known round 3: 25 shapes planned, 2/25 at >= 99%, SVGD batch 8 s, 6.2 min
+[mission] linear/ucb/half_known round 4: 23 shapes planned, 14/25 at >= 99%, SVGD batch 8 s, 6.2 min
+[mission] ebm/ucb/half_known round 5: 15 shapes planned, 14/25 at >= 99%, SVGD batch 6 s, 6.2 min
+[mission] ebm/ucb/half_known FINISHED: 14/25 shapes reached 99%, 6.2 min (planning 0.1 min, SVGD 0.1 min)
+[mission] random_walk/ucb/half_known round 4: 20 shapes planned, 14/25 at >= 99%, SVGD batch 5 s, 6.2 min
+[mission] heuristic/ucb/half_known round 4: 23 shapes planned, 8/25 at >= 99%, SVGD batch 4 s, 6.3 min
+[mission] linear/ucb/half_known round 5: 11 shapes planned, 16/25 at >= 99%, SVGD batch 1 s, 6.3 min
+[mission] linear/ucb/half_known FINISHED: 16/25 shapes reached 99%, 6.3 min (planning 0.0 min, SVGD 0.1 min)
+[mission] random_walk/ucb/half_known round 5: 11 shapes planned, 17/25 at >= 99%, SVGD batch 29 s, 6.7 min
+[mission] random_walk/ucb/half_known FINISHED: 17/25 shapes reached 99%, 6.7 min (planning 0.0 min, SVGD 0.1 min)
+[mission] heuristic/ucb/half_known round 5: 17 shapes planned, 12/25 at >= 99%, SVGD batch 32 s, 6.8 min
+[mission] heuristic/ucb/half_known FINISHED: 12/25 shapes reached 99%, 6.8 min (planning 0.0 min, SVGD 0.1 min)
+[mission] cfm/ucb/ten_samples round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 7 s, 6.9 min
+[mission] selfsup/ucb/ten_samples round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 37 s, 7.4 min
+[mission] ebm/ucb/ten_samples round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 37 s, 7.5 min
+[mission] cfm/ucb/ten_samples round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 10 s, 7.5 min
+[mission] linear/ucb/ten_samples round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 38 s, 8.0 min
+[mission] selfsup/ucb/ten_samples round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 38 s, 8.1 min
+[mission] ebm/ucb/ten_samples round 2: 25 shapes planned, 1/25 at >= 99%, SVGD batch 37 s, 8.1 min
+[mission] cfm/ucb/ten_samples round 3: 25 shapes planned, 0/25 at >= 99%, SVGD batch 10 s, 8.2 min
+[mission] linear/ucb/ten_samples round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 36 s, 8.6 min
+[mission] selfsup/ucb/ten_samples round 3: 25 shapes planned, 0/25 at >= 99%, SVGD batch 38 s, 8.7 min
+[mission] ebm/ucb/ten_samples round 3: 24 shapes planned, 12/25 at >= 99%, SVGD batch 38 s, 8.7 min
+[mission] cfm/ucb/ten_samples round 4: 25 shapes planned, 10/25 at >= 99%, SVGD batch 9 s, 8.8 min
+[mission] linear/ucb/ten_samples round 3: 25 shapes planned, 1/25 at >= 99%, SVGD batch 24 s, 9.1 min
+[mission] selfsup/ucb/ten_samples round 4: 25 shapes planned, 2/25 at >= 99%, SVGD batch 25 s, 9.1 min
+[mission] ebm/ucb/ten_samples round 4: 13 shapes planned, 21/25 at >= 99%, SVGD batch 22 s, 9.1 min
+[mission] cfm/ucb/ten_samples round 5: 15 shapes planned, 17/25 at >= 99%, SVGD batch 6 s, 9.2 min
+[mission] cfm/ucb/ten_samples FINISHED: 17/25 shapes reached 99%, 9.2 min (planning 2.2 min, SVGD 0.1 min)
+[mission] ebm/ucb/ten_samples round 5: 4 shapes planned, 23/25 at >= 99%, SVGD batch 1 s, 9.2 min
+[mission] ebm/ucb/ten_samples FINISHED: 23/25 shapes reached 99%, 9.2 min (planning 0.0 min, SVGD 0.1 min)
+[mission] linear/ucb/ten_samples round 4: 24 shapes planned, 10/25 at >= 99%, SVGD batch 6 s, 9.2 min
+[mission] selfsup/ucb/ten_samples round 5: 23 shapes planned, 10/25 at >= 99%, SVGD batch 4 s, 9.2 min
+[mission] selfsup/ucb/ten_samples FINISHED: 10/25 shapes reached 99%, 9.2 min (planning 0.0 min, SVGD 0.2 min)
+[mission] linear/ucb/ten_samples round 5: 15 shapes planned, 16/25 at >= 99%, SVGD batch 2 s, 9.2 min
+[mission] linear/ucb/ten_samples FINISHED: 16/25 shapes reached 99%, 9.2 min (planning 0.0 min, SVGD 0.1 min)
+[mission] heuristic/ucb/ten_samples round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 4 s, 9.3 min
+[mission] random_walk/ucb/ten_samples round 1: 25 shapes planned, 0/25 at >= 99%, SVGD batch 2 s, 9.3 min
+[mission] heuristic/ucb/ten_samples round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 5 s, 9.4 min
+[mission] random_walk/ucb/ten_samples round 2: 25 shapes planned, 0/25 at >= 99%, SVGD batch 3 s, 9.4 min
+[mission] heuristic/ucb/ten_samples round 3: 25 shapes planned, 1/25 at >= 99%, SVGD batch 5 s, 9.4 min
+[mission] random_walk/ucb/ten_samples round 3: 25 shapes planned, 9/25 at >= 99%, SVGD batch 3 s, 9.4 min
+[mission] random_walk/ucb/ten_samples round 4: 16 shapes planned, 22/25 at >= 99%, SVGD batch 2 s, 9.5 min
+[mission] heuristic/ucb/ten_samples round 4: 24 shapes planned, 6/25 at >= 99%, SVGD batch 4 s, 9.5 min
+[mission] random_walk/ucb/ten_samples round 5: 3 shapes planned, 23/25 at >= 99%, SVGD batch 2 s, 9.5 min
+[mission] random_walk/ucb/ten_samples FINISHED: 23/25 shapes reached 99%, 9.5 min (planning 0.0 min, SVGD 0.1 min)
+[mission] heuristic/ucb/ten_samples round 5: 19 shapes planned, 15/25 at >= 99%, SVGD batch 2 s, 9.5 min
+[mission] heuristic/ucb/ten_samples FINISHED: 15/25 shapes reached 99%, 9.5 min (planning 0.0 min, SVGD 0.2 min)
+[mission] done in 0.16 h -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_kappa_schedule_small_20261022_tsvec_svgd (uniform-target fallbacks: 0, rounds without a full-unit plan: 0)
+[job] Thu Oct 22 13:25:51 CEST 2026 generation exit code 0 after 612 s
+[job] Thu Oct 22 13:25:51 CEST 2026 plot_mission_eval.py
+[plot_mission_eval] full_execution run: threshold plots use driven distance (length units), cap=29.6
+[plot_mission_eval] wrote figures to /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_kappa_schedule_small_20261022_tsvec_svgd/plots and tables to /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_kappa_schedule_small_20261022_tsvec_svgd/tables (18 sets, 25 shapes, up to 5 units)
+[job] Thu Oct 22 13:37:46 CEST 2026 plot_mission_continuous.py --svgd_conv
+[continuous] half_known/ucb/heuristic: 25 missions, 575 alternatives
+[continuous] half_known/ucb/linear: 25 missions, 545 alternatives
+[continuous] half_known/ucb/cfm: 25 missions, 555 alternatives
+[continuous] half_known/ucb/selfsup: 25 missions, 595 alternatives
+[continuous] half_known/ucb/random_walk: 25 missions, 525 alternatives
+[continuous] half_known/ucb/ebm: 25 missions, 565 alternatives
+[continuous] none_known/ucb/cfm: 25 missions, 580 alternatives
+[continuous] none_known/ucb/ebm: 25 missions, 455 alternatives
+[continuous] none_known/ucb/heuristic: 25 missions, 570 alternatives
+[continuous] none_known/ucb/linear: 25 missions, 550 alternatives
+[continuous] none_known/ucb/random_walk: 25 missions, 445 alternatives
+[continuous] none_known/ucb/selfsup: 25 missions, 600 alternatives
+[continuous] ten_samples/ucb/cfm: 25 missions, 575 alternatives
+[continuous] ten_samples/ucb/heuristic: 25 missions, 590 alternatives
+[continuous] ten_samples/ucb/ebm: 25 missions, 455 alternatives
+[continuous] ten_samples/ucb/linear: 25 missions, 570 alternatives
+[continuous] ten_samples/ucb/random_walk: 25 missions, 470 alternatives
+[continuous] ten_samples/ucb/selfsup: 25 missions, 615 alternatives
+[continuous] driven path vs. stored E_truth/J_truth: worst relative deviation 9.1e-06; re-rendered selected candidate vs. stored segment: worst 2.0e-02; driven path vs. stored swept_mass: worst absolute deviation 4.2e-04; 9835 alternatives scored
+[continuous] conv plateau E cfm        : median     50 iters, not converged within 1500:   0.0 %
+[continuous] conv plateau E ebm        : median     50 iters, not converged within 1500:   0.0 %
+[continuous] conv plateau E heuristic  : median     50 iters, not converged within 1500:   0.0 %
+[continuous] conv plateau E linear     : median     50 iters, not converged within 1500:   0.0 %
+[continuous] conv plateau E random_walk: median     50 iters, not converged within 1500:   0.0 %
+[continuous] conv plateau E selfsup    : median     50 iters, not converged within 1500:   0.0 %
+[continuous] conv plateau J cfm        : median     50 iters, not converged within 1500:   0.0 %
+[continuous] conv plateau J ebm        : median     50 iters, not converged within 1500:   0.0 %
+[continuous] conv plateau J heuristic  : median     50 iters, not converged within 1500:   0.0 %
+[continuous] conv plateau J linear     : median     50 iters, not converged within 1500:   0.0 %
+[continuous] conv plateau J random_walk: median     50 iters, not converged within 1500:   0.0 %
+[continuous] conv plateau J selfsup    : median     50 iters, not converged within 1500:   0.0 %
+[continuous] conv target  E cfm        : median     30 iters, not converged within 1500:   0.0 %
+[continuous] conv target  E ebm        : median     50 iters, not converged within 1500:   0.0 %
+[continuous] conv target  E heuristic  : median     40 iters, not converged within 1500:   0.0 %
+[continuous] conv target  E linear     : median     50 iters, not converged within 1500:   0.0 %
+[continuous] conv target  E random_walk: median     50 iters, not converged within 1500:   0.0 %
+[continuous] conv target  E selfsup    : median     10 iters, not converged within 1500:   0.0 %
+[continuous] conv target  J cfm        : median     30 iters, not converged within 1500:   0.0 %
+[continuous] conv target  J ebm        : median     50 iters, not converged within 1500:   0.0 %
+[continuous] conv target  J heuristic  : median     40 iters, not converged within 1500:   0.0 %
+[continuous] conv target  J linear     : median     50 iters, not converged within 1500:   0.0 %
+[continuous] conv target  J random_walk: median     50 iters, not converged within 1500:   0.0 %
+[continuous] conv target  J selfsup    : median     10 iters, not converged within 1500:   0.0 %
+[continuous] time-to-target levels E (median final value of all candidates per round): r1 0.860, r2 0.887, r3 0.796, r4 0.642, r5 0.471
+[continuous] time-to-target levels J (median final value of all candidates per round): r1 0.961, r2 0.984, r3 0.885, r4 0.739, r5 0.562
+[continuous] wrote /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_kappa_schedule_small_20261022_tsvec_svgd/plots/overview_E_truth_continuous_8units_svgd_conv_plateau.png
+[continuous] wrote /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_kappa_schedule_small_20261022_tsvec_svgd/plots/overview_J_truth_continuous_8units_svgd_conv_plateau.png
+[continuous] wrote /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_kappa_schedule_small_20261022_tsvec_svgd/plots/overview_E_truth_continuous_8units_svgd_conv_target.png
+[continuous] wrote /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_kappa_schedule_small_20261022_tsvec_svgd/plots/overview_J_truth_continuous_8units_svgd_conv_target.png
+[continuous] wrote /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_kappa_schedule_small_20261022_tsvec_svgd/plots/overview_swept_truth_continuous_8units.png
+[job] Thu Oct 22 13:46:34 CEST 2026 done

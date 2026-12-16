@@ -1,0 +1,27 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+WARNING:2026-08-26 12:01:42,719:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /home/stud_schonfeld/.netrc.
+wandb: W&B API key is configured. Use `wandb login --relogin` to force relogin
+wandb: setting up run ogfujriw
+wandb: Tracking run with wandb version 0.28.1
+wandb: Run data is saved locally in /home/stud_schonfeld/Master_thesis/thesis_architecture/wandb/run-20260826_123813-ogfujriw
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Resuming run flow_matching_particle_ergodic_date_08_26_12h01min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_TEST_ERGLOSS-SINKHORN-w1300-blur0.05-tp2
+wandb: ⭐️ View project at https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching
+wandb: 🚀 View run at https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching/runs/ogfujriw
+Training: 0ep [00:00, ?ep/s]Training: 0ep [00:00, ?ep/s]
+wandb: updating run metadata
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run summary:
+wandb:              epoch 40
+wandb:          train/cfm 1.16154
+wandb:          train/erg 0.00161
+wandb: train/erg_weighted 2.09035
+wandb:         train/loss 3.25189
+wandb:           train/lr 1e-05
+wandb: 
+wandb: 🚀 View run flow_matching_particle_ergodic_date_08_26_12h01min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_TEST_ERGLOSS-SINKHORN-w1300-blur0.05-tp2 at: https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching/runs/ogfujriw
+wandb: ⭐️ View project at: https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260826_123813-ogfujriw/logs

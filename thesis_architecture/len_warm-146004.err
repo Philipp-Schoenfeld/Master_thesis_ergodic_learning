@@ -1,0 +1,12 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+WARNING:2026-09-01 14:46:07,046:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /home/stud_schonfeld/.netrc.
+wandb: W&B API key is configured. Use `wandb login --relogin` to force relogin
+wandb: setting up run te0vvah4
+wandb: Tracking run with wandb version 0.28.1
+wandb: Run data is saved locally in /home/stud_schonfeld/Master_thesis/thesis_architecture/wandb/run-20260901_145022-te0vvah4
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Resuming run flow_matching_particle_ergodic_date_09_01_14h45min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMFIX_ERGLOSS-SINKHORN-w1300-blur0.05-tp2
+wandb: ⭐️ View project at https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching
+wandb: 🚀 View run at https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching/runs/te0vvah4
+Training:   0%|          | 0/170 [00:00<?, ?ep/s]Training:   0%|          | 0/170 [08:29<?, ?ep/s, cfm=1.40870, erg=1.83e-03, loss=3.78563, lr=9.48e-05]Training:   1%|          | 1/170 [08:29<23:55:03, 509.49s/ep, cfm=1.40870, erg=1.83e-03, loss=3.78563, lr=9.48e-05][2026-09-01T15:01:25.584] error: *** JOB 146004 ON cn01 CANCELLED AT 2026-09-01T15:01:25 DUE to SIGNAL Terminated ***

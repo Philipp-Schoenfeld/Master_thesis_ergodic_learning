@@ -1,0 +1,154 @@
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_ergodic.py", line 673, in <module>
+    run(args)
+    ~~~^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_ergodic.py", line 554, in run
+    train(model, x1, compute_spectral_cfm_loss, args,
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          holdout_shapes=holdout_shapes, holdout_spec=holdout_spec, holdout_densities=holdout_densities)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_ergodic.py", line 309, in train
+    model.load_state_dict(ckpt['model_state_dict'])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 2593, in load_state_dict
+    raise RuntimeError(
+    ...<3 lines>...
+    )
+RuntimeError: Error(s) in loading state_dict for SpectralCrossAttnFlowNetwork:
+	size mismatch for pos_emb: copying a param with shape torch.Size([1, 256, 25]) from checkpoint, the shape in current model is torch.Size([1, 384, 25]).
+	size mismatch for null_spectral_tokens: copying a param with shape torch.Size([1, 256, 256]) from checkpoint, the shape in current model is torch.Size([1, 256, 384]).
+	size mismatch for mpd_layer.conv.weight: copying a param with shape torch.Size([256, 2, 3]) from checkpoint, the shape in current model is torch.Size([384, 2, 3]).
+	size mismatch for mpd_layer.conv.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for mpd_layer.norm.weight: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for mpd_layer.norm.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for time_emb.freqs: copying a param with shape torch.Size([128]) from checkpoint, the shape in current model is torch.Size([192]).
+	size mismatch for time_emb.proj.0.weight: copying a param with shape torch.Size([512, 256]) from checkpoint, the shape in current model is torch.Size([768, 384]).
+	size mismatch for time_emb.proj.0.bias: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([768]).
+	size mismatch for time_emb.proj.2.weight: copying a param with shape torch.Size([256, 512]) from checkpoint, the shape in current model is torch.Size([384, 768]).
+	size mismatch for time_emb.proj.2.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for spectral_tokenizer.freq_mlp.0.weight: copying a param with shape torch.Size([256, 2]) from checkpoint, the shape in current model is torch.Size([384, 2]).
+	size mismatch for spectral_tokenizer.freq_mlp.0.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for spectral_tokenizer.freq_mlp.2.weight: copying a param with shape torch.Size([256, 256]) from checkpoint, the shape in current model is torch.Size([384, 384]).
+	size mismatch for spectral_tokenizer.freq_mlp.2.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for spectral_tokenizer.freq_pos_enc.pe_1d: copying a param with shape torch.Size([256, 256]) from checkpoint, the shape in current model is torch.Size([256, 384]).
+	size mismatch for spectral_tokenizer.norm.weight: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for spectral_tokenizer.norm.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for backbone.enc1.conv1.weight: copying a param with shape torch.Size([256, 256, 3]) from checkpoint, the shape in current model is torch.Size([384, 384, 3]).
+	size mismatch for backbone.enc1.conv1.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for backbone.enc1.norm1.weight: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for backbone.enc1.norm1.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for backbone.enc1.film_proj.weight: copying a param with shape torch.Size([512, 256]) from checkpoint, the shape in current model is torch.Size([768, 384]).
+	size mismatch for backbone.enc1.film_proj.bias: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([768]).
+	size mismatch for backbone.enc1.conv2.weight: copying a param with shape torch.Size([256, 256, 3]) from checkpoint, the shape in current model is torch.Size([384, 384, 3]).
+	size mismatch for backbone.enc1.conv2.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for backbone.enc1.norm2.weight: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for backbone.enc1.norm2.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for backbone.enc2.conv1.weight: copying a param with shape torch.Size([512, 256, 3]) from checkpoint, the shape in current model is torch.Size([768, 384, 3]).
+	size mismatch for backbone.enc2.conv1.bias: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([768]).
+	size mismatch for backbone.enc2.norm1.weight: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([768]).
+	size mismatch for backbone.enc2.norm1.bias: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([768]).
+	size mismatch for backbone.enc2.film_proj.weight: copying a param with shape torch.Size([1024, 256]) from checkpoint, the shape in current model is torch.Size([1536, 384]).
+	size mismatch for backbone.enc2.film_proj.bias: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.enc2.conv2.weight: copying a param with shape torch.Size([512, 512, 3]) from checkpoint, the shape in current model is torch.Size([768, 768, 3]).
+	size mismatch for backbone.enc2.conv2.bias: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([768]).
+	size mismatch for backbone.enc2.norm2.weight: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([768]).
+	size mismatch for backbone.enc2.norm2.bias: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([768]).
+	size mismatch for backbone.enc2.residual.weight: copying a param with shape torch.Size([512, 256, 1]) from checkpoint, the shape in current model is torch.Size([768, 384, 1]).
+	size mismatch for backbone.enc2.residual.bias: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([768]).
+	size mismatch for backbone.enc3.conv1.weight: copying a param with shape torch.Size([1024, 512, 3]) from checkpoint, the shape in current model is torch.Size([1536, 768, 3]).
+	size mismatch for backbone.enc3.conv1.bias: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.enc3.norm1.weight: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.enc3.norm1.bias: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.enc3.film_proj.weight: copying a param with shape torch.Size([2048, 256]) from checkpoint, the shape in current model is torch.Size([3072, 384]).
+	size mismatch for backbone.enc3.film_proj.bias: copying a param with shape torch.Size([2048]) from checkpoint, the shape in current model is torch.Size([3072]).
+	size mismatch for backbone.enc3.conv2.weight: copying a param with shape torch.Size([1024, 1024, 3]) from checkpoint, the shape in current model is torch.Size([1536, 1536, 3]).
+	size mismatch for backbone.enc3.conv2.bias: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.enc3.norm2.weight: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.enc3.norm2.bias: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.enc3.residual.weight: copying a param with shape torch.Size([1024, 512, 1]) from checkpoint, the shape in current model is torch.Size([1536, 768, 1]).
+	size mismatch for backbone.enc3.residual.bias: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.bot1.conv1.weight: copying a param with shape torch.Size([1024, 1024, 3]) from checkpoint, the shape in current model is torch.Size([1536, 1536, 3]).
+	size mismatch for backbone.bot1.conv1.bias: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.bot1.norm1.weight: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.bot1.norm1.bias: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.bot1.film_proj.weight: copying a param with shape torch.Size([2048, 256]) from checkpoint, the shape in current model is torch.Size([3072, 384]).
+	size mismatch for backbone.bot1.film_proj.bias: copying a param with shape torch.Size([2048]) from checkpoint, the shape in current model is torch.Size([3072]).
+	size mismatch for backbone.bot1.conv2.weight: copying a param with shape torch.Size([1024, 1024, 3]) from checkpoint, the shape in current model is torch.Size([1536, 1536, 3]).
+	size mismatch for backbone.bot1.conv2.bias: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.bot1.norm2.weight: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.bot1.norm2.bias: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.bot2.conv1.weight: copying a param with shape torch.Size([1024, 1024, 3]) from checkpoint, the shape in current model is torch.Size([1536, 1536, 3]).
+	size mismatch for backbone.bot2.conv1.bias: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.bot2.norm1.weight: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.bot2.norm1.bias: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.bot2.film_proj.weight: copying a param with shape torch.Size([2048, 256]) from checkpoint, the shape in current model is torch.Size([3072, 384]).
+	size mismatch for backbone.bot2.film_proj.bias: copying a param with shape torch.Size([2048]) from checkpoint, the shape in current model is torch.Size([3072]).
+	size mismatch for backbone.bot2.conv2.weight: copying a param with shape torch.Size([1024, 1024, 3]) from checkpoint, the shape in current model is torch.Size([1536, 1536, 3]).
+	size mismatch for backbone.bot2.conv2.bias: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.bot2.norm2.weight: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.bot2.norm2.bias: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.self_attn.in_proj_weight: copying a param with shape torch.Size([3072, 1024]) from checkpoint, the shape in current model is torch.Size([4608, 1536]).
+	size mismatch for backbone.self_attn.in_proj_bias: copying a param with shape torch.Size([3072]) from checkpoint, the shape in current model is torch.Size([4608]).
+	size mismatch for backbone.self_attn.out_proj.weight: copying a param with shape torch.Size([1024, 1024]) from checkpoint, the shape in current model is torch.Size([1536, 1536]).
+	size mismatch for backbone.self_attn.out_proj.bias: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.self_attn_norm.weight: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.self_attn_norm.bias: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.bot_cross_attn.cross_attn.in_proj_weight: copying a param with shape torch.Size([3072, 1024]) from checkpoint, the shape in current model is torch.Size([4608, 1536]).
+	size mismatch for backbone.bot_cross_attn.cross_attn.in_proj_bias: copying a param with shape torch.Size([3072]) from checkpoint, the shape in current model is torch.Size([4608]).
+	size mismatch for backbone.bot_cross_attn.cross_attn.out_proj.weight: copying a param with shape torch.Size([1024, 1024]) from checkpoint, the shape in current model is torch.Size([1536, 1536]).
+	size mismatch for backbone.bot_cross_attn.cross_attn.out_proj.bias: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.bot_cross_attn.cross_attn_norm.weight: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.bot_cross_attn.cross_attn_norm.bias: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.bot_cross_attn.kv_proj.0.weight: copying a param with shape torch.Size([1024, 256]) from checkpoint, the shape in current model is torch.Size([1536, 384]).
+	size mismatch for backbone.bot_cross_attn.kv_proj.0.bias: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.bot_cross_attn.kv_proj.2.weight: copying a param with shape torch.Size([1024, 1024]) from checkpoint, the shape in current model is torch.Size([1536, 1536]).
+	size mismatch for backbone.bot_cross_attn.kv_proj.2.bias: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.dec1_cross_attn.cross_attn.in_proj_weight: copying a param with shape torch.Size([1536, 512]) from checkpoint, the shape in current model is torch.Size([2304, 768]).
+	size mismatch for backbone.dec1_cross_attn.cross_attn.in_proj_bias: copying a param with shape torch.Size([1536]) from checkpoint, the shape in current model is torch.Size([2304]).
+	size mismatch for backbone.dec1_cross_attn.cross_attn.out_proj.weight: copying a param with shape torch.Size([512, 512]) from checkpoint, the shape in current model is torch.Size([768, 768]).
+	size mismatch for backbone.dec1_cross_attn.cross_attn.out_proj.bias: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([768]).
+	size mismatch for backbone.dec1_cross_attn.cross_attn_norm.weight: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([768]).
+	size mismatch for backbone.dec1_cross_attn.cross_attn_norm.bias: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([768]).
+	size mismatch for backbone.dec1_cross_attn.kv_proj.0.weight: copying a param with shape torch.Size([512, 256]) from checkpoint, the shape in current model is torch.Size([768, 384]).
+	size mismatch for backbone.dec1_cross_attn.kv_proj.0.bias: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([768]).
+	size mismatch for backbone.dec1_cross_attn.kv_proj.2.weight: copying a param with shape torch.Size([512, 512]) from checkpoint, the shape in current model is torch.Size([768, 768]).
+	size mismatch for backbone.dec1_cross_attn.kv_proj.2.bias: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([768]).
+	size mismatch for backbone.dec2_cross_attn.cross_attn.in_proj_weight: copying a param with shape torch.Size([768, 256]) from checkpoint, the shape in current model is torch.Size([1152, 384]).
+	size mismatch for backbone.dec2_cross_attn.cross_attn.in_proj_bias: copying a param with shape torch.Size([768]) from checkpoint, the shape in current model is torch.Size([1152]).
+	size mismatch for backbone.dec2_cross_attn.cross_attn.out_proj.weight: copying a param with shape torch.Size([256, 256]) from checkpoint, the shape in current model is torch.Size([384, 384]).
+	size mismatch for backbone.dec2_cross_attn.cross_attn.out_proj.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for backbone.dec2_cross_attn.cross_attn_norm.weight: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for backbone.dec2_cross_attn.cross_attn_norm.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for backbone.dec2_cross_attn.kv_proj.0.weight: copying a param with shape torch.Size([256, 256]) from checkpoint, the shape in current model is torch.Size([384, 384]).
+	size mismatch for backbone.dec2_cross_attn.kv_proj.0.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for backbone.dec2_cross_attn.kv_proj.2.weight: copying a param with shape torch.Size([256, 256]) from checkpoint, the shape in current model is torch.Size([384, 384]).
+	size mismatch for backbone.dec2_cross_attn.kv_proj.2.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for backbone.dec1.conv1.weight: copying a param with shape torch.Size([512, 1536, 3]) from checkpoint, the shape in current model is torch.Size([768, 2304, 3]).
+	size mismatch for backbone.dec1.conv1.bias: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([768]).
+	size mismatch for backbone.dec1.norm1.weight: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([768]).
+	size mismatch for backbone.dec1.norm1.bias: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([768]).
+	size mismatch for backbone.dec1.film_proj.weight: copying a param with shape torch.Size([1024, 256]) from checkpoint, the shape in current model is torch.Size([1536, 384]).
+	size mismatch for backbone.dec1.film_proj.bias: copying a param with shape torch.Size([1024]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for backbone.dec1.conv2.weight: copying a param with shape torch.Size([512, 512, 3]) from checkpoint, the shape in current model is torch.Size([768, 768, 3]).
+	size mismatch for backbone.dec1.conv2.bias: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([768]).
+	size mismatch for backbone.dec1.norm2.weight: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([768]).
+	size mismatch for backbone.dec1.norm2.bias: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([768]).
+	size mismatch for backbone.dec1.residual.weight: copying a param with shape torch.Size([512, 1536, 1]) from checkpoint, the shape in current model is torch.Size([768, 2304, 1]).
+	size mismatch for backbone.dec1.residual.bias: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([768]).
+	size mismatch for backbone.dec2.conv1.weight: copying a param with shape torch.Size([256, 768, 3]) from checkpoint, the shape in current model is torch.Size([384, 1152, 3]).
+	size mismatch for backbone.dec2.conv1.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for backbone.dec2.norm1.weight: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for backbone.dec2.norm1.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for backbone.dec2.film_proj.weight: copying a param with shape torch.Size([512, 256]) from checkpoint, the shape in current model is torch.Size([768, 384]).
+	size mismatch for backbone.dec2.film_proj.bias: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([768]).
+	size mismatch for backbone.dec2.conv2.weight: copying a param with shape torch.Size([256, 256, 3]) from checkpoint, the shape in current model is torch.Size([384, 384, 3]).
+	size mismatch for backbone.dec2.conv2.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for backbone.dec2.norm2.weight: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for backbone.dec2.norm2.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for backbone.dec2.residual.weight: copying a param with shape torch.Size([256, 768, 1]) from checkpoint, the shape in current model is torch.Size([384, 1152, 1]).
+	size mismatch for backbone.dec2.residual.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for flow_head.net.0.weight: copying a param with shape torch.Size([256, 256]) from checkpoint, the shape in current model is torch.Size([384, 384]).
+	size mismatch for flow_head.net.0.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for flow_head.net.1.weight: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for flow_head.net.1.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([384]).
+	size mismatch for flow_head.net.3.weight: copying a param with shape torch.Size([2, 256]) from checkpoint, the shape in current model is torch.Size([2, 384]).

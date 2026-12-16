@@ -1,0 +1,16 @@
+Node: gn03  GPU: NVIDIA GeForce RTX 3090  lambda_erg=630 tag=ERG50  restart=0  start: Tue Oct 27 15:36:53 CET 2026
+Starting from scratch: DiT backbone, CFM+ErgLoss, start conditioning, LM teacher DB
+  Datensatz: /home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/ergodic_dataset_lm_nxi25.db
+
+======================================================================
+  Particle Cross-Attention Flow Matching
+  device=cuda  nxi=25  D=384  n_particles=256
+  epochs=180  sample_mode=uniform
+  CFG: p_drop=0.1  cfg_weight=2.0
+======================================================================
+  Precomputing 128x128 density grids for all shapes (this takes a moment)...
+  Loaded 6816 train shapes and 48 val shapes from DB
+  Training: 6816 shapes, 170400 samples
+  Model params: 39,954,818
+
+  Ergodic loss term active: metric=sinkhorn, weight=630.0, blur=0.05, scaling=0.5, t_power=2.0

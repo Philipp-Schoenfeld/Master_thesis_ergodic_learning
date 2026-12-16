@@ -1,0 +1,17 @@
+==========================================================
+Zeit-Sondierung: 10 Formen, 2 Runden, 1 Seed, --workers 7
+  Job         : 155259   Knoten: dgx-station
+==========================================================
+Tesla V100-DGXS-32GB, 32768 MiB
+Device: cuda   Kandidaten/Runde: 48 (4 Modelle x 4 Parameter x 3 SVGD-Budgets)
+Formen (10, Split 'train'): rand_gmm_31, rand_ana_poly_68, v_lc, rand_gmm_23, digit_3, greek_upper_14, rand_gmm_182, rand_gmm_76, greek_upper_16, rand_ana_poly_16
+SVGD in 7 Arbeitsprozessen
+  Seed 0: Runde 1/2  (669.6s/Runde, noch 11.2 min)
+  Seed 0: Runde 2/2  (777.7s/Runde, noch 0.0 min)
+  Seed 0: J* = 0.3246 bei n = 2  (q = 0.2717, 25.9 min)
+
+Datensatz: exploration_optimierung/results/policy_datensatz_probe.csv  (960 Zeilen, 48 Kandidaten je Entscheidung)
+Zusammenfassung: exploration_optimierung/results/policy_orakel_probe.json
+
+Orakel ueber alle Seeds: J* = 0.3246 bei n = 2  (q = 0.2717)
+Fertig.

@@ -1,0 +1,99 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+=== [A] DFL ON, mini_batch=64, default n_outer=5/inner_steps=8 ===
+
+======================================================================
+  Spectral Cross-Attention Flow Matching
+  device=cuda  nxi=25  D=384  S=256
+  epochs=3  predict_lambda=True  n_lambda=127
+  CFG: p_drop=0.1  cfg_weight=2.0
+  DFL (decision-focused lambda0): weight=0.1  n_outer=5  inner_steps=8  obstacle_radius=0.0
+======================================================================
+  Loaded 750 train shapes and 25 val shapes from DB
+  Training: 750 shapes, 56250 samples
+  Spectral dim: S=256
+  Held out: 25 shapes
+  Model params: 87,598,977
+
+WARNING:2026-10-12 12:10:26,777:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+Training:   0%|          | 0/3 [00:00<?, ?ep/s]Training:   0%|          | 0/3 [03:59<?, ?ep/s, loss=nan, lr=1.52e-04]Training:  33%|███▎      | 1/3 [03:59<07:58, 239.38s/ep, loss=nan, lr=1.52e-04]Training:  67%|██████▋   | 2/3 [07:54<03:56, 236.93s/ep, loss=nan, lr=1.52e-04]Training:  67%|██████▋   | 2/3 [11:50<03:56, 236.93s/ep, loss=nan, lr=1.00e-05]  [ep 3] checkpoint saved (loss=nan)
+Training: 100%|██████████| 3/3 [12:00<00:00, 241.08s/ep, loss=nan, lr=1.00e-05]Training: 100%|██████████| 3/3 [12:00<00:00, 240.20s/ep, loss=nan, lr=1.00e-05]
+  Training complete!
+  Checkpoint saved -> checkpoints/dfl_test_c_mb64_flow_matching_ergodic_date_10_12_12h10min_S256_nxi25_D384_C75_flip0.0_final.pt
+  alter Stand entfernt: dfl_test_c_mb64_flow_matching_ergodic_date_10_12_12h10min_S256_nxi25_D384_C75_flip0.0_ep0003.pt
+/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_ergodic.py:526: UserWarning: Tight layout not applied. tight_layout cannot make Axes width small enough to accommodate all Axes decorations
+  plt.tight_layout()
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_ergodic_date_10_12_12h10min_S256_nxi25_D384_C75_flip0.0_train.png
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_ergodic_date_10_12_12h10min_S256_nxi25_D384_C75_flip0.0_holdout.png
+=== [A] exit=0 wall time: 1656s for 3 epochs, 552s/epoch ===
+=== [B] DFL ON, mini_batch=512 (production), n_outer=2/inner_steps=4 ===
+
+======================================================================
+  Spectral Cross-Attention Flow Matching
+  device=cuda  nxi=25  D=384  S=256
+  epochs=3  predict_lambda=True  n_lambda=127
+  CFG: p_drop=0.1  cfg_weight=2.0
+  DFL (decision-focused lambda0): weight=0.1  n_outer=2  inner_steps=4  obstacle_radius=0.0
+======================================================================
+  Loaded 750 train shapes and 25 val shapes from DB
+  Training: 750 shapes, 56250 samples
+  Spectral dim: S=256
+  Held out: 25 shapes
+  Model params: 87,598,977
+
+WARNING:2026-10-12 12:38:05,852:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+Training:   0%|          | 0/3 [00:00<?, ?ep/s]Training:   0%|          | 0/3 [00:06<?, ?ep/s]
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_ergodic.py", line 789, in <module>
+    run(args)
+    ~~~^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_ergodic.py", line 628, in run
+    train(model, x1, loss_fn, args,
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+          holdout_shapes=holdout_shapes, holdout_spec=holdout_spec, holdout_densities=holdout_densities)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_ergodic.py", line 372, in train
+    loss = loss_fn(
+        model, batch_aug, spec_cond,
+        k_idx_cond_batch[:actual_bs], p_drop=args.p_drop,
+    )
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_cond_spectral_crossattn.py", line 564, in compute_spectral_cfm_loss_dfl
+    dfl_loss, dfl_info = _alm.decision_focused_loss(
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        lambda0_f32, xi0, start, phi_k_target, k_idx_f32, basis_f32, dfl_nxi,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        rho0=dfl_rho0, rho_growth=dfl_rho_growth, w_objective=dfl_w_objective,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/alm_solver_torch.py", line 237, in decision_focused_loss
+    xi, lam, mu, rho = _outer_step(
+                       ~~~~~~~~~~~^
+        xi, lam, mu, rho, basis, phi_k_target, k_idx, start, center,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        obstacle_radius, inner_lr, inner_steps, rho_growth, rho_max,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/alm_solver_torch.py", line 170, in _outer_step
+    xi = _inner_minimise(xi, lam, mu, rho, basis, phi_k_target, k_idx, start, center,
+                         radius, inner_lr, inner_steps)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/alm_solver_torch.py", line 159, in _inner_minimise
+    g, = torch.autograd.grad(L, x, create_graph=True)
+         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/autograd/__init__.py", line 502, in grad
+    result = _engine_run_backward(
+        outputs,
+    ...<5 lines>...
+        accumulate_grad=False,
+    )
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/autograd/graph.py", line 824, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_outputs, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 64.00 MiB. GPU 0 has a total capacity of 11.63 GiB of which 47.50 MiB is free. Including non-PyTorch memory, this process has 11.58 GiB memory in use. Of the allocated memory 10.92 GiB is allocated by PyTorch, and 346.80 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+srun: error: cn14: task 0: Exited with exit code 1
+=== [B] exit=1 wall time: 37s for 3 epochs, 12s/epoch ===

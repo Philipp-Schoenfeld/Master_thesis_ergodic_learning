@@ -1,0 +1,56 @@
+Node: gn06  GPU: NVIDIA RTX A5000  start: Tue Oct 27 13:20:37 CET 2026
+=== 0: s/step U-Net vs DiT ===
+unet   87.5M  ergloss=off  0.505 s/step  -> 336 s/epoch (666 steps)  peak 4.9 GiB
+unet   87.5M  ergloss=on   0.534 s/step  -> 356 s/epoch (666 steps)  peak 4.9 GiB
+dit    40.0M  ergloss=off  0.110 s/step  -> 73 s/epoch (666 steps)  peak 4.6 GiB
+dit    40.0M  ergloss=on   0.140 s/step  -> 93 s/epoch (666 steps)  peak 4.4 GiB
+=== 1: train, SIGTERM to the step 2 min after training started ===
+  Datensatz: /home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/ergodic_dataset_lm_nxi25.db
+
+======================================================================
+  Particle Cross-Attention Flow Matching
+  device=cuda  nxi=25  D=384  n_particles=256
+  epochs=2  sample_mode=uniform
+  CFG: p_drop=0.1  cfg_weight=2.0
+======================================================================
+  Precomputing 128x128 density grids for all shapes (this takes a moment)...
+  Loaded 6816 train shapes and 48 val shapes from DB
+  Training: 6816 shapes, 170400 samples
+  Model params: 39,954,818
+
+  Ergodic loss term active: metric=sinkhorn, weight=630.0, blur=0.05, scaling=0.5, t_power=2.0
+training started: Tue Oct 27 13:31:13 CET 2026
+sending SIGTERM to step 183560.0: Tue Oct 27 13:33:13 CET 2026
+
+  [!] Training interrupted at epoch 1. Saving emergency state...
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_27_13h22min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_DIT-d12-h6_DITTEST_ERGLOSS-SINKHORN-w630-blur0.05-tp2_emergency_ep0001.png
+exit code 0  Tue Oct 27 13:35:45 CET 2026
+-rw-rw-r-- 1 stud_schonfeld stud_schonfeld 480063072 Oct 27 13:33 checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_10_27_13h22min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_DIT-d12-h6_DITTEST_ERGLOSS-SINKHORN-w630-blur0.05-tp2_ep0001.pt
+=== 2: resume from checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_10_27_13h22min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_DIT-d12-h6_DITTEST_ERGLOSS-SINKHORN-w630-blur0.05-tp2_ep0001.pt ===
+  Datensatz: /home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/ergodic_dataset_lm_nxi25.db
+
+======================================================================
+  Particle Cross-Attention Flow Matching
+  device=cuda  nxi=25  D=384  n_particles=256
+  epochs=2  sample_mode=uniform
+  CFG: p_drop=0.1  cfg_weight=2.0
+======================================================================
+  Precomputing 128x128 density grids for all shapes (this takes a moment)...
+  Loaded 6816 train shapes and 48 val shapes from DB
+  Training: 6816 shapes, 170400 samples
+  Model params: 39,954,818
+
+  Ergodic loss term active: metric=sinkhorn, weight=630.0, blur=0.05, scaling=0.5, t_power=2.0
+  Resumed from epoch 1 (loss=2.16427)
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_27_13h22min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_DIT-d12-h6_DITTEST_ERGLOSS-SINKHORN-w630-blur0.05-tp2_ep0001.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_27_13h22min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_DIT-d12-h6_DITTEST_ERGLOSS-SINKHORN-w630-blur0.05-tp2_ep0002.png
+  Training complete!
+  Checkpoint saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_10_27_13h22min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_DIT-d12-h6_DITTEST_ERGLOSS-SINKHORN-w630-blur0.05-tp2_final.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_27_13h22min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_DIT-d12-h6_DITTEST_ERGLOSS-SINKHORN-w630-blur0.05-tp2_ep0002.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_27_13h22min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_DIT-d12-h6_DITTEST_ERGLOSS-SINKHORN-w630-blur0.05-tp2_train.png
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_27_13h22min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_DIT-d12-h6_DITTEST_ERGLOSS-SINKHORN-w630-blur0.05-tp2_holdout.png
+exit code 0  Tue Oct 27 13:51:41 CET 2026
+-rw-rw-r-- 1 stud_schonfeld stud_schonfeld 159984987 Oct 27 13:48 checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_10_27_13h22min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_DIT-d12-h6_DITTEST_ERGLOSS-SINKHORN-w630-blur0.05-tp2_final.pt
+{'backbone': 'dit', 'dit_depth': 12, 'dit_heads': 6, 'start_cond': True, 'start_inpaint': True, 'epoch': 1}
+params: 40.0M
+PASS  end: Tue Oct 27 13:51:52 CET 2026

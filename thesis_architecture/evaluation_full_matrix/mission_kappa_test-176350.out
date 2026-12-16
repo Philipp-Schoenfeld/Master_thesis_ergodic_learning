@@ -1,0 +1,101 @@
+NVIDIA GeForce RTX 2080 Ti, 11264 MiB
+[test] Wed Oct 21 15:59:10 CEST 2026 2 shapes, 3 conditions, ucb only, 6 methods, tsvec_svgd, max_rounds=5, kappa 2->0.05
+[mission] 2 shapes: ['A', 'greek_upper_0']
+[mission] 18 mission sets x 2 shapes; 30 candidates x 1500 refinement iterations per round; refiner=tsvec_svgd, svgd=mixed, workers=6
+[mission] cfm/ucb/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 12 s, 0.5 min
+[mission] selfsup/ucb/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 23 s, 0.7 min
+[mission] ebm/ucb/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 20 s, 0.7 min
+[mission] linear/ucb/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 18 s, 0.8 min
+[mission] ebm/ucb/none_known round 2: 2 shapes planned, 0/2 at >= 99%, SVGD batch 11 s, 1.1 min
+[mission] cfm/ucb/none_known round 2: 2 shapes planned, 0/2 at >= 99%, SVGD batch 21 s, 1.1 min
+[mission] selfsup/ucb/none_known round 2: 2 shapes planned, 0/2 at >= 99%, SVGD batch 30 s, 1.3 min
+[mission] linear/ucb/none_known round 2: 2 shapes planned, 0/2 at >= 99%, SVGD batch 35 s, 1.6 min
+[mission] cfm/ucb/none_known round 3: 2 shapes planned, 2/2 at >= 99%, SVGD batch 15 s, 1.7 min
+[mission] cfm/ucb/none_known FINISHED: 2/2 shapes reached 99%, 1.7 min (planning 0.7 min, SVGD 0.2 min)
+[mission] selfsup/ucb/none_known round 3: 2 shapes planned, 1/2 at >= 99%, SVGD batch 10 s, 1.7 min
+[mission] ebm/ucb/none_known round 3: 2 shapes planned, 1/2 at >= 99%, SVGD batch 21 s, 1.7 min
+[mission] linear/ucb/none_known round 3: 2 shapes planned, 0/2 at >= 99%, SVGD batch 11 s, 1.8 min
+[mission] selfsup/ucb/none_known round 4: 1 shapes planned, 2/2 at >= 99%, SVGD batch 13 s, 1.9 min
+[mission] selfsup/ucb/none_known FINISHED: 2/2 shapes reached 99%, 1.9 min (planning 0.0 min, SVGD 0.3 min)
+[mission] ebm/ucb/none_known round 4: 1 shapes planned, 1/2 at >= 99%, SVGD batch 11 s, 1.9 min
+[mission] random_walk/ucb/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 6 s, 1.9 min
+[mission] linear/ucb/none_known round 4: 2 shapes planned, 2/2 at >= 99%, SVGD batch 11 s, 2.0 min
+[mission] linear/ucb/none_known FINISHED: 2/2 shapes reached 99%, 2.0 min (planning 0.0 min, SVGD 0.3 min)
+[mission] ebm/ucb/none_known round 5: 1 shapes planned, 2/2 at >= 99%, SVGD batch 28 s, 2.4 min
+[mission] ebm/ucb/none_known FINISHED: 2/2 shapes reached 99%, 2.4 min (planning 0.0 min, SVGD 0.3 min)
+[mission] random_walk/ucb/none_known round 2: 2 shapes planned, 0/2 at >= 99%, SVGD batch 14 s, 2.4 min
+[mission] heuristic/ucb/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 9 s, 2.4 min
+[mission] cfm/ucb/half_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 6 s, 2.4 min
+[mission] selfsup/ucb/half_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 32 s, 2.9 min
+[mission] random_walk/ucb/none_known round 3: 2 shapes planned, 2/2 at >= 99%, SVGD batch 21 s, 3.0 min
+[mission] random_walk/ucb/none_known FINISHED: 2/2 shapes reached 99%, 3.0 min (planning 0.0 min, SVGD 0.2 min)
+[mission] heuristic/ucb/none_known round 2: 2 shapes planned, 0/2 at >= 99%, SVGD batch 16 s, 3.0 min
+[mission] cfm/ucb/half_known round 2: 2 shapes planned, 0/2 at >= 99%, SVGD batch 11 s, 3.0 min
+[mission] selfsup/ucb/half_known round 2: 2 shapes planned, 0/2 at >= 99%, SVGD batch 30 s, 3.4 min
+[mission] heuristic/ucb/none_known round 3: 2 shapes planned, 1/2 at >= 99%, SVGD batch 19 s, 3.6 min
+[mission] cfm/ucb/half_known round 3: 2 shapes planned, 1/2 at >= 99%, SVGD batch 14 s, 3.6 min
+[mission] selfsup/ucb/half_known round 3: 2 shapes planned, 0/2 at >= 99%, SVGD batch 21 s, 3.8 min
+[mission] ebm/ucb/half_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 21 s, 3.8 min
+[mission] heuristic/ucb/none_known round 4: 1 shapes planned, 1/2 at >= 99%, SVGD batch 16 s, 3.9 min
+[mission] cfm/ucb/half_known round 4: 1 shapes planned, 1/2 at >= 99%, SVGD batch 13 s, 3.9 min
+[mission] selfsup/ucb/half_known round 4: 2 shapes planned, 1/2 at >= 99%, SVGD batch 23 s, 4.2 min
+[mission] ebm/ucb/half_known round 2: 2 shapes planned, 0/2 at >= 99%, SVGD batch 21 s, 4.2 min
+[mission] heuristic/ucb/none_known round 5: 1 shapes planned, 2/2 at >= 99%, SVGD batch 13 s, 4.3 min
+[mission] heuristic/ucb/none_known FINISHED: 2/2 shapes reached 99%, 4.3 min (planning 0.0 min, SVGD 0.3 min)
+[mission] cfm/ucb/half_known round 5: 1 shapes planned, 2/2 at >= 99%, SVGD batch 11 s, 4.3 min
+[mission] cfm/ucb/half_known FINISHED: 2/2 shapes reached 99%, 4.3 min (planning 1.0 min, SVGD 0.3 min)
+[mission] selfsup/ucb/half_known round 5: 1 shapes planned, 1/2 at >= 99%, SVGD batch 8 s, 4.3 min
+[mission] selfsup/ucb/half_known FINISHED: 1/2 shapes reached 99%, 4.3 min (planning 0.0 min, SVGD 0.3 min)
+[mission] ebm/ucb/half_known round 3: 2 shapes planned, 0/2 at >= 99%, SVGD batch 14 s, 4.4 min
+[mission] linear/ucb/half_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 15 s, 4.5 min
+[mission] random_walk/ucb/half_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 12 s, 4.5 min
+[mission] heuristic/ucb/half_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 9 s, 4.5 min
+[mission] ebm/ucb/half_known round 4: 2 shapes planned, 2/2 at >= 99%, SVGD batch 20 s, 4.8 min
+[mission] ebm/ucb/half_known FINISHED: 2/2 shapes reached 99%, 4.8 min (planning 0.0 min, SVGD 0.3 min)
+[mission] linear/ucb/half_known round 2: 2 shapes planned, 0/2 at >= 99%, SVGD batch 35 s, 5.1 min
+[mission] random_walk/ucb/half_known round 2: 2 shapes planned, 0/2 at >= 99%, SVGD batch 30 s, 5.1 min
+[mission] heuristic/ucb/half_known round 2: 2 shapes planned, 0/2 at >= 99%, SVGD batch 25 s, 5.1 min
+[mission] cfm/ucb/ten_samples round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 20 s, 5.4 min
+[mission] linear/ucb/half_known round 3: 2 shapes planned, 1/2 at >= 99%, SVGD batch 35 s, 5.7 min
+[mission] random_walk/ucb/half_known round 3: 2 shapes planned, 0/2 at >= 99%, SVGD batch 30 s, 5.7 min
+[mission] heuristic/ucb/half_known round 3: 2 shapes planned, 1/2 at >= 99%, SVGD batch 25 s, 5.7 min
+[mission] cfm/ucb/ten_samples round 2: 2 shapes planned, 0/2 at >= 99%, SVGD batch 15 s, 5.9 min
+[mission] linear/ucb/half_known round 4: 1 shapes planned, 2/2 at >= 99%, SVGD batch 30 s, 6.2 min
+[mission] linear/ucb/half_known FINISHED: 2/2 shapes reached 99%, 6.2 min (planning 0.0 min, SVGD 0.3 min)
+[mission] heuristic/ucb/half_known round 4: 1 shapes planned, 2/2 at >= 99%, SVGD batch 22 s, 6.2 min
+[mission] heuristic/ucb/half_known FINISHED: 2/2 shapes reached 99%, 6.2 min (planning 0.0 min, SVGD 0.3 min)
+[mission] random_walk/ucb/half_known round 4: 2 shapes planned, 0/2 at >= 99%, SVGD batch 27 s, 6.2 min
+[mission] cfm/ucb/ten_samples round 3: 2 shapes planned, 1/2 at >= 99%, SVGD batch 21 s, 6.5 min
+[mission] selfsup/ucb/ten_samples round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 21 s, 6.6 min
+[mission] ebm/ucb/ten_samples round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 16 s, 6.6 min
+[mission] random_walk/ucb/half_known round 5: 2 shapes planned, 1/2 at >= 99%, SVGD batch 26 s, 6.6 min
+[mission] random_walk/ucb/half_known FINISHED: 1/2 shapes reached 99%, 6.6 min (planning 0.0 min, SVGD 0.4 min)
+[mission] cfm/ucb/ten_samples round 4: 1 shapes planned, 2/2 at >= 99%, SVGD batch 13 s, 6.8 min
+[mission] cfm/ucb/ten_samples FINISHED: 2/2 shapes reached 99%, 6.8 min (planning 0.9 min, SVGD 0.3 min)
+[mission] selfsup/ucb/ten_samples round 2: 2 shapes planned, 0/2 at >= 99%, SVGD batch 20 s, 7.0 min
+[mission] ebm/ucb/ten_samples round 2: 2 shapes planned, 0/2 at >= 99%, SVGD batch 15 s, 7.0 min
+[mission] linear/ucb/ten_samples round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 21 s, 7.2 min
+[mission] random_walk/ucb/ten_samples round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 16 s, 7.2 min
+[mission] selfsup/ucb/ten_samples round 3: 2 shapes planned, 1/2 at >= 99%, SVGD batch 20 s, 7.3 min
+[mission] ebm/ucb/ten_samples round 3: 2 shapes planned, 2/2 at >= 99%, SVGD batch 15 s, 7.3 min
+[mission] ebm/ucb/ten_samples FINISHED: 2/2 shapes reached 99%, 7.3 min (planning 0.0 min, SVGD 0.3 min)
+[mission] linear/ucb/ten_samples round 2: 2 shapes planned, 1/2 at >= 99%, SVGD batch 13 s, 7.4 min
+[mission] random_walk/ucb/ten_samples round 2: 2 shapes planned, 0/2 at >= 99%, SVGD batch 8 s, 7.4 min
+[mission] selfsup/ucb/ten_samples round 4: 1 shapes planned, 2/2 at >= 99%, SVGD batch 15 s, 7.6 min
+[mission] selfsup/ucb/ten_samples FINISHED: 2/2 shapes reached 99%, 7.6 min (planning 0.0 min, SVGD 0.3 min)
+[mission] linear/ucb/ten_samples round 3: 1 shapes planned, 1/2 at >= 99%, SVGD batch 8 s, 7.6 min
+[mission] random_walk/ucb/ten_samples round 3: 2 shapes planned, 1/2 at >= 99%, SVGD batch 5 s, 7.6 min
+[mission] heuristic/ucb/ten_samples round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 13 s, 7.6 min
+[mission] random_walk/ucb/ten_samples round 4: 1 shapes planned, 2/2 at >= 99%, SVGD batch 8 s, 7.8 min
+[mission] random_walk/ucb/ten_samples FINISHED: 2/2 shapes reached 99%, 7.8 min (planning 0.0 min, SVGD 0.3 min)
+[mission] linear/ucb/ten_samples round 4: 1 shapes planned, 2/2 at >= 99%, SVGD batch 10 s, 7.8 min
+[mission] linear/ucb/ten_samples FINISHED: 2/2 shapes reached 99%, 7.8 min (planning 0.0 min, SVGD 0.2 min)
+[mission] heuristic/ucb/ten_samples round 2: 2 shapes planned, 0/2 at >= 99%, SVGD batch 5 s, 7.8 min
+[mission] heuristic/ucb/ten_samples round 3: 2 shapes planned, 1/2 at >= 99%, SVGD batch 5 s, 7.8 min
+[mission] heuristic/ucb/ten_samples round 4: 1 shapes planned, 2/2 at >= 99%, SVGD batch 3 s, 7.9 min
+[mission] heuristic/ucb/ten_samples FINISHED: 2/2 shapes reached 99%, 7.9 min (planning 0.0 min, SVGD 0.3 min)
+[mission] done in 0.13 h -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_kappa_test_20261021_tsvec_svgd (uniform-target fallbacks: 0, rounds without a full-unit plan: 0)
+[test] Wed Oct 21 16:07:35 CEST 2026 exit code 0 after 505 s
+98M	results/mission_kappa_test_20261021_tsvec_svgd
+[test] Wed Oct 21 16:07:35 CEST 2026 done -- read the per-round 'SVGD batch Xs' lines above to
+  extrapolate the full 25-shape run's time budget.

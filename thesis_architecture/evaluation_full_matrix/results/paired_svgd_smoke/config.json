@@ -1,0 +1,38 @@
+{
+  "n_candidates": 3,
+  "selection": "pre_svgd",
+  "representations": [
+    "particles",
+    "spectral"
+  ],
+  "strategies": [
+    "niveau_svgd0",
+    "niveau_svgd25",
+    "ucb_tuned_svgd0",
+    "ucb_tuned_svgd25",
+    "eid_optuna_ideal_v2"
+  ],
+  "replan_schemes": [
+    "no_replan",
+    "replan_1_6"
+  ],
+  "heuristic_families": [],
+  "heuristic_svgd_iters": [
+    0,
+    500,
+    1000
+  ],
+  "linear_svgd_iters": [
+    500,
+    1000
+  ],
+  "shapes_resolved": [
+    "A"
+  ],
+  "knowledge_conditions": [
+    "ground_truth",
+    "none_known",
+    "half_known",
+    "ten_samples"
+  ]
+}

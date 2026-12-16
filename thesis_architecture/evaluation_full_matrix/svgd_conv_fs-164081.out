@@ -1,0 +1,20 @@
+[job] Thu Oct  8 10:07:35 CEST 2026 full run -> results/svgd_convergence_fixedstart_ucb_20261008
+[svgd_conv] 12 shapes: ['A', 'greek_upper_0', 'korean_5', 'digit_5', 'a_lc', 'rand_gmm_10', 'rand_gmm_20', 'rand_ana_poly_10', 'rand_ana_poly_20', 'rand_ana_poly_30', 'rand_gmm_complex_0', 'rand_gmm_complex_10']
+[svgd_conv] block 1/36 (A/ground_truth/ucb) submitted; 66 runs stored, 24 pending, 0 failed, 7.2 min
+[svgd_conv] block 2/36 (A/half_known/ucb) submitted; 96 runs stored, 24 pending, 0 failed, 10.4 min
+[svgd_conv] block 3/36 (A/ten_samples/ucb) submitted; 126 runs stored, 24 pending, 0 failed, 13.7 min
+[svgd_conv] block 4/36 (greek_upper_0/ground_truth/ucb) submitted; 218 runs stored, 22 pending, 0 failed, 23.4 min
+[svgd_conv] block 5/36 (greek_upper_0/half_known/ucb) submitted; 246 runs stored, 24 pending, 0 failed, 26.5 min
+[svgd_conv] block 6/36 (greek_upper_0/ten_samples/ucb) submitted; 276 runs stored, 24 pending, 0 failed, 29.7 min
+[svgd_conv] block 7/36 (korean_5/ground_truth/ucb) submitted; 366 runs stored, 24 pending, 0 failed, 39.1 min
+[svgd_conv] block 8/36 (korean_5/half_known/ucb) submitted; 396 runs stored, 24 pending, 0 failed, 42.3 min
+[svgd_conv] block 9/36 (korean_5/ten_samples/ucb) submitted; 426 runs stored, 24 pending, 0 failed, 45.5 min
+[svgd_conv] block 10/36 (digit_5/ground_truth/ucb) submitted; 516 runs stored, 24 pending, 0 failed, 54.9 min
+[svgd_conv] block 11/36 (digit_5/half_known/ucb) submitted; 546 runs stored, 24 pending, 0 failed, 58.1 min
+[svgd_conv] block 12/36 (digit_5/ten_samples/ucb) submitted; 576 runs stored, 24 pending, 0 failed, 61.3 min
+[svgd_conv] time budget reached, stopping submission.
+[svgd_conv] done: 660 runs stored, 0 failed, 0 blocks already complete, 70.1 min -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/svgd_convergence_fixedstart_ucb_20261008/svgd_convergence.db
+[job] Thu Oct  8 11:18:11 CEST 2026 run finished with exit code 0
+[job] Thu Oct  8 11:18:11 CEST 2026 plots/tables
+[plot_svgd_convergence] wrote figures to /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/svgd_convergence_fixedstart_ucb_20261008/plots and convergence_summary.csv (1000 iterations)
+[plot_svgd_convergence] wrote figures to /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/svgd_convergence_fixedstart_ucb_20261008/plots and convergence_summary_J.csv (1000 iterations)

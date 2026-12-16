@@ -1,0 +1,43 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+WARNING:2026-12-08 18:33:54,847:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /home/stud_schonfeld/.netrc.
+wandb: Currently logged in as: philipp-k-schoenfeld (philipp-k-schoenfeld-tu-darmstadt) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.28.1
+wandb: Run data is saved locally in /home/stud_schonfeld/Master_thesis/thesis_architecture/wandb/run-20261208_183427-e3pl25kq
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05
+wandb: ⭐️ View project at https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching
+wandb: 🚀 View run at https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching/runs/e3pl25kq
+wandb: updating run metadata
+wandb: uploading summary, console lines 128-128
+wandb: 
+wandb: Run history:
+wandb:               epoch ▁▁▁▂▂▂▂▂▂▃▃▃▃▃▄▄▄▄▄▄▅▅▅▅▅▅▆▆▆▆▆▇▇▇▇▇▇███
+wandb:             loss/pg ▄▄▄▃▃▃▃▄▃▄▃▂▄▃▃▂▃▃▁▂█▄▄▂▃▄█▄▁▂▇▄▃▃▂▄▅▄▂▂
+wandb:        time/epoch_s █▆█▄▆▃▆▇█▄▂▇▇▇█▅▇▅▅▇▅▇▇██▁▇▄█▄▃▇▇▇▄▄▇▇█▇
+wandb:       time/solver_s ▄▆█▃▇▄▆▇█▃▂▇▇▇▇▅▆▅▅▆▆▇▇▇▇▁▆▃█▃▄▇▆▇▃▅▆▇█▆
+wandb:       train/adv_abs ▂▁▁▁▁▂▂▁▁▂▁▂▃▂▄▄▅▄▄█▇█▇▅▅▅▄▅▆▅▅▅▅▅▄▆▆▄▅▅
+wandb:      train/censored ▂▂▂▂▁▄▃▄▄▄▄▃▃▄▅▅▆█▇▆▇▇▇██▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+wandb:          train/cost ▂▂▂▁▁▃▂▃▃▃▃▃▃▃▅▅▆█▇▄▆▇▇█▇█▇▇▇▇▇▆▆▆▆▇▆▆▆▆
+wandb: train/e0_over_level ▁▁▂▂▁▁▁▂▂▂▂▂▃▃▄▃▄▅▆▇▆▆▄▄▆▆▅▆▇▆▆▇▇███████
+wandb:           train/gap ▁▁▁▁▁▃▂▄▄▃▄▃▃▄▆▅▆▇▇▆▇█████▇▇▇▇▇▇▇▇▇▇▇▆▆▇
+wandb:     train/grad_norm ▁▁▁▁▁▁▁▁▁▂▂▂▂▂▃▃▆▅▅▇▇██▅▆▆▆▇▆▆▆▆▆▆▅▆▆▅▅▅
+wandb:                 +11 ...
+wandb: 
+wandb: Run summary:
+wandb:               epoch 40
+wandb:             loss/pg -0.00256
+wandb:        time/epoch_s 175.61171
+wandb:       time/solver_s 1.31048
+wandb:       train/adv_abs 0.19835
+wandb:      train/censored 0.43983
+wandb:          train/cost 0.94809
+wandb: train/e0_over_level 1209.6304
+wandb:           train/gap 0.14658
+wandb:     train/grad_norm 0.41978
+wandb:                 +11 ...
+wandb: 
+wandb: 🚀 View run svgditers_v1_D384_N8x4_T500_sig0.02_d0.1_k0.05 at: https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching/runs/e3pl25kq
+wandb: ⭐️ View project at: https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261208_183427-e3pl25kq/logs

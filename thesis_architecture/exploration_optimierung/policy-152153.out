@@ -1,0 +1,185 @@
+==========================================================
+Gelernte Regler — ganze Kette
+  Budget      : 270 min (Ende 15:24)
+  Formen      : 25 (Split 'val'), n_max 10, Seeds 1
+  Kandidaten  : 4 Modelle x 3 Parameter x [0 25 100]
+  Job         : 152153   Knoten: dgx-station
+==========================================================
+Tesla V100-DGXS-32GB, 32768 MiB
+torch 2.7.1+cu118 cuda True
+  Kandidaten je Entscheidung: 36
+  Erwartung (Massstab RTX 2070 SUPER, schnellere Karte entsprechend weniger):
+    Stufe 1 Orakel        ~57 min  (9000 geplante Wolken)
+    Stufe 2 Option A      ~10 min
+    Stufe 3 PPO           bis 216 min (200 Iterationen; Budget bremst frueher)
+    Stufe 4 Auswertung    ~10 min + ~45 min fuer die Orakelspalte
+    Summe                 ~338 min von 270 min
+
+[1/4] Orakel — Budget 149 min  (10:55)
+Device: cuda   Kandidaten/Runde: 36 (4 Modelle x 3 Parameter x 3 SVGD-Budgets)
+Formen (25, Split 'val'): A, greek_upper_0, korean_5, digit_5, a_lc, rand_gmm_10, rand_gmm_20, rand_ana_poly_10, rand_ana_poly_20, rand_ana_poly_30, rand_gmm_complex_0, rand_gmm_complex_10, rand_gmm_complex_20, rand_gmm_complex_30, rand_ana_poly_complex_0, rand_ana_poly_complex_10, rand_ana_poly_complex_20, rand_ana_poly_complex_30, organic_0, organic_10, organic_20, organic_30, cjk_0, cjk_10, cjk_20
+  Seed 0: Runde 1/10  (1267.6s/Runde, noch 190.1 min)
+  Seed 0: Runde 2/10  (1260.3s/Runde, noch 168.0 min)
+  Seed 0: Runde 3/10  (1260.0s/Runde, noch 147.0 min)
+  Seed 0: Runde 4/10  (1259.4s/Runde, noch 125.9 min)
+  Seed 0: Runde 5/10  (1258.3s/Runde, noch 104.9 min)
+  Seed 0: Runde 6/10  (1257.2s/Runde, noch 83.8 min)
+    Abbruch nach 6 von 10 Runden (Zeitbudget erschoepft (125.7 min)) — geschrieben wird, was vorliegt.
+  Seed 0: J* = 0.2692 bei n = 6  (q = 0.1157, 125.7 min)
+
+Datensatz: /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_datensatz.csv  (5400 Zeilen, 36 Kandidaten je Entscheidung)
+Zusammenfassung: /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_orakel.json
+
+Orakel ueber alle Seeds: J* = 0.2692 bei n = 6  (q = 0.1157)
+
+[2/4] Option A — Wertmodell, 5 Falten  (13:01)
+Datensatz: 5400 Zeilen, 150 Entscheidungen, 25 Formen, 23 Merkmale  [cuda]
+
+Falte 1/5 — zurueckgehalten: A, digit_5, organic_20, rand_ana_poly_complex_0, rand_gmm_20
+    Epoche   0  Training 0.2066  Validierung 0.1348
+    Epoche  25  Training 0.0612  Validierung 0.0616
+    Epoche  50  Training 0.0597  Validierung 0.0630
+    Epoche  75  Training 0.0586  Validierung 0.0649
+    Epoche 100  Training 0.0576  Validierung 0.0658
+    Epoche 125  Training 0.0568  Validierung 0.0666
+    Epoche 150  Training 0.0563  Validierung 0.0665
+    Epoche 175  Training 0.0560  Validierung 0.0672
+    Epoche 199  Training 0.0560  Validierung 0.0673
+  Bedauern  Modell 0.3224   Fest 0.4351   Zufall 0.4371   (Orakel 0,0)   Treffer 23.3%
+
+Falte 2/5 — zurueckgehalten: a_lc, greek_upper_0, organic_30, rand_ana_poly_complex_10, rand_gmm_complex_0
+    Epoche   0  Training 0.2298  Validierung 0.1749
+    Epoche  25  Training 0.0603  Validierung 0.0678
+    Epoche  50  Training 0.0586  Validierung 0.0675
+    Epoche  75  Training 0.0579  Validierung 0.0672
+    Epoche 100  Training 0.0571  Validierung 0.0702
+    Epoche 125  Training 0.0565  Validierung 0.0711
+    Epoche 150  Training 0.0561  Validierung 0.0708
+    Epoche 175  Training 0.0559  Validierung 0.0716
+    Epoche 199  Training 0.0559  Validierung 0.0715
+  Bedauern  Modell 0.3716   Fest 0.4459   Zufall 0.4799   (Orakel 0,0)   Treffer 23.3%
+
+Falte 3/5 — zurueckgehalten: cjk_0, korean_5, rand_ana_poly_10, rand_ana_poly_complex_20, rand_gmm_complex_10
+    Epoche   0  Training 0.2940  Validierung 0.1994
+    Epoche  25  Training 0.0621  Validierung 0.0633
+    Epoche  50  Training 0.0606  Validierung 0.0641
+    Epoche  75  Training 0.0598  Validierung 0.0657
+    Epoche 100  Training 0.0592  Validierung 0.0652
+    Epoche 125  Training 0.0584  Validierung 0.0665
+    Epoche 150  Training 0.0580  Validierung 0.0658
+    Epoche 175  Training 0.0577  Validierung 0.0660
+    Epoche 199  Training 0.0577  Validierung 0.0661
+  Bedauern  Modell 0.3562   Fest 0.4185   Zufall 0.4381   (Orakel 0,0)   Treffer 23.3%
+
+Falte 4/5 — zurueckgehalten: cjk_10, organic_0, rand_ana_poly_20, rand_ana_poly_complex_30, rand_gmm_complex_20
+    Epoche   0  Training 0.2322  Validierung 0.1365
+    Epoche  25  Training 0.0604  Validierung 0.0686
+    Epoche  50  Training 0.0584  Validierung 0.0700
+    Epoche  75  Training 0.0574  Validierung 0.0709
+    Epoche 100  Training 0.0565  Validierung 0.0722
+    Epoche 125  Training 0.0557  Validierung 0.0720
+    Epoche 150  Training 0.0552  Validierung 0.0726
+    Epoche 175  Training 0.0550  Validierung 0.0722
+    Epoche 199  Training 0.0550  Validierung 0.0724
+  Bedauern  Modell 0.4036   Fest 0.4988   Zufall 0.4459   (Orakel 0,0)   Treffer 16.7%
+
+Falte 5/5 — zurueckgehalten: cjk_20, organic_10, rand_ana_poly_30, rand_gmm_10, rand_gmm_complex_30
+    Epoche   0  Training 0.2556  Validierung 0.1536
+    Epoche  25  Training 0.0590  Validierung 0.0722
+    Epoche  50  Training 0.0574  Validierung 0.0747
+    Epoche  75  Training 0.0563  Validierung 0.0748
+    Epoche 100  Training 0.0555  Validierung 0.0758
+    Epoche 125  Training 0.0550  Validierung 0.0769
+    Epoche 150  Training 0.0545  Validierung 0.0773
+    Epoche 175  Training 0.0543  Validierung 0.0776
+    Epoche 199  Training 0.0542  Validierung 0.0777
+  Bedauern  Modell 0.2886   Fest 0.3992   Zufall 0.4163   (Orakel 0,0)   Treffer 26.7%
+
+Mittel ueber die Falten:
+  Bedauern   Modell 0.3485   Fest 0.4395   Zufall 0.4435
+  Vorsprung vor der festen Einstellung: +0.0910 (positiv = gelernte Richtlinie waehlt besser)
+
+Endmodell auf allen Formen ...
+Modell gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/policy/ablage/policy_a.pt
+Bericht gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_a_training.json
+
+[3/4] Option B — Verhaltensklonen + PPO, Budget 82 min  (13:02)
+Verhaltensklonen auf 150 Orakel-Entscheidungen ...
+    BC Epoche   0  CE 2.4839  MSE 0.1815  Trefferquote 28.0%
+    BC Epoche  25  CE 1.9112  MSE 0.1150  Trefferquote 31.3%
+    BC Epoche  50  CE 1.7053  MSE 0.0933  Trefferquote 38.7%
+    BC Epoche  75  CE 1.5447  MSE 0.0746  Trefferquote 45.3%
+    BC Epoche 100  CE 1.3702  MSE 0.0621  Trefferquote 52.7%
+    BC Epoche 125  CE 1.1546  MSE 0.0507  Trefferquote 62.0%
+    BC Epoche 150  CE 0.9167  MSE 0.0409  Trefferquote 74.0%
+    BC Epoche 175  CE 0.6889  MSE 0.0324  Trefferquote 84.7%
+    BC Epoche 199  CE 0.5010  MSE 0.0247  Trefferquote 91.3%
+PPO: 200 Iterationen x 2 Episoden x 8 Runden x 8 Formen = 25600 Uebergaenge  [cuda, Split 'val', 25 Formen]
+  Iter   0  Rueckkehr +1.2872  J~-0.2872  q(n) 0.1359  Entropie 1.610  [2.4 min]
+  Iter   1  Rueckkehr +1.3059  J~-0.3059  q(n) 0.1244  Entropie 1.633  [5.2 min]
+  Iter   2  Rueckkehr +1.3276  J~-0.3276  q(n) 0.1141  Entropie 1.598  [7.9 min]
+  Iter   3  Rueckkehr +1.3250  J~-0.3250  q(n) 0.1137  Entropie 1.608  [11.0 min]
+  Iter   4  Rueckkehr +1.3257  J~-0.3257  q(n) 0.1152  Entropie 1.656  [13.6 min]
+  Iter   5  Rueckkehr +1.3298  J~-0.3298  q(n) 0.1126  Entropie 1.590  [16.4 min]
+  Iter   6  Rueckkehr +1.3153  J~-0.3153  q(n) 0.1214  Entropie 1.606  [18.8 min]
+  Iter   7  Rueckkehr +1.3261  J~-0.3261  q(n) 0.1156  Entropie 1.575  [21.3 min]
+  Iter   8  Rueckkehr +1.2962  J~-0.2962  q(n) 0.1283  Entropie 1.577  [24.3 min]
+  Iter   9  Rueckkehr +1.3266  J~-0.3266  q(n) 0.1148  Entropie 1.635  [27.0 min]
+  Iter  10  Rueckkehr +1.3561  J~-0.3561  q(n) 0.0998  Entropie 1.677  [29.7 min]
+  Iter  11  Rueckkehr +1.3150  J~-0.3150  q(n) 0.1204  Entropie 1.582  [32.4 min]
+  Iter  12  Rueckkehr +1.3100  J~-0.3100  q(n) 0.1243  Entropie 1.562  [34.7 min]
+  Iter  13  Rueckkehr +1.3349  J~-0.3349  q(n) 0.1106  Entropie 1.626  [37.4 min]
+  Iter  14  Rueckkehr +1.3426  J~-0.3426  q(n) 0.1083  Entropie 1.571  [39.6 min]
+  Iter  15  Rueckkehr +1.2929  J~-0.2929  q(n) 0.1331  Entropie 1.552  [41.9 min]
+  Iter  16  Rueckkehr +1.3172  J~-0.3172  q(n) 0.1195  Entropie 1.602  [44.6 min]
+  Iter  17  Rueckkehr +1.3320  J~-0.3320  q(n) 0.1137  Entropie 1.576  [46.8 min]
+  Iter  18  Rueckkehr +1.3350  J~-0.3350  q(n) 0.1106  Entropie 1.497  [49.4 min]
+  Iter  19  Rueckkehr +1.3253  J~-0.3253  q(n) 0.1160  Entropie 1.571  [51.9 min]
+  Iter  20  Rueckkehr +1.3179  J~-0.3179  q(n) 0.1199  Entropie 1.581  [54.4 min]
+  Iter  21  Rueckkehr +1.2986  J~-0.2986  q(n) 0.1301  Entropie 1.560  [56.7 min]
+  Iter  22  Rueckkehr +1.2647  J~-0.2647  q(n) 0.1480  Entropie 1.575  [58.8 min]
+  Iter  23  Rueckkehr +1.3409  J~-0.3409  q(n) 0.1083  Entropie 1.617  [61.3 min]
+  Iter  24  Rueckkehr +1.3320  J~-0.3320  q(n) 0.1125  Entropie 1.562  [63.8 min]
+  Iter  25  Rueckkehr +1.3348  J~-0.3348  q(n) 0.1123  Entropie 1.590  [66.1 min]
+  Iter  26  Rueckkehr +1.3408  J~-0.3408  q(n) 0.1092  Entropie 1.574  [68.3 min]
+  Iter  27  Rueckkehr +1.3364  J~-0.3364  q(n) 0.1110  Entropie 1.537  [70.7 min]
+  Iter  28  Rueckkehr +1.3042  J~-0.3042  q(n) 0.1262  Entropie 1.570  [73.3 min]
+  Iter  29  Rueckkehr +1.3052  J~-0.3052  q(n) 0.1270  Entropie 1.513  [75.6 min]
+  Iter  30  Rueckkehr +1.2915  J~-0.2915  q(n) 0.1338  Entropie 1.524  [77.8 min]
+  Abbruch nach 31 von 200 Iterationen (Zeitbudget erschoepft (77.8 min)) — die beste Politik wird gespeichert.
+Politik gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/policy/ablage/policy_b.pt
+Bericht gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_b_training.json
+
+[4/4] Auswertung — volle Holdout-Menge, Budget 59 min  (14:20)
+Auswertung auf 25 Formen (val), n_max = 8, 1 Seed(s)  [cuda]
+  Option A geladen: /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/policy/ablage/policy_a.pt
+  Option B geladen: /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/policy/ablage/policy_b.pt
+  Orakel mit 36 Kandidaten je Entscheidung (teuer)
+  fest (Studie)          J* = 0.2792 bei n =  6   q = 0.1362   E_erg = 0.06318   [3.2 min]
+  A · Wertmodell         J* = 0.3159 bei n =  7   q = 0.1622   E_erg = 0.07389   [1.7 min]
+  B · PPO                J* = 0.3098 bei n =  6   q = 0.1603   E_erg = 0.06024   [4.1 min]
+  Orakel (Obergrenze) ausgelassen (Zeitbudget erschoepft (9.1 min); geschaetzt 149 min noetig)
+  A · Wertmodell         gegen fest bei n = 6: q besser um -0.0560 im Mittel, auf 6/25 Formen
+  B · PPO                gegen fest bei n = 6: q besser um -0.0241 im Mittel, auf 7/25 Formen
+  Orakel (Rollout, aus policy_orakel.json): J* = 0.2692 bei n = 6
+
+  Gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_metriken.csv  (600 Zeilen)
+  Gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_vergleich.json
+  Gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_panel.png
+  Gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_kurven.png
+  Gespeichert -> /home/stud_schonfeld/Master_thesis/thesis_architecture/exploration_optimierung/results/policy_aktionen.png
+
+==========================================================
+Fertig um 14:31  —  entstanden:
+  [ja  ] exploration_optimierung/results/policy_datensatz.csv  (336K)
+  [ja  ] exploration_optimierung/results/policy_orakel.json  (8.5K)
+  [ja  ] exploration_optimierung/results/policy_a_training.json  (512)
+  [ja  ] exploration_optimierung/results/policy_b_training.json  (512)
+  [ja  ] exploration_optimierung/results/policy_metriken.csv  (512)
+  [ja  ] exploration_optimierung/results/policy_vergleich.json  (512)
+  [ja  ] exploration_optimierung/results/policy_panel.png  (512)
+  [ja  ] exploration_optimierung/results/policy_kurven.png  (512)
+  [ja  ] exploration_optimierung/results/policy_aktionen.png  (512)
+  [ja  ] exploration_optimierung/policy/ablage/policy_a.pt  (29K)
+  [ja  ] exploration_optimierung/policy/ablage/policy_b.pt  (92K)
+==========================================================

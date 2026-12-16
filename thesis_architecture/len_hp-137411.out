@@ -1,0 +1,18 @@
+Punkt der Suche: TAG=LR1E4  LR=1e-4  CFG=2.0  LOGSCALE=auto  PDROPLEN=0.1  LENFREQ=linear
+Kein Stand gefunden, beginne neu.
+  Datensatz: /home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/ergodic_dataset_length.db
+
+======================================================================
+  Particle Cross-Attention Flow Matching
+  device=cuda  nxi=64  D=384  n_particles=256
+  epochs=200  sample_mode=uniform
+  CFG: p_drop=0.1  cfg_weight=2.0
+======================================================================
+  Precomputing 128x128 density grids for all shapes (this takes a moment)...
+  Laenge: 2.14 bis 45.67  log_ref=11.05  log_scale=0.404
+  Loaded 20593 train shapes and 416 val shapes from DB
+  Training: 20593 shapes, 41186 samples
+  Laengenkodierung: linear, Bereich = 0.53 Perioden der niedrigsten Frequenz
+  Model params: 87,663,746
+
+  Ergodic loss term active: metric=sinkhorn, weight=1300.0, blur=0.05, scaling=0.5, t_power=2.0

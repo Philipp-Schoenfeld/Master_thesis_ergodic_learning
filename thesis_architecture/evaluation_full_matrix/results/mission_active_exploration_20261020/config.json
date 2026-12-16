@@ -26,7 +26,7 @@
  "parallel_sets": 4,
  "cfm_chunk": 120,
  "device": "cuda",
- "time_budget_h": 46.0,
+ "time_budget_h": 22.0,
  "dry_run": false,
  "full_execution": false,
  "shapes_resolved": [
@@ -56,7 +56,7 @@
   "cjk_10",
   "cjk_20"
  ],
- "started": "2026-10-20 20:11:05",
+ "started": "2026-10-21 10:22:20",
  "strategy_map": {
   "lse": "niveau_svgd25",
   "ucb": "ucb_tuned_svgd0",

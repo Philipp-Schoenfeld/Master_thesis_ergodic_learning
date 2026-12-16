@@ -1,0 +1,30 @@
+
+==============================================================================
+  Model evaluation on the holdout split
+  device=cuda  n_samples=8  ODE steps=100
+==============================================================================
+  Targets loaded from cache: targets_25shapes_r64_K10_669659e0dab5.npz (25 shapes)
+  Holdout shapes: 25
+  Loaded [flow   ] ErgLoss w=100  (D=384, N=256)  lambda_erg=100.0
+  Loaded [flow   ] ErgLoss w=150  (D=384, N=256)  lambda_erg=150.0
+  Loaded [flow   ] ErgLoss w=200  (D=384, N=256)  lambda_erg=200.0
+  Loaded [flow   ] ErgLoss w=300  (D=384, N=256)  lambda_erg=300.0
+  Loaded [flow   ] ErgLoss w=400  (D=384, N=256)  lambda_erg=400.0
+WARNING:2026-08-18 13:26:21,135:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+
+==============================================================================================================
+  Mittelwerte über 25 Holdout-Formen (niedriger ist besser, außer diversity)
+==============================================================================================================
+  Modell                                          E_ergodic   E_total  coverage  path_len  diversity t/traj [ms]
+  ----------------------------------------------------------------------------------------------------------
+  ErgLoss w=100                                      2.4599     3.003    0.0517     2.890     0.0985       302.6
+  ErgLoss w=150                                      2.3268     2.877    0.0506     2.904     0.1148       301.5
+  ErgLoss w=200                                      2.2455     2.780    0.0507     2.803     0.1184       302.6
+  ErgLoss w=300                                      2.1725     2.650    0.0496     2.802     0.1395       302.3
+ *ErgLoss w=400                                      2.1396     2.665    0.0487     2.860     0.1459       302.6
+  SVGD solver (Referenz)                             2.7093     3.208    0.0476     2.764          —           —
+  ----------------------------------------------------------------------------------------------------------
+  * bester ergodischer Wert. E_total ist die vollständige Solver-Zielfunktion.
+
+  Geschrieben nach metrics_ergloss_high/: summary.csv, per_shape.csv, results.json
+

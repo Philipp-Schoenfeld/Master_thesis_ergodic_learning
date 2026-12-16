@@ -1,0 +1,49 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+WARNING:2026-10-19 15:07:47,977:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+WARNING:2026-10-19 15:08:09,568:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/run_init_comparison.py", line 445, in <module>
+    main()
+    ~~~~^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/run_init_comparison.py", line 422, in main
+    curves_cache[method] = method_curves(
+                           ~~~~~~~~~~~~~^
+        method, bundle, shape, truth, truth_np, args.n_init, device,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        x0, shape_def, args)
+        ^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/run_init_comparison.py", line 221, in method_curves
+    return rsc1.sample_cfm_curves(bundle.ebm, truth, n_init, device, seed)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/run_smoothness_comparison.py", line 186, in sample_cfm_curves
+    cps = planner.plan(parts, n_candidates=n_init)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/ebm_planner.py", line 112, in plan
+    best_cps, _best_energy = cem_optimize(
+                             ~~~~~~~~~~~~^
+        self.model, parts, self.nxi, 2, k_indices=None,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        n_iters=CEM_ITERS, n_samples=CEM_SAMPLES, elite_frac=0.1,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        init_mean=init_cps, init_std=CEM_INIT_STD, start=start_t)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/stud_schonfeld/Master_thesis/src/methods/EBM_RankingNCE/ebm_ranking_nce_core.py", line 414, in cem_optimize
+    energies = energy_net(context_emb_rep, actions_flat, start=start_rep).view(B, n_samples)
+               ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/stud_schonfeld/Master_thesis/src/methods/EBM_RankingNCE/ebm_ranking_nce_core.py", line 260, in forward
+    assert start is not None, "start (B, 2) is required when use_start_cond=True"
+           ^^^^^^^^^^^^^^^^^
+AssertionError: start (B, 2) is required when use_start_cond=True
+srun: error: dgx-station: task 0: Exited with exit code 1
+/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/plot_init_comparison.py:135: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  truth = torch.as_tensor(idb.load_truth(self.conn, shape), dtype=torch.float32)
+/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/plot_init_comparison.py:243: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  axes[0].legend(fontsize=5.5, loc='upper right', frameon=False, ncol=2)
+/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/plot_init_comparison.py:135: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  truth = torch.as_tensor(idb.load_truth(self.conn, shape), dtype=torch.float32)

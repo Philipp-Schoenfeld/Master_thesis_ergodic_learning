@@ -1,0 +1,13 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+WARNING:2026-12-01 16:12:57,875:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+fatal: Needed a single revision
+WARNING:2026-12-01 16:13:30,504:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+fatal: Needed a single revision
+WARNING:2026-12-01 16:14:06,521:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/solver_init_study/analyze_study.py", line 31, in <module>
+    import pandas as pd
+ModuleNotFoundError: No module named 'pandas'
+srun: error: gn01: task 0: Exited with exit code 1

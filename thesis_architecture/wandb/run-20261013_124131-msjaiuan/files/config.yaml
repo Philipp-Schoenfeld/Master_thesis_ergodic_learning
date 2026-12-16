@@ -1,0 +1,225 @@
+_wandb:
+    value:
+        cli_version: 0.28.1
+        e:
+            b7elu1un04vdlvm2o1iuj0ig4qypu3ea:
+                args:
+                    - --S
+                    - "256"
+                    - --nxi
+                    - "25"
+                    - --D
+                    - "384"
+                    - --p_flip
+                    - "0.0"
+                    - --copies_per_char
+                    - "75"
+                    - --lr
+                    - "2e-4"
+                    - --mini_batch
+                    - "64"
+                    - --predict_lambda
+                    - --dfl_weight
+                    - "0.1"
+                    - --epochs
+                    - "500"
+                    - --save_every
+                    - "50"
+                    - --viz_every
+                    - "100"
+                    - --save_model
+                    - checkpoints/cond_spectral_crossattn_ergodic_dfl.pt
+                    - --use_wandb
+                    - --wandb_project
+                    - flow-matching
+                    - --run_name
+                    - ergodic_dfl_v1
+                codePath: thesis_architecture/flow_matching_runner_ergodic.py
+                codePathLocal: flow_matching_runner_ergodic.py
+                cpu_count: 16
+                cpu_count_logical: 16
+                cudaVersion: "13.0"
+                disk:
+                    /:
+                        total: "490578063360"
+                        used: "10917613568"
+                email: philipp.k.schoenfeld@gmail.com
+                executable: /home/stud_schonfeld/miniconda3/envs/thesis/bin/python
+                git:
+                    remote: git@github.com:Philipp-Schoenfeld/Master_thesis_ergodic_learning.git
+                gpu: NVIDIA GeForce RTX 3080 Ti
+                gpu_count: 1
+                gpu_nvidia:
+                    - architecture: Ampere
+                      cudaCores: 10240
+                      memoryTotal: "12884901888"
+                      name: NVIDIA GeForce RTX 3080 Ti
+                      uuid: GPU-bc5670e3-72cf-ec9d-d851-071bc816b98d
+                host: cn14
+                memory:
+                    total: "67335933952"
+                os: Linux-6.8.0-124-generic-x86_64-with-glibc2.39
+                program: /home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_ergodic.py
+                python: CPython 3.13.14
+                root: /home/stud_schonfeld/Master_thesis/thesis_architecture
+                slurm:
+                    cluster_name: iascluster
+                    conf: /var/spool/slurmd/conf-cache/slurm.conf
+                    cpus_on_node: "4"
+                    cpus_per_task: "4"
+                    distribution: block
+                    gpus_on_node: "1"
+                    gtids: "0"
+                    job_account: ias-student
+                    job_cpus_per_node: "4"
+                    job_end_time: "1791974458"
+                    job_exclusive: "NO"
+                    job_gid: "2191"
+                    job_gpus: "0"
+                    job_group: stud_schonfeld
+                    job_id: "168248"
+                    job_name: ergodic_dfl
+                    job_nodelist: cn14
+                    job_num_nodes: "1"
+                    job_oversubscribe: "NO"
+                    job_partition: stud
+                    job_qos: normal
+                    job_sluid: sA1XM4R2RMMV00
+                    job_start_time: "1791888058"
+                    job_uid: "2191"
+                    job_user: stud_schonfeld
+                    jobid: "168248"
+                    launch_node_ipaddr: 127.0.0.1
+                    localid: "0"
+                    mem_per_cpu: "4096"
+                    nnodes: "1"
+                    nodeid: "0"
+                    nodelist: cn14
+                    nprocs: "1"
+                    ntasks: "1"
+                    oom_kill_step: "0"
+                    prio_process: "0"
+                    procid: "0"
+                    srun_comm_host: 127.0.0.1
+                    srun_comm_port: "43309"
+                    step_gpus: "0"
+                    step_id: "0"
+                    step_launcher_port: "43309"
+                    step_nodelist: cn14
+                    step_num_nodes: "1"
+                    step_num_tasks: "1"
+                    step_tasks_per_node: "1"
+                    stepid: "0"
+                    submit_dir: /home/stud_schonfeld/Master_thesis/thesis_architecture
+                    submit_host: mn
+                    task_pid: "199808"
+                    tasks_per_node: "1"
+                    topology_addr: cn14
+                    topology_addr_pattern: node
+                    tres_per_task: cpu=4
+                    umask: "0002"
+                startedAt: "2026-10-13T10:41:31.366486Z"
+                writerId: b7elu1un04vdlvm2o1iuj0ig4qypu3ea
+        m: []
+        python_version: 3.13.14
+        t:
+            "1":
+                - 1
+                - 12
+            "2":
+                - 1
+                - 12
+            "3":
+                - 13
+                - 16
+                - 41
+            "4": 3.13.14
+            "5": 0.28.1
+            "12": 0.28.1
+            "13": linux-x86_64
+D:
+    value: 384
+S:
+    value: 256
+bspline_deg:
+    value: 5
+bspline_pts:
+    value: 512
+cfg_weight:
+    value: 2
+copies_per_char:
+    value: 75
+dfl_bspline_deg:
+    value: 5
+dfl_bspline_pts:
+    value: 128
+dfl_inner_lr:
+    value: 0.002
+dfl_inner_steps:
+    value: 8
+dfl_n_outer:
+    value: 5
+dfl_obstacle_radius:
+    value: 0
+dfl_rho_growth:
+    value: 1.3
+dfl_rho0:
+    value: 10
+dfl_w_objective:
+    value: 0.001
+dfl_weight:
+    value: 0.1
+epochs:
+    value: 500
+keep_checkpoints:
+    value: 1
+load_model:
+    value: null
+lr:
+    value: 0.0002
+mini_batch:
+    value: 64
+n_gen:
+    value: 5
+n_lambda:
+    value: 127
+nd:
+    value: 2
+noise_std:
+    value: 0.015
+nxi:
+    value: 25
+p_drop:
+    value: 0.1
+p_flip:
+    value: 0
+predict_lambda:
+    value: true
+resume:
+    value: null
+rot_range:
+    value: 20
+run_name:
+    value: ergodic_dfl_v1
+run_str:
+    value: flow_matching_ergodic_date_10_13_12h41min_S256_nxi25_D384_C75_flip0.0
+save_every:
+    value: 50
+save_model:
+    value: checkpoints/cond_spectral_crossattn_ergodic_dfl.pt
+scale_range:
+    value:
+        - 0.75
+        - 1.25
+steps:
+    value: 100
+timestamp:
+    value: date_10_13_12h41min
+trans_range:
+    value: 0.08
+use_wandb:
+    value: true
+viz_every:
+    value: 100
+wandb_project:
+    value: flow-matching

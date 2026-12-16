@@ -1,0 +1,42 @@
+Tesla V100-DGXS-32GB, 32768 MiB
+torch cuda available: True
+[test] Mon Oct 19 15:07:34 CEST 2026 self-test (--dry_run, CPU, tiny scale, all 7 methods x 2 solvers)
+[init_cmp] 1 shapes: ['A']
+[init_cmp] block 1/14 (A/cfm__tsvec_svgd) done in 1.1s; 1 cells stored, 0.0 min total
+[init_cmp] block 2/14 (A/cfm__adam_svgd) done in 1.1s; 2 cells stored, 0.0 min total
+[init_cmp] block 3/14 (A/selfsup__tsvec_svgd) done in 0.1s; 3 cells stored, 0.0 min total
+[init_cmp] block 4/14 (A/selfsup__adam_svgd) done in 0.1s; 4 cells stored, 0.0 min total
+[init_cmp] block 5/14 (A/ebm__tsvec_svgd) done in 0.1s; 5 cells stored, 0.0 min total
+[init_cmp] block 6/14 (A/ebm__adam_svgd) done in 0.1s; 6 cells stored, 0.0 min total
+[init_cmp] block 7/14 (A/dfl__tsvec_svgd) done in 0.1s; 7 cells stored, 0.0 min total
+[init_cmp] block 8/14 (A/dfl__adam_svgd) done in 0.1s; 8 cells stored, 0.0 min total
+[init_cmp] block 9/14 (A/linear__tsvec_svgd) done in 0.1s; 9 cells stored, 0.0 min total
+[init_cmp] block 10/14 (A/linear__adam_svgd) done in 0.1s; 10 cells stored, 0.0 min total
+[init_cmp] block 11/14 (A/random_walk__tsvec_svgd) done in 0.1s; 11 cells stored, 0.1 min total
+[init_cmp] block 12/14 (A/random_walk__adam_svgd) done in 0.1s; 12 cells stored, 0.1 min total
+[init_cmp] block 13/14 (A/heuristic__tsvec_svgd) done in 0.0s; 13 cells stored, 0.1 min total
+[init_cmp] block 14/14 (A/heuristic__adam_svgd) done in 0.1s; 14 cells stored, 0.1 min total
+[init_cmp] done: 14 cells stored, 0 already complete, 0.1 min -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/smoke_dry_cluster/init_comparison.db
+[test] Mon Oct 19 15:07:58 CEST 2026 mini-run: 2 shapes, all 14 variants, n_init=10, n_iters=1500 (real scale)
+[init_cmp] 2 shapes: ['A', 'greek_upper_0']
+[init_cmp] block 1/28 (A/cfm__tsvec_svgd) done in 9.3s; 1 cells stored, 0.2 min total
+[init_cmp] block 2/28 (A/cfm__adam_svgd) done in 10.5s; 2 cells stored, 0.4 min total
+[init_cmp] block 3/28 (A/selfsup__tsvec_svgd) done in 9.2s; 3 cells stored, 0.5 min total
+[init_cmp] block 4/28 (A/selfsup__adam_svgd) done in 10.3s; 4 cells stored, 0.7 min total
+[test] Mon Oct 19 15:09:09 CEST 2026 mini-run exit code 1 after 71 s
+1.0K	results/init_comparison_test_20261019
+512	results/init_comparison_test_20261019/init_comparison.db
+[test] Mon Oct 19 15:09:09 CEST 2026 plots/summary
+[plot_init] summary.csv written (2 shapes x 4 variants)
+[plot_init] aggregate.png written
+[plot_init] 2 per-shape plots written -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/init_comparison_test_20261019/plots
+[plot_overview] overview_dashboard.png written
+[plot_overview] overview_E_truth.png written
+[test] Mon Oct 19 15:10:29 CEST 2026 plotting took 80 s
+[test] Mon Oct 19 15:10:29 CEST 2026 done -- read the per-cell 'done in Xs' lines above (or
+  %x-%j.out) to extrapolate the full 25-shape run's time/disk budget.
+shape,method,solver,n_cand,ergodic_final_mean,ergodic_final_std,coverage_final_mean,coverage_final_std,smooth_final_mean,smooth_final_std,path_len_final_mean,path_len_final_std,outside_final_mean,outside_final_std,n90_mean,n90_std
+A,cfm,tsvec_svgd,10,0.05201065540313721,0.015215632505714893,0.028857359662652016,0.001286008395254612,0.20273451507091522,0.07355353981256485,3.9859275817871094,0.42238134145736694,0.012500000186264515,0.010004881769418716,16.5,2.9748949561287032
+A,cfm,adam_svgd,10,0.12360493093729019,0.02875863015651703,0.02985520288348198,0.0013731197686865926,0.3512863218784332,0.05168483778834343,4.367265224456787,0.29742008447647095,0.04140625149011612,0.01640625111758709,35.4,16.24930767755968
+A,selfsup,tsvec_svgd,10,0.08811969310045242,0.04549277201294899,0.02667028084397316,0.0010524657554924488,0.3795401453971863,0.09953109920024872,4.870478630065918,0.5537386536598206,0.02968749962747097,0.013887804001569748,758.9,433.23629810993447
+A,selfsup,adam_svgd,10,0.09587643295526505,0.019596651196479797,0.02856263518333435,0.0013388587394729257,0.4855738580226898,0.07806957513093948,4.599785327911377,0.3580145537853241,0.0234375,0.014823175966739655,637.6,536.0528332170254

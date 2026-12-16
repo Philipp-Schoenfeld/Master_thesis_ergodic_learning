@@ -1,0 +1,10 @@
+  Resumed from epoch 433 (loss=0.61490)
+Training:  99%|█████████▊| 66/67 [4:34:52<04:06, 246.19s/ep, loss=0.61328, lr=1.00e-05]/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_ergodic.py:535: UserWarning: Tight layout not applied. The left and right margins cannot be made large enough to accommodate all Axes decorations.
+  [ep 450] checkpoint saved (loss=0.61294)
+  [ep 496] non-finite grad_norm (nan) at batch 217 — skipping optimizer step
+  alter Stand entfernt: cond_spectral_crossattn_ergodic_dfl_flow_matching_ergodic_date_10_16_14h49min_S256_nxi25_D384_C75_flip0.0_ep0450.pt
+  [ep 500] checkpoint saved (loss=0.61328)
+  plt.tight_layout()
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/viz_ergodic_holdout_ergodic_S256_nxi25_D384_C75_flip0.0_ep0500.png
+Training: 100%|██████████| 67/67 [5:07:37<00:00, 275.48s/ep, loss=0.61328, lr=1.00e-05]
+  Training complete!

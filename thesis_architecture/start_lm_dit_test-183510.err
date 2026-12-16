@@ -1,0 +1,8 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+WARNING:2026-10-27 11:17:32,672:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+Training:   0%|          | 0/2 [00:00<?, ?ep/s]srun: got SIGCONT
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-10-27T11:26:13.811] error: *** STEP 183510.0 ON gn02 CANCELLED AT 2026-10-27T11:26:13 DUE to SIGNAL Killed ***
+srun: error: gn02: task 0: Killed
+ls: cannot access 'checkpoints/*_START_*_CPS_INPAINT_DIT-d12-h6_DITTEST_*': No such file or directory

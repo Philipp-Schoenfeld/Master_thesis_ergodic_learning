@@ -1,0 +1,24 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+device: cuda
+x1: torch.Size([56250, 25, 2])  N_BATCHES: 900
+WARNING:2026-10-12 13:18:32,639:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+batch 0: loss=1.91694  grad_norm=21.9799  cfm_loss=1.17637  dfl_loss=7.40568  dfl_mean_violation=0.0263924  dfl_final_violation=0.0414311  dfl_final_objective=7379.29
+batch 50: loss=1.03281  grad_norm=1.19877  cfm_loss=0.260485  dfl_loss=7.72324  dfl_mean_violation=0.025662  dfl_final_violation=0.0401129  dfl_final_objective=7697.58
+batch 100: loss=0.940369  grad_norm=1.48031  cfm_loss=0.254339  dfl_loss=6.8603  dfl_mean_violation=0.0306099  dfl_final_violation=0.0495655  dfl_final_objective=6829.69
+batch 150: loss=0.878509  grad_norm=1.56945  cfm_loss=0.279509  dfl_loss=5.99  dfl_mean_violation=0.0347113  dfl_final_violation=0.058503  dfl_final_objective=5955.29
+batch 200: loss=0.867288  grad_norm=0.712881  cfm_loss=0.243794  dfl_loss=6.23495  dfl_mean_violation=0.0342473  dfl_final_violation=0.0567294  dfl_final_objective=6200.7
+batch 250: loss=0.816749  grad_norm=0.987449  cfm_loss=0.215568  dfl_loss=6.0118  dfl_mean_violation=0.0352716  dfl_final_violation=0.0573448  dfl_final_objective=5976.53
+batch 300: loss=0.85872  grad_norm=1.02435  cfm_loss=0.257628  dfl_loss=6.01092  dfl_mean_violation=0.0345962  dfl_final_violation=0.0574888  dfl_final_objective=5976.32
+batch 350: loss=0.845016  grad_norm=3.05674  cfm_loss=0.251963  dfl_loss=5.93053  dfl_mean_violation=0.034974  dfl_final_violation=0.0570288  dfl_final_objective=5895.56
+batch 400: loss=0.809504  grad_norm=0.736416  cfm_loss=0.238959  dfl_loss=5.70545  dfl_mean_violation=0.035234  dfl_final_violation=0.0591566  dfl_final_objective=5670.22
+batch 450: loss=0.866067  grad_norm=0.930808  cfm_loss=0.264826  dfl_loss=6.0124  dfl_mean_violation=0.0362205  dfl_final_violation=0.0600606  dfl_final_objective=5976.18
+batch 500: loss=0.851008  grad_norm=0.620288  cfm_loss=0.29171  dfl_loss=5.59298  dfl_mean_violation=0.0348487  dfl_final_violation=0.0596807  dfl_final_objective=5558.13
+batch 550: loss=0.859158  grad_norm=1.2073  cfm_loss=0.268473  dfl_loss=5.90685  dfl_mean_violation=0.0362778  dfl_final_violation=0.0612962  dfl_final_objective=5870.57
+batch 600: loss=0.843002  grad_norm=0.569545  cfm_loss=0.264533  dfl_loss=5.78469  dfl_mean_violation=0.034557  dfl_final_violation=0.0582789  dfl_final_objective=5750.13
+batch 650: loss=0.822427  grad_norm=0.568541  cfm_loss=0.260053  dfl_loss=5.62374  dfl_mean_violation=0.033724  dfl_final_violation=0.0576182  dfl_final_objective=5590.02
+batch 700: loss=0.883681  grad_norm=1.72512  cfm_loss=0.299995  dfl_loss=5.83686  dfl_mean_violation=0.0340313  dfl_final_violation=0.0570385  dfl_final_objective=5802.83
+batch 750: loss=0.898059  grad_norm=0.512104  cfm_loss=0.306552  dfl_loss=5.91508  dfl_mean_violation=0.0346273  dfl_final_violation=0.0576652  dfl_final_objective=5880.45
+batch 800: loss=0.788029  grad_norm=1.25697  cfm_loss=0.234123  dfl_loss=5.53905  dfl_mean_violation=0.035158  dfl_final_violation=0.0600047  dfl_final_objective=5503.89
+batch 850: loss=0.840416  grad_norm=1.6605  cfm_loss=0.272926  dfl_loss=5.67491  dfl_mean_violation=0.0359654  dfl_final_violation=0.0606793  dfl_final_objective=5638.94
+
+done. n_done=878  n_skipped=0  final params finite: True

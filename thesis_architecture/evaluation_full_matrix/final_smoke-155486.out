@@ -1,0 +1,15 @@
+=== pre_svgd, both reps, both replan schemes ===
+[best_of_n_matrix] 3 Formen: ['A', 'rand_gmm_20', 'organic_20']  n_candidates=3
+[best_of_n_matrix] Repraesentationen: ['particles', 'spectral']  Strategien: ['niveau_svgd25']  Replan-Schemata: ['no_replan', 'replan_1_6']
+[best_of_n_matrix] [1/3] A fertig, 98.3s seit Start, 24 Zeilen neu, 0 uebersprungen (schon gecacht)
+[best_of_n_matrix] [2/3] rand_gmm_20 fertig, 194.1s seit Start, 48 Zeilen neu, 0 uebersprungen (schon gecacht)
+[best_of_n_matrix] [3/3] organic_20 fertig, 291.3s seit Start, 72 Zeilen neu, 0 uebersprungen (schon gecacht)
+[best_of_n_matrix] fertig: 72 Zeilen neu in diesem Lauf, 0 uebersprungen (schon gecacht), 72 Zeilen insgesamt im Ordner, 433.8s gesamt -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/final_smoke_presvgd
+=== post_svgd, both reps, both replan schemes ===
+[best_of_n_matrix] 3 Formen: ['A', 'rand_gmm_20', 'organic_20']  n_candidates=3
+[best_of_n_matrix] Repraesentationen: ['particles', 'spectral']  Strategien: ['niveau_svgd25']  Replan-Schemata: ['no_replan', 'replan_1_6']
+[best_of_n_matrix] [1/3] A fertig, 250.3s seit Start, 24 Zeilen neu, 0 uebersprungen (schon gecacht)
+[best_of_n_matrix] [2/3] rand_gmm_20 fertig, 497.8s seit Start, 48 Zeilen neu, 0 uebersprungen (schon gecacht)
+[best_of_n_matrix] [3/3] organic_20 fertig, 747.8s seit Start, 72 Zeilen neu, 0 uebersprungen (schon gecacht)
+[best_of_n_matrix] fertig: 72 Zeilen neu in diesem Lauf, 0 uebersprungen (schon gecacht), 72 Zeilen insgesamt im Ordner, 910.7s gesamt -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/final_smoke_postsvgd
+=== smoke test done ===

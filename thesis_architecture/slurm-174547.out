@@ -1,0 +1,46 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+device=cuda  n_per_shape=30  n_iters=600  conv_window=75  conv_tol=0.05
+loaded checkpoint epoch=None  (2.0s)
+25 holdout shapes: ['A', 'greek_upper_0', 'korean_5', 'digit_5', 'a_lc', 'rand_gmm_10', 'rand_gmm_20', 'rand_ana_poly_10', 'rand_ana_poly_20', 'rand_ana_poly_30', 'rand_gmm_complex_0', 'rand_gmm_complex_10', 'rand_gmm_complex_20', 'rand_gmm_complex_30', 'rand_ana_poly_complex_0', 'rand_ana_poly_complex_10', 'rand_ana_poly_complex_20', 'rand_ana_poly_complex_30', 'organic_0', 'organic_10', 'organic_20', 'organic_30', 'cjk_0', 'cjk_10', 'cjk_20']
+WARNING:2026-10-19 12:27:20,116:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+  [A] gen ergodic error: mean=8.429 std=7.887
+  [greek_upper_0] gen ergodic error: mean=11.7 std=7.329
+  [korean_5] gen ergodic error: mean=3.917 std=0.7267
+  [digit_5] gen ergodic error: mean=5.628 std=1.624
+  [a_lc] gen ergodic error: mean=1.938 std=1.262
+  [rand_gmm_10] gen ergodic error: mean=9.254 std=2.685
+  [rand_gmm_20] gen ergodic error: mean=5.437 std=1.811
+  [rand_ana_poly_10] gen ergodic error: mean=115 std=21.93
+  [rand_ana_poly_20] gen ergodic error: mean=30.35 std=1.47
+  [rand_ana_poly_30] gen ergodic error: mean=26.95 std=5.168
+  [rand_gmm_complex_0] gen ergodic error: mean=5.359 std=0.925
+  [rand_gmm_complex_10] gen ergodic error: mean=14.95 std=24.05
+  [rand_gmm_complex_20] gen ergodic error: mean=9.887 std=2.348
+  [rand_gmm_complex_30] gen ergodic error: mean=6.526 std=0.3779
+  [rand_ana_poly_complex_0] gen ergodic error: mean=2.625 std=0.988
+  [rand_ana_poly_complex_10] gen ergodic error: mean=1.842 std=1.22
+  [rand_ana_poly_complex_20] gen ergodic error: mean=8.81 std=2.488
+  [rand_ana_poly_complex_30] gen ergodic error: mean=2.042 std=0.9978
+  [organic_0] gen ergodic error: mean=3.992 std=0.1394
+  [organic_10] gen ergodic error: mean=2.951 std=0.7755
+  [organic_20] gen ergodic error: mean=11.42 std=4.002
+  [organic_30] gen ergodic error: mean=2.813 std=0.6848
+  [cjk_0] gen ergodic error: mean=5.573 std=0.4624
+  [cjk_10] gen ergodic error: mean=5.044 std=1.358
+  [cjk_20] gen ergodic error: mean=3.909 std=2.804
+SVGD batch: C=1500 candidates (warm+cold), n_iters=600 — starting run_batch...
+run_batch done in 205.9s (0.229 ms/candidate-iter)
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/eval_dfl_ergodicity_svgd.py", line 262, in <module>
+    main()
+    ~~~~^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/eval_dfl_ergodicity_svgd.py", line 207, in main
+    c_k_log = coeffs_from_points(curves_log, k_idx)                   # (C, W, 100)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_energy_torch.py", line 72, in coeffs_from_points
+    return fourier_basis(pts, k_idx).mean(dim=-2)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_energy_torch.py", line 66, in fourier_basis
+    args = math.pi * pts.unsqueeze(-2) * k_idx
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 85.97 GiB. GPU 0 has a total capacity of 31.73 GiB of which 28.75 GiB is free. Including non-PyTorch memory, this process has 2.97 GiB memory in use. Of the allocated memory 2.57 GiB is allocated by PyTorch, and 34.81 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+srun: error: dgx-station: task 0: Exited with exit code 1

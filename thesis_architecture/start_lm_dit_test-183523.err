@@ -1,0 +1,119 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+WARNING:2026-10-27 11:33:40,082:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+WARNING:2026-10-27 11:34:51,234:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+Training:   0%|          | 0/2 [00:00<?, ?ep/s]Training:   0%|          | 0/2 [01:27<?, ?ep/s, cfm=0.70392, erg=2.40e-03, loss=2.21674, lr=5.50e-05][2026-10-27T11:45:15.810] error: *** STEP 183523.0 ON gn05 CANCELLED AT 2026-10-27T11:45:15 DUE to SIGNAL Terminated ***
+Training:   0%|          | 0/2 [02:03<?, ?ep/s, cfm=0.70392, erg=2.40e-03, loss=2.21674, lr=5.50e-05]
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_start.py", line 458, in train
+    _save_viz(model, holdout_shapes, holdout_particles, holdout_densities,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              f"Holdout Shapes - Epoch {ep+1}", ep + 1, args, x1_clean.device)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_start.py", line 335, in _save_viz
+    visualise_set(model, holdout_shapes, holdout_particles, holdout_densities, title, viz_path, args, device, max_cols=5)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_start.py", line 558, in visualise_set
+    gen, lam = generate_particle_trajectories(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        model, cond_t,
+        ^^^^^^^^^^^^^^
+    ...<3 lines>...
+        start=start_t,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_cond_particles_start.py", line 440, in generate_particle_trajectories
+    v_batch, lam_batch = model(
+                         ~~~~~^
+        x_batch, t_batch, particle_batch, cond_drop_mask=mask_batch,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        start=start_batch,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_cond_particles_dit.py", line 270, in forward
+    h = block(h, c, particle_tokens)
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_cond_particles_dit.py", line 165, in forward
+    x = x + self.cross_attn(self.norm_cross(x), cond)
+            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_cond_particles_dit.py", line 140, in forward
+    out = F.scaled_dot_product_attention(q, k, v)
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_start.py", line 386, in _sigterm_handler
+    def _sigterm_handler(signum, frame): raise TerminateInterrupt()
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+train.<locals>.TerminateInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_start.py", line 906, in <module>
+    run(args)
+    ~~~^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_start.py", line 723, in run
+    train(model, x1, shape_indices, density_grids_stack, compute_particle_cfm_loss, args,
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          holdout_shapes=holdout_shapes, holdout_particles=holdout_particles, holdout_densities=holdout_densities)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_start.py", line 463, in train
+    _save_checkpoint(model, opt, scheduler, ep, avg, args)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_start.py", line 284, in _save_checkpoint
+    torch.save(ckpt_dict, path)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/serialization.py", line 964, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+         ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/serialization.py", line 828, in _open_zipfile_writer
+    return container(name_or_buffer)
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/serialization.py", line 792, in __init__
+    torch._C.PyTorchFileWriter(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.name, get_crc32_options(), _get_storage_alignment()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_start.py", line 386, in _sigterm_handler
+    def _sigterm_handler(signum, frame): raise TerminateInterrupt()
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+train.<locals>.TerminateInterrupt
+srun: error: gn05: task 0: Exited with exit code 1
+WARNING:2026-10-27 11:45:35,566:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_start.py", line 906, in <module>
+    run(args)
+    ~~~^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_start.py", line 723, in run
+    train(model, x1, shape_indices, density_grids_stack, compute_particle_cfm_loss, args,
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          holdout_shapes=holdout_shapes, holdout_particles=holdout_particles, holdout_densities=holdout_densities)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_start.py", line 377, in train
+    ckpt = torch.load(args.resume, map_location=x1_clean.device, weights_only=True)
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/serialization.py", line 1516, in load
+    return _load(
+        opened_zipfile,
+    ...<3 lines>...
+        **pickle_load_args,
+    )
+  File "/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/torch/serialization.py", line 2106, in _load
+    data_file = io.BytesIO(zip_file.get_record(pickle_file))
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+RuntimeError: PytorchStreamReader failed locating file data.pkl: file not found
+srun: error: gn05: task 0: Exited with exit code 1

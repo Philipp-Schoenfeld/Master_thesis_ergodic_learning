@@ -1,0 +1,16 @@
+=== probing nxi25_D256_final (/home/stud_schonfeld/Master_thesis/thesis_architecture/checkpoints/cond_spectral_crossattn_ergodic_S256_nxi25_D256_flip0.0_final.pt) ===
+[best_of_n_matrix] 3 Formen: ['A', 'rand_gmm_20', 'organic_20']  n_candidates=5
+[best_of_n_matrix] Repraesentationen: ['spectral']  Strategien: ['niveau_svgd0']  Replan-Schemata: ['no_replan']
+=== probing S144_ep1000 (/home/stud_schonfeld/Master_thesis/thesis_architecture/checkpoin_resolution_S_144/cond_spectral_crossattn_ep2000.pt) ===
+[best_of_n_matrix] 3 Formen: ['A', 'rand_gmm_20', 'organic_20']  n_candidates=5
+[best_of_n_matrix] Repraesentationen: ['spectral']  Strategien: ['niveau_svgd0']  Replan-Schemata: ['no_replan']
+=== probing nxi25_D384_C100_ep0100 (/home/stud_schonfeld/Master_thesis/thesis_architecture/checkpoints/cond_spectral_crossattn_ergodic_S256_nxi25_D384_C100_flip0.0_ep0100.pt) ===
+[best_of_n_matrix] 3 Formen: ['A', 'rand_gmm_20', 'organic_20']  n_candidates=5
+[best_of_n_matrix] Repraesentationen: ['spectral']  Strategien: ['niveau_svgd0']  Replan-Schemata: ['no_replan']
+=== probing nxi25_D384_final (/home/stud_schonfeld/Master_thesis/thesis_architecture/checkpoints/cond_spectral_crossattn_ergodic_S256_nxi25_D384_flip0.0_final.pt) ===
+[best_of_n_matrix] 3 Formen: ['A', 'rand_gmm_20', 'organic_20']  n_candidates=5
+[best_of_n_matrix] Repraesentationen: ['spectral']  Strategien: ['niveau_svgd0']  Replan-Schemata: ['no_replan']
+=== probing nxi60_D256_ep0500 (/home/stud_schonfeld/Master_thesis/thesis_architecture/checkpoints/cond_spectral_crossattn_S256_nxi60_D256_flip0.0_ep0500.pt) ===
+[best_of_n_matrix] 3 Formen: ['A', 'rand_gmm_20', 'organic_20']  n_candidates=5
+[best_of_n_matrix] Repraesentationen: ['spectral']  Strategien: ['niveau_svgd0']  Replan-Schemata: ['no_replan']
+=== done, summary tables under results/ckpt_probe_*/tables/summary_by_method.csv ===

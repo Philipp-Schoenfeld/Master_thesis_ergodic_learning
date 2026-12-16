@@ -1,0 +1,5 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+WARNING:2026-12-02 15:41:32,586:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[2026-12-02T15:46:11.138] error: *** STEP 254086.0 ON cn04 CANCELLED AT 2026-12-02T15:46:11 DUE to SIGNAL Terminated ***
+srun: error: cn04: task 0: Terminated
+srun: Force Terminated StepId=254086.0

@@ -1,0 +1,52 @@
+Node: gn03  GPU: NVIDIA GeForce RTX 3090  start: Wed Oct 28 10:11:12 CET 2026
+=== 1: train, SIGTERM to the step once epoch 1 is checkpointed ===
+  Datensatz: /home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/ergodic_dataset_lm_nxi25.db
+
+======================================================================
+  Particle Cross-Attention Diffusion (v-pred, cosine VP)
+  device=cuda  nxi=25  D=384  n_particles=256
+  epochs=3  sample_mode=uniform
+  CFG: p_drop=0.1  cfg_weight=2.0
+======================================================================
+  Precomputing 128x128 density grids for all shapes (this takes a moment)...
+  Loaded 6816 train shapes and 48 val shapes from DB
+  Training: 6816 shapes, 13632 samples
+  Model params: 87,494,018
+
+  Ergodic loss term active: metric=sinkhorn, weight=630.0, blur=0.05, scaling=0.5, t_power=2.0
+sending SIGTERM to step 184615.0: Wed Oct 28 10:20:22 CET 2026
+
+  [!] Training interrupted at epoch 2. Saving emergency state...
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_28_10h11min_nxi25_D384_N256_C2_flip0.0_START_FLAT2400_CPS_INPAINT_DIFF-v_DIFFTEST_ERGLOSS-SINKHORN-w630-blur0.05-tp2_ep0001.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_28_10h11min_nxi25_D384_N256_C2_flip0.0_START_FLAT2400_CPS_INPAINT_DIFF-v_DIFFTEST_ERGLOSS-SINKHORN-w630-blur0.05-tp2_emergency_ep0002.png
+exit code 0  Wed Oct 28 10:22:28 CET 2026
+-rw-rw-r-- 1 stud_schonfeld stud_schonfeld 1050293306 Oct 28 10:20 checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_10_28_10h11min_nxi25_D384_N256_C2_flip0.0_START_FLAT2400_CPS_INPAINT_DIFF-v_DIFFTEST_ERGLOSS-SINKHORN-w630-blur0.05-tp2_ep0002.pt
+=== 1b: resume from checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_10_28_10h11min_nxi25_D384_N256_C2_flip0.0_START_FLAT2400_CPS_INPAINT_DIFF-v_DIFFTEST_ERGLOSS-SINKHORN-w630-blur0.05-tp2_ep0002.pt ===
+  Datensatz: /home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/ergodic_dataset_lm_nxi25.db
+
+======================================================================
+  Particle Cross-Attention Diffusion (v-pred, cosine VP)
+  device=cuda  nxi=25  D=384  n_particles=256
+  epochs=3  sample_mode=uniform
+  CFG: p_drop=0.1  cfg_weight=2.0
+======================================================================
+  Precomputing 128x128 density grids for all shapes (this takes a moment)...
+  Loaded 6816 train shapes and 48 val shapes from DB
+  Training: 6816 shapes, 13632 samples
+  Model params: 87,494,018
+
+  Ergodic loss term active: metric=sinkhorn, weight=630.0, blur=0.05, scaling=0.5, t_power=2.0
+  Resumed from epoch 2 (loss=5.24062)
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_28_10h11min_nxi25_D384_N256_C2_flip0.0_START_FLAT2400_CPS_INPAINT_DIFF-v_DIFFTEST_ERGLOSS-SINKHORN-w630-blur0.05-tp2_ep0002.pt
+  Training complete!
+  Checkpoint saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_10_28_10h11min_nxi25_D384_N256_C2_flip0.0_START_FLAT2400_CPS_INPAINT_DIFF-v_DIFFTEST_ERGLOSS-SINKHORN-w630-blur0.05-tp2_final.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_28_10h11min_nxi25_D384_N256_C2_flip0.0_START_FLAT2400_CPS_INPAINT_DIFF-v_DIFFTEST_ERGLOSS-SINKHORN-w630-blur0.05-tp2_ep0003.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_28_10h11min_nxi25_D384_N256_C2_flip0.0_START_FLAT2400_CPS_INPAINT_DIFF-v_DIFFTEST_ERGLOSS-SINKHORN-w630-blur0.05-tp2_train.png
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_28_10h11min_nxi25_D384_N256_C2_flip0.0_START_FLAT2400_CPS_INPAINT_DIFF-v_DIFFTEST_ERGLOSS-SINKHORN-w630-blur0.05-tp2_holdout.png
+-rw-rw-r-- 1 stud_schonfeld stud_schonfeld 350081327 Oct 28 10:31 checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_10_28_10h11min_nxi25_D384_N256_C2_flip0.0_START_FLAT2400_CPS_INPAINT_DIFF-v_DIFFTEST_ERGLOSS-SINKHORN-w630-blur0.05-tp2_final.pt
+=== 2: checkpoint metadata, model_zoo load, sampling ===
+{'objective': 'diffusion', 'diff_pred': 'v', 'diff_schedule': 'cosine-vp', 'diff_eta': 1.0, 'start_cond': True, 'start_inpaint': True, 'lambda_erg': 630.0, 'epoch': 2}
+eta=1.0: cps range [-1.279, 2.990]  std 0.679
+eta=0.0: cps range [-1.397, 2.457]  std 0.684
+model_zoo load + sampling OK
+PASS  end: Wed Oct 28 10:33:59 CET 2026

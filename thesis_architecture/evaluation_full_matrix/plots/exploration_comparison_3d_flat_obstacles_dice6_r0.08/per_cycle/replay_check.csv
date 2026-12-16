@@ -1,0 +1,15 @@
+kernel,method,mode,rounds,init_exact_share,init_rel_diff_median,ref_ratio_median,ref_ratio_p10,ref_ratio_p90
+rbf,linadam,replay,875,1,6.209e-06,1,1,1
+rbf,lintsvec,replay,875,1,5.932e-06,1,0.9994,1
+rbf,unet630,replay,875,0.8069,0.0002685,1,0.9892,1.01
+rbf,nooffset200,replay,875,0.7954,0.00024,1,0.9903,1.007
+rbf,dit630,replay,875,0.7829,0.0002225,1,0.9951,1.008
+rbf,dits_old,replay,875,0.8777,0.0001096,1,0.9966,1.005
+rbf,selfsup,replay,875,0.9234,1.633e-05,1,0.9988,1.001
+ak,linadam,replay,875,1,5.867e-06,1,1,1
+ak,lintsvec,replay,875,1,5.791e-06,1,0.9995,1
+ak,unet630,replay,875,0.8411,0.0002412,1,0.9917,1.005
+ak,nooffset200,replay,875,0.8389,0.0001705,1,0.996,1.006
+ak,dit630,replay,875,0.8331,0.0001218,1,0.9956,1.003
+ak,dits_old,replay,875,0.9051,5.963e-05,1,0.9986,1.001
+ak,selfsup,replay,875,0.9269,1.411e-05,1,0.9988,1.001

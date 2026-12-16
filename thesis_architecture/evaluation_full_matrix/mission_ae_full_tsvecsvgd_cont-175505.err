@@ -1,0 +1,17 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+WARNING:2026-10-21 10:21:59,741:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/run_mission_eval.py:301: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  st.belief.observe(torch.as_tensor(row['obs_pts'], device=ctx.device),
+WARNING:2026-10-21 10:23:11,613:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+WARNING:2026-10-21 10:23:11,613:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+WARNING:2026-10-21 10:23:11,613:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+WARNING:2026-10-21 10:23:11,613:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+WARNING:2026-10-21 10:23:11,613:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+WARNING:2026-10-21 10:23:11,614:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/scipy/_lib/_util.py:307: UserWarning: One of the clusters is empty. Re-run kmeans with a different initialization.
+  return fun(*args, **kwargs)
+/home/stud_schonfeld/miniconda3/envs/thesis/lib/python3.13/site-packages/scipy/_lib/_util.py:307: UserWarning: One of the clusters is empty. Re-run kmeans with a different initialization.
+  return fun(*args, **kwargs)
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-10-21T15:50:21.762] error: *** JOB 175505 ON cn11 CANCELLED AT 2026-10-21T15:50:21 DUE to SIGNAL Terminated ***
+[2026-10-21T15:50:21.763] error: *** STEP 175505.0 ON cn11 CANCELLED AT 2026-10-21T15:50:21 DUE to SIGNAL Terminated ***

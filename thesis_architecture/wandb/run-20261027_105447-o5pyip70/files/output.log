@@ -1,0 +1,4 @@
+  Ergodic loss term active: metric=sinkhorn, weight=1890.0, blur=0.05, scaling=0.5, t_power=2.0
+Training:  21%|██        | 38/180 [4:00:13<14:53:00, 377.33s/ep, cfm=0.53013, erg=7.25e-04, loss=1.89965, lr=9.36e-05]
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_27_10h46min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG75_ERGLOSS-SINKHORN-w1890-blur0.05-tp2_ep0010.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_27_10h46min_nxi25_D384_N256_C25_flip0.0_START_FLAT2400_CPS_INPAINT_LAMERG75_ERGLOSS-SINKHORN-w1890-blur0.05-tp2_ep0020.pt

@@ -1,0 +1,12 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+WARNING:2026-09-01 14:46:07,076:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /home/stud_schonfeld/.netrc.
+wandb: Currently logged in as: philipp-k-schoenfeld (philipp-k-schoenfeld-tu-darmstadt) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run p2bwvx1v
+wandb: Tracking run with wandb version 0.28.1
+wandb: Run data is saved locally in /home/stud_schonfeld/Master_thesis/thesis_architecture/wandb/run-20260901_144849-p2bwvx1v
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Resuming run flow_matching_particle_ergodic_date_09_01_14h45min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_WARMLOSS_LENLOSS-w1_ERGLOSS-SINKHORN-w1300-blur0.05-tp2
+wandb: ⭐️ View project at https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching
+wandb: 🚀 View run at https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching/runs/p2bwvx1v
+Training:   0%|          | 0/90 [00:00<?, ?ep/s]Training:   0%|          | 0/90 [08:32<?, ?ep/s, cfm=7.13100, erg=1.58e-02, loss=308.94668, lr=4.73e-05]Training:   1%|          | 1/90 [08:32<12:39:46, 512.20s/ep, cfm=7.13100, erg=1.58e-02, loss=308.94668, lr=4.73e-05]Training:   2%|▏         | 2/90 [17:03<12:30:46, 511.89s/ep, cfm=7.13100, erg=1.58e-02, loss=308.94668, lr=4.73e-05]Training:   3%|▎         | 3/90 [25:35<12:21:49, 511.60s/ep, cfm=7.13100, erg=1.58e-02, loss=308.94668, lr=4.73e-05]Training:   4%|▍         | 4/90 [34:06<12:12:58, 511.38s/ep, cfm=7.13100, erg=1.58e-02, loss=308.94668, lr=4.73e-05]Training:   6%|▌         | 5/90 [42:37<12:04:11, 511.19s/ep, cfm=7.13100, erg=1.58e-02, loss=308.94668, lr=4.73e-05]Training:   7%|▋         | 6/90 [51:08<11:55:39, 511.19s/ep, cfm=7.13100, erg=1.58e-02, loss=308.94668, lr=4.73e-05]Training:   8%|▊         | 7/90 [59:39<11:47:12, 511.24s/ep, cfm=7.13100, erg=1.58e-02, loss=308.94668, lr=4.73e-05]Training:   9%|▉         | 8/90 [1:08:10<11:38:45, 511.29s/ep, cfm=7.13100, erg=1.58e-02, loss=308.94668, lr=4.73e-05][2026-09-01T16:03:03.763] error: *** JOB 146005 ON cn02 CANCELLED AT 2026-09-01T16:03:03 DUE to SIGNAL Terminated ***

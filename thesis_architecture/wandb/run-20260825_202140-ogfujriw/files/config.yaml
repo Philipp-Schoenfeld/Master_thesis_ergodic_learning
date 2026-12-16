@@ -1,0 +1,227 @@
+_wandb:
+    value:
+        cli_version: 0.28.1
+        e:
+            mnepuwc649whjx6ckl9108hgw6hmbsjc:
+                args:
+                    - --D
+                    - "384"
+                    - --n_particles
+                    - "256"
+                    - --nxi
+                    - "64"
+                    - --copies_per_char
+                    - "5"
+                    - --p_flip
+                    - "0.0"
+                    - --epochs
+                    - "40"
+                    - --mini_batch
+                    - "128"
+                    - --lr
+                    - "1e-4"
+                    - --save_every
+                    - "5"
+                    - --viz_every
+                    - "5"
+                    - --keep_checkpoints
+                    - "1"
+                    - --p_drop_length
+                    - "0.1"
+                    - --cfg_weight
+                    - "2.0"
+                    - --lambda_erg
+                    - "1300"
+                    - --erg_metric
+                    - sinkhorn
+                    - --sinkhorn_blur
+                    - "0.05"
+                    - --erg_t_power
+                    - "2"
+                    - --db
+                    - ergodic_dataset_length.db
+                    - --tag
+                    - TEST
+                    - --use_wandb
+                codePath: thesis_architecture/flow_matching_runner_length.py
+                codePathLocal: flow_matching_runner_length.py
+                cpu_count: 20
+                cpu_count_logical: 20
+                cudaVersion: "13.0"
+                disk:
+                    /:
+                        total: "1888559685632"
+                        used: "16042852352"
+                email: philipp.k.schoenfeld@gmail.com
+                executable: /home/stud_schonfeld/miniconda3/envs/thesis/bin/python
+                git:
+                    remote: git@github.com:Philipp-Schoenfeld/Master_thesis_ergodic_learning.git
+                gpu: Tesla V100-DGXS-32GB
+                gpu_count: 1
+                gpu_nvidia:
+                    - architecture: Volta
+                      cudaCores: 5120
+                      memoryTotal: "34359738368"
+                      name: Tesla V100-DGXS-32GB
+                      uuid: GPU-f5f9f8ae-05c1-108a-5e84-f0f742182251
+                host: dgx-station
+                memory:
+                    total: "270165008384"
+                os: Linux-6.8.0-124-generic-x86_64-with-glibc2.39
+                program: /home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_length.py
+                python: CPython 3.13.14
+                root: /home/stud_schonfeld/Master_thesis/thesis_architecture
+                slurm:
+                    cluster_name: iascluster
+                    conf: /var/spool/slurmd/conf-cache/slurm.conf
+                    cpus_on_node: "4"
+                    cpus_per_task: "4"
+                    gpus_on_node: "1"
+                    gtids: "0"
+                    job_account: ias-student
+                    job_cpus_per_node: "4"
+                    job_dependency: afterany:136482
+                    job_end_time: "1787724857"
+                    job_exclusive: "NO"
+                    job_gid: "2191"
+                    job_gpus: "1"
+                    job_id: "136483"
+                    job_name: len_test
+                    job_nodelist: dgx-station
+                    job_num_nodes: "1"
+                    job_oversubscribe: "NO"
+                    job_partition: stud
+                    job_qos: normal
+                    job_sluid: sA1XM0WP8G5X00
+                    job_start_time: "1787681657"
+                    job_uid: "2191"
+                    job_user: stud_schonfeld
+                    jobid: "136483"
+                    localid: "0"
+                    mem_per_node: "32768"
+                    nnodes: "1"
+                    nodeid: "0"
+                    nodelist: dgx-station
+                    oom_kill_step: "0"
+                    prio_process: "0"
+                    procid: "0"
+                    step_id: "-5"
+                    stepid: "-5"
+                    submit_dir: /home/stud_schonfeld/Master_thesis/thesis_architecture
+                    submit_host: mn
+                    task_pid: "1007556"
+                    tasks_per_node: "1"
+                    topology_addr: dgx-station
+                    topology_addr_pattern: node
+                    tres_per_task: cpu=4
+                startedAt: "2026-08-25T18:21:40.889735Z"
+                writerId: mnepuwc649whjx6ckl9108hgw6hmbsjc
+        m: []
+        python_version: 3.13.14
+        t:
+            "1":
+                - 1
+                - 12
+            "2":
+                - 1
+                - 12
+            "3":
+                - 2
+                - 13
+                - 16
+            "4": 3.13.14
+            "5": 0.28.1
+            "12": 0.28.1
+            "13": linux-x86_64
+D:
+    value: 384
+bspline_deg:
+    value: 5
+bspline_pts:
+    value: 512
+cfg_weight:
+    value: 2
+copies_per_char:
+    value: 5
+db:
+    value: ergodic_dataset_length.db
+epochs:
+    value: 40
+erg_K:
+    value: 8
+erg_metric:
+    value: sinkhorn
+erg_pts:
+    value: 128
+erg_t_power:
+    value: 2
+keep_checkpoints:
+    value: 1
+lambda_erg:
+    value: 1300
+load_model:
+    value: null
+log_ref:
+    value: 11.17518138885498
+log_scale:
+    value: 0.4421550240427925
+lr:
+    value: 0.0001
+mini_batch:
+    value: 128
+n_flat:
+    value: 2145
+n_gen:
+    value: 5
+n_particles:
+    value: 256
+nd:
+    value: 2
+noise_std:
+    value: 0.015
+nxi:
+    value: 64
+p_drop:
+    value: 0.1
+p_drop_length:
+    value: 0.1
+p_flip:
+    value: 0
+resume:
+    value: null
+rot_range:
+    value: 20
+run_name:
+    value: null
+run_str:
+    value: flow_matching_particle_ergodic_date_08_25_20h14min_nxi64_D384_N256_C5_flip0.0_START_FLAT2145_LEN-pd0.1_TEST_ERGLOSS-SINKHORN-w1300-blur0.05-tp2
+sample_mode:
+    value: uniform
+save_every:
+    value: 5
+save_model:
+    value: /home/stud_schonfeld/Master_thesis/thesis_architecture/checkpoints/cond_particles_crossattn.pt
+scale_range:
+    value:
+        - 0.75
+        - 1.25
+sinkhorn_blur:
+    value: 0.05
+sinkhorn_ratio:
+    value: 1
+sinkhorn_scaling:
+    value: 0.5
+steps:
+    value: 100
+tag:
+    value: TEST
+timestamp:
+    value: date_08_25_20h14min
+trans_range:
+    value: 0.08
+use_wandb:
+    value: true
+viz_every:
+    value: 5
+wandb_project:
+    value: flow-matching

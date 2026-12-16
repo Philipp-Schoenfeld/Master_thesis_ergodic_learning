@@ -1,0 +1,22 @@
+Aufgabe 2: Formen 296 bis 445
+Knoten: cn09   Start: Tue Aug 25 16:47:52 CEST 2026
+  Datenbank : ergodic_dataset_length_part2.db
+  Formen    : 149  (fertig: 0)
+  Checkpoints: [100, 150, 200, 300, 500, 750, 1000, 1250, 1500, 2000, 2500, 3000, 5000, 7500, 10000]
+  tsteps=400  Konvergenz bei <1.0% Wachstum
+  [1/149] organic_38             15 Varianten  L 6.04 -> 17.75   93.1s  (Rest ~3.8 h)
+  [2/149] rand_gmm_133           15 Varianten  L 7.88 -> 19.14   90.2s  (Rest ~3.7 h)
+  [3/149] rand_gmm_160           15 Varianten  L 6.14 -> 21.30   91.5s  (Rest ~3.7 h)
+  [4/149] rand_gmm_111           15 Varianten  L 6.07 -> 22.08  111.0s  (Rest ~4.5 h)
+  [5/149] rand_gmm_complex_39    15 Varianten  L 9.09 -> 27.25   91.1s  (Rest ~3.6 h)
+  [6/149] rand_ana_poly_11       15 Varianten  L 3.23 -> 15.25   91.3s  (Rest ~3.6 h)
+  [7/149] P                      15 Varianten  L 5.83 -> 15.61  106.9s  (Rest ~4.2 h)
+  [8/149] rand_ana_poly_119       9 Varianten  L 4.39 -> 5.59   13.4s  (Rest ~0.5 h)
+  [9/149] rand_ana_poly_complex_38 15 Varianten  L 8.01 -> 13.37   87.1s  (Rest ~3.4 h)
+  [10/149] rand_ana_poly_74       15 Varianten  L 5.27 -> 21.55   86.3s  (Rest ~3.3 h)
+  [11/149] rand_gmm_complex_63    15 Varianten  L 9.70 -> 24.92   90.6s  (Rest ~3.5 h)
+  [12/149] rand_gmm_98            15 Varianten  L 5.09 -> 21.33   78.1s  (Rest ~3.0 h)
+  [13/149] rand_ana_poly_88       15 Varianten  L 4.51 -> 17.77   88.4s  (Rest ~3.3 h)
+  [14/149] rand_ana_poly_complex_68 15 Varianten  L 5.18 -> 20.95   88.3s  (Rest ~3.3 h)
+  [15/149] rand_ana_poly_59       15 Varianten  L 4.07 -> 13.40   80.8s  (Rest ~3.0 h)
+Ende: Tue Aug 25 17:09:43 CEST 2026

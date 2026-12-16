@@ -1,0 +1,53 @@
+NVIDIA GeForce RTX 2080 Ti, 11264 MiB
+[test2] Tue Oct 20 15:47:42 CEST 2026 refiner=sun: 2 shapes, none_known, ucb, 6 methods, REAL n_init=30/n_iters=1500, max_rounds=1
+[mission] 2 shapes: ['A', 'greek_upper_0']
+[mission] 6 mission sets x 2 shapes; 30 candidates x 1500 refinement iterations per round; refiner=sun, svgd=mixed, workers=6
+[mission] cfm/ucb/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 95 s, 1.9 min
+[mission] cfm/ucb/none_known FINISHED: 0/2 shapes reached 99%, 1.9 min (planning 0.3 min, SVGD 0.5 min)
+[mission] selfsup/ucb/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 63 s, 1.9 min
+[mission] selfsup/ucb/none_known FINISHED: 0/2 shapes reached 99%, 1.9 min (planning 0.0 min, SVGD 0.5 min)
+[mission] ebm/ucb/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 32 s, 1.9 min
+[mission] ebm/ucb/none_known FINISHED: 0/2 shapes reached 99%, 1.9 min (planning 0.0 min, SVGD 0.5 min)
+[mission] linear/ucb/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 94 s, 3.4 min
+[mission] linear/ucb/none_known FINISHED: 0/2 shapes reached 99%, 3.4 min (planning 0.0 min, SVGD 0.5 min)
+[mission] random_walk/ucb/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 63 s, 3.4 min
+[mission] random_walk/ucb/none_known FINISHED: 0/2 shapes reached 99%, 3.4 min (planning 0.0 min, SVGD 0.5 min)
+[mission] heuristic/ucb/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 32 s, 3.4 min
+[mission] heuristic/ucb/none_known FINISHED: 0/2 shapes reached 99%, 3.4 min (planning 0.0 min, SVGD 0.5 min)
+[mission] done in 0.06 h -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_ae_test2_20261020_sun (uniform-target fallbacks: 0, rounds without a full-unit plan: 0)
+[test2] Tue Oct 20 15:51:46 CEST 2026 refiner=sun exit code 0 after 244 s
+[test2] Tue Oct 20 15:51:46 CEST 2026 refiner=tsvec: 2 shapes, none_known, ucb, 6 methods, REAL n_init=30/n_iters=1500, max_rounds=1
+[mission] 2 shapes: ['A', 'greek_upper_0']
+[mission] 6 mission sets x 2 shapes; 30 candidates x 1500 refinement iterations per round; refiner=tsvec, svgd=mixed, workers=6
+[mission] cfm/ucb/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 11 s, 0.5 min
+[mission] cfm/ucb/none_known FINISHED: 0/2 shapes reached 99%, 0.5 min (planning 0.3 min, SVGD 0.1 min)
+[mission] selfsup/ucb/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 7 s, 0.5 min
+[mission] selfsup/ucb/none_known FINISHED: 0/2 shapes reached 99%, 0.5 min (planning 0.0 min, SVGD 0.0 min)
+[mission] ebm/ucb/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 4 s, 0.5 min
+[mission] ebm/ucb/none_known FINISHED: 0/2 shapes reached 99%, 0.5 min (planning 0.0 min, SVGD 0.0 min)
+[mission] linear/ucb/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 7 s, 0.6 min
+[mission] linear/ucb/none_known FINISHED: 0/2 shapes reached 99%, 0.6 min (planning 0.0 min, SVGD 0.1 min)
+[mission] random_walk/ucb/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 3 s, 0.6 min
+[mission] random_walk/ucb/none_known FINISHED: 0/2 shapes reached 99%, 0.6 min (planning 0.0 min, SVGD 0.1 min)
+[mission] heuristic/ucb/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 3 s, 0.7 min
+[mission] heuristic/ucb/none_known FINISHED: 0/2 shapes reached 99%, 0.7 min (planning 0.0 min, SVGD 0.0 min)
+[mission] done in 0.01 h -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_ae_test2_20261020 (uniform-target fallbacks: 0, rounds without a full-unit plan: 0)
+[test2] Tue Oct 20 15:53:03 CEST 2026 refiner=tsvec exit code 0 after 77 s
+[test2] Tue Oct 20 15:53:03 CEST 2026 refiner=tsvec_svgd: 2 shapes, none_known, ucb, 6 methods, REAL n_init=30/n_iters=1500, max_rounds=1
+[mission] 2 shapes: ['A', 'greek_upper_0']
+[mission] 6 mission sets x 2 shapes; 30 candidates x 1500 refinement iterations per round; refiner=tsvec_svgd, svgd=mixed, workers=6
+[mission] cfm/ucb/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 10 s, 0.5 min
+[mission] cfm/ucb/none_known FINISHED: 0/2 shapes reached 99%, 0.5 min (planning 0.3 min, SVGD 0.1 min)
+[mission] selfsup/ucb/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 7 s, 0.5 min
+[mission] selfsup/ucb/none_known FINISHED: 0/2 shapes reached 99%, 0.5 min (planning 0.0 min, SVGD 0.0 min)
+[mission] ebm/ucb/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 4 s, 0.5 min
+[mission] ebm/ucb/none_known FINISHED: 0/2 shapes reached 99%, 0.5 min (planning 0.0 min, SVGD 0.0 min)
+[mission] random_walk/ucb/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 3 s, 0.6 min
+[mission] random_walk/ucb/none_known FINISHED: 0/2 shapes reached 99%, 0.6 min (planning 0.0 min, SVGD 0.1 min)
+[mission] linear/ucb/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 7 s, 0.6 min
+[mission] linear/ucb/none_known FINISHED: 0/2 shapes reached 99%, 0.6 min (planning 0.0 min, SVGD 0.1 min)
+[mission] heuristic/ucb/none_known round 1: 2 shapes planned, 0/2 at >= 99%, SVGD batch 3 s, 0.6 min
+[mission] heuristic/ucb/none_known FINISHED: 0/2 shapes reached 99%, 0.6 min (planning 0.0 min, SVGD 0.1 min)
+[mission] done in 0.01 h -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/mission_ae_test2_20261020_tsvec_svgd (uniform-target fallbacks: 0, rounds without a full-unit plan: 0)
+[test2] Tue Oct 20 15:54:20 CEST 2026 refiner=tsvec_svgd exit code 0 after 77 s
+[test2] Tue Oct 20 15:54:20 CEST 2026 done -- read each refiner's per-(method) 'SVGD batch Xs' line above.

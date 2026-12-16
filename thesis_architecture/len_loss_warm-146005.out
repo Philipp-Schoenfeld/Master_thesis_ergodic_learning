@@ -1,0 +1,21 @@
+Warmstart+Loss-Lauf: TAG=WARMLOSS  LR=1e-4  CFG=2.0  PDROPLEN=0.1  LENFREQ=linear  LAMBDA_LENGTH=1.0
+Knoten: cn02   Start: Tue Sep  1 14:45:42 CEST 2026
+Setze fort von: checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_08_31_13h42min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_LINEARFREQ_FROMSTART_WARMLOSS_LENLOSS-w1_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0110.pt
+  Datensatz: /home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/ergodic_dataset_length.db
+
+======================================================================
+  Particle Cross-Attention Flow Matching
+  device=cuda  nxi=64  D=384  n_particles=256
+  epochs=200  sample_mode=uniform
+  CFG: p_drop=0.1  cfg_weight=2.0
+======================================================================
+  Precomputing 128x128 density grids (dedupliziert)...
+  Laenge: 2.14 bis 45.67  log_ref=11.05  log_scale=0.404
+  Loaded 20593 train shapes and 416 val shapes from DB
+  Dichtekarten: 1136 eindeutige fuer 20593 Varianten (71 MB statt 1287 MB)
+  Training: 20593 shapes, 41186 samples
+  Laengenkodierung: linear, Bereich = 0.53 Perioden der niedrigsten Frequenz
+  Model params: 87,663,746
+
+  Ergodic loss term active: metric=sinkhorn, weight=1300.0, blur=0.05, scaling=0.5, t_power=2.0
+  Resumed from epoch 110 (loss=310.00243)

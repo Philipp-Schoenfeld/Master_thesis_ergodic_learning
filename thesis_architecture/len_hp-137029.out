@@ -1,0 +1,22 @@
+Punkt der Suche: TAG=HAUPT  LR=1e-4  CFG=2.0  LOGSCALE=auto  PDROPLEN=0.1
+  Datensatz: /home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/ergodic_dataset_length.db
+
+======================================================================
+  Particle Cross-Attention Flow Matching
+  device=cuda  nxi=64  D=384  n_particles=256
+  epochs=400  sample_mode=uniform
+  CFG: p_drop=0.1  cfg_weight=2.0
+======================================================================
+  Precomputing 128x128 density grids for all shapes (this takes a moment)...
+  Laenge: 2.14 bis 45.67  log_ref=11.05  log_scale=0.404
+  Loaded 20593 train shapes and 416 val shapes from DB
+  Training: 20593 shapes, 41186 samples
+  Model params: 87,663,746
+
+  Ergodic loss term active: metric=sinkhorn, weight=1300.0, blur=0.05, scaling=0.5, t_power=2.0
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_08_26_13h29min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_HAUPT_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0010.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_08_26_13h29min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_HAUPT_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0020.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_08_26_13h29min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_HAUPT_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0020.pt
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_08_26_13h29min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_HAUPT_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0030.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_08_26_13h29min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_HAUPT_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0040.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_08_26_13h29min_nxi64_D384_N256_C2_flip0.0_START_FLAT7540_LEN-pd0.1_HAUPT_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0040.pt

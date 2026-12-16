@@ -1,0 +1,7 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+/home/stud_schonfeld/miniconda3/envs/thesis/bin/python: Error while finding module specification for 'exploration_optimierung.policy.oracle' (ModuleNotFoundError: No module named 'exploration_optimierung')
+srun: error: cn04: task 0: Exited with exit code 1
+/home/stud_schonfeld/miniconda3/envs/thesis/bin/python: Error while finding module specification for 'exploration_optimierung.policy.ppo' (ModuleNotFoundError: No module named 'exploration_optimierung')
+srun: error: cn04: task 0: Exited with exit code 1
+/home/stud_schonfeld/miniconda3/envs/thesis/bin/python: Error while finding module specification for 'exploration_optimierung.policy.evaluate' (ModuleNotFoundError: No module named 'exploration_optimierung')
+srun: error: cn04: task 0: Exited with exit code 1

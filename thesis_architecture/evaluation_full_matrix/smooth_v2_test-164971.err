@@ -1,0 +1,15 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+WARNING:2026-10-09 12:06:41,147:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+Traceback (most recent call last):
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/test_smoothness_comparison_v2.py", line 124, in <module>
+    test_end_to_end_dry_run()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/test_smoothness_comparison_v2.py", line 103, in test_end_to_end_dry_run
+    out, dt = run_cli(RUNNER, '--dry_run', '--shapes', 'A', '--n_init', '3',
+              ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      '--n_iters', '5', '--out_tag', out_tag)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/test_smoothness_comparison_v2.py", line 55, in run_cli
+    raise AssertionError(f"{os.path.basename(script)} failed with exit code {r.returncode}")
+AssertionError: run_smoothness_comparison_v2.py failed with exit code 1
+srun: error: dgx-station: task 0: Exited with exit code 1

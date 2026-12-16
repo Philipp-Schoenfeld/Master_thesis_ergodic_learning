@@ -1,0 +1,12 @@
+,reached,reached,it_median,it_median,time_median,time_median
+group,extreme,literature,extreme,literature,extreme,literature
+solver,,,,,,
+fourier_gd,0.1,1.0,1000.0,300.0,1.22468,0.674349
+fourier_gn,1.0,1.0,10.0,5.0,0.0175776,0.130845
+kernel_erg,0.0,0.6,,650.0,,1.78331
+mmd,0.0,1.0,,650.0,,2.10949
+ce,0.8,1.0,1000.0,250.0,0.742153,0.2429555
+svgd,0.6,1.0,725.0,300.0,1.167185,0.457149
+tsvec,1.0,1.0,50.0,35.0,0.0902926,0.0623865
+sun_stein,1.0,1.0,650.0,200.0,4.21453,1.55803
+sun_sinkhorn,1.0,1.0,150.0,100.0,2.74873,1.86247

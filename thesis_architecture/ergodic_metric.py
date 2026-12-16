@@ -165,12 +165,24 @@ class ErgodicLoss(nn.Module):
         sinkhorn_ratio: with metric='both', the factor on the Sinkhorn part
                  before the two are summed. The two measures differ by roughly
                  an order of magnitude on real batches, so this is not cosmetic.
+        unroll_steps / unroll_weight (opt-in, 2026-12-10; default 0 = off, the
+                 previous behaviour bit for bit): solver-aware term. x1_hat is
+                 taken `unroll_steps` damped Gauss-Newton steps of the TSVEC
+                 refiner further (`solver_unroll.SolverUnroll`, differentiable),
+                 and the mean spectral error (K = unroll_K) over those states is
+                 added with its own weight and the same t-ramp. The caller
+                 multiplies the whole return value by `weight`, so the term enters
+                 as unroll_weight / weight inside it: total = weight * ErgLoss +
+                 unroll_weight * unrolled error.
+        unroll_pin_first: hold control point 0 during the unroll, as the
+                 refiner's start pin does.
     """
 
     def __init__(self, nxi=25, K=8, pts=128, deg=5, weight=1.0, t_power=2.0,
                  weighted_target=True, metric='fourier',
                  sinkhorn_blur=0.05, sinkhorn_p=2, sinkhorn_scaling=0.5,
-                 sinkhorn_ratio=1.0):
+                 sinkhorn_ratio=1.0, unroll_steps=0, unroll_weight=0.0,
+                 unroll_K=10, unroll_pin_first=True):
         super().__init__()
         if metric not in ('fourier', 'sinkhorn', 'both'):
             raise ValueError(f"unknown metric: {metric}")
@@ -186,6 +198,15 @@ class ErgodicLoss(nn.Module):
         self.register_buffer('Lambda', torch.tensor(Lambda, dtype=torch.float32))
         self.register_buffer('B', torch.from_numpy(
             bspline_basis_matrix(nxi, pts, deg)))
+
+        self.unroll = None
+        self.unroll_steps, self.unroll_weight = int(unroll_steps), float(unroll_weight)
+        self.unroll_pin_first = bool(unroll_pin_first)
+        if self.unroll_steps > 0 and self.unroll_weight > 0.0:
+            if weight <= 0.0:
+                raise ValueError('the unroll term rides on the ErgLoss: weight must be > 0')
+            from solver_unroll import SolverUnroll
+            self.unroll = SolverUnroll(nxi=nxi, pts=128, deg=deg, K=unroll_K)
 
         self._sinkhorn = None
         if metric in ('sinkhorn', 'both'):
@@ -211,6 +232,9 @@ class ErgodicLoss(nn.Module):
                             f"scaling={self.sinkhorn_scaling}")
         if self.metric == 'both':
             bits.append(f"sinkhorn_ratio={self.sinkhorn_ratio}")
+        if self.unroll is not None:
+            bits.append(f"unroll_steps={self.unroll_steps}, unroll_weight={self.unroll_weight}, "
+                        f"unroll_K={self.unroll.K}, pin_first={self.unroll_pin_first}")
         return ', '.join(bits)
 
     def render(self, cps):
@@ -248,12 +272,29 @@ class ErgodicLoss(nn.Module):
 
         return (err, parts) if return_parts else err
 
+    def unrolled_error(self, x1_hat, particles):
+        """(B,) mean spectral error over the `unroll_steps` refiner states after x1_hat."""
+        phi = self.unroll.target_from_particles(particles, self.weighted_target)
+        return self.unroll.unroll_loss(x1_hat, phi, self.unroll_steps, self.unroll_pin_first)
+
     def forward(self, x1_hat, particles, t, return_parts=False):
         """Scalar loss term. x1_hat: (B, nxi, 2), particles: (B, N, 3), t: (B,)"""
         out = self.coverage_error(x1_hat, particles, return_parts=return_parts)
         err, parts = out if return_parts else (out, None)
         if self.t_power > 0:
             err = err * t.float() ** self.t_power
+        if self.unroll is None:
+            if return_parts:
+                return err.mean(), {k: v.mean().detach() for k, v in parts.items()}
+            return err.mean()
+        # opt-in solver-aware term (see class docstring)
+        u = self.unrolled_error(x1_hat, particles)
+        if self.t_power > 0:
+            u = u * t.float() ** self.t_power
+        loss = err.mean() + (self.unroll_weight / self.weight) * u.mean()
+        self.last_unroll = u.mean().detach()          # for logging by callers without return_parts
         if return_parts:
-            return err.mean(), {k: v.mean().detach() for k, v in parts.items()}
-        return err.mean()
+            parts = {k: v.mean().detach() for k, v in parts.items()}
+            parts['unroll'] = u.mean().detach()
+            return loss, parts
+        return loss

@@ -1,0 +1,36 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+WARNING:2026-10-12 11:20:50,513:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /home/stud_schonfeld/.netrc.
+wandb: Currently logged in as: philipp-k-schoenfeld (philipp-k-schoenfeld-tu-darmstadt) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run 4sjoizlk
+wandb: Tracking run with wandb version 0.28.1
+wandb: Run data is saved locally in /home/stud_schonfeld/Master_thesis/thesis_architecture/wandb/run-20261012_112943-4sjoizlk
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run flow_matching_particle_ergodic_date_10_12_11h20min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_PILOTBOTH5_ERGLOSS-SINKHORN-w1300-blur0.05-tp2
+wandb: ⭐️ View project at https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching
+wandb: 🚀 View run at https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching/runs/4sjoizlk
+Training:   0%|          | 0/5 [00:00<?, ?ep/s]Training:   0%|          | 0/5 [00:49<?, ?ep/s, cfm=1.63336, erg=3.65e-03, loss=6.38455, lr=1.00e-05]Training:  20%|██        | 1/5 [00:49<03:19, 49.88s/ep, cfm=1.63336, erg=3.65e-03, loss=6.38455, lr=1.00e-05]Training:  40%|████      | 2/5 [01:35<02:21, 47.25s/ep, cfm=1.63336, erg=3.65e-03, loss=6.38455, lr=1.00e-05]Training:  60%|██████    | 3/5 [02:20<01:32, 46.42s/ep, cfm=1.63336, erg=3.65e-03, loss=6.38455, lr=1.00e-05]Training:  80%|████████  | 4/5 [03:06<00:46, 46.10s/ep, cfm=1.63336, erg=3.65e-03, loss=6.38455, lr=1.00e-05]Training:  80%|████████  | 4/5 [03:51<00:46, 46.10s/ep, cfm=1.65858, erg=2.68e-03, loss=5.14804, lr=1.00e-05]Training: 100%|██████████| 5/5 [11:21<00:00, 208.00s/ep, cfm=1.65858, erg=2.68e-03, loss=5.14804, lr=1.00e-05]Training: 100%|██████████| 5/5 [11:21<00:00, 136.28s/ep, cfm=1.65858, erg=2.68e-03, loss=5.14804, lr=1.00e-05]
+wandb: updating run metadata
+wandb: uploading output.log; uploading wandb-summary.json
+wandb: 
+wandb: Run history:
+wandb:              epoch ▁▃▅▆█
+wandb:          train/cfm ▃▁▇█▆
+wandb:          train/erg █▄▃▂▁
+wandb: train/erg_weighted █▄▃▂▁
+wandb:         train/loss █▃▃▂▁
+wandb:           train/lr ▁▁▁▁▁
+wandb: 
+wandb: Run summary:
+wandb:              epoch 5
+wandb:          train/cfm 1.65858
+wandb:          train/erg 0.00268
+wandb: train/erg_weighted 3.48947
+wandb:         train/loss 5.14804
+wandb:           train/lr 1e-05
+wandb: 
+wandb: 🚀 View run flow_matching_particle_ergodic_date_10_12_11h20min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_PILOTBOTH5_ERGLOSS-SINKHORN-w1300-blur0.05-tp2 at: https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching/runs/4sjoizlk
+wandb: ⭐️ View project at: https://wandb.ai/philipp-k-schoenfeld-tu-darmstadt/flow-matching
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261012_112943-4sjoizlk/logs
+WARNING:2026-10-12 11:49:41,501:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.

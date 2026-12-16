@@ -1,0 +1,31 @@
+[job] Thu Oct  8 14:05:42 CEST 2026 full run -> results/svgd_convergence_fixedstart_ucb_20261008
+[svgd_conv] 12 shapes: ['A', 'greek_upper_0', 'korean_5', 'digit_5', 'a_lc', 'rand_gmm_10', 'rand_gmm_20', 'rand_ana_poly_10', 'rand_ana_poly_20', 'rand_ana_poly_30', 'rand_gmm_complex_0', 'rand_gmm_complex_10']
+[svgd_conv] block 13/36 (a_lc/ground_truth/ucb) submitted; 6 runs stored, 24 pending, 0 failed, 0.6 min
+[svgd_conv] block 14/36 (a_lc/half_known/ucb) submitted; 36 runs stored, 24 pending, 0 failed, 2.5 min
+[svgd_conv] block 15/36 (a_lc/ten_samples/ucb) submitted; 66 runs stored, 24 pending, 0 failed, 4.4 min
+[svgd_conv] block 16/36 (rand_gmm_10/ground_truth/ucb) submitted; 156 runs stored, 24 pending, 0 failed, 9.9 min
+[svgd_conv] block 17/36 (rand_gmm_10/half_known/ucb) submitted; 186 runs stored, 24 pending, 0 failed, 11.8 min
+[svgd_conv] block 18/36 (rand_gmm_10/ten_samples/ucb) submitted; 216 runs stored, 24 pending, 0 failed, 13.7 min
+[svgd_conv] block 19/36 (rand_gmm_20/ground_truth/ucb) submitted; 306 runs stored, 24 pending, 0 failed, 19.3 min
+[svgd_conv] block 20/36 (rand_gmm_20/half_known/ucb) submitted; 336 runs stored, 24 pending, 0 failed, 21.2 min
+[svgd_conv] block 21/36 (rand_gmm_20/ten_samples/ucb) submitted; 366 runs stored, 24 pending, 0 failed, 23.0 min
+[svgd_conv] block 22/36 (rand_ana_poly_10/ground_truth/ucb) submitted; 456 runs stored, 24 pending, 0 failed, 28.6 min
+[svgd_conv] block 23/36 (rand_ana_poly_10/half_known/ucb) submitted; 486 runs stored, 24 pending, 0 failed, 30.4 min
+[svgd_conv] block 24/36 (rand_ana_poly_10/ten_samples/ucb) submitted; 516 runs stored, 24 pending, 0 failed, 32.3 min
+[svgd_conv] block 25/36 (rand_ana_poly_20/ground_truth/ucb) submitted; 606 runs stored, 24 pending, 0 failed, 37.8 min
+[svgd_conv] block 26/36 (rand_ana_poly_20/half_known/ucb) submitted; 636 runs stored, 24 pending, 0 failed, 39.7 min
+[svgd_conv] block 27/36 (rand_ana_poly_20/ten_samples/ucb) submitted; 666 runs stored, 24 pending, 0 failed, 41.5 min
+[svgd_conv] block 28/36 (rand_ana_poly_30/ground_truth/ucb) submitted; 756 runs stored, 24 pending, 0 failed, 47.1 min
+[svgd_conv] block 29/36 (rand_ana_poly_30/half_known/ucb) submitted; 786 runs stored, 24 pending, 0 failed, 48.9 min
+[svgd_conv] block 30/36 (rand_ana_poly_30/ten_samples/ucb) submitted; 816 runs stored, 24 pending, 0 failed, 50.8 min
+[svgd_conv] block 31/36 (rand_gmm_complex_0/ground_truth/ucb) submitted; 906 runs stored, 24 pending, 0 failed, 56.4 min
+[svgd_conv] block 32/36 (rand_gmm_complex_0/half_known/ucb) submitted; 936 runs stored, 24 pending, 0 failed, 58.3 min
+[svgd_conv] block 33/36 (rand_gmm_complex_0/ten_samples/ucb) submitted; 966 runs stored, 24 pending, 0 failed, 60.1 min
+[svgd_conv] block 34/36 (rand_gmm_complex_10/ground_truth/ucb) submitted; 1056 runs stored, 24 pending, 0 failed, 65.7 min
+[svgd_conv] block 35/36 (rand_gmm_complex_10/half_known/ucb) submitted; 1086 runs stored, 24 pending, 0 failed, 67.6 min
+[svgd_conv] block 36/36 (rand_gmm_complex_10/ten_samples/ucb) submitted; 1116 runs stored, 24 pending, 0 failed, 69.4 min
+[svgd_conv] done: 1140 runs stored, 0 failed, 12 blocks already complete, 70.9 min -> /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/svgd_convergence_fixedstart_ucb_20261008/svgd_convergence.db
+[job] Thu Oct  8 15:17:01 CEST 2026 run finished with exit code 0
+[job] Thu Oct  8 15:17:01 CEST 2026 plots/tables
+[plot_svgd_convergence] wrote figures to /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/svgd_convergence_fixedstart_ucb_20261008/plots and convergence_summary.csv (1000 iterations)
+[plot_svgd_convergence] wrote figures to /home/stud_schonfeld/Master_thesis/thesis_architecture/evaluation_full_matrix/results/svgd_convergence_fixedstart_ucb_20261008/plots and convergence_summary_J.csv (1000 iterations)

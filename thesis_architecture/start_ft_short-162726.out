@@ -1,0 +1,34 @@
+Setze Finetune-Lauf fort von: checkpoints/cond_particles_crossattn_flow_matching_particle_ergodic_date_10_05_21h30min_nxi25_D384_N256_C15_flip0.0_START_FLAT1200_FTSHORT15x200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0062.pt
+  Datensatz: /home/stud_schonfeld/Master_thesis/thesis_architecture/ergodic_dataset_generator/ergodic_dataset_improved_final.db
+
+======================================================================
+  Particle Cross-Attention Flow Matching
+  device=cuda  nxi=25  D=384  n_particles=256
+  epochs=200  sample_mode=uniform
+  CFG: p_drop=0.1  cfg_weight=2.0
+======================================================================
+  Precomputing 128x128 density grids for all shapes (this takes a moment)...
+  Loaded 3408 train shapes and 72 val shapes from DB
+  Training: 3408 shapes, 17040 samples
+  Model params: 87,494,018
+
+  Ergodic loss term active: metric=sinkhorn, weight=1300.0, blur=0.05, scaling=0.5, t_power=2.0
+  Resumed from epoch 62 (loss=4.77260)
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_06_21h31min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_FTSHORT15x200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0070.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_06_21h31min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_FTSHORT15x200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0070.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_06_21h31min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_FTSHORT15x200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0080.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_06_21h31min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_FTSHORT15x200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0080.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_06_21h31min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_FTSHORT15x200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0090.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_06_21h31min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_FTSHORT15x200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0090.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_06_21h31min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_FTSHORT15x200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0100.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_06_21h31min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_FTSHORT15x200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0100.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_06_21h31min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_FTSHORT15x200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0110.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_06_21h31min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_FTSHORT15x200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0110.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_06_21h31min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_FTSHORT15x200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0120.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_06_21h31min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_FTSHORT15x200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0120.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_06_21h31min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_FTSHORT15x200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0130.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_06_21h31min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_FTSHORT15x200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0130.pt
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_date_10_06_21h31min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_FTSHORT15x200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0140.png
+  alter Stand entfernt: cond_particles_crossattn_flow_matching_particle_ergodic_date_10_06_21h31min_nxi25_D384_N256_C5_flip0.0_START_FLAT1200_FTSHORT15x200_ERGLOSS-SINKHORN-w1300-blur0.05-tp2_ep0140.pt
+
+  [!] Training interrupted at epoch 150. Saving emergency state...

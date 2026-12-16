@@ -1,0 +1,233 @@
+_wandb:
+    value:
+        cli_version: 0.28.1
+        e:
+            4k58p0o3l4z37lb1ev5p0n4or7dvdmqw:
+                args:
+                    - --D
+                    - "384"
+                    - --n_particles
+                    - "256"
+                    - --n_candidates
+                    - "8"
+                    - --epochs
+                    - "500"
+                    - --mini_batch
+                    - "32"
+                    - --save_every
+                    - "20"
+                    - --viz_every
+                    - "50"
+                    - --keep_checkpoints
+                    - "1"
+                    - --solver_T
+                    - "128"
+                    - --diversity_mode
+                    - curve_kernel
+                    - --diversity_weight
+                    - "2"
+                    - --kernel_k_max
+                    - "0.5"
+                    - --start_cond
+                    - --residual_frac
+                    - "0.5"
+                    - --residual_strength
+                    - "0.9"
+                    - --unroll_steps
+                    - "8"
+                    - --unroll_weight
+                    - "300"
+                    - --use_wandb
+                codePath: thesis_architecture/flow_matching_runner_particles_selfsupervised.py
+                codePathLocal: flow_matching_runner_particles_selfsupervised.py
+                cpu_count: 56
+                cpu_count_logical: 56
+                cudaVersion: "13.0"
+                disk:
+                    /:
+                        total: "982821621760"
+                        used: "14254542848"
+                email: philipp.k.schoenfeld@gmail.com
+                executable: /home/stud_schonfeld/miniconda3/envs/thesis/bin/python
+                git:
+                    remote: git@github.com:Philipp-Schoenfeld/Master_thesis_ergodic_learning.git
+                gpu: NVIDIA GeForce RTX 3090
+                gpu_count: 1
+                gpu_nvidia:
+                    - architecture: Ampere
+                      cudaCores: 10496
+                      memoryTotal: "25769803776"
+                      name: NVIDIA GeForce RTX 3090
+                      uuid: GPU-f7210cba-aa86-2b22-99e7-725d14165178
+                host: gn01
+                memory:
+                    total: "540879130624"
+                os: Linux-6.8.0-149-generic-x86_64-with-glibc2.39
+                program: /home/stud_schonfeld/Master_thesis/thesis_architecture/flow_matching_runner_particles_selfsupervised.py
+                python: CPython 3.13.14
+                root: /home/stud_schonfeld/Master_thesis/thesis_architecture
+                slurm:
+                    cluster_name: iascluster
+                    conf: /var/spool/slurmd/conf-cache/slurm.conf
+                    cpus_on_node: "4"
+                    cpus_per_task: "4"
+                    distribution: block
+                    gpus_on_node: "1"
+                    gtids: "0"
+                    job_account: ias-student
+                    job_cpus_per_node: "4"
+                    job_end_time: "1797079629"
+                    job_exclusive: "NO"
+                    job_gid: "2191"
+                    job_gpus: "3"
+                    job_group: stud_schonfeld
+                    job_id: "268781"
+                    job_name: selfsup_v2
+                    job_nodelist: gn01
+                    job_num_nodes: "1"
+                    job_oversubscribe: "NO"
+                    job_partition: main
+                    job_qos: student
+                    job_sluid: sA1XM9FZQ1DM00
+                    job_start_time: "1796906829"
+                    job_uid: "2191"
+                    job_user: stud_schonfeld
+                    jobid: "268781"
+                    launch_node_ipaddr: 127.0.0.1
+                    localid: "0"
+                    mem_per_node: "24576"
+                    nnodes: "1"
+                    nodeid: "0"
+                    nodelist: gn01
+                    nprocs: "1"
+                    ntasks: "1"
+                    oom_kill_step: "0"
+                    prio_process: "0"
+                    procid: "0"
+                    srun_comm_host: 127.0.0.1
+                    srun_comm_port: "35137"
+                    step_gpus: "3"
+                    step_id: "0"
+                    step_launcher_port: "35137"
+                    step_nodelist: gn01
+                    step_num_nodes: "1"
+                    step_num_tasks: "1"
+                    step_tasks_per_node: "1"
+                    stepid: "0"
+                    submit_dir: /home/stud_schonfeld/Master_thesis/thesis_architecture
+                    submit_host: mn
+                    task_pid: "2161017"
+                    tasks_per_node: "1"
+                    topology_addr: gn01
+                    topology_addr_pattern: node
+                    tres_per_task: cpu=4
+                    umask: "0002"
+                startedAt: "2026-12-10T12:47:33.892050Z"
+                writerId: 4k58p0o3l4z37lb1ev5p0n4or7dvdmqw
+        m: []
+        python_version: 3.13.14
+        t:
+            "1":
+                - 1
+                - 12
+            "2":
+                - 1
+                - 12
+            "3":
+                - 2
+                - 13
+                - 16
+            "4": 3.13.14
+            "5": 0.28.1
+            "12": 0.28.1
+            "13": linux-x86_64
+D:
+    value: 384
+assert_energy_drops:
+    value: false
+bspline_deg:
+    value: 5
+clip_grad:
+    value: 1
+device:
+    value: null
+diversity_mode:
+    value: curve_kernel
+diversity_weight:
+    value: 2
+epochs:
+    value: 500
+erg_K:
+    value: 10
+grid_res:
+    value: 128
+keep_checkpoints:
+    value: 1
+kernel_k_max:
+    value: 0.5
+lr:
+    value: 0.0001
+min_drop_ratio:
+    value: 0.9
+mini_batch:
+    value: 32
+n_candidates:
+    value: 8
+n_gen:
+    value: 5
+n_particles:
+    value: 256
+n_train_shapes:
+    value: 750
+nd:
+    value: 2
+no_cache:
+    value: false
+nxi:
+    value: 25
+residual_frac:
+    value: 0.5
+residual_strength:
+    value: 0.9
+resume:
+    value: null
+run_name:
+    value: null
+run_str:
+    value: selfsup_particles_date_12_10_13h47min_nxi25_D384_N256_K8_div2_T128_DIVKER-k0.5_STARTC_RESID0.5-s0.9_UNROLL-s8-w300
+sample_mode:
+    value: uniform
+save_every:
+    value: 20
+save_model:
+    value: checkpoints/selfsup.pt
+seed:
+    value: 0
+shapes:
+    value: null
+solver_T:
+    value: 128
+start_cond:
+    value: true
+timestamp:
+    value: date_12_10_13h47min
+unroll_steps:
+    value: 8
+unroll_weight:
+    value: 300
+use_obstacle:
+    value: false
+use_wandb:
+    value: true
+viz_every:
+    value: 50
+w_boundary:
+    value: 30
+w_ergodic:
+    value: 600
+w_obstacle:
+    value: 50000
+w_smooth:
+    value: 15
+wandb_project:
+    value: flow-matching

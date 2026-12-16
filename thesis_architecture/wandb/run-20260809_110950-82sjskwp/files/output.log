@@ -1,0 +1,6 @@
+  Resumed from epoch 300 (loss=0.03233)
+Training:  44%|████▍     | 199/450 [16:20:00<23:14:14, 333.29s/ep, loss=0.02587, lr=3.40e-05]WARNING:2026-08-10 03:35:18,065:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+  [ep 400] checkpoint saved (loss=0.02689)
+  [ep 500] checkpoint saved (loss=0.02673)
+  Saved -> /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/viz_holdout_waypoint_nxi20_D256_flip0.0_ep0500.png
+Training:  64%|██████▍   | 289/450 [23:59:07<12:15:41, 274.17s/ep, loss=0.02397, lr=2.08e-05]

@@ -143,12 +143,14 @@ B Laengeneinheiten pro Runde fahren; eigene DB-Endung `_budget<B>`; Smoke ok). G
 Budget eingehalten (Segmente 4,81-4,995, Median 4,987; alle Pfade 24,95). Gleiche Seeds wie Hauptlauf -> gepaart (25 Formen x 3 Varianten, RBF).
 Ergebnis (End-E vs. GT, Netz minus lintsvec, 95 %-CI ueber Formen):
 - ohne Budget (dieselben Missionen): U-Net630 +1,40 [0,97; 1,87], DiT +1,74 [1,29; 2,19], Self-sup +1,46 [1,01; 2,03]
-- MIT Budget: U-Net630 +0,16 [-0,59; 1,06], DiT -0,29 [-0,91; 0,49], Self-sup -0,35 [-1,18; 0,54] -> kein Unterschied mehr.
+- MIT Budget: U-Net630 +0,16 [-0,59; 1,06], DiT -0,29 [-0,91; 0,49], Self-sup -0,35 [-1,18; 0,54] -> nicht mehr signifikant
+  (Aequivalenz ist damit NICHT gezeigt: die KI lassen noch Unterschiede bis ~1 E zu, z. B. U-Net630 bis +1,06).
 - Offline-Proxy (ganze Bahn auf gleiche Laenge gekuerzt) sagte 0,68-1,01 voraus -> Proxy ueberschaetzt den Rest
   (verliert die Neuplanung der spaeten Runden); die Rest-Luecke aus Abschnitt 8 Punkt 2 ist damit erklaert.
 - Budget vs. kein Budget je Methode: Netze werden mit WENIGER Strecke BESSER (U-Net630 -0,76, DiT -1,55, Self-sup -1,34, alle sig.),
   lintsvec +0,48 (n.s.). Absolut End-E mit Budget: Self-sup 8,06, DiT 8,12, lintsvec 8,41, U-Net630 8,57.
-Fazit: Der lintsvec-Vorsprung im Hauptbenchmark ist ein Protokoll-Artefakt (ungleiche Fahrstrecke pro Runde; das 6,1-Budget galt nur
-fuer Strahlen/Baselines). Die von SVGD gestreckten Segment-Enden der Netze schaden eher, als dass sie nuetzen.
+Fazit: Der lintsvec-Vorsprung im Hauptbenchmark entsteht ganz ueberwiegend aus dem Protokoll (ungleiche Fahrstrecke pro Runde; das
+6,1-Budget galt nur fuer Strahlen/Baselines): mit gleichem Budget schrumpft er von +1,4..1,7 auf nicht signifikante -0,35..+0,16.
+Ein Restunterschied bis ~1 E ist bei n=75 nicht ausgeschlossen (keine Aequivalenzgrenze vorab festgelegt). Die von SVGD gestreckten Segment-Enden der Netze schaden eher, als dass sie nuetzen.
 Grenzen: nur RBF, 3 Varianten, ein Budgetwert (5,0), ohne Hindernisse, ohne old500/linadam/AK.
 Selection rule (protocol note): the 2026-11-18 `budget5` run used full-path candidate selection prior to `seg_budget` execution trimming (`select_prefix=0`, kept as the default in `run_exploration_comparison.py`; opt-in prefix scoring uses `--select_prefix` and writes to a separate `_selprefix` DB/folder).

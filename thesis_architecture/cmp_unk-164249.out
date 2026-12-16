@@ -1,0 +1,98 @@
+Knoten: cn11   Start: Thu Oct  8 15:57:39 CEST 2026
+Loading checkpoints...
+  old: start_cond=True length_cond=False
+  new: start_cond=True length_cond=False
+  72 val target densities
+  [1/72] greek_upper_0                old=0.0070  new=0.0099  old better  (plain)  [5s]
+  [2/72] korean_5                     old=0.0027  new=0.0037  old better  (plain)  [7s]
+  [3/72] digit_5                      old=0.0078  new=0.0097  old better  (plain)  [8s]
+  [4/72] a_lc                         old=0.0102  new=0.0170  old better  (plain)  [10s]
+  [5/72] rand_gmm_10                  old=0.0037  new=0.0054  old better  (plain)  [12s]
+  [6/72] rand_gmm_20                  old=0.0043  new=0.0048  old better  (plain)  [14s]
+  [7/72] rand_ana_poly_10             old=0.0036  new=0.0034  new better  (plain)  [15s]
+  [8/72] rand_ana_poly_20             old=0.0013  new=0.0034  old better  (plain)  [17s]
+  [9/72] rand_ana_poly_30             old=0.0028  new=0.0078  old better  (plain)  [18s]
+  [10/72] rand_gmm_complex_0           old=0.0064  new=0.0066  old better  (plain)  [20s]
+  [11/72] rand_gmm_complex_10          old=0.0047  new=0.0103  old better  (plain)  [22s]
+  [12/72] rand_gmm_complex_20          old=0.0040  new=0.0033  new better  (plain)  [24s]
+  [13/72] rand_gmm_complex_30          old=0.0060  new=0.0114  old better  (plain)  [26s]
+  [14/72] rand_ana_poly_complex_0      old=0.0034  new=0.0023  new better  (plain)  [28s]
+  [15/72] rand_ana_poly_complex_10     old=0.0031  new=0.0029  new better  (plain)  [29s]
+  [16/72] rand_ana_poly_complex_20     old=0.0021  new=0.0025  old better  (plain)  [31s]
+  [17/72] rand_ana_poly_complex_30     old=0.0014  new=0.0034  old better  (plain)  [32s]
+  [18/72] organic_0                    old=0.0075  new=0.0125  old better  (plain)  [34s]
+  [19/72] organic_10                   old=0.0052  new=0.0044  new better  (plain)  [35s]
+  [20/72] organic_20                   old=0.0016  new=0.0025  old better  (plain)  [37s]
+  [21/72] organic_30                   old=0.0011  new=0.0047  old better  (plain)  [38s]
+  [22/72] cjk_0                        old=0.0038  new=0.0051  old better  (plain)  [40s]
+  [23/72] cjk_10                       old=0.0040  new=0.0102  old better  (plain)  [41s]
+  [24/72] cjk_20                       old=0.0069  new=0.0144  old better  (plain)  [43s]
+  [25/72] greek_upper_0#unk0           old=0.0046  new=0.0089  old better  (unk)  [45s]
+  [26/72] greek_upper_0#unk1           old=0.0042  new=0.0054  old better  (unk)  [46s]
+  [27/72] korean_5#unk0                old=0.0046  new=0.0038  new better  (unk)  [48s]
+  [28/72] korean_5#unk1                old=0.0053  new=0.0067  old better  (unk)  [50s]
+  [29/72] digit_5#unk0                 old=0.0115  new=0.0105  new better  (unk)  [51s]
+  [30/72] digit_5#unk1                 old=0.0087  new=0.0059  new better  (unk)  [53s]
+  [31/72] a_lc#unk0                    old=0.0096  new=0.0110  old better  (unk)  [55s]
+  [32/72] a_lc#unk1                    old=0.0083  new=0.0092  old better  (unk)  [56s]
+  [33/72] rand_gmm_10#unk0             old=0.0063  new=0.0071  old better  (unk)  [58s]
+  [34/72] rand_gmm_10#unk1             old=0.0044  new=0.0085  old better  (unk)  [59s]
+  [35/72] rand_gmm_20#unk0             old=0.0104  new=0.0076  new better  (unk)  [61s]
+  [36/72] rand_gmm_20#unk1             old=0.0067  new=0.0090  old better  (unk)  [63s]
+  [37/72] rand_ana_poly_10#unk0        old=0.0049  new=0.0038  new better  (unk)  [64s]
+  [38/72] rand_ana_poly_10#unk1        old=0.0069  new=0.0043  new better  (unk)  [66s]
+  [39/72] rand_ana_poly_20#unk0        old=0.0050  new=0.0042  new better  (unk)  [68s]
+  [40/72] rand_ana_poly_20#unk1        old=0.0126  new=0.0078  new better  (unk)  [69s]
+  [41/72] rand_ana_poly_30#unk0        old=0.0077  new=0.0060  new better  (unk)  [71s]
+  [42/72] rand_ana_poly_30#unk1        old=0.0065  new=0.0074  old better  (unk)  [72s]
+  [43/72] rand_gmm_complex_0#unk0      old=0.0097  new=0.0053  new better  (unk)  [74s]
+  [44/72] rand_gmm_complex_0#unk1      old=0.0043  new=0.0079  old better  (unk)  [76s]
+  [45/72] rand_gmm_complex_10#unk0     old=0.0058  new=0.0082  old better  (unk)  [77s]
+  [46/72] rand_gmm_complex_10#unk1     old=0.0039  new=0.0042  old better  (unk)  [79s]
+  [47/72] rand_gmm_complex_20#unk0     old=0.0064  new=0.0067  old better  (unk)  [81s]
+  [48/72] rand_gmm_complex_20#unk1     old=0.0119  new=0.0078  new better  (unk)  [82s]
+  [49/72] rand_gmm_complex_30#unk0     old=0.0077  new=0.0051  new better  (unk)  [84s]
+  [50/72] rand_gmm_complex_30#unk1     old=0.0095  new=0.0063  new better  (unk)  [85s]
+  [51/72] rand_ana_poly_complex_0#unk0 old=0.0132  new=0.0128  new better  (unk)  [87s]
+  [52/72] rand_ana_poly_complex_0#unk1 old=0.0063  new=0.0067  old better  (unk)  [89s]
+  [53/72] rand_ana_poly_complex_10#unk0 old=0.0074  new=0.0061  new better  (unk)  [90s]
+  [54/72] rand_ana_poly_complex_10#unk1 old=0.0054  new=0.0028  new better  (unk)  [92s]
+  [55/72] rand_ana_poly_complex_20#unk0 old=0.0041  new=0.0112  old better  (unk)  [93s]
+  [56/72] rand_ana_poly_complex_20#unk1 old=0.0112  new=0.0147  old better  (unk)  [95s]
+  [57/72] rand_ana_poly_complex_30#unk0 old=0.0075  new=0.0075  new better  (unk)  [97s]
+  [58/72] rand_ana_poly_complex_30#unk1 old=0.0131  new=0.0200  old better  (unk)  [98s]
+  [59/72] organic_0#unk0               old=0.0060  new=0.0065  old better  (unk)  [100s]
+  [60/72] organic_0#unk1               old=0.0036  new=0.0042  old better  (unk)  [101s]
+  [61/72] organic_10#unk0              old=0.0095  new=0.0124  old better  (unk)  [103s]
+  [62/72] organic_10#unk1              old=0.0111  new=0.0133  old better  (unk)  [105s]
+  [63/72] organic_20#unk0              old=0.0073  new=0.0028  new better  (unk)  [106s]
+  [64/72] organic_20#unk1              old=0.0034  new=0.0034  old better  (unk)  [108s]
+  [65/72] organic_30#unk0              old=0.0057  new=0.0063  old better  (unk)  [110s]
+  [66/72] organic_30#unk1              old=0.0058  new=0.0084  old better  (unk)  [111s]
+  [67/72] cjk_0#unk0                   old=0.0086  new=0.0043  new better  (unk)  [113s]
+  [68/72] cjk_0#unk1                   old=0.0036  new=0.0067  old better  (unk)  [114s]
+  [69/72] cjk_10#unk0                  old=0.0043  new=0.0058  old better  (unk)  [116s]
+  [70/72] cjk_10#unk1                  old=0.0052  new=0.0047  new better  (unk)  [118s]
+  [71/72] cjk_20#unk0                  old=0.0050  new=0.0056  old better  (unk)  [119s]
+  [72/72] cjk_20#unk1                  old=0.0063  new=0.0110  old better  (unk)  [121s]
+
+Saved full per-item results to /home/stud_schonfeld/Master_thesis/thesis_architecture/compare_unknown_structured_results.json
+
+=== ALL (n=72) ===
+  old: mean=0.0062  median=0.0058
+  new: mean=0.0072  median=0.0065
+  new better in 25/72 (35%)
+  relative change (new vs old): +16.0%
+
+=== UNKNOWN-REGION variants (#unk) (n=48) ===
+  old: mean=0.0071  median=0.0064
+  new: mean=0.0074  median=0.0067
+  new better in 20/48 (42%)
+  relative change (new vs old): +4.3%
+
+=== PLAIN (no injected unknown region) (n=24) ===
+  old: mean=0.0044  median=0.0039
+  new: mean=0.0067  median=0.0050
+  new better in 5/24 (21%)
+  relative change (new vs old): +54.4%
+Ende: Thu Oct  8 16:00:10 CEST 2026

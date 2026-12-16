@@ -215,8 +215,8 @@ def run_mission(name, truth, planner, bs, ee, B32, args, device,
                 n_rounds, n_init, n_iters, kappas, start_pos, seed,
                 ig_threshold=None, cutoff=0.0, on_round=None, path_fn=None,
                 init_fn=None, target_fn=None, conv_iters=None, obstacles=None,
-                obstacle_guidance=20.0, seg_budget=None, select_arclen=False,
-                select_prefix=False):
+                obstacle_guidance=20.0, condition=None, seg_budget=None, conv_executed=False,
+                select_arclen=False, select_prefix=False):
     """`cutoff` narrows the particle cloud the network is conditioned on (same rule
     as the GUI's "Cloud Cutoff": particles only where Phi >= cutoff * max(Phi);
     the refiner's target stays the full Phi). 0 = unchanged behaviour.
@@ -262,12 +262,26 @@ def run_mission(name, truth, planner, bs, ee, B32, args, device,
     clearance step did not converge and the geometric detour (`workspace_obstacles.guarantee_clear`)
     had to route the driven curve around the obstacles, else 0.
 
-    `seg_budget` (opt-in, default None = full execution as before): drive only the first
-    `seg_budget` length units of the selected path each round, so every method covers the same
-    distance per round (a shorter winner is driven as it is)."""
+    `condition` (opt-in, default None = `CONDITION` = 'none_known', the previous behaviour): the
+    prior knowledge of the belief, one of `variant_runner.KNOWLEDGE_CONDITIONS` ('ground_truth' =
+    the target density is known exactly, i.e. pure coverage with coverage debt; 'half_known';
+    'ten_samples'). `seg_budget` (opt-in, default None = unchanged): hard path budget per round --
+    the driven segment of EVERY method is cut to at most this arc length before it is executed
+    (planners that already stay within the budget are not touched).
+
+    `conv_executed` (opt-in diagnostic, only with `conv_iters`): `diag['conv_E_exec']` additionally
+    holds every recorded candidate's ergodic error AS EXECUTED -- cut to `seg_budget` and
+    resampled to constant speed (uniform arc length) like the driven segment -- so the solver's
+    anytime curve can be compared with constant-speed baselines. The planning objective itself
+    weights the B-spline's own time parametrisation (variable speed = dwell time).
+
+    `select_arclen` / `select_prefix` (opt-in, 2026-12-15/16, see `_trim_batch_for_selection`):
+    score candidates with arc-length-weighted Fourier coefficients and/or on their driven
+    `seg_budget` prefix, so that selection matches what is executed. Defaults reproduce the
+    previous full-path parametric selection."""
     if obstacles is not None:
         import workspace_obstacles as wo
-    belief = vr.build_belief(CONDITION, truth, seed=seed, device=device,
+    belief = vr.build_belief(condition or CONDITION, truth, seed=seed, device=device,
                              gp_noise=args.gp_noise, gp_lengthscale=0.08,
                              dtype=torch.float64, kernel=args.belief_kernel,
                              ak_fit_iters=args.ak_fit_iters, np_ckpt=args.np_ckpt)
@@ -293,7 +307,7 @@ def run_mission(name, truth, planner, bs, ee, B32, args, device,
             if obstacles is not None:
                 phi = wo.mask_density(phi, obstacles)
 
-        conv_E = None
+        conv_E = conv_E_exec = None
         obs_viol_ref = obs_fallback = float('nan')
         t_1 = _now(device)
         if path_fn is not None:
@@ -316,6 +330,11 @@ def run_mission(name, truth, planner, bs, ee, B32, args, device,
                 planner.cfg_weight = 2.0
                 obs_kw = ({} if obstacles is None else
                           dict(obstacle=obstacles, obstacle_weight=obstacle_guidance))
+                if getattr(planner, 'wants_target', False):
+                    # opt-in (2026-12-08, `svgd_inference.SvgdInferencePlanner`): the planner runs
+                    # TSVEC-SVGD during the flow integration against the refinement's own K=10
+                    # target of the round; no other planner carries `wants_target`
+                    obs_kw['target_k'] = ee.target_coeffs(phi)
                 with torch.no_grad():
                     cps = planner.plan(parts, n_candidates=n_init, start=start, **obs_kw)
                     curves = planner.render(cps).detach()               # (n_init, T, 2)
@@ -358,6 +377,16 @@ def run_mission(name, truth, planner, bs, ee, B32, args, device,
                          else coeffs_from_points(flat_dense, ee.k_idx))
                 conv_E = ((ee.w * 0.5 * ee.Lambda * (c_all - phi_k10.unsqueeze(0)) ** 2).sum(-1)
                           .reshape(dense.shape[0], dense.shape[1]).T.cpu().numpy())      # (K, C)
+                if conv_executed:
+                    ex = []
+                    for cur in dense.reshape(-1, *dense.shape[2:]):
+                        cur = cur.clamp(0.0, 1.0)
+                        if seg_budget is not None:
+                            cur = trim_to_length(cur, float(seg_budget))
+                        ex.append(resample_arclength(cur, 256))
+                    c_ex = coeffs_from_points(torch.stack(ex), ee.k_idx)
+                    conv_E_exec = ((ee.w * 0.5 * ee.Lambda * (c_ex - phi_k10.unsqueeze(0)) ** 2).sum(-1)
+                                   .reshape(dense.shape[0], dense.shape[1]).T.cpu().numpy())  # (K, C)
             final_cps = torch.as_tensor(out['final_cps'], device=device, dtype=torch.float32)
             final_curves = torch.einsum('pi,cid->cpd', B32, final_cps)   # (n_init, T, 2)
 
@@ -425,6 +454,7 @@ def run_mission(name, truth, planner, bs, ee, B32, args, device,
                           E_ref_best=float(E.min()), E_ref_med=float(E.median()),
                           t_target=t_1 - t_0, t_init=t_2 - t_1, t_refine=t_3 - t_2,
                           t_belief=t_4 - t_3, t_round=t_4 - t_0, conv_E=conv_E,
+                          **({} if conv_E_exec is None else dict(conv_E_exec=conv_E_exec)),
                           **({} if obstacles is None else dict(obs_viol_ref=obs_viol_ref,
                                                                obs_fallback=obs_fallback))))
         start = seg[-1].detach()

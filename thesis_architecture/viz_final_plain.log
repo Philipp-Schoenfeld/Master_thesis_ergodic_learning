@@ -1,0 +1,11 @@
+  Using device: cuda
+  Checkpoint: epoch 1, type=particle
+  Loading holdout shapes from DB...
+WARNING:2026-08-11 16:56:30,570:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+  Found 25 holdout shapes.
+  Building ParticleCrossAttnFlowNetwork (D=384, n_particles=128)
+  Generating trajectories for holdout shapes...
+  Saved → /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/viz_rerun/viz_cond_particles_crossattn_flow_matching_particle_ergodic_date_08_10_23h52min_nxi25_D384_N128_C15_flip0.0_final_rerun_20260811_16h56min.png
+
+  Done! Image saved to:
+  /home/stud_schonfeld/Master_thesis/thesis_architecture/Trajectory_data_generator/viz_rerun/viz_cond_particles_crossattn_flow_matching_particle_ergodic_date_08_10_23h52min_nxi25_D384_N128_C15_flip0.0_final_rerun_20260811_16h56min.png
