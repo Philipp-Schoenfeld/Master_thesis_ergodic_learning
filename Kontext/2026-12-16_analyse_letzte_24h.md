@@ -183,13 +183,13 @@ Vorbehalte:
   Startmarker und Kennzahlen, und die Colormap ist gegenüber Phase 1 invertiert. Für die Thesis neu gestalten
   (siehe Offen).
 
-### 3.3 Phase 1: statische Init-Sensitivität, Hindernisse, OOD (wird gerade neu gerechnet)
+### 3.3 Phase 1: statische Init-Sensitivität, Hindernisse, OOD (neu gerechnet, Auswertung offen)
 
-Der Neulauf mit der korrigierten Referenz läuft seit 10:43 und ist durch die Adam-Referenz mit 1000 Iterationen
-langsamer als vorher: Um 11:15 waren 14 von 25 Formen der statischen Studie fertig. Die Ergebnisordner
-`phase1_init_sensitivity_local_gpu_arclen/` und `_legacy/` sowie Antigravitys schon gebauter
-`phase01_local_gpu_final_report.md` (10:43, alte Referenz) sind deshalb **noch nicht** in diesem Commit. Sie folgen
-mit einem Nachtrag zu dieser Datei.
+Der Neulauf mit der korrigierten Referenz (Adam, beta=100, 1000 Iterationen) lief von 10:43 bis 11:47 fehlerfrei durch.
+Die Rohergebnisse in `phase1_init_sensitivity_local_gpu_arclen/` und `_legacy/` sind jetzt im Repo, eine
+**inhaltliche Auswertung steht noch aus**. Sie gehört zu Schritt A4 (Report mit `build_phase01_report.py --mode
+local_gpu`, danach Ergebnis-Review). Antigravitys `phase01_local_gpu_final_report.md` von 10:43 beruht noch auf der
+alten Referenz und ist deshalb nicht im Repo.
 
 Aus dem alten Lauf gelten unabhängig von der Referenz weiter (geprüft gegen die alten CSVs):
 - **1.1:** E_param und das physikalisch richtige E_arclen korrelieren innerhalb einer Form kaum (Spearman 0,03–0,25).
@@ -237,8 +237,7 @@ Lauf-Budget gekennzeichnet, und `lintsvec_b10` steht in Fig. 2.
 
 ## 4. Offen
 
-1. **Phase-1-Neulauf abwarten.** Er läuft in Claudes Session als Hintergrundjob, die Logs stehen in
-   `results/logs_local/*_rerun.log`. Danach die Ergebnisse committen und diese Datei ergänzen.
+1. **Phase-1-Neulauf auswerten** (fertig 11:47, Rohdaten im Repo, Logs in `results/logs_local/*_rerun.log`).
 2. **A4 (Antigravity):** `build_phase01_report.py --mode local_gpu` erst nach dem Neulauf, dann `review-result`
    durch Claude. In der Resume-Datei steht ein Warnhinweis.
 3. **Modellwahl `old500` gegen `unet630`** (siehe 3.2, Punkt 3). Klären, bevor Thesis-Figuren mit `old500` entstehen.
@@ -250,3 +249,8 @@ Lauf-Budget gekennzeichnet, und `lintsvec_b10` steht in Fig. 2.
 6. Nachtrag ins Repo: Auch ältere, bisher uncommittete Ergebnisse vom 2026-11-16 bis 11-24 (Explorationsvergleich
    `extended`, budget5, Analysen zu lintsvec/Hindernissen/3D) sind jetzt mit gepusht, in einem eigenen Commit.
    Die 42-MB-DB `exploration_comparison_budget5.db` bleibt wie die anderen Auswertungs-DBs ausgeschlossen.
+7. Aus der Codex-Review des Merges (2026-12-16 abends), nicht in diesem Merge geändert, weil der Code aus dem
+   Cluster-Commit `bc14586e` stammt: `solver_init_study/run_study.py` hängt beim `commit` erst Zeilen und Traces an und
+   markiert den Task danach als fertig. Ein Abbruch dazwischen führt beim Resume zu doppelten Zeilen. Außerdem prüft
+   das Resume nur die `done_*.txt`-Marker, nicht die zugehörigen Daten. Vorschlag: pro Task atomare Dateien oder
+   Duplikate beim Laden entfernen, dazu ein Test. Rolle `coding` (Codex).
