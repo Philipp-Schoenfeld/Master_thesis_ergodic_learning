@@ -202,7 +202,7 @@ def _diff_matrix(T, order=2, device='cpu', dtype=torch.float32):
 
 
 def _residual(X, k_idx, Lambda, phi_k, w_smooth, w_ergodic, w_boundary,
-             margin=BOUNDARY_MARGIN, A=None):
+             margin=BOUNDARY_MARGIN, A=None, arclen_weights=False):
     """Single particle, dense points: X: (T,2) -> r: (R,). Forward-only
     (used by tests/energy reporting); `TsvecSvgd.step` computes (r, J)
     together via the analytic path, not by calling this + autodiff."""
@@ -212,7 +212,17 @@ def _residual(X, k_idx, Lambda, phi_k, w_smooth, w_ergodic, w_boundary,
         A = _accel_matrix(T, device=X.device, dtype=X.dtype)
     accel = A @ X
     r_s = (w_smooth ** 0.5) * accel.reshape(-1)
-    c = coeffs_from_points(X.unsqueeze(0), k_idx).squeeze(0)
+    if arclen_weights:
+        eps = 1e-6
+        mids = 0.5 * (X[:-1, :] + X[1:, :])
+        seg = X[1:, :] - X[:-1, :]
+        ds = torch.sqrt((seg ** 2).sum(dim=-1) + eps * eps)
+        w = ds / ds.sum().clamp(min=eps)
+        argx = np.pi * torch.einsum('s,t->st', k_idx[:, 0], mids[:, 0])
+        argy = np.pi * torch.einsum('s,t->st', k_idx[:, 1], mids[:, 1])
+        c = ((torch.cos(argx) * torch.cos(argy)) * w.unsqueeze(0)).sum(dim=-1)
+    else:
+        c = coeffs_from_points(X.unsqueeze(0), k_idx).squeeze(0)
     r_e = torch.sqrt(w_ergodic * Lambda) * (c - phi_k)
     lo = torch.clamp(margin - X, min=0.0)
     hi = torch.clamp(X - (1.0 - margin), min=0.0)
@@ -244,7 +254,7 @@ class TsvecSvgd:
     def __init__(self, B, K=10, device='cpu', dtype=torch.float32,
                 w_smooth=W_SMOOTH, w_ergodic=W_ERGODIC,
                 w_boundary=W_BOUNDARY, damping=LM_DAMPING, margin=BOUNDARY_MARGIN, beta=1.0,
-                smooth_order=2, obstacles=None, w_obstacle=0.0):
+                smooth_order=2, obstacles=None, w_obstacle=0.0, arclen_weights=False):
         """`B`: (T, nxi) numpy/torch render matrix for B-spline control
         points, or None for raw waypoints (particles ARE the T dense points).
         `w_smooth=0.0` reproduces the "no smoothness force" variant.
@@ -274,6 +284,7 @@ class TsvecSvgd:
         self.damping = damping
         self.margin = margin
         self.smooth_order = smooth_order
+        self.arclen_weights = bool(arclen_weights)
         self.obs_c = self.obs_r = None
         self.w_obstacle = 0.0
         if obstacles is not None and w_obstacle > 0.0:
@@ -311,23 +322,50 @@ class TsvecSvgd:
             A, torch.eye(2, device=X.device, dtype=X.dtype))          # ((T-2)*2, T*2)
         dr_s_dX = dr_s_dX.unsqueeze(0).expand(N, -1, -1)
 
-        # -- ergodic: c_s = mean_t cos(pi k_s,0 x_t) * cos(pi k_s,1 y_t) -- a
-        # SEPARABLE PRODUCT of per-axis cosines (`ergodic_energy_torch.
-        # fourier_basis`: cos(args).prod(dim=-1)), NOT cos(pi k_s . x_t) --
-        # closed-form product-rule derivative accordingly.
+        # -- ergodic: c_s either uniform parameter-time average (legacy default)
+        # or arc-length-weighted midpoint quadrature (`arclen_weights=True`, invariant
+        # to monotonic reparameterizations / point bunching).
         k_idx, Lambda = self.k_idx, self.Lambda
-        argx = np.pi * torch.einsum('s,nt->nst', k_idx[:, 0], X[..., 0])  # (N, S, T)
-        argy = np.pi * torch.einsum('s,nt->nst', k_idx[:, 1], X[..., 1])
-        cx, sx = torch.cos(argx), torch.sin(argx)
-        cy, sy = torch.cos(argy), torch.sin(argy)
-        c = (cx * cy).mean(dim=-1)                                      # (N, S)
         w_e_sqrt = torch.sqrt(self.w_ergodic * Lambda)                  # (S,)
-        r_e = w_e_sqrt.unsqueeze(0) * (c - phi_k.unsqueeze(0))          # (N, S)
-        # d(c_s)/d(x_t) = -(pi/T) k_s,0 sin(arg_x) cos(arg_y)
-        # d(c_s)/d(y_t) = -(pi/T) k_s,1 cos(arg_x) sin(arg_y)
-        dc_dx = (-np.pi / T) * k_idx[:, 0].view(1, -1, 1) * sx * cy      # (N, S, T)
-        dc_dy = (-np.pi / T) * k_idx[:, 1].view(1, -1, 1) * cx * sy
-        dc_dX = torch.stack([dc_dx, dc_dy], dim=-1)                      # (N, S, T, 2)
+        if self.arclen_weights:
+            eps = 1e-6
+            mids = 0.5 * (X[:, :-1, :] + X[:, 1:, :])                   # (N, T-1, 2)
+            seg = X[:, 1:, :] - X[:, :-1, :]                            # (N, T-1, 2)
+            ds = torch.sqrt((seg ** 2).sum(dim=-1) + eps * eps)         # (N, T-1)
+            L = ds.sum(dim=-1, keepdim=True).clamp(min=eps)             # (N, 1)
+            w = ds / L                                                  # (N, T-1)
+            unit = seg / ds.unsqueeze(-1)                               # (N, T-1, 2)
+
+            argx = np.pi * torch.einsum('s,nt->nst', k_idx[:, 0], mids[..., 0])  # (N, S, T-1)
+            argy = np.pi * torch.einsum('s,nt->nst', k_idx[:, 1], mids[..., 1])
+            cx, sx = torch.cos(argx), torch.sin(argx)
+            cy, sy = torch.cos(argy), torch.sin(argy)
+            F = cx * cy                                                 # (N, S, T-1)
+            c = (F * w.unsqueeze(1)).sum(dim=-1)                        # (N, S)
+            r_e = w_e_sqrt.unsqueeze(0) * (c - phi_k.unsqueeze(0))      # (N, S)
+
+            # Midpoint derivative: 0.5 * w_j * dF_{s,j}/dm_j
+            half_w = 0.5 * w.unsqueeze(1)                               # (N, 1, T-1)
+            gm_x = half_w * (-np.pi) * k_idx[:, 0].view(1, -1, 1) * sx * cy
+            gm_y = half_w * (-np.pi) * k_idx[:, 1].view(1, -1, 1) * cx * sy
+            g_mid = torch.stack([gm_x, gm_y], dim=-1)                   # (N, S, T-1, 2)
+            # Quotient-rule segment-length derivative: ((F_{s,j} - c_s) / L) * unit_j
+            dc_dds = (F - c.unsqueeze(-1)) / L.unsqueeze(1)             # (N, S, T-1)
+            g_len = dc_dds.unsqueeze(-1) * unit.unsqueeze(1)            # (N, S, T-1, 2)
+
+            dc_dX = torch.zeros((N, k_idx.shape[0], T, 2), device=X.device, dtype=X.dtype)
+            dc_dX[:, :, :-1, :] = dc_dX[:, :, :-1, :] + (g_mid - g_len)
+            dc_dX[:, :, 1:, :] = dc_dX[:, :, 1:, :] + (g_mid + g_len)
+        else:
+            argx = np.pi * torch.einsum('s,nt->nst', k_idx[:, 0], X[..., 0])  # (N, S, T)
+            argy = np.pi * torch.einsum('s,nt->nst', k_idx[:, 1], X[..., 1])
+            cx, sx = torch.cos(argx), torch.sin(argx)
+            cy, sy = torch.cos(argy), torch.sin(argy)
+            c = (cx * cy).mean(dim=-1)                                  # (N, S)
+            r_e = w_e_sqrt.unsqueeze(0) * (c - phi_k.unsqueeze(0))      # (N, S)
+            dc_dx = (-np.pi / T) * k_idx[:, 0].view(1, -1, 1) * sx * cy # (N, S, T)
+            dc_dy = (-np.pi / T) * k_idx[:, 1].view(1, -1, 1) * cx * sy
+            dc_dX = torch.stack([dc_dx, dc_dy], dim=-1)                 # (N, S, T, 2)
         dr_e_dX = w_e_sqrt.view(1, -1, 1, 1) * dc_dX
         dr_e_dX = dr_e_dX.reshape(N, k_idx.shape[0], T * 2)             # (N, S, T*2)
 
@@ -458,7 +496,8 @@ class TsvecSvgd:
             P = P_flat.reshape(-1, 2)
             X = (B @ P) if B is not None else P
             A = _diff_matrix(X.shape[0], self.smooth_order, device=X.device, dtype=X.dtype)
-            r = _residual(X, k_idx, Lambda, phi_k, w_s, w_e, w_b, margin, A=A)
+            r = _residual(X, k_idx, Lambda, phi_k, w_s, w_e, w_b, margin, A=A,
+                          arclen_weights=self.arclen_weights)
             if self.obs_c is not None:
                 dist = (X.unsqueeze(1) - self.obs_c.unsqueeze(0)).norm(dim=-1)      # (T, M)
                 r_o = (self.w_obstacle ** 0.5) * torch.clamp(self.obs_r.unsqueeze(0) - dist, min=0.0)

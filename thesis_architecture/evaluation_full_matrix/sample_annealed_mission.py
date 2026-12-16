@@ -74,7 +74,7 @@ import run_svgd_convergence as rsc                                # noqa: E402
 import variant_runner as vr                                        # noqa: E402
 from common.acquisition import kappa_schedule                      # noqa: E402
 from common.data import load_truth                                 # noqa: E402
-from common.metrics import path_length                             # noqa: E402
+from common.metrics import path_length, trim_to_length             # noqa: E402
 from common.observation import measure, thin                       # noqa: E402
 from ergodic_energy_torch import coeffs_from_points                # noqa: E402
 from exploration_optimierung.mission import (LENGTH_UNIT, PTS_PER_UNIT,  # noqa: E402
@@ -171,11 +171,52 @@ def info_gain_cutoff(belief, seg, unc0, threshold):
 # observe -> repeat, kappa annealed every round.
 # ===========================================================================
 
+def _coeffs_arclen_torch(curves, k_idx):
+    """Arc-length-weighted midpoint Fourier coefficients matching constant-speed execution.
+
+    Uses exact segment lengths ``ds`` with a uniform fallback when total length <= 1e-9
+    (differs from ``tsvec_svgd.py``'s ``sqrt(ds^2 + eps^2)`` only by the smoothing ``eps``).
+    """
+    mids = 0.5 * (curves[..., 1:, :] + curves[..., :-1, :])
+    ds = (curves[..., 1:, :] - curves[..., :-1, :]).norm(dim=-1)
+    total = ds.sum(dim=-1, keepdim=True)
+    uniform = torch.full_like(ds, 1.0 / max(ds.shape[-1], 1))
+    w = torch.where(total > 1e-9, ds / total.clamp(min=1e-9), uniform)
+    args = np.pi * mids.unsqueeze(-2) * k_idx
+    F = torch.cos(args).prod(dim=-1)
+    return (F * w.unsqueeze(-1)).sum(dim=-2)
+
+
+def _trim_batch_for_selection(curves, start, seg_budget):
+    """Snap start, clamp to [0, 1], trim each candidate to `seg_budget`, and resample
+    uniformly by arc length to a fixed point count so prefix selection scores the exact
+    constant-speed driven path.
+
+    Note: because the trimmed prefix is resampled uniformly by arc length, even
+    ``coeffs_from_points`` (``select_arclen=False``) becomes effectively arc-length-weighted
+    on the returned prefix. Keep ``select_prefix=False`` to reproduce historical parametric
+    full-path selection protocols (such as the 2026-11-18 ``budget5`` run).
+    """
+    T = curves.shape[1]
+    trimmed = []
+    for i in range(curves.shape[0]):
+        c = curves[i].clone()
+        c[0] = start.to(device=c.device, dtype=c.dtype)
+        c = c.clamp(0.0, 1.0)
+        c = trim_to_length(c, float(seg_budget))
+        r = resample_arclength(c, T)
+        if r.shape[0] != T:
+            r = r[:1].expand(T, -1).clone()
+        trimmed.append(r)
+    return torch.stack(trimmed, dim=0)
+
+
 def run_mission(name, truth, planner, bs, ee, B32, args, device,
                 n_rounds, n_init, n_iters, kappas, start_pos, seed,
                 ig_threshold=None, cutoff=0.0, on_round=None, path_fn=None,
                 init_fn=None, target_fn=None, conv_iters=None, obstacles=None,
-                obstacle_guidance=20.0):
+                obstacle_guidance=20.0, seg_budget=None, select_arclen=False,
+                select_prefix=False):
     """`cutoff` narrows the particle cloud the network is conditioned on (same rule
     as the GUI's "Cloud Cutoff": particles only where Phi >= cutoff * max(Phi);
     the refiner's target stays the full Phi). 0 = unchanged behaviour.
@@ -219,7 +260,11 @@ def run_mission(name, truth, planner, bs, ee, B32, args, device,
     themselves. `diag['obs_viol_ref']` is the selected candidate's violation (inflated radius)
     BEFORE that clearance step (NaN for `path_fn` baselines); `diag['obs_fallback']` is 1 if the
     clearance step did not converge and the geometric detour (`workspace_obstacles.guarantee_clear`)
-    had to route the driven curve around the obstacles, else 0."""
+    had to route the driven curve around the obstacles, else 0.
+
+    `seg_budget` (opt-in, default None = full execution as before): drive only the first
+    `seg_budget` length units of the selected path each round, so every method covers the same
+    distance per round (a shorter winner is driven as it is)."""
     if obstacles is not None:
         import workspace_obstacles as wo
     belief = vr.build_belief(CONDITION, truth, seed=seed, device=device,
@@ -280,8 +325,14 @@ def run_mission(name, truth, planner, bs, ee, B32, args, device,
             #    (NOT the K=8 `SvgdRefiner`/'tsvec' backend uses -- see
             #    `run_mission_eval.py`'s own `run_svgd` target-construction branch).
             phi_k10 = ee.target_coeffs(phi)
-            E_init = (ee.w * 0.5 * ee.Lambda * (coeffs_from_points(curves, ee.k_idx)
-                                                - phi_k10.unsqueeze(0)) ** 2).sum(-1)
+            # Score the prefix that will actually be driven whenever both `seg_budget` and
+            # `select_prefix=True` are enabled (independent of `select_arclen`).
+            use_prefix = (seg_budget is not None) and bool(select_prefix)
+            init_eval_curves = (_trim_batch_for_selection(curves, start, seg_budget)
+                                if use_prefix else curves)
+            c_init = (_coeffs_arclen_torch(init_eval_curves, ee.k_idx) if select_arclen
+                      else coeffs_from_points(init_eval_curves, ee.k_idx))
+            E_init = (ee.w * 0.5 * ee.Lambda * (c_init - phi_k10.unsqueeze(0)) ** 2).sum(-1)
             t_2 = _now(device)
             target_np = (target_fn(phi) if target_fn is not None
                          else phi_k10.detach().cpu().numpy().astype(np.float64))
@@ -302,7 +353,9 @@ def run_mission(name, truth, planner, bs, ee, B32, args, device,
                 idx = torch.as_tensor(np.asarray(conv_iters, dtype=np.int64), device=out['cps'].device)
                 sel_cps = out['cps'][:, idx].to(device=device, dtype=torch.float32)  # (C, K, nxi, 2)
                 dense = torch.einsum('pi,ckid->ckpd', B32, sel_cps)
-                c_all = coeffs_from_points(dense.reshape(-1, *dense.shape[2:]), ee.k_idx)
+                flat_dense = dense.reshape(-1, *dense.shape[2:])
+                c_all = (_coeffs_arclen_torch(flat_dense, ee.k_idx) if select_arclen
+                         else coeffs_from_points(flat_dense, ee.k_idx))
                 conv_E = ((ee.w * 0.5 * ee.Lambda * (c_all - phi_k10.unsqueeze(0)) ** 2).sum(-1)
                           .reshape(dense.shape[0], dense.shape[1]).T.cpu().numpy())      # (K, C)
             final_cps = torch.as_tensor(out['final_cps'], device=device, dtype=torch.float32)
@@ -310,14 +363,21 @@ def run_mission(name, truth, planner, bs, ee, B32, args, device,
 
             # -- select by lowest ergodic error against THIS round's target
             #    (`--select_by target`, the real pipeline's default -- no look at
-            #    the ground truth).
-            c = coeffs_from_points(final_curves, ee.k_idx)
+            #    the ground truth). When `select_arclen=True`, candidates are scored
+            #    using arc-length-weighted Fourier coefficients matching execution.
+            #    Whenever `seg_budget` is set, each candidate is trimmed to its
+            #    driven prefix before scoring so selection matches executed distance.
+            sel_curves = (_trim_batch_for_selection(final_curves, start, seg_budget)
+                          if use_prefix else final_curves)
+            c = (_coeffs_arclen_torch(sel_curves, ee.k_idx) if select_arclen
+                 else coeffs_from_points(sel_curves, ee.k_idx))
             E = (ee.w * 0.5 * ee.Lambda * (c - phi_k10.unsqueeze(0)) ** 2).sum(-1)
             if obstacles is None:
                 sel = int(torch.argmin(E))
             else:
-                # best collision-free candidate, then the final clearance step (start held)
-                viol = wo.curve_violation(final_curves, obstacles)
+                # best collision-free candidate (scored on the driven prefix when use_prefix is set),
+                # then the final clearance step (start held)
+                viol = wo.curve_violation(sel_curves if use_prefix else final_curves, obstacles)
                 sel = wo.select_feasible(E, viol)
                 obs_viol_ref = float(viol[sel])
                 cps_sel = wo.clear_obstacles(final_cps[sel:sel + 1], obstacles, B32, start)
@@ -331,6 +391,12 @@ def run_mission(name, truth, planner, bs, ee, B32, args, device,
             winner[0] = start                                             # hard snap, as `execute()`
             winner = winner.clamp(0.0, 1.0)
             t_3 = _now(device)
+
+        # -- optional fixed driving budget per round: only the first `seg_budget` length units of
+        #    the selected path are driven (receding horizon with equal distance for every method);
+        #    a shorter winner is driven as it is.
+        if seg_budget is not None:
+            winner = trim_to_length(winner, float(seg_budget))
 
         # -- execute: the WHOLE refined candidate by default ("full
         #    execution"), or, if `ig_threshold` is set, only the prefix

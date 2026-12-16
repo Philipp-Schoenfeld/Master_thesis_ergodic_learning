@@ -105,3 +105,12 @@ thesis_architecture/evaluation_full_matrix/results/*obstacles*/trace/
 # GitHub's 100 MB limit; copies live in transfer/2026-11-24_exploration_3d/. Regenerate or
 # re-merge with run_exploration_comparison_3d.py --merge_from.
 thesis_architecture/evaluation_full_matrix/plots/exploration_comparison_3d_*/exploration_comparison.db
+# Phase 2 pilot resume checkpoints (large intermediate JSON, rebuilt by --resume)
+thesis_architecture/evaluation_full_matrix/phase01_multisolver/results/*/_progress/
+thesis_architecture/evaluation_full_matrix/plots/exploration_comparison_budget5/*.db
+# Per-shape single plots of the exploration comparison stay local (see Kontext/2026-11-12, ~300 MB)
+thesis_architecture/evaluation_full_matrix/plots/exploration_comparison/extended/ak/
+thesis_architecture/evaluation_full_matrix/plots/exploration_comparison/extended/rbf/
+thesis_architecture/evaluation_full_matrix/plots/exploration_comparison/extended/variants/
+thesis_architecture/evaluation_full_matrix/plots/exploration_comparison_budget5/extended/rbf/
+thesis_architecture/evaluation_full_matrix/plots/exploration_comparison_budget5/extended/variants/

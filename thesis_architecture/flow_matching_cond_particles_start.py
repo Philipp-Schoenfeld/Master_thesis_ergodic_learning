@@ -464,9 +464,7 @@ def generate_particle_trajectories(
     lambda0_accum = None
     # Inpainting checkpoints (see ParticleCrossAttnFlowNetwork) were trained with
     # control point 0 = start at every t, so it is reset before every step.
-    inpaint = start_b is not None and getattr(model, 'start_inpaint', False)
-
-    inpaint = inpaint_start and start_b is not None
+    inpaint = start_b is not None and (inpaint_start or getattr(model, 'start_inpaint', False))
     if inpaint:
         x[:, 0, :] = start_b
 

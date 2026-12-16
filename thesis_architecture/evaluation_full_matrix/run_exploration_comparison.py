@@ -450,7 +450,9 @@ def run_one(method, kernel, shape, truth, planner, bs, B32, ee, base_args, a, ka
     segments, phis, _ = sam.run_mission(
         f'{kernel}/{method}/{shape}', truth, planner, bs, ee, B32, args, device, a.n_rounds,
         a.n_init, a.n_iters, kappas, start_pos, seed,
-        cutoff=CUTOFF if method in NETWORK_METHODS else 0.0, on_round=on_round, **kw)
+        cutoff=CUTOFF if method in NETWORK_METHODS else 0.0, on_round=on_round,
+        seg_budget=getattr(a, 'seg_budget', None),
+        select_prefix=bool(getattr(a, 'select_prefix', False)), **kw)
     seconds = time.time() - t0
     for r, row in enumerate(rows):      # E vs. the round's own planning target (needs phis)
         row['E_plan'] = ee.score(torch.cat(segments[:r + 1], dim=0),
@@ -763,6 +765,15 @@ def main():
                    help='Weight of the obstacle hinge term in the TSVEC / Adam SVGD energy.')
     p.add_argument('--obstacle_guidance', type=float, default=20.0,
                    help='Repulsion weight of the obstacle guidance during the CFM flow integration.')
+    p.add_argument('--seg_budget', type=float, default=None,
+                   help='Opt-in fixed driving distance per round: only the first SEG_BUDGET length units '
+                        'of every selected path are driven (equal distance for all methods). Own DB / '
+                        'folder (suffix _budget<value>). Default: drive the whole path (previous behaviour).')
+    p.add_argument('--select_prefix', action='store_true',
+                   help='When --seg_budget is set, score candidates on their trimmed SEG_BUDGET prefix '
+                        '(uniformly resampled by arc length, so selection is effectively arc-length-weighted; '
+                        'writes to a separate _selprefix DB/folder). Default False preserves the '
+                        '2026-11-18 full-path parametric selection protocol for budget5 DBs.')
     p.add_argument('--device', type=str, default='cuda' if torch.cuda.is_available() else 'cpu')
     a = p.parse_args()
     if a.smoke:
@@ -772,6 +783,8 @@ def main():
               if a.obstacles != 'none' else None)
     tag = ('exploration_comparison'
            + (f'_{wo.tag(a.obstacles, a.obstacle_radius)}' if a.obst is not None else '')
+           + (f'_budget{a.seg_budget:g}' if a.seg_budget is not None else '')
+           + ('_selprefix' if (a.seg_budget is not None and a.select_prefix) else '')
            + ('_smoke' if a.smoke else ''))
     base_dir = a.out_dir or os.path.join(_here, 'plots', tag)
     db_path = a.db or os.path.join(base_dir, f'{tag}.db')
@@ -798,7 +811,8 @@ def main():
         meta = dict(n_variants=a.n_variants, n_rounds=a.n_rounds, n_init=a.n_init, n_iters=a.n_iters, kappa0=a.kappa0,
                     kappa1=a.kappa1, walk_len=a.walk_len, cutoff=CUTOFF, gt_support=GT_SUPPORT,
                     hi_levels=list(HI_LEVELS), adam_k=ADAM_K, adam_beta=ADAM_BETA,
-                    adam_lr=ADAM_LR, obstacles=a.obstacles)
+                    adam_lr=ADAM_LR, obstacles=a.obstacles, seg_budget=a.seg_budget,
+                    select_prefix=int(bool(a.seg_budget is not None and a.select_prefix)))
         if a.obst is not None:
             meta.update(obstacle_radius=a.obstacle_radius, obstacle_margin=a.obstacle_margin,
                         obstacle_centers=[list(o.center) for o in a.obst.obstacles],

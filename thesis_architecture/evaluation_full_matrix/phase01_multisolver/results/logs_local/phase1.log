@@ -1,0 +1,37 @@
+[static] finished shape 1/25: A
+[static] finished shape 2/25: greek_upper_0
+[static] finished shape 3/25: korean_5
+[static] finished shape 4/25: digit_5
+[static] finished shape 5/25: a_lc
+[static] finished shape 6/25: rand_gmm_10
+[static] finished shape 7/25: rand_gmm_20
+[static] finished shape 8/25: rand_ana_poly_10
+[static] finished shape 9/25: rand_ana_poly_20
+[static] finished shape 10/25: rand_ana_poly_30
+[static] finished shape 11/25: rand_gmm_complex_0
+[static] finished shape 12/25: rand_gmm_complex_10
+[static] finished shape 13/25: rand_gmm_complex_20
+[static] finished shape 14/25: rand_gmm_complex_30
+[static] finished shape 15/25: rand_ana_poly_complex_0
+[static] finished shape 16/25: rand_ana_poly_complex_10
+[static] finished shape 17/25: rand_ana_poly_complex_20
+[static] finished shape 18/25: rand_ana_poly_complex_30
+[static] finished shape 19/25: organic_0
+[static] finished shape 20/25: organic_10
+[static] finished shape 21/25: organic_20
+[static] finished shape 22/25: organic_30
+[static] finished shape 23/25: cjk_0
+[static] finished shape 24/25: cjk_10
+[static] finished shape 25/25: cjk_20
+[obstacles] finished scenario narrow_gate
+[obstacles] finished scenario u_trap
+[obstacles] finished scenario diagonal_barrier
+[ood] reference computed for static_holdout (25 cases)
+[ood] reference computed for as_round_0 (25 cases)
+[ood] reference computed for as_round_1 (25 cases)
+[ood] reference computed for as_round_2 (25 cases)
+[ood] reference computed for as_round_3 (25 cases)
+[ood] reference computed for as_round_4 (25 cases)
+[ood] finished model dit630
+[ood] finished model old500
+[ood] finished model selfsup

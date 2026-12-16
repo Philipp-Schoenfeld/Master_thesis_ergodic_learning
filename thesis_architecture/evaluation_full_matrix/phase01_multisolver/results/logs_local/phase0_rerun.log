@@ -1,0 +1,25 @@
+[dit630   steps=  2] ms=   58.8  H=0.5577  H_best=0.4525  E_arc=11.1976  E_par=12.2948  len=6.26  start_err=0.0000
+[dit630   steps=  4] ms=   92.4  H=0.4567  H_best=0.3800  E_arc=5.3650  E_par=5.1039  len=4.40  start_err=0.0000
+[dit630   steps=  8] ms=  168.5  H=0.3533  H_best=0.3056  E_arc=2.5181  E_par=1.5851  len=3.80  start_err=0.0000
+[dit630   steps= 12] ms=  252.8  H=0.3155  H_best=0.2835  E_arc=1.7766  E_par=0.8090  len=3.70  start_err=0.0000
+[dit630   steps= 16] ms=  338.0  H=0.3033  H_best=0.2747  E_arc=1.5610  E_par=0.6158  len=3.66  start_err=0.0000
+[dit630   steps= 25] ms=  522.4  H=0.2966  H_best=0.2708  E_arc=1.4478  E_par=0.5103  len=3.64  start_err=0.0000
+[dit630   steps= 50] ms= 1046.3  H=0.2935  H_best=0.2677  E_arc=1.4290  E_par=0.5153  len=3.65  start_err=0.0000
+[dit630   steps=100] ms= 2093.5  H=0.2938  H_best=0.2680  E_arc=1.4279  E_par=0.5315  len=3.66  start_err=0.0000
+[old500   steps=  2] ms=  100.8  H=0.5998  H_best=0.5244  E_arc=13.6573  E_par=14.5301  len=8.36  start_err=0.0000
+[old500   steps=  4] ms=  199.5  H=0.5182  H_best=0.4417  E_arc=7.2186  E_par=7.1110  len=5.99  start_err=0.0000
+[old500   steps=  8] ms=  397.0  H=0.4243  H_best=0.3559  E_arc=4.2734  E_par=4.0325  len=4.08  start_err=0.0000
+[old500   steps= 12] ms=  595.9  H=0.3750  H_best=0.3227  E_arc=3.1289  E_par=2.6362  len=3.72  start_err=0.0000
+[old500   steps= 16] ms=  805.5  H=0.3529  H_best=0.3085  E_arc=2.7524  E_par=2.1049  len=3.62  start_err=0.0000
+[old500   steps= 25] ms= 1278.0  H=0.3362  H_best=0.2965  E_arc=2.6439  E_par=1.9231  len=3.56  start_err=0.0000
+[old500   steps= 50] ms= 2530.9  H=0.3320  H_best=0.2926  E_arc=2.5311  E_par=1.9234  len=3.60  start_err=0.0000
+[old500   steps=100] ms= 5065.9  H=0.3313  H_best=0.2913  E_arc=2.5101  E_par=1.9235  len=3.63  start_err=0.0000
+[unet630  steps=  2] ms=  101.7  H=0.5226  H_best=0.4235  E_arc=10.1338  E_par=11.6816  len=5.81  start_err=0.0000
+[unet630  steps=  4] ms=  203.4  H=0.4498  H_best=0.3765  E_arc=6.0094  E_par=5.2998  len=4.34  start_err=0.0000
+[unet630  steps=  8] ms=  403.6  H=0.3668  H_best=0.3133  E_arc=2.9853  E_par=1.9792  len=3.82  start_err=0.0000
+[unet630  steps= 12] ms=  604.3  H=0.3361  H_best=0.2925  E_arc=2.1573  E_par=1.1816  len=3.74  start_err=0.0000
+[unet630  steps= 16] ms=  814.3  H=0.3233  H_best=0.2857  E_arc=1.9071  E_par=0.9732  len=3.68  start_err=0.0000
+[unet630  steps= 25] ms= 1246.4  H=0.3166  H_best=0.2824  E_arc=1.7431  E_par=0.9044  len=3.65  start_err=0.0000
+[unet630  steps= 50] ms= 2499.4  H=0.3158  H_best=0.2817  E_arc=1.7445  E_par=0.9303  len=3.67  start_err=0.0000
+[unet630  steps=100] ms= 5062.2  H=0.3171  H_best=0.2824  E_arc=1.7556  E_par=0.9600  len=3.69  start_err=0.0000
+[selfsup  steps=  1] ms=   56.3  H=0.3460  H_best=0.3296  E_arc=1.1881  E_par=0.5689  len=3.23  start_err=0.4115

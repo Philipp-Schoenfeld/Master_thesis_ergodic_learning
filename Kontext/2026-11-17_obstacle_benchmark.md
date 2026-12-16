@@ -100,3 +100,55 @@ Offen:
   `OBST=dice6 sbatch run_job_timing_tests.bash`), noch nicht gerechnet.
 - Pruefen, warum End-E mit Hindernissen bei den Suchmethoden sinkt (siehe 4).
 - Commits ohne KI-Hinweis.
+
+## 7. Nachtrag 2026-11-17 (Auswertung am Quellrechner): Vergleichsplots mit/ohne Hindernisse
+Neues Skript `thesis_architecture/evaluation_full_matrix/analyze_obstacle_vs_free.py` (nur CSV, kein Torch, ~30 s):
+`python analyze_obstacle_vs_free.py` -> `plots/exploration_comparison_obstacles_dice6_r0.08/comparison/`
+(`01_curves_free_vs_obstacle`, `02_pareto_shift`, `03_rank_shift`, `04_per_shape_delta`, `05_scatter_per_shape`,
+`06_obstacle_diagnostics`, `07_obstacle_only_ranking`, `comparison_table.csv`, `rank_shift.csv`).
+Gepaart werden die 10 gemeinsamen Methoden; unet0/unet1890/lm1300 gibt es nur mit Hindernissen (Rauten in 02).
+Die Standard-Pipeline-Plots (`extended/aggregate_*.png`, `extended/summary/01-07`) lagen schon im Git. Nicht neu erzeugt:
+Einzelplots je Form ueber alle 13 Methoden (siehe "Offen" oben). Konvergenz-/Zeittests mit Hindernissen weiterhin nicht gerechnet.
+
+## 8. Analyse 2026-11-17: Warum schlaegt "Linear-Init + TSVEC" (lintsvec) die Netz-Inits?
+Skripte: `analyze_init_vs_path_length.py` (erste Version, Regression -- UEBERSCHAETZT den Laengenanteil) und
+`analyze_lintsvec_advantage.py` (massgeblich; rechnet E vs. GT offline aus den gespeicherten Segmenten nach, exakt gleich
+den DB-Werten) -> `plots/exploration_comparison/analysis_lintsvec_advantage/` (Abbildung + CSVs).
+Befunde:
+1. Laenge: TSVEC-Energie hat keinen Laengenterm (nur Glaette/Ergodik/Rand, Ergodikmass zeitgemittelt). Die Segmentlaenge
+   ergibt sich aus der Init: Strahlen = `walk_len` 6,1, rohe Netzbahnen ~4,4-4,9/Runde; TSVEC streckt alle. Ergebnis:
+   lintsvec faehrt ~18 % mehr (35,5 vs. ~30 RBF). Das 6,1-Budget gilt nur fuer Strahlen/Baselines.
+2. Gleiche Fahrstrecke (jede Bahn auf die kuerzeste der Vergleichsmethoden gekuerzt): OHNE Hindernisse bleibt ein Rest
+   (RBF: U-Net630 1,36->0,74, U-Net500 1,14->0,53, DiT 1,61->0,85 signifikant; Self-sup 1,39->0,24 n.s.; AK: U-Net500 0,55 und
+   DiT 0,81 signifikant, U-Net630 0,27 / Self-sup 0,29 n.s.). MIT Hindernissen verschwindet der Vorsprung: AK alle Netze
+   gleich oder besser (lm1300 -0,57 sig.), RBF nur DiT 0,66 und Self-sup 1,36 signifikant. linadam ist bei gleicher Strecke
+   ueberall BESSER als lintsvec.
+3. Der Vorsprung entsteht in Runde 0-1 und schrumpft danach (AK Netze-Mittel minus lintsvec: 1,8 / 1,9 / 1,4 / 1,1 / 0,75).
+4. Runde 0: Ziel in allen 3500 Missionen identisch (keine Messung) -> lintsvec faehrt in ALLEN 350 Missionen dieselbe
+   deterministische Bahn (7,27 lang, E ueber 25 Formen 14,4); Netze ziehen je Mission eine neue (Mittel 15,8-16,6, beste 12,5-13,0).
+   Uebertrag Runde 0 -> Ende aber klein (Steigung 0,03-0,07 => <= 0,12 E). Runde 1 traegt mehr (Steigung ~0,2-0,26).
+5. Sweep (AK, gleiche Strecke 20): rohe Netze ohne SVGD am effizientesten (U-Net500 5,5, Self-sup 5,5); mit SVGD-Iterationen
+   wird ihre Effizienz pro Strecke schlechter (U-Net500 9,2, Self-sup 8,4 bei 500 It.) und faellt hinter lintsvec (8,1).
+   Confounder: kuerzere Segmente = mehr Neuplanung pro Strecke; bei 0 It. ~22 % der U-Net500/Self-sup-Laeufe < 20 (ausgelassen).
+6. Planungsenergie ist kein Guetekriterium: Netze erreichen niedrigere E gegen das Rundenziel (AK Runde 4: 0,17-0,22 vs. 0,27),
+   trotzdem schlechteres E vs. GT. Kandidaten-Diversitaet nach Refinement gleich (median/best 1,55-1,58), Init-Rang sagt
+   Endrang nicht voraus (rho ~0) -> Auswahl/Diversitaet erklaert nichts.
+Kausaltest vorbereitet (NICHT gerechnet): `--seg_budget` in `run_exploration_comparison.py` / `run_mission` (nur die ersten
+B Laengeneinheiten pro Runde fahren; eigene DB-Endung `_budget<B>`; Smoke ok). Gleiche Seeds wie Hauptlauf -> gepaart.
+
+## 9. Kausaltest 2026-11-18: festes Fahrbudget pro Runde (lokal gerechnet, RTX 2070, ~56 min)
+`python run_exploration_comparison.py --seg_budget 5 --methods lintsvec,unet630,dit630,selfsup --kernels rbf --n_variants 3`
+-> `plots/exploration_comparison_budget5/` (DB, run.log, Einzelplots), Auswertung `analyze_budget_experiment.py`
+-> `plots/exploration_comparison_budget5/analysis/` (budget_experiment.png, budget_paired.csv, budget_per_round.csv, budget_lengths.csv).
+Budget eingehalten (Segmente 4,81-4,995, Median 4,987; alle Pfade 24,95). Gleiche Seeds wie Hauptlauf -> gepaart (25 Formen x 3 Varianten, RBF).
+Ergebnis (End-E vs. GT, Netz minus lintsvec, 95 %-CI ueber Formen):
+- ohne Budget (dieselben Missionen): U-Net630 +1,40 [0,97; 1,87], DiT +1,74 [1,29; 2,19], Self-sup +1,46 [1,01; 2,03]
+- MIT Budget: U-Net630 +0,16 [-0,59; 1,06], DiT -0,29 [-0,91; 0,49], Self-sup -0,35 [-1,18; 0,54] -> kein Unterschied mehr.
+- Offline-Proxy (ganze Bahn auf gleiche Laenge gekuerzt) sagte 0,68-1,01 voraus -> Proxy ueberschaetzt den Rest
+  (verliert die Neuplanung der spaeten Runden); die Rest-Luecke aus Abschnitt 8 Punkt 2 ist damit erklaert.
+- Budget vs. kein Budget je Methode: Netze werden mit WENIGER Strecke BESSER (U-Net630 -0,76, DiT -1,55, Self-sup -1,34, alle sig.),
+  lintsvec +0,48 (n.s.). Absolut End-E mit Budget: Self-sup 8,06, DiT 8,12, lintsvec 8,41, U-Net630 8,57.
+Fazit: Der lintsvec-Vorsprung im Hauptbenchmark ist ein Protokoll-Artefakt (ungleiche Fahrstrecke pro Runde; das 6,1-Budget galt nur
+fuer Strahlen/Baselines). Die von SVGD gestreckten Segment-Enden der Netze schaden eher, als dass sie nuetzen.
+Grenzen: nur RBF, 3 Varianten, ein Budgetwert (5,0), ohne Hindernisse, ohne old500/linadam/AK.
+Selection rule (protocol note): the 2026-11-18 `budget5` run used full-path candidate selection prior to `seg_budget` execution trimming (`select_prefix=0`, kept as the default in `run_exploration_comparison.py`; opt-in prefix scoring uses `--select_prefix` and writes to a separate `_selprefix` DB/folder).
