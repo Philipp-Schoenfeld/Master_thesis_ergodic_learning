@@ -2,6 +2,27 @@
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-19, später Nachmittag (Claude Code, W0d)
+
+| Arbeitspaket | Stand |
+|---|---|
+| W0a, W0b, W0c | **fertig** |
+| W0d Plan-Review | Runde 1 **fertig**, Plan überarbeitet. **Status: pending review**, weil Relay die Prüfung dem Plan-Autor gegeben hat. Unabhängige Runde 2 durch Codex (W0d-2) offen; sie blockiert nur die teuren Läufe ab E1.1 |
+| W1 Related Work, W2 Testaudit/Aufräumen, W3-0 Bibliothek | als Nächstes |
+| Laufende Rechnungen | keine |
+
+Wichtigste Korrekturen aus dem Review (`reviews/plan_review_r1.md`):
+- **Missionen fahren jetzt bis 60 Strecke statt fest 12 Runden.** Sonst würden Verfahren mit kürzeren Runden vor dem
+  Auswertehorizont enden. Ihre Erholung wäre dann gar nicht messbar, und das alte Budget-Artefakt käme durch die
+  Hintertür zurück.
+- **SVGD-Kandidaten beeinflussen sich gegenseitig** (im Code von Adam-SVGD und TSVEC nachgewiesen). Verschiedene Inits
+  dürfen deshalb nie im selben Batch laufen. Der primäre Konvergenz-Endpunkt (RQ2) nutzt jetzt 16er-Ensembles je Init,
+  denn mit nur einem Kandidaten wäre es gar kein SVGD.
+- **Sensormodell festgelegt** (Punktsensor, Rauschen 0,05). Vorher galt „Code-Default“, und die Defaults
+  widersprechen sich. Den **Lawnmower** definiert jetzt die vorhandene Funktion, mit Anfahrt in Runde 1. Die
+  Referenzvermessung wird auf Sättigung geprüft.
+- Kosten für RQ2 waren unterschätzt (8 h statt 2 h). Neue Pflichtsumme ≈ 144 GPU-Stunden.
+
 ## Stand 2026-12-19, Mittag (Claude Code, W0c)
 
 | Arbeitspaket | Stand |
