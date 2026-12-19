@@ -2,18 +2,49 @@
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
-## Stand 2026-12-19, Nacht, neuester Eintrag (Claude Code, W3-1)
+## Stand 2026-12-19, 13:58 MEZ (Codex, W5a)
 
 | Arbeitspaket | Stand |
 |---|---|
 | W0a–W0c, W1a–W1b, W2a–W2b, W3-0 | **fertig** |
 | W0d Plan-Review | Runde 1 fertig. **Status: pending review**, unabhängige Runde 2 durch Codex (W0d-2) steht noch aus |
-| W3-0r Review der Bibliothek | Selbstreview „approve“. **Status: pending independent review** (Codex, zusammen mit W3-1r) |
-| W3-1 Missionsrunner | **fertig, Implementierungsreview offen** (W3-1r durch Codex). Vor dem Review keine teuren Läufe |
-| W4-0 RQ2-Runner, F1-Klärung, CONF25, W0d-2 | als Nächstes |
+| W3-0r Review der Bibliothek | Selbstreview „approve“. **Status: pending independent review** (Codex, #21) |
+| W3-1 Missionsrunner | VAL ohne Hindernisse geprüft. CONF25 erzeugt, unabhängiges Review offen |
+| W4-0 RQ2-Runner | implementiert und lokal getestet, unabhängiges Review #15 offen |
+| W5, W6, W7 | W5a ausgewertet, unabhängige Prüfung offen. W6 und W7 offen. Vor großen Läufen #15, #18, #20, #21 und bei CONF25 #23 prüfen |
 | Laufende Rechnungen | keine |
 
-Neueste Befunde (W3-1):
+### W5a · Archivprüfung vom 19.12., vorläufig
+
+- [Bericht und CSV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
+- Auf Showcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
+- Bei L=5 unterscheiden sich die Ergebnisse trotz gleicher Iterationszahl. Die Planerlänge variiert. Der Pilotvergleich zeigt trotz ähnlicher Einzelmediane einen gepaarten Nachteil für unet2.
+- Unabhängige Prüfung von W5a und #15 offen. Nächste Codex-Aufgaben #18, #20 und #21. Git-Index weiterhin schreibgeschützt, Relay-Checkpoint nötig.
+
+Neueste Befunde (#15, unabhängig noch offen)
+- [Vorprüfung](reviews/w4_runner_review_r1.md) durch den Autor. 17 Tests bestanden. Im Zusatzlauf narrow_gate beide Minima und 48 Schwellen geprüft. Alle Rechnungen beendet.
+- E2.0 erst nach Freigabe durch Claude Code oder Antigravity. Git-Index weiterhin gesperrt, Relay-Checkpoint erforderlich.
+- RQ2.5 / E2.7 im Forschungsplan ergänzt. Welche belegten Solverfehler mindert der Prior bei gleicher Zeit und wo entstehen neue Fehler? Quellenabgleich, unabhängiges Review, Reproduktion, Bestätigung und Rangfolge im Abschlussbericht offen.
+
+Vorheriger Stand (#14)
+- [RQ2-Runner und Reproduktion](06_rq2_runner.md) mit acht getrennten Referenzneustarts je Metrik, S0–S3, Zeitmessung und zensierten Schwellen. Alle 84 Tests der Forschungsbibliothek bestanden.
+- A und rand_gmm_10, je ein Start und zwei Solver-Schritte. Alle 720 Schwellenzeilen separat nachgerechnet. Kein passendes Lehrerpaar unter den beiden Starts. Die Kurzläufe erlauben keine Rangfolge.
+- Alle 48 Gewinner der Zeitläufe stimmen mit den Kurven überein. Größte absolute Abweichung bei Sun in E_arclen 1,041 × 10⁻⁵. Langzeitprüfung offen. Der Dice6-Test zeigt eine Restkollision nach der Politur.
+- Beide Pilotmodelle, 16 Neustarts und Pools bis 64 technisch geprüft. Die regulären Referenzen und der Stabilitätstest mit 3000 Schritten stehen aus. Relay-Checkpoint wegen gesperrtem Git-Index erforderlich.
+
+Vorheriger Stand (#13)
+- [Panel](conf25/panel.png) und [Abstände](conf25/nearest.csv) für die Bestätigung liegen vor. Alle 25 neuen Dichten erfüllen H > 0,1 gegenüber Training und VAL.
+- Kleinster Trainingsabstand 0,154, Median 0,387. Für die 25 VAL-Namen liegen diese Werte bei 0,162 und 0,344. Die Glyphen wechseln das Alphabet.
+- A und greek_upper_0 haben identische Dichten. P1 und Abschnitt 5 berücksichtigen 24 VAL-Einheiten bei 25 Namen.
+- 68 Tests bestanden. Vor großen Läufen unabhängiges Review einschließlich Fingerprint prüfen. Git-Checkpoint durch Relay erforderlich.
+
+Vorheriger Stand (W3-1r)
+- Der AK verwendet für Zwischenstände nur abgeschlossene Fits. Der ältere Smoke-Lauf enthält keinen Initialzustand. Für #22 den Lauf w3_1r_smoke_20261219 verwenden.
+- 66 Tests bestanden. Bei 32 Missionen stimmen Start, Rauschfolge und Messabstand. Größter Replay-Fehler an 128 Rundenenden unter 6 × 10⁻⁸.
+- Vor teuren Läufen bleiben Plan und Bibliothek unabhängig zu prüfen. Hindernisse und CONF25 sind hier nicht freigegeben.
+- Git verweigert das Anlegen von .git/index.lock. Änderungen liegen für den Relay-Checkpoint im Arbeitsbaum.
+
+Vorheriger Stand (W3-1):
 - **Missionsrunner steht** (`research_2026_12/run_blind_missions.py`). Er nutzt die bestehende Missionsschleife
   (`sample_annealed_mission.run_mission`) und ändert nur, was das Protokoll verlangt:
   - gemeinsamer, wahrheitsunabhängiger Start;
@@ -41,9 +72,16 @@ Neueste Befunde (W3-1):
 |---|---|
 | W0a–W0c, W1a–W1b, W2a–W2b, W3-0 | **fertig** |
 | W0d Plan-Review | Runde 1 fertig. **Status: pending review**, unabhängige Runde 2 durch Codex (W0d-2) offen |
-| W3-0r Review der Bibliothek | Runde 1 fertig (Selbstreview, Relay wies es dem Autor zu): **approve mit kleinen Korrekturen**. Status: **pending independent review** (Codex, zusammen mit W3-1r) |
+| W3-0r Review der Bibliothek | Runde 1 fertig (Selbstreview, Relay wies es dem Autor zu): **approve mit kleinen Korrekturen**. Status: **pending independent review** (Codex, #21) |
 | W3-1 Missionsrunner, W4-0 RQ2-Runner, F1-Klärung, W0d-2 | als Nächstes |
 | Laufende Rechnungen | keine |
+
+### W5a · Archivprüfung vom 19.12., vorläufig
+
+- [Bericht und CSV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
+- Auf Showcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
+- Bei L=5 unterscheiden sich die Ergebnisse trotz gleicher Iterationszahl. Die Planerlänge variiert. Der Pilotvergleich zeigt trotz ähnlicher Einzelmediane einen gepaarten Nachteil für unet2.
+- Unabhängige Prüfung von W5a und #15 offen. Nächste Codex-Aufgaben #18, #20 und #21. Git-Index weiterhin schreibgeschützt, Relay-Checkpoint nötig.
 
 Neueste Befunde (W3-0r, `reviews/w3_lib_review_r1.md`):
 - **Archiv-Replay klappt read-only:** eine gespeicherte Mission (Form A, 16 Läufe, 5 Runden) neu ausgewertet. Das
@@ -65,6 +103,13 @@ Neueste Befunde (W3-0r, `reviews/w3_lib_review_r1.md`):
 | W3-1 Missionsrunner, W4-0 RQ2-Runner, F1-Klärung, W0d-2 | als Nächstes |
 | Laufende Rechnungen | keine |
 
+### W5a · Archivprüfung vom 19.12., vorläufig
+
+- [Bericht und CSV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
+- Auf Showcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
+- Bei L=5 unterscheiden sich die Ergebnisse trotz gleicher Iterationszahl. Die Planerlänge variiert. Der Pilotvergleich zeigt trotz ähnlicher Einzelmediane einen gepaarten Nachteil für unet2.
+- Unabhängige Prüfung von W5a und #15 offen. Nächste Codex-Aufgaben #18, #20 und #21. Git-Index weiterhin schreibgeschützt, Relay-Checkpoint nötig.
+
 Neueste Befunde (W3-0):
 - **Gemeinsame Bibliothek steht** (`thesis_architecture/research_2026_12/`): read-only DB-Zugriff, Lauf-Fingerprint mit
   Resume-Sperre, getrennte Zufallsströme (gleiche Messfolge → gleiches Rauschen über Methoden), Distanzhorizonte,
@@ -84,6 +129,13 @@ Neueste Befunde (W3-0):
 | W2b Aufräumen + Einstiegsindex | **fertig** (`04_cleanup_log.md` §6, `archive/README.md`, `thesis_architecture/README_entry_points.md`) |
 | W3-0 Forschungsbibliothek, W0d-2, F1-Klärung | als Nächstes |
 | Laufende Rechnungen | keine |
+
+### W5a · Archivprüfung vom 19.12., vorläufig
+
+- [Bericht und CSV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
+- Auf Showcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
+- Bei L=5 unterscheiden sich die Ergebnisse trotz gleicher Iterationszahl. Die Planerlänge variiert. Der Pilotvergleich zeigt trotz ähnlicher Einzelmediane einen gepaarten Nachteil für unet2.
+- Unabhängige Prüfung von W5a und #15 offen. Nächste Codex-Aufgaben #18, #20 und #21. Git-Index weiterhin schreibgeschützt, Relay-Checkpoint nötig.
 
 Neueste Befunde (W2b):
 - **Aufgeräumt:** 17 Einmal-, Notiz- und Debug-Skripte liegen jetzt per `git mv` in `archive/`, mit
@@ -106,6 +158,13 @@ Neueste Befunde (W2b):
 | W2b Aufräumen + Einstiegsindex, W3-0 Bibliothek | als Nächstes |
 | Laufende Rechnungen | keine |
 
+### W5a · Archivprüfung vom 19.12., vorläufig
+
+- [Bericht und CSV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
+- Auf Showcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
+- Bei L=5 unterscheiden sich die Ergebnisse trotz gleicher Iterationszahl. Die Planerlänge variiert. Der Pilotvergleich zeigt trotz ähnlicher Einzelmediane einen gepaarten Nachteil für unet2.
+- Unabhängige Prüfung von W5a und #15 offen. Nächste Codex-Aufgaben #18, #20 und #21. Git-Index weiterhin schreibgeschützt, Relay-Checkpoint nötig.
+
 Neueste Befunde (W2a):
 - **Vier Tests schrieben in echte Ergebnisordner, zwei davon löschten per `rmtree`.** Alle laufen jetzt in
   Temp-Ordnern. Ein Test öffnete die Datensatz-DB schreibbar; jetzt ist sie read-only. 11 alte
@@ -127,6 +186,13 @@ Neueste Befunde (W2a):
 | W1a + W1b Related Work §1–6 | **fertig** (`03_related_work.md`). Link-Klick-Prüfung offen (W1c, braucht Webzugang) |
 | W2 Testaudit, W3-0 Bibliothek | als Nächstes |
 | Laufende Rechnungen | keine |
+
+### W5a · Archivprüfung vom 19.12., vorläufig
+
+- [Bericht und CSV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
+- Auf Showcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
+- Bei L=5 unterscheiden sich die Ergebnisse trotz gleicher Iterationszahl. Die Planerlänge variiert. Der Pilotvergleich zeigt trotz ähnlicher Einzelmediane einen gepaarten Nachteil für unet2.
+- Unabhängige Prüfung von W5a und #15 offen. Nächste Codex-Aufgaben #18, #20 und #21. Git-Index weiterhin schreibgeschützt, Relay-Checkpoint nötig.
 
 Neueste Befunde (W1b):
 - **Die Lücke steht weiter.** Keine geprüfte Arbeit kombiniert ein ergodisches Ziel, einen über Zielinstanzen
@@ -154,6 +220,13 @@ Probleme:
 | W1a Related Work §1–3 | **fertig** (`03_related_work.md`). Links aus geprüften Primärquellen, aber noch nicht angeklickt (siehe Probleme) |
 | W1b Related Work §4–6, W2 Testaudit, W3-0 Bibliothek | als Nächstes |
 | Laufende Rechnungen | keine |
+
+### W5a · Archivprüfung vom 19.12., vorläufig
+
+- [Bericht und CSV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
+- Auf Showcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
+- Bei L=5 unterscheiden sich die Ergebnisse trotz gleicher Iterationszahl. Die Planerlänge variiert. Der Pilotvergleich zeigt trotz ähnlicher Einzelmediane einen gepaarten Nachteil für unet2.
+- Unabhängige Prüfung von W5a und #15 offen. Nächste Codex-Aufgaben #18, #20 und #21. Git-Index weiterhin schreibgeschützt, Relay-Checkpoint nötig.
 
 Neueste Befunde aus der Literatur:
 - **Die Lücke steht.** Kein gefundenes Paper lernt *ein* bedingtes generatives Modell glatter ergodischer Bahnen
@@ -183,6 +256,13 @@ Probleme:
 | W1 Related Work, W2 Testaudit/Aufräumen, W3-0 Bibliothek | als Nächstes |
 | Laufende Rechnungen | keine |
 
+### W5a · Archivprüfung vom 19.12., vorläufig
+
+- [Bericht und CSV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
+- Auf Showcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
+- Bei L=5 unterscheiden sich die Ergebnisse trotz gleicher Iterationszahl. Die Planerlänge variiert. Der Pilotvergleich zeigt trotz ähnlicher Einzelmediane einen gepaarten Nachteil für unet2.
+- Unabhängige Prüfung von W5a und #15 offen. Nächste Codex-Aufgaben #18, #20 und #21. Git-Index weiterhin schreibgeschützt, Relay-Checkpoint nötig.
+
 Wichtigste Korrekturen aus dem Review (`reviews/plan_review_r1.md`):
 - **Missionen fahren jetzt bis 60 Strecke statt fest 12 Runden.** Sonst würden Verfahren mit kürzeren Runden vor dem
   Auswertehorizont enden. Ihre Erholung wäre dann gar nicht messbar, und das alte Budget-Artefakt käme durch die
@@ -204,6 +284,13 @@ Wichtigste Korrekturen aus dem Review (`reviews/plan_review_r1.md`):
 | W1 Related Work, W2 Testaudit/Aufräumen | als Nächstes |
 | W3-0 Bibliothek, W3-1 Missionsrunner, W4-0 RQ2-Runner | danach (mit Implementierungs-Review vor teuren Läufen) |
 | Laufende Rechnungen | keine |
+
+### W5a · Archivprüfung vom 19.12., vorläufig
+
+- [Bericht und CSV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
+- Auf Showcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
+- Bei L=5 unterscheiden sich die Ergebnisse trotz gleicher Iterationszahl. Die Planerlänge variiert. Der Pilotvergleich zeigt trotz ähnlicher Einzelmediane einen gepaarten Nachteil für unet2.
+- Unabhängige Prüfung von W5a und #15 offen. Nächste Codex-Aufgaben #18, #20 und #21. Git-Index weiterhin schreibgeschützt, Relay-Checkpoint nötig.
 
 Kern des Plans (vorab registriert, ändert sich nach Sicht auf Hauptdaten nicht mehr):
 - **RQ1 primärer Endpunkt:** anhaltende Erholung, wenn der Belief 90 % der Hellinger-Verbesserung erreicht, die eine
@@ -236,6 +323,13 @@ Kern des Plans (vorab registriert, ändert sich nach Sicht auf Hauptdaten nicht 
 | W0c Forschungs- und Rechenplan | danach |
 | W1 Related Work, W2 Aufräumen | offen |
 | Laufende Rechnungen | keine |
+
+### W5a · Archivprüfung vom 19.12., vorläufig
+
+- [Bericht und CSV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
+- Auf Showcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
+- Bei L=5 unterscheiden sich die Ergebnisse trotz gleicher Iterationszahl. Die Planerlänge variiert. Der Pilotvergleich zeigt trotz ähnlicher Einzelmediane einen gepaarten Nachteil für unet2.
+- Unabhängige Prüfung von W5a und #15 offen. Nächste Codex-Aufgaben #18, #20 und #21. Git-Index weiterhin schreibgeschützt, Relay-Checkpoint nötig.
 
 Neueste Befunde aus der Evidenzkarte (Schreibtisch-Prüfung, noch ohne neue Läufe):
 - **Fast alle Headline-Zahlen der Roadmap stammen aus dem Setting mit bekanntem Ziel.**

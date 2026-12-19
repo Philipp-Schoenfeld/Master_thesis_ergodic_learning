@@ -25,7 +25,7 @@ Inhalt:
 ## 0. Gemeinsames Protokoll (gilt für jedes Experiment)
 
 **P1 Formen.**
-- *Screening* auf allen 25 `shape_library.VALIDATION_SHAPES`. Das sind 25 unabhängige Basisformen ohne Varianten.
+- *Screening* auf allen 25 `shape_library.VALIDATION_SHAPES`. Das sind 25 Namen für 24 verschiedene Dichten. In der 775er-DB sind die Parameter von `A` und `greek_upper_0` identisch (Prüfung #13).
   Familien: Glyphen 8 (`A`, `greek_upper_0`, `korean_5`, `digit_5`, `a_lc`, `cjk_0/10/20`), GMM 6 (2 einfach, 4 komplex),
   Polygon-Analytik 7 (3 + 4 komplex), organisch 4.
 - *Bestätigung* auf einem neuen, disjunkten Satz **CONF25** mit demselben Familienmix (8/6/7/4). Neu erzeugt über
@@ -85,8 +85,10 @@ Methoden hinweg identisches Rauschen; ein Test belegt das (Teilaufgabe W3-0).
   **genau den Beobachtungen mit kumulierter Distanz ≤ D**. Er wird offline aus den gespeicherten Beobachtungen
   rekonstruiert, nicht interpoliert.
   - RBF: feste Hyperparameter, deshalb exakt.
-  - AK: Es werden die Hyperparameter der Runde verwendet, in der D liegt (gespeichert). Das ist eine Näherung und wird so
-    benannt. Ein Kontrollvergleich mit Neuanpassung läuft an 3 Formen. **[R1-m1]** Er besteht, wenn der Median von
+  - AK **[W3-1r]** verwendet bei D den letzten bis D abgeschlossenen Fit, davor den gespeicherten
+    Initialzustand. Am Rundenende gilt der gerade abgeschlossene Fit. So beeinflussen spätere Messungen
+    keine früheren Horizonte. Zwischen Rundenenden ist das eine Näherung an einen neuen Fit bei D.
+    Ein Kontrollvergleich mit Neuanpassung läuft an 3 Formen. **[R1-m1]** Er besteht, wenn der Median von
     |ΔH| ≤ 5 % von (H_0 − H_ref) ist. Sonst nutzt AK nur Horizonte an Rundenenden (dort exakt), und die AK-Kurven
     werden stufig.
 - Horizontgitter: alle 1,0 Einheiten bis D_max für Überlebenskurven. Tabellen bei D ∈ {10, 20, 30, 45, 60}.
@@ -378,7 +380,7 @@ bereits negativ getestet), V3 (Belief-Guidance, β = 1 fest, β = 0 als Kontroll
 
 ## 5. Statistik (für alle Experimente)
 
-- **Einheit** ist die Basisform (25 VAL, 25 CONF, 126 Stress). Seeds und Starts werden *innerhalb* einer Form gemittelt,
+- **Einheit** ist die Basisform (24 VAL-Dichten, 25 CONF, 126 Stress). Bei VAL zuerst nach Originalname und Seed/Start paaren, dann die Namensmittel von `A` und `greek_upper_0` vor Bootstrap und Tests gleichgewichtet zusammenfassen. Alle 25 Namen in Tabellen und Panels zeigen. Bei Archiven die Dichtegleichheit separat prüfen. Seeds und Starts werden *innerhalb* einer Form gemittelt,
   bevor getestet wird (keine Pseudoreplikation, §3a.8). Bei Stress zusätzlich Cluster nach Familie für das Bootstrap.
 - **Effekt:** Median der gepaarten Differenzen (bzw. log-Verhältnisse) mit formgeclustertem Bootstrap-95-%-KI,
   10 000 Wiederholungen, Perzentil.
@@ -508,3 +510,13 @@ Quelle: `reviews/plan_review_r1.md` (Selbstprüfung des Autors gegen den Code; u
 | M3 Lawnmower unbestimmt | `lawnmower_round_fn(sweep_len=L)`, Anfahrt in Runde 1 | RQ1 Methoden |
 | M4 H_ref-Sättigung ungeprüft | dichtere Vergleichsvermessung, 5-%-Regel, Anteil r > 1 | RQ1 Endpunkt |
 | m1–m7 | AK-Replay-Toleranz, AK-Informationsgewinn mit Hyperparametern der Runde t, Holm in der Bestätigung, Reproduzierbarkeit, 3D optional, r(D_max) berichten, Kostenplausibilität (keine Änderung) | P6, P7, §5, P11, §6 |
+
+## Ergänzung vom 19.12.2026 · RQ2.5 / E2.7 · Welche Solverfehler mindert der Prior?
+
+Vor Bestätigung für jede Hypothese Primärquelle mit genauer Fundstelle, ursprünglichem Solver, Fehlerbeobachtung und Übertragbarkeit in einer Tabelle prüfen. Bis dahin sind die folgenden Kriterien eigene Hypothesen. Getestet werden die lokalen 2D-Implementierungen Adam-SVGD, TSVEC und Sun, mit Hindernissen nur die ersten beiden. Keine Übertragung auf SE(3), andere Solver oder Literaturbefunde ohne Reproduktion.
+
+- E2.1–E2.4 wiederverwenden. Pro Solver auf VAL bei N=16 je eine konventionelle Initialisierung (Strahlen, RW, TSP, Lawn) und ein Hauptnetz nach geringster formgewichteter Ausfallrate bei 100 Schritten wählen. Gleichstand nach Median E_arclen/R_frozen, dann alphabetisch. Vor CONF25 Methoden, Zeitbudgets und Auswertung einfrieren. Alle Methoden auf VAL ausweisen. Identische Formen, Starts und drei Seeds je Paar. Für Raten zuerst je unabhängiger Dichte mitteln.
+- Primärer Ausfall bei 100 Schritten ist ein unzulässiger Gewinner oder E_arclen > 2 R_frozen. Ohne zulässige Referenz nur Zulässigkeit separat auswerten, fehlende Paare je Stratum zählen. Dieselbe Regel am Ende (1000, Sun 600) und für E_param als Sensitivität. Früheres Unterschreiten getrennt vom Endwert berichten. Stagnation bei Ausfall am Ende und weniger als 5 % Verbesserung des besten gültigen Werts ab Schritt 200 bis Ende, ohne gültigen Wert bei 200 separat. Startempfindlichkeit als Verhältnis höchster zu niedrigster gültiger Endwert > 2 über alle drei Starts. Isolierte Init-Empfindlichkeit zusätzlich bei fixiertem Start mit drei unabhängigen Planner-Seeds prüfen.
+- Modusdiagnose nur für bekannte GMM-Komponenten mit getrennten 2σ-Ellipsen. Verfehlt, wenn kein Segment die geschlossene 2σ-Ellipse berührt oder schneidet. Klein und fern bei normiertem Mischgewicht ≤ 0,10 und Abstand Zentrum–Start ≥ 0,5. Pro Bahn mindestens ein verfehlter Modus sowie Anteil je Komponente. Getrennt nach Familie, Hindernislayout, Startdistanz und Pfadlänge berichten. Leere Strata offenlegen. Zusätzliche gezielte GMM-Fälle separat vor Erzeugung registrieren. Glattheitsverlust bei mehr als doppeltem Ruck-RMS gegenüber der eigenen S1-Bahn (primär konstante Geschwindigkeit, zusätzlich Parameterzeit, bei Nullbasis separat). Zulässigkeit nach Runner einschließlich Startfehler ≤ 10⁻⁶, Gebiet und Kollision.
+- Zeitvergleich auf identischen Paaren zusätzlich zu Iterationen. Auf VAL pro Solver den Median der gemessenen End-to-End-Zeit der gewählten Baseline bei 100 Schritten als Deadline einfrieren. Auf CONF25 je Methode und Paar bei 0/25/100/500 mit drei Wiederholungen messen, einschließlich Inferenz und Auswahl. Höchstes getestetes Budget innerhalb der Deadline nach Medianzeit verwenden, kein passendes Budget zählt als Ausfall. Fehlende Messungen gesondert. Keine extrapolierten Zeiten. Vorher Laufkosten neu kalibrieren.
+- F2d umfasst drei Solver × zwei primäre Ausfallvergleiche (100 Schritte, Deadline), Holm, gepaarte 95-%-Cluster-KI und Tests nach §5. Je Szenario beide Fehlerraten, gerettet, verschlechtert, beidseitig gescheitert und beidseitig gelungen als absolute Zahlen mit Nenner. Weitere Diagnosen explorativ. Ohne reproduzierten Baselinefehler keine Minderung behaupten. Priorität nach bestätigter absoluter Risikoreduktion, Fehlerhäufigkeit und KI, daneben Zeit, Länge und Glattheit. Bei guten Ergodikwerten und verfehlten Modi mögliche Metrikgrenze, bei gemeinsamen Fehlschlägen Solvergrenzen nur als Hypothese. Im Abschlussbericht Beschleunigung, dauerhaften Gewinn und offene Literaturhypothesen getrennt ausweisen.

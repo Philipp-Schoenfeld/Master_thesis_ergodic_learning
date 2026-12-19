@@ -137,6 +137,46 @@ def test_mission_smoke_and_horizon_replay(ctx, truth_A, kernel):
     assert rbm.replay_belief(arrays, float(arrays['cum_dist'][-1]) + 1.0, kernel, 0.05, 0.08) is None
     if kernel == 'ak':
         assert any(k.startswith('ak_r1__') for k in arrays)
+        assert any(k.startswith('ak_rinit__') for k in arrays)
+        # mid-round 1 the causal replay uses the round-0 state, 'next_end' the round-1 state
+        Dm = 0.5 * float(arrays['cum_dist'][0] + arrays['cum_dist'][1])
+        mu_c, _ = rbm.replay_belief(arrays, Dm, kernel, 0.05, 0.08)
+        mu_n, _ = rbm.replay_belief(arrays, Dm, kernel, 0.05, 0.08, ak_rule='next_end')
+        assert np.isfinite(mu_c).all() and not np.allclose(mu_c, mu_n)
+
+
+def test_ak_state_rule_is_causal():
+    """W3-1r: the AK replay never uses hyperparameters fitted on observations beyond D."""
+    ends = [5.0, 10.0]
+    f = rbm.ak_state_round_for
+    assert [f(ends, D) for D in (0.0, 2.5, 5.0, 7.0, 10.0)] == ['init', 'init', 0, 0, 1]
+    assert [f(ends, D, 'next_end') for D in (2.5, 5.0, 7.0, 10.0)] == [0, 0, 1, 1]
+    with pytest.raises(ValueError):
+        f(ends, 1.0, 'other')
+
+
+def test_ak_initial_state_matches_live_belief(truth_A):
+    """With fit_iters=0 the live AK never changes, so every stored round state must equal the
+    stored initial state; mid-round replay then uses exactly the live kernel."""
+    ctx0 = rbm.Context(_args(ak_fit_iters=0))
+    arrays, summary = rbm.run_one_mission(ctx0, 'ak', 'A', truth_A, 0, 'lawn')
+    init = rbm.ak_state_of_round(arrays, 'init')
+    for r in range(summary['n_rounds']):
+        st = rbm.ak_state_of_round(arrays, r)
+        assert st.keys() == init.keys()
+        assert all(np.array_equal(st[k], init[k]) for k in init)
+    D = 0.5 * float(arrays['cum_dist'][0])
+    mu_c, _ = rbm.replay_belief(arrays, D, 'ak', 0.05, 0.08)
+    mu_n, _ = rbm.replay_belief(arrays, D, 'ak', 0.05, 0.08, ak_rule='next_end')
+    assert np.allclose(mu_c, mu_n, atol=1e-10)       # identical states -> identical replay
+    assert isinstance(summary['planner_seed'], int)
+
+
+def test_refuses_dead_lengthscale_flag(tmp_path):
+    with pytest.raises(ValueError):
+        rbm.main(['--exp_id', 'x', '--out_root', str(tmp_path), '--methods', 'lawn', '--kernels', 'rbf',
+                  '--shapes', 'A', '--seeds', '0', '--device', 'cpu', '--lengthscale', '0.1'])
+    assert not (tmp_path / 'x').exists()
 
 
 def test_two_methods_same_layout_same_noise(ctx, truth_A):

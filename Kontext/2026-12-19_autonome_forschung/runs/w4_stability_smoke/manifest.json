@@ -1,0 +1,106 @@
+{
+  "created": "2026-12-19T13:44:04",
+  "extra": {},
+  "fingerprint": "2da35fbbe26e96a8a49259d8550198552bcb67bda5c7eb0d5ef956e914359572",
+  "git": {
+    "commit": "83eabcd9af85c7a2da4386d69126bfe08ded2405",
+    "dirty": true
+  },
+  "identity": {
+    "checkpoints": {
+      "dit630": "f4fee97a7021448b63338e546fdd8fecddac487987a6321dd266174138b63b15"
+    },
+    "code": {
+      "acquisition.py": "c572d0667d79771d63670f00d06092af01078225be12f869117e21d214116188",
+      "adam_svgd.py": "5e354ab4ca9463194c07f806d9f341d9a28a3d7f1bfab6c42d18ae44756bab28",
+      "ak_belief.py": "8a3f8184f8abba690f359ca9d5f7ba9b7eb33d7fade4817411a8ce124ff9d195",
+      "apply_cfm_belief.py": "f846aaf53a543539f92470fb5a11fc4179b2ea5d3040870426f2b537f48f6a44",
+      "belief.py": "986a27b27fc492f6515695d0adb5bccbbb220ec98fe9f2c28ca8a08a0b1053ab",
+      "belief_metrics.py": "c394f24ac7ececfd72290418792523a92bed0721e533d15946cf493fcbaf98a6",
+      "bench_cells.py": "315130d3e6d69ca74c8d774ec318b2d6cffc63622454e683dcc823572f8ac627",
+      "build_reference.py": "b4c422a4392eef78e1604802ada459275baa3099dcbdf09b60ad4d7d75d70541",
+      "common_metrics.py": "d0ab9ead395fb1f47ab74b37f249e600141a6a6df835139ee816d128575f9ad1",
+      "ergodic_energy_torch.py": "14e9f52d3ea01991bbe75c2c2979218283cdf2a648aba1214ab36b54159a21c4",
+      "ergodic_solver.py": "6b20fa78552d74594bab815634f1574d0f04749acae7ea1673c6e713121e8cce",
+      "exploration_optimierung_mission.py": "257e59527aed34d17e3f974813f674d2416eee83cc7d59fb45cbeb4ad35b9c58",
+      "fingerprint.py": "6d6cc908eda0ca74635b7f0fedaa4220f88320a34d63ea3024983cc61e4a4221",
+      "flow_matching_cond_particles_dit.py": "5859734050eb72b5e5365ee7cbeab18ee3a8fc819faad5a7bb07cff4a127bb21",
+      "flow_matching_cond_particles_start.py": "c78db61d7e1abe21b767be08f8388f4968d411eae7360d31153dd1275baeec3d",
+      "horizons.py": "57727e273d28646cce9b69c1707f5cf324160adff8c69b10f623d4ec2466d190",
+      "init_baselines.py": "3dd9fbbd9086ff3f6bb9d10d3bf0dd6bd4e038e491f6492d9e0f017592cae33b",
+      "metrics_explore_exploit.py": "39d34a2ff604f7da4bc8893fd63ec8a6d38029e421851a27efdd5d9e6e8df219",
+      "mission_baselines.py": "dbb24e8988ef27ce2e44dd5c298536ae7aee0ad03d0f7364db4b454dd0ebbdec",
+      "model_registry.py": "a9ae7615b3bb2035fa7120d65ea9bdbde50bdf520c75de48765978b01dfcc81b",
+      "observation.py": "1428b991dc068cddf1f5caffc1aa568d16e932a73085dd2b122b11f5dd6c7979",
+      "obstacles.py": "07589d9acf080325b4d3b947bf676098dcf3bf956814d923000ada4f226f5151",
+      "replay_belief_metrics.py": "6b66275d69957c010588c1539685d6a12a4be87e122736837b8634458ec5164d",
+      "rng_streams.py": "76861167e2700a8699a6d66978fcf83967fa1396426f8447281b97f6152df76f",
+      "run_blind_missions.py": "73578dfee7cd5136a311cf9c129ce793be218ae26ed4d9ed02a659a477b34499",
+      "run_phase1_init_sensitivity.py": "aff0f868614227fe1944efeaa4ba197f261fa52ff74d30e1a3903f7825fc01ef",
+      "run_phase2_pilot.py": "dedb69f3a2e25d47a95e06f61b9ffca5b02e86b6fd67d9ad40b282a2c4ac63b7",
+      "run_prior_quality.py": "6064c9e3709c65296c67e0eb6ad264216a055da1dc757e19a64adf0da06d60d6",
+      "run_svgd_convergence.py": "6e39d1f2e10dda50afba632f745485f7c7a99bd2f6ee674a9e06a07048406e28",
+      "sample_annealed_mission.py": "69dd0868a7f39a5c42d2dc0255096590f59fe67cc615a2bee63c28e7d964a6ad",
+      "sample_annealed_mission_overview.py": "2154abc200be40a919fd786877fd513bb1a010374bf18facb57dbba27b714ebb",
+      "selfsup_planner.py": "7e2c5021efa2d0416cfc5b5b7395ebb92136c0bc56dba2707105bf37f7eb7cf5",
+      "solver_adapters.py": "b77f43b7d7acc0efa3c91e39d2785e4ce25fb3c63ea928ef04a36ec4f5a87b66",
+      "sun_refine.py": "f7d8a98ffd2d92916abc1ec0cf82704291ea09d879b17ca870cf7fd19d793340",
+      "time_end_to_end.py": "21ab5448f769bcfb0ef7e75009c7a131d38afdaf08c95701b7b375a33270bc02",
+      "tsp_tour.py": "3b2c7974ad9697588a4d209f89efb4b653e07f49e1edca2d8a257ea546eba397",
+      "tsvec_svgd.py": "ccefb1a15d94bd51ba5670fc271bb71779ef2a7822d7015c29effe6f11c15342",
+      "variant_runner.py": "5da119ff610c73ec4e511c884b9453f6533a15e3f064326cef095ad1daee403d",
+      "workspace_obstacles.py": "55af38d5e4f7216f89db5c00835b250d712d3bf330e61deacb56a47e7de556b4"
+    },
+    "config": {
+      "beta": {
+        "adam": 100,
+        "tsvec": 1
+      },
+      "budgets": [
+        2
+      ],
+      "cfg": 2.0,
+      "device": "cuda",
+      "exp_id": "w4_stability_smoke",
+      "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+      "grid": 64,
+      "jitter_sigma": 0.01,
+      "length": 6.1,
+      "methods": [
+        "reference"
+      ],
+      "mode": "reference",
+      "numpy_version": "2.4.4",
+      "observation": "known density",
+      "obstacle_weight": 1000.0,
+      "obstacles": "none",
+      "particles": 256,
+      "pools": [
+        16
+      ],
+      "reference_csv": "46c39fa4b66c2d6b03c14edb21b04d454def0f1f9e1997b408768f8bf0dc73f2",
+      "reference_fingerprint": "7a4d4a8a13deadea9d7f1412028adee5247ebf7e245fbd3521af90f2dae144e5",
+      "reference_id": "w4_ref_smoke",
+      "seeds": [
+        0
+      ],
+      "shape_set": "VAL",
+      "shapes": "rand_gmm_10",
+      "smoke": true,
+      "solver_weighting": "arc except Sun and param reference",
+      "solvers": [
+        "adam"
+      ],
+      "stability": true,
+      "start_family": "RQ2",
+      "steps": [
+        16
+      ],
+      "targets": {
+        "rand_gmm_10": "5d66ebc0ba238d410677e5c130dc2c355e63dd95e67d58baf3cdb927a6647002"
+      },
+      "torch_version": "2.5.1+cu121"
+    }
+  },
+  "resumes": []
+}

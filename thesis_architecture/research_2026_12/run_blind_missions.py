@@ -24,8 +24,8 @@ Per mission the runner stores `<kernel>/<shape>/s<seed>__<method>.npz` (observat
 mu/sd, realized lengths, timings, AK hyperparameters per round, driven path) and a small `.json`
 summary; `rounds.csv` is compiled from all summaries at the end. `replay_belief(...)` rebuilds the
 belief at any cumulative-distance horizon D from exactly the observations with cum_dist <= D (RBF
-exact; AK with the hyperparameters fitted at the end of the round in which D lies, an
-approximation that is exact at round ends).
+exact; AK causally with the hyperparameters of the last completed round, or the stored initial
+state before the first round end: exact at round ends, no look-ahead in between).
 
     python research_2026_12/run_blind_missions.py --exp_id e1_smoke --shapes A \
         --methods old500@0,lawn --kernels rbf,ak --seeds 0 --max_rounds 2
@@ -136,6 +136,14 @@ def code_files() -> dict:
         'observation.py': _ARCH / 'exploration' / 'common' / 'observation.py',
         'adam_svgd.py': _ARCH / 'exploration' / 'common' / 'adam_svgd.py',
         'acquisition.py': _ARCH / 'exploration' / 'common' / 'acquisition.py',
+        # W3-1r: further modules that change what a mission computes or how it is scored
+        'common_metrics.py': _ARCH / 'exploration' / 'common' / 'metrics.py',
+        'exploration_optimierung_mission.py': _ARCH / 'exploration_optimierung' / 'mission.py',
+        'ergodic_energy_torch.py': _ARCH / 'ergodic_energy_torch.py',
+        'metrics_explore_exploit.py': _EVAL / 'metrics_explore_exploit.py',
+        'run_svgd_convergence.py': _EVAL / 'run_svgd_convergence.py',
+        'selfsup_planner.py': _EVAL / 'selfsup_planner.py',
+        'replay_belief_metrics.py': _HERE / 'replay_belief_metrics.py',
     }
     return {k: v for k, v in files.items() if v.is_file()}
 
@@ -155,10 +163,7 @@ def load_shape_set(shape_set: str, names: list[str] | None, truth_res: int):
         from model_registry import load_holdout_shapes
         shapes = load_holdout_shapes(25, resolution=truth_res)
     elif shape_set == 'CONF25':
-        try:
-            import confirm_shapes  # noqa: F401  (subtask #13)
-        except ImportError as e:
-            raise NotImplementedError('CONF25 needs research_2026_12/confirm_shapes.py (subtask #13)') from e
+        from research_2026_12 import confirm_shapes
         shapes = confirm_shapes.load_conf25(resolution=truth_res)
     else:
         raise NotImplementedError(f'shape set {shape_set!r}: stress set not wired yet (E1.7); '
@@ -409,6 +414,17 @@ def run_one_mission(ctx: Context, kernel: str, shape: str, truth: np.ndarray, se
     mus = [np.zeros((GRID, GRID), np.float32)]
     sds = [np.ones((GRID, GRID), np.float32)]
     rounds, ak_states = [], {}
+    if kernel == 'ak':
+        # initial (unfitted) AK state of the live belief, built by the same builder with the same
+        # seed/device as in `run_mission`: the causal horizon replay uses it before the first
+        # round end (fit_iters does not change the initialisation)
+        import variant_runner as vr
+        b0 = vr.build_belief(sam.CONDITION, truth_t.to(device), seed=pseed, device=device,
+                             gp_noise=a.gp_noise, gp_lengthscale=0.08, dtype=torch.float64,
+                             kernel='ak', ak_fit_iters=0)
+        for k, v in b0.ak.state_dict().items():
+            ak_states[f'ak_rinit__{k}'] = v.detach().cpu().numpy().copy()
+        del b0
     stopped = dict(reason='max_rounds')
 
     def on_round(r, belief, segments, diag):
@@ -468,6 +484,7 @@ def run_one_mission(ctx: Context, kernel: str, shape: str, truth: np.ndarray, se
                       'E_init_best', 'E_ref_best')},
                   **ak_states)
     summary = dict(kernel=kernel, shape=shape, seed=seed, method=method, start=start.tolist(),
+                   planner_seed=pseed,
                    n_rounds=len(rounds), final_cum_dist=float(sensor.d_total), n_obs=sensor.n_obs,
                    stop_reason=stopped['reason'], admin_censored=stopped['reason'] != 'd_max',
                    budget_conforming_frac=conf['fraction'], wall_s=wall,
@@ -493,14 +510,37 @@ def make_belief(kernel: str, gp_noise: float, lengthscale: float, device='cpu', 
     return b
 
 
-def ak_state_of_round(rec, r: int) -> dict:
+def ak_state_of_round(rec, r) -> dict:
+    """Stored AK state at the end of round r (int), or the initial state (r='init')."""
     pre = f'ak_r{r}__'
-    return {k[len(pre):]: rec[k] for k in rec.keys() if k.startswith(pre)}
+    state = {k[len(pre):]: rec[k] for k in rec.keys() if k.startswith(pre)}
+    if not state:
+        raise KeyError(f'no stored AK state {pre!r} (missions written before W3-1r lack ak_rinit)')
+    return state
 
 
-def replay_belief(rec, D: float, kernel: str, gp_noise: float, lengthscale: float, device='cpu'):
+def ak_state_round_for(cum_end, D: float, rule: str = 'causal'):
+    """Which stored AK state the horizon replay at distance D uses.
+
+    'causal' (default, W3-1r): the state of the last completed round with cum_end <= D, i.e.
+    hyperparameters fitted only on observations at or before D ('init' before the first round
+    end). Exact at round ends, no look-ahead in between.
+    'next_end' (sensitivity only): the state at the end of the round containing D, fitted on up to
+    one round of observations beyond D (the W3-1 behaviour)."""
+    cum_end = np.asarray(cum_end, dtype=np.float64)
+    if rule == 'causal':
+        n_done = int(np.searchsorted(cum_end, D + 1e-9, side='right'))
+        return 'init' if n_done == 0 else n_done - 1
+    if rule == 'next_end':
+        return min(int(np.searchsorted(cum_end, D - 1e-9, side='left')), cum_end.size - 1)
+    raise ValueError(f'unknown AK state rule {rule!r}')
+
+
+def replay_belief(rec, D: float, kernel: str, gp_noise: float, lengthscale: float, device='cpu',
+                  ak_rule: str = 'causal'):
     """Belief (mu, sd) on the 64x64 grid at cumulative distance D from the observations with
-    cum_dist <= D. Returns None beyond the realized distance (censored)."""
+    cum_dist <= D. Returns None beyond the realized distance (censored). AK: hyperparameters per
+    `ak_state_round_for(..., ak_rule)`."""
     from common.belief import GPBelief
     cum_end = np.asarray(rec['cum_dist'])
     if cum_end.size == 0 or D > cum_end[-1] + 1e-9:
@@ -508,8 +548,7 @@ def replay_belief(rec, D: float, kernel: str, gp_noise: float, lengthscale: floa
     m = horizons.observation_mask(rec['obs_cum_dist'], D + 1e-9)   # spaced_points' 1e-9 slack
     ak_state = None
     if kernel == 'ak' and m.any():
-        r_D = int(np.searchsorted(cum_end, D - 1e-9, side='left'))
-        ak_state = ak_state_of_round(rec, min(r_D, cum_end.size - 1))
+        ak_state = ak_state_of_round(rec, ak_state_round_for(cum_end, D, ak_rule))
     b = make_belief(kernel, gp_noise, lengthscale, device, ak_state)
     if m.any():
         GPBelief.observe(b, torch.as_tensor(rec['obs_xy'][m]), torch.as_tensor(rec['obs_val'][m]))
@@ -605,6 +644,10 @@ def main(argv=None) -> int:
     kernels = [k.strip() for k in a.kernels.split(',') if k.strip()]
     if any(k not in ('rbf', 'ak') for k in kernels):
         raise ValueError(f'kernels must be rbf/ak, got {kernels}')
+    if abs(a.lengthscale - 0.08) > 1e-12:
+        # run_mission builds the live belief with gp_lengthscale=0.08 (hard-coded); another value
+        # would only reach the manifest and the replay, not the missions (W3-1r finding)
+        raise ValueError('--lengthscale must stay 0.08: run_mission hard-codes the live RBF lengthscale')
     seeds = [int(s) for s in a.seeds.split(',') if s.strip()]
     names = [s.strip() for s in a.shapes.split(',') if s.strip()] or None
     shapes = load_shape_set(a.shape_set, names, a.truth_res)
@@ -617,7 +660,12 @@ def main(argv=None) -> int:
         return 0
     if run_dir.resolve().is_relative_to((_REPO / 'transfer').resolve()):
         raise ValueError('refusing to write into the transfer/ archive')
-    fingerprint.prepare_run_dir(run_dir, protocol_config(a), checkpoints=checkpoint_files(),
+    config = protocol_config(a)
+    if a.shape_set == 'CONF25':
+        from research_2026_12 import confirm_shapes
+        full = load_shape_set('CONF25', None, a.truth_res) if names else shapes
+        config['truth_sha256'] = confirm_shapes.hashes(full)
+    fingerprint.prepare_run_dir(run_dir, config, checkpoints=checkpoint_files(),
                                 code_files=code_files(), resume=a.resume,
                                 extra=dict(note='cell lists per invocation in invocations.jsonl'))
     with (run_dir / 'invocations.jsonl').open('a', encoding='utf-8') as fh:

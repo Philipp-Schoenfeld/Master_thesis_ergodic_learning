@@ -1,0 +1,48 @@
+﻿# RQ3 – Nachprüfung der Archivbefunde
+
+19.12.2026 · W5a · **Vorläufig, unabhängige Prüfung offen**
+
+Der stärkste reproduzierbare Vorteil liegt beim bekannten Ziel. Auf den 25 ausgewählten Stressformen bleibt der Vorteil von unet630 nach Kürzung beider Pfade auf dieselbe Strecke bestehen. Für dit630 umfasst das Intervall null. Bei unbekanntem Ziel hängen Richtung und Größe des Effekts vom Bewegungsbudget und vom Planer ab.
+
+## Grundlage und Leseschlüssel
+
+Aus dem Projektstamm in ein neues Verzeichnis rechnen, etwa mit
+`.venv/Scripts/python.exe -m thesis_architecture.research_2026_12.rq3.audit --out Kontext/2026-12-19_autonome_forschung/rq3_replay`.
+Benötigt werden die lokalen DBs aus `data/db_inventory.csv`, die Phase-0/1- und Runden-CSVs unter `evaluation_full_matrix`, die Tasks und Shards aus `transfer/15_12_26` und das benachbarte unet2-Worktree. SQLite ausschließlich über `ro_connect`. Der erste Durchlauf erzeugte die Haupttabellen und zwei ergänzende Auswertungen separat. Der angegebene Befehl erzeugt alle fünf Dateien.
+
+- [Kontraste](rq3/contrasts.csv) und [Formwerte](rq3/shapes.csv) enthalten 416 Vergleiche einschließlich deskriptiver Kontrollen. A ist die zuerst genannte Methode, B die zweite. Bei E und RMSE ist A−B < 0 günstig, bei swept06 und relativem Gewinn > 0. Die Spalten mean_a/b verwenden alle gepaarten Einzelwerte zur Reproduktion alter Mittel. delta ist der Median der Differenzen pro Basisform. Die Differenz zweier Mediane kann davon deutlich abweichen.
+- Paarung nach Name, Variante und Seed innerhalb DB und Kernel, in CSVs nach Name bei gleicher Konfiguration. Zuerst über Wiederholungen eines Namens mitteln, dann identische A/greek_upper_0 gleich gewichten (DB-Abgleich über truth-Bytes, bei VAL-Tabellen 25 Namen, 24 Einheiten). 10 000 Bootstrap-Ziehungen, 95-%-Perzentilintervalle, bei Stress ganze Familien. Showcase hat nur fünf Familien, stress_active sieben. Wilcoxon zweiseitig über Basisformen, keine inferenzstatistische Wertung kleiner Vorläufe. Die p-Werte berücksichtigen mögliche Abhängigkeiten innerhalb der Stressfamilien schwächer als die Intervalle.
+- F3 enthält je einen Vergleich für E3.1–6 und E3.8, in der Spalte f3 Holm-korrigiert. Die konkreten Vertreter wurden anhand der bereits bekannten Literatur im Projekt und Archivwerte beim Implementieren ausgewählt. Die sieben Tests sind explorativ. DB-Vergleiche haben zusätzlich eine eigene Holm-Korrektur über 21 auswertbare DB-Kernel-Zellen (Spalte holm). Überlappende Archive sind keine unabhängigen Wiederholungen. Weitere p-Werte sind unbereinigt. Leere Felder kennzeichnen deskriptive Kontrollen.
+- **E_truth** ist der solvergewichtete Fourierfehler K=10 gegen die Wahrheit. `run_exploration_comparison.py` verkettet die gefahrenen Segmente in on_round und ruft in round_metrics über `metrics_explore_exploit.py` die Funktion `coeffs_from_points` auf. Diese mittelt gleich über Punkte. `sample_annealed_mission.py` resampelt vorher jedes Segment nach Bogenlänge mit ungefähr längenproportionaler Punktzahl (Minimum acht). Damit näherungsweise E_arclen der Ausführung, mit Rundungs- und Randpunkteffekten. Die Kandidatenauswahl kann weiterhin E_param der vollständigen geplanten Bahn verwenden. E_truth misst keine Belief-Rekonstruktion.
+
+## Befunde
+
+**E3.1 · C1 abgeschwächt.** Showcase25_L40_with_isvgd enthält 25 Stressformen × 7 Varianten mit bekanntem Ziel. Bei 25 Iterationen erreichen unet630 und dit630 mittlere Fehler 1,355 und 2,294 gegenüber 2,580 für lintsvec_full@500. Die Längen sind 12,50 und 14,21 gegenüber 18,00, also 30,5 % und 21,0 % kürzer. Alle vollständigen Pfade wurden gegen gespeicherte Fehler geprüft. Für jedes Paar wurde der längere verkettete Pfad am gemeinsamen Endpunkt der Wegstrecke interpoliert. Danach beträgt Δ für unet630 −0,669 [−1,551; −0,234], p_F3 < 0,001, für dit630 −0,121 [−0,518; 0,075]. Das Kürzen simuliert keine Neuplanung. Auch gegenüber linadam_full liegt beim DiT null im Intervall.
+
+**E3.2 · C3 abgeschwächt, NORM geklärt.** In s7 (25 × 2) stimmt der Faktor gegen die unoptimierte Linie im Mittel (7,944 / 0,517 bzw. 0,545). tsp_fill schwankt von 0,057 bis 3,977. Sein Mittel 1,00046874 rundet auf 1,000. Keine Normierung auf diesen Gegner. Gegen tsp_fill beträgt Δ für unet630 −0,396 [−0,811; −0,111], p_F3 = 0,0117. Gegen lintsvec@500 aus s5 bei gleichen Anfangspositionen und gleichem Budget verbleiben +0,083 [−0,128; 0,176]. Die Screens messen fünf ausgeführte Runden samt Kandidatenwahl, keine unveränderte Einzelprobe.
+
+**E3.3 · C4/C5 abgeschwächt, C6 als pauschale Überlegenheit widerlegt, C28 abgeschwächt.** Die Tabelle vergleicht unet630 mit lintsvec, jeweils 25 × 2 Paare, bei budget5 25 × 3. D20 verwendet die letzte abgeschlossene Runde bis Strecke 20. L20 zeigt die dabei tatsächlich erreichte mittlere Strecke A/B.
+
+| Archiv | Länge am Ende A/B | Δ am Ende [95 %] | L20 A/B | Δ bei D20 |
+|---|---|---|---|---|
+| s0 | 30,17/34,34 | +0,65 [0,38; 1,01] | 18,20/14,17 | +0,17 |
+| s1 | 29,05/30,23 | +0,77 [−0,03; 2,03] | 17,86/18,22 | +0,30 |
+| s13 | 19,94/19,93 | −0,41 [−1,35; 1,03] | 19,94/19,93 | −0,41 |
+| s15 | 19,95/19,84 | −0,51 [−1,91; 0,62] | 19,95/19,84 | −0,51 |
+| s14 | 24,90/24,90 | +0,65 [0,24; 1,21] | 19,94/19,93 | +0,86 |
+| budget5 | 24,92/24,92 | −0,02 [−0,61; 0,61] | 19,94/19,94 | −0,31 |
+
+s0 illustriert die grobe Distanzauflösung. In s14 bei D20 liegt das Medianintervall [−0,06; 1,49] trotz Wilcoxon p_F3 = 0,042 über null hinweg. Beide Verfahren prüfen unterschiedliche Eigenschaften. s14 und budget5 verwenden 500 Iterationen, kein gesetztes select_prefix und seg_budget 5, aber walk_len 5 bzw. 6,1. Selbst bei variant < 2 bleiben die mittleren Schlussfehler unterschiedlich (unet630/lintsvec 8,59/7,51 bzw. 8,44/8,62). Eine Ursache ist damit nicht isoliert. s15 verwendet 25 statt 500 Iterationen. Bei s13 hat unet630 gegenüber linadam höhere gepaarte RMSE (+0,006), gegenüber tsp_fill höheres E (+0,417). gpgoal erreicht auf s0 im Mittel 6,66 gegenüber 9,12 für unet630. Ein globaler Rang über alle Szenarien ist damit nicht gesichert. Archivrauschen ist potenziell ungepaart. E1 muss die Distanz- und Rauschkontrolle liefern.
+
+**E3.4 · C17 abgeschwächt.** [Originalauswahl](rq3/original.csv), [Einzelwerte](rq3/original_shapes.csv). unet2_s42_u13320 gegen dit630 auf 25 Dev-Namen, Euler16 CFG2. Die alten Mediane nach 200 Adam-Schritten stimmen (0,104/0,105). Gepaarte Differenzen zeigen dagegen +0,446 [0,184; 0,907] roh ausgewählt, +0,112 [0,011; 0,282] bei 20 und +0,021 [0,006; 0,037] bei 200. Bei Auswahl nach E_arclen für beide bleibt bei 200 ein Nachteil von +0,014 [0,003; 0,024], p_F3 = 0,0425. Keine Äquivalenzgrenze, nur ein Pilot.
+
+**E3.5 · C7 abgeschwächt, C8 für die ursprüngliche Auswahl nicht prüfbar.** 25 DB-Kernel-Zellen mit gepaarten finalen E_truth, davon vier Kleinsttests. unet630 gegen old500 in s7 −0,646 [−0,859; −0,493], beide Holm-p < 0,001. In s9 −0,033 [−0,135; 0,016]. Auf 126 Stressformen × 2 bei AK +0,022 [−0,311; 0,356], RBF +0,004 [−0,160; 0,619]. Dice6 RBF begünstigt unet630 (−0,430, DB-Holm p = 0,00013). Der ursprüngliche best_models-Selektionswert ist ein anderes Kriterium. old500 bleibt gesetzte Referenz.
+
+**E3.6 · C9 als Kostenkompromiss bestätigt.** Phase0_fewstep_local_gpu, 25 × 16 Kandidaten. dit630 bei 16 gegenüber 100 Schritten im Mittel 1,561 statt 1,428 (+9,3 %), 338 statt 2094 ms pro Messung. Δ +0,082 [0,040; 0,214], p_F3 = 0,007. Bei 25 Schritten Δ +0,033 [−0,021; 0,050], für unet630 −0,013 [−0,042; 0,034], old500 +0,139 [0,088; 0,205]. Kein allgemeines Plateau und keine End-to-End-Zeit.
+
+**E3.8 · C14 bestätigt mit Einschränkung.** Die pro Form archivierten Spearman-Werte in metric_integrity_within_shape.csv ergeben für selfsup/dit630/old500 im Mittel 0,158/0,289/0,329 in phase1_init_sensitivity_v2 (10 Kandidaten) und 0,032/0,216/0,252 in local_gpu_arclen (20). Unterschiedliche Läufe erklären die Quellenangaben. Der isolierte Einfluss der Kandidatenzahl bleibt offen. Der aktuelle dit630-Median 0,251 [0,066; 0,372] ist schwach positiv (gegen null p_F3 = 0,0094). Keine erneute Rangberechnung aus Einzelkandidaten, da die CSV nur Formstatistiken enthält.
+
+**E3.9 · C15 bestätigt für den gewichteten Lauf, C16 bestätigt als Sensitivität.** static_final.csv, 25 Formen. Adam β=100 bei 300 Iterationen liefert dit630 0,118 gegen random_walk 0,677 (5,76×), Δ −0,577 [−0,694; −0,422]. Der local_gpu_legacy-Lauf ergibt 1,089/1,661. Die Zuordnung des Faktors sechs zum ungewichteten Lauf wäre falsch. TSVEC β=1 bei 150 Iterationen gegen linear ergibt gewichtet 1,016/2,549 und ungewichtet 1,334/1,717 (1,29×). Keine Verwendung fraglicher Referenzspalten.
+
+**E3.11 · C19 und C20 deskriptiv bestätigt, absolute Aussagen abgeschwächt.** [Gruppenwerte](rq3/rounds.csv). 3240 Aufgaben aus lintsvec-Missionen, Auswahl je Checkpoint nach minimalem E_plan. Gruppengewinn = 1 minus geometrisches Mittel von E_truth(Netz)/E_truth(rays) bei identischem Solver und Budget. gn_arc mit unet630 erreicht bei 25 Iterationen in G1–4 +2,33 bis +2,85 %, bei 500 −0,60 bis −0,04 %. GN ohne Bogenlängengewichtung erreicht bei 25 in G1–4 +1,33 bis +2,18 %. Für die gepaarte Auswertung werden relative Einzelgewinne arithmetisch innerhalb jeder Form aggregiert. Median bei 25 über G1–4 +2,25 % [1,40; 2,96], in G0 −0,83 % [−2,13; 0,96]. β1 in G1–4 −1,93 % [−3,31; −0,91]. In der Aufgabenstichprobe sind 1642/3240 diffus. Über alle fünf lintsvec-Runden der vollständigen Feature-Tabelle beträgt der G0-Anteil 52,5 % Stress, 66,1 % Gruppen und 79,1 % VAL. Die Labels zeigen weder prinzipielle Unmöglichkeit noch den Effekt auf netzeigene Folgerunden. Die Evidenzkarte verweist für C19/C20 auf die falsche Quelle. Die Tabellen stehen im Inventar vom 14.12., Abschnitte 5A und 3B.
+
