@@ -2,6 +2,22 @@
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-19, 17:05 MEZ (Claude Code, #17)
+
+| Arbeitspaket | Stand |
+|---|---|
+| W4-0r Review RQ2-Runner | **unabhängig freigegeben** (Claude Code, Nichtautor), drei Auflagen für die Auswertung ([Review](reviews/w4_runner_review_r1.md)) |
+| E2.0 Referenz R* (VAL) | **läuft** (`runs/e2_0_ref_val`, danach Stabilität `runs/e2_0_stab_val`), Log `runs/logs/e2_0_chain.log`, ≈ 65 s je Zelle, voraussichtlich fertig gegen 19:30 |
+| E1.0 Referenz H_ref | Skript `as_reference.py` fertig, 6 Tests, CPU-Smoke ok. Startet automatisch nach E2.0 (`runs/logs/e1_chain.log`) |
+| E1-Pilot | 84 Missionen (korean_5, rand_gmm_complex_10, rand_ana_poly_complex_10 × M1 × RBF/AK × Seed 0), startet nach E1.0 in derselben Kette |
+| Plan (#18) und Bibliothek (#21) | weiter **pending independent review** (Codex bis 23.12. im Limit). Ergebnisse aus E1/E2 bleiben bis dahin vorläufig |
+| Laufende Rechnungen | E2.0-Kette, danach E1.0 + Pilot (eine GPU-Kette, ca. 4–5 h gesamt) |
+
+Neueste Befunde
+- **Codex-Arbeit gesichert:** Die Arbeit aus den unterbrochenen Codex-Sitzungen (W3-1r, CONF25, W4-0, W5a) ist jetzt committet. Alle 87 Tests der Forschungsbibliothek bestehen.
+- **W4-0r:** Die Rekonstruktion der unberührten old500-Ausgabe (S0) ist exakt. Der Sampler setzt den Start erst nach der Integration. Solver-Logs, Referenzkonstruktion, Schwellen und Zeitmessung sind korrekt. E_param-Schwellen gelten nur als Sensitivität.
+- **E1.0-Smoke (CPU, 2 Formen × 2 Seeds):** H_ref liegt deutlich unter dem Prior (z. B. A: H_0 = 0,62 → H_ref ≈ 0,12–0,16). Die dichtere Vermessung (Länge 41) senkt H spürbar. Deshalb wird nach der vorab festgelegten Regel meist sie zur Referenz. Das macht den Endpunkt r ≥ 0,90 anspruchsvoll. Ob D_max auf 100 steigt, entscheidet Regel 2 nach dem Pilot.
+
 ## Stand 2026-12-19, 13:58 MEZ (Codex, W5a)
 
 | Arbeitspaket | Stand |
