@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "reviewer": "codex",
+  "kind": "plan",
+  "verdict": {
+    "verdict": "revise",
+    "summary": "Die zentralen Codebefunde des Audits sind weitgehend korrekt wiedergegeben. Vor der Freigabe sollten insbesondere die statistische Auswertung, der Trainingsvergleich und die Evaluation der dichteproportionalen Partikelstichprobe präzisiert werden.",
+    "findings": [
+      {
+        "severity": "major",
+        "issue": "Mindestens 25 Formen und „Statistik wie in Phase 2“ reichen als Auswertungsplan für A2 nicht aus. Bereits drei Integratoren, vier Budgets, vier CFG-Varianten und vier M-Werte ergeben 192 Kombinationen je Modell und Bewertungszeitpunkt. Die Auswahl des besten Verfahrens auf denselben Formen verzerrt die berichtete Verbesserung. Die korrelierten Kandidaten und M-Werte liefern keine zusätzlichen unabhängigen Beobachtungen.",
+        "file": "Kontext/2026-12-16_unet_dit_research/01_synthese.md",
+        "line": 207,
+        "suggestion": "Primärmetrik, Referenz, Solverbudget und wenige primäre Kontraste vorab festlegen. Das breite Screening explorativ behandeln und die ausgewählte Konfiguration auf unabhängigen Dichten bestätigen. Über Dichten gepaarte Effekte mit Konfidenzintervallen berichten und die Familie der Holm-korrigierten Tests explizit definieren."
+      },
+      {
+        "severity": "major",
+        "issue": "Der vorhandene Phase-0-Runner berechnet in run_phase0_fewstep.py:111–115 für jede Metrik separat das Minimum der rohen Kandidaten. A2 legt nicht fest, ob vor der Verfeinerung ein Kandidat ausgewählt oder jeder der M Kandidaten verfeinert wird. Diese Verfahren unterscheiden sich erheblich im Solveraufwand und können unterschiedliche CFG-Rangfolgen ergeben.",
+        "file": "Kontext/2026-12-16_unet_dit_research/01_synthese.md",
+        "line": 202,
+        "suggestion": "Die tatsächlich einsetzbare Auswahlregel vorab definieren. Für Best-of-M verschachtelte Teilmengen derselben 16 Kandidaten verwenden. Auswahl vor dem Solver und Best-of-M nach M Solverläufen getrennt ausweisen und jeweils die gesamte Laufzeit einschließlich Auswahl und Verfeinerung erfassen."
+      },
+      {
+        "severity": "major",
+        "issue": "Nur den Screening-Sieger voll zu trainieren lässt keinen kontrollierten Vergleich mit B0 bei voller Trainingsdauer zu. Ein vorhandener Produktionscheckpoint ersetzt diese Kontrolle angesichts fehlender Seeds und unvollständiger Checkpoint-Konfiguration nicht zuverlässig. Kurze Trainingsläufe können zudem die Rangfolge von U-Net und DiT aufgrund unterschiedlicher Lernkurven verändern.",
+        "file": "Kontext/2026-12-16_unet_dit_research/01_synthese.md",
+        "line": 211,
+        "suggestion": "B0 und den ausgewählten Kandidaten mit gleichem vollständigem Trainingsbudget und kontrollierten Seeds vergleichen. Falls nur ein voller Lauf möglich ist, die Screening-Ergebnisse ausdrücklich als explorativ kennzeichnen und auf kausale Aussagen über Architektur- oder Trainingsverbesserungen verzichten."
+      },
+      {
+        "severity": "major",
+        "issue": "B6 ist im Training korrekt verdrahtet, aber die vorgesehene Evaluationsbasis verwendet in model_registry.py:238 fest mode=\"uniform\". Ein mit dichteproportionalen Partikeln trainiertes Modell würde damit unter einer anderen Eingabeverteilung bewertet. Das kann den Effekt von B6 verdecken oder umkehren.",
+        "file": "Kontext/2026-12-16_unet_dit_research/01_synthese.md",
+        "line": 221,
+        "suggestion": "Den Sampling-Modus aus der Checkpoint-Konfiguration bis zur Partikelerzeugung in der Evaluation durchreichen. Die Zielmetrik weiterhin gegen dieselbe unveränderte Referenzdichte berechnen. Einen Wechsel des Sampling-Modus bei der Inferenz gegebenenfalls als separate Robustheitsablation ausweisen."
+      },
+      {
+        "severity": "minor",
+        "issue": "B1 berücksichtigt nicht ausdrücklich, dass augment_batch_torch in flow_matching_runner_start.py:97–102 nach der geometrischen Transformation unabhängiges Gaußrauschen auf Kontrollpunkte und Partikel addiert. Das Verwerfen allein anhand der geometrischen Transformation verhindert deshalb verbleibende Randverletzungen nicht. Unbegrenztes Neuziehen kann bei randnahen Formen außerdem sehr teuer werden.",
+        "file": "Kontext/2026-12-16_unet_dit_research/01_synthese.md",
+        "line": 216,
+        "suggestion": "Die Akzeptanzbedingung nach dem Rauschen für beide Punktmengen definieren, Wiederholungen begrenzen und einen gültigen Fallback vorsehen. Akzeptanzrate und verbleibende Randverletzungen je Formfamilie prüfen."
+      },
+      {
+        "severity": "minor",
+        "issue": "Die MAC-Rechnung ist korrekt. Die Aussage, sie erkläre einen Großteil des gemessenen Laufzeitunterschieds, geht jedoch über den Audit hinaus. Dieser weist ausdrücklich auf GPU-Auslastung und Speicherverhalten hin. Aus der Anzahl der Projektionen lässt sich der tatsächliche Zeitanteil nicht bestimmen.",
+        "file": "Kontext/2026-12-16_unet_dit_research/01_synthese.md",
+        "line": 102,
+        "suggestion": "Die Laufzeiterklärung als Hypothese kennzeichnen und in A3 durch synchronisierte Messungen oder Profiling der einzelnen Projektionen prüfen."
+      },
+      {
+        "severity": "minor",
+        "issue": "Die Kurzfassung erklärt die Architekturfrage bereits für nachrangig, obwohl der Text selbst die Konfundierung des bisherigen Vergleichs dokumentiert und B4 noch aussteht. Die gemessene Parameterverteilung belegt ebenfalls keine schlechtere Generalisierung durch die Bottleneck-Breite.",
+        "file": "Kontext/2026-12-16_unet_dit_research/01_synthese.md",
+        "line": 20,
+        "suggestion": "Die Priorisierung als Forschungsentscheidung formulieren. Die relative Bedeutung von Backbone, Daten und Zielfunktion bleibt bis zu kontrollierten Ablationen offen."
+      }
+    ]
+  },
+  "error": null,
+  "log": "C:\\Users\\Philipp\\Documents\\Uni\\Master_Thesis\\Master_thesis_ergodic_learning\\.collab\\log\\20261217-100638-431_plan_codex.md",
+  "verdict_file": "C:\\Users\\Philipp\\Documents\\Uni\\Master_Thesis\\Master_thesis_ergodic_learning\\.collab\\log\\20261217-100638-431_plan_codex.json"
+}

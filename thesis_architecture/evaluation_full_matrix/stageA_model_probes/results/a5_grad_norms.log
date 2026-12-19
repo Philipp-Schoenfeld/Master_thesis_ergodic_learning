@@ -1,0 +1,22 @@
+dit630 t in [0.0,0.1) {"cfm": 0.077, "erg_w": 0.0061, "g_cfm": 0.5511, "g_erg_w": 0.4145, "ratio": 0.7922, "cos": -0.8674, "share_erg_clipped": -0.253, "clip_factor": 1.0}
+dit630 t in [0.1,0.2) {"cfm": 0.107, "erg_w": 0.0238, "g_cfm": 0.8331, "g_erg_w": 0.7846, "ratio": 0.9425, "cos": -0.8401, "share_erg_clipped": 0.3211, "clip_factor": 1.0}
+dit630 t in [0.2,0.3) {"cfm": 0.1589, "erg_w": 0.0613, "g_cfm": 1.1575, "g_erg_w": 1.1817, "ratio": 1.0219, "cos": -0.7968, "share_erg_clipped": 0.5484, "clip_factor": 1.0}
+dit630 t in [0.3,0.4) {"cfm": 0.2168, "erg_w": 0.1113, "g_cfm": 1.441, "g_erg_w": 1.475, "ratio": 1.1244, "cos": -0.8201, "share_erg_clipped": 0.7473, "clip_factor": 1.0}
+dit630 t in [0.4,0.5) {"cfm": 0.2532, "erg_w": 0.178, "g_cfm": 1.768, "g_erg_w": 2.0149, "ratio": 1.2577, "cos": -0.7595, "share_erg_clipped": 0.957, "clip_factor": 0.7843}
+dit630 t in [0.5,0.6) {"cfm": 0.3497, "erg_w": 0.275, "g_cfm": 2.1384, "g_erg_w": 3.2831, "ratio": 1.5336, "cos": -0.7557, "share_erg_clipped": 1.164, "clip_factor": 0.4343}
+dit630 t in [0.6,0.7) {"cfm": 0.4147, "erg_w": 0.3802, "g_cfm": 3.0427, "g_erg_w": 3.7, "ratio": 1.2497, "cos": -0.8461, "share_erg_clipped": 1.0678, "clip_factor": 0.5822}
+dit630 t in [0.7,0.8) {"cfm": 0.4232, "erg_w": 0.4777, "g_cfm": 2.9241, "g_erg_w": 3.5138, "ratio": 1.1552, "cos": -0.7872, "share_erg_clipped": 0.7904, "clip_factor": 0.547}
+dit630 t in [0.8,0.9) {"cfm": 0.4571, "erg_w": 0.6112, "g_cfm": 4.0944, "g_erg_w": 3.988, "ratio": 0.9902, "cos": -0.9409, "share_erg_clipped": 0.4121, "clip_factor": 0.7202}
+dit630 t in [0.9,1.0) {"cfm": 0.7247, "erg_w": 0.7283, "g_cfm": 7.7155, "g_erg_w": 7.7795, "ratio": 1.0012, "cos": -0.971, "share_erg_clipped": 0.5248, "clip_factor": 0.5442}
+unet630 t in [0.0,0.1) {"cfm": 0.0832, "erg_w": 0.0071, "g_cfm": 0.5376, "g_erg_w": 0.4234, "ratio": 0.7568, "cos": -0.9366, "share_erg_clipped": -0.8775, "clip_factor": 1.0}
+unet630 t in [0.1,0.2) {"cfm": 0.1201, "erg_w": 0.0283, "g_cfm": 0.7239, "g_erg_w": 0.7688, "ratio": 1.0842, "cos": -0.8567, "share_erg_clipped": 0.6532, "clip_factor": 1.0}
+unet630 t in [0.2,0.3) {"cfm": 0.168, "erg_w": 0.0684, "g_cfm": 0.8463, "g_erg_w": 1.0728, "ratio": 1.2226, "cos": -0.759, "share_erg_clipped": 0.8337, "clip_factor": 1.0}
+unet630 t in [0.3,0.4) {"cfm": 0.227, "erg_w": 0.1311, "g_cfm": 1.0949, "g_erg_w": 1.4323, "ratio": 1.3073, "cos": -0.6588, "share_erg_clipped": 0.8043, "clip_factor": 0.931}
+unet630 t in [0.4,0.5) {"cfm": 0.2913, "erg_w": 0.2261, "g_cfm": 1.2994, "g_erg_w": 1.771, "ratio": 1.4126, "cos": -0.5477, "share_erg_clipped": 0.8512, "clip_factor": 0.6684}
+unet630 t in [0.5,0.6) {"cfm": 0.3727, "erg_w": 0.3396, "g_cfm": 1.7072, "g_erg_w": 2.8892, "ratio": 1.7168, "cos": -0.6512, "share_erg_clipped": 1.1215, "clip_factor": 0.4547}
+unet630 t in [0.6,0.7) {"cfm": 0.4176, "erg_w": 0.4607, "g_cfm": 2.0366, "g_erg_w": 4.1531, "ratio": 2.0537, "cos": -0.5503, "share_erg_clipped": 0.9909, "clip_factor": 0.2756}
+unet630 t in [0.7,0.8) {"cfm": 0.4266, "erg_w": 0.5974, "g_cfm": 2.3673, "g_erg_w": 3.1343, "ratio": 1.2722, "cos": -0.6529, "share_erg_clipped": 0.7533, "clip_factor": 0.4146}
+unet630 t in [0.8,0.9) {"cfm": 0.4473, "erg_w": 0.6811, "g_cfm": 3.6249, "g_erg_w": 4.6267, "ratio": 1.1897, "cos": -0.86, "share_erg_clipped": 1.2514, "clip_factor": 0.4405}
+unet630 t in [0.9,1.0) {"cfm": 0.7691, "erg_w": 0.74, "g_cfm": 5.2856, "g_erg_w": 5.2586, "ratio": 0.9788, "cos": -0.9564, "share_erg_clipped": 0.3862, "clip_factor": 0.6143}
+wrote C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture\evaluation_full_matrix\stageA_model_probes\results\a5_grad_norms.json
+exit=0
