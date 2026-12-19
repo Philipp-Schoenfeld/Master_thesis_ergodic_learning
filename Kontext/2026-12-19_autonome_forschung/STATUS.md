@@ -2,6 +2,35 @@
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-19, Abend (Claude Code, W1a)
+
+| Arbeitspaket | Stand |
+|---|---|
+| W0a–W0c | **fertig** |
+| W0d Plan-Review | Runde 1 fertig. **Status: pending review**, unabhängige Runde 2 durch Codex (W0d-2) offen |
+| W1a Related Work §1–3 | **fertig** (`03_related_work.md`). Links aus geprüften Primärquellen, aber noch nicht angeklickt (siehe Probleme) |
+| W1b Related Work §4–6, W2 Testaudit, W3-0 Bibliothek | als Nächstes |
+| Laufende Rechnungen | keine |
+
+Neueste Befunde aus der Literatur:
+- **Die Lücke steht.** Kein gefundenes Paper lernt *ein* bedingtes generatives Modell glatter ergodischer Bahnen
+  über viele Zieldichten hinweg und nutzt es als Warm-Start im Active Sensing.
+  - Der nächste Konkurrent (Aghazadeh et al. 2026) trainiert eine Abbildung *je Zieldichte*.
+  - Sun et al. 2025 lösen jede Instanz neu (LQR), dort wird kein Netz trainiert.
+- **Dressel & Kochenderfer 2018:** Ergodik ist für Informationsgewinn nur unter bestimmten Messmodellen optimal.
+  Mit unserem GP-Punktsensor ist gieriges MI nahezu optimal für die Platzierung. Ein starkes `igreedy` wäre also
+  erwartbar und muss in der Thesis vorab so eingeordnet werden.
+- **Baselines:** Der vorhandene ergodische Feedback-Regler `smc` und TSVEC/Sun von naivem Start fehlen im
+  Methodensatz M1. Ein GP-konsistentes gieriges MI fehlt ganz; ein IPP-Gutachter würde es erwarten. Empfehlungen
+  in §3.8, Entscheidung vor E1.1.
+- **„Informationsgewinn“ heißt in der IPP-Literatur gemeinsame GP-Entropie.** Unsere Summe der Randvarianzen ist nur
+  ein Proxy. Die gemeinsame Entropie sollte als sekundärer Endpunkt mitlaufen.
+
+Probleme:
+- **WebSearch und WebFetch waren in dieser Sitzung gesperrt.** Geprüft wurde gegen lokale PDFs (Titelseiten,
+  Literaturverzeichnisse des Reviews 2609.13295 und des AK-Papers) und gegen die Bibliographie vom 2026-12-01.
+  Link-Klick-Prüfung und Suche nach neuen arXiv-Einträgen stehen als Folgeaufgabe aus.
+
 ## Stand 2026-12-19, später Nachmittag (Claude Code, W0d)
 
 | Arbeitspaket | Stand |
