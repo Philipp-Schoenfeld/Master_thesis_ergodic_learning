@@ -271,6 +271,68 @@ claim: confirmed / weakened / refuted / not checkable, with the evidence.
   agents, review status of each result, and "needs your action" (cluster jobs with exact commands, open
   user decisions such as E_param vs E_arclen). Result review by a non-author agent before it counts.
 
+## 5a. W8 Architecture study (added 2026-12-19 evening; user priority, as important as RQ1/RQ2)
+
+User: "Es ist mir sehr wichtig, die Learning-Architektur nochmal zu prüfen, zu verbessern und Alternativen, die
+State of the Art sind, auszuprobieren. Es ist sehr wichtig, dass man nicht einfach sagen kann, eine andere
+Architektur wäre bestimmt besser und wir haben das nicht ausprobiert." Literature alone does not satisfy this:
+the alternatives must be **trained and evaluated** under one fair protocol, locally.
+
+**Start from the existing work, do not redo it:** `Kontext/2026-12-16_unet_dit_research/` (`01_synthese.md` with
+stage A/B plan and reviewer checklist §6, `03_unet2_plan.md`, `04_unet2_pilot_ergebnisse.md`, `05_*` with P2
+milestones: unet2 / DiT-6 / DiT-12 / old U-Net at up to 13 320 updates), stage A code in
+`thesis_architecture/evaluation_full_matrix/stageA_model_probes/`, `flow_matching_cond_particles_unet2.py` and
+`time_backbones.py` in the `unet2` worktree (`C:/Users/Philipp/Documents/Uni/Master_Thesis/unet2-worktree`, branch
+`unet2`; bring needed code into this branch, do not modify that worktree), and the model families already in the repo
+(`flow_matching_cond_particles_{start,dit,crossattn}.py`, `flow_matching_cond_spectral_crossattn.py` = the thesis'
+spectral-tokenizer concept, `flow_matching_particles_selfsupervised.py`, `diffusion_cond_particles_start.py`).
+
+**W8.1 Shared training harness** (one code path for all candidates): same DB (`ergodic_dataset_lm_nxi25.db`), same
+splits, same augmentation, same loss options, EMA, same optimizer schedule, gradient accumulation where 8 GB VRAM
+needs it (verified equal to a large batch), deterministic seeds, resumable checkpoints, fixed update budget **and**
+logged wall-clock, parameter count, training s/update, inference ms (GPU, warm). One evaluation path: stage A
+metrics on the 25 VAL shapes (screening) and CONF25 (confirmation), raw and refined (Adam 25/200 it.), E_param and
+E_arclen, best-of-N for N in {1, 16}, selection rule E_param and E_arclen, diversity of samples, smoothness metrics.
+Code review before the first expensive training.
+
+**W8.2 Candidate set** (each candidate changes one axis against the current baseline unless marked as a system):
+- *Backbones*: current 1D U-Net (old500/unet630 config); modern narrow U-Net (unet2 / B4, same size as DiT);
+  DiT with adaLN-Zero + cross-attention (dit630 recipe) in two sizes; a long-skip transformer (U-ViT style) and a
+  joint-attention transformer (MM-DiT style, trajectory and condition tokens in one sequence); a latent
+  cross-attention (Perceiver-IO style) model; a residual MLP on the flattened control points (simple-baseline check,
+  the output has only ~50 dimensions); an SSM/Mamba-style 1D backbone if a pure-PyTorch version is feasible on
+  Windows (otherwise document why not).
+- *Condition encoders* (with the best backbone): particle tokens (current); attention pooling encoders
+  (Set Transformer / PointNet-style with attention, never global average pooling); the spectral tokenizer
+  (`flow_matching_cond_spectral_crossattn.py`); hybrid spectral-in-adaLN + particle cross-attention; a
+  density-image CNN/patch encoder; multi-scale particle Fourier features.
+- *Generative formulation*: conditional flow matching (current); diffusion (epsilon/v prediction, DDIM sampling)
+  trained fairly with the same harness; a one/few-step model (consistency, shortcut or MeanFlow; pick the most
+  established one that fits); deterministic regression (MSE on control points); multi-hypothesis regression
+  (K heads, winner-takes-all); the self-supervised single-pass model (`selfsup`).
+- *Training improvements* from the synthesis (B1 augmentation without clamping, B2/B3 loss fixes incl. fp32 and
+  arc-length weights in the auxiliary loss, top-k teacher trajectories per condition if the DB allows).
+
+**W8.3 Protocol**: pre-register hypotheses, primary metric and selection rule in `decisions.md` before training.
+Screening: every candidate at the same moderate budget (calibrate from the P1/P2 learning curves so that rankings
+are stable, e.g. ~13 k updates), 1 seed, VAL only, labelled exploratory. Then the best 3-4 candidates **plus the
+current baseline** at the full budget (119 880 updates, as planned for the cluster in `05_*`) with >= 3 seeds each,
+confirmed on CONF25 with paired statistics (section 3a.8). If a candidate beats the frozen models
+(old500/dit630/selfsup), plug it into the key RQ1 and RQ2 cells and report the downstream effect. Learning
+curves (quality vs updates and vs wall-clock) for all candidates.
+
+**W8.4 Output**: `07_architecture_study.md` (German) with a table of every candidate (why included, params,
+training cost, inference ms, raw/refined quality with CIs, diversity, smoothness), learning curves, the decision
+which architecture the thesis should use and why, and a "why not X" list for every SOTA architecture family from
+the literature review that was not trained, each with a concrete reason. Result review by a non-author agent.
+
+**Compute**: local only. Estimated screening ~25-30 GPU-h, full-budget runs ~10-12 h each x (4-5 models x 3
+seeds) ~150 GPU-h. Together with RQ1/RQ2 this exceeds the original two weeks: extend the calendar (user: rather
+longer than shorter), interleave with RQ1/RQ2 runs (only one GPU job at a time unless parallel shards are measured
+to be faster), and write the cluster sbatch scripts for the full-budget runs (tested locally, exact commands) into
+the final report as an option for the user, without running them. Disk: available storage may be used freely
+(checkpoints of all candidates may be kept; archive old data to G: per the user's file rule if space runs low).
+
 ## 6. Reviews and collaboration
 
 - Relay alternates agents and each session first catches up on the previous one; use that as the
@@ -296,7 +358,8 @@ claim: confirmed / weakened / refuted / not checkable, with the evidence.
    test suites still pass or their failures are documented as pre-existing.
 5. Everything is committed on `research/autonomous-2026-12` (workers never push or merge; the
    orchestrator pushes the branch).
-6. `STATUS.md` is current and the final report says for every RQ how certain the answer is and why.
+6. W8 done as in section 5a (`07_architecture_study.md`, full-budget runs with >= 3 seeds, "why not X" list).
+7. `STATUS.md` is current and the final report says for every RQ how certain the answer is and why.
 
 ## 7a. Robustness and completeness checklist (work through it before declaring done)
 
