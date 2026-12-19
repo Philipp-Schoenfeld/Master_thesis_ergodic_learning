@@ -110,3 +110,48 @@ Einstiegspunkte je Forschungsfrage (Grundlage für `README_entry_points.md` in W
 RQ2 `phase01_multisolver/run_phase0*/run_phase1_init_sensitivity.py`, `run_svgd_convergence.py`, `solver_init_study/`;
 Glätte `run_smoothness_comparison_v2.py`; Visualisierung `visualize_checkpoint.py`; neue Arbeit
 `research_2026_12/`. Die Befehle prüft W2b gegen argparse.
+
+## 6. Durchgeführt in W2b (2026-12-19, Claude Code)
+
+**Archiv-Verschiebungen (nur `git mv`, Begründung je Datei in `archive/README.md`):**
+- `fix_all_runners.py`, `fix_bash.py`, `fix_run_str.py` → `archive/one_off_fixes/`
+- `scratch_plot_grid.py`, `ergodic_dataset_generator/scratch_organic.py` → `archive/scratch/`
+- die 12 Debug-Skripte `ergodic_dataset_generator/test_*.py` → `archive/dataset_generator_debug/debug_*.py`
+  (umbenannt, damit pytest sie nicht mehr einsammelt und ausführt)
+- `.~lock.Meeting_14_August.odp#` per `git rm --cached` aus dem Index (Datei bleibt lokal, `.gitignore` deckt sie ab)
+
+Vor jeder Verschiebung: `grep` über `*.py`, `*.bash`, `*.sh`, `*.md` (ohne Logs) – keine Referenzen.
+
+**Bewusst nicht verschoben** (Begründung in `decisions.md`): `test_ias_logo_pipeline.py` (unet2-Dokumente und
+unet2-Worktree bearbeiten ihn → Konflikt), die SLURM-Logs in `thesis_architecture/` (ein `rsync`-Pull würde sie
+wieder anlegen), Meeting-Dateien, ältere Root-Einstiege, getrackte Daten.
+
+**Einstiegsindex:** `thesis_architecture/README_entry_points.md` – je RQ die kanonischen Skripte mit einem
+Beispielbefehl. Alle Flags wurden am 2026-12-19 gegen die echte `--help`-Ausgabe der 13 Skripte geprüft.
+
+**Test-Runner (F4):** `thesis_architecture/research_2026_12/run_all_tests.py` startet jede gepflegte Testdatei im
+eigenen Prozess aus ihrem Verzeichnis. Je Datei steht im Manifest der Modus `pytest`, `native` oder `functions`. Der
+Modus `functions` ruft jede `test_*`-Funktion einzeln auf, mit gemeinsamem Temp-Ordner für den Parameter `tmp`.
+`known-fail` gilt nur, wenn genau die bekannte Fehlermenge scheitert. Tests: `research_2026_12/tests/test_run_all_tests.py`
+(7/7). Nicht im Manifest: `exploration/test_mujoco_tex_isolated.py` (MuJoCo-GUI-Shim, kein Test) und
+`test_ias_logo_pipeline.py` (Experiment).
+
+**Neue Befunde aus dem Gesamtlauf und ihre Behebung (nur Testcode bzw. Runner-Manifest):**
+- `test_solver_unroll.py`: 3 von 12 Tests scheiterten unter Windows. Ursache: `git show HEAD:<pfad>` bekam
+  Backslash-Pfade (Exit 128). Behoben: Pfad mit `/` und UTF-8 beim Lesen und Schreiben. Danach 12/12 ok. Die Tests
+  vergleichen den aktuellen Code mit der committeten Fassung; an der Numerik ist nichts geändert.
+- `test_obstacle3d.py`, `test_dichte_dedup.py`, `test_ergodic_energy_port.py`, `test_length_freqs.py`,
+  `test_obstacle_grad.py` sind Skripte ohne pytest-Funktionen. Unter pytest kommt „no tests ran“ bzw. ein
+  argparse-Abbruch. Nativ bestehen alle; sie stehen jetzt als `native` im Manifest.
+
+**Gesamtlauf** (`run_all_tests.py`, 33 Dateien; Basislauf vor den Verschiebungen, Wiederholung danach):
+
+| Ergebnis | Dateien |
+|---|---|
+| ok | alle 32 übrigen, darunter die bisher nicht gelaufenen `solver_init_study` (ok), `exploration/test_exploration` (7/7), `exploration_optimierung/test_smoke` (nativ ok), `ergodic_validation`, `exploration_3d/test_obstacle3d`, `test_compare_svgd_variants`, `test_svgd_iters_reward`, `test_sinkhorn_metric` |
+| known-fail | `test_mission_eval.py`: 7 bestanden, 3 gescheitert (`test_solvers` F1, `test_sun_solver` F2, `test_plots` F3), wie in W2a |
+
+Nach den Verschiebungen wurden die Gruppe `fast` (25 Dateien) und `test_mission_eval` erneut ausgeführt: alles
+unverändert grün bzw. bekannt. Die Gruppe `slow` (Adam/Sun/TSVEC, smoothness_v2, workspace_obstacles, test_smoke,
+test_exploration) lief nur im Basislauf vor den Verschiebungen. Keine dieser Dateien importiert eine verschobene
+Datei (`grep`). Damit sind gegenüber W2a keine neuen Fehler aufgetreten.

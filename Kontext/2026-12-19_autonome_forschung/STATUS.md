@@ -2,6 +2,27 @@
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-19, Nacht, später (Claude Code, W2b)
+
+| Arbeitspaket | Stand |
+|---|---|
+| W0a–W0c, W1a–W1b, W2a | **fertig** |
+| W0d Plan-Review | Runde 1 fertig. **Status: pending review**, unabhängige Runde 2 durch Codex (W0d-2) offen |
+| W2b Aufräumen + Einstiegsindex | **fertig** (`04_cleanup_log.md` §6, `archive/README.md`, `thesis_architecture/README_entry_points.md`) |
+| W3-0 Forschungsbibliothek, W0d-2, F1-Klärung | als Nächstes |
+| Laufende Rechnungen | keine |
+
+Neueste Befunde (W2b):
+- **Aufgeräumt:** 17 Einmal-, Notiz- und Debug-Skripte liegen jetzt per `git mv` in `archive/`, mit
+  Begründung je Datei. Gelöscht wurde nichts. SLURM-Logs und der Logo-Experimentcode bleiben an ihrem Ort (Gründe in
+  `decisions.md`).
+- **Ein Befehl für alle Tests:** `research_2026_12/run_all_tests.py` startet 33 Testdateien je in eigenem Prozess.
+  32 sind grün. Nur `test_mission_eval` hat weiterhin die 3 bekannten Fehler F1–F3.
+- **Neu behoben:** `test_solver_unroll` scheiterte unter Windows an Backslash-Pfaden in `git show` und ist jetzt grün.
+  Fünf Skript-Tests laufen jetzt nativ und bestehen.
+- **Einstiegsindex** je Forschungsfrage, mit gegen `--help` geprüften Beispielbefehlen:
+  `thesis_architecture/README_entry_points.md`.
+
 ## Stand 2026-12-19, Nacht (Claude Code, W2a)
 
 | Arbeitspaket | Stand |

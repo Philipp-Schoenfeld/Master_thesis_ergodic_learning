@@ -39,10 +39,11 @@ _TMP = tempfile.mkdtemp(prefix='test_solver_unroll_')
 def head_module(relpath, name):
     """The committed (HEAD) version of a repo file, imported under another module name."""
     repo = subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], cwd=_here, text=True).strip()
-    rel = os.path.relpath(os.path.join(_here, relpath), repo)
-    src = subprocess.check_output(['git', 'show', f'HEAD:{rel}'], cwd=repo, text=True)
+    # git revision paths always use '/', also on Windows
+    rel = os.path.relpath(os.path.join(_here, relpath), repo).replace(os.sep, '/')
+    src = subprocess.check_output(['git', 'show', f'HEAD:{rel}'], cwd=repo, text=True, encoding='utf-8')
     path = os.path.join(_TMP, f'{name}.py')
-    with open(path, 'w') as f:
+    with open(path, 'w', encoding='utf-8') as f:
         f.write(src)
     spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
