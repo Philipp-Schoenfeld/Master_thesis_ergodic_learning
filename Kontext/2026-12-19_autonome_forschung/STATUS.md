@@ -2,6 +2,39 @@
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-19, Nacht, neuester Eintrag (Claude Code, W3-1)
+
+| Arbeitspaket | Stand |
+|---|---|
+| W0a–W0c, W1a–W1b, W2a–W2b, W3-0 | **fertig** |
+| W0d Plan-Review | Runde 1 fertig. **Status: pending review**, unabhängige Runde 2 durch Codex (W0d-2) steht noch aus |
+| W3-0r Review der Bibliothek | Selbstreview „approve“. **Status: pending independent review** (Codex, zusammen mit W3-1r) |
+| W3-1 Missionsrunner | **fertig, Implementierungsreview offen** (W3-1r durch Codex). Vor dem Review keine teuren Läufe |
+| W4-0 RQ2-Runner, F1-Klärung, CONF25, W0d-2 | als Nächstes |
+| Laufende Rechnungen | keine |
+
+Neueste Befunde (W3-1):
+- **Missionsrunner steht** (`research_2026_12/run_blind_missions.py`). Er nutzt die bestehende Missionsschleife
+  (`sample_annealed_mission.run_mission`) und ändert nur, was das Protokoll verlangt:
+  - gemeinsamer, wahrheitsunabhängiger Start;
+  - Lawnmower mit gezählter Anfahrt;
+  - Messungen in festem Abstand 5/64 über Rundengrenzen hinweg;
+  - Rauschen je Beobachtungsnummer;
+  - Fahrt bis D = 60 (höchstens 20 Runden);
+  - gemessene Planungszeit;
+  - eigener Ordner mit Fingerprint.
+  Alle 14 Verfahren aus M1 und beide Kernel laufen. Der Belief lässt sich an jedem Distanzhorizont aus den
+  gespeicherten Beobachtungen neu aufbauen. An Rundenenden stimmt er mit dem gespeicherten Belief überein, für RBF
+  und für AK.
+- **Gefundener und behobener Fehler (nur neuer Code):** Die AK-Hyperparameter früherer Runden wurden auf der CPU durch
+  spätere Fits überschrieben. Ursache: Speicher geteilt mit `state_dict().numpy()`. Der Replay-Test hat das aufgedeckt.
+- **Smoke-Lauf** (Form A, 4 Verfahren, 2 Kernel, 2 Runden, GPU): 8 Missionen in 18 s. Die realisierte Länge pro Runde
+  liegt bei 4,8–5,0. `selfsup` verfehlt den Start um 0,30–0,42, wie bekannt. Ablage:
+  `runs/w3_1_smoke_20261219/`. Die Rohdaten (`missions/`) sind git-ignoriert und brauchen bei 20 Runden etwa
+  0,5 MB pro Mission, also rund 1 GB für E1.1.
+- **Offen für E1.5 (Hindernisse):** `igreedy` und `cgreedy` haben keine Hindernisvermeidung. Der Runner verweigert
+  sie dann. M1c enthält aber `igreedy`, deshalb ist vor E1.5 eine Entscheidung nötig.
+
 ## Stand 2026-12-19, Nacht, zuletzt (Claude Code, W3-0r)
 
 | Arbeitspaket | Stand |

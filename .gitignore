@@ -158,3 +158,6 @@ thesis_architecture/eval_results/dfl_final_eval.json.cps_log.npy
 
 # Old per-epoch training plots (40-97 MB each) pulled from the cluster; pack would exceed GitHub 2 GiB push limit.
 thesis_architecture/Trajectory_data_generator/flow_matching_particle_ergodic_*.png
+
+# Raw per-mission outputs of the 2026-12 research runs (npz with observations/beliefs); manifests, status and CSVs stay tracked
+Kontext/2026-12-19_autonome_forschung/runs/*/missions/

@@ -1,0 +1,93 @@
+{
+  "created": "2026-12-19T12:44:11",
+  "extra": {
+    "note": "cell lists per invocation in invocations.jsonl"
+  },
+  "fingerprint": "873ef2ac962847632b0ec0a40674daa49e4109896dd1800fd2d9d06135f9ca5d",
+  "git": {
+    "commit": "91cc0071a9fd43555d7cf261d589e02d8cc0f5e5",
+    "dirty": true
+  },
+  "identity": {
+    "checkpoints": {
+      "dit630": "f4fee97a7021448b63338e546fdd8fecddac487987a6321dd266174138b63b15",
+      "old500": "318cb7d69084d77d8c759f826ab90fb498a97d77fe42b668fc01a84ae1c28be9",
+      "selfsup": "5b8c97c67f1e4f4888cca305822b0b145a75d6f0a6a1c354aad1f51012e59cdb",
+      "unet630": "ffc2c96a6c481a1548e0247bb2fd6c26240e20f97434f7aacc2d18068548c993"
+    },
+    "code": {
+      "acquisition.py": "c572d0667d79771d63670f00d06092af01078225be12f869117e21d214116188",
+      "adam_svgd.py": "5e354ab4ca9463194c07f806d9f341d9a28a3d7f1bfab6c42d18ae44756bab28",
+      "ak_belief.py": "8a3f8184f8abba690f359ca9d5f7ba9b7eb33d7fade4817411a8ce124ff9d195",
+      "belief.py": "986a27b27fc492f6515695d0adb5bccbbb220ec98fe9f2c28ca8a08a0b1053ab",
+      "belief_metrics.py": "c394f24ac7ececfd72290418792523a92bed0721e533d15946cf493fcbaf98a6",
+      "fingerprint.py": "6d6cc908eda0ca74635b7f0fedaa4220f88320a34d63ea3024983cc61e4a4221",
+      "horizons.py": "57727e273d28646cce9b69c1707f5cf324160adff8c69b10f623d4ec2466d190",
+      "init_baselines.py": "3dd9fbbd9086ff3f6bb9d10d3bf0dd6bd4e038e491f6492d9e0f017592cae33b",
+      "mission_baselines.py": "dbb24e8988ef27ce2e44dd5c298536ae7aee0ad03d0f7364db4b454dd0ebbdec",
+      "model_registry.py": "a9ae7615b3bb2035fa7120d65ea9bdbde50bdf520c75de48765978b01dfcc81b",
+      "observation.py": "1428b991dc068cddf1f5caffc1aa568d16e932a73085dd2b122b11f5dd6c7979",
+      "rng_streams.py": "76861167e2700a8699a6d66978fcf83967fa1396426f8447281b97f6152df76f",
+      "run_blind_missions.py": "cc0173d7f59cb4db88ff63cac17fcca54e522d1448df384fea1635a706cb9814",
+      "run_phase2_pilot.py": "dedb69f3a2e25d47a95e06f61b9ffca5b02e86b6fd67d9ad40b282a2c4ac63b7",
+      "sample_annealed_mission.py": "69dd0868a7f39a5c42d2dc0255096590f59fe67cc615a2bee63c28e7d964a6ad",
+      "sample_annealed_mission_overview.py": "2154abc200be40a919fd786877fd513bb1a010374bf18facb57dbba27b714ebb",
+      "variant_runner.py": "5da119ff610c73ec4e511c884b9453f6533a15e3f064326cef095ad1daee403d",
+      "workspace_obstacles.py": "55af38d5e4f7216f89db5c00835b250d712d3bf330e61deacb56a47e7de556b4"
+    },
+    "config": {
+      "belief": {
+        "ak_fit_iters": 200,
+        "dtype": "float64",
+        "gp_noise": 0.05,
+        "grid": 64,
+        "lengthscale": 0.08,
+        "prior_mean": 0.0,
+        "variance": 1.0
+      },
+      "d_max": 60.0,
+      "device_type": "cuda",
+      "ds": 0.078125,
+      "family": "E1",
+      "kappa0": 3.0,
+      "kappa1": 0.3,
+      "max_rounds": 2,
+      "nominal_rounds": 12,
+      "obstacles": "none",
+      "planner": {
+        "cfg_weight": 2.0,
+        "cfm_steps": 16,
+        "cutoff": 0.2,
+        "greedy_sensor_radius": 0.06,
+        "n_init": 16,
+        "ray_walk_len": 6.1,
+        "select_arclen": true,
+        "select_prefix": true
+      },
+      "protocol": "blind_missions_v1",
+      "seg_budget": 5.0,
+      "sensor": {
+        "kind": "point",
+        "noise_std": 0.05,
+        "truth_res": 96
+      },
+      "shape_set": "VAL",
+      "solver": {
+        "K": 10,
+        "arclen_weights": true,
+        "beta": 100.0,
+        "degree": 5,
+        "kind": "AdamSvgd",
+        "lr": 0.002,
+        "n_points": 128,
+        "nxi": 25
+      },
+      "start_box": [
+        0.1,
+        0.9
+      ],
+      "w_obstacle": 0.0
+    }
+  },
+  "resumes": []
+}

@@ -216,7 +216,7 @@ def run_mission(name, truth, planner, bs, ee, B32, args, device,
                 ig_threshold=None, cutoff=0.0, on_round=None, path_fn=None,
                 init_fn=None, target_fn=None, conv_iters=None, obstacles=None,
                 obstacle_guidance=20.0, condition=None, seg_budget=None, conv_executed=False,
-                select_arclen=False, select_prefix=False):
+                select_arclen=False, select_prefix=False, observe_fn=None):
     """`cutoff` narrows the particle cloud the network is conditioned on (same rule
     as the GUI's "Cloud Cutoff": particles only where Phi >= cutoff * max(Phi);
     the refiner's target stays the full Phi). 0 = unchanged behaviour.
@@ -278,7 +278,13 @@ def run_mission(name, truth, planner, bs, ee, B32, args, device,
     `select_arclen` / `select_prefix` (opt-in, 2026-12-15/16, see `_trim_batch_for_selection`):
     score candidates with arc-length-weighted Fourier coefficients and/or on their driven
     `seg_budget` prefix, so that selection matches what is executed. Defaults reproduce the
-    previous full-path parametric selection."""
+    previous full-path parametric selection.
+
+    `observe_fn(r, seg) -> (pts, vals)` (opt-in, 2026-12-19, research_2026_12/run_blind_missions.py):
+    replaces the built-in measurement (`measure` at every driven point + `thin` to `args.max_obs`)
+    with the caller's own sensor model, e.g. fixed arc-length spacing across rounds and
+    order-independent noise. Default None = the previous behaviour. If `on_round` returns `True`,
+    the mission stops after that round (other return values change nothing)."""
     if obstacles is not None:
         import workspace_obstacles as wo
     belief = vr.build_belief(condition or CONDITION, truth, seed=seed, device=device,
@@ -439,17 +445,21 @@ def run_mission(name, truth, planner, bs, ee, B32, args, device,
             k, ig_gain = info_gain_cutoff(belief, seg, unc0, ig_threshold)
             seg = seg[:k]
 
-        pts, vals = measure(seg, truth, noise_std=args.noise,
-                            sensor_radius=args.sensor_radius)
-        pts_t, vals_t = thin(pts, vals, max_points=args.max_obs)
+        if observe_fn is None:
+            pts, vals = measure(seg, truth, noise_std=args.noise,
+                                sensor_radius=args.sensor_radius)
+            pts_t, vals_t = thin(pts, vals, max_points=args.max_obs)
+        else:
+            pts_t, vals_t = observe_fn(r, seg)
         belief.observe(pts_t, vals_t)
         t_4 = _now(device)
 
         segments.append(seg.detach().cpu())
         phis.append(phi.detach().cpu())
         infos.append({'gain': ig_gain, 'n_used': seg.shape[0], 'n_planned': n_pts})
+        stop = None
         if on_round is not None:
-            on_round(r, belief, segments,
+            stop = on_round(r, belief, segments,
                      dict(E_init_best=float(E_init.min()), E_init_med=float(E_init.median()),
                           E_ref_best=float(E.min()), E_ref_med=float(E.median()),
                           t_target=t_1 - t_0, t_init=t_2 - t_1, t_refine=t_3 - t_2,
@@ -462,6 +472,8 @@ def run_mission(name, truth, planner, bs, ee, B32, args, device,
                 f"{seg.shape[0]}/{n_pts} pts driven)" if ig_gain is not None else "")
         print(f"    [{name}] round {r}: kappa={kap:.3f}  "
               f"path_len={path_length(seg):.2f}  n_obs={belief.n_obs}{extra}")
+        if stop is True:
+            break
 
     return segments, phis, infos
 

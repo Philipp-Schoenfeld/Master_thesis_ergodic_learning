@@ -71,6 +71,7 @@ MANIFEST = [
     ("research_2026_12/tests/test_research_lib_io.py", "pytest", "fast", ""),
     ("research_2026_12/tests/test_research_lib_metrics.py", "pytest", "fast", ""),
     ("research_2026_12/tests/test_replay_belief_metrics.py", "pytest", "fast", ""),
+    ("research_2026_12/tests/test_blind_missions.py", "pytest", "fast", ""),
 ]
 
 
