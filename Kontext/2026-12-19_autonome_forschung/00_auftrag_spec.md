@@ -88,8 +88,10 @@ Author of this spec: Claude Code (from the user's request of 2026-12-19, quoted 
   worktree `C:/Users/Philipp/Documents/Uni/Master_Thesis/unet2-worktree`), clearly labelled as
   short-trained pilots.
 - **Solvers**: reference refiner Adam-SVGD (`exploration/common/adam_svgd.AdamSvgd`, beta=100), TSVEC
-  (`tsvec_svgd.py`), Sun FM-Stein (`exploration/common/sun_refine.py`). Reference optimum for
-  "gap to optimum": Adam beta=100, 1000 iterations (see `Kontext/2026-12-16_analyse_letzte_24h.md`).
+  (`tsvec_svgd.py`), Sun FM-Stein (`exploration/common/sun_refine.py`). Historical baseline
+  used so far for "gap to reference": Adam beta=100, 1000 iterations (see
+  `Kontext/2026-12-16_analyse_letzte_24h.md`); it is not an optimum. References for this program are built
+  as in section 3a.9 (best-known, per target/start/constraint set/metric).
 
 ## 3. What already exists (start here, do not redo it)
 
@@ -128,8 +130,13 @@ Each point below is mandatory for every experiment of this program.
    `coding`); the reviewer checks the diff and runs the tests.
 3. **Equal distance is not guaranteed by `seg_budget`.** It is an upper bound;
    `sample_annealed_mission.py` (~424-434) executes shorter winners unchanged. Primary analysis: metrics at
-   common **cumulative-distance horizons** (interpolated), plus realized length per round with a stated
-   tolerance and the number of observations. Report how short paths are handled.
+   common **cumulative-distance horizons**, computed without crediting observations beyond the horizon:
+   the GP is updated with the whole executed segment before round metrics are recorded
+   (`sample_annealed_mission.py` ~442-452), so either replay the observations up to each horizon (preferred)
+   or use the last completed update at or before it. Linear interpolation between round-end values only in
+   explicitly labelled descriptive plots. Pre-registered rule: a mission that ends before a horizon keeps its
+   last belief (carried forward) and is flagged; report realized length per round with a stated tolerance
+   and the number of observations. Report how short paths are handled.
 4. **Pairing and blindness.** `run_phase2_pilot.py` samples the first variant's start from the hidden truth
    (`model_registry.py` ~251-264), uses the centre afterwards and gives lawnmower a corner start;
    measurement noise comes from the global RNG after method-specific draws
@@ -195,10 +202,11 @@ Each point below is mandatory for every experiment of this program.
    several thresholds (e.g. Hellinger distance belief vs truth, `belief_rmse`, captured truth mass,
    `E_truth`) and report survival-style curves: fraction of shapes recovered vs round and vs cumulative
    path length, per method, kernel (RBF, Attentive Kernel) and condition.
-2. **Information gain**: track per round how the belief changes: KL(truth || belief) and/or
-   KL(belief || truth) on the evaluation grid (with a stated epsilon floor), KL(belief_t || belief_{t-1})
-   (information gained per round), and GP posterior entropy / summed posterior variance. Information gain
-   per metre of path and per second of compute. These metrics are not computed systematically yet
+2. **Belief change and information** (naming per section 3a.5): track per round the truth-relative error
+   KL(truth || belief) and/or KL(belief || truth) and Hellinger on the evaluation grid (with a stated
+   epsilon floor), the **belief change** KL(belief_t || belief_{t-1}), and summed marginal posterior variance
+   as an uncertainty proxy; **Bayesian information gain** only from the covariance-based calculation in
+   3a.5. Each per metre of path and per second of compute. These metrics are not computed systematically yet
    (check stored beliefs in existing DBs first; replay if beliefs are stored, rerun otherwise).
 3. **Comparison**: learned ergodic planners (old500, dit630, selfsup, unet630; raw and with a short
    refinement) vs ergodic solvers from naive starts (linear/rays + Adam-SVGD, TSVEC, Sun) vs non-ergodic
@@ -211,7 +219,7 @@ Each point below is mandatory for every experiment of this program.
 
 ### RQ2 Value of the learned prior (generative warm start)
 1. **Raw quality without optimization**: ergodicity (`E_param`, `E_arclen`), coverage, path length, and
-   gap to the reference optimum of the raw network output vs teacher trajectories and naive inits.
+   gap to the best-known reference (section 3a.9) of the raw network output vs teacher trajectories and naive inits.
 2. **Convergence acceleration**: for Adam-SVGD, TSVEC and Sun: iterations and wall-clock time to reach
    fixed quality thresholds (e.g. 2x, 1.5x, 1.1x reference) from learned vs naive starts; anytime curves;
    final quality at a fixed budget; failure rate (never reaching 2x reference). Include inference time of
@@ -281,8 +289,8 @@ claim: confirmed / weakened / refuted / not checkable, with the evidence.
 1. `01_evidence_map.md`, `02_research_plan.md`, `03_related_work.md`, `04_cleanup_log.md`,
    `decisions.md`, `99_abschlussbericht.md` exist under `Kontext/2026-12-19_autonome_forschung/`.
 2. RQ1 and RQ2 are answered over the full holdout (25 shapes), both kernels for RQ1, with figures + CSV
-   + paired statistics, at common cumulative-distance horizons (with realized length per round reported, see 3a.3) for active sensing; information-gain/KL metrics
-   are reported per round.
+   + paired statistics, at common cumulative-distance horizons (with realized length per round reported, see 3a.3) for active sensing; truth-relative error, belief change,
+   uncertainty proxy and (covariance-based) information gain are reported per round under the names of 3a.5.
 3. Every claim in the RQ3 list has a status with evidence.
 4. All new code has tests that pass (`.venv/Scripts/python.exe -m pytest <new test files>`), existing
    test suites still pass or their failures are documented as pre-existing.
