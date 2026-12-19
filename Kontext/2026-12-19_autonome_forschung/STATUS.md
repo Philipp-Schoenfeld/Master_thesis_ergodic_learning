@@ -2,6 +2,24 @@
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-19, 21:15 MEZ (Claude Code, #17)
+
+| Arbeitspaket | Stand |
+|---|---|
+| E2.0 Referenz R* (8 × 1000) | **fertig** 75/75 (`runs/e2_0_ref_val`) |
+| E2.0 Stabilität (16 × 3000, 5 Formen) | **fertig, schlägt an:** R* sinkt im Median um 26 % (E_param) / 34 % (E_arclen). Ursache: 1000 Iterationen reichen nicht, mehr Neustarts bringen im Median nichts |
+| E2.0 Referenz neu (16 × 3000, alle VAL) | **läuft** (`runs/e2_0_ref3000_val`, Log `runs/logs/e2_0_ref3000_chain.log`), ≈ 4 min je Zelle, 60 Zellen offen, voraussichtlich fertig gegen 01:30 |
+| E1.0 Referenz H_ref | **fertig und eingefroren** (`runs/e1_0_href_val/h_ref.json`), alle 50 Ziele akzeptiert, bei 41/50 wurde die dichtere Vermessung zur Referenz |
+| E1-Pilot | **fertig** (84 Missionen, 39 min). Regel 1 und 2 greifen nicht; Plan unverändert (siehe Befunde) |
+| E1.1 Hauptlauf (2 100 Missionen) | **wartet in der Kette** (`runs/logs/e1_1_chain.log`), startet nach der Referenz, ≈ 16 h, voraussichtlich fertig 20.12. gegen 18 Uhr |
+| Plan (#18), Bibliothek (#21) | weiter **pending independent review** (Codex bis 23.12. im Limit). E1.1 läuft trotzdem, Ergebnisse bleiben vorläufig |
+
+Neueste Befunde
+- **Referenz für RQ2 war zu weich:** Nach 1000 Adam-Iterationen ist die Optimierung noch nicht konvergiert. Bei 3000 Iterationen liegt der beste bekannte Wert 20–34 % tiefer. Nach der vorab festgelegten Regel wird R* für alle Formen mit 16 × 3000 neu bestimmt. Bei 1000 Iterationen stammt der beste Wert fast immer von einem dit630-Start; bei 3000 Iterationen holen einfache Strahlen-Starts bei E_arclen auf. Das deutet auf „der Prior hilft früh, der Vorsprung schrumpft mit dem Budget“ hin (explorativ).
+- **Pilot Active Sensing:** 46 % der Läufe erholen sich anhaltend auf r ≥ 0,90 bis D = 60 (Attentive Kernel 35/42, RBF nur 4/42). D_max bleibt deshalb 60. Beim RBF wird der Vergleich vor allem über r(D_max) und H an festen Horizonten laufen, weil fast alle Läufe zensiert sind.
+- **Kosten:** 27,5 s je Mission (RBF 7 s, AK 48 s), unter der Kürzungsschwelle von 40 s. Die Reserve ist damit weitgehend aufgebraucht; der Pflichtplan passt noch (≈ 150 h von ≈ 180 h).
+- **Lawnmower** überschreitet die Rundenlänge leicht (Median 5,16 statt 5,0). Die Primäranalyse an gleichen Gesamtdistanzen ist davon nicht betroffen.
+
 ## Stand 2026-12-19, 17:05 MEZ (Claude Code, #17)
 
 | Arbeitspaket | Stand |
