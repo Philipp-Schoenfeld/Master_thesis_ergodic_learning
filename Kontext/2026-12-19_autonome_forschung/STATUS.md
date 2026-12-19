@@ -2,6 +2,26 @@
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-19, Nacht, noch später (Claude Code, W3-0)
+
+| Arbeitspaket | Stand |
+|---|---|
+| W0a–W0c, W1a–W1b, W2a–W2b | **fertig** |
+| W0d Plan-Review | Runde 1 fertig. **Status: pending review**, unabhängige Runde 2 durch Codex (W0d-2) offen |
+| W3-0 Forschungsbibliothek | **fertig, Implementierungsreview offen** (W3-0r, anderer Agent). Ergebnisse damit bleiben bis dahin „pending review“ |
+| W3-1 Missionsrunner, W4-0 RQ2-Runner, F1-Klärung, W0d-2 | als Nächstes |
+| Laufende Rechnungen | keine |
+
+Neueste Befunde (W3-0):
+- **Gemeinsame Bibliothek steht** (`thesis_architecture/research_2026_12/`): read-only DB-Zugriff, Lauf-Fingerprint mit
+  Resume-Sperre, getrennte Zufallsströme (gleiche Messfolge → gleiches Rauschen über Methoden), Distanzhorizonte,
+  Belief-Metriken nach P7 (Hellinger, KL, Belief-Änderung, Varianzsumme, gemeinsamer GP-Informationsgewinn für RBF und
+  AK), anhaltende Erholung mit Zensur, Statistik (Cluster-Bootstrap, Wilcoxon je Form, Holm). 38 neue Tests, alle grün.
+- **Befund F6:** `mode=ro` allein legt bei WAL-Datenbanken trotzdem `-shm`/`-wal` neben das Archiv. Das W0a-Inventar
+  hat so 123 Beifang-Dateien in `transfer/` erzeugt (Haupt-DBs unverändert, nichts gelöscht). `ro_db` vermeidet das
+  jetzt (`immutable=1` bzw. Temp-Kopie bei 6 Shards mit echten, noch nicht eingecheckten WAL-Daten). Details in
+  `04_cleanup_log.md` §4.
+
 ## Stand 2026-12-19, Nacht, später (Claude Code, W2b)
 
 | Arbeitspaket | Stand |

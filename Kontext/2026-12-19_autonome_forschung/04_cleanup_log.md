@@ -90,6 +90,21 @@ beim Gegentest nach.
   (`python_files = test_*.py`).
 - **F5:** `run_stress_test.py` wird von pytests Standardmuster erfasst; beim Import wird `run_exploration_comparison`
   verlangt. Harmlos, solange pytest nur mit Dateilisten läuft (siehe F4).
+- **F6 (W3-0, 2026-12-19, behoben für neuen Code): `mode=ro` allein schützt WAL-Datenbanken nicht vor Beifang.**
+  Gemessen mit SQLite 3.45.3: Öffnet man eine DB im WAL-Modus über `file:...?mode=ro`, legt SQLite trotzdem
+  `-shm` und `-wal` neben der Datei an und lässt sie liegen. Die Haupt-DB bleibt bytegleich, aber im Archiv
+  entstehen neue Dateien. In `transfer/` liegen 396 solche Dateien: 123 mit Datum 2026-12-19 (vermutlich vom
+  W0a-Inventar mit dem alten `open_ro`; die `-wal` darunter sind 0 Byte), der Rest stammt vom Entpacken am
+  15.12. bzw. aus November. 6 `-wal`-Dateien vom 15.12. sind **nicht leer** (je ~4,3 MB, Cluster-Shards mit noch
+  nicht eingecheckten Seiten, z. B. `depletion_A_eta0_sun/shards/none_known__eid__cfm.db-wal`); diese Seiten
+  gehören zu den Daten.
+  - Fix: `research_2026_12/ro_db.py` erkennt WAL am Dateikopf. Ohne nicht-leere `-wal` öffnet es mit
+    `mode=ro&immutable=1` (keine Beifang-Dateien). Mit nicht-leerer `-wal` kopiert es DB und `-wal` in einen
+    Temp-Ordner, checkpointet dort und öffnet die Kopie read-only. `inventory_archive_dbs.open_ro` nutzt jetzt
+    `ro_db`. Tests belegen für beide Fälle: Schreiben scheitert, Ordnerinhalt unverändert. Echte Prüfung am
+    genannten Shard: über die Kopie gelesen, Ordner unverändert.
+  - **Nicht gelöscht** (Datenregel). Die 0-Byte-`-wal` und die `-shm` vom 2026-12-19 kann der Nutzer entfernen, wenn
+    er will; sie sind harmlos. Die nicht-leeren `-wal` vom 15.12. **nicht** löschen.
 
 ## 5. Vorschläge für Archiv-Verschiebungen (W2b, nur `git mv`, nichts löschen)
 

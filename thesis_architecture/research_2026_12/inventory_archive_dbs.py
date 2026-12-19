@@ -22,9 +22,17 @@ HYPER_HINTS = ('lengthscale', 'length_scale', 'noise', 'hyper', 'kernel_params',
 
 
 def open_ro(path: pathlib.Path) -> sqlite3.Connection:
-    """Open a SQLite file strictly read-only (immutable access, no WAL creation)."""
-    uri = path.resolve().as_uri() + '?mode=ro'
-    return sqlite3.connect(uri, uri=True)
+    """Open a SQLite file strictly read-only.
+
+    Delegates to ``ro_db.open_ro``: a plain ``mode=ro`` URI (the original implementation)
+    still creates ``-shm``/``-wal`` side files next to WAL-mode databases.
+    """
+    import sys
+    here = str(pathlib.Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    from ro_db import open_ro as _open_ro
+    return _open_ro(path)
 
 
 def describe(path: pathlib.Path) -> dict:
