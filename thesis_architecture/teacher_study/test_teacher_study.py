@@ -188,8 +188,10 @@ def test_selection_rule():
 
 
 def test_end_to_end():
-    with tempfile.TemporaryDirectory():
-        tag = f'_selftest_{int(time.time())}'
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+        # An absolute --out_tag makes os.path.join(results, tag) resolve inside the temp dir,
+        # so the test never writes into teacher_study/results/ (cleanup by TemporaryDirectory).
+        tag = os.path.join(d, f'_selftest_{int(time.time())}')
         t = time.time()
         r = subprocess.run([sys.executable, os.path.join(_here, 'run_teacher_study.py'), '--grid', 'smoke',
                             '--shapes', 'A', '--n_init', '3', '--device', 'cpu', '--out_tag', tag],
@@ -211,8 +213,6 @@ def test_end_to_end():
         for f in ('summary_config_stage.csv', 'selection.csv', 'report.md', 'plots/pareto.png',
                   'plots/force_sweeps.png', 'plots/projection_effect.png', 'plots/selection_gallery.png'):
             assert os.path.exists(os.path.join(run_dir, f)), f
-        import shutil
-        shutil.rmtree(run_dir)
     print('[test] end to end (smoke grid, resume, analysis, figures): OK')
 
 

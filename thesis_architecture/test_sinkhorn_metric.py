@@ -178,7 +178,9 @@ def test_scale_on_real_data():
     from flow_matching_runner_particles import sample_particles
     from ergodic_metric import ErgodicLoss
 
-    conn = sqlite3.connect(db)
+    # Explicit read-only open: the canonical dataset DB must never be touched by a test.
+    from pathlib import Path
+    conn = sqlite3.connect(Path(db).resolve().as_uri() + '?mode=ro', uri=True)
     rows = conn.execute("SELECT trajectory, density_params FROM ergodic_pairs "
                         "WHERE split='val' LIMIT 12").fetchall()
     conn.close()

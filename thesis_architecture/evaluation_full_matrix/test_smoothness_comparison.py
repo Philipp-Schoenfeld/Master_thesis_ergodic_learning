@@ -151,13 +151,16 @@ def test_smoothness_db_roundtrip():
             assert g['cps'].shape == (r['n_states'], 128, 2)
             assert g['n_states'] == r['n_states']
         have = sdb.existing_cands(conn, 'toy_shape', 'linear_svgd_raw')
+        conn.close()   # Windows: an open SQLite handle blocks the temp-dir cleanup (WinError 32)
         assert have == {0, 1, 2, 3}
     print("[test] smoothness_db round trip: OK")
 
 
 def test_end_to_end_dry_run():
-    with tempfile.TemporaryDirectory():
-        out_tag = f'_selftest_{int(time.time())}'
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+        # Absolute --out_tag: the runner's os.path.join(_here, 'results', tag) then resolves
+        # inside this temp dir, so no _selftest_* folders are left in results/.
+        out_tag = os.path.join(d, f'_selftest_{int(time.time())}')
         out, dt = run_cli(RUNNER, '--dry_run', '--shapes', 'A', '--n_init', '2',
                           '--n_iters', '4', '--variants',
                           'cfm_only,cfm_svgd,linear_svgd_bspline,linear_svgd_raw,'
@@ -168,6 +171,7 @@ def test_end_to_end_dry_run():
         assert os.path.exists(db_path), out
         conn = sdb.open_db(db_path)
         n = conn.execute("SELECT COUNT(*) FROM runs").fetchone()[0]
+        conn.close()
         assert n == 5 * 2, f"expected 10 rows (5 variants x 2 cand), got {n}"
         out, dt = run_cli(PLOTTER, '--out_tag', out_tag)
         print(f"[test] plot_smoothness_comparison.py: {dt:.1f}s")

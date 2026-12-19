@@ -257,7 +257,14 @@ def test_gae():
     check("Ziel = Vorteil + Wert", np.allclose(ziel, vorteil + wert))
 
 
-def test_richtlinien_ablage(tmp='.'):
+def test_richtlinien_ablage():
+    """pytest entry point: always uses a fresh temp dir (never the cwd)."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        _richtlinien_ablage(tmp)
+
+
+def _richtlinien_ablage(tmp):
     print("\nAblage der Regler")
     raster = aktionsraster(['niveau', 'ucb'], 3, (0, 25))
     netz = WertNetz()
@@ -407,7 +414,14 @@ def test_gui_hook():
     check("SVGD zurueck auf 0", args.svgd_iters == 0)
 
 
-def test_ganze_kette(tmp):
+def test_ganze_kette():
+    """pytest entry point: always uses a fresh temp dir (never the cwd)."""
+    import tempfile
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        _ganze_kette(tmp)
+
+
+def _ganze_kette(tmp):
     """Orakel -> Datensatz -> Option A -> Verhaltensklonen -> PPO -> Auswertung,
     komplett mit dem Ersatzplaner. Prueft, dass die Stufen wirklich
     zusammenpassen (Spaltennamen, Kandidatenraster, Modellablage) — der Teil,
@@ -565,8 +579,8 @@ def main():
     test_hybrid_politik()
     test_zeitbudget()
     with tempfile.TemporaryDirectory() as tmp:
-        test_richtlinien_ablage(tmp)
-        test_ganze_kette(tmp)
+        _richtlinien_ablage(tmp)
+        _ganze_kette(tmp)
     test_gui_hook()
     print("\n" + ("Alles in Ordnung." if not _FEHLER
                   else f"{len(_FEHLER)} Fehler: {', '.join(_FEHLER)}"))

@@ -99,22 +99,26 @@ def test_state_codec_2000_iters():
 
 
 def test_end_to_end_dry_run():
-    out_tag = f'_selftest_v2_{int(time.time())}'
-    out, dt = run_cli(RUNNER, '--dry_run', '--shapes', 'A', '--n_init', '3',
-                      '--n_iters', '5', '--out_tag', out_tag)
-    print(f"[test] run_smoothness_comparison_v2.py --dry_run: {dt:.1f}s")
-    import smoothness_db as sdb
-    db_path = os.path.join(_here, 'results', out_tag, 'smoothness_comparison.db')
-    assert os.path.exists(db_path), out
-    conn = sdb.open_db(db_path)
-    n = conn.execute("SELECT COUNT(*) FROM runs").fetchone()[0]
-    assert n == 11 * 3, f"expected 33 rows (11 variants x 3 cand), got {n}"
-    out, dt = run_cli(PLOTTER, '--out_tag', out_tag)
-    print(f"[test] plot_smoothness_comparison.py: {dt:.1f}s")
-    plot_dir = os.path.join(_here, 'results', out_tag, 'plots')
-    assert os.path.exists(os.path.join(plot_dir, 'aggregate.png'))
-    assert os.path.exists(os.path.join(plot_dir, 'per_shape', 'A.png'))
-    print("[test] end-to-end dry run + plots: OK")
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+        # Absolute --out_tag: the runner's os.path.join(_here, 'results', tag) then resolves
+        # inside this temp dir, so no _selftest_v2_* folders are left in results/.
+        out_tag = os.path.join(d, f'_selftest_v2_{int(time.time())}')
+        out, dt = run_cli(RUNNER, '--dry_run', '--shapes', 'A', '--n_init', '3',
+                          '--n_iters', '5', '--out_tag', out_tag)
+        print(f"[test] run_smoothness_comparison_v2.py --dry_run: {dt:.1f}s")
+        import smoothness_db as sdb
+        db_path = os.path.join(_here, 'results', out_tag, 'smoothness_comparison.db')
+        assert os.path.exists(db_path), out
+        conn = sdb.open_db(db_path)
+        n = conn.execute("SELECT COUNT(*) FROM runs").fetchone()[0]
+        conn.close()
+        assert n == 11 * 3, f"expected 33 rows (11 variants x 3 cand), got {n}"
+        out, dt = run_cli(PLOTTER, '--out_tag', out_tag)
+        print(f"[test] plot_smoothness_comparison.py: {dt:.1f}s")
+        plot_dir = os.path.join(_here, 'results', out_tag, 'plots')
+        assert os.path.exists(os.path.join(plot_dir, 'aggregate.png'))
+        assert os.path.exists(os.path.join(plot_dir, 'per_shape', 'A.png'))
+        print("[test] end-to-end dry run + plots: OK")
 
 
 if __name__ == '__main__':

@@ -2,6 +2,28 @@
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-19, Nacht (Claude Code, W2a)
+
+| Arbeitspaket | Stand |
+|---|---|
+| W0a–W0c, W1a–W1b | **fertig** |
+| W0d Plan-Review | Runde 1 fertig. **Status: pending review**, unabhängige Runde 2 durch Codex (W0d-2) offen |
+| W2a Testaudit und Testlauf | **fertig** (`04_cleanup_log.md`) |
+| W2b Aufräumen + Einstiegsindex, W3-0 Bibliothek | als Nächstes |
+| Laufende Rechnungen | keine |
+
+Neueste Befunde (W2a):
+- **Vier Tests schrieben in echte Ergebnisordner, zwei davon löschten per `rmtree`.** Alle laufen jetzt in
+  Temp-Ordnern. Ein Test öffnete die Datensatz-DB schreibbar; jetzt ist sie read-only. 11 alte
+  `_selftest*`-Ordner liegen noch in `evaluation_full_matrix/results/`. Sie sind nicht gelöscht und können vom
+  Nutzer entfernt werden.
+- **Fast alle Tests bestehen**, wenn man sie einzeln aus ihrem Verzeichnis startet. Das sind rund 120 Prüfungen, auch
+  die Missionen mit echten Checkpoints. Vom Repo-Root aus mit pytest scheitern viele am Import.
+- **Echter Befund (F1):** Das gebatchte numpy-SVGD weicht **mit Start-Pin** um 0,30 vom Einzel-Refiner ab, ohne
+  Start-Pin nicht. Die Ursache wird vor den Hauptläufen geklärt (Folgeaufgabe). Sun gebatcht vs einzeln weicht
+  minimal ab (2,85e-4).
+- `pytest` ist jetzt in `.venv` installiert.
+
 ## Stand 2026-12-19, später Abend (Claude Code, W1b)
 
 | Arbeitspaket | Stand |
