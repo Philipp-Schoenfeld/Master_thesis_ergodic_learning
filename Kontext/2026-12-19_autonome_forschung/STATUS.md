@@ -2,6 +2,26 @@
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-19, Nacht, zuletzt (Claude Code, W3-0r)
+
+| Arbeitspaket | Stand |
+|---|---|
+| W0a–W0c, W1a–W1b, W2a–W2b, W3-0 | **fertig** |
+| W0d Plan-Review | Runde 1 fertig. **Status: pending review**, unabhängige Runde 2 durch Codex (W0d-2) offen |
+| W3-0r Review der Bibliothek | Runde 1 fertig (Selbstreview, Relay wies es dem Autor zu): **approve mit kleinen Korrekturen**. Status: **pending independent review** (Codex, zusammen mit W3-1r) |
+| W3-1 Missionsrunner, W4-0 RQ2-Runner, F1-Klärung, W0d-2 | als Nächstes |
+| Laufende Rechnungen | keine |
+
+Neueste Befunde (W3-0r, `reviews/w3_lib_review_r1.md`):
+- **Archiv-Replay klappt read-only:** eine gespeicherte Mission (Form A, 16 Läufe, 5 Runden) neu ausgewertet. Das
+  neu gerechnete `belief_rmse` stimmt mit dem gespeicherten auf 1e-5 überein. Hellinger fällt von 0,62 auf 0,24–0,30,
+  die Varianzsumme monoton. Am Archiv hat sich nichts geändert.
+- **Wichtig für die Auswertung:** 16 % (Median, max. 35 %) der Belief-Masse sind negativ und werden für die
+  Dichtemetriken geklippt. Das wird künftig je Runde mitberichtet. KL zur Wahrheit hängt stark am Epsilon-Boden
+  (Maximum ändert sich um Faktor 1,9), Hellinger kaum (7 %). Hellinger bleibt deshalb primär, KL nur mit Sensitivität.
+- Zwei kleine Korrekturen: Der Kopie-Fallback nimmt jetzt ein Rollback-Journal mit, und die Doku sagt, dass der
+  `immutable`-Modus nur für ruhende Archive gilt. 52 Tests grün.
+
 ## Stand 2026-12-19, Nacht, noch später (Claude Code, W3-0)
 
 | Arbeitspaket | Stand |

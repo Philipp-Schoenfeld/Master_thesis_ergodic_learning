@@ -7,7 +7,7 @@
 - ``cluster_bootstrap_ci``: percentile bootstrap that resamples whole clusters (shapes, or
   stress families containing several shapes), 10 000 replicates by default.
 - ``wilcoxon_units``: two-sided Wilcoxon signed-rank on per-unit differences; flags n <= 10.
-- ``sign_flip_test``: cluster-aware permutation alternative (random sign flips of cluster sums).
+- ``sign_flip_test``: cluster-aware permutation alternative (random sign flips of per-cluster values).
 - ``holm``: Holm step-down adjusted p-values within a family.
 - ``wilson_ci``: Wilson score interval for proportions (e.g. recovered shapes).
 """
@@ -86,6 +86,9 @@ def wilcoxon_units(diffs) -> dict:
 def sign_flip_test(cluster_values, n_perm: int = 100_000, seed: int = 0) -> dict:
     """Two-sided sign-flip permutation test of mean(cluster_values) = 0.
 
+    ``cluster_values``: one value per independent cluster (e.g. the per-base-shape mean of the
+    paired differences, as returned by ``paired_unit_differences``). Passing cluster means
+    weights clusters equally; pass cluster sums to weight them by size.
     Exact enumeration for <= 16 clusters, Monte Carlo (with the +1 correction) otherwise.
     """
     v = np.asarray(cluster_values, dtype=np.float64)

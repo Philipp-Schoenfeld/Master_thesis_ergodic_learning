@@ -16,8 +16,13 @@ written, not even implicitly (WAL files, schema migrations). Protection layers:
      its ``-wal`` are copied into a fresh temporary directory, checkpointed there and the
      copy is opened read-only.
 4. If an in-place open fails for any other reason (hot journal, lock), the same copy
-   fallback is used. The archive itself is never touched. ``connection_info`` tells which
-   path was used.
+   fallback is used; a ``-journal`` file is copied along so that SQLite rolls the copy back
+   to its last committed state. The archive itself is never touched. ``connection_info``
+   tells which path was used.
+
+Scope: this module is for **static** archives. ``immutable=1`` disables locking, so it must
+not be used on a database that another process is still writing (a running experiment);
+open live databases of your own runs normally.
 
 Usage:
     from research_2026_12.ro_db import ro_connect
@@ -112,8 +117,10 @@ def open_ro(path, allow_copy: bool = True) -> sqlite3.Connection:
     try:
         dst = pathlib.Path(tmpdir) / path.name
         shutil.copy2(path, dst)
-        if wal.is_file():
-            shutil.copy2(wal, dst.with_name(dst.name + '-wal'))
+        for suffix in ('-wal', '-journal'):
+            side = path.with_name(path.name + suffix)
+            if side.is_file():
+                shutil.copy2(side, dst.with_name(dst.name + suffix))
         # The copy may be in WAL mode: open it rw once (it is our private copy) to
         # checkpoint, then reopen read-only.
         tmp = sqlite3.connect(str(dst))
