@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-12-19 11:09:22",
+  "git_commit": "0fb9e93b",
+  "python": "3.12.9",
+  "torch": "2.5.1+cu121",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+  "disk_free_gb": {
+    "C:\\": 52.7,
+    "G:\\": 72.8
+  },
+  "cells": [
+    "infer",
+    "solver",
+    "mission_rbf",
+    "mission_ak"
+  ],
+  "quick": false
+}

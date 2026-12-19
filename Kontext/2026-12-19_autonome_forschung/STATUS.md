@@ -1,6 +1,14 @@
-# Status: autonome Forschung (3 Agenten)
+﻿# Status: autonome Forschung (3 Agenten)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
+
+## Stand 2026-12-19, 11:12 MEZ (Codex, W0b)
+
+- W0a und W0b fertig. Als Nächstes W0c mit Forschungsplan und unabhängiger Prüfung in W0d.
+- W1–W2 und W3–W7 offen. Keine laufenden Rechnungen. 52,7 GiB frei auf C: bei Messbeginn.
+- 42 Messzeilen in 166 s, vier lokale Tests bestanden. Einzelmessungen zur Planung, Review offen.
+- 900 Vier-Runden-Missionen mit sechs Methoden und beiden Kerneln kosten geschätzt 73,5 Minuten.
+  Längere Missionen separat kalibrieren. Details und TSVEC-Warnung in `bench/README.md`.
 
 ## Stand 2026-12-19, nachmittags (Claude Code, Session W0a)
 
