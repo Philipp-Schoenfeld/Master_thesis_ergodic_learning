@@ -1,6 +1,30 @@
-﻿# Status: autonome Forschung (3 Agenten)
+# Status: autonome Forschung (3 Agenten)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
+
+## Stand 2026-12-19, Mittag (Claude Code, W0c)
+
+| Arbeitspaket | Stand |
+|---|---|
+| W0a Evidenzkarte · W0b Benchmark | **fertig** (W0b-Dateien jetzt committet) |
+| W0c Forschungs- und Rechenplan | **fertig, Review W0d offen** (`02_research_plan.md`) |
+| W1 Related Work, W2 Testaudit/Aufräumen | als Nächstes |
+| W3-0 Bibliothek, W3-1 Missionsrunner, W4-0 RQ2-Runner | danach (mit Implementierungs-Review vor teuren Läufen) |
+| Laufende Rechnungen | keine |
+
+Kern des Plans (vorab registriert, ändert sich nach Sicht auf Hauptdaten nicht mehr):
+- **RQ1 primärer Endpunkt:** anhaltende Erholung, wenn der Belief 90 % der Hellinger-Verbesserung erreicht, die eine
+  dichte Referenzvermessung schafft. Gemessen über kumulierte Strecke (bis 60), zensiert, als eingeschränkte mittlere
+  Strecke bis zur Erholung. 14 Verfahren × 2 Kernel × 25 Formen × 3 Seeds = 2 100 Missionen. 10 primäre Vergleiche mit
+  Holm-Korrektur.
+- **RQ2 primär:** Abstand der Rohausgabe zum besten bekannten Wert und Iterationen bis 1,5× davon, je Solver
+  (Adam, TSVEC, Sun), gegen `tsp_fill` bzw. den besten Strahl als faire naive Gegner.
+- **Bestätigung** auf 25 neu erzeugten, disjunkten Formen (alle 775 Datensatzformen sind schon Training oder
+  Validierung; `val_flat` ist dafür ungeeignet).
+- **Neuer Befund aus dem Code:** Messungen werden pro Runde auf 64 ausgedünnt. Kürzere Runden messen also dichter. Neue
+  Läufe messen deshalb in festem Abstand entlang der Strecke.
+- Rechenbedarf ≈ 155 GPU-Stunden Pflicht, verfügbar ≈ 180 h (21.–29.12.). Feste Reihenfolge, Rest wird als
+  „nicht gelaufen“ berichtet. 30.12.–02.01. nur Reviews und Synthese.
 
 ## Stand 2026-12-19, 11:12 MEZ (Codex, W0b)
 

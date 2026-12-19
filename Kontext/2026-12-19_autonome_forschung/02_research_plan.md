@@ -1,0 +1,439 @@
+# 02 Forschungs- und Rechenplan mit Vorab-Registrierung
+
+Stand 2026-12-19, Claude Code (W0c). Grundlage: `01_evidence_map.md` (31 Aussagen, Datenlage), `bench/bench_cells.csv`
+(W0b, gemessene Zeiten), Auftrag `00_auftrag_spec.md` §3a/§4/§7a. **Status: Entwurf, Review W0d offen.**
+
+Dieses Dokument legt *vor* den Läufen fest, was gemessen wird, welche Endpunkte primär sind, welche Vergleiche
+getestet werden und wann ein Ergebnis zählt. Alles, was hier nicht als primär oder sekundär registriert ist, gilt
+später als **explorativ**. Änderungen nach Beginn eines Hauptlaufs gehen nur mit Eintrag in `decisions.md`
+(Datum, Grund, ob die Daten des Laufs die Änderung schon kannten).
+
+Inhalt:
+0. Gemeinsames Protokoll für alle Experimente (P1–P12)
+1. RQ1 Active Sensing (E1.x)
+2. RQ2 Wert des gelernten Priors (E2.x)
+3. RQ3 Validierung bestehender Aussagen (E3.x)
+4. W6 neue Varianten (E6.x, Rahmen)
+5. Statistik, Holm-Familien
+6. Rechenplan: Kosten, Kalender, Abbruch- und Eskalationsregeln, Plattenbudget
+7. Benötigter neuer Code (→ Teilaufgaben)
+
+---
+
+## 0. Gemeinsames Protokoll (gilt für jedes Experiment)
+
+**P1 Formen.**
+- *Screening* auf allen 25 `shape_library.VALIDATION_SHAPES`. Das sind 25 unabhängige Basisformen ohne Varianten.
+  Familien: Glyphen 8 (`A`, `greek_upper_0`, `korean_5`, `digit_5`, `a_lc`, `cjk_0/10/20`), GMM 6 (2 einfach, 4 komplex),
+  Polygon-Analytik 7 (3 + 4 komplex), organisch 4.
+- *Bestätigung* auf einem neuen, disjunkten Satz **CONF25** mit demselben Familienmix (8/6/7/4). Neu erzeugt über
+  dieselben Generatoren (`_rand_gmm`, `_rand_gmm_complex`, `_rand_ana_poly`, `_rand_ana_poly_complex`, `_rand_organic`)
+  mit frischen Seeds ab 900 000. Die 8 Glyphen kommen aus Zeichen, die nicht im Datensatz stehen (z. B. kyrillisch über
+  denselben Render-Pfad). Geht das technisch nicht, werden es Instanzen der Stress-Familie `letters` mit neuen Seeds, und
+  das wird so berichtet.
+  - Prüfung vor Verwendung: Keine CONF-Dichte darf mit einer Trainingsdichte übereinstimmen. Kriterium: Seed-Bereich
+    disjunkt und Hellinger zur nächsten der 750 Trainingsdichten > 0,1 auf dem 64×64-Gitter. Die Verteilung dieser
+    Distanzen wird berichtet, zum Vergleich auch für die 25 Validierungsformen.
+  - Begründung: Alle 775 Datensatzformen sind Training (750) oder Validierung (25), es gibt keine freien Instanzen.
+    `val_flat` scheidet als primäre Bestätigung aus: Diese Formen sind Sockel- und Weichzeichner-Varianten von
+    *Trainings*-Basisformen (`_flat_basis` zieht aus `train_shape_names`) bzw. breite Moden, also beliefartige statt
+    wahrheitsartige Dichten. `val_flat` läuft nur als zusätzlicher OOD-Punkt mit.
+- *OOD*: 126-Formen-Stressset (`stress_shapes.py`, 7 Familien × 3 Stufen × 6 Seeds).
+- Panel-Abbildung **und** Kennzahltabelle (CSV, Mittel/Median/Max) für jedes Holdout-Experiment.
+
+**P2 Einfrieren (§3a.7).** Was auf den 25 Validierungsformen gewählt wird (Iterationszahl der Kurzverfeinerung,
+Poolgröße, ODE-Schritte, W6-Varianten), wird vor dem CONF-Lauf in `frozen_configs.json` mit Commit-Hash festgeschrieben.
+Auf CONF25 wird nur bestätigt, nicht mehr gewählt.
+
+**P3 Starts (§3a.4).**
+- Ein gemeinsamer, wahrheitsunabhängiger Startpunkt je (Form, Seed): gleichverteilt auf [0,1; 0,9]², gezogen aus dem
+  Start-Strom (P4). Gleich für alle Methoden.
+- Lawnmower beginnt am selben Start. Die Anfahrt zur ersten Bahnecke zählt in seine Länge.
+- Wahrheitsbedingte Starts (alter Pilot-Modus) nur als eigens markierte Sensitivitätsanalyse E1.S6.
+
+**P4 Zufallsströme (§3a.4).** Getrennte Generatoren, abgeleitet aus (Experiment-ID, Form, Seed, Strom):
+`start`, `noise`, `planner` (Netz-Sampling, Random Walk, Kandidaten), `solver` (SVGD-Rauschen, Neustarts).
+Messrauschen wird pro Beobachtungsindex aus dem `noise`-Strom gezogen. Identische Beobachtungsfolgen bekommen damit über
+Methoden hinweg identisches Rauschen; ein Test belegt das (Teilaufgabe W3-0).
+
+**P5 Messungen pro Strecke, nicht pro Runde (neu, Befund aus dem Code).**
+- Heute misst `observation.measure` an jedem Bahnpunkt und `thin(..., max_points=64)` dünnt auf 64 pro Runde aus.
+  Eine kürzere Runde bekommt also *dichtere* Messungen bei gleicher Anzahl. Das verzerrt jeden Vergleich bei ungleicher
+  realisierter Länge.
+- Neues Protokoll: Messungen in festem Bogenlängenabstand Δs entlang der gefahrenen Bahn, über Rundengrenzen hinweg
+  fortlaufend. Für jede Beobachtung wird die kumulierte Distanz gespeichert.
+  - Δs = 5,0/64 ≈ 0,078 (entspricht dem bisherigen Mittel bei voller Runde L = 5).
+  - Sensorradius und Ring wie bisher (Code-Default, im Fingerprint).
+- Damit hängt die Zahl der Beobachtungen nur von der gefahrenen Strecke ab.
+
+**P6 Fahrbudget und Distanzhorizonte (§3a.3).**
+- `seg_budget` L je Runde ist eine Obergrenze. Kürzere Gewinner werden *nicht* aufgefüllt, sondern so gefahren.
+  Gespeichert wird die realisierte Länge jeder Runde. Eine Runde gilt als budgetkonform bei realisierter Länge ≥ 0,95 L.
+  Berichtet wird der Anteil konformer Runden je Methode.
+- Primäre Achse ist die kumulierte Distanz D (inklusive Anfahrt). Der Belief bei Horizont D ist das GP-Posterior aus
+  **genau den Beobachtungen mit kumulierter Distanz ≤ D**. Er wird offline aus den gespeicherten Beobachtungen
+  rekonstruiert, nicht interpoliert.
+  - RBF: feste Hyperparameter, deshalb exakt.
+  - AK: Es werden die Hyperparameter der Runde verwendet, in der D liegt (gespeichert). Das ist eine Näherung und wird so
+    benannt. Ein Kontrollvergleich mit Neuanpassung läuft an 3 Formen.
+- Horizontgitter: alle 1,0 Einheiten bis D_max für Überlebenskurven. Tabellen bei D ∈ {10, 20, 30, 45, 60}.
+- Rundenbasierte Kurven sind sekundär und stehen immer mit realisierter Länge pro Runde daneben.
+
+**P7 Belief-Metriken (§3a.5), fest definiert.**
+- Gitter: 64×64-Auswertegitter auf [0,1]² (wie die gespeicherten Blobs).
+- Normierung des Beliefs: q = max(μ, 0)/Σ max(μ, 0). Ist die Masse 0 (Prior mit Mittel 0), dann q = u (gleichverteilt).
+  Danach p = (1 − α) q + α u mit α = 10⁻³. Die Wahrheit wird genauso normiert und gemischt, sie ist positiv.
+  Negative Mittel werden also abgeschnitten, das wird berichtet (Anteil negativer Masse pro Runde).
+- Kennzahlen:
+  - (a) `belief_change_t` = KL(p_t ‖ p_{t−1}) zwischen aufeinanderfolgenden Horizonten bzw. Runden. Das ist eine
+    *Belief-Änderung*, kein Bayes-Informationsgewinn.
+  - (b) Fehler zur Wahrheit: Hellinger H(p_truth, p_t) (primär), KL(p_truth ‖ p_t), `belief_rmse` auf dem rohen μ
+    (Kontinuität mit alten Berichten), erfasste Wahrheitsmasse in den oberen 30 % der Belief-Zellen.
+  - (c) `uncertainty_proxy` = Σ_Gitter σ² (Summe der *Varianzen*, nicht der Standardabweichungen wie
+    `total_uncertainty()`).
+  - (d) Joint-Informationsgewinn ½ log det(I + σ_n⁻² K_{neu|alt}), aus den gespeicherten Beobachtungsorten und den
+    Hyperparametern der Runde, bei beiden Kerneln. Bedingt auf die Hyperparameter, so benannt.
+- Pro Meter: (a), (b)-Abnahme, (d) geteilt durch die realisierte Distanz.
+- Pro Sekunde: geteilt durch die **gemessene** Planungszeit der Runde (P10).
+
+**P8 Rohausgabe in Stufen (§3a.10).**
+- S0 *unberührt*: Netz-Kontrollpunkte wie gesampelt, ohne Refit und ohne Startüberschreibung.
+- S1 *startprojiziert, ausführbar*: Spline-Refit, Bogenlängen-Resampling, erster Kontrollpunkt = Start (wie
+  `sample_annealed_mission.py` ~362–368). Gemessen werden der Startfehler vorher und die Korrekturdistanz.
+- S2 *hindernisrepariert* (nur in Hindernis-Experimenten): S1 plus die vorhandene Hindernis-Politur (`selfsup_planner`
+  bis 250 It.). Gemessen werden Zulässigkeit, Korrekturkosten (mittlere Verschiebung, Iterationen) und Zeit.
+- S3 *verfeinert*: S1/S2 plus K Solver-Iterationen.
+- `selfsup` ignoriert den Start (Startfehler 0,41). Es wird immer mit S1 und markiertem Startfehler berichtet.
+- Pools: Einzelstichprobe (N = 1) und gleich große Pools (N = 16) für alle Verfahren. Naive Verfahren bekommen
+  16 Strahlen bzw. 16 Random-Walk-Varianten. Die Auswahl im Pool erfolgt nach E_arclen auf dem *Planungsziel*
+  (bei RQ1 das UCB-Ziel φ, nie die Wahrheit).
+
+**P9 Referenzen sind Best-known-Werte (§3a.9).**
+- Für jede (Form, Start, Metrik) gibt es einen Best-known-Wert R* mit eingefrorenem Budget:
+  min über 8 unabhängige Neustarts (4 Strahlen-Inits, 2 dit630-Stichproben, 2 Random-Walk-Inits) von Adam-SVGD β = 100
+  mit 1000 It.
+  - Optimiert wird mit der passenden Gewichtung: Bogenlängen-Gewichtung für E_arclen, keine für E_param.
+  - Das Minimum schließt auch alle in E2.x beobachteten Endwerte ein. Fälle, in denen ein Verfahren R* unterbietet,
+    werden gezählt und berichtet.
+- Stabilitätscheck auf 5 Formen mit 16 Neustarts × 3000 It.: Sinkt der Median von R* um > 5 %, wird das Budget für alle
+  Formen auf diesen Stand gehoben.
+- Wording: „Abstand zum besten bekannten Wert“, nie „zum Optimum“.
+
+**P10 Gemessene Zeit (§3a.11).**
+- Wanduhrzeit mit `torch.cuda.synchronize()` nach Aufwärmen, end-to-end: Konditionierung, Inferenz, Projektion,
+  Verfeinerung, Rendering, Auswahl.
+- Sie wird an *echten* Iterationsbudgets gemessen, nicht linear verteilt.
+- Kurven über Zeit, die aus Iterationsverläufen interpoliert werden, heißen „geschätzt“ und werden an den gemessenen
+  Punkten validiert. Abweichung > 15 % → nur gemessene Punkte zeigen.
+
+**P11 Fingerprint und Archive (§3a.12).**
+- Jedes Experiment bekommt ein eigenes Ausgabeverzeichnis unter `Kontext/2026-12-19_autonome_forschung/runs/<exp_id>/`
+  (Rohdaten git-ignoriert) und ein `manifest.json` mit:
+  - Checkpoint-Hash, Solver und Parameter, Beobachtungseinstellungen, Seeds, Budgets, Git-Commit.
+- Resume nur bei identischem Fingerprint. Sonst wird vor jedem Schreiben abgebrochen.
+- Archiv-DBs werden ausschließlich per `file:...?mode=ro` gelesen (`inventory_archive_dbs.open_ro` bzw. W3-0 `ro_db.py`).
+- Alte Skripte (`run_exploration_comparison.py`) werden **nicht** gegen Archive gestartet, auch nicht zum Plotten.
+
+**P12 Metriken für Ergodik und Glattheit.**
+- Immer beide Ergodikmaße, E_param (zeitparametrisiert) und E_arclen (bogenlängengewichtet), plus Pfadlänge.
+- Glattheit:
+  - Beschleunigungs- und Ruck-RMS, jeweils in Parameterzeit und bei konstanter Geschwindigkeit;
+  - Krümmung p95;
+  - Randkontakte (Punkte mit Abstand < 0,01 zum Rand).
+- Die Wahl E_param vs. E_arclen bleibt eine offene Nutzerentscheidung. Es wird immer angegeben, ob sich ein Ranking
+  zwischen den Maßen ändert.
+
+---
+
+## 1. RQ1 Active Sensing
+
+### Methoden (Satz M1, 14 Verfahren)
+
+| Gruppe | Verfahren | Kürzel |
+|---|---|---|
+| gelernt, roh (S1, K = 0) | old500, dit630, unet630, selfsup (Startfehler markiert) | `old500@0`, `dit630@0`, `unet630@0`, `selfsup@0` |
+| gelernt, kurz verfeinert | dieselben + Adam-SVGD β = 100, K = 25 je Runde | `…+A25` |
+| ergodisch, naiver Start | 16 Strahlen + Adam K = 100; 16 Strahlen + Adam K = 500 (starke ergodische Referenz) | `lin+A100`, `lin+A500` |
+| nicht ergodisch | Lawnmower mit Anfahrt; Random Walk; gieriges Varianz-Minimieren (`igreedy`, „max-variance greedy“); gieriges UCB-Folgen (`cgreedy`, kurzsichtig GP-UCB-artig) | `lawn`, `rw`, `igreedy`, `cgreedy` |
+
+Alle Planer, die ein Ziel brauchen, planen auf dasselbe UCB-Ziel φ = μ + κσ mit dem vorhandenen `kappa_schedule`
+(κ 3,0 → 0,3). Kandidaten je Runde: N = 16 (P8). `gpgoal`, `tsp_fill`, `smc` und TSVEC/Sun laufen nicht im Hauptsatz,
+sondern in E1.4 bzw. als Sensitivität. Begründung: Kosten (Sun 11 s je Mission bei 4 Runden) und bereits bekannte Rolle
+(gpgoal = Ausbeutungskontrast, C29). Falls W1 eine weitere Baseline als „vom Gutachter erwartet“ einstuft (z. B. ein
+informationstheoretischer IPP-Planer), kommt sie als 15. Verfahren dazu, wenn sie billig ist. Das wird vor dem
+Hauptlauf festgelegt.
+
+### Design
+- Kernel: RBF (feste Hyperparameter) und Attentive Kernel (AK, 200 Fit-It.).
+- Formen: Screening 25 VAL. Bestätigung CONF25 mit reduziertem Satz M1c = {dit630+A25, old500+A25, unet630+A25,
+  lin+A100, lawn, igreedy}.
+- Seeds: 3 je Form (= 3 Starts, 3 Rausch- und Planer-Ströme).
+- Runden: L = 5,0 je Runde (primär, Default des bisherigen Protokolls `run_phase2_pilot.py`/`budget5`). Bewusst nicht
+  L = 4,0, bei dem die Netze in alten Screens am besten aussahen. 12 Runden, also D_max = 60 (Lawnmower: 60 inklusive
+  Anfahrt).
+- Missionen im Hauptlauf: 14 × 2 × 25 × 3 = **2 100**.
+
+### Vorab registrierte Endpunkte
+- **Primärer Endpunkt RQ1 (Belief-Rekonstruktion, anhaltende Erholung):**
+  - Erholungsgrad r(D) = (H_0 − H(D)) / (H_0 − H_ref).
+    - H(D) ist die Hellinger-Distanz Wahrheit–Belief am Horizont D (P7).
+    - H_0 = H(Wahrheit, Gleichverteilung) ist der Prior.
+    - H_ref ist die Hellinger-Distanz nach einer **dichten Referenzvermessung**: Bustrophedon über das ganze Gebiet,
+      Bahnabstand 0,05, Länge ≈ 21, Messabstand Δs/2, 3 Rausch-Seeds, Median, je (Form, Kernel).
+    - H_ref wird in E1.0 *vor* allen Methodenläufen berechnet und eingefroren.
+  - **Erholt bei D\***, wenn r(D) ≥ 0,90 für D\* und für **alle** späteren Horizonte bis D_max gilt (anhaltend).
+    Erstes Erreichen ist sekundär.
+  - Rechtszensierung bei D_max = 60. Kennzahlen:
+    - Erholungswahrscheinlichkeit bis D_max;
+    - eingeschränkte mittlere Distanz bis Erholung, RMDT = E[min(D\*, D_max)] (zensierte Läufe zählen mit D_max);
+    - Kaplan-Meier-artige Kurven über D und über Runden.
+  - Nie wird über erfolgreiche Läufe allein gemittelt.
+  - Begründung der Wahl: skalenfrei (pro Form normiert), wahrheitsbezogen, aber erreichbar. Sie belohnt nicht reine
+    Ausbeutung wie E_truth (C29). 90 % ist ein üblicher „Großteil erreicht“-Punkt.
+- **Sekundäre Endpunkte (registriert):**
+  - r-Schwellen 0,75 und 0,95;
+  - H(D) und `belief_rmse` an D ∈ {10, 20, 30, 45, 60};
+  - KL(truth ‖ belief), erfasste Wahrheitsmasse;
+  - E_truth (E_param und E_arclen der gefahrenen Bahn gegen die Wahrheit);
+  - `belief_change` und Joint-Informationsgewinn pro Runde, pro Meter, pro Sekunde;
+  - realisierte Länge pro Runde, Budgetkonformität, gemessene Planungszeit pro Runde.
+
+### Experimente
+| ID | Frage | Inhalt | n | Skript | Akzeptanz |
+|---|---|---|---|---|---|
+| E1.0 | Referenz für den Endpunkt | dichte Bustrophedon-Vermessung je Form × Kernel × 3 Rausch-Seeds → H_ref eingefroren (`h_ref.json`) | 25 × 2 × 3 (+ CONF25, Stress) | neu `research_2026_12/as_reference.py` | H_ref < H_0 für alle Formen; Spannweite über Rausch-Seeds < 10 % von H_0 − H_ref |
+| E1.1 | RQ1.1 Wann erholt? | Hauptlauf M1 (s. o.), Überlebenskurven über D und Runden, je Methode × Kernel | 2 100 Missionen | neu `research_2026_12/run_blind_missions.py` (nutzt `sample_annealed_mission`, `common/belief`, `ak_belief`, `mission_baselines`) | alle 2 100 Missionen vollständig; Erholungsanteil, RMDT, KI berichtet |
+| E1.2 | RQ1.2 Informationsgewinn | aus E1.1 plus Replay der Archiv-DBs (nur deskriptiv, ~120 000 Runden, letzte abgeschlossene Runde ≤ D) | wie E1.1 | neu `research_2026_12/belief_metrics.py`, `replay_archive_beliefs.py` | Kurven je Methode × Kernel mit KI; Archiv-Replay stimmt qualitativ mit E1.1 überein oder Abweichung erklärt |
+| E1.3 | RQ1.3 Welche Methode in welcher Runde, wie viel Strecke | aus E1.1: Rang und paarweise Differenz von H(D) je Horizont, Distanz bis r = 0,75/0,90/0,95 | wie E1.1 | Analyse `research_2026_12/analyze_e1.py` | Tabelle „bestes Verfahren je Horizont“ mit KI; frühe (D ≤ 15) vs. späte (D ≥ 45) Phase getrennt |
+| E1.4 | RQ1.4 Prior oder Verfeinerung? | Faktoriell: Init {dit630, unet630, old500, Strahlen} × K {0, 25, 100} mit Adam; dazu Solver {Adam, TSVEC β = 1 K = 40, Sun K = 60} für Init {dit630, Strahlen} bei je K; Aufschlüsselung nach Runde (1–3 / 4–8 / 9–12), Familie, Kernel | 12 Init×K-Zellen + 4 Solverzellen; 7 davon stecken schon in E1.1, neu sind 9 Zellen × 150 = 1 350 Missionen | wie E1.1 | Interaktion Init × K geschätzt (Differenz der Differenzen mit KI); Aussage „Nutzen aus Prior / aus Verfeinerung / beidem“ je Kernel |
+| E1.5 | Hindernisse | Layout `dice6` (vorhanden in `workspace_obstacles`), Satz M1c, Stufe S2 für Netze | 25 × 3 × 2 × 6 = 900 | wie E1.1 mit `--obstacles dice6` | Zulässigkeit 100 % oder Ausfälle gezählt; Endpunkt wie E1.1 |
+| E1.6 | Bestätigung | CONF25, Satz M1c, sonst wie E1.1 | 25 × 3 × 2 × 6 = 900 | wie E1.1 | primäre Kontraste mit gleichem Vorzeichen; Effekt im 95-%-KI des Screenings oder Abweichung diskutiert |
+| E1.7 | OOD | Stressset 126, Satz M1c, 1 Seed | 126 × 1 × 2 × 6 = 1 512 | wie E1.1 | Kennzahlen je Stressfamilie; Fehlschläge gezeigt |
+
+**Sensitivität (eine Größe zur Zeit, Satz M1c, 25 VAL × 3 Seeds × 2 Kernel = 900 Missionen je Stufe):**
+- S1: L ∈ {3,0, 4,0, 6,1}.
+- S2: RBF-Längenskala × {0,5, 2}, nur RBF (450 je Stufe).
+- S3: Kandidaten N ∈ {4, 64} (N = 1 steckt in E2).
+- S4: ODE-Schritte ∈ {4, 32} für die Netze.
+- S5: Seeds +2 (5 insgesamt) für den primären Kontrast, falls die Eskalationsregel (§6) greift.
+- S6: wahrheitsbedingter Start (alter Pilot-Modus), markiert.
+- S7: Rauschen σ_n × {0,5, 2}.
+- S8: κ-Zeitplan fest κ = 1.
+
+### Primäre Kontraste RQ1 (Familie F1, Holm, 10 Tests)
+Statistik: Differenz der RMDT, zuerst pro Form über 3 Seeds gemittelt, dann Wilcoxon über 25 Formen.
+Effekt: Median der gepaarten Differenzen mit formgeclustertem Bootstrap-95-%-KI.
+Je Kernel (RBF, AK):
+1. `dit630+A25` vs `lin+A100` (gelernter Prior + kurze Verfeinerung vs naiver Start mit 4× Iterationen)
+2. `old500+A25` vs `lin+A100` (Nutzerwahl U-Net)
+3. `lin+A100` vs `lawn` (Ergodik ohne Lernen vs klassische Abdeckung)
+4. `dit630+A25` vs `lawn`
+5. `dit630+A25` vs `igreedy` (gelernt-ergodisch vs informationsgierig)
+
+Alles andere aus E1 ist explorativ, z. B. unet630 vs old500, roh vs verfeinert, Sun/TSVEC. Es wird trotzdem mit KI
+berichtet, aber ohne Signifikanzanspruch.
+
+---
+
+## 2. RQ2 Wert des gelernten Priors (bekanntes Ziel, kein Sensing)
+
+### Inits
+- Gelernt: old500, dit630, unet630, selfsup. Pilotmodelle unet2@13 320 und DiT-6@9 990 laufen klar markiert als
+  „kurz trainierte Piloten, 1 Seed“ mit, über den Stage-A-Code im Worktree. Falls das technisch hakt, nur in E2.1.
+- Naiv:
+  - gerade Linie / bester von 16 Strahlen (`linear_ray_path`);
+  - Random Walk;
+  - `tsp_fill` (informierte Init: TSP durch Maxima der Wahrheit, budgetgefüllt) als fairer informierter Gegner zu C3;
+  - Lawnmower.
+- Lehrer: Die Lehrerbahnen der 25 Validierungsformen aus `ergodic_dataset_775.db` (SVGD-Ground-Truth). Verglichen wird
+  nur, wo Dichte *und* Start übereinstimmen, mit dem echten Nenner (Zahl der passenden Paare wird genannt).
+
+### Design
+25 VAL × 3 Starts (P3) × Inits × Pool {1, 16}. Bestätigung CONF25 mit eingefrorener Konfiguration, OOD Stress 126 × 1 Start.
+
+### Vorab registrierte Endpunkte
+- **RQ2.1 primär:** Abstand zum Best-known-Wert der Rohausgabe auf Stufe S1, log(E_arclen(S1)/R\*_arclen), N = 1.
+  Sekundär: dasselbe für E_param, S0, N = 16, Startfehler, Länge, Glattheit.
+- **RQ2.2 primär:** Iterationen bis 1,5 × R\* (E_arclen), Adam-SVGD β = 100, N = 1.
+  - Zensiert bei 1000 It. (Adam, TSVEC) bzw. 600 (Sun, wie die Ground-Truth).
+  - Sekundär:
+    - Schwellen 2× und 1,1×;
+    - gemessene Zeit bis Schwelle inklusive Inferenz;
+    - Endqualität bei festem Budget {25, 100, 1000};
+    - Ausfallrate (nie ≤ 2× R\*).
+- **RQ2.3:** Nettonutzen nach Inferenzkosten = gemessene end-to-end-Zeit bis 1,5 × R\* (gelernt) minus naiv. Dazu
+  Anteil der Formen, bei denen ein naiver Start gleich gut ist (|log-Verhältnis| < log 1,1).
+- **RQ2.4:** Verhältnis Ruck-RMS (konstante Geschwindigkeit) nach/vor Verfeinerung je Solver; Krümmung p95;
+  Randkontakte.
+
+### Experimente
+| ID | Frage | Inhalt | n | Skript | Akzeptanz |
+|---|---|---|---|---|---|
+| E2.0 | Referenz | Best-known R\* je (Form, Start, Metrik) nach P9, plus Stabilitätscheck | 25 × 3 × 2 Metriken (+ CONF25, Stress) | neu `research_2026_12/build_reference.py` (nutzt `AdamSvgd`, `run_phase1_init_sensitivity`-Logik) | Stabilitätscheck bestanden oder Budget angehoben; R\* je Zelle gespeichert |
+| E2.1 | Rohqualität | alle Inits × Stufen S0/S1 × N {1, 16}; Metriken P12 | 25 × 3 × ~11 Inits × 2 | neu `research_2026_12/run_prior_quality.py` | Tabelle und Panel; Abstand zu R\* mit KI je Init |
+| E2.2 | Konvergenz | Inits {4 Netze, Strahl, bester Strahl/16, RW, tsp_fill} × Solver {Adam β = 100, TSVEC β = 1, Sun} × voller Iterationsverlauf (aufgezeichnet bei 0, 5, 10, 25, 50, 100, 200, 500, 1000) | 25 × 3 × 8 × 3 | wie E2.1 | Anytime-Kurven, Iterationen bis 2×/1,5×/1,1×, Ausfallrate, je Solver getrennt |
+| E2.2T | gemessene Zeit | end-to-end an Budgets {0, 25, 100, 500}, N = 1, 5 Wiederholungen, 25 Formen × 1 Start; validiert die geschätzten Zeitkurven aus E2.2 | 25 × 8 × 4 × 3 Solver | neu `research_2026_12/time_end_to_end.py` (Basis: `bench_cells.py`) | Abweichung geschätzt/gemessen ≤ 15 % oder nur gemessene Punkte |
+| E2.3 | OOD und Hindernisse | E2.1/E2.2 (nur Adam und TSVEC) auf Stress 126 × 1 Start; Hindernisse: `narrow_gate`, `diagonal_barrier`, `u_trap` (aus Phase 1.3) und `dice6` auf 25 VAL mit S2 | 126 × 8 × 2; 25 × 4 Layouts × 8 | wie E2.1 | je Familie bzw. Layout: Abstand, Zulässigkeit, Korrekturkosten |
+| E2.4 | Glattheit | aus E2.1/E2.2: vor/nach Verfeinerung je Solver | — | Analyse | Verhältnisse mit KI je Solver; Aussage zu C23/C24 |
+| E2.5 | Bestätigung | CONF25, eingefrorene Konfiguration, Inits {4 Netze, bester Strahl, tsp_fill} × Adam/TSVEC | 25 × 3 × 6 × 2 | wie E2.1 | primäre Kontraste mit gleichem Vorzeichen |
+| E2.6 | ODE-Schritte und Pools | Schritte {4, 8, 16, 32, 100} × N {1, 4, 16, 64}, Netze dit630/unet630/old500, Adam K {0, 25} | 25 × 1 Start | wie E2.1 | prüft C9 gepaart; liefert die eingefrorene Poolgröße für E6 |
+
+### Primäre Kontraste RQ2
+- **Familie F2a (Rohqualität, 3 Tests):** jeweils old500@S1, dit630@S1, unet630@S1 vs `tsp_fill`. Endpunkt
+  log(E_arclen/R\*), N = 1, pro Form über 3 Starts gemittelt.
+- **Familie F2b (Konvergenz, 9 Tests):** {old500, dit630, unet630} vs bester Strahl/16, Endpunkt Iterationen bis
+  1,5 × R\*, je Solver {Adam, TSVEC, Sun}. Zensierte Läufe gehen mit dem Zensurwert ein (RMST-Logik).
+- **Familie F2c (Glattheit, 3 Tests):** Ruck-Verhältnis nach/vor Verfeinerung für dit630 je Solver gegen 1.
+
+---
+
+## 3. RQ3 Validierung (15 Prüfpunkte aus `01_evidence_map.md` §2)
+
+| ID | Aussage(n) | Methode | GPU | Wo |
+|---|---|---|---|---|
+| E3.1 | C1 (25 It. schlagen lintsvec@500 auf 30 % kürzeren Bahnen) | Re-Analyse `showcase25_L40_with_isvgd.db` read-only, gepaart pro Form; E_truth bei gleicher Länge durch Kürzen der Segmente auf die kürzere Bahn | nein | `research_2026_12/rq3/` |
+| E3.2 | C3 (0 It. 15× besser) | Re-Analyse `s7_gt_bud_it0`; Nenner `tsp_fill` und optimierte Linie; NORM klären (Code von E_truth) | nein | dto. |
+| E3.3 | C4/C5/C6/C28 (Budget-Artefakt) | Re-Analyse `s0`/`s1`/`s13`–`s15` und `budget5`: realisierte Längen, Metriken bei gemeinsamer kumulierter Distanz (letzte Runde ≤ D); Widerspruch L = 5 erklären (`select_prefix`, Iterationen) | nein | dto.; danach durch E1.1/S1 neu geprüft |
+| E3.4 | C17 (unet2 = dit630 nach 20 Epochen) | gepaarter Test auf vorhandenen CSVs; danach E2.1 mit Piloten | nein / klein | dto. |
+| E3.5 | C7/C8 (unet630 vs old500) | Re-Analyse aller DBs mit beiden Modellen, gepaart pro Basisform, Holm über DBs; dazu E1/E2 | nein | dto. |
+| E3.6 | C9 (16 Schritte reichen) | Phase-0-CSV gepaart; E2.6 | klein | dto. |
+| E3.7 | C11–C13 (Phase 2) | nicht re-analysierbar (TCS, ungepaartes Rauschen) → E1.1/E1.4 | — | E1 |
+| E3.8 | C14 (E_param ≠ E_arclen) | Phase-1-Rohdaten, Spearman pro Form mit Bootstrap-KI; Herkunft 0,16–0,33 vs 0,03–0,25 klären | nein | dto. |
+| E3.9 | C15/C16 | Phase-1-Neulauf vom 16.12. auswerten; danach E2.2 | nein | dto. |
+| E3.10 | C18 (gleiche Rechenzeit) | E2.2T gemessen; modellierte Kurve nur validieren | über E2.2T | E2 |
+| E3.11 | C19/C20 | vorhandene `round_target_study`-Ausgaben re-analysieren; Ziele aus Netz-Missionen in E1.1 gegenprüfen | nein | dto. |
+| E3.12 | C23/C24 | E2.4 | — | E2 |
+| E3.13 | C26 | E2.0 | — | E2 |
+| E3.14 | C29 | jede E1-Tabelle mit E_truth und Belief-Fehler nebeneinander | — | E1 |
+| E3.15 | C21/C22/C25/C27/C30 | Zitat und Einordnung, Neulauf nur bei Widerspruch zu E1/E2 | — | Bericht |
+
+- Status je Aussage: bestätigt / abgeschwächt / widerlegt / nicht prüfbar, mit Evidenz.
+- **Familie F3:** alle Prüfpunkte mit inferenzstatistischem Test, voraussichtlich E3.1–E3.6 und E3.8, 7 Tests, Holm.
+
+---
+
+## 4. W6 neue Varianten (Rahmen, Auswahl nach W1)
+
+Höchstens 3 Varianten. Jede bekommt *vor* dem Lauf in `decisions.md`: Hypothese, primären Endpunkt, Akzeptanz,
+Kosten. Ablauf: Screening auf 25 VAL, Einfrieren (P2), Bestätigung auf CONF25. Kandidaten aus der bisherigen Evidenz:
+- V1 **Best-of-N nach E_arclen**:
+  - H: N = 16 senkt log(E_arclen/R\*) roh um ≥ 20 % gegenüber N = 1.
+  - Endpunkt wie F2a; Kosten gering (Daten aus E2.6).
+- V2 **Few-step-Integrator** (Heun/Midpoint bei 4–8 Schritten vs Euler 16):
+  - H: gleiche Rohqualität (|Δ| < 5 %) bei ≤ 50 % Inferenzzeit.
+  - Kosten ~1 h.
+- V3 **Belief-Guidance beim Sampling** (vorhandenes `belief_guidance.py`) oder kürzere Verfeinerungspläne:
+  - H: Bei RQ1 sinkt die RMDT um ≥ 10 % gegenüber `dit630+A25` bei gleicher gemessener Planungszeit.
+  - Kosten ~5 h.
+
+Endgültige Wahl in W1b (Rangliste), protokolliert.
+
+---
+
+## 5. Statistik (für alle Experimente)
+
+- **Einheit** ist die Basisform (25 VAL, 25 CONF, 126 Stress). Seeds und Starts werden *innerhalb* einer Form gemittelt,
+  bevor getestet wird (keine Pseudoreplikation, §3a.8). Bei Stress zusätzlich Cluster nach Familie für das Bootstrap.
+- **Effekt:** Median der gepaarten Differenzen (bzw. log-Verhältnisse) mit formgeclustertem Bootstrap-95-%-KI,
+  10 000 Wiederholungen, Perzentil.
+- **Test:** Wilcoxon-Vorzeichen-Rang auf den pro Form aggregierten Differenzen, zweiseitig. Bei n ≤ 10 (z. B. einzelne
+  Familien) nur deskriptiv mit Hinweis.
+- **Holm** innerhalb jeder Familie F1 (10), F2a (3), F2b (9), F2c (3), F3 (7). Bestätigung (E1.6, E2.5) testet dieselben
+  Kontraste einseitig in der Richtung des Screenings, ohne weitere Korrektur, weil sie eine Replikation ist.
+- **Überlebensdaten:** Erholungsanteil mit Wilson-KI auf Formebene (Form gilt als erholt, wenn ≥ 2 von 3 Seeds
+  erholt sind; außerdem der Seed-Anteil mit Cluster-Bootstrap). RMDT statt Median-Zeit, weil Zensur häufig sein kann.
+- **Äquivalenz:** Wo „kein Unterschied“ behauptet werden soll, nur mit vorab genannter Marge: ±10 % für log-Verhältnisse,
+  ±2 Distanzeinheiten für RMDT. Sonst heißt es „kein Nachweis eines Unterschieds“.
+- **Effektgröße** zusätzlich als Anteil der Formen, in denen A besser als B ist (mit KI).
+
+---
+
+## 6. Rechenplan
+
+### Kosten (aus `bench/bench_cells.csv`, gemessen, mit Aufschlägen)
+- Mission mit 4 Runden, Mittel über 6 gemessene Methoden: RBF 3,4 s, AK 6,4 s.
+- Für 12 Runden wegen wachsender GP-Daten: RBF ×3 ≈ 10 s, AK ×4 ≈ 25 s (überlinear angesetzt). Mittel ≈ 17 s je Mission.
+- Dazu P5 (feste Messabstände; ähnliche Beobachtungszahl wie bisher), Speicherung der Beobachtungen und Replay der
+  Horizonte (RBF-Cholesky bis ~800 Punkte, 60 Horizonte: grob 2–5 s je Mission). Ansatz: **20 s je Mission**,
+  dazu 50 % Reserve.
+
+| Block | Missionen / Zellen | geschätzt (mit 50 % Reserve) |
+|---|---|---|
+| E1.0 Referenzvermessung | 25 × 2 × 3 (+ CONF/Stress) | 0,3 h |
+| E1-Pilot (3 Formen × M1 × 2 Kernel × 1 Seed) | 84 | 0,7 h |
+| E1.1 Hauptlauf | 2 100 | 17,5 h |
+| E1.4 zusätzliche Zellen (inkl. Sun, ~35 s je 12-Runden-Mission) | 1 350 | 12 h |
+| E1.5 Hindernisse | 900 | 7,5 h |
+| E1.6 CONF25 | 900 | 7,5 h |
+| E1.7 Stress | 1 512 | 12,5 h |
+| Sensitivität, 1. Priorität: S1 Budget (3 Stufen), S3 Kandidaten (2) | 4 500 | 37,5 h |
+| Sensitivität, 2. Priorität: S2 Längenskala (2 × 450), S4 ODE-Schritte (2), S7 Rauschen (2) | 4 500 | 37,5 h |
+| S5/S6/S8 (bedingt bzw. optional) | ~2 700 | 22 h (optional) |
+| E2.0 Referenz + Stabilität | 150 Batches + Check | 0,5 h |
+| E2.1/E2.2 (Sun ~24 s je 600-It.-Batch dominiert) | 75 × 3 Solver × 2 Metriken | 2 h |
+| E2.2T gemessene Zeit | 25 × 8 × 4 × 3 × 5 | 1 h |
+| E2.3 OOD + Hindernisse | — | 2,5 h |
+| E2.5/E2.6 | — | 2 h |
+| E6 Varianten | 3 × (Screening + CONF) | 10 h |
+| **Summe Pflicht** (beide Sensitivitäts-Prioritäten, ohne optional) | | **≈ 155 h GPU** |
+
+Verfügbar sind vom 21.12. bis 29.12. ≈ 9 Tage × ~20 h ≈ 180 h serielle GPU-Zeit (ein Job zur Zeit). Die Pflicht passt
+knapp. Deshalb gilt die Reihenfolge: E1.1 → E2 → E1.6 → E1.4 → E1.5 → Sensitivität 1. Priorität → E1.7 → E6 →
+Sensitivität 2. Priorität → optional. Was am 29.12. nicht begonnen ist, wird im Abschlussbericht als „nicht gelaufen“
+geführt. Die Neukalibrierung nach dem Pilot (Regel 1) kann die Reihenfolge nicht ändern, nur kürzen.
+
+### Kalender
+| Datum | Agentenarbeit | GPU |
+|---|---|---|
+| 19.–20.12. | W0c (dieser Plan), W0d Review, W1a/W1b Literatur, W2a Testaudit | frei bzw. kleine Selbsttests |
+| 20.–21.12. | W3-0 Bibliothek + Review; W3-1 Missionsrunner (P3–P6, P11) + Review; W4-0 RQ2-Runner + Referenz + Review; CONF25-Generator; E3.x Re-Analysen (CPU) | E1.0, E2.0 (nach Code-Review) |
+| 21.12. | Pilot auswerten, Kosten neu kalibrieren, Plan ggf. anpassen (protokolliert) | E1-Pilot, E2.1/E2.2 |
+| 22.–24.12. | E2-Auswertung, Zwischenbericht RQ2, RQ3-Re-Analysen | E1.1 (abgekoppelt, ~18 h), dann E1.4 |
+| 24.–26.12. | E1-Auswertung, Result-Review RQ1-Kern | E1.5, E1.6, E2.3, E2.5, E2.6 |
+| 26.–29.12. | W6-Auswahl und -Auswertung, Sensitivitätsanalyse | Sensitivität S1–S4/S7, E1.7, E6 |
+| 30.12.–02.01. | **reserviert:** Result-Reviews, Synthese `99_abschlussbericht.md`, Final-Review | nur Nachläufe aus Review-Befunden |
+
+### Abbruch- und Eskalationsregeln
+1. **Pilot-Kalibrierung:** Liegt die gemessene Zeit je Mission > 2× über 20 s, werden zuerst die optionalen Blöcke
+   gestrichen, dann die Sensitivität auf S1 (Budget) und S3 (Kandidaten) reduziert. E1.1, E1.6 und E2 bleiben unangetastet.
+2. **Horizont:** Erholen sich im Pilot über *alle* Methoden < 30 % der Läufe bis D_max = 60, wird D_max vor dem Hauptlauf
+   auf bis zu 100 (20 Runden) erhöht. Die Schwelle r ≥ 0,90 bleibt fest. Das wird protokolliert, die Pilotdaten
+   gehen nicht in die Hauptanalyse ein.
+3. **Seeds:** Kreuzt das KI eines primären F1-Kontrasts die Null bei |Median-Effekt| > 5 % der RMDT des Vergleichsverfahrens,
+   laufen 2 weitere Seeds für die beiden beteiligten Verfahren (S5). Das wird als Eskalation berichtet. Die Analyse
+   erfolgt dann über 5 Seeds, Holm bleibt unverändert.
+4. **Ausfälle:** Scheitert ein Verfahren in > 10 % der Missionen (Exception, NaN, unzulässig), ist das ein Befund. Die
+   Missionen werden nicht still verworfen, sondern als „nicht erholt“ zensiert und separat gezählt.
+5. **Rechenlauf-Hygiene:** Jeder Lauf > 20 min über `relay_detach.py` mit `--max_minutes` und Resume über den Fingerprint.
+   Davor `nvidia-smi`, laufende Python-Prozesse und frische Dateien prüfen. Nie zwei GPU-Jobs gleichzeitig.
+6. **Kein Nachschärfen:** Nach Sicht auf E1.1-Ergebnisse werden Endpunkt, Schwelle, Kontraste und Holm-Familien nicht
+   mehr geändert. Neue Ideen laufen als explorativ.
+
+### Plattenbudget
+- Frei bei Messbeginn: 52,7 GiB.
+- Pro Mission (12 Runden): Beobachtungen (~800 × 4 float32 ≈ 13 KB), μ/σ je Runde (2 × 64² float16 = 16 KB × 12),
+  Segmente, Kennzahlen: **≈ 250 KB**. Summe Pflichtläufe (~14 000 Missionen) ≈ 3,5 GB. E2 mit Iterationsverläufen ≈ 1 GB.
+- Obergrenze für dieses Programm: **10 GB**. Vor jedem Lauf wird der freie Platz geprüft. Unter 20 GiB frei startet kein
+  neuer Lauf, unter 15 GiB bricht ein laufender Lauf nach dem nächsten Checkpoint ab.
+- Rohdaten bleiben git-ignoriert. Ins Repo kommen nur aggregierte CSV, Abbildungen und Manifeste.
+
+---
+
+## 7. Benötigter neuer Code (→ Teilaufgaben)
+
+1. **W3-0** (vorhanden als #9): `ro_db`, `fingerprint`, `rng_streams`, `horizons`, `belief_metrics` (genau nach P7,
+   Joint-Informationsgewinn für beide Kernel aus gespeicherten Hyperparametern), `recovery` (P-Endpunkt RQ1 mit r(D),
+   anhaltend, zensiert, RMDT), `stats` (§5).
+2. **W3-1 Blinder Missionsrunner** `run_blind_missions.py`:
+   - P3–P6 umsetzen: gemeinsamer Start, Lawnmower-Anfahrt, getrennte Ströme, Messungen in festem Δs, Speicherung von
+     Beobachtungen (x, y, Wert, kumulierte Distanz), Hyperparametern pro Runde, realisierter Länge, gemessener Zeit.
+   - Satz M1, Kernel, Hindernisse, CONF/Stress-Formen, `--max_minutes`, Resume über Fingerprint.
+   - Wiederverwendung von `sample_annealed_mission`-Bausteinen statt Kopie.
+   - Tests: identisches Rauschen bei identischem Layout, Lawnmower-Länge inklusive Anfahrt, Δs-Messabstand,
+     Fingerprint-Ablehnung.
+3. **W3-1h** `as_reference.py` (E1.0) und Horizont-Replay (P6).
+4. **CONF25-Generator** `confirm_shapes.py` mit Disjunktheitsprüfung (P1).
+5. **W4-0 RQ2-Runner**: `build_reference.py` (E2.0), `run_prior_quality.py` (E2.1/E2.2/E2.3/E2.6, Stufen S0–S3, Pools),
+   `time_end_to_end.py` (E2.2T).
+6. **Analyse:** `analyze_e1.py`, `analyze_e2.py`, `rq3/*.py` (Re-Analysen, read-only).
+7. Jedes Code-Bündel bekommt vor dem teuren Lauf ein Implementierungs-Review durch einen anderen Agenten (§3a.2).
