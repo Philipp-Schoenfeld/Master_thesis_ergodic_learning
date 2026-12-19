@@ -1,7 +1,7 @@
 # 03 Related Work: Stand der Forschung und Einordnung
 
-Stand: 2026-12-19 (W1a, Claude Code). Abschnitte 1–3. Abschnitte 4–6 (gelernte Warm-Starts, Flow Matching und
-Few-Step-Generierung, Guidance, Positionierungstabelle, W6-Kandidaten) folgen in W1b.
+Stand: 2026-12-19. Abschnitte 1–3: W1a (Claude Code). Abschnitte 4–6 (gelernte Warm-Starts, Flow Matching und
+Few-Step-Generierung, Guidance und Inferenzzeit-Skalierung, Positionierungstabelle, W6-Rangliste): W1b (Claude Code).
 
 Dieses Dokument **baut auf** `related_work/related_work_recherche.md` und `related_work/related_work.bib`
 (Stand 2026-12-01) auf und wiederholt sie nicht. Neu sind:
@@ -21,7 +21,13 @@ Kürzel:
 | **[P]** | Titel und Autoren in dieser Sitzung von der Titelseite des lokalen PDFs (`papers/`) abgelesen |
 | **[R]** | Bibliographische Angaben (Autoren, Venue, Jahr, Seiten, DOI) in dieser Sitzung aus dem Literaturverzeichnis eines lokal vorliegenden Primär-PDFs abgelesen. RevE = Review Sun et al. 2026 (arXiv 2609.13295, 203 S.), AK = Chen et al. 2022 |
 | **[B]** | Aus `related_work.bib`, dort am 2026-12-01 per Web geprüft; in dieser Sitzung nicht erneut geprüft |
+| **[N]** | (ab W1b) Aus der eigenen Recherchenotiz vom 2026-12-16 (`Kontext/2026-12-16_unet_dit_research/C_claude_notes.md` §C2, damals mit Webzugang recherchiert, arXiv-ID dort genannt). In dieser Sitzung nicht erneut geprüft |
+| **[A]** | (ab W1b) arXiv-ID nur aus der Peer-Notiz von Antigravity (`…/peer_outputs/A_antigravity_literature.md`). Nicht unabhängig geprüft, für Zitierzwecke wie [U] behandeln |
 | **[U]** | **Unverifiziert** (aus dem Gedächtnis). Vor dem Zitieren nachschlagen |
+
+In W1b war WebSearch erneut gesperrt (Berechtigungsabfrage im Relay-Worker abgelehnt). Kombinationen wie
+„[B; ID N+A]“ heißen: Metadaten aus der geprüften bib, die arXiv-ID stimmt in zwei unabhängigen Notizen überein,
+geklickt wurde der Link aber nicht.
 
 **Links:** DOI- bzw. arXiv-Links sind aus den geprüften Angaben gebaut (DOI/arXiv-ID steht in der Quelle). Geklickt
 wurden sie in dieser Sitzung nicht. Eine Link-Prüfung mit Webzugang steht als Folgeaufgabe aus (siehe Handoff).
@@ -169,6 +175,12 @@ registriert.
 | Aghazadeh, Malekzadeh, Ghasemi & Pishro-Nik, „Ergodic Trajectory Design by Learned Pushforward Maps: Provable Coverage via Conditional Flow Matching“, arXiv 2605.13063, 2026 [P]; laut bib NeurIPS 2026 [B]. https://arxiv.org/abs/2605.13063 | OT-CFM-Map, die eine analytische, gleichmäßig ergodische Latentbahn auf eine Zieldichte schiebt | Laut Abstract „once trained for a given target density“: **eine Map je Zieldichte**. Hier konditioniert *ein* Netz auf beliebige Dichten, gibt glatte B-Splines aus und plant belief-getrieben neu. Für Active Sensing, wo sich φ jede Runde ändert, wäre Neutraining je Runde nötig. |
 | Rao, Sartoretti & Choset, „Learning Heterogeneous Multi-Agent Allocations for Ergodic Search“, ICRA 2024, S. 12345–12352 [R RevE]. https://doi.org/10.1109/ICRA57147.2024.10611297 | RL-Zuteilung von Spektralbändern auf Agenten | lernt die Aufgabenverteilung im Spektralraum, nicht die Bahn |
 | Dressel & Kochenderfer, „Using Neural Networks to Generate Information Maps for Mobile Sensors“, CDC 2018 [B]. https://arxiv.org/abs/1809.10012 | CNN erzeugt die Informationskarte (Zieldichte) | lernt *was* abgedeckt wird, nicht *wie* |
+| (W1b) Chen u. a., „3D-CovDiffusion: 3D-Aware Diffusion Policy for Coverage Path Planning“, arXiv 2510.03011 [N] | Diffusion Policy erzeugt Abdeckungspfade aus Punktwolken | nächster Verwandter für „Punktwolke → Abdeckungsbahn“, aber **nicht ergodisch** (geometrische Vollabdeckung, keine Zieldichte) |
+
+**Stütze aus dem Review (W1b) [P RevE, Schlussabschnitt vor dem Literaturverzeichnis; Zeile ~6515 der extrahierten Textfassung]:** Sun et al. 2026 nennen die
+Verbindung moderner gelernter (Imitations-)Policies mit ergodischer Steuerung ausdrücklich als offene Herausforderung
+und schlagen vor, Stein-Formulierungen könnten „den gelernten Score von Diffusionsmodellen direkt nutzen“. Das stützt
+die Lücke, die diese Arbeit besetzt, und liefert eine Zukunftsidee (§6.6, verworfen für W6).
 
 **Positionierung (Satzbaustein, EN):**
 > Ergodic trajectories have so far been obtained per instance: by spectral, kernel, MMD, optimal-transport, Stein
@@ -367,10 +379,304 @@ begründet vorgeschlagen):
 
 ---
 
-## Abschnitte 4–6
+## 4. Gelernte Trajektorien-Priors und Warm-Starts
 
-Folgen in W1b: gelernte Trajektorien-Priors und Warm-Starts, Flow Matching und Few-Step-Generierung, Guidance und
-Inferenzzeit-Skalierung, Positionierungstabelle, W6-Kandidaten.
+Grundlage: `related_work.bib` §8 und §12 sowie `related_work_recherche.md` §4.2 und §6. Hier wiederhole ich sie nicht,
+sondern sortiere nach der Frage von RQ2: *Was misst die Literatur, wenn sie behauptet, ein gelernter Prior
+beschleunige einen Optimierer, und was übernehmen wir davon?*
+
+### 4.1 Gedächtnis- und Regressions-Warm-Starts (vor den generativen Modellen)
+
+- Mansard, Del Prete, Geisert, Tonneau & Stasse, „Using a Memory of Motion to Efficiently Warm-Start a Nonlinear
+  Predictive Controller“, ICRA 2018. [B]
+- Lembono, Paolillo, Pignat & Calinon, „Memory of Motion for Warm-Starting Trajectory Optimization“, IEEE RA-L 5(2),
+  2020, S. 2594–2601. [B]
+- Ichter, Harrison & Pavone, „Learning Sampling Distributions for Robot Motion Planning“, ICRA 2018. [B]
+- Qureshi, Simeonov, Bency & Yip, „Motion Planning Networks“, ICRA 2019. [B]
+- **Kernaussage:** Eine Datenbank oder ein Regressor liefert für ein neues Problem eine Startlösung nahe an der
+  Lösung früherer, ähnlicher Probleme. Schwäche: Regression mittelt über Moden. Lembono et al. setzen deshalb auf
+  Mischmodelle bzw. mehrere Kandidaten. Das ist die Motivation für generative statt regressive Priors.
+- **Bezug:** Unser `selfsup` ist ein solcher Ein-Schritt-Regressor (ein Vorwärtsdurchlauf, 7 ms für einen Kandidaten,
+  `bench_cells.csv`). Unsere CFM/DiT-Netze sind generativ. RQ2 vergleicht also genau diese beiden Familien.
+
+### 4.2 Diffusions- und Flow-Priors für Bewegungsplanung und Trajektorienoptimierung
+
+| Arbeit | Was | Was gemessen wird | Unterschied zu dieser Arbeit |
+|---|---|---|---|
+| Janner, Du, Tenenbaum & Levine, „Planning with Diffusion for Flexible Behavior Synthesis“ (Diffuser), ICML 2022 [P; bib] | Temporales 1D-U-Net über ganze Zustands-Aktions-Folgen; Planen = Sampling mit Belohnungs-Gradienten-Guidance und Inpainting von Start/Ziel | Return in Offline-RL, Planungserfolg | Erfinder des „temporalen U-Nets“, das unsere U-Net-Variante übernimmt. Ziel: Return/Ziel, kein Verteilungsfunktional |
+| Ajay, Du, Gupta, Tenenbaum, Jaakkola & Agrawal, „Is Conditional Generative Modeling all you need for Decision-Making?“ (Decision Diffuser), ICLR 2023 [B] | Konditionierung über CFG statt Guidance-Gradienten | Return | Vorbild für Konditionierung + CFG |
+| **Carvalho, Le, Baierl, Koert & Peters, „Motion Planning Diffusion: Learning and Planning of Robot Motions with Diffusion Models“ (MPD), IROS 2023** [P] https://arxiv.org/abs/2308.01557 [B] | Diffusions-Prior über erfolgreiche frühere Pläne; neue Aufgaben über Kosten-Guidance (Kollision, Glattheit) beim Sampling, „Planen als Inferenz“ | Erfolgsrate, Kollisionsfreiheit, Glattheit, Planungszeit gegen klassische TO | **Nächster methodischer Vorgänger.** Laut Abstract: „Learning priors on trajectory distributions can help accelerate robot motion planning optimization“. MPD löst Reaching mit Hindernissen; hier: Abdeckung einer Dichte |
+| Carvalho, Le, Kicki, Koert & Peters, „Motion Planning Diffusion: Learning and Adapting Robot Motion Planning with Diffusion Models“, IEEE T-RO 41, 2025, S. 4881–4901 [B] https://arxiv.org/abs/2412.19948 | Journal-Fassung; laut `related_work_recherche.md` §4.2 B-Spline-parametrisierter Prior (in der Fassung selbst vor dem Zitieren prüfen) | wie oben, dazu Adaption | Begründet die B-Spline-Ausgabe und den MPD-Layer (`kernel_size=3`) |
+| Nguyen, Le, Pham, Huber, Peters & Vu, „FlowMP: Learning Motion Fields for Robot Planning with Conditional Flow Matching“, IROS 2025, S. 11291–11297 [P; B] https://doi.org/10.1109/IROS60139.2025.11246537 | CFM mit Dynamik zweiter Ordnung (Beschleunigung explizit oder implizit im Lernziel) | Glattheit, Erfolg | Glattheit kommt bei FlowMP aus dem Lernziel, hier aus der B-Spline-Parametrisierung (und geht bei Sun-Verfeinerung verloren, C23) |
+| Ye & Gombolay, „Efficient Trajectory Forecasting and Generation with Conditional Flow Matching“ (T-CFM), IROS 2024, S. 2816–2823 [P; B] https://arxiv.org/abs/2403.10809 | CFM für Vorhersage und Erzeugung von Trajektorien; laut Abstract als schnellere Alternative zu Diffusion motiviert | Genauigkeit, Sampling-Zeit | Beleg, dass CFM mit wenigen Schritten für Trajektorien reicht (deckt sich mit C9: 16 Euler-Schritte genügen) |
+| **Huang, Sundaralingam, Mousavian, Murali, Goldberg & Fox, „DiffusionSeeder: Seeding Motion Optimization with Diffusion for Rapid Motion Planning“, CoRL 2024, PMLR 270** [B] | Diffusion erzeugt aus Tiefenbildern *mehrere* Seeds für einen GPU-Bewegungsoptimierer (cuRobo); wenige Optimierer-Iterationen | Erfolgsrate und Planungszeit **inklusive** Optimierer | **Strukturgleiches Vorbild für „CFM-Prior + kurzes SVGD“.** Unterschiede: Erfolg ist dort binär (kollisionsfrei, Ziel erreicht), hier kontinuierlich (Abstand zu R\*) |
+| Li, Ding, Dieng & Beeson, „DiffuSolve: Diffusion-based Solver for Non-convex Trajectory Optimization“, arXiv 2403.05571, 2024 [B, Vornamen/Venue offen] https://arxiv.org/abs/2403.05571 | Konditionale Diffusion als Warm-Start für nichtkonvexe TO; „DiffuSolve+“ mit Constraint-Verletzungsterm im Training [N] | Anteil zulässiger/lokal optimaler Lösungen, Zeit | Analog zu unserem ErgLoss auf x̂₁. Evaluationsrahmen (Erfolg/Zeit *nach* Solver) = Vorbild für E2.2 |
+| Tian, Zheng & Liang, „Warm-Starting Optimization-Based Motion Planning for Robotic Manipulators via Point Cloud-Conditioned Flow Matching“, arXiv 2510.03460, 2025 [B] https://arxiv.org/abs/2510.03460 | Punktwolkenkonditioniertes Flow Matching als Warm-Start | Planungszeit, Erfolg | **Strukturell am ähnlichsten** (Punktwolke → Flow Matching → Optimierer). Unterschied: Reaching statt Abdeckung |
+| **Idoko, Jadhav & Singh, „Flow-Opt: Scalable Centralized Multi-Robot Trajectory Optimization With Flow Matching and Differentiable Optimization“, IEEE T-ASE 23, 2026, S. 10656–10675** [P; B] https://doi.org/10.1109/TASE.2026.3696443 | Flow-Matching-Generator (DiT mit permutationsinvarianten Encodern [N]) plus differenzierbarer Safety-Filter mit gelernter Initialisierung | Erfolg, Glattheit, Rechenzeit über Roboterzahl | Vorbild für λ₀-Kopf und selbstüberwachten Generator. Multi-Roboter-Reaching, keine Abdeckung |
+| Briden u. a., „Constraint-Informed Learning for Warm Starting Trajectory Optimization“ (TOAST), arXiv 2312.14336, 2023 [B, Autorenliste offen] https://arxiv.org/abs/2312.14336 | Vorhersage primaler **und dualer** Größen für TO-Warm-Starts | Iterationen, Zulässigkeit | Nächster Verwandter des λ₀-Kopfs |
+
+### 4.3 Amortisierte Optimierung (der theoretische Rahmen)
+
+- **Amos, „Tutorial on Amortized Optimization“, Foundations and Trends in Machine Learning 16(5), 2023,
+  S. 592–732.** [B] Unterscheidet *regressionsbasierte* Amortisierung (Netz lernt Lösungen eines Solvers) und
+  *zielbasierte* (Netz minimiert das Optimierungsziel direkt). Übertragen: CFM/DiT auf Lehrerbahnen = regressionsbasiert,
+  `selfsup` = zielbasiert. Diese Begriffe sollte die Arbeit verwenden.
+- Sambharya, Hall, Amos & Stellato, „Learning to Warm-Start Fixed-Point Optimization Algorithms“, JMLR 25(166), 2024,
+  S. 1–46 [B]; dieselben, „End-to-End Learning to Warm-Start for Real-Time Quadratic Optimization“, L4DC 2023 [B].
+  Training durch ausgerollte Solver-Iterationen. Entspricht dem Unroll-/DFL-Verlust im Repo (`SolverUnroll`).
+- Amos & Kolter, „OptNet“, ICML 2017 [B]; Amos u. a., „Differentiable MPC for End-to-end Planning and Control“,
+  NeurIPS 2018 [B]; Donti, Rolnick & Kolter, „DC3“, ICLR 2021 [B]; Mandi u. a., „Decision-Focused Learning:
+  Foundations, State of the Art, Benchmark and Future Opportunities“, JAIR 80, 2024 [B]; Demelas, Le Roux, Lacroix &
+  Parmentier, „Predicting Lagrangian Multipliers for Mixed Integer Linear Programs“, ICML 2024, PMLR 235 [B].
+  Kontext für λ₀ und DFL. Für RQ1/RQ2 dieses Programms nur am Rand relevant.
+
+### 4.4 Generative Policies (nur zur Einordnung der Architektur)
+
+- Chi, Feng, Du, Xu, Cousineau, Burchfiel & Song, „Diffusion Policy: Visuomotor Policy Learning via Action
+  Diffusion“, RSS 2023 [P]; Journal-Fassung IJRR 2024 [B; R RevE] https://doi.org/10.1177/02783649241273668.
+  1D-Temporal-CNN-U-Net mit FiLM. Robuster gegenüber Hyperparametern als die Transformer-Variante [N].
+- Jiang, Fang, Roy, Lozano-Pérez, Kaelbling & Ancha, „Streaming Flow Policy“, CoRL 2025, PMLR 305, S. 238–257 [P; B].
+  Aktionstrajektorie = Flusstrajektorie; Aktionen werden während der Integration gestreamt.
+- Gao, Zhao, Lee, Chuang, Zhou, Wang, Zhao, Zhang & Soltani, „VITA: Vision-to-Action Flow Matching Policy“, ICLR 2026
+  [P] https://arxiv.org/abs/2507.13231 [B]. **Namenskollision** mit der Bezeichnung „VITA“ in `CLAUDE.md`
+  (siehe `related_work_recherche.md` §8): in der Arbeit einen eigenen Namen wählen.
+- Black u. a., „π0: A Vision-Language-Action Flow Model for General Robot Control“, arXiv 2410.24164, 2024
+  [B, Autorenliste offen] https://arxiv.org/abs/2410.24164. Flow-Matching-Aktionsexperte, nicht-uniforme t-Verteilung.
+- Ze, Zhang, Zhang, Hu, Wang & Xu, „3D Diffusion Policy“, RSS 2024 [B]. Kompakter MLP-Punktwolken-Encoder genügt [N].
+  Relevant für die Partikelkonditionierung.
+
+### 4.5 Was die Warm-Start-Literatur misst, und was dieses Programm daraus folgert
+
+1. **Zeit wird end-to-end gemessen, inklusive Inferenz.** DiffusionSeeder und DiffuSolve berichten Planungszeit
+   einschließlich Generator. Bei uns ist das nicht vernachlässigbar. Nach `bench/bench_cells.csv` (RTX 2070 SUPER):
+   - dit630 braucht für 16 Kandidaten 0,33 s (1 Kandidat 0,17 s), old500/unet630 je ~0,77 s;
+   - Adam-SVGD mit 25 Iterationen für 16 Kandidaten braucht 0,055 s.
+
+   **Bei kurzen Verfeinerungsbudgets dominiert die Inferenz** (dit630 ≈ 6× Adam@25, U-Nets ≈ 14×). Iterationszahlen
+   allein überschätzen den Vorteil des Priors. Das bestätigt die Wahl gemessener Wanduhrzeit (P10/§3a.11) und erklärt C18
+   („bei gleicher Rechenzeit gewinnt kein Netz gegen lintsvec“, dort nur modelliert). Daraus folgt die W6-Variante V2
+   (billigere Inferenz, §6.6).
+2. **Erfolg ist dort binär, hier kontinuierlich.** Reaching-Arbeiten zählen „zulässig und am Ziel“. Für Abdeckung gibt
+   es kein natürliches Erfolgskriterium. Deshalb die Schwellen 2×/1,5×/1,1× R\* und die Ausfallrate im Plan (E2.2).
+   In der Arbeit begründen, warum diese Schwellen das Analogon zur Erfolgsrate sind.
+3. **Mehrere Seeds sind Standard.** DiffusionSeeder speist mehrere Seeds in einen parallelen Optimierer ein, MPD sampelt
+   Batches. Die faire Einheit ist daher ein Ensemble gleicher Größe (RQ2.2 primär N = 16), nicht ein Einzelkandidat.
+   Bei SVGD koppelt der Kernel die Kandidaten (§2.1, R1-B2).
+4. **Die Diversität des Priors ist bei uns strukturell begrenzt.** Unser Lehrer speichert eine Bahn je
+   (Dichte, Start), obwohl im Mittel 32 zulässige Kandidaten vorlagen (`01_synthese.md` T6). MPD und DiffusionSeeder
+   trainieren auf vielfältigeren Demonstrationen. Best-of-N kann deshalb nur Diversität ausnutzen, die aus Rauschen und
+   Augmentierung kommt.
+5. **Verteilungsverschiebung im Einsatz.** Im Active Sensing konditioniert das Netz auf Beliefs. 52–79 % der Runden sind
+   diffuse Ziele (C20), die im Trainingsdatensatz kaum vorkommen. In der Warm-Start-Literatur fehlt diese Form der
+   Verschiebung (dort: neue Hindernisse/Szenen). Sie ist ein eigener Befund dieser Arbeit (RQ1.4).
+
+**Satzbaustein (EN):**
+> Learned warm starts for trajectory optimization are typically evaluated on reaching tasks with a binary success
+> criterion (DiffusionSeeder, DiffuSolve, MPD, Flow-Opt). Coverage has no such criterion; we therefore measure the
+> end-to-end wall time, including network inference, needed to reach fixed multiples of a best-known reference, and
+> report it for equal-size candidate ensembles.
+
+---
+
+## 5. Flow Matching, Few-Step-Generierung und glatte Repräsentationen
+
+### 5.1 Grundlagen
+
+- Lipman, Chen, Ben-Hamu, Nickel & Le, „Flow Matching for Generative Modeling“, ICLR 2023 [B; R RevE].
+- Liu, Gong & Liu, „Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow“, ICLR 2023 [B].
+- Albergo & Vanden-Eijnden, „Building Normalizing Flows with Stochastic Interpolants“, ICLR 2023 [B].
+- Tong, Fatras, Malkin, Huguet, Zhang, Rector-Brooks, Wolf & Bengio, „Improving and generalizing flow-based generative
+  models with minibatch optimal transport“, TMLR 2024 [B] (OT-CFM; Baseline `OT_CFM` im Repo).
+- Pooladian, Ben-Hamu, Domingo-Enrich, Amos, Lipman & Chen, „Multisample Flow Matching“, ICML 2023 [B].
+- Lipman, Havasi, Holderrieth, Shaul, Le, Karrer, Chen, Lopez-Paz, Ben-Hamu & Gat, „Flow Matching Guide and Code“,
+  arXiv 2412.06264, 2024 [P] https://arxiv.org/abs/2412.06264 [B]. Tutorial-Referenz für Notation.
+- Kerrigan, Migliorini & Smyth, „Functional Flow Matching“, AISTATS 2024 [P; B]. Trajektorien als Funktionen.
+  Alternative zur B-Spline-Diskretisierung.
+- ten Brinke, Minartz & Menkovski, „STFlow: Data-Coupled Flow Matching for Geometric Trajectory Simulation“, ICML 2026,
+  PMLR 306, S. 9856–9873 [P; B]. Datengekoppelte Quellverteilung.
+- Cheng & Schwing, „The Curse of Conditions“, arXiv 2503.10636 [N]. **Minibatch-OT-Kopplung versagt im
+  konditionalen Fall** (die Kopplung ignoriert die Bedingung). Für unser stark konditioniertes Setting spricht das gegen
+  OT-CFM als „einfache Verbesserung“. Daraus wird keine W6-Variante.
+
+### 5.2 Few-Step-Generierung
+
+- Song, Meng & Ermon, „Denoising Diffusion Implicit Models“, ICLR 2021 [B]; Salimans & Ho, „Progressive Distillation
+  for Fast Sampling of Diffusion Models“, ICLR 2022 [B].
+- Song, Dhariwal, Chen & Sutskever, „Consistency Models“, ICML 2023 [B].
+- Frans, Hafner, Levine & Abbeel, „One Step Diffusion via Shortcut Models“, ICLR 2025 [B]. Konditionierung auf die
+  Schrittweite, ein bis wenige Schritte ohne separates Distillationsstadium.
+- Geng u. a., „MeanFlow“, NeurIPS 2025, arXiv 2505.13447 [N; ID A]. Ein Schritt ohne Distillation über die mittlere
+  Geschwindigkeit.
+- Robotik: FlowPolicy (Consistency-FM), arXiv 2412.04987 [N; ID A]; One-Step Flow Policy, arXiv 2603.12480 [N];
+  Flow-to-One-Step (IMLE-Distillation), arXiv 2603.09415 [N]. Bekannter Zielkonflikt: Consistency-Verfahren mitteln über
+  Moden, Distillation kann Diversität kosten.
+- [U/A] Karras, Aittala, Aila & Laine, „Elucidating the Design Space of Diffusion-Based Generative Models“ (EDM),
+  NeurIPS 2022, arXiv 2206.00364. Heun-Integrator als Standard. Nicht geprüft.
+
+**Eigene Evidenz aus dem Repo (entscheidend für W6):**
+- Stage A (`evaluation_full_matrix/stageA_model_probes/results/stageA_dev_summary.md`, 25 Dev-Formen, vorab
+  registriert, Holm über 8 Tests): Midpoint und Heun bei **gleichen 16 Netzauswertungen** sind nach 200 Adam-Iterationen
+  nicht besser als Euler. Verhältnis E_arclen: dit630 1,12 / 1,13, unet630 1,12 / 0,96, alle p_Holm ≥ 0,24. Roh ist
+  das mittlere E_arclen mit Midpoint/Heun sogar **schlechter** (×1,29–1,56, explorativ).
+- Interval-CFG (C3) und CFG = 1 (C4) sind ebenfalls nicht signifikant verschieden (0,91–1,05), aber **CFG = 1 halbiert
+  die Sampling-Zeit** (×0,55; ein Netzaufruf statt zwei je Schritt).
+- C9 (Phase 0): 16 Euler-Schritte genügen; ab 25 Schritten keine Änderung.
+- **Folgerung:** Ein besserer Integrator ist für dieses Setting abgehakt (negativ). Distillation oder Consistency
+  bräuchte neues Training und adressiert nur die Inferenzzeit. Die billigsten Hebel für die Zeit sind CFG = 1 und das
+  Caching der Konditionierung (K/V einmal pro Planungsaufruf statt je Schritt/Kandidat/Zweig, schon in
+  `sampler_variants.py`, mit Äquivalenztest). Das ist V2 in §6.6.
+
+### 5.3 Glatte Repräsentationen und B-Spline-Policies
+
+- de Boor, „A Practical Guide to Splines“, Springer 1978 [B]; Piegl & Tiller, „The NURBS Book“, 2. Aufl. 1997 [B].
+- Flash & Hogan, „The coordination of arm movements: an experimentally confirmed mathematical model“, J. Neurosci.
+  5(7), 1985, S. 1688–1703 [B] (Minimum Jerk); Mellinger & Kumar, „Minimum snap trajectory generation and control for
+  quadrotors“, ICRA 2011, S. 2520–2525 [B].
+- Usenko, von Stumberg, Pangercic & Cremers, „Real-time trajectory replanning for MAVs using uniform B-splines and a 3D
+  circular buffer“, IROS 2017 [B]; Zhou, Gao, Wang, Liu & Shen, „Robust and Efficient Quadrotor Trajectory Generation
+  for Fast Autonomous Flight“, IEEE RA-L 4(4), 2019, S. 3529–3536 [B].
+- **Yang, Jing, Qu, Zhao & Su, „ABPolicy: Asynchronous B-Spline Flow Policy for Real-Time and Smooth Robotic
+  Manipulation“, arXiv 2602.23901, 2026** [B] https://arxiv.org/abs/2602.23901. Flow Matching direkt auf
+  B-Spline-Kontrollpunkten. Stützt die Wahl des Ausgaberaums.
+- Zhou u. a., „BEAST: Efficient Tokenization of B-Splines Encoded Action Sequences for Imitation Learning“, NeurIPS 2025
+  [B, Autorenliste offen] https://arxiv.org/abs/2506.06072.
+- Balasubramanian, Melendez-Calderon, Roby-Brami & Burdet, „On the analysis of movement smoothness“, J. NeuroEng.
+  Rehabil. 12:112, 2015 [B]. Glattheitsmetriken (SPARC, Ruck) für RQ2.4.
+- **Bezug RQ2.4:** In der Literatur ist Glattheit eine Eigenschaft der *Ausgabe* (B-Spline, MPD/ABPolicy) oder ein
+  Term im Lernziel (FlowMP). Unser Befund C23/C24: Ein nachgeschalteter Löser, der auf der dichten Punktbahn statt auf
+  den Kontrollpunkten optimiert (Sun FM-Stein, 201 Punkte), **zerstört** die Glattheit. Adam/TSVEC optimieren die
+  Kontrollpunkte (prüfen in E2.6). Die Arbeit sollte das als Designregel formulieren: *verfeinern im Raum des Priors*.
+
+### 5.4 Aufgabenverluste im Training
+
+- Bastek, Sun & Kochmann, „Physics-Informed Diffusion Models“, ICLR 2025 [B] https://arxiv.org/abs/2403.14404.
+  Residuenverlust auf erzeugten Samples während des Trainings. **Methodisch nächster Verwandter des CFM+ErgLoss.**
+- DiffuSolve+ (§4.2) mit Constraint-Verletzungsterm [N]. Unser Unroll-Verlust ist das Analogon zu Sambharya et al.
+- Für dieses Programm keine W6-Variante (Training). Als verwandte Arbeit für das Methodenkapitel nötig.
+
+---
+
+## 6. Inferenzzeit-Guidance und -Skalierung
+
+### 6.1 Guidance-Familien
+
+| Familie | Literatur | Im Repo | Evidenz hier |
+|---|---|---|---|
+| Classifier-Guidance (Gradient eines Klassifikators/Kostenterms) | Dhariwal & Nichol, „Diffusion Models Beat GANs on Image Synthesis“, NeurIPS 2021 [B]; Diffuser (Belohnungs-Gradient) [P]; MPD (Kollisions- und Glattheitskosten) [P] | Hindernisabstoßung beim Sampling (`flow_matching_cond_particles_start.py`, auf verrauschtem x statt x̂₁, `C_claude_notes.md` C1) | Hindernisse: nur `narrow_gate` klarer Vorteil, `u_trap` Fehlschlag (C27). Die Rampe wird bei wenigen Schritten nicht voll erreicht (`01_synthese.md` S4) |
+| Classifier-Free Guidance | Ho & Salimans, „Classifier-Free Diffusion Guidance“, arXiv 2207.12598, 2022 [B] https://arxiv.org/abs/2207.12598 | CFG w = 2 (Null-Token für die Partikel, Start bleibt im Null-Zweig) | C4: CFG = 1 nicht signifikant schlechter, halbe Sampling-Zeit |
+| Interval-Guidance | Kynkäänniemi u. a., „Applying Guidance in a Limited Interval Improves Sample and Distribution Quality in Diffusion Models“, NeurIPS 2024, arXiv 2404.07724 [N; ID A] | `sampler_variants.py` | C3 n.s.; Ersparnis nur ~20 % (`01_synthese.md` Z. 62) |
+| Guidance über die Endpunktschätzung x̂₁ (posterior-sampling-artig) | [U/A] Chung u. a., „Diffusion Posterior Sampling for General Noisy Inverse Problems“, ICLR 2023, arXiv 2209.14687 | `guide` auf x̂₁ = x + (1−t)v; **`svgd_inference.py`** (TSVEC-SVGD auf x̂₁ während der Integration); **`belief_guidance.py`** (Ergodik plus geschlossene GP-Informationsreduktion entlang der Kandidatenbahn) | iSVGD bringt nach 25 It. nichts (C25: 0,170 vs 0,173, +0,2 s/Plan). **`belief_guidance.py` ist in `run_mission_eval.py` als Opt-in verdrahtet, aber in keinem Bericht ausgewertet** (Volltextsuche in allen `*.md`: kein Treffer außer dem Plan) |
+| Autoguidance / Model-Guidance | [U/A] Karras u. a. 2024 (arXiv 2406.02507); Tang u. a. 2025 (arXiv 2502.12154) | nein | nicht relevant (zweites Netz oder neues Training; Nutzen in der Bildgenerierung belegt, nicht für Trajektorien) |
+
+### 6.2 Inferenzzeit-Skalierung und Best-of-N
+
+- [U] Ma u. a., „Inference-Time Scaling for Diffusion Models beyond Scaling Denoising Steps“, 2025 (arXiv-ID aus dem
+  Gedächtnis 2501.09732, nicht geprüft). Suche über Rauschen/Kandidaten mit einem Verifizierer statt mehr ODE-Schritten.
+- In der Robotik ist „mehrere Seeds und dann die besten nehmen“ Teil von DiffusionSeeder (§4.2) und MPD.
+- **Eigene Evidenz:** `05_cluster_bestand_daten_plan.md` Kontrolle 1 (Dev, gepaart, ein Seed, unkorrigiert):
+  - Auswahl nach E_arclen statt E_param senkt die rohe E_arclen um den Faktor ×0,60 bei allen drei Netzen;
+  - nach 200 Adam-Iterationen noch ×0,82 (unet2), ×0,85 (DiT-6) und ×0,96 (dit630), p = 0,016–0,030;
+  - bester von 16 Kandidaten statt des gewählten: dit630 0,45 statt 0,72.
+
+  Die Auswahlregel ist also ein großer, billiger Hebel. Sie ist aber auf den VAL-Formen entdeckt worden (§3a.7) und
+  muss auf CONF25 bestätigt werden.
+- **Achtung, Rechenzeit:** Best-of-16 kostet 16 Kandidaten Inferenz (dit630 0,33 s statt 0,17 s, also ×2; U-Nets 0,77 s statt 0,11–0,13 s, also ×6–7). Der faire
+  Gegner ist „N = 1 plus mehr Solver-Iterationen bei gleicher gemessener Zeit“, nicht N = 1 bei gleichen Iterationen.
+
+### 6.3 Belief-gesteuerte Generierung (die Idee mit dem größten Neuheitswert)
+
+- Informationsgetriebene Akquisition (§3.3–3.4) und ergodische Abdeckung sind in der Literatur getrennte Ziele. Ein
+  generativer Planer, dessen Sampling während der Integration *gleichzeitig* auf das ergodische Planungsziel und die
+  erwartete GP-Varianzreduktion entlang der Bahn gelenkt wird, ist mir aus den geprüften Quellen nicht bekannt.
+  Die nächsten Arbeiten sind DIFF-IPPO/AID/CDAS (§3.6, informationsgetrieben, ohne Ergodik) und MPD (Kosten-Guidance,
+  ohne Belief). Diese Neuheitsaussage gilt nur unter dem Vorbehalt der ausstehenden Websuche (W1c).
+- `belief_guidance.py` setzt genau das um. Die Informationsreduktion ist ein Schur-Komplement, hängt nur von den
+  Messorten ab und ist deshalb vor der Fahrt geschlossen differenzierbar. Gewichtet wird sie mit derselben Λ_k wie die
+  Metrik. Die „Information“ ist hier die Reduktion der Varianz der Fourier-Koeffizienten des Ziels, eine korrekte
+  gemeinsame Größe (keine Summe von Randvarianzen). Das passt zur ehrlichen Benennung in §3.5.
+- Vorsicht aus der eigenen Evidenz: iSVGD (C25) zeigt, dass Guidance auf x̂₁ bei kurzen Budgets nichts bringen kann. C20
+  zeigt aber, dass die Mehrheit der Runden diffuse Ziele hat. Dort hat der Ergodik-Term wenig Struktur, der
+  Informationsterm aber schon. Wenn Belief-Guidance irgendwo hilft, dann dort.
+
+### 6.4 Positionierungstabelle
+
+Legende: ● ja · ◐ teilweise/indirekt · ○ nein · ? nicht geprüft. Spalten: **Ziel** (was optimiert wird),
+**Prior** (gelerntes generatives/regressives Modell), **Amort.** (ein Modell über viele Zielinstanzen), **AS**
+(belief-getriebene Neuplanung), **NB** (Nebenbedingungen: Hindernisse/Start/SE(3)/Dynamik), **Glatt** (Glattheit
+durch Parametrisierung oder Ziel garantiert), **Schnell** (Echtzeit bzw. wenige Netzauswertungen).
+Die Zellen für fremde Arbeiten stammen aus Abstract/Titelseite (wo [P]) bzw. aus `related_work_recherche.md`. Vor der
+Übernahme in die Arbeit jede Zelle gegen das Paper prüfen.
+
+| Arbeit | Ziel | Prior | Amort. | AS | NB | Glatt | Schnell |
+|---|---|---|---|---|---|---|---|
+| Mathew & Mezić 2011 (SMC-Feedback) | ergodisch (Fourier) | ○ | – (kein Lernen nötig) | ◐ (Ziel austauschbar) | ◐ Dynamik | ○ | ● |
+| Miller u. a. 2016 / Mavrommati u. a. 2018 (ergodische TO, receding horizon) | ergodisch, Info-Dichte | ○ | ○ | ● | ● Dynamik | ◐ Steuerkosten | ◐ |
+| Lee u. a. 2024 (SVES) / Sirigiri u. a. 2025 | ergodisch | ○ | ○ | ? | ◐ | ○ | ◐ (GPU-parallel) |
+| Sun, Pinosky & Murphey 2025 (FM-Ergodik) | ergodisch (Stein/Sinkhorn-Fluss) | ○ | ○ | ? | ● LQ-Dynamik | ◐ Steuerkosten | ◐ |
+| Li u. a. 2026 (TSVEC) | ergodisch auf Flächen (LBO) | ○ | ○ | ○ | ● SE(3) | ? | ○ |
+| Aghazadeh u. a. 2026 (Pushforward-CFM) | ergodisch | ● | ○ (je Dichte) | ○ | ? | ? | ● nach Training |
+| Carvalho u. a. 2023/2025 (MPD) | Ziel erreichen, Kollisionen | ● Diffusion | ● | ○ | ● Hindernisse (Guidance) | ● B-Spline (T-RO) | ◐ |
+| Nguyen u. a. 2025 (FlowMP) | Ziel erreichen | ● CFM | ● | ○ | ◐ | ● 2. Ordnung | ◐ |
+| Huang u. a. 2024 (DiffusionSeeder) | Ziel erreichen | ● Diffusion | ● | ○ | ● über Optimierer | ◐ über Optimierer | ● |
+| Idoko u. a. 2026 (Flow-Opt) | Multi-Roboter-Reaching | ● FM | ● | ○ | ● Safety-Filter | ? | ● |
+| Yang u. a. 2026 (ABPolicy) | Imitation (Manipulation) | ● FM | ● | ○ | ○ | ● B-Spline | ● |
+| Chen, Khardon & Liu 2022 (AK + IPP) | Information (GP) | ○ | – | ● | ◐ Budget | ○ | ◐ |
+| Cao u. a. 2022 (CAtNIPP) / Rückin u. a. 2022 | Information | ● RL-Policy | ● | ● | ◐ Budget | ○ | ● |
+| DIFF-IPPO / AID / CDAS (2025/26) | Information / Suche | ● Diffusion | ● | ● | ? | ? | ? |
+| **Diese Arbeit** | **ergodisch (E_param und E_arclen)** | **● CFM/DiT, selbstüberwacht** | **● über Dichten und Beliefs** | **● je Runde neu** | **◐ Start fest, Hindernisse über Guidance/Reparatur** | **● B-Spline (geht bei Sun-Verfeinerung verloren, C23)** | **● 16 Euler-Schritte, 0,17–0,77 s für 1–16 Kandidaten** |
+
+**Lesart:** Keine geprüfte Arbeit hat zugleich ein ergodisches Ziel, einen über Zielinstanzen amortisierten
+generativen Prior und belief-getriebene Neuplanung. Die Ergodik-Löser sind nicht amortisiert. Die amortisierten Priors
+lösen Reaching oder Imitation. Die gelernten IPP-Planer optimieren Information ohne Ergodik und ohne Glattheitsgarantie.
+Das ist die Lücke. Sie ist nur so belastbar wie die Literatursuche (W1c steht aus).
+
+### 6.5 Was ein ML-Gutachter zum Generator fragen wird (Checkliste für die Arbeit)
+
+- EMA der Gewichte (fehlt im Training, `C_claude_notes.md` C1) und die t-Verteilung (uniform). Als Begrenzung nennen.
+- CFG-Gewicht begründen. C4 zeigt keinen signifikanten Nutzen von w = 2 gegenüber w = 1.
+- OT-Kopplung: warum nicht? → Cheng & Schwing (§5.1).
+- Few-Step: warum Euler mit 16 Schritten? → C9 und Stage A (§5.2).
+- Diversität: Best-of-M-Kurve über M ∈ {1, 4, 16} (E2.6, V1).
+- Fairer Vergleich U-Net gegen DiT: Parameterverteilung und Zeiteinbettung unterscheiden sich (`C_claude_notes.md` C1).
+  Die Modellwahl ist eine Nutzerentscheidung; die Unterschiede werden als Begrenzung genannt, nicht neu trainiert.
+
+### 6.6 W6-Kandidaten: Rangliste mit Hypothese, Kosten und Evidenz
+
+Höchstens 3 Varianten werden ausgeführt (Plan §4). Jede bekommt vor dem Lauf in `decisions.md` Hypothese, primären
+Endpunkt, Akzeptanz und Kosten. Ablauf jeweils: Screening auf VAL, Konfiguration einfrieren, Bestätigung auf CONF25.
+
+| Rang | Variante | Hypothese (vorab) | Primärer Endpunkt / Akzeptanz | Kosten | Evidenz dafür / dagegen |
+|---|---|---|---|---|---|
+| **1** | **V1 Best-of-N nach E_arclen** (Auswahl unter N rohen Kandidaten nach E_arclen gegen das Planungsziel; in RQ1 gegen das Belief-Ziel, nie gegen die Wahrheit) | (a) N = 16 senkt log(E_arclen/R\*) roh um ≥ 20 % gegenüber N = 1. (b) **Bei gleicher gemessener Wanduhrzeit** ist „Best-of-16 + Adam@K“ nicht schlechter als „N = 1 + Adam@K′“ (K′ so, dass die Zeiten gleich sind; Nichtunterlegenheitsgrenze 5 %) | (a) wie F2a; (b) Zeitpaarung nach P10. Akzeptiert, wenn (a) auf CONF25 einseitig mit Holm signifikant ist und (b) die Grenze einhält | gering: Daten aus E2.6 (Pools N ∈ {1, 16} sind schon geplant), Zusatzzeit < 1 GPU-h für die Zeitpaarung | **dafür:** Kontrolle 1 (×0,60 roh, ×0,82–0,96 nach 200 It.); bester von 16 dit630 0,45 vs 0,72. **dagegen:** auf VAL entdeckt (SEL); Inferenz für 16 Kandidaten kostet das 2- bis 7-fache |
+| **2** | **V2 Billigere Inferenz bei gleicher Qualität:** CFG = 1 plus gecachte Konditionierung (`sampler_variants.py`, mit dessen Äquivalenzprüfung) | Sampling-Zeit für 16 Kandidaten ≤ 60 % der Basis (Euler 16, CFG 2), und E_arclen nach Adam@25 im Äquivalenzband ±5 % | Äquivalenztest (TOST auf dem formweise gemittelten log-Verhältnis, ±5 %) plus gemessene Zeit; dann Neuberechnung der Zeit-bis-Schwelle (E2.2T) mit dem schnelleren Sampler als Sensitivität | gering: ~1–2 h (Code existiert, Einbindung als Flag in den W4-0-Runner, 1 GPU-h) | **dafür:** Stage A C4: Zeit ×0,55, P1 0,91–1,05 n.s.; Inferenz dominiert kurze Budgets (§4.5). **dagegen:** Äquivalenz ist mit 25 Formen nur grob nachweisbar; Stage A lief auf VAL |
+| **3** | **V3 Belief-Guidance beim Sampling** (`belief_guidance.py`, β > 0) im blinden Missionsprotokoll | Bei RQ1 sinkt die RMDT um ≥ 10 % gegenüber `dit630+A25` bei gleicher gemessener Planungszeit; der Effekt liegt vor allem in diffusen Runden (G0) | RMDT (F1-Definition), formgeclusterte Paarung; sekundär: Belief-Änderung je Meter und gemeinsame GP-Entropie | mittel bis hoch: ~0,5 Tag Einbindung in `run_blind_missions.py` (W3-1) plus Tests, ~5 GPU-h (25 VAL × 2 Kernel × 3 Seeds, ein β plus β = 0 als Kontrolle) | **dafür:** größter Neuheitswert (§6.3); der Code existiert; zielt auf die Runden, in denen der Prior laut C20 nichts beitragen kann. **dagegen:** iSVGD (C25) ohne Nutzen; Guidance-Gradienten kosten Zeit pro Schritt; β ist ein freier Parameter (nur einen Wert vorab festlegen: β = 1, Voreinstellung im Code) |
+| 4 (Reserve, keine W6-Variante) | **Kürzere Verfeinerung mit Abbruchregel** (Adam stoppt, wenn E_arclen über 5 Iterationen um < 1 % fällt) | Gleiche Endqualität (±5 %) mit ≤ 60 % der Iterationen gegenüber festen 100 | rein offline auf den gespeicherten E2.2-Kurven auswertbar | sehr gering (Analyse) | C19: Nutzen des Priors nur bei ~25 It.; C26: TSVEC diffundiert nach ~50 It. wieder nach oben. Wird als Teil von E2.2 ausgewertet, nicht als eigene Variante |
+| verworfen | Integrator höherer Ordnung (Heun/Midpoint) | – | – | – | Stage A negativ (§5.2), roh sogar schlechter |
+| verworfen | Consistency/Shortcut/MeanFlow-Distillation | – | – | Training (Tage) | adressiert nur die Inferenzzeit; V2 erreicht ×0,55 ohne Training |
+| verworfen (Cluster/Zukunft) | Multimodale Lehrerdaten (Top-k statt Top-1 speichern, T6) | – | – | Neugenerierung + 180-Epochen-Training | im 2-Wochen-Rahmen lokal nicht machbar; unter „needs your action“/Ausblick |
+| verworfen (Zukunft) | Stein-Verfeinerung mit dem gelernten Score als Prior-Term (Vorschlag aus RevE) | – | – | Methodenentwicklung | interessant, aber ohne Vorarbeiten im Repo; Ausblick |
+
+**Entscheidung (protokolliert in `decisions.md`):** W6 führt V1, V2 und V3 in dieser Reihenfolge aus. V1 und V2 hängen
+nur am RQ2-Runner (W4-0), V3 am blinden Missionsrunner (W3-1) und an dessen Review. Die Abbruchregel (Rang 4) wird
+ohne eigene Läufe in E2.2 ausgewertet.
+
+---
+
+## Anhang: Zählung (Abnahmekriterium W1b)
+
+- Neue Referenzen in §4–6 (über §1–3 hinaus) mit [P] oder [B] und Link aus geprüfter Quelle (DOI, arXiv-ID oder
+  Proceedings-Angabe in bib/PDF): MPD-IROS, MPD-T-RO, FlowMP, T-CFM, DiffuSolve, Tian 2025, Flow-Opt, TOAST,
+  Diffusion Policy (IJRR), VITA, π0, FM Guide, PIDM, CFG, ABPolicy, BEAST = **16**. Dazu Streaming Flow Policy und STFlow
+  mit PMLR-Band/Seiten ohne URL.
+- Weitere [P]/[B] ohne gesicherten Link in §4–6: Diffuser, Decision Diffuser, Mansard, Lembono, Ichter, MPNet,
+  DiffusionSeeder, Amos-Tutorial, Sambharya (2), OptNet, Diff-MPC, DC3, DFL-Survey, Demelas, DP3, FM, Rectified Flow,
+  Stochastic Interpolants, OT-CFM, Multisample FM, Functional FM, DDIM, Progressive Distillation, Consistency Models,
+  Shortcut Models, Dhariwal & Nichol, de Boor, Piegl & Tiller, Flash & Hogan, Mellinger & Kumar, Usenko, Zhou 2019,
+  Balasubramanian: etwa 34.
+- [N] (Recherchenotiz 2026-12-16, nicht erneut geprüft): 3D-CovDiffusion, Cheng & Schwing, MeanFlow, FlowPolicy,
+  One-Step Flow Policy, Flow-to-One-Step, Interval-CFG = 7.
+- [U]/[U/A] (unverifiziert, markiert): EDM, DPS, Autoguidance, Model-Guidance, Ma u. a. 2025 = 5.
+- Link-Klick-Prüfung: **offen** (WebSearch auch in W1b gesperrt) → Subtask #19 (W1c).
 
 ## Anhang: Zählung (Abnahmekriterium W1a)
 

@@ -369,6 +369,11 @@ Kosten. Ablauf: Screening auf 25 VAL, Einfrieren (P2), Bestätigung auf CONF25. 
 
 Endgültige Wahl in W1b (Rangliste), protokolliert.
 
+**[W1b] Ergebnis der Wahl:** V1 (Best-of-N, plus Kontrast bei gleicher gemessener Wanduhrzeit), **V2 ersetzt** durch
+„billigere Inferenz bei gleicher Qualität“ (CFG = 1 + gecachte Konditionierung; Heun/Midpoint sind durch Stage A
+bereits negativ getestet), V3 (Belief-Guidance, β = 1 fest, β = 0 als Kontrolle). Hypothesen, Endpunkte und Kosten:
+`03_related_work.md` §6.6; Begründung: `decisions.md` (2026-12-19, W1b).
+
 ---
 
 ## 5. Statistik (für alle Experimente)

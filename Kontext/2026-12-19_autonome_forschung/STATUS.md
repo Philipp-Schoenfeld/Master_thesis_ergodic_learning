@@ -2,6 +2,33 @@
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-19, später Abend (Claude Code, W1b)
+
+| Arbeitspaket | Stand |
+|---|---|
+| W0a–W0c | **fertig** |
+| W0d Plan-Review | Runde 1 fertig. **Status: pending review**, unabhängige Runde 2 durch Codex (W0d-2) offen |
+| W1a + W1b Related Work §1–6 | **fertig** (`03_related_work.md`). Link-Klick-Prüfung offen (W1c, braucht Webzugang) |
+| W2 Testaudit, W3-0 Bibliothek | als Nächstes |
+| Laufende Rechnungen | keine |
+
+Neueste Befunde (W1b):
+- **Die Lücke steht weiter.** Keine geprüfte Arbeit kombiniert ein ergodisches Ziel, einen über Zielinstanzen
+  amortisierten generativen Prior und belief-getriebene Neuplanung. Das Ergodik-Review von 2026 nennt die Verbindung
+  gelernter Policies mit ergodischer Steuerung selbst eine offene Herausforderung. Positionierungstabelle in §6.4.
+- **Die Inferenz ist bei kurzer Verfeinerung der größte Zeitposten.** dit630 braucht für 16 Kandidaten 0,33 s, Adam
+  mit 25 Iterationen nur 0,055 s. Vergleiche über Iterationszahlen überschätzen den Vorteil des Priors. Deshalb wird
+  überall Wanduhrzeit inklusive Inferenz gemessen.
+- **Ein besserer ODE-Integrator bringt nichts** (Stage A, vorab registriert: Heun/Midpoint bei gleichem Aufwand nicht
+  besser, roh sogar schlechter). CFG = 1 halbiert dagegen die Sampling-Zeit ohne messbaren Qualitätsverlust.
+- **W6 entschieden:** (1) beste von N Kandidaten nach E_arclen auswählen, (2) billigere Inferenz (CFG = 1 und Caching),
+  (3) Belief-Guidance beim Sampling. Der Code dafür liegt schon im Repo, wurde aber nie ausgewertet. Verworfen:
+  bessere Integratoren, Distillation, neue Lehrerdaten (Cluster).
+
+Probleme:
+- WebSearch war auch in W1b gesperrt. Neue Quellen sind gegen lokale PDFs, die Bibliographie und die eigene
+  Recherchenotiz vom 16.12. geprüft, jeweils mit Prüfkürzel. 5 Einträge sind als unverifiziert markiert.
+
 ## Stand 2026-12-19, Abend (Claude Code, W1a)
 
 | Arbeitspaket | Stand |
