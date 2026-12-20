@@ -464,6 +464,13 @@ optionalen Blöcke (S5–S8, 3D) laufen danach ebenfalls. Dazu kommt W8 (Archite
 | 08.–10.01. | W8-CONF25-Bestätigung, Downstream-Check in RQ1/RQ2 | optionale Blöcke S5–S8, 3D, Nachläufe |
 | 11.–14.01. | **reserviert:** Result-Reviews, `07_architecture_study.md`, `99_abschlussbericht.md`, Final-Review | nur Nachläufe aus Review-Befunden |
 
+**Fortschreibung W8 (20.12., 03:50, nach `06_w8_plan.md` §7):** W8 ist auf ≈ 225 GPU-h veranschlagt (Screening ≈ 46,
+volle Budgets ≈ 167, Auswertung und Downstream ≈ 12), mehr als die ≈ 180 h oben. Die Termine verschieben sich: Backbone-Screening ab ≈ 23.12. (nach
+der E2.7-Bestätigung, abwechselnd mit E1.6/E1.4), R einfrieren ≈ 26.12., Auswahl einfrieren ≈ 28.12., volle Budgets
+29.12.–09.01., CONF25 und Downstream 10.–12.01., reserviert für Reviews und Synthese **13.–16.01.2027** (statt 11.–14.01.).
+Geteilte Sampler- und Registry-Dateien werden für W8 erst geändert, wenn keine RQ1/RQ2-Läufe mit gelernten Planern mehr
+fortgesetzt werden müssen (`decisions.md`, W8-Präregistrierung Punkt 10).
+
 Der Kalender wird bei jeder Kalibrierung fortgeschrieben; verschoben wird das Ende, nicht der Umfang.
 
 ### Abbruch- und Eskalationsregeln

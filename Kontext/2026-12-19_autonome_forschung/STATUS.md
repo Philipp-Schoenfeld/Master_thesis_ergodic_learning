@@ -2,6 +2,13 @@
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-20, 03:55 MEZ (Claude Code, #28 W8-Plan und Präregistrierung)
+
+- **W8 Architekturstudie geplant** ([06_w8_plan.md](06_w8_plan.md)): 9 Backbones (u. a. DiT-12 als Baseline, altes U-Net, unet2, DiT-6, U-ViT, MM-DiT, Perceiver-IO, Residual-MLP, Mamba-artiges SSM in reinem PyTorch), 5 Encoder (Set-Transformer-Pooling, Spektral-Tokenizer, Hybrid, Dichtebild-Patches, Multi-Skalen-RFF), 5 Formulierungen (Diffusion v-Prädiktion, Shortcut, MSE, Winner-takes-all, selbstüberwacht) und 4 Trainingskorrekturen (Augmentierung ohne Clamping, Hilfs-Loss-Fixes). Alles läuft im selben Harness mit demselben Rezept.
+- **Vorab festgelegt** (`decisions.md`): eine Screening-Metrik Q (P1-200 E_arclen, geometrisches Mittel über drei späte Snapshots, gegen das Snapshot-Rauschen von bis zu 25 % in P2), Auswahlregel (DiT-12 plus drei bis vier Beste, volle 119 880 Updates mit drei Seeds), Bestätigung auf CONF25 mit Holm, Kriterien für „warum nicht X“.
+- **Rechenbedarf W8 ≈ 225 GPU-h**, Programmende verschiebt sich auf ≈ 16.01.2027 (Nutzeranweisung: verlängern statt kürzen). Geteilte Sampler-/Registry-Dateien werden erst angefasst, wenn keine RQ1/RQ2-Läufe mit gelernten Planern mehr fortgesetzt werden.
+- **#25** wartet auf E2.1 und E2.2T (gekettet hinter E1.1: 1086/2100 um 03:44, Ende ca. 17:30). **Review-Status W8-Plan:** noch kein unabhängiges Review (wird mit dem Harness-Review W8.1r geprüft).
+
 ## Stand 2026-12-20, 03:45 MEZ (Claude Code, #25 E2.7-Auswertung vervollständigt)
 
 - **E2.7-Code vollständig für VAL und CONF25** (noch ohne Daten). Der RQ2-Runner speichert jetzt alle 16 Kandidaten je Zelle. So lässt sich prüfen, ob die Verfeinerung eine Bahn wirklich verbessert oder nur ein anderer Kandidat gewinnt. Neu ist außerdem ein fester Start mit drei Planner-Seeds für die isolierte Initialisierungsempfindlichkeit. Die Änderung kam vor dem Start von E2.1, damit dessen Resume nicht scheitert.
