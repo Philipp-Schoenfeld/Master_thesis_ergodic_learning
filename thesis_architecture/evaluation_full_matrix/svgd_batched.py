@@ -59,6 +59,25 @@ BOUNDARY_MARGIN = 0.03
 CP_CLIP = (0.02, 0.98)
 UPDATE_CLAMP = 200.0
 
+#: Start-pin modes of `BatchedSvgd` / `BatchedSvgdTorch` (F1, 2026-12-20).
+#: 'hard' (default): control point 0 of every particle is set to `start` before
+#:   the first iteration and again after every clipped Adam update -- exactly what
+#:   the reference `SvgdRefiner(backend='tsvec').refine(start=...)` does since
+#:   commit a02ef782 (2026-11-04, `init[:, 0] = start` + `run_svgd_numpy(pin_first=
+#:   start)`). The W_START penalty stays in the energy (it is zero under the pin for
+#:   a clamped basis, B[0] = e_0), as in the reference.
+#: 'soft': the behaviour of this module from 2026-10-02 to 2026-12-19 (W_START
+#:   penalty only, control point 0 free). It matched the reference before
+#:   2026-11-04 and reproduces the archived October runs (`run_mission_eval.py
+#:   --refiner tsvec` results of 09.-21.10., teacher study `gui_adam` of 24.10.).
+START_PIN_MODES = ('hard', 'soft')
+
+
+def _check_start_pin(mode):
+    if mode not in START_PIN_MODES:
+        raise ValueError(f"start_pin must be one of {START_PIN_MODES}, got {mode!r}")
+    return mode
+
 
 def cos_sin_multiples(theta, K):
     """cos(k theta), sin(k theta) for k = 0..K-1 via angle addition.
@@ -87,9 +106,12 @@ class BatchedSvgd:
     Args:
         B: (T, nxi) clamped B-spline basis (cast to float64 exactly like the
            reference does when it mixes the float32 basis with float64 data).
+        start_pin: 'hard' (default, == reference) or 'soft' (legacy), see
+           `START_PIN_MODES`. Only matters when `run` gets a `start`.
     """
 
-    def __init__(self, B):
+    def __init__(self, B, start_pin='hard'):
+        self.start_pin = _check_start_pin(start_pin)
         self.B = np.asarray(B, dtype=np.float32).astype(np.float64)
         self.T, self.nxi = self.B.shape
         K = K_FREQ
@@ -203,13 +225,16 @@ class BatchedSvgd:
         jitter = np.stack([np.random.default_rng(int(s)).normal(scale=JITTER, size=(N, nxi, 2))
                            for s in seeds])
         P = (P0[:, None] + jitter).reshape(C, N, nxi * 2)
+        hard = st is not None and self.start_pin == 'hard'
+        if hard:                                         # point 0 of the (nxi, 2) layout = entries 0:2
+            P[:, :, 0:2] = st[:, None, :]
         m = np.zeros_like(P)
         v = np.zeros_like(P)
         ar = np.arange(C)
         log = None
         if record:
             log = np.empty((C, n_iters + 1, nxi, 2), dtype=np.float32)
-            log[:, 0] = P0
+            log[:, 0] = P0                               # unpinned fit, as the reference logs it
 
         for it in range(n_iters):
             e, g = self.energy_grad(P.reshape(C, N, nxi, 2), phik, st)
@@ -226,6 +251,8 @@ class BatchedSvgd:
             m_hat = m / (1 - ADAM_B1 ** t)
             v_hat = v / (1 - ADAM_B2 ** t)
             P = np.clip(P + ADAM_LR * m_hat / (np.sqrt(v_hat) + ADAM_EPS), *CP_CLIP)
+            if hard:
+                P[:, :, 0:2] = st[:, None, :]
 
         e, _ = self.energy_grad(P.reshape(C, N, nxi, 2), phik, st, want_grad=False)
         best = e.argmin(axis=1)
@@ -242,7 +269,7 @@ class BatchedSvgdTorch:
     `BatchedSvgd` and with the reference `SvgdRefiner`."""
 
     def __init__(self, B, device='cuda', dtype=None, compute_dtype=None, smoothness_weight=None,
-                 jitter_scale=None, lr=None):
+                 jitter_scale=None, lr=None, start_pin='hard'):
         """`dtype`: dtype of the optimiser state (particles, Adam moments,
         kernel); `compute_dtype`: dtype of the energy / gradient evaluation
         (the memory-bound bulk of the work; consumer GPUs run float64 at
@@ -252,7 +279,10 @@ class BatchedSvgdTorch:
         `jitter_scale`: std of the swarm jitter (default `JITTER`). 0.0 keeps the
         particles of a candidate identical: the kernel repulsion is then exactly zero
         (see the Adam-SVGD notes in `run_smoothness_comparison_v2.py`).
-        `lr`: Adam step size (default `ADAM_LR` = 2e-3)."""
+        `lr`: Adam step size (default `ADAM_LR` = 2e-3).
+        `start_pin`: 'hard' (default, == reference) or 'soft' (legacy), see
+        `START_PIN_MODES`."""
+        self.start_pin = _check_start_pin(start_pin)
         self.lr = ADAM_LR if lr is None else float(lr)
         self.w_smooth = W_SMOOTH if smoothness_weight is None else float(smoothness_weight)
         self.jitter = JITTER if jitter_scale is None else float(jitter_scale)
@@ -371,6 +401,9 @@ class BatchedSvgdTorch:
             st = torch.as_tensor(np.ascontiguousarray(sa), device=dev, dtype=dt)
         P0_t = torch.as_tensor(P0, device=dev, dtype=dt)
         P = (P0_t[:, None] + torch.as_tensor(jitter, device=dev, dtype=dt)).reshape(C, N, nxi * 2)
+        hard = st is not None and self.start_pin == 'hard'
+        if hard:                                         # point 0 of the (nxi, 2) layout = entries 0:2
+            P[:, :, 0:2] = st[:, None, :]
         m = torch.zeros_like(P)
         v = torch.zeros_like(P)
         ar = torch.arange(C, device=dev)
@@ -394,6 +427,8 @@ class BatchedSvgdTorch:
             m_hat = m / (1 - ADAM_B1 ** t)
             v_hat = v / (1 - ADAM_B2 ** t)
             P = torch.clamp(P + self.lr * m_hat / (torch.sqrt(v_hat) + ADAM_EPS), *CP_CLIP)
+            if hard:
+                P[:, :, 0:2] = st[:, None, :]
         e, _ = self.energy_grad(P.reshape(C, N, nxi, 2), phik_t, st, want_grad=False)
         best = e.argmin(dim=1)
         final = P[ar, best].reshape(C, nxi, 2)

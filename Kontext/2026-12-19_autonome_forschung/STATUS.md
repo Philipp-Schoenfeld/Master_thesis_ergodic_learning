@@ -2,6 +2,13 @@
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-20, 03:05 MEZ (Claude Code, #20 Solver-Abweichung)
+
+- **#20 F1 geklärt und behoben.** Das gebatchte Adam-SVGD (`svgd_batched.BatchedSvgd(Torch)`) zog den Startpunkt nur weich an. Der Referenz-Refiner pinnt ihn seit 04.11. (`a02ef782`) hart. Der Batch-Pfad pinnt jetzt standardmäßig ebenfalls hart und gleicht der Referenz auf 5,8e-8. Das Altverhalten bleibt als `start_pin='soft'` abrufbar.
+- **Auswirkung:** Archivierte Ergebnisse bleiben gültig. Alle betroffenen Läufe (Missions-Eval mit `--refiner tsvec`, Teacher `gui_adam`) stammen vom Oktober, also vor der Divergenz. Die Programm-Runner (E1.x, E2.x) nutzen andere Solverklassen, und die laufende Kette ist unberührt.
+- **#20 F2 geklärt:** Der gebatchte Sun koppelt Kandidaten nicht. Die Abweichung bis 3e-4 ist float32-Rundung je nach Stapelgröße. Der Test wurde präzisiert und besteht. Neu: F7, ein sporadischer Absturz beim Teststart unter Speicherdruck, ohne Bezug zu F1. Details stehen in `04_cleanup_log.md` §4 und `decisions.md`.
+- **W3** E1.1 läuft weiter (Kette nicht angefasst). Meine CPU-Tests 02:55–03:05 sind als Konkurrenzfenster eingetragen. **Review-Status:** Der Fix ist unabhängig zu prüfen. Kandidat ist Codex mit #21 (ab 23.12.).
+
 ## Stand 2026-12-20, 02:50 MEZ (Codex, W1c)
 
 - **W1c (#19)** Literatur und [Prüfregister](related_work_check/W1c_verification.md) aktualisiert. Die 18 arXiv-Abfragen lieferten 280 Zeilen mit 243 verschiedenen Versionskennungen. Die ergänzende Websuche deckt keine vollständige Scholar-Suche ab.

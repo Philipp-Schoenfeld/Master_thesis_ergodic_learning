@@ -2,6 +2,8 @@
 
 Stand 2026-12-19, Claude Code. Nur Testcode wurde geändert. Solver- und Modellnumerik ist unverändert; was dort
 auffällt, steht unten als Befund. Ergebnisordner, DBs, `transfer/` und Checkpoints wurden nicht angefasst.
+**Einzige Numerikänderung danach (20.12., #20):** harter Start-Pin in `svgd_batched.BatchedSvgd(Torch)`, siehe §4 F1
+und `decisions.md`.
 
 ## 1. Werkzeug
 
@@ -77,8 +79,52 @@ beim Gegentest nach.
   Folge: Missionen und Konvergenzläufe mit Start-Pin über den Batch-Pfad sind nicht bitgleich zum Referenz-Refiner.
   **W3-1/W4-0 dürfen keine Äquivalenz annehmen.** Die Ursache sollte vor E1.1 per Bisektion geklärt werden;
   Folgeaufgabe angelegt.
+  **Geklärt und behoben (#20, 20.12.2026, Claude Code):**
+  - *Ursache:* Commit `a02ef782` (04.11.2026) hat in `exploration/common/svgd_refine.py` (Zweig `tsvec`,
+    Zeilen ~254-255, ~271, ~280-288) einen **harten** Start-Pin eingeführt: `init[:, 0, :] = start` und
+    `svgd_engine.run_svgd_numpy(..., pin_first=start)`. Das setzt Kontrollpunkt 0 jedes Partikels vor der
+    ersten Iteration und nach jedem geclippten Adam-Schritt auf den Start (`SE3_SVGD/svgd_engine.py:472-496`).
+    `svgd_batched.BatchedSvgd`/`BatchedSvgdTorch` stammen vom 02.10. (`3d4ef167`) und hatten nur den weichen
+    `W_START`-Strafterm. Sie wurden beim Pin-Wechsel nicht nachgezogen. Bis zum 04.11. waren beide Pfade gleich,
+    der Test war damals korrekt.
+  - *Nachweis:* Derselbe Batch-Loop mit hartem Pin reproduziert die Referenz auf 4,2e-14, weich auf 0,303
+    (Sonde auf der CPU).
+  - *Beabsichtigtes Verhalten: harter Pin.* Das ist die Projektkonvention seit dem 22.10. (`TsvecSvgd`,
+    Docstring `svgd_batched.py` bei `BatchedTsvecSvgdTorch`), dem 04.11. (`SvgdRefiner`), im Datengenerator
+    (`generate_dataset_adam_svgd.solve_pinned`) und in `solver_unroll.pin_first`. Ohne harten Pin driftet Punkt 0, und der harte
+    Snap am Ende (`MissionSet.execute`) erzeugt einen Knick.
+  - *Fix:* `BatchedSvgd(B, start_pin='hard')` und `BatchedSvgdTorch(..., start_pin='hard')`. Standard ist `'hard'`
+    (wie die Referenz). `'soft'` reproduziert das alte Verhalten für die Oktober-Archive. `test_mission_eval.test_solvers`
+    besteht jetzt (5,8e-8 mit und ohne Pin), dazu kommt ein neuer Test der beiden Modi.
+  - *Betroffen sind nur Aufrufer von `BatchedSvgd(Torch).run` mit `start`:* `run_mission_eval.py` und
+    `run_mission_eval_budget_matched.py` mit `--refiner tsvec` (und `li_se3`, das dort ebenfalls in
+    `BatchedSvgdTorch` landet; vorbestehende Eigenheit, nicht geändert) sowie `teacher_study` mit Solver `gui_adam`.
+    **Archivierte Ergebnisse:** Alle Läufe dieser Pfade sind älter als der 04.11.
+    `results/{mission_eval_20261006, mission_active_exploration_20261020, mission_ae_test*_20261020, smoke_ae_cluster,
+    smoke_active_tsvec}` stammen vom 09.–21.10., `teacher_study/results/full_20261024` vom 24.10. Sie waren zu ihrer Zeit
+    gleich zur Referenz, und ihre Zahlen bleiben gültig. Ein Rerun bräuchte `start_pin='soft'`.
+    `run_mission_eval` hasht `svgd_batched.py` im Code-Digest und verwendet alte Missionssätze deshalb nicht wieder.
+    **Nicht betroffen:** Die Programm-Runner W3-1 (`run_blind_missions`, AdamSvgd), W4-0
+    (`run_prior_quality`/`time_end_to_end`/`build_reference`: AdamSvgd, TsvecSvgd, `sun_refine.run_batch`),
+    `sample_annealed_mission`, `run_exploration_comparison` und `run_phase2_pilot` (`BatchedTsvecSvgdTorch`/`BatchedSunTorch`).
+    Ebenso nicht betroffen: `run_smoothness_comparison_v2`/`run_init_comparison` (`start=None`) und Datengenerator und
+    Wegpunktstudien (eigene Schleife, nur `energy_grad`). Laufende E1.1-/E2.x-Ketten bleiben unberührt. `svgd_batched.py`
+    steht in keinem Forschungs-Fingerprint, und die genutzten Klassen sind unverändert.
 - **F2 (klein): Gebatchter Sun weicht vom Einzel-Sun um 2,85e-4 ab** (Toleranz 1e-5), auf CUDA. Wahrscheinlich
   float32-/GPU-Reihenfolge-Rauschen, möglicherweise auch eine kleine Kopplung. Gehört zur selben Klärung wie F1.
+  **Geklärt (#20): float32-Rundung abhängig von der Stapelgröße, keine Kopplung.** Sonde (JAX auf der CPU, float32): Kandidat 0
+  ist **bitgleich**, egal welche Partner im Stapel liegen. Ein Stapel der Größe 1 gleicht dem Einzel-Refiner
+  (5,8e-8, nur der float32-Cast des Logs). Gegenüber C=3 beträgt die Abweichung schon nach Iteration 1 2,8e-6
+  und schwankt danach ohne systematisches Wachstum zwischen 1e-5 und 3e-4. XLA kompiliert für verschiedene
+  `vmap`-Größen verschiedene Kernel. Die Testerwartung (1e-5 gegen C=3) war zu eng. `test_sun_solver` prüft jetzt (a)
+  Stapel der Größe 1 gleich Einzelaufruf < 1e-6, (b) Partnerunabhängigkeit bitgleich, (c) voller Stapel innerhalb von 1e-3. Besteht.
+  Folge für Auswertungen: Sun-Ergebnisse hängen in der 4. Nachkommastelle der Kontrollpunkte von der Stapelgröße ab.
+  Für gepaarte Vergleiche ist das irrelevant, solange Methoden im selben Lauf nicht unterschiedlich gestapelt werden.
+- **F7 (neu, #20, vorbestehend, flaky): Nativer Absturz 0xC0000005 in `ast.parse`** in
+  `run_mission_eval.code_digest()` (Zeile ~169, aufgerufen in `main` Zeile ~1100) beim Start der Test-Missionen.
+  Er trat in 2 von 5 Läufen auf, jeweils in einem anderen Test, bei ~4 GB freiem RAM, während E1.1 lief. Wiederholt bestand
+  jeder Test. Der Absturz liegt vor jeder SVGD-Rechnung und hat mit F1 nichts zu tun. Bei Bedarf mit `PYTHONFAULTHANDLER=1`
+  diagnostizieren. Nicht geändert.
 - **F3 (veralteter Test):** `test_mission_eval.test_plots` erwartet 8 Pfadbilder. `plot_mission_eval.py --paths`
   erzeugt inzwischen 12, nämlich für alle 6 bekannten Methoden (`cfm, ebm, heuristic, linear, random_walk, selfsup`)
   × 2 Bedingungen, auch wenn der Lauf nur 4 davon enthält. Entweder ist die Testerwartung veraltet, oder der Plotter
@@ -164,7 +210,7 @@ Modus `functions` ruft jede `test_*`-Funktion einzeln auf, mit gemeinsamem Temp-
 | Ergebnis | Dateien |
 |---|---|
 | ok | alle 32 übrigen, darunter die bisher nicht gelaufenen `solver_init_study` (ok), `exploration/test_exploration` (7/7), `exploration_optimierung/test_smoke` (nativ ok), `ergodic_validation`, `exploration_3d/test_obstacle3d`, `test_compare_svgd_variants`, `test_svgd_iters_reward`, `test_sinkhorn_metric` |
-| known-fail | `test_mission_eval.py`: 7 bestanden, 3 gescheitert (`test_solvers` F1, `test_sun_solver` F2, `test_plots` F3), wie in W2a |
+| known-fail | `test_mission_eval.py`: 7 bestanden, 3 gescheitert (`test_solvers` F1, `test_sun_solver` F2, `test_plots` F3), wie in W2a. **Seit #20 (20.12.): nur noch `test_plots` (F3) bekannt gescheitert; `KNOWN_FAILS` in `run_all_tests.py` angepasst** |
 
 Nach den Verschiebungen wurden die Gruppe `fast` (25 Dateien) und `test_mission_eval` erneut ausgeführt: alles
 unverändert grün bzw. bekannt. Die Gruppe `slow` (Adam/Sun/TSVEC, smoothness_v2, workspace_obstacles, test_smoke,

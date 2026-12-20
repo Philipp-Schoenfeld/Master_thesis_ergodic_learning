@@ -36,7 +36,7 @@ MANIFEST = [
     ("exploration/common/test_sun_sinkhorn.py", "pytest", "slow", ""),
     ("exploration/common/test_tsvec_svgd.py", "pytest", "slow", ""),
     ("evaluation_full_matrix/test_mission_eval.py", "functions", "slow",
-     "F1/F2/F3: test_solvers, test_sun_solver, test_plots fail (pre-existing)"),
+     "F3: test_plots fails (pre-existing); F1/F2 fixed 2026-12-20 (#20)"),
     ("evaluation_full_matrix/test_plane3d.py", "pytest", "fast", ""),
     ("evaluation_full_matrix/test_plane_obstacles.py", "pytest", "fast", ""),
     ("evaluation_full_matrix/test_surface3d.py", "pytest", "fast", ""),
@@ -78,7 +78,7 @@ MANIFEST = [
 # Exact sets of functions known to fail before 2026-12-19 (04_cleanup_log.md section 4).
 # A "functions"-mode file counts as "known-fail" only if exactly these fail.
 KNOWN_FAILS = {
-    "evaluation_full_matrix/test_mission_eval.py": {"test_solvers", "test_sun_solver", "test_plots"},
+    "evaluation_full_matrix/test_mission_eval.py": {"test_plots"},
 }
 
 _FUNCTIONS_DRIVER = r"""

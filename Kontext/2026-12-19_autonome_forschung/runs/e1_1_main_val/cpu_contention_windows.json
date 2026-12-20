@@ -1,6 +1,7 @@
 {
  "note": "CPU analysis jobs (analyze_e1.py / pytest, torch threads=1) that ran while E1.1 was timing missions. Effect expected to be small (1 of 12 hardware threads), but missions overlapping these windows are flagged 'contended' by analyze_e1.py and excluded from compute-time claims. Distance-based results are unaffected.",
  "windows": [
-  {"window_start": "2026-12-20T01:53:00", "window_end": "2026-12-20T02:40:00", "what": "analyze_e1 smoke on e1_pilot + new tests (session 32)"}
+  {"window_start": "2026-12-20T01:53:00", "window_end": "2026-12-20T02:40:00", "what": "analyze_e1 smoke on e1_pilot + new tests (session 32)"},
+  {"window_start": "2026-12-20T02:55:00", "window_end": "2026-12-20T03:05:00", "what": "#20 F1/F2 probes and test_mission_eval on CPU, mission tests with up to 3 worker processes (session 36)"}
  ]
 }

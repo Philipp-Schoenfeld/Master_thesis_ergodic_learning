@@ -97,11 +97,32 @@ def test_solvers():
     free = sb.BatchedSvgd(B).run(inits, phik, None, seeds, 400)['final_cps'][:, 0]
     assert np.abs(pinned - start).max() < 0.02 < np.abs(free - start).max(), (pinned, free)
     print("ok  start pin: first control point within 0.02 of the start (free run drifts away)")
+    # F1 (2026-12-20): default 'hard' pins control point 0 exactly; legacy 'soft' (the
+    # behaviour before 2026-12-20, needed to reproduce the October runs) only pulls it close
+    hard = sb.BatchedSvgd(B).run(inits, phik, start, seeds, 60, record=False)['final_cps'][:, 0]
+    soft = sb.BatchedSvgd(B, start_pin='soft').run(inits, phik, start, seeds, 60,
+                                                   record=False)['final_cps'][:, 0]
+    assert np.array_equal(hard, np.broadcast_to(start, hard.shape)), hard
+    assert 0.0 < np.abs(soft - start).max() < 0.05, soft
+    try:
+        sb.BatchedSvgd(B, start_pin='pinned')
+        raise AssertionError('invalid start_pin accepted')
+    except ValueError:
+        pass
+    print("ok  start_pin modes: 'hard' exact, legacy 'soft' close but free, invalid mode rejected")
 
 
 def test_sun_solver():
     """Batched Sun refiner (`BatchedSunTorch`) == single `SvgdRefiner(backend='sun')`,
-    and the start point is the initial state of the dynamics."""
+    and the start point is the initial state of the dynamics.
+
+    F2 (2026-12-20): the solver runs in float32 under one `jax.vmap`; XLA compiles
+    different kernels for different batch sizes, so a C=3 batch and a lone call differ
+    by float32 rounding (measured 1.3e-4 on CPU, 2.85e-4 with torch on CUDA after 60
+    iterations; 2.8e-6 after one). The old 1e-5 bound against the C=3 batch was too
+    tight. Checked instead: (a) batch of one == single refine (same compiled shape),
+    (b) no coupling -- candidate 0 is bit-identical with different batch partners,
+    (c) full batch vs single within a float32 tolerance of 1e-3."""
     R = 64
     xs = np.linspace(0, 1, R)
     X, Y = np.meshgrid(xs, xs)
@@ -113,21 +134,29 @@ def test_sun_solver():
     inits = np.stack([random_walk_path(128, seed=s).numpy().astype(np.float64) for s in range(C)])
     start = np.array([0.5, 0.5])
     dev = 'cuda' if torch.cuda.is_available() else 'cpu'
+    sun = sb.BatchedSunTorch(B, dev)
+    partners = np.stack([inits[0], inits[2][::-1].copy(), inits[1][::-1].copy()])
     for st in (None, start):
-        out = sb.BatchedSunTorch(B, dev).run(inits, np.repeat(phi[None], C, axis=0), st,
-                                             [0] * C, n)
+        out = sun.run(inits, np.repeat(phi[None], C, axis=0), st, [0] * C, n)
         cps = out['cps'].cpu().numpy()
         assert cps.shape == (C, n + 1, 25, 2), cps.shape
-        worst = 0.0
+        worst_one = worst_batch = 0.0
         for c in range(C):
             log = []
             SvgdRefiner(seed=0, backend='sun').refine(inits[c], phi, n, nxi=25, start=st,
                                                       trajectory_log=log)
-            worst = max(worst, float(np.abs(np.stack(log) - cps[c]).max()))
-        assert worst < 1e-5, f"batched Sun vs single Sun: {worst}"
+            ref = np.stack(log)
+            one = sun.run(inits[c:c + 1], phi[None], st, [0], n)['cps'].cpu().numpy()[0]
+            worst_one = max(worst_one, float(np.abs(ref - one).max()))
+            worst_batch = max(worst_batch, float(np.abs(ref - cps[c]).max()))
+        assert worst_one < 1e-6, f"batch-of-one Sun vs single Sun: {worst_one}"
+        assert worst_batch < 1e-3, f"batched Sun vs single Sun: {worst_batch}"
+        other = sun.run(partners, np.repeat(phi[None], C, axis=0), st, [0] * C, n)['cps']
+        assert np.array_equal(other.cpu().numpy()[0], cps[0]), "batch partners change candidate 0"
         assert not np.allclose(cps[:, 0], cps[:, -1]), "Sun refiner did not move anything"
     assert np.abs(out['final_cps'][:, 0] - start).max() < 0.02, out['final_cps'][:, 0]
-    print(f"ok  Sun refiner: batched == single (max|d|={worst:.1e}), start = initial state")
+    print(f"ok  Sun refiner: batch-of-one == single (max|d|={worst_one:.1e}), C={C} batch within "
+          f"float32 tolerance (max|d|={worst_batch:.1e}), no coupling, start = initial state")
 
 
 def test_codec():
