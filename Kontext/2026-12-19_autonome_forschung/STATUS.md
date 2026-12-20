@@ -8,6 +8,7 @@ Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entsch
 |---|---|
 | E1.1 Hauptlauf | **läuft**, 503/2 100 Missionen um 02:06; voraussichtlich fertig 20.12. gegen 17:30 |
 | W5a RQ3-Archivanalysen (#26) | **unabhängig geprüft** (Claude Code als Nichtautor, `reviews/w5a_review_r1.md`): freigegeben mit kleinen Korrekturen. Alle CSVs bitgenau reproduziert, Archive unverändert. Ergebnisse gelten als geprüft, aber explorativ |
+| CONF25 (#23) | **unabhängig geprüft** (`reviews/conf25_review_r1.md`): freigegeben. Glyphen, Seeds und Hellinger-Abstände sind disjunkt zum Training. Kleine Lücke behoben: `as_reference.py` schreibt die CONF25-Zielhashes jetzt in den Fingerprint |
 | Plan-Review Runde 2 (#18) | weiter offen, nur durch Nichtautor möglich (Codex ab 23.12. bzw. Antigravity) |
 
 Neueste Befunde

@@ -167,6 +167,12 @@ def main(argv=None) -> int:
                   ak_fit_iters=a.ak_fit_iters, truth_res=a.truth_res, lengthscale=0.08,
                   saturation_frac=SATURATION_FRAC, spread_frac=SPREAD_FRAC,
                   device_type='cuda' if str(a.device).startswith('cuda') else 'cpu')
+    if a.shape_set == 'CONF25':
+        # Glyph targets depend on font rendering: fingerprint the full target set like
+        # run_blind_missions does (VAL configs stay unchanged for resume compatibility).
+        from research_2026_12 import confirm_shapes
+        full = rbm.load_shape_set('CONF25', None, a.truth_res) if names else shapes
+        config['truth_sha256'] = confirm_shapes.hashes(full)
     files = rbm.code_files()
     files['as_reference.py'] = _HERE / 'as_reference.py'
     fingerprint.prepare_run_dir(run_dir, config, code_files=files, resume=a.resume)
