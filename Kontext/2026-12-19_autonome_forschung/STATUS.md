@@ -2,6 +2,10 @@
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-20, 03:55 MEZ (Claude Code, #25 VAL-Kette)
+
+- **#25:** E2.7-VAL-Schritte (Freeze, Diagnose E2.1, fester Start mit drei Planner-Seeds) laufen als Kette `runs/logs/e2_7_val_chain.ps1` automatisch hinter E2.2T. Erwartete Reihenfolge: E1.1 bis ca. 20.12. 17:30, E2.1 (ca. 8 h) bis ca. 21.12. 01:30, E2.2T (ca. 4,6 h) bis ca. 06:00, fester Start (ca. 3 h) bis ca. 09:00. CONF25 wartet auf Codex-Review #42.
+
 ## Stand 2026-12-20, 03:55 MEZ (Claude Code, #28 W8-Plan und Präregistrierung)
 
 - **W8 Architekturstudie geplant** ([06_w8_plan.md](06_w8_plan.md)): 9 Backbones (u. a. DiT-12 als Baseline, altes U-Net, unet2, DiT-6, U-ViT, MM-DiT, Perceiver-IO, Residual-MLP, Mamba-artiges SSM in reinem PyTorch), 5 Encoder (Set-Transformer-Pooling, Spektral-Tokenizer, Hybrid, Dichtebild-Patches, Multi-Skalen-RFF), 5 Formulierungen (Diffusion v-Prädiktion, Shortcut, MSE, Winner-takes-all, selbstüberwacht) und 4 Trainingskorrekturen (Augmentierung ohne Clamping, Hilfs-Loss-Fixes). Alles läuft im selben Harness mit demselben Rezept.
