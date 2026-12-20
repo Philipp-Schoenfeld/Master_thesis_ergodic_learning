@@ -2,6 +2,12 @@
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-20, 03:45 MEZ (Claude Code, #25 E2.7-Auswertung vervollständigt)
+
+- **E2.7-Code vollständig für VAL und CONF25** (noch ohne Daten). Der RQ2-Runner speichert jetzt alle 16 Kandidaten je Zelle. So lässt sich prüfen, ob die Verfeinerung eine Bahn wirklich verbessert oder nur ein anderer Kandidat gewinnt. Neu ist außerdem ein fester Start mit drei Planner-Seeds für die isolierte Initialisierungsempfindlichkeit. Die Änderung kam vor dem Start von E2.1, damit dessen Resume nicht scheitert.
+- **Diagnosen** liegen als `analyze_e27.py diagnose` vor: Ausfall bei 100 Schritten und am Ende, Faktoren 2/1,5/1,1, E_param, Stagnation, Ruck gegenüber der eigenen Startbahn, verfehlte GMM-Moden und Strata. Die CONF25-Bestätigung zählt Baselinepaare über der Deadline und prüft bei Sun die E_param-Richtung. 10 Tests bestehen, die Smokes für Runner und Zeitmessung laufen.
+- **Review-Status:** Ein Codex-Review dieser Änderungen steht vor teuren CONF25-Läufen aus. **W3** E1.1 um 03:36 bei 1077/2100 Missionsdateien, Kette unverändert.
+
 ## Stand 2026-12-20, 03:35 MEZ (Claude Code, #40/#41 E2.7-Freigabe)
 
 - **E2.7-Protokoll modellübergreifend freigegeben** ([#40](reviews/e2_7_protocol_review_claude_r1.md)), mit zwei vorab registrierten Ergänzungen. Die Deadline erhält 10 % Spielraum. Ohne ihn fiele die Baseline auf CONF25 bei etwa jedem zweiten Paar allein durch Zeitjitter auf 25 Schritte zurück. Bei Sun ist der E_param-Ausfall Pflichtangabe, weil Sun nach Parameterzeit optimiert. Es lagen noch keine E2.1-Daten vor.

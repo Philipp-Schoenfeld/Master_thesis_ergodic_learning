@@ -101,3 +101,104 @@ def test_confirm_missing_timing():
     assert report["primary"][0]["missing"] == 74
     assert report["primary"][1]["missing"] == 75
     assert report["pairs"][0]["outcomes"]["fixed"] == [0, None]
+
+
+# ---- Diagnostics added in #25 (I4) ----------------------------------------------------------
+
+def _line(p, q):
+    rq = a._rq()
+    xy = np.linspace(p, q, rq.B.shape[0], dtype=np.float32)
+    return control_points_exact(xy)
+
+
+def control_points_exact(xy):
+    cp = a.control_points(xy)
+    cp[0] = xy[0]
+    return cp.astype(np.float32)
+
+
+def _row(stage, solver, k, cand, j, e, feasible=True, **extra):
+    rq = a._rq()
+    x = rq.sa.render_control_points(cand[j], rq.B)
+    return dict(shape="rand_gmm_7", seed=0, start_x=0.1, start_y=0.1, layout="none", method="ray",
+                pool=16, steps=16, stage=stage, solver=solver, iterations=k, winner=j,
+                winner_xy=x.tolist(), E_arclen=e, E_param=e/2, feasible=feasible,
+                start_error=0.0, length=float(rq.sa.path_length_batch(x[None])[0]),
+                **rq.smoothness(x), **extra)
+
+
+def test_family_and_density():
+    assert [a.family(n) for n in ("rand_gmm_complex_10", "rand_gmm_20", "conf_gmm_900001",
+            "conf_ana_poly_complex_900009", "organic_0", "conf_U0411", "cjk_0", "digit_5")] == [
+        "gmm_complex", "gmm", "gmm", "ana_poly_complex", "organic", "glyph", "glyph", "glyph"]
+    rows = [dict(shape="A", f=1), dict(shape="greek_upper_0", f=0), dict(shape="B", f=0),
+            dict(shape="B", f=None)]
+    r = a.unit_rate(rows, "f")
+    # A/greek_upper_0 form one density (rate .5), B rate 0 -> .25; None counted as missing.
+    assert r["rate"] == pytest.approx(.25) and r["densities"] == 2 and r["missing"] == 1
+
+
+def test_cell_diagnostics_winner_switch_jerk_and_modes():
+    start = (0.1, 0.1)
+    near = _line(start, (0.2, 0.1))               # never reaches the far component
+    far = _line(start, (0.8, 0.8))                # passes through the component at (0.8, 0.8)
+    cand = np.stack([near, far])
+    s1 = _row("S1", "none", 0, cand, 0, 5.0, candidates_cp=cand.tolist())
+    trace = [_row("S3", "adam", k, cand, 1 if k == 1000 else 0, e)
+             for k, e in ((100, 3.0), (200, 2.5), (1000, 1.5))]
+    gmm = ([[0.8, 0.8], [0.15, 0.6]], [np.eye(2)*1e-3]*2, [0.05, 0.95])
+    rows, comps = a.cell_diagnostics([s1]+trace, {"E_arclen": 1.0, "E_param": 1.0}, gmm)
+    (r,) = rows
+    assert r["winner_switch"] and r["end"] == 1000 and r["end_winner"] == 1
+    assert r["fail_100_E_arclen_x2"] == 1 and r["fail_end_E_arclen_x2"] == 0
+    assert r["fail_end_E_arclen_x1.1"] == 1 and r["first_pass_E_arclen_x2"] == 1000
+    assert r["fail_end_E_param_x2"] == 0 and r["stagnation"] == "passed"
+    # The final path equals the S1 path of the final winner index, so the jerk ratio is 1.
+    assert r["jerk_ratio_jerk_constant"] == pytest.approx(1, rel=1e-4)
+    assert r["jerk_loss_jerk_constant"] is False
+    by = {c["component"]: c for c in comps}
+    # Compared with the S1 path of the final winner index (which already hits the component),
+    # not with the S1 winner: the switch is a selection effect, not a solver rescue.
+    assert by[0]["transition"] == "kept_found" and by[0]["small_far"]
+    assert by[1]["transition"] == "kept_missed" and not by[1]["small_far"]
+    # Same winner index refined from the near to the far path: a genuine solver rescue.
+    trace[-1] = dict(trace[-1], winner=0, winner_xy=trace[-1]["winner_xy"])
+    rows, comps = a.cell_diagnostics([s1]+trace, {"E_arclen": 1.0, "E_param": 1.0}, gmm)
+    assert not rows[0]["winner_switch"]
+    assert {c["component"]: c["transition"] for c in comps}[0] == "found"
+
+
+def test_cell_diagnostics_requires_candidates_and_stagnation():
+    cand = np.stack([_line((0.1, 0.1), (0.5, 0.5))])
+    s1 = _row("S1", "none", 0, cand, 0, 5.0)
+    with pytest.raises(ValueError, match="candidate control points"):
+        a.cell_diagnostics([s1], {"E_arclen": 1.0})
+    s1["candidates_cp"] = cand.tolist()
+    trace = [_row("S3", "tsvec", k, cand, 0, e) for k, e in ((100, 4.0), (200, 3.0), (1000, 2.9))]
+    (r,), comps = a.cell_diagnostics([s1]+trace, {"E_arclen": 1.0, "E_param": None})
+    assert r["stagnation"] == "stagnated" and r["fail_end_E_param_x2"] is None and comps == []
+
+
+def test_confirm_counts_baseline_over_deadline_and_sun_e_param():
+    names = [f"conf_gmm_{900000+i}" for i in range(25)]
+    refs = [cell(shape=s, seed=str(k), objective=o, R_frozen=1, layout="none")
+            for s in names for k in range(3) for o in ("E_arclen", "E_param")]
+    curves, timing = [], []
+    for s in names:
+        for k in range(3):
+            for solver in a.SOLVERS:
+                for m, e in (("ray", 3.0), ("old500", 1.5)):
+                    base = dict(shape=s, seed=str(k), solver=solver, method=m, E_arclen=e,
+                                E_param=e, R_E_arclen=1, R_E_param=1)
+                    curves.append(cell(**base))
+                    slow = 1.2 if (m == "ray" and s == names[0]) else 1.0
+                    timing += [cell(iterations=str(b), repeat=i, measured_seconds=(b+1)*slow, **base)
+                               for b in a.BUDGETS for i in range(3)]
+    choices = {s: dict(baseline="ray", network="old500", seconds=110.,
+                       fixed=dict(ray=100, old500=100)) for s in a.SOLVERS}
+    report = a.confirm(choices, refs, curves, timing)
+    over = report["baseline_over_deadline"]["adam"]
+    assert over["over_deadline"] == 3 and over["measured"] == 75 and not over["descriptive_only"]
+    assert report["sun_e_param_agrees"] == {"100": True, "deadline": True}
+    sec = {(r["solver"], r["endpoint"]): r for r in report["secondary"]}
+    assert sec["sun", "100_E_param"]["rescue"] == 75

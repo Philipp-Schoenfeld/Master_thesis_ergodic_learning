@@ -245,18 +245,22 @@ def curves(a, method, n, steps, phi, start, streams, obstacle, walls):
     raw, projected, cp, calls, seconds = initial(a, method, n, steps, phi, start, streams, obstacle)
     base = sa.render_control_points(cp, B)
 
-    def row(stage, solver, k, x, prev):
+    def row(stage, solver, k, x, prev, pool_cp=None):
         metrics = describe(x, coeffs, start, obstacle, walls, prev)
         j = metrics["winner"]
+        extra = {} if pool_cp is None else dict(candidates_cp=np.asarray(pool_cp, np.float32).tolist())
         return dict(stage=stage, solver=solver, iterations=k, winner_xy=x[j].tolist(),
                     raw_start_error=float(np.linalg.norm(raw[j, 0]-start)),
                     polish_grad_calls=calls if stage == "S2" else 0,
-                    polish_seconds=seconds if stage == "S2" else 0., **metrics)
+                    polish_seconds=seconds if stage == "S2" else 0., **extra, **metrics)
 
+    # E2.7 needs S1 of the *final* winner index (jerk, component transitions), which can differ
+    # from the S1 winner, so the cell JSON keeps every candidate's control points (not the CSV).
     yield row("S0", "none", 0, raw, None)
-    yield row("S1", "none", 0, projected, raw)
+    yield row("S1", "none", 0, projected, raw,
+              cp if obstacle is None else sa.fit_control_points(projected, B))
     if obstacle is not None:
-        yield row("S2", "none", 0, base, projected)
+        yield row("S2", "none", 0, base, projected, cp)
     for name in a.solvers:
         budgets = checkpoints(name, a.budgets)
         for k, x in solve(name, cp, phi, coeffs[0], start, budgets, a.device, obstacle=obstacle):
@@ -332,6 +336,12 @@ def extended_reference(rows):
                        better=sum(e < frozen for e in energies) if frozen is not None else None)
 
 
+def start_seed(a, seed):
+    """Seed of the start stream; differs from ``seed`` only with --fixed_start_seed."""
+    fixed = getattr(a, "fixed_start_seed", None)
+    return seed if fixed is None else fixed
+
+
 def read_reference(a, config):
     if not re.fullmatch(r"[a-zA-Z0-9_-]+", a.reference_id):
         raise ValueError("Invalid reference ID")
@@ -350,10 +360,11 @@ def read_reference(a, config):
     refs = {}
     obstacle, _ = layout(a.obstacles)
     for shape, seed in itertools.product(config["targets"], a.seeds):
-        start = blind.common_start(rng_streams.RngStreams("RQ2", shape, seed), obstacle).astype(np.float32)
+        ref_seed = start_seed(a, seed)
+        start = blind.common_start(rng_streams.RngStreams("RQ2", shape, ref_seed), obstacle).astype(np.float32)
         refs[shape, seed] = {}
         for metric in ("E_param", "E_arclen"):
-            r = table[shape, seed, metric]
+            r = table[shape, ref_seed, metric]
             if (cfg["targets"][shape] != config["targets"][shape]
                     or int(r["restarts"]) != (16 if cfg["stability"] else 8)
                     or int(r["iterations"]) != cfg["budgets"][-1]
@@ -403,6 +414,9 @@ def parse(mode):
         p.add_argument("--steps", default="16")
         p.add_argument("--solvers", default=None)
         p.add_argument("--budgets", default=None, help="Comma-separated iteration checkpoints including 0")
+        p.add_argument("--fixed_start_seed", type=int, default=None,
+                       help="E2.7 isolated init sensitivity: take the start and its reference from "
+                            "this seed; --seeds then only vary the planner and solver streams")
         if mode == "timing":
             p.add_argument("--repeats", type=int, default=3)
     a = p.parse_args()
@@ -501,9 +515,13 @@ def run(mode="curves", evaluate=curves):
     jobs = list(itertools.product(shapes, a.seeds, a.methods, a.pools, a.steps))
     for index, (shape, seed, method, n, steps) in enumerate(jobs):
         streams = rng_streams.RngStreams("RQ2", shape, seed)
-        start = blind.common_start(streams, obstacle).astype(np.float32)
+        start = blind.common_start(rng_streams.RngStreams("RQ2", shape, start_seed(a, seed)),
+                                   obstacle).astype(np.float32)
         meta = dict(shape=shape, seed=seed, start_x=float(start[0]), start_y=float(start[1]),
                     layout=a.obstacles, method=method, pool=n, steps=steps)
+        if getattr(a, "fixed_start_seed", None) is not None:
+            # Only added when set, so regular cell file names stay unchanged.
+            meta["start_seed"] = a.fixed_start_seed
         file = cells/(hashlib.sha256(fingerprint.canonical_json(meta).encode()).hexdigest()[:24]+".json")
         if not file.exists():
             if time.monotonic() - started >= a.max_minutes*60:
@@ -518,6 +536,7 @@ def run(mode="curves", evaluate=curves):
         data = json.loads(file.read_text(encoding="utf-8"))
         for row in data:
             row.pop("winner_xy", None)
+            row.pop("candidates_cp", None)
             if refs:
                 for metric, ref in refs[shape, seed].items():
                     row["R_"+metric] = ref

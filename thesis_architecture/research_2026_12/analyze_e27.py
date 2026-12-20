@@ -134,37 +134,40 @@ def measurements(rows):
     return out
 
 
-def deadline_failure(times, seconds, ref, fixed=None):
+def deadline_failure(times, seconds, ref, fixed=None, metric="E_arclen"):
     if times is None:
         return None
     k = fixed if fixed is not None else max((k for k, (t, _) in times.items()
                                              if t <= seconds), default=-1)
-    result = failure(times[max(0, k)][1], ref)
+    result = failure(times[max(0, k)][1], ref, metric)
     if result is None:
         return None
     return 1 if k < 0 or times[k][0] > seconds else result
 
 
+def paired_contrast(pairs, total=75):
+    """Rescue/regression counts, per-density risk difference (baseline - network), CI and p."""
+    unit = defaultdict(list)
+    counts = dict(rescue=0, regression=0, both_fail=0, both_pass=0)
+    for (shape, seed), (b, n) in pairs.items():
+        if b is None or n is None:
+            continue
+        unit[shape].append((int(b), int(n)))
+        counts[{(1, 0): "rescue", (0, 1): "regression", (1, 1): "both_fail",
+                (0, 0): "both_pass"}[b, n]] += 1
+    rates = [np.mean(v, axis=0) for v in unit.values()]
+    d = [b-n for b, n in rates]
+    ci = stats.cluster_bootstrap_ci(d, stat=np.mean) if d else {}
+    if rates:
+        ci["risk_base"], ci["risk_net"] = np.mean(rates, axis=0)
+    return dict(**counts, **ci, missing=total-sum(counts.values()), p=stats.wilcoxon_units(d)["p"])
+
+
 def contrasts(pairs):
     """CONF25 only. Map (solver, endpoint) to {(shape, seed): (baseline, network)}."""
-    results = []
-    for solver in SOLVERS:
-        for endpoint in ("100", "deadline"):
-            unit = defaultdict(list)
-            counts = dict(rescue=0, regression=0, both_fail=0, both_pass=0)
-            for (shape, seed), (b, n) in pairs.get((solver, endpoint), {}).items():
-                if b is None or n is None:
-                    continue
-                unit[shape].append((int(b), int(n)))
-                counts[{(1, 0): "rescue", (0, 1): "regression", (1, 1): "both_fail",
-                        (0, 0): "both_pass"}[b, n]] += 1
-            rates = [np.mean(v, axis=0) for v in unit.values()]
-            d = [b-n for b, n in rates]
-            ci = stats.cluster_bootstrap_ci(d, stat=np.mean) if d else {}
-            if rates:
-                ci["risk_base"], ci["risk_net"] = np.mean(rates, axis=0)
-            results.append(dict(solver=solver, endpoint=endpoint, **counts, **ci,
-                                missing=75-sum(counts.values()), p=stats.wilcoxon_units(d)["p"]))
+    results = [dict(solver=solver, endpoint=endpoint,
+                    **paired_contrast(pairs.get((solver, endpoint), {})))
+               for solver in SOLVERS for endpoint in ("100", "deadline")]
     for row, adj in zip(results, stats.holm([r["p"] for r in results])["p_adj"]):
         row["holm"] = float(adj)
     return results
@@ -232,15 +235,16 @@ def freeze(refs, curves, timing):
 
 def confirm(choices, refs, curves, timing):
     """Keep the per-pair outcomes for auditing both forms of deadline."""
-    reference = {}
+    reference = {"E_arclen": {}, "E_param": {}}
     for r in refs:
-        if r["objective"] != "E_arclen" or r["layout"] != "none":
+        if r["objective"] not in reference or r["layout"] != "none":
             continue
         key = r["shape"], int(r["seed"])
-        if key in reference or not key[0].startswith("conf_") or key[1] not in range(3):
+        if (key in reference[r["objective"]] or not key[0].startswith("conf_")
+                or key[1] not in range(3)):
             raise ValueError("Invalid CONF25 key")
-        reference[key] = r
-    if len(reference) != 75 or len({s for s, _ in reference}) != 25:
+        reference[r["objective"]][key] = r
+    if len(reference["E_arclen"]) != 75 or len({s for s, _ in reference["E_arclen"]}) != 25:
         raise ValueError("Incomplete CONF25 grid")
     points, clock = {}, defaultdict(list)
     for source, timed in ((curves, False), (timing, True)):
@@ -251,31 +255,297 @@ def confirm(choices, refs, curves, timing):
                 continue
             key = r["shape"], int(r["seed"])
             arm = r["solver"], r["method"], key
-            f = failure(r, reference[key])
             if timed:
                 clock[arm].append(r)
             elif arm in points:
                 raise ValueError("Duplicate CONF25 point")
             else:
-                points[arm] = f
+                # E_param on the same (E_arclen-selected) winner; mandatory co-report for Sun (M2).
+                points[arm] = {m: failure(r, reference[m][key], m) if key in reference[m] else None
+                               for m in reference}
     pairs, detail = defaultdict(dict), []
+    over = {}
     for solver in SOLVERS:
         config = choices[solver]
-        for key, ref in sorted(reference.items()):
+        late = []
+        for key, ref in sorted(reference["E_arclen"].items()):
             outcomes = defaultdict(list)
             for m in (config["baseline"], config["network"]):
                 arm = solver, m, key
                 times = measurements(clock[arm])
-                outcomes["100"].append(points.get(arm))
+                point = points.get(arm, {})
+                outcomes["100"].append(point.get("E_arclen"))
+                outcomes["100_E_param"].append(point.get("E_param"))
                 for endpoint, fixed in (("deadline", None), ("fixed", config["fixed"][m])):
                     outcomes[endpoint].append(deadline_failure(times, config["seconds"], ref, fixed))
+                    pref = reference["E_param"].get(key)
+                    outcomes[endpoint+"_E_param"].append(
+                        deadline_failure(times, config["seconds"], pref, fixed, "E_param")
+                        if pref is not None else None)
+                if m == config["baseline"] and times is not None:
+                    late.append(times[100][0] > config["seconds"])
             for endpoint, values in outcomes.items():
                 pairs[solver, endpoint][key] = values
             detail.append(dict(shape=key[0], seed=key[1], solver=solver, outcomes=outcomes))
-    return dict(primary=contrasts(pairs), pairs=detail)
+        # Review #40 M1: share of baseline pairs whose own 100-step time exceeds the deadline;
+        # above 10 % the deadline comparison is reported descriptively only.
+        share = float(np.mean(late)) if late else None
+        over[solver] = dict(over_deadline=int(sum(late)), measured=len(late), share=share,
+                            descriptive_only=share is None or share > .10)
+    secondary = [dict(solver=s, endpoint=e, **paired_contrast(pairs.get((s, e), {})))
+                 for s in SOLVERS for e in ("fixed", "100_E_param", "deadline_E_param")]
+    # M2: no mitigation claim for Sun if the E_param direction contradicts E_arclen.
+    agree = {}
+    for endpoint in ("100", "deadline"):
+        main = paired_contrast(pairs.get(("sun", endpoint), {}))
+        alt = paired_contrast(pairs.get(("sun", endpoint+"_E_param"), {}))
+        signs = [np.sign(c.get("estimate", 0.)) for c in (main, alt)]
+        agree[endpoint] = bool(signs[0] == signs[1] and signs[0] != 0)
+    return dict(primary=contrasts(pairs), secondary=secondary, baseline_over_deadline=over,
+                sun_e_param_agrees=agree, pairs=detail)
+
+
+# ---------------------------------------------------------------------------------------------
+# Exploratory per-cell diagnostics (protocol #25 items 3-4); never part of the F2d family.
+# ---------------------------------------------------------------------------------------------
+FACTORS = (2., 1.5, 1.1)
+METRICS = ("E_arclen", "E_param")
+FAMILIES = ("gmm_complex", "gmm", "ana_poly_complex", "ana_poly", "organic")
+DENSE_POINTS = 512
+
+
+def family(name):
+    """Generator family from a VAL or CONF25 target name; everything else is a glyph."""
+    n = name.removeprefix("conf_").removeprefix("rand_")
+    for f in FAMILIES:
+        if n.startswith(f+"_") and n[len(f)+1:].isdigit():
+            return f
+    return "glyph"
+
+
+def density(name):
+    """Independent density unit: A and greek_upper_0 are the same density (P1)."""
+    return "A" if name == "greek_upper_0" else name
+
+
+def _rq():
+    if __package__:
+        from . import run_prior_quality as rq
+    else:
+        import run_prior_quality as rq
+    return rq
+
+
+def dense(cp):
+    """Evaluate the spline itself at DENSE_POINTS parameters (not the control polygon)."""
+    rq = _rq()
+    basis = rq.sa.bspline_basis(rq.B.shape[1], DENSE_POINTS)
+    return rq.sa.render_control_points(np.asarray(cp, np.float32), basis)
+
+
+def control_points(xy):
+    """Exact control points of a curve rendered with the runner basis (full column rank)."""
+    rq = _rq()
+    return rq.sa.fit_control_points(np.asarray(xy, np.float32)[None], rq.B)[0]
+
+
+def references(rows):
+    """{(shape, seed): {metric: (R, start)}} with only admissible, positive, finite values."""
+    out = defaultdict(dict)
+    for r in rows:
+        value = float(r["R_frozen"]) if r["R_frozen"] else np.nan
+        ok = valid(r) and np.isfinite(value) and value > 0
+        out[r["shape"], int(r["seed"]), r["layout"]][r["objective"]] = (
+            value if ok else None, (float(r["start_x"]), float(r["start_y"])))
+    return out
+
+
+def gmm_parameters(shape_set):
+    """Known mixture parameters (means, covs, weights) per target; other families are skipped."""
+    import json as _json
+    rq = _rq()
+    cs = rq.confirm_shapes
+    if shape_set == "CONF25":
+        items = ((name, params) for name, _, _, params in cs.definitions())
+    else:
+        with cs.ro_db.ro_connect(cs.DB) as db:
+            items = [(n, _json.loads(p)) for n, p in db.execute(
+                "SELECT DISTINCT shape_name,density_params FROM ergodic_pairs WHERE split='val'")]
+    return {n: (p["means"], p["covs"], p["weights"]) for n, p in items
+            if isinstance(p, dict) and {"means", "covs", "weights"} <= set(p)}
+
+
+def _passes(row, r, metric, factor):
+    if r is None:
+        return None
+    e = float(row[metric])
+    return int(not valid(row) or not np.isfinite(e) or e > factor*r)
+
+
+def cell_diagnostics(cell, ref, gmm=None):
+    """Per-solver diagnostics of one runner cell (list of row dicts from the cell JSON).
+
+    ``ref`` maps metric -> admissible R_frozen or None. Returns (solver_rows, component_rows).
+    """
+    rq = _rq()
+    meta = cell[0]
+    s1 = next(r for r in cell if r["stage"] == "S1")
+    if "candidates_cp" not in s1:
+        raise ValueError("Cell has no candidate control points; rerun with the current runner")
+    cand = np.asarray(s1["candidates_cp"], np.float32)
+    # Control: the stored candidates reproduce the stored S1 winner path.
+    if np.abs(rq.sa.render_control_points(cand[s1["winner"]], rq.B)
+              - np.asarray(s1["winner_xy"])).max() > 1e-5:
+        raise ValueError("S1 candidates do not reproduce the stored S1 winner")
+    base = next(r for r in cell if r["stage"] == ("S1" if meta["layout"] == "none" else "S2"))
+    start = np.array([meta["start_x"], meta["start_y"]], float)
+    out, comps = [], []
+    for solver in sorted({r["solver"] for r in cell if r["stage"] == "S3"}):
+        trace = sorted((r for r in cell if r["solver"] == solver), key=lambda r: r["iterations"])
+        at = {r["iterations"]: r for r in trace}
+        end = trace[-1]["iterations"]
+        row = dict(shape=meta["shape"], seed=meta["seed"], start_seed=meta.get("start_seed"),
+                   layout=meta["layout"], method=meta["method"], pool=meta["pool"],
+                   solver=solver, end=end, family=family(meta["shape"]),
+                   length_end=float(at[end]["length"]),
+                   long_path=bool(at[end]["length"] > rq.LENGTH),
+                   s1_winner=s1["winner"], end_winner=at[end]["winner"],
+                   winner_switch=bool(s1["winner"] != at[end]["winner"]),
+                   init_hash=hashlib.sha256(cand.tobytes()).hexdigest()[:16])
+        for metric in METRICS:
+            for factor in FACTORS:
+                tag = f"{metric}_x{factor:g}"
+                for point in (100, end):
+                    label = "100" if point == 100 else "end"
+                    row[f"fail_{label}_{tag}"] = (_passes(at[point], ref.get(metric), metric, factor)
+                                                  if point in at else None)
+                r = ref.get(metric)
+                hits = [k for k, x in [(0, base)] + sorted(at.items())
+                        if r is not None and _passes(x, r, metric, factor) == 0]
+                row[f"first_pass_{tag}"] = min(hits) if hits else None
+        curve = {0: float(base["E_arclen"]) if valid(base) else np.nan}
+        curve.update({k: float(x["E_arclen"]) if valid(x) else np.nan for k, x in at.items()})
+        row["stagnation"] = stagnation(curve, end, row["fail_end_E_arclen_x2"])
+        # Jerk relative to the S1 path of the *final* winner index (protocol #25 item 3).
+        j = at[end]["winner"]
+        own = rq.smoothness(rq.sa.render_control_points(cand[j], rq.B))
+        for key in ("jerk_constant", "jerk_param"):
+            row[f"jerk_ratio_{key}"] = (float(at[end][key])/own[key] if own[key] > 0 else None)
+            row[f"jerk_loss_{key}"] = jerk_loss(dict(winner=j, **own), dict(at[end]), key)
+        if gmm is not None:
+            before = {i: (m, d, s) for i, m, d, s in missed_modes(dense(cand[j]), start, *gmm)}
+            after = list(missed_modes(dense(control_points(at[end]["winner_xy"])), start, *gmm))
+            for i, miss, dist, small in after:
+                comps.append(dict(shape=meta["shape"], seed=meta["seed"], method=meta["method"],
+                                  solver=solver, component=i, distance=dist, far=dist >= .5,
+                                  small_far=small, missed_s1=before[i][0], missed_end=miss,
+                                  transition={(True, False): "found", (False, True): "lost",
+                                              (True, True): "kept_missed",
+                                              (False, False): "kept_found"}[before[i][0], miss]))
+            row["components"] = len(after)
+            row["any_missed_end"] = bool(any(m for _, m, _, _ in after)) if after else None
+        out.append(row)
+    return out, comps
+
+
+def unit_rate(rows, field):
+    """Density-weighted rate: mean over seeds within a density, then mean over densities."""
+    units = defaultdict(list)
+    for r in rows:
+        if r.get(field) is not None:
+            units[density(r["shape"])].append(float(r[field]))
+    return dict(rate=float(np.mean([np.mean(v) for v in units.values()])) if units else None,
+                n=sum(map(len, units.values())), densities=len(units),
+                missing=sum(r.get(field) is None for r in rows))
+
+
+def init_sensitivity(rows):
+    """Ratio of highest to lowest valid end value over the three seeds per arm; flags duplicates."""
+    groups = defaultdict(dict)
+    for r in rows:
+        groups[r["solver"], r["method"], r["shape"], r.get("start_seed")][int(r["seed"])] = r
+    out = []
+    for (solver, method, shape, fixed), by_seed in sorted(groups.items(), key=str):
+        values = {s: r["end_value"] for s, r in by_seed.items()}
+        out.append(dict(solver=solver, method=method, shape=shape, start_seed=fixed,
+                        sensitive=sensitivity(values),
+                        duplicates=len(by_seed)-len({r["init_hash"] for r in by_seed.values()})))
+    return out
+
+
+def diagnose(cells_dir, reference_rows, shape_set, pool=16):
+    refs = references(reference_rows)
+    gmms = gmm_parameters(shape_set)
+    rows, comps = [], []
+    for path in sorted(Path(cells_dir).glob("*.json")):
+        cell = json.loads(path.read_text(encoding="utf-8"))
+        meta = cell[0]
+        if (meta["pool"], meta["steps"]) != (pool, 16):
+            continue
+        key = meta["shape"], meta.get("start_seed", meta["seed"]), meta["layout"]
+        entry = refs.get(key, {})
+        ref = {}
+        for metric in METRICS:
+            value, start = entry.get(metric, (None, None))
+            if start is not None and not np.allclose(start, (meta["start_x"], meta["start_y"]),
+                                                     atol=1e-7, rtol=0):
+                raise ValueError("Unpaired reference start")
+            ref[metric] = value
+        r, c = cell_diagnostics(cell, ref, gmms.get(meta["shape"]))
+        for x in r:
+            final = next(y for y in cell if y["solver"] == x["solver"] and y["iterations"] == x["end"])
+            x["end_value"] = float(final["E_arclen"]) if valid(final) else np.nan
+        rows += r
+        comps += c
+    return rows, comps
+
+
+def diagnose_main(argv):
+    parser = argparse.ArgumentParser(description="E2.7 exploratory per-cell diagnostics")
+    parser.add_argument("reference", type=Path, help="best_known.csv of the paired E2.0 run")
+    parser.add_argument("cells", type=Path, help="cells/ folder of a run_prior_quality curves run")
+    parser.add_argument("output", type=Path, help="Output prefix (files must not exist)")
+    parser.add_argument("--shape_set", choices=["VAL", "CONF25"], default="VAL")
+    parser.add_argument("--pool", type=int, default=16, help="Candidate pool (16 = protocol)")
+    args = parser.parse_args(argv)
+    with args.reference.open(encoding="utf-8-sig", newline="") as stream:
+        rows, comps = diagnose(args.cells, list(csv.DictReader(stream)), args.shape_set, args.pool)
+    fields = [k for k in rows[0] if k not in ("end_value",)] if rows else []
+    summary = {}
+    for solver in SOLVERS:
+        for method in sorted({r["method"] for r in rows}):
+            arm = [r for r in rows if (r["solver"], r["method"]) == (solver, method)]
+            if not arm:
+                continue
+            strata = dict(all=arm, **{f"family={f}": [r for r in arm if r["family"] == f]
+                                      for f in sorted({r["family"] for r in arm})},
+                          long_path=[r for r in arm if r["long_path"]],
+                          short_path=[r for r in arm if not r["long_path"]])
+            summary[f"{solver}/{method}"] = {
+                name: {f: unit_rate(group, f) for f in fields
+                       if f.startswith(("fail_", "jerk_loss_", "winner_switch", "any_missed"))}
+                for name, group in strata.items()}
+    out = dict(rows=len(rows), components=len(comps), summary=summary,
+               stagnation={f"{r['solver']}/{r['method']}": None for r in rows},
+               sensitivity=init_sensitivity(rows))
+    for key in out["stagnation"]:
+        solver, method = key.split("/")
+        cats = [r["stagnation"] for r in rows if (r["solver"], r["method"]) == (solver, method)]
+        out["stagnation"][key] = {c: cats.count(c) for c in sorted(set(cats))}
+    for suffix, table in (("_cells.csv", rows), ("_components.csv", comps)):
+        if table:
+            with Path(str(args.output)+suffix).open("x", newline="", encoding="utf-8") as stream:
+                writer = csv.DictWriter(stream, fieldnames=list(table[0]))
+                writer.writeheader()
+                writer.writerows(table)
+    with Path(str(args.output)+"_summary.json").open("x", encoding="utf-8") as stream:
+        stream.write(json.dumps(out, indent=1, default=str))
 
 
 def main():
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "diagnose":
+        return diagnose_main(sys.argv[2:])
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("reference", "curves", "timing", "output"):
         parser.add_argument(name, type=Path)
