@@ -2,6 +2,20 @@
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-20, 02:05 MEZ (Claude Code, Auswerteskript E1, E2.2T gekettet)
+
+| Arbeitspaket | Stand |
+|---|---|
+| E1.1 Hauptlauf | **läuft** planmäßig, 460/2 100 Missionen um 02:00; voraussichtlich fertig 20.12. gegen 17:30 |
+| E2.1/E2.2 (Solverkurven gegen R*) | gekettet hinter E1.1 (≈ 8 h) |
+| E2.2T (gemessene Zeit) | **gekettet** hinter E2.1 (`runs/logs/e2_2t_chain.ps1`, ≈ 2 h). 10 Formen vorab per festem Zufallsseed je Familie gezogen, bevor E2.1-Ergebnisse vorlagen |
+| Auswerteskript E1 (`analyze_e1.py`, #22) | **fertig**, 6 neue Tests, gesamt 102 Tests bestanden. Probelauf an 2 Pilotmissionen plausibel (H bei D = 0 exakt gleich H0, AK etwa 20 s je Mission) |
+| Plan-Review Runde 2 (#18) | **nicht selbst erledigt**: Der Planautor darf sich nicht selbst freigeben. Wartet auf Codex (ab 23.12.) bzw. Antigravity. Plan bleibt „pending independent review“ |
+
+Neueste Befunde
+- **Auswertung E1 bereit:** Sobald E1.1 fertig ist, liefert ein Befehl je Mission und Distanzhorizont (0 bis 60) die Belief-Kennzahlen, die anhaltende Erholung bei 0,75/0,90/0,95, den Informationsgewinn je Runde (pro Meter und pro Sekunde) und eine Übersicht je Methode × Kernel. Missionen mit gestörter Zeitmessung werden markiert.
+- **Nächste Schritte:** gepaarte Kontraste mit Holm-Korrektur für RQ1 (neue Teilaufgabe), W8-Plan und Präregistrierung, danach Vollauswertung von E1.1.
+
 ## Stand 2026-12-20, 01:55 MEZ (Claude Code, #17 abgeschlossen)
 
 | Arbeitspaket | Stand |
