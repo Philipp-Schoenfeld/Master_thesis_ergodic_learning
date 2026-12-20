@@ -2,6 +2,11 @@
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-20, 04:20 MEZ (Claude Code, #29 W8-CLI und Leckage-Test)
+
+- **#25** wartet weiter auf die GPU-Kette: E1.1 1117/2100 Missionen um 04:14, Ende eher gegen 19 Uhr. Danach laufen E2.1, E2.2T und die E2.7-VAL-Kette (bis ca. 21.12. mittags). CONF25 bleibt bis zum Codex-Review #42 gesperrt.
+- **#29 weiter:** `w8/candidates.py` (BB0 DiT-12, BB1 altes U-Net, BB2 unet2, BB3 DiT-6) erzeugt bitgleiche Startgewichte zur Worktree-Factory, und die Parameterzahlen entsprechen dem Plan. `w8/train_w8.py` ist die CLI mit Fingerprint, Resume, Zeitbudget und Log-Zusammenfassung (Parameter, s/Update Median/p90, Spitzenspeicher, warme Inferenz-ms). Das Rezept stimmt in allen Feldern mit den P1/P2-Konfigurationen überein. **Leckage-Test:** keine LM-Trainingsdichte liegt nahe an einer VAL- oder CONF25-Dichte (kleinstes H = 0,148). CPU-Smokes für alle vier Backbones bestanden. 21 W8-Tests bestehen. Offen in #29: `eval_w8.py` (Q-Metrik über die Stufe-A-Auswertung) und GPU-Smokes, sobald die GPU frei ist.
+
 ## Stand 2026-12-20, 04:20 MEZ (Claude Code, #29 W8-Harness Kern)
 
 - **#25** weiter blockiert durch die GPU-Kette (E1.1 ca. 1090/2100, Ende ca. 17:30; danach E2.1 → E2.2T → E2.7-VAL-Kette bis ca. 21.12. 09:00). Nichts an der Kette geändert.

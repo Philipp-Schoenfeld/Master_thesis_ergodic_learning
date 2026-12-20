@@ -25,7 +25,8 @@ _THESIS = _RESEARCH.parent
 REPO_ROOT = _THESIS.parent
 DEFAULT_DB = REPO_ROOT / 'transfer' / 'ergodic_dataset_lm_nxi25.db'
 
-for _p in (str(_RESEARCH), str(_THESIS), str(_THESIS / 'ergodic_dataset_generator')):
+for _p in (str(_RESEARCH), str(_THESIS), str(_THESIS / 'ergodic_dataset_generator'),
+           str(REPO_ROOT / 'bsplinax-main')):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
@@ -69,10 +70,12 @@ def load_split(db=DEFAULT_DB, split: str = 'train', nxi: int = 25, grid_res: int
         if cp.shape[0] != nxi:
             raise ValueError(f'control_points has {cp.shape[0]} points, expected {nxi}')
         if dparams not in seen:
+            # Normalize in float64, then cast (same order as the worktree's _load_shapes).
             grid, _, _ = pdf_on_grid(json.loads(dparams), resolution=grid_res)
-            grid = np.asarray(grid, dtype=np.float32)
+            grid = np.array(grid, dtype=np.float64)
             if grid.max() > 0:
-                grid = grid / grid.max()
+                grid /= grid.max()
+            grid = grid.astype(np.float32)
             seen[dparams] = len(grids)
             grids.append(grid)
             params.append(dparams)
