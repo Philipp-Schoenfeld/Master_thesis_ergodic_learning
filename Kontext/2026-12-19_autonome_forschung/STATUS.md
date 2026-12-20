@@ -2,6 +2,18 @@
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-20, 02:15 MEZ (Claude Code, Review W5a)
+
+| Arbeitspaket | Stand |
+|---|---|
+| E1.1 Hauptlauf | **läuft**, 503/2 100 Missionen um 02:06; voraussichtlich fertig 20.12. gegen 17:30 |
+| W5a RQ3-Archivanalysen (#26) | **unabhängig geprüft** (Claude Code als Nichtautor, `reviews/w5a_review_r1.md`): freigegeben mit kleinen Korrekturen. Alle CSVs bitgenau reproduziert, Archive unverändert. Ergebnisse gelten als geprüft, aber explorativ |
+| Plan-Review Runde 2 (#18) | weiter offen, nur durch Nichtautor möglich (Codex ab 23.12. bzw. Antigravity) |
+
+Neueste Befunde
+- **W5a hält der Prüfung stand:** Präfixkürzung, Holm-Werte, Paarung von s5 und s7, G0-Anteile und Gruppengewinne stimmen nachgerechnet. Korrigiert wurde eine falsche Nebenbehauptung: Die Evidenzkarte nennt für C19/C20 doch die richtige Quelle. Präzisiert wurde, dass „Δ bei D20“ in s0/s1 nicht bei gleicher Strecke misst (4,0 bzw. 0,36 Abstand).
+- **Showcase-Vorteil von unet630 ist breit:** Er zeigt sich in allen 5 Stressfamilien und bei 22 von 25 Formen. Auf Familienebene ist mit nur 5 Clustern aber keine formale Signifikanz erreichbar.
+
 ## Stand 2026-12-20, 02:05 MEZ (Claude Code, Auswerteskript E1, E2.2T gekettet)
 
 | Arbeitspaket | Stand |
