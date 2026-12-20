@@ -7,6 +7,7 @@ Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entsch
 - **E2.7-Code vollständig für VAL und CONF25** (noch ohne Daten). Der RQ2-Runner speichert jetzt alle 16 Kandidaten je Zelle. So lässt sich prüfen, ob die Verfeinerung eine Bahn wirklich verbessert oder nur ein anderer Kandidat gewinnt. Neu ist außerdem ein fester Start mit drei Planner-Seeds für die isolierte Initialisierungsempfindlichkeit. Die Änderung kam vor dem Start von E2.1, damit dessen Resume nicht scheitert.
 - **Diagnosen** liegen als `analyze_e27.py diagnose` vor: Ausfall bei 100 Schritten und am Ende, Faktoren 2/1,5/1,1, E_param, Stagnation, Ruck gegenüber der eigenen Startbahn, verfehlte GMM-Moden und Strata. Die CONF25-Bestätigung zählt Baselinepaare über der Deadline und prüft bei Sun die E_param-Richtung. 10 Tests bestehen, die Smokes für Runner und Zeitmessung laufen.
 - **Review-Status:** Ein Codex-Review dieser Änderungen steht vor teuren CONF25-Läufen aus. **W3** E1.1 um 03:36 bei 1077/2100 Missionsdateien, Kette unverändert.
+- **W3 #39:** Die RQ1-Statistik `analyze_e1_stats.py` ist jetzt getestet: 10 F1-Kontraste mit Holm, Erholung, beste Methode je Horizont und Info-Gewinn je Runde. 6 synthetische Tests bestehen, der Pilot läuft durch. Methodennamen stimmen mit E1.1 überein. Der Lauf auf E1.1 folgt nach dessen Ende und `analyze_e1.py`.
 
 ## Stand 2026-12-20, 03:35 MEZ (Claude Code, #40/#41 E2.7-Freigabe)
 
