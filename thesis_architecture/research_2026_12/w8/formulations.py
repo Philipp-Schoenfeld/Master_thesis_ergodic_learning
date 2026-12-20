@@ -69,10 +69,11 @@ def cfm_loss(model, x1, particles, *, p_drop=0.0, ergodic=None, streams=None, fp
 
 @torch.no_grad()
 def cfm_sample(model, particles, *, n=1, nxi=25, nd=2, steps=16, cfg=2.0, start=None,
-               generator=None):
+               generator=None, x0=None):
     """Euler integration with classifier-free guidance v = v_null + w (v_cond - v_null).
 
-    ``particles``: (N, 3) or (1|n, N, 3); ``start``: (2,) or (1|n, 2). Returns (n, nxi, nd)."""
+    ``particles``: (N, 3) or (1|n, N, 3); ``start``: (2,) or (1|n, 2); ``x0``: optional fixed
+    source noise (n, nxi, nd) for paired evaluation (stage A pairing). Returns (n, nxi, nd)."""
     device = next(model.parameters()).device
     if particles.ndim == 2:
         particles = particles[None]
@@ -85,7 +86,12 @@ def cfm_sample(model, particles, *, n=1, nxi=25, nd=2, steps=16, cfg=2.0, start=
         if start_b.shape[0] == 1 and n > 1:
             start_b = start_b.expand(n, -1)
         start_b = start_b.contiguous()
-    x = torch.randn(n, nxi, nd, device=device, generator=generator)
+    if x0 is not None:
+        if tuple(x0.shape) != (n, nxi, nd):
+            raise ValueError(f'x0 has shape {tuple(x0.shape)}, expected {(n, nxi, nd)}')
+        x = x0.to(device=device, dtype=torch.float32).clone()
+    else:
+        x = torch.randn(n, nxi, nd, device=device, generator=generator)
     mask = torch.cat([torch.zeros(n, dtype=torch.bool, device=device),
                       torch.ones(n, dtype=torch.bool, device=device)])
     pb = torch.cat([particles, particles])

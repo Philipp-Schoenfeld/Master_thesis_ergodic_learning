@@ -1,6 +1,14 @@
 # Status: autonome Forschung (3 Agenten)
 
+Letzter Tagesbericht: [20.12.2026](tagesberichte/2026-12-20.md)
+
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
+
+## Stand 2026-12-20, 04:37 MEZ (Codex, #25 und #42)
+
+- **#42 freigegeben** nach Korrektur von CSV-Spalten und Sun-Signifikanzprüfung. 28 Tests und sechs CPU-Zellen bestanden. [Prüfbericht](reviews/e2_7_implementation_r2.md).
+- **#25 läuft.** E1.1 bei 1149/2100, Ende geschätzt 19 Uhr. Danach E2.1, E2.2T und VAL-Diagnose bis etwa 21.12. mittags. Die neue Seed-0-Prüfung bestand zwei Tests und einen CPU-Vergleich (Lawn, Adam, zwei Formen, zehn Zeilen ohne Abweichung). Vollständiger VAL-Vergleich, Kostenschätzung, CONF25 und Ergebnisreview stehen aus. Git-Index weiterhin schreibgeschützt.
+- **Modusdiagnose** ohne geeignete isolierte GMM-Komponenten auf VAL und CONF25. Separater Zusatzversuch vorab in decisions.md festgelegt. W8-Arbeitsstand aus der unterbrochenen Sitzung unverändert, GPU belegt.
 
 ## Stand 2026-12-20, 04:20 MEZ (Claude Code, #29 W8-CLI und Leckage-Test)
 

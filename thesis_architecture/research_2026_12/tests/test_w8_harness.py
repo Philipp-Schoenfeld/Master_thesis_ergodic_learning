@@ -128,6 +128,37 @@ def test_resume_exact_with_same_recipe(tmp_path):
         'u000003.pt', 'u000006.pt', 'u000010.pt']
 
 
+def test_default_milestones_cover_screening_and_full_horizon():
+    r = Recipe()
+    assert r.milestones[:6] == (1998, 3996, 6660, 9990, 11655, 13320)
+    assert r.milestones[-1] == r.epochs * 666 == 119880
+    assert all(b - a == 13320 for a, b in zip(r.milestones[5:], r.milestones[6:]))
+    assert set(r.ema_snapshot_steps) <= set(r.milestones)
+
+
+def test_snapshots_keep_emas_only_at_ema_steps_and_periodic_checkpoints(tmp_path, monkeypatch):
+    import w8.trainer as trainer_mod   # the module object train_loop was imported from
+    saved = []
+    real = trainer_mod._atomic_save
+
+    def spy(obj, path):
+        saved.append((path.name, obj['cursor']['step']))
+        real(obj, path)
+    monkeypatch.setattr(trainer_mod, '_atomic_save', spy)
+    data = synthetic_data()
+    tr = make(recipe(max_updates=7, milestones=(3, 6), ema_snapshot_steps=(6,)))
+    train_loop(tr, data, tmp_path, checkpoint_every=2)
+    snaps = {p.name: torch.load(p, map_location='cpu', weights_only=True)
+             for p in (tmp_path / 'snapshots').iterdir()}
+    assert sorted(snaps) == ['u000003.pt', 'u000006.pt', 'u000007.pt']
+    assert snaps['u000003.pt']['ema_state_dicts'] == {} and snaps['u000007.pt']['ema_state_dicts'] == {}
+    assert set(snaps['u000006.pt']['ema_state_dicts']) == {'0.999', '0.9999'}
+    ck_steps = [s for n, s in saved if n == 'checkpoint_last.pt']
+    assert ck_steps == [2, 3, 4, 6, 7]   # periodic (2, 4), milestones (3, 6), final (7)
+    ck = torch.load(tmp_path / 'checkpoint_last.pt', map_location='cpu', weights_only=True)
+    assert set(ck['ema_state_dicts']) == {'0.999', '0.9999'}   # checkpoints always keep EMAs
+
+
 def test_fresh_start_refuses_existing_checkpoint(tmp_path):
     data = synthetic_data()
     train_loop(make(recipe(max_updates=2)), data, tmp_path)

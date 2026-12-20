@@ -69,13 +69,18 @@ class Recipe:
     bspline_deg: int = 5
     seed: int = 42
     max_updates: int = 0              # 0 = full horizon
-    milestones: tuple = (1998, 3996, 6660, 9990, 11655, 13320)
+    # Screening snapshots, then every 13 320 updates up to the full horizon (plan section 2).
+    milestones: tuple = (1998, 3996, 6660, 9990, 11655) + tuple(range(13320, 119881, 13320))
+    # Snapshots store both EMAs only at these steps (raw weights at every milestone); the
+    # screening evaluates raw weights, EMAs matter for the full runs. Disk budget, decisions.md.
+    ema_snapshot_steps: tuple = (13320, 119880)
     extra: dict = field(default_factory=dict)
 
     def to_json(self) -> dict:
         d = asdict(self)
         d['scale_range'] = list(self.scale_range)
         d['milestones'] = list(self.milestones)
+        d['ema_snapshot_steps'] = list(self.ema_snapshot_steps)
         return d
 
 
@@ -158,9 +163,10 @@ class W8Trainer:
 
     # -- state ----------------------------------------------------------------------------
     def state(self, kind: str) -> dict:
+        with_ema = kind != 'snapshot' or self.cursor['step'] in self.recipe.ema_snapshot_steps
         ck = dict(kind=kind, recipe=self.recipe.to_json(), cursor=dict(self.cursor),
                   model_state_dict=self.model.state_dict(),
-                  ema_state_dicts={str(d): e for d, e in self.emas.items()})
+                  ema_state_dicts={str(d): e for d, e in self.emas.items()} if with_ema else {})
         if kind != 'snapshot':
             ck.update(optimizer_state_dict=self.opt.state_dict(),
                       scheduler_state_dict=self.scheduler.state_dict(),
@@ -219,13 +225,15 @@ class _StopFlag:
 
 
 def train_loop(trainer: W8Trainer, data: tuple, run_dir, *, resume: bool = False,
-               max_minutes: float = 0.0, log_every: int = 1) -> dict:
+               max_minutes: float = 0.0, log_every: int = 1, checkpoint_every: int = 666) -> dict:
     """Train until ``max_updates`` (or the full horizon), a signal or the time budget.
 
     ``data`` = (clean targets, density index, grids) from ``data.tile_copies``. The epoch
     permutation comes from the ``epoch`` stream. Unlike the worktree trainer (which restarts an
     unfinished epoch), the checkpoint stores the current permutation, the cursor and every stream
-    state, so a resume continues exactly where the run stopped (tested: resume == uninterrupted)."""
+    state, so a resume continues exactly where the run stopped (tested: resume == uninterrupted).
+    ``checkpoint_every``: additional crash-safety checkpoint interval in updates (0 = milestones
+    only); it does not change the numerics because the resume is exact."""
     r = trainer.recipe
     run_dir = pathlib.Path(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -274,6 +282,8 @@ def train_loop(trainer: W8Trainer, data: tuple, run_dir, *, resume: bool = False
                 if step in r.milestones:
                     _atomic_save(dict(trainer.state('checkpoint'), perm=perm), ck_path)
                     _publish_snapshot(trainer, run_dir)
+                elif checkpoint_every and step % checkpoint_every == 0:
+                    _atomic_save(dict(trainer.state('checkpoint'), perm=perm), ck_path)
                 if flag.signum is not None:
                     reason = 'signal'
                     break
