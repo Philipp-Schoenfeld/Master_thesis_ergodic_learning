@@ -1,6 +1,9 @@
 {
  "note": "CPU analysis jobs (analyze_e1.py / pytest, torch threads=1) that ran while E1.1 was timing missions. Effect expected to be small (1 of 12 hardware threads), but missions overlapping these windows are flagged 'contended' by analyze_e1.py and excluded from compute-time claims. Distance-based results are unaffected.",
  "windows": [
+  {"window_start": "2026-12-20T16:37:00", "window_end": "2026-12-20T16:56:00", "what": "session 50: E2.7/W8 pytest (default threads), eval_w8 vs stage A CPU check, analyze_e1 timing probe (6 missions)"},
+  {"window_start": "2026-12-20T03:55:00", "window_end": "2026-12-20T04:45:00", "what": "sessions 46-49 (reconstructed from output mtimes): W8 leakage check (6 min CPU), W8 CPU smokes and tests, E2.7 CPU smokes e27_r2_mixed_cpu / e27_repro_cpu_0435 and tests"},
+  {"window_start": "2026-12-20T03:25:00", "window_end": "2026-12-20T03:40:00", "what": "E2.7 CPU smokes e27_fixed_smoke / e27_timing_smoke (reconstructed from output mtimes)"},
   {"window_start": "2026-12-20T03:19:00", "window_end": "2026-12-20T03:21:00", "what": "#25 CPU analysis tests"},
   {"window_start": "2026-12-20T03:16:00", "window_end": "2026-12-20T03:17:00", "what": "#24 CPU threshold tests"},
   {"window_start": "2026-12-20T03:10:00", "window_end": "2026-12-20T03:13:00", "what": "#21 AK replay, library tests and CPU solver review"},

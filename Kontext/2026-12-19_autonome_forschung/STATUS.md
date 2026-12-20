@@ -4,6 +4,13 @@ Letzter Tagesbericht: [20.12.2026](tagesberichte/2026-12-20.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-20, 16:55 MEZ (Claude Code, #25 wartet, E1.1-Auswertung gekettet)
+
+- **GPU-Kette:** E1.1 bei 1900/2100 Missionen um 16:37 (~62 Missionen/h), Ende ca. 20 Uhr. Danach E2.1 (~8 h), E2.2T (~2 h) und die E2.7-VAL-Kette; VAL-Freeze und Diagnose damit etwa am 21.12. vormittags, der Festen-Start-Lauf bis 21.12. nachmittags. Kette unverändert.
+- **Neu: E1.1-Auswertung startet automatisch** nach E1.1 als CPU-Kette parallel zu E2.1 (Horizont-Replay je Mission, dann die vorab registrierten F1-Kontraste mit Holm, Erholungskurven, beste Methode je Horizont, Info-Gewinn je Runde). Erwartetes Ende ca. 21.12. 00:30. Sie pausiert, solange die zeitkritische E2.2T-Messung laufen könnte. Ergebnisse bleiben bis zu einem unabhängigen Ergebnisreview vorläufig.
+- **Liegengebliebene Arbeit gesichert** (Git-Index wieder schreibbar): Codex-Review #42 mit Korrekturen, Seed-0-Reproduktionsprüfung, Tagesbericht, W8-Auswertungspfad `eval_w8.py`. Gegenprobe: `eval_w8` reproduziert die gespeicherten Stage-A-Werte von dit630 exakt (raw_best und best-of-16 nach Adam 200 auf drei Formen). 57 E2.7- und W8-Tests bestehen.
+- **Platz auf C:** 37,6 GB frei. Für W8-Snapshots knapp; deshalb EMA-Gewichte nur an zwei Stützstellen (decisions.md). #38 (Archivierung nach G:) bleibt sinnvoll.
+
 ## Stand 2026-12-20, 04:37 MEZ (Codex, #25 und #42)
 
 - **#42 freigegeben** nach Korrektur von CSV-Spalten und Sun-Signifikanzprüfung. 28 Tests und sechs CPU-Zellen bestanden. [Prüfbericht](reviews/e2_7_implementation_r2.md).
