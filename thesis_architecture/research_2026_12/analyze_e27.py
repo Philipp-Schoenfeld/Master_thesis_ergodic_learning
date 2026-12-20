@@ -2,6 +2,7 @@
 import argparse
 import csv
 import hashlib
+from functools import lru_cache
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -78,14 +79,12 @@ def jerk_loss(initial, final, key="jerk_constant"):
     return float(final[key]) > 2*j if j > 0 else None
 
 
-def missed_modes(path, start, means, covs, weights):
-    """Return isolated component index, miss, distance and small/far flag."""
-    x, mu, c, w = map(lambda a: np.asarray(a, float), (path, means, covs, weights))
-    if (len(x) < 2 or len(mu) != len(c) or len(w) != len(c) or
-            not all(np.isfinite(a).all() for a in (x, mu, c, w, start)) or
-            np.any(w <= 0) or not np.allclose(c, c.transpose(0, 2, 1))
-            or np.any(np.linalg.eigvalsh(c) <= 0)):
-        raise ValueError("Invalid path or mixture")
+@lru_cache(maxsize=64)
+def isolated_components(means_bytes, covs_bytes):
+    """Cache only geometry, independent of start, path, weights and solver."""
+    mu = np.frombuffer(means_bytes, dtype=float).reshape(-1, 2)
+    c = np.frombuffer(covs_bytes, dtype=float).reshape(-1, 2, 2)
+    isolated = []
     for i, center in enumerate(mu):
         # Minimax of the two squared Mahalanobis distances via convex duality.
         def separated(j):
@@ -99,6 +98,20 @@ def missed_modes(path, start, means, covs, weights):
 
         if not all(separated(j) for j in range(len(mu)) if i != j):
             continue
+        isolated.append(i)
+    return tuple(isolated)
+
+
+def missed_modes(path, start, means, covs, weights):
+    """Return isolated component index, miss, distance and small/far flag."""
+    x, mu, c, w = map(lambda a: np.asarray(a, float), (path, means, covs, weights))
+    if (len(x) < 2 or len(mu) != len(c) or len(w) != len(c) or
+            not all(np.isfinite(a).all() for a in (x, mu, c, w, start)) or
+            np.any(w <= 0) or not np.allclose(c, c.transpose(0, 2, 1))
+            or np.any(np.linalg.eigvalsh(c) <= 0)):
+        raise ValueError("Invalid path or mixture")
+    for i in isolated_components(mu.tobytes(), c.tobytes()):
+        center = mu[i]
         z = np.linalg.solve(np.linalg.cholesky(c[i]), (x-center).T).T
         a, b = z[:-1], np.diff(z, axis=0)
         norm = (b*b).sum(1)
@@ -294,14 +307,16 @@ def confirm(choices, refs, curves, timing):
                             descriptive_only=share is None or share > .10)
     secondary = [dict(solver=s, endpoint=e, **paired_contrast(pairs.get((s, e), {})))
                  for s in SOLVERS for e in ("fixed", "100_E_param", "deadline_E_param")]
-    # M2: no mitigation claim for Sun if the E_param direction contradicts E_arclen.
+    # M2: check direction and significance. Secondary p stays outside F2d.
+    primary = contrasts(pairs)
     agree = {}
     for endpoint in ("100", "deadline"):
-        main = paired_contrast(pairs.get(("sun", endpoint), {}))
-        alt = paired_contrast(pairs.get(("sun", endpoint+"_E_param"), {}))
+        main = next(r for r in primary if r["solver"] == "sun" and r["endpoint"] == endpoint)
+        alt = next(r for r in secondary if r["solver"] == "sun" and r["endpoint"] == endpoint+"_E_param")
         signs = [np.sign(c.get("estimate", 0.)) for c in (main, alt)]
-        agree[endpoint] = bool(signs[0] == signs[1] and signs[0] != 0)
-    return dict(primary=contrasts(pairs), secondary=secondary, baseline_over_deadline=over,
+        agree[endpoint] = bool(signs[0] == signs[1] and signs[0] != 0
+                               and (main["holm"] <= .05) == (alt["p"] <= .05))
+    return dict(primary=primary, secondary=secondary, baseline_over_deadline=over,
                 sun_e_param_agrees=agree, pairs=detail)
 
 
@@ -355,7 +370,10 @@ def references(rows):
     for r in rows:
         value = float(r["R_frozen"]) if r["R_frozen"] else np.nan
         ok = valid(r) and np.isfinite(value) and value > 0
-        out[r["shape"], int(r["seed"]), r["layout"]][r["objective"]] = (
+        target = out[r["shape"], int(r["seed"]), r["layout"]]
+        if r["objective"] in target:
+            raise ValueError("Duplicate diagnostic reference")
+        target[r["objective"]] = (
             value if ok else None, (float(r["start_x"]), float(r["start_y"])))
     return out
 
@@ -407,6 +425,9 @@ def cell_diagnostics(cell, ref, gmm=None):
         row = dict(shape=meta["shape"], seed=meta["seed"], start_seed=meta.get("start_seed"),
                    layout=meta["layout"], method=meta["method"], pool=meta["pool"],
                    solver=solver, end=end, family=family(meta["shape"]),
+                   components=None, any_missed_end=None,
+                   invalid_end=not valid(at[end]),
+                   invalid_100=not valid(at[100]) if 100 in at else None,
                    length_end=float(at[end]["length"]),
                    long_path=bool(at[end]["length"] > rq.LENGTH),
                    s1_winner=s1["winner"], end_winner=at[end]["winner"],
@@ -437,7 +458,8 @@ def cell_diagnostics(cell, ref, gmm=None):
             after = list(missed_modes(dense(control_points(at[end]["winner_xy"])), start, *gmm))
             for i, miss, dist, small in after:
                 comps.append(dict(shape=meta["shape"], seed=meta["seed"], method=meta["method"],
-                                  solver=solver, component=i, distance=dist, far=dist >= .5,
+                                  solver=solver, layout=row["layout"], long_path=row["long_path"],
+                                  component=i, distance=dist, far=dist >= .5,
                                   small_far=small, missed_s1=before[i][0], missed_end=miss,
                                   transition={(True, False): "found", (False, True): "lost",
                                               (True, True): "kept_missed",
@@ -523,7 +545,7 @@ def diagnose_main(argv):
                           short_path=[r for r in arm if not r["long_path"]])
             summary[f"{solver}/{method}"] = {
                 name: {f: unit_rate(group, f) for f in fields
-                       if f.startswith(("fail_", "jerk_loss_", "winner_switch", "any_missed"))}
+                       if f.startswith(("fail_", "invalid_", "jerk_loss_", "winner_switch", "any_missed"))}
                 for name, group in strata.items()}
     out = dict(rows=len(rows), components=len(comps), summary=summary,
                stagnation={f"{r['solver']}/{r['method']}": None for r in rows},

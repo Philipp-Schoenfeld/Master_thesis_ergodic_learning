@@ -149,6 +149,9 @@ def test_cell_diagnostics_winner_switch_jerk_and_modes():
     gmm = ([[0.8, 0.8], [0.15, 0.6]], [np.eye(2)*1e-3]*2, [0.05, 0.95])
     rows, comps = a.cell_diagnostics([s1]+trace, {"E_arclen": 1.0, "E_param": 1.0}, gmm)
     (r,) = rows
+    (glyph,), _ = a.cell_diagnostics([s1]+trace, {})
+    assert list(glyph) == list(r) and glyph["any_missed_end"] is None
+    assert glyph["fail_end_E_arclen_x2"] is None and not glyph["invalid_end"]
     assert r["winner_switch"] and r["end"] == 1000 and r["end_winner"] == 1
     assert r["fail_100_E_arclen_x2"] == 1 and r["fail_end_E_arclen_x2"] == 0
     assert r["fail_end_E_arclen_x1.1"] == 1 and r["first_pass_E_arclen_x2"] == 1000
@@ -202,3 +205,13 @@ def test_confirm_counts_baseline_over_deadline_and_sun_e_param():
     assert report["sun_e_param_agrees"] == {"100": True, "deadline": True}
     sec = {(r["solver"], r["endpoint"]): r for r in report["secondary"]}
     assert sec["sun", "100_E_param"]["rescue"] == 75
+    # One positive density difference has the right sign but insufficient evidence.
+    for row in curves:
+        if row["solver"] == "sun" and row["shape"] != names[0]:
+            row["E_param"] = 1.5
+    assert not a.confirm(choices, refs, curves, timing)["sun_e_param_agrees"]["100"]
+
+
+def test_duplicate_diagnostic_reference():
+    with pytest.raises(ValueError, match="Duplicate diagnostic"):
+        a.references([cell(), cell()])
