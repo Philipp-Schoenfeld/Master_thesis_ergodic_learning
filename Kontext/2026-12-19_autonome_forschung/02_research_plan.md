@@ -457,7 +457,7 @@ optionalen Blöcke (S5–S8, 3D) laufen danach ebenfalls. Dazu kommt W8 (Archite
 
 | Datum | Agentenarbeit | GPU (ein Job bzw. gemessen schnellere parallele Shards) |
 |---|---|---|
-| 20.–21.12. | E1-Auswertungsskript (`analyze_e1.py`), W8.0 Plan + Präregistrierung, W8.1 Trainingsharness + Review | E1.1 (2 Shards, falls schneller), dann E2.1/E2.2/E2.2T |
+| 20.–21.12. | E1-Auswertungsskript (`analyze_e1.py`), W8.0 Plan + Präregistrierung, W8.1 Trainingsharness + Review | E1.1 (ein Prozess; zwei Shards gemessen, kein Gewinn), dann E2.1/E2.2 (gekettet), E2.2T |
 | 22.–25.12. | E1.1-/E2-Auswertung, Zwischenberichte, W8-Kandidaten implementieren + Review | E1.6, E1.4, W8-Screening verschränkt |
 | 26.–30.12. | RQ1-Kern-Review, W8-Screening auswerten, Auswahl einfrieren | E1.5, Sensitivität 1. Priorität, E2.3/E2.5/E2.6, W8 volle Budgets (Start) |
 | 31.12.–07.01. | Sensitivität, W6, E2.7, W8-Lernkurven | W8 volle Budgets (≥ 3 Seeds), E1.7, E6, Sensitivität 2. Priorität |
