@@ -1,6 +1,6 @@
 # Review CONF25 (Bestätigungsformen) – Runde 1
 
-20.12.2026, ca. 02:20–02:35 · Prüfer: Claude Code (Nichtautor; CONF25 stammt von Codex) · Subtask #23
+20.12.2026, ca. 02:05–02:11 · Prüfer: Claude Code (Nichtautor; CONF25 stammt von Codex) · Subtask #23
 
 **Urteil: freigegeben (approve), mit einer kleinen Korrektur im Runner.** CONF25 kann für die Bestätigungsläufe
 E1.6/E2.5 verwendet werden.
