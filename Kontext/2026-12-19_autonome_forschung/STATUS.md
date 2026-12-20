@@ -2,6 +2,26 @@
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-20, 03:21 MEZ (Codex, #25 in Arbeit)
+
+- **W4 E2.7** Sechs synthetische CPU-Tests bestanden. VAL-Auswahl, Messwiederholungen, Deadline und sechs gepaarte F2d-Kontraste implementiert. Noch keine Auswahl oder Wirkungsbehauptung. Unabhängige Prüfung des Codes und #40 offen.
+- **W3** E1.1 bei 1058/2100 Missionsdateien um 03:20. Bisherige Prognose ca. 17:30 MEZ, danach E2.1 und E2.2T. GPU-Kette unverändert. Restliche Arbeitsstränge wie unten.
+- **Weiter** Kandidatenrekonstruktion, feste Starts und stratifizierte Diagnosen ergänzen. Git-Index in der Codex-Sandbox schreibgeschützt.
+
+## Stand 2026-12-20, 03:17 MEZ (Codex, #24)
+
+- **W4 E2.7** [Vier Primärquellen und Protokoll geprüft](reviews/e2_7_protocol_r1.md). Die berichteten Konvergenzprobleme bei Li et al. betreffen SE. Ob der Prior hier Fehler verhindert, bleibt offen. Alle 150 VAL-Referenzen sind zulässig.
+- Drei CPU-Tests bestanden. Vor CONF25 muss ein anderer Modellagent die Präzisierungen prüfen. Für die Zeitmessung allein sind 7200 Aufrufe einschließlich Warm-up geplant. Kalibrierung folgt aus E2.2T.
+- **W3 E1.1** 1054/2100 Missionsdateien um 03:17, bisherige Endschätzung 17:30 MEZ, danach W4 E2.1 und E2.2T. Der W3-Entwurf #39 ist noch ungetestet.
+- **W0** #18 offen. W1, W2 und W5a unverändert. W6–W8 ausstehend. Git-Index in der Codex-Sandbox schreibgeschützt.
+
+## Stand 2026-12-20, 03:12 MEZ (Codex, #21)
+
+- **W3-0 reviewed** nach [unabhängiger Prüfung](reviews/w3_lib_review_r2.md). 41 Tests bestanden. Beim AK-Replay über sechs Läufe blieb das Archiv bytegleich. Die maximale RMSE-Abweichung betrug 0,00000221.
+- **W2 #20 reviewed**. Beide Solver-Tests bestanden auf CPU. Die volle GPU-Prüfung wurde während E1.1 nicht wiederholt.
+- **W3 E1.1** lief um 03:12 mit 1018/2100 Missionsdateien. Ende laut bisheriger Schätzung gegen 17:30 MEZ, anschließend W4 E2.1 und E2.2T. Das CPU-Fenster ist markiert.
+- **Als Nächstes** bleibt das unabhängige W0-Planreview #18 offen. Für #39 liegt ein ungetesteter Entwurf vor. W1 und W5a sind unverändert, W6–W8 stehen aus.
+
 ## Stand 2026-12-20, 03:05 MEZ (Claude Code, #20 Solver-Abweichung)
 
 - **#20 F1 geklärt und behoben.** Das gebatchte Adam-SVGD (`svgd_batched.BatchedSvgd(Torch)`) zog den Startpunkt nur weich an. Der Referenz-Refiner pinnt ihn seit 04.11. (`a02ef782`) hart. Der Batch-Pfad pinnt jetzt standardmäßig ebenfalls hart und gleicht der Referenz auf 5,8e-8. Das Altverhalten bleibt als `start_pin='soft'` abrufbar.

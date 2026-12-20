@@ -139,3 +139,16 @@ Der erste Duplikattest stoppte wegen A und greek_upper_0. SQL-Gruppierung nach d
 - **Numerikänderung, bewusst geloggt:** Betroffen sind nur `run_mission_eval(_budget_matched).py --refiner tsvec|li_se3` und `teacher_study gui_adam` mit Start. Alle archivierten Läufe dieser Pfade stammen vom 09.–24.10., also vor der Divergenz, und bleiben gültig. Reproduktion mit `start_pin='soft'`. Kein Lauf und keine Planung dieses Programms nutzt diese Klassen (W3-1/W4-0: AdamSvgd, TsvecSvgd, `sun_refine`). `svgd_batched.py` steht in keinem Forschungs-Fingerprint. Die laufende E1.1-Kette und die gekettete E2.x-Kette sind nicht betroffen.
 - **F2: keine Kopplung, Testerwartung angepasst.** Kandidat 0 ist mit beliebigen Stapelpartnern bitgleich, und ein Stapel der Größe 1 gleicht dem Einzelaufruf (5,8e-8). Die bis zu 3e-4 Abweichung bei C=3 ist float32-Rundung, weil XLA je `vmap`-Größe einen anderen Kernel nutzt. Der Test prüft jetzt diese drei Eigenschaften statt 1e-5 gegen C=3. Sun-Numerik ist unverändert.
 - **F7 (neu, nicht geändert):** sporadischer nativer Absturz in `ast.parse` (`run_mission_eval.code_digest`) beim Teststart unter Speicherdruck, unabhängig von F1.
+# Nachtrag 20.12.2026, 03:12 MEZ · Codex #21
+
+W3-0 und den Solver-Fix #20 nach unabhängiger Prüfung freigegeben. Das AK-Archiv dient zur Kontrolle der Randmetriken. Gemeinsame Information erfordert die Beobachtungen und einen innerhalb der Runde fixierten Kernel. Die CPU-Tests während E1.1 werden für Zeitvergleiche als Konkurrenzfenster markiert. Details im [Review](reviews/w3_lib_review_r2.md).
+
+## 20.12.2026, 03:17 MEZ · #24
+
+Vor der VAL-Auswahl die [E2.7-Präzisierungen](reviews/e2_7_protocol_r1.md) aufgenommen. Eine rückblickend passende Iterationszahl ist im Einsatz unbekannt. Deshalb kommt ein allein auf VAL festgelegtes Budget als Sensitivität hinzu. Beim Ruck muss die Kandidaten-ID erhalten bleiben, weil Auswahlwechsel sonst Verfeinerung vortäuschen können. Die Literatur trennt Ensemblevielfalt und räumliche Abdeckung. Beide Befunde sind lokal offen. Wegen früherer Codex-Arbeit im Sammelcommit zählt die getrennte Codex-Prüfung als Vorprüfung. Ein anderer Modellagent prüft vor der Bestätigung. CPU-Testfenster für E1.1 markiert.
+
+## 20.12.2026, 03:21 MEZ · #25 Auswertung vor VAL
+
+`analyze_e27.py` liest in dieser Reihenfolge best_known.csv, curves.csv und timing.csv aus e2_0_ref3000_val, e2_1_curves_val und e2_2t_time_val. Viertes Argument ist eine neue JSON-Datei. SHA-256 der Eingaben und beider Auswertungsmodule sichern die Auswahl. Mit `--frozen <VAL-JSON>` auf den entsprechenden CONF25-Dateien anwenden. Je Paar steht die Baseline zuerst. Unbezahlbares festes Budget erhält Index −1. Bei fehlender Messung bleibt der Zeitvergleich offen. So wird fehlende Evidenz nicht als Fehler der Methode gezählt.
+
+Sechs CPU-Tests mit synthetischen Daten. Vor Nutzung unabhängige Prüfung und Kontrolle der Laufmanifeste einschließlich Zielfingerprints. Die Hilfsfunktionen für Modi, Ruck, Stagnation und Startvariation benötigen noch die Anbindung an die Einzelbahnen und die Strata. Keine CONF25-Ausführung vor #40 und Implementierungsreview.

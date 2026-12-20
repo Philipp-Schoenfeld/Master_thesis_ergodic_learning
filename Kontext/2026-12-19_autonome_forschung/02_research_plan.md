@@ -539,6 +539,8 @@ Quelle: `reviews/plan_review_r1.md` (Selbstprüfung des Autors gegen den Code; u
 
 ## Ergänzung vom 19.12.2026 · RQ2.5 / E2.7 · Welche Solverfehler mindert der Prior?
 
+Stand 20.12. vor VAL-Auswahl. Die [Quellenmatrix und Präzisierungen für #25](reviews/e2_7_protocol_r1.md) sind Teil dieses Protokolls. Insbesondere gelten der Zulässigkeitsfilter für R_frozen, dieselbe Kandidaten-ID für Vorher/Nachher und die getrennte Prüfung eines vorab festen Zeitbudgets. Die sechs primären Vergleiche bleiben unverändert. Modellübergreifende Prüfung noch offen.
+
 Vor Bestätigung für jede Hypothese Primärquelle mit genauer Fundstelle, ursprünglichem Solver, Fehlerbeobachtung und Übertragbarkeit in einer Tabelle prüfen. Bis dahin sind die folgenden Kriterien eigene Hypothesen. Getestet werden die lokalen 2D-Implementierungen Adam-SVGD, TSVEC und Sun, mit Hindernissen nur die ersten beiden. Keine Übertragung auf SE(3), andere Solver oder Literaturbefunde ohne Reproduktion.
 
 - E2.1–E2.4 wiederverwenden. Pro Solver auf VAL bei N=16 je eine konventionelle Initialisierung (Strahlen, RW, TSP, Lawn) und ein Hauptnetz nach geringster formgewichteter Ausfallrate bei 100 Schritten wählen. Gleichstand nach Median E_arclen/R_frozen, dann alphabetisch. Vor CONF25 Methoden, Zeitbudgets und Auswertung einfrieren. Alle Methoden auf VAL ausweisen. Identische Formen, Starts und drei Seeds je Paar. Für Raten zuerst je unabhängiger Dichte mitteln.
