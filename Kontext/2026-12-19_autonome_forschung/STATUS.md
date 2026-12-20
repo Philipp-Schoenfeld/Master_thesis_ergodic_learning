@@ -2,6 +2,11 @@
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-20, 04:20 MEZ (Claude Code, #29 W8-Harness Kern)
+
+- **#25** weiter blockiert durch die GPU-Kette (E1.1 ca. 1090/2100, Ende ca. 17:30; danach E2.1 → E2.2T → E2.7-VAL-Kette bis ca. 21.12. 09:00). Nichts an der Kette geändert.
+- **#29 begonnen:** Kern des W8-Trainingsharness unter `thesis_architecture/research_2026_12/w8/` (`data.py` LM-Daten read-only + Partikel/Augmentierung mit eigenen Zufallsströmen, `formulations.py` CFM-Verlust und Euler/CFG-Sampler, `trainer.py` Akkumulation, Clipping, zwei EMAs, exaktes Resume, Snapshots). 11 Tests bestehen, u. a. Akkumulation 4×2 = Batch 8 bitnah gleich, Screening→Volllauf-Fortsetzung = ein ununterbrochener Lauf. Offen in #29: CLI `train_w8.py` mit Fingerprint, Rezeptabgleich mit P1/P2-Manifesten, Leckage-Test, Eval-Pfad, Smokes mit echten Modellen.
+
 ## Stand 2026-12-20, 03:55 MEZ (Claude Code, #25 VAL-Kette)
 
 - **#25:** E2.7-VAL-Schritte (Freeze, Diagnose E2.1, fester Start mit drei Planner-Seeds) laufen als Kette `runs/logs/e2_7_val_chain.ps1` automatisch hinter E2.2T. Erwartete Reihenfolge: E1.1 bis ca. 20.12. 17:30, E2.1 (ca. 8 h) bis ca. 21.12. 01:30, E2.2T (ca. 4,6 h) bis ca. 06:00, fester Start (ca. 3 h) bis ca. 09:00. CONF25 wartet auf Codex-Review #42.
