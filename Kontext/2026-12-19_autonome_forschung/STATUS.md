@@ -2,6 +2,23 @@
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-20, 01:55 MEZ (Claude Code, #17 abgeschlossen)
+
+| Arbeitspaket | Stand |
+|---|---|
+| E2.0 Referenz R* (16 × 3000, alle 25 VAL-Formen × 3 Seeds) | **fertig und eingefroren** (`runs/e2_0_ref3000_val`, 75/75). Gegenüber 8 × 1000 im Median 27 % (E_param) bzw. 30 % (E_arclen) tiefer |
+| E1.0 H_ref, E1-Pilot | fertig (siehe unten, 19.12.) |
+| E1.1 Hauptlauf (2 100 Missionen) | **läuft** seit 00:59 (`runs/e1_1_main_val`, Log `runs/logs/e1_1_chain.log`), 370 fertig, RBF-Teil ≈ 1,5 h, dann AK ≈ 14 h; **voraussichtlich fertig 20.12. gegen 17:30** |
+| Paralleler Shard-Test (Nutzeranweisung) | gemessen und **verworfen**: zwei Prozesse bringen keinen Mehrdurchsatz (≈ 0,85–1,0×), Details in `decisions.md` |
+| Plan §6 | **Kalender verlängert** bis ≈ 14.01.2027 nach Nutzeranweisung: nichts wird gestrichen, optionale Blöcke und W8 laufen alle (≈ 370 h GPU seriell) |
+| W8 Architekturstudie | als Teilaufgaben W8.0–W8.4r angelegt (Plan + Präregistrierung, Harness + Review, Kandidaten, Screening, volle Budgets mit 3 Seeds, CONF25, Bericht) |
+| Plan (#18), Bibliothek (#21) | weiter **pending independent review** (Codex bis 23.12. im Limit). E1.1-Ergebnisse vorläufig |
+
+Neueste Befunde
+- **R* steht:** Der beste bekannte Wert je Form und Start ist jetzt mit 16 Neustarts × 3000 Iterationen bestimmt. Auch bei diesem Budget stammt das Minimum meist von einem dit630-Start (E_param 64/75, E_arclen 46/75), obwohl dit630 nur einen Teil der Neustarts stellt. Das spricht explorativ dafür, dass der gelernte Prior in bessere Becken führt; die eigentliche Prüfung folgt in E2.2/E2.7.
+- **GPU-Auslastung:** Die mittleren 55 % Auslastung waren kein freier Platz, sondern ein Wechsel zwischen CPU-lastigen Baselines und GPU-lastigen Lernplanern. Zwei parallele Prozesse machten jede Mission 1,5–2,6× langsamer. Es bleibt bei einem Prozess.
+- **Nächste Schritte:** Auswerteskript `analyze_e1.py` (CPU, parallel zu E1.1), danach auf der GPU E2.1/E2.2 mit `--reference_id e2_0_ref3000_val`, dann W8-Planung und Harness.
+
 ## Stand 2026-12-19, 21:15 MEZ (Claude Code, #17)
 
 | Arbeitspaket | Stand |

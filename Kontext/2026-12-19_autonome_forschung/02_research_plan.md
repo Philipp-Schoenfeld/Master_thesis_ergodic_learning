@@ -431,8 +431,16 @@ bereits negativ getestet), V3 (Belief-Guidance, β = 1 fest, β = 0 als Kontroll
 Verfügbar sind vom 21.12. bis 29.12. ≈ 9 Tage × ~20 h ≈ 180 h serielle GPU-Zeit (ein Job zur Zeit). Die Pflicht passt
 knapp. **[R1-B1]** Das Fahren bis D_max (bis zu 20 Runden für kurze Fahrer) kostet geschätzt ≈ 10 % mehr je Mission;
 das deckt die 50 % Reserve. Deshalb gilt die Reihenfolge: E1.1 → E2 → E1.6 → E1.4 → E1.5 → Sensitivität 1. Priorität → E1.7 → E6 →
-Sensitivität 2. Priorität → optional. Was am 29.12. nicht begonnen ist, wird im Abschlussbericht als „nicht gelaufen“
-geführt. Die Neukalibrierung nach dem Pilot (Regel 1) kann die Reihenfolge nicht ändern, nur kürzen.
+Sensitivität 2. Priorität → optional. ~~Was am 29.12. nicht begonnen ist, wird im Abschlussbericht als „nicht gelaufen“
+geführt. Die Neukalibrierung nach dem Pilot (Regel 1) kann die Reihenfolge nicht ändern, nur kürzen.~~
+
+**[U-1] Nutzeranweisung vom 19.12.2026 abends (bindend, ersetzt alle Kürzungsregeln):** Kein geplantes Experiment
+(Pflicht, Sensitivität, optional, Seeds) wird wegen GPU-Zeit oder Plattenplatz gestrichen, gekürzt oder abgewertet. Passt
+der Kalender nicht, wird er verlängert; die Synthese rückt nach. Die Reihenfolge oben bleibt als Priorität bestehen, die
+optionalen Blöcke (S5–S8, 3D) laufen danach ebenfalls. Dazu kommt W8 (Architekturstudie, Auftrag §5a, ≈ 25–30 h Screening
++ ≈ 150 h volle Budgets), verschränkt mit RQ1/RQ2. Neue Summe: ≈ 150 h (RQ1/RQ2 Pflicht inkl. R*-Eskalation) + ≈ 42 h
+(optional) + ≈ 180 h (W8) ≈ **370 h GPU seriell**, bei ≈ 20 h/Tag ≈ 19 Tage ab 20.12. Parallele Shards (Messung in
+`decisions.md`, 20.12.) können das verkürzen.
 
 ### Kalender
 | Datum | Agentenarbeit | GPU |
@@ -443,11 +451,25 @@ geführt. Die Neukalibrierung nach dem Pilot (Regel 1) kann die Reihenfolge nich
 | 22.–24.12. | E2-Auswertung, Zwischenbericht RQ2, RQ3-Re-Analysen | E1.1 (abgekoppelt, ~18 h), dann E1.4 |
 | 24.–26.12. | E1-Auswertung, Result-Review RQ1-Kern | E1.5, E1.6, E2.3, E2.5, E2.6 |
 | 26.–29.12. | W6-Auswahl und -Auswertung, Sensitivitätsanalyse | Sensitivität S1–S4/S7, E1.7, E6 |
-| 30.12.–02.01. | **reserviert:** Result-Reviews, Synthese `99_abschlussbericht.md`, Final-Review | nur Nachläufe aus Review-Befunden |
+| ~~30.12.–02.01.~~ | ~~reserviert: Result-Reviews, Synthese, Final-Review~~ | (ersetzt durch [U-1], siehe unten) |
+
+**Kalender nach [U-1] (Stand 20.12., ersetzt die Zeilen ab 22.12.):**
+
+| Datum | Agentenarbeit | GPU (ein Job bzw. gemessen schnellere parallele Shards) |
+|---|---|---|
+| 20.–21.12. | E1-Auswertungsskript (`analyze_e1.py`), W8.0 Plan + Präregistrierung, W8.1 Trainingsharness + Review | E1.1 (2 Shards, falls schneller), dann E2.1/E2.2/E2.2T |
+| 22.–25.12. | E1.1-/E2-Auswertung, Zwischenberichte, W8-Kandidaten implementieren + Review | E1.6, E1.4, W8-Screening verschränkt |
+| 26.–30.12. | RQ1-Kern-Review, W8-Screening auswerten, Auswahl einfrieren | E1.5, Sensitivität 1. Priorität, E2.3/E2.5/E2.6, W8 volle Budgets (Start) |
+| 31.12.–07.01. | Sensitivität, W6, E2.7, W8-Lernkurven | W8 volle Budgets (≥ 3 Seeds), E1.7, E6, Sensitivität 2. Priorität |
+| 08.–10.01. | W8-CONF25-Bestätigung, Downstream-Check in RQ1/RQ2 | optionale Blöcke S5–S8, 3D, Nachläufe |
+| 11.–14.01. | **reserviert:** Result-Reviews, `07_architecture_study.md`, `99_abschlussbericht.md`, Final-Review | nur Nachläufe aus Review-Befunden |
+
+Der Kalender wird bei jeder Kalibrierung fortgeschrieben; verschoben wird das Ende, nicht der Umfang.
 
 ### Abbruch- und Eskalationsregeln
-1. **Pilot-Kalibrierung:** Liegt die gemessene Zeit je Mission > 2× über 20 s, werden zuerst die optionalen Blöcke
-   gestrichen, dann die Sensitivität auf S1 (Budget) und S3 (Kandidaten) reduziert. E1.1, E1.6 und E2 bleiben unangetastet.
+1. **Pilot-Kalibrierung:** Liegt die gemessene Zeit je Mission > 2× über 20 s, ~~werden zuerst die optionalen Blöcke
+   gestrichen, dann die Sensitivität auf S1 (Budget) und S3 (Kandidaten) reduziert~~ **[U-1]** wird der Kalender
+   verlängert (keine Streichung). E1.1, E1.6 und E2 laufen zuerst.
 2. **Horizont:** Erholen sich im Pilot über *alle* Methoden < 30 % der Läufe bis D_max = 60, wird D_max vor dem Hauptlauf
    auf bis zu 100 (20 Runden) erhöht. Die Schwelle r ≥ 0,90 bleibt fest. Das wird protokolliert, die Pilotdaten
    gehen nicht in die Hauptanalyse ein.
@@ -465,8 +487,12 @@ geführt. Die Neukalibrierung nach dem Pilot (Regel 1) kann die Reihenfolge nich
 - Frei bei Messbeginn: 52,7 GiB.
 - Pro Mission (12 Runden): Beobachtungen (~800 × 4 float32 ≈ 13 KB), μ/σ je Runde (2 × 64² float16 = 16 KB × 12),
   Segmente, Kennzahlen: **≈ 250 KB**. Summe Pflichtläufe (~14 000 Missionen) ≈ 3,5 GB. E2 mit Iterationsverläufen ≈ 1 GB.
-- Obergrenze für dieses Programm: **10 GB**. Vor jedem Lauf wird der freie Platz geprüft. Unter 20 GiB frei startet kein
-  neuer Lauf, unter 15 GiB bricht ein laufender Lauf nach dem nächsten Checkpoint ab.
+- ~~Obergrenze für dieses Programm: 10 GB. Unter 20 GiB frei startet kein neuer Lauf, unter 15 GiB bricht ein laufender
+  Lauf nach dem nächsten Checkpoint ab.~~ **[U-1]** Keine Obergrenze, nichts wird wegen Platz übersprungen. Fällt C: unter
+  25 GB frei, wird zuerst Platz geschaffen: alte, von keinem Experiment dieses Programms gelesene Projektdaten nach
+  `G:/Master_thesis_archive/<gleicher relativer Pfad>` kopieren, Größe und SHA-256 je Datei prüfen, dann im Projekt
+  löschen und `MOVED_TO_G.txt` hinterlassen (Nutzer-Dateiregel; außerhalb des Projekts nie löschen, auf G: nie
+  überschreiben). Kandidaten in `speicher_kandidaten.md`.
 - Rohdaten bleiben git-ignoriert. Ins Repo kommen nur aggregierte CSV, Abbildungen und Manifeste.
 
 ---

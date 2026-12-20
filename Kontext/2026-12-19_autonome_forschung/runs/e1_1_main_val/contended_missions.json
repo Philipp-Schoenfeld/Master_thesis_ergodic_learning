@@ -1,0 +1,33 @@
+{
+ "note": "Missions finished while a second process (shard 2, AK, stopped after the throughput test) shared the GPU. Their wall_s / per-round planning times are inflated; exclude them from compute-time claims. Distance-based results are unaffected.",
+ "window_start": "2026-12-20T01:41:01",
+ "window_end": "2026-12-20T01:48:06",
+ "missions": [
+  "missions/ak/rand_ana_poly_complex_10/s0__dit630_0.json",
+  "missions/ak/rand_ana_poly_complex_10/s0__old500_0.json",
+  "missions/ak/rand_ana_poly_complex_10/s0__selfsup_0.json",
+  "missions/ak/rand_ana_poly_complex_10/s0__unet630_0.json",
+  "missions/rbf/rand_ana_poly_20/s0__cgreedy.json",
+  "missions/rbf/rand_ana_poly_20/s0__dit630_0.json",
+  "missions/rbf/rand_ana_poly_20/s0__dit630_A25.json",
+  "missions/rbf/rand_ana_poly_20/s0__igreedy.json",
+  "missions/rbf/rand_ana_poly_20/s0__lawn.json",
+  "missions/rbf/rand_ana_poly_20/s0__lin_A100.json",
+  "missions/rbf/rand_ana_poly_20/s0__lin_A500.json",
+  "missions/rbf/rand_ana_poly_20/s0__old500_0.json",
+  "missions/rbf/rand_ana_poly_20/s0__old500_A25.json",
+  "missions/rbf/rand_ana_poly_20/s0__rw.json",
+  "missions/rbf/rand_ana_poly_20/s0__selfsup_0.json",
+  "missions/rbf/rand_ana_poly_20/s0__selfsup_A25.json",
+  "missions/rbf/rand_ana_poly_20/s0__unet630_0.json",
+  "missions/rbf/rand_ana_poly_20/s0__unet630_A25.json",
+  "missions/rbf/rand_ana_poly_20/s1__dit630_0.json",
+  "missions/rbf/rand_ana_poly_20/s1__dit630_A25.json",
+  "missions/rbf/rand_ana_poly_20/s1__old500_0.json",
+  "missions/rbf/rand_ana_poly_20/s1__old500_A25.json",
+  "missions/rbf/rand_ana_poly_20/s1__selfsup_0.json",
+  "missions/rbf/rand_ana_poly_20/s1__selfsup_A25.json",
+  "missions/rbf/rand_ana_poly_20/s1__unet630_0.json",
+  "missions/rbf/rand_ana_poly_20/s1__unet630_A25.json"
+ ]
+}
