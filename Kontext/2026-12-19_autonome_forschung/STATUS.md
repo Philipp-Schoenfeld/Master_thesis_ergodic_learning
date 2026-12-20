@@ -4,6 +4,12 @@ Letzter Tagesbericht: [20.12.2026](tagesberichte/2026-12-20.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-21, 00:35 MEZ (Claude Code, #25 wartet, Auswertung repariert, #38 Speicher)
+
+- **E1.1 fertig** (2100/2100 Missionen, 20.12. 19:55, Exit 0). **E2.1 läuft** (~900/1200 Zellen um 00:18, Ende ca. 01:50), danach E2.2T (ca. bis 06:30) und die E2.7-VAL-Kette (Freeze, Diagnose, fester Start, ca. bis 09:30). Kette unverändert.
+- **E1.1-Auswertung war um 20:07 abgebrochen** (PowerShell-Fehler beim Lesen des Exit-Codes, nicht in der Rechnung); repariert und um 00:20 neu gestartet, der Cache der ersten Scheibe wird weiterverwendet. Pausiert während E2.2T; Ende voraussichtlich 21.12. vormittags. Danach Bericht E1.3b (#43) und unabhängiges Ergebnisreview (#44).
+- **#38 Speicher:** ZIP-Duplikate aus `transfer/15_12_26` (37,6 GB, alle Inhalte liegen ausgepackt vor) und fünf Glätte-Ordner von Oktober (22,4 GB) werden SHA-256-geprüft nach `G:/Master_thesis_archive/` verschoben, mit `MOVED_TO_G.txt` als Zeiger. Erledigt um 00:32 (59,6 GB, alle Dateien hash-geprüft): **C: jetzt 91 GB frei**, G: nur noch 14 GB; für die 100 GB fehlt Platz auf G: (Nutzerentscheidung). Liste und Begründungen: [speicher_kandidaten.md](speicher_kandidaten.md).
+
 ## Stand 2026-12-20, 16:55 MEZ (Claude Code, #25 wartet, E1.1-Auswertung gekettet)
 
 - **GPU-Kette:** E1.1 bei 1900/2100 Missionen um 16:37 (~62 Missionen/h), Ende ca. 20 Uhr. Danach E2.1 (~8 h), E2.2T (~2 h) und die E2.7-VAL-Kette; VAL-Freeze und Diagnose damit etwa am 21.12. vormittags, der Festen-Start-Lauf bis 21.12. nachmittags. Kette unverändert.

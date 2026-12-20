@@ -33,6 +33,9 @@ while (-not ($done.ak -and $done.rbf)) {
       -RedirectStandardError "$logs/e1_1_analysis_$kern.err" -ArgumentList @(
         'thesis_architecture/research_2026_12/analyze_e1.py', '--run', 'e1_1_main_val',
         '--href', 'e1_0_href_val', '--threads', '2', '--kernels', $kern, '--max_minutes', '10')
+    # Cache the process handle; without it ExitCode stays $null after WaitForExit (PS 5.1),
+    # which made the first run (2026-12-20 20:07) abort with exit 3 after a successful slice.
+    $null = $procs[$kern].Handle
   }
   foreach ($kern in @($procs.Keys)) {
     $procs[$kern].WaitForExit()
