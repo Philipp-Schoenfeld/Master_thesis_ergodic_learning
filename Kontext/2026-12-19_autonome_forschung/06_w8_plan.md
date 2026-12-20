@@ -22,6 +22,14 @@ lässt sich deshalb ohne Konflikt übernehmen: `git -C <worktree> diff 38fa187a 
 kopieren. Danach die Worktree-Tests auf dem Branch laufen lassen; alte Checkpoints müssen bitgleich laden
 (`test_legacy_sampler_regression.py`). Der Worktree selbst bleibt unverändert.
 
+**Zeitliche Einschränkung (siehe `decisions.md`, W8-Präregistrierung Punkt 10):** Geteilte Dateien (Sampler,
+`model_registry.py`) werden erst geändert, wenn keine RQ1/RQ2-Läufe mit gelernten Planern mehr fortgesetzt werden müssen.
+Abhängigkeit, die das betrifft: `flow_matching_cond_particles_unet2.py` importiert `ParticleTokenizer`, `StartEmbedding`
+und `generate_particle_trajectories` aus `flow_matching_cond_particles_start.py`, und dessen Worktree-Fassung hat die
+Cache-Weiche im Sampler. Die Modellklassen lassen sich also additiv übernehmen. Das Sampling der W8-Kandidaten läuft
+dagegen über die eigene gemeinsame Schnittstelle `w8/formulations.sample()` und nicht über den Produktionssampler.
+`DiT`-Bausteine (`Attention`, `TimestepEmbedder`, `modulate`, `dit_kwargs`) sind auf dem Branch unverändert vorhanden.
+
 ## 1. Kandidaten
 
 Jede Zeile ändert genau eine Achse gegenüber der Referenz ihrer Familie. Ausnahme: „System“-Zeilen, die als solche
