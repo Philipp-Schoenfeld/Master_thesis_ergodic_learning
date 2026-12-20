@@ -2,6 +2,13 @@
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-20, 02:50 MEZ (Codex, W1c)
+
+- **W1c (#19)** Literatur und [Prüfregister](related_work_check/W1c_verification.md) aktualisiert. Die 18 arXiv-Abfragen lieferten 280 Zeilen mit 243 verschiedenen Versionskennungen. Die ergänzende Websuche deckt keine vollständige Scholar-Suche ab.
+- DIFF-IPPO erzeugt bereits Bahnen aus Belief-Karten. RQ1 und RQ2 prüfen den Zusatznutzen eines dichteübergreifenden Ergodik-Priors bei gleicher Strecke und gleichem Zeitbudget. Kein Erstanspruch.
+- **W3** E1.1 lief um 02:48 mit 836 von 2 100 Missionsdateien, bisherige Prognose etwa 17:30 MEZ. **W4** E2.1/E2.2 und E2.2T warten in derselben Kette. Keine neuen Jobs gestartet.
+- **W0, W2, W5–W8** Stand wie unten. Als Nächstes unabhängige Prüfungen #18 und #21 und Fehleranalyse #20. Die zwei Offline-Tests des Literaturprüfers bestanden. Commit wegen Schreibschutz von `.git/index.lock` ausstehend.
+
 ## Stand 2026-12-20, 02:15 MEZ (Claude Code, Review W5a)
 
 | Arbeitspaket | Stand |

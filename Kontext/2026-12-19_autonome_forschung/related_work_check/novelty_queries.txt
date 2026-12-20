@@ -1,0 +1,15 @@
+# arXiv API queries for the W1c novelty check (one per line), run 2026-12-20
+abs:ergodic AND abs:"flow matching"
+abs:ergodic AND abs:diffusion AND abs:trajectory
+abs:ergodic AND (abs:learned OR abs:learning) AND abs:coverage
+abs:ergodic AND abs:amortized
+abs:"ergodic search" AND (abs:neural OR abs:learned OR abs:generative)
+abs:"ergodic exploration" AND (abs:neural OR abs:learned OR abs:generative)
+abs:"ergodic control" AND (abs:neural OR abs:generative OR abs:imitation)
+abs:ergodic AND abs:"warm start"
+abs:ergodic AND abs:"Stein variational"
+(abs:"informative path planning" OR abs:"active sensing") AND (abs:diffusion OR abs:"flow matching")
+abs:"coverage path planning" AND (abs:diffusion OR abs:"flow matching")
+abs:"active search" AND abs:diffusion
+abs:"attentive kernel"
+(abs:"informative path planning" AND abs:survey) OR (abs:"adaptive informative path planning" AND abs:learning)

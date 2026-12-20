@@ -1,0 +1,5 @@
+# second round, no phrase operators (arXiv API phrase handling was unreliable in round 1)
+abs:ergodic AND abs:generative AND abs:trajectory
+abs:ergodic AND abs:network AND abs:coverage AND abs:trajectory
+abs:ergodic AND abs:imitation
+ti:ergodic AND (ti:learning OR ti:learned OR ti:neural OR ti:diffusion OR ti:flow)
