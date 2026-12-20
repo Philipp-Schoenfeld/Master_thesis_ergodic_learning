@@ -539,7 +539,7 @@ Quelle: `reviews/plan_review_r1.md` (Selbstprüfung des Autors gegen den Code; u
 
 ## Ergänzung vom 19.12.2026 · RQ2.5 / E2.7 · Welche Solverfehler mindert der Prior?
 
-Stand 20.12. vor VAL-Auswahl. Die [Quellenmatrix und Präzisierungen für #25](reviews/e2_7_protocol_r1.md) sind Teil dieses Protokolls. Insbesondere gelten der Zulässigkeitsfilter für R_frozen, dieselbe Kandidaten-ID für Vorher/Nachher und die getrennte Prüfung eines vorab festen Zeitbudgets. Die sechs primären Vergleiche bleiben unverändert. Modellübergreifende Prüfung noch offen.
+Stand 20.12. vor VAL-Auswahl. Die [Quellenmatrix und Präzisierungen für #25](reviews/e2_7_protocol_r1.md) sind Teil dieses Protokolls. Insbesondere gelten der Zulässigkeitsfilter für R_frozen, dieselbe Kandidaten-ID für Vorher/Nachher und die getrennte Prüfung eines vorab festen Zeitbudgets. Die sechs primären Vergleiche bleiben unverändert. Modellübergreifend geprüft am 20.12. ([#40](reviews/e2_7_protocol_review_claude_r1.md)), mit zwei bindenden Ergänzungen. Die Deadline beträgt 1,10 × VAL-Median der Baseline bei 100 Schritten, und der Anteil der CONF25-Baselinepaare über der Deadline wird berichtet (über 10 % nur deskriptiv). Bei Sun ist der E_param-Ausfall Pflichtangabe; widerspricht er E_arclen, wird keine Minderung für Sun behauptet.
 
 Vor Bestätigung für jede Hypothese Primärquelle mit genauer Fundstelle, ursprünglichem Solver, Fehlerbeobachtung und Übertragbarkeit in einer Tabelle prüfen. Bis dahin sind die folgenden Kriterien eigene Hypothesen. Getestet werden die lokalen 2D-Implementierungen Adam-SVGD, TSVEC und Sun, mit Hindernissen nur die ersten beiden. Keine Übertragung auf SE(3), andere Solver oder Literaturbefunde ohne Reproduktion.
 

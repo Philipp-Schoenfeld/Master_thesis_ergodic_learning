@@ -41,8 +41,13 @@ def test_diagnostics():
     assert a.failure(cell(feasible=False), cell()) == 1
     assert a.sensitivity({0: 1, 2: 3}) is None
     assert a.sensitivity({0: 1, 1: 1, 2: 3})
-    assert a.stagnation({25: 1, 200: 2, 500: .96, 1000: 2}, 1000, True)
-    assert not a.stagnation({200: 1, 1000: .95}, 1000, True)
+    assert a.stagnation({25: 1, 200: 2, 500: .96, 1000: 2}, 1000, True) == "stagnated"
+    assert a.stagnation({200: 1, 1000: .95}, 1000, True) == "improved"
+    assert a.stagnation({200: 1, 1000: .5}, 1000, False) == "passed"
+    assert a.stagnation({200: 1, 1000: 1}, 1000, None) == "no_reference"
+    assert a.stagnation({200: 1}, 1000, True) == "missing_end"
+    assert a.stagnation({200: np.nan, 1000: 1}, 1000, True) == "invalid_at_200"
+    assert a.stagnation({200: 0., 1000: 0.}, 1000, True) == "zero_baseline"
     assert a.jerk_loss(cell(jerk_constant=0), cell()) is None
     with pytest.raises(ValueError):
         a.jerk_loss(cell(), cell(winner=1))
@@ -73,6 +78,15 @@ def test_freeze():
               for r in repeats(shape=s, solver=v, method=m)]
     result = a.freeze(refs, curves, timing)
     assert result["adam"]["fixed"] == {"lawn": 100, "dit630": 100}
+    # Deadline = 1.10 x baseline median at 100 steps (review #40, M1).
+    assert result["adam"]["baseline_seconds_at_100"] == 101
+    assert np.isclose(result["adam"]["seconds"], 1.10*101)
+    # A CONF25 baseline pair that is 4 % slower than the VAL median still affords 100 steps.
+    clock = a.measurements(repeats())
+    slower = {**clock, 100: (105., clock[100][1]), 25: (26., cell(E_arclen=3))}
+    assert a.deadline_failure(slower, result["adam"]["seconds"], cell()) == 0
+    # Without the margin the same pair would fall back to its failing 25-step result.
+    assert a.deadline_failure(slower, 101, cell()) == 1
     with pytest.raises(ValueError):
         a.freeze(refs[:-1], curves, timing)
 

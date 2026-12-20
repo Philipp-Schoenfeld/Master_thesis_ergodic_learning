@@ -22,6 +22,7 @@ BUDGETS = (0, 25, 100, 500)
 TIMED = ("A", "cjk_0", "korean_5", "rand_gmm_20", "rand_gmm_complex_10",
          "rand_ana_poly_10", "rand_ana_poly_complex_20", "rand_ana_poly_complex_30",
          "organic_0", "organic_20")
+DEADLINE_MARGIN = 1.10
 
 
 def valid(row):
@@ -49,12 +50,25 @@ def sensitivity(values):
 
 
 def stagnation(curve, end, failed):
-    """Map checkpoint to feasible energy, NaN otherwise."""
-    if failed is None or end not in curve or not np.isfinite(curve.get(200, np.nan)):
-        return None
+    """Classify end-of-run stagnation; ``curve`` maps checkpoint to feasible energy, NaN otherwise.
+
+    Returns one category string so that the excluded cases are counted separately
+    (protocol #25 item 3): 'no_reference', 'missing_end', 'invalid_at_200',
+    'zero_baseline', 'passed' (no failure at the end), 'stagnated' or 'improved'.
+    """
+    if failed is None:
+        return "no_reference"
+    if end not in curve:
+        return "missing_end"
+    if not np.isfinite(curve.get(200, np.nan)):
+        return "invalid_at_200"
     best = lambda stop: min(v for k, v in curve.items() if k <= stop and np.isfinite(v))
     before = best(200)
-    return bool(failed and best(end) > .95*before) if before > 0 else None
+    if not before > 0:
+        return "zero_baseline"
+    if not failed:
+        return "passed"
+    return "stagnated" if best(end) > .95*before else "improved"
 
 
 def jerk_loss(initial, final, key="jerk_constant"):
@@ -203,10 +217,15 @@ def freeze(refs, curves, timing):
             if None in cells:
                 raise ValueError("Incomplete VAL timing")
             times[m] = {k: median(c[k][0] for c in cells) for k in BUDGETS}
-        limit = times[b][100]
+        # Pre-registered 10 % margin (review #40, M1): without it the deadline equals the
+        # baseline's own median time at 100 steps, so timing jitter would push about half of
+        # the CONF25 baseline pairs down to budget 25.
+        limit = DEADLINE_MARGIN*times[b][100]
         fixed = {m: max((k for k, t in ts.items() if t <= limit), default=-1)
                  for m, ts in times.items()}
         result[solver] = dict(baseline=b, network=n, ranks=ranks, seconds=limit,
+                              deadline_margin=DEADLINE_MARGIN,
+                              baseline_seconds_at_100=times[b][100],
                               fixed=fixed, median_seconds=times)
     return result
 

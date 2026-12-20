@@ -2,6 +2,12 @@
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-20, 03:35 MEZ (Claude Code, #40/#41 E2.7-Freigabe)
+
+- **E2.7-Protokoll modellübergreifend freigegeben** ([#40](reviews/e2_7_protocol_review_claude_r1.md)), mit zwei vorab registrierten Ergänzungen. Die Deadline erhält 10 % Spielraum. Ohne ihn fiele die Baseline auf CONF25 bei etwa jedem zweiten Paar allein durch Zeitjitter auf 25 Schritte zurück. Bei Sun ist der E_param-Ausfall Pflichtangabe, weil Sun nach Parameterzeit optimiert. Es lagen noch keine E2.1-Daten vor.
+- **Implementierungsreview** ([#41](reviews/e2_7_implementation_r1.md)) von `analyze_e27.py`: Auswahl, Deadline, F2d und Ellipsengeometrie sind korrekt. Zwei Korrekturen des Prüfers (Deadline-Spielraum, getrennte Stagnationskategorien) bestehen ihre Tests, Runde 2 durch Codex steht aus. Der Rest von #25 (S1-Rekonstruktion, feste Starts, Strata, Endpunkt am Ende) fehlt noch.
+- **W3** E1.1 um 03:26 bei 1065/2100 Missionsdateien, Kette unverändert. Die Nachcommits der Codex-Sitzungen 38–40 sind erledigt (1c74b3f4).
+
 ## Stand 2026-12-20, 03:21 MEZ (Codex, #25 in Arbeit)
 
 - **W4 E2.7** Sechs synthetische CPU-Tests bestanden. VAL-Auswahl, Messwiederholungen, Deadline und sechs gepaarte F2d-Kontraste implementiert. Noch keine Auswahl oder Wirkungsbehauptung. Unabhängige Prüfung des Codes und #40 offen.
