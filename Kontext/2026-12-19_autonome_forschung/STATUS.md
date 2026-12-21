@@ -4,6 +4,11 @@ Letzter Tagesbericht: [21.12.2026](tagesberichte/2026-12-21.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-22, 00:55 MEZ (Claude Code, #25)
+
+- **E2.7 CONF25 ausgewertet** ([Bericht](09_e2_7.md)): Der vorab registrierte Endpunkt (Rettung vor 2 × R* bei 100 Schritten bzw. gemessener Frist) wird nicht bestätigt, Holm-p = 1. Er ist gesättigt, weil fast alle Gewinner beider Arme nach 100 Schritten noch darüber liegen. Der VAL-Vorteil nach 1 000 Adam-Schritten schrumpft auf +9 Pp (KI schließt 0 ein).
+- **Kontinuierlich (explorativ):** Adam + dit630 senkt den Restfehler nach 25–100 Schritten auf beiden Sätzen um etwa 25–30 %. TSVEC + Netzstart ist nach 100 Schritten 1,6-mal schlechter (0/25 Dichten besser). Neuer Befund: TSVEC verschlechtert sich von 100 auf 1 000 Schritte bei beiden Startarten. Eine Diagnoseaufgabe ist angelegt.
+- Liegengebliebene Arbeit der Sitzungen 74–80 committet (93756eb0). GPU: R*-Driftlauf 6000 (#27) bei 9/15, danach startet das W8-Backbone-Screening automatisch. Ergebnisreview E2.7 und Peak-Zusatzversuch als neue Aufgaben angelegt.
 ## Stand 2026-12-21, 21:41 MEZ (Codex, #55)
 
 - [TR1-Vorprüfung](reviews/w8_tr1_precheck_55.md) mit zwei neuen Fällen für Versuch 7 und 8. Sechs CPU-Tests bestanden. TR1 bleibt bis zur Fremdprüfung gesperrt. TR3b behält die Freigabe aus #48.

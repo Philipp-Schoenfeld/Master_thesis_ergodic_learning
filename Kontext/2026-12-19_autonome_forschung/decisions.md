@@ -374,3 +374,11 @@ Externe W8-Panels nur mit gepr?ftem Manifest, passenden Checkpoint-Pr?fixen und 
 ## 21.12.2026 21:41 MEZ - #55
 
 Codex hat die Vorschlagsverteilung aus #53 implementiert. Die neuen Tests sind daher nur eine Vorpruefung. TR1 bleibt bis zum Urteil von Claude Code unter Offenlegung der Vorarbeit aus Sitzung 74 oder von Antigravity gesperrt.
+
+## 22.12.2026 00:55 MEZ – E2.7 CONF25 ausgewertet (#25, Claude Code)
+
+- **F2d nicht bestätigt:** keine Rettung bei 100 Schritten oder Frist, Holm-p = 1 in allen sechs Kontrasten (`e2_7/conf_confirm.json`). Der binäre Endpunkt (2 × R*) ist bei 100 Schritten gesättigt. Das wird im Abschlussbericht als Grenze des Endpunkts benannt, nicht als Gleichwertigkeit.
+- **Entscheidung: kontinuierlicher Restfehler als explorativer Begleitbefund** (`research_2026_12/e27_residual.py`, Median-Faktor Netz/Baseline von log(E/R*), Seedmittel je Dichte, A/greek_upper_0 gemeinsam). Grund: Bei Sättigung trägt der binäre Endpunkt keine Information über den Abstand. Der Restfehler war schon in P9/E2.2 als Größe vorgesehen. Die Analyse ist explorativ und ändert F2d nicht. Ergebnis: Adam profitiert nach 25–100 Schritten auf beiden Sätzen (Faktor ~0,7). TSVEC verschlechtert sich mit dem Netzstart robust (Faktor 1,6 bei 100 Schritten, 0/25 Dichten besser).
+- **Neuer Befund TSVEC:** Der Restfehler beider Arme wächst von 100 auf 1 000 TSVEC-Schritte (CONF25-Baseline 7,5 × → 45,8 × R*). Bevor Aussagen über Prior und TSVEC in den Abschlussbericht gehen, wird das als eigene Diagnoseaufgabe geprüft (Zielfunktion, Startpin seit #20, Schrittweite). Keine Änderung an der Solvernumerik ohne Protokoll.
+- **#25 abgeschlossen bis auf das Ergebnisreview:** Unabhängige Ergebnisprüfung und Peak-Zusatzversuch als eigene Folgeaufgaben angelegt. Die Ergebnisse bleiben bis dahin „pending review“.
+- Hinweis zur Testausführung: Ein gemeinsamer pytest-Lauf über test_w8_variants, test_w8_frozen_panel, test_w8_confirm, test_w8_system und test_e27 bricht unter Windows mit einem nativen Fehler ab (Exit 5). Einzeln laufen alle Dateien grün (35/5/2/2/11). Das entspricht dem bekannten nativen CPU-Fehler. Die Tests werden deshalb je Datei ausgeführt.
