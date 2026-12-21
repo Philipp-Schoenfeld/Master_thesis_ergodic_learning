@@ -64,6 +64,7 @@ class Recipe:
     erg_t_power: float = 2.0
     sinkhorn_blur: float = 0.05
     sinkhorn_scaling: float = 0.5
+    sinkhorn_diameter: float = 2.0
     sinkhorn_ratio: float = 1.0
     nxi: int = 25
     bspline_deg: int = 5
@@ -88,11 +89,15 @@ def build_ergodic(recipe: Recipe, device):
     if recipe.lambda_erg <= 0:
         return None
     from ergodic_metric import ErgodicLoss
-    return ErgodicLoss(nxi=recipe.nxi, K=recipe.erg_K, pts=recipe.erg_pts, deg=recipe.bspline_deg,
+    metric = ErgodicLoss(nxi=recipe.nxi, K=recipe.erg_K, pts=recipe.erg_pts, deg=recipe.bspline_deg,
                        weight=recipe.lambda_erg, t_power=recipe.erg_t_power,
                        weighted_target=(recipe.sample_mode == 'uniform'), metric=recipe.erg_metric,
                        sinkhorn_blur=recipe.sinkhorn_blur, sinkhorn_scaling=recipe.sinkhorn_scaling,
                        sinkhorn_ratio=recipe.sinkhorn_ratio).to(device)
+    # GeomLoss otherwise sets the annealing schedule from each micro-batch's bounds.
+    if metric._sinkhorn is not None:
+        metric._sinkhorn.diameter = recipe.sinkhorn_diameter
+    return metric
 
 
 class W8Trainer:
@@ -269,6 +274,11 @@ def train_loop(trainer: W8Trainer, data: tuple, run_dir, *, resume: bool = False
         ck = torch.load(ck_path, map_location='cpu', weights_only=True)
         trainer.resume(ck)
         perm = ck.get('perm')
+        if perm is not None:
+            perm = perm.to(data[0].device)
+        if trainer.cursor['step'] in r.milestones:
+            _publish_snapshot(trainer, run_dir)
+        del ck
     else:
         if ck_path.exists():
             raise FileExistsError(f'{ck_path} exists; use resume')

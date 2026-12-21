@@ -2,7 +2,7 @@
 
 Stage A pairing (``evaluation_full_matrix/stageA_model_probes/run_stageA_probes.py``) is reused so
 that every candidate sees the same targets, starts, conditioning particles and source noise:
-VAL = ``model_registry.load_holdout_shapes(25)``, CONF25 = ``confirm_shapes.load_conf25(64)``;
+VAL = read-only equivalent of ``model_registry.load_holdout_shapes(25)``, CONF25 = ``confirm_shapes.load_conf25(64)``;
 starts ``default_holdout_starts(seed=42)`` (density-sampled, i.e. truth-conditioned: this is a model
 comparison, not the blind sensing protocol); particles ``sample_particles_from_grid(seed=100+i)``;
 16 noise tensors from a CPU generator seeded ``1000+i``; Euler 16 steps, CFG 2.0.
@@ -69,7 +69,11 @@ REF_FIELDS = (['q_e_arc_it25', 'q_e_arc_it200', 'q_len_it200', 'q_ms']
               + [f'q_{k}' for k in SMOOTH_KEYS]
               + ['qp_e_par_it25', 'qp_e_par_it200', 'qp_e_arc_it200', 'qp_ms']
               + [f'bom{m}_e_arc_it200' for m in BOM_SIZES])
-FIELDS = KEY_FIELDS + RAW_FIELDS + REF_FIELDS
+PAIRED_FIELDS = ['early_iters', 'final_iters', 'raw_e_arc_first', 'raw_e_par_first',
+                 'raw_len_first', 'raw_e_par_at_arc', 'raw_e_arc_at_par', 'raw_len_at_par',
+                 'q_e_par_it25', 'qp_e_arc_it25', 'q_len_it25', 'qp_len_it25',
+                 'q_e_par_it200', 'qp_len_it200', 'bom1_e_par_it200', 'bom1_len_it200']
+FIELDS = KEY_FIELDS + RAW_FIELDS + REF_FIELDS + PAIRED_FIELDS
 
 
 def unit_of(name: str) -> str:
@@ -102,11 +106,18 @@ def diversity(curves: np.ndarray) -> float:
 
 
 def load_shapes(shape_set: str, n: int):
+    from research_2026_12 import confirm_shapes
     if shape_set == 'VAL':
-        from model_registry import load_holdout_shapes
-        return load_holdout_shapes(n)
+        from research_2026_12.ro_db import ro_connect
+        params = {}
+        with ro_connect(confirm_shapes.DB) as db:
+            for name, value in db.execute("SELECT shape_name, density_params FROM ergodic_pairs "
+                                          "WHERE split='val' ORDER BY id"):
+                params.setdefault(name, value)
+                if len(params) == n:
+                    break
+        return [(name, confirm_shapes.grid(json.loads(value), 64)) for name, value in params.items()]
     if shape_set == 'CONF25':
-        from research_2026_12 import confirm_shapes
         return confirm_shapes.load_conf25(64)[:n]
     raise ValueError(shape_set)
 
@@ -202,6 +213,14 @@ def evaluate_shape(model, target, basis, basis_t, device, protocol: str, iters: 
     trp = adam(curves[sel_p:sel_p + 1], False)
     row['qp_e_par_it25'] = float(sa.ergodic_param_batch(at(trp, early), phi_k, k_idx, lam)[0])
     row['qp_ms'] = round(trp.total_ms, 1)
+    row.update(early_iters=early, final_iters=n_ref,
+               raw_e_arc_first=float(e_arc[0]), raw_e_par_first=float(e_par[0]),
+               raw_len_first=float(lens[0]), raw_e_par_at_arc=float(e_par[sel_a]),
+               raw_e_arc_at_par=float(e_arc[sel_p]), raw_len_at_par=float(lens[sel_p]),
+               q_e_par_it25=float(sa.ergodic_param_batch(at(tr, early), phi_k, k_idx, lam)[0]),
+               qp_e_arc_it25=float(sa.ergodic_arclen_batch(at(trp, early), phi_k, k_idx, lam)[0]),
+               q_len_it25=float(sa.path_length_batch(at(tr, early))[0]),
+               qp_len_it25=float(sa.path_length_batch(at(trp, early))[0]))
     if protocol == 'full':
         fin = at(tr, n_ref)
         row['q_e_arc_it200'] = float(sa.ergodic_arclen_batch(fin, phi_k, k_idx, lam)[0])
@@ -210,21 +229,33 @@ def evaluate_shape(model, target, basis, basis_t, device, protocol: str, iters: 
         finp = at(trp, n_ref)
         row['qp_e_par_it200'] = float(sa.ergodic_param_batch(finp, phi_k, k_idx, lam)[0])
         row['qp_e_arc_it200'] = float(sa.ergodic_arclen_batch(finp, phi_k, k_idx, lam)[0])
+        row['q_e_par_it200'] = float(sa.ergodic_param_batch(fin, phi_k, k_idx, lam)[0])
+        row['qp_len_it200'] = float(sa.path_length_batch(finp)[0])
         for m in BOM_SIZES:
             trm = adam(curves[:m], True)
+            if m == 1:
+                one = at(trm, n_ref)
+                row['bom1_e_par_it200'] = float(sa.ergodic_param_batch(one, phi_k, k_idx, lam)[0])
+                row['bom1_len_it200'] = float(sa.path_length_batch(one)[0])
             row[f'bom{m}_e_arc_it200'] = float(
                 sa.ergodic_arclen_batch(at(trm, n_ref), phi_k, k_idx, lam).min())
     return row
 
 
-def _done_keys(csv_path: pathlib.Path) -> set:
+def _done_keys(csv_path: pathlib.Path) -> dict:
     if not csv_path.exists():
-        return set()
+        return {}
     with csv_path.open(encoding='utf-8', newline='') as fh:
         reader = csv.DictReader(fh)
         if reader.fieldnames != FIELDS:
             raise SystemExit(f'{csv_path} has a different column layout; use a new --out_dir')
-        return {tuple(r[k] for k in KEY_FIELDS) for r in reader}
+        done = {}
+        for r in reader:
+            key = tuple(r[k] for k in KEY_FIELDS)
+            if key in done or not r.get('final_iters'):
+                raise ValueError(f'Duplicate or truncated row in {csv_path}: {key}')
+            done[key] = r['snapshot_sha16']
+        return done
 
 
 def code_files() -> dict:
@@ -241,12 +272,14 @@ def code_files() -> dict:
 
 def evaluate(args) -> pathlib.Path:
     from fingerprint import file_sha256, prepare_run_dir
+    from research_2026_12.confirm_shapes import hashes
     run_dir = args.run_dir.resolve()
     candidate, recipe = run_candidate(run_dir)
     tag = f'{args.shape_set}_{args.protocol}_{args.weights}' + ('_smoke' if args.smoke else '')
     out_dir = args.out_dir or (run_dir / 'eval' / tag)
     iters = dict(refine=args.refine_iters, early=EARLY_ITERS if not args.smoke else min(EARLY_ITERS, 5))
-    config = dict(kind='w8_eval', run=run_dir.name, candidate=candidate,
+    shapes = load_shapes(args.shape_set, args.n_shapes)
+    config = dict(kind='w8_eval', grids=hashes(shapes), device=args.device, run=run_dir.name, candidate=candidate,
                   train_fingerprint=json.loads((run_dir / 'manifest.json').read_text('utf-8'))['fingerprint'],
                   shape_set=args.shape_set, n_shapes=args.n_shapes, protocol=args.protocol,
                   weights=args.weights, n_cand=N_CAND, steps=STEPS, cfg=CFG, iters=iters,
@@ -259,7 +292,7 @@ def evaluate(args) -> pathlib.Path:
     if not snaps:
         raise SystemExit(f'no snapshots matching {args.snapshots!r} in {run_dir / "snapshots"}')
     device = torch.device(args.device)
-    targets = prepare_targets(load_shapes(args.shape_set, args.n_shapes), device)
+    targets = prepare_targets(shapes, device)
     basis = sa.bspline_basis(25, 128, 5)
     basis_t = torch.as_tensor(basis)
     new = not csv_path.exists()
@@ -268,14 +301,16 @@ def evaluate(args) -> pathlib.Path:
         if new:
             writer.writeheader()
         for snap in snaps:
+            sha16 = file_sha256(snap)[:16]
+            if any(k[2] == str(int(snap.stem[1:])) and sha != sha16 for k, sha in done.items()):
+                raise ValueError(f'Snapshot changed since previous evaluation: {snap}')
             pending = [t for t in targets if (candidate, run_dir.name, str(int(snap.stem[1:])),
                                               args.weights, args.shape_set, t[0]) not in done]
             if not pending:
                 continue
             model, step = load_weights(candidate, recipe, snap, args.weights, device)
-            sha16 = file_sha256(snap)[:16]
             # warm-up: first-call overhead must not enter sample_ms
-            formulations.sample('cfm', model, pending[0][5], n=2, steps=2, cfg=CFG,
+            formulations.sample('cfm', model, pending[0][5], n=N_CAND, steps=STEPS, cfg=CFG,
                                 start=torch.as_tensor(pending[0][6]))
             t_snap = time.perf_counter()
             for target in pending:
@@ -306,7 +341,14 @@ def q_value(rows, column='q_e_arc_it200', snapshots=LATE_SNAPSHOTS) -> dict:
         if r.get(column, '') in ('', None):
             continue
         key = (r['candidate'], r['run'], r['weights'], r['shape_set'])
-        groups.setdefault(key, {}).setdefault(r['shape'], {})[int(r['snapshot'])] = float(r[column])
+        values = groups.setdefault(key, {}).setdefault(r['shape'], {})
+        step = int(r['snapshot'])
+        if step in values:
+            raise ValueError(f"Duplicate observation: {key}, {r['shape']}, {step}")
+        value = float(r[column])
+        if not math.isfinite(value) or value <= 0:
+            raise ValueError(f'Invalid geometric mean input: {value}')
+        values[step] = value
     out = {}
     for key, shapes in groups.items():
         units, incomplete = {}, []
@@ -317,7 +359,7 @@ def q_value(rows, column='q_e_arc_it200', snapshots=LATE_SNAPSHOTS) -> dict:
             units.setdefault(unit_of(shape), []).append(_gmean(per_snap[s] for s in snapshots))
         unit_vals = [_gmean(v) for v in units.values()]
         out[key] = dict(q=statistics.median(unit_vals) if unit_vals else float('nan'),
-                        n_units=len(unit_vals), incomplete=sorted(incomplete), column=column)
+                        n_units=len(unit_vals), n_shapes=len(shapes), incomplete=sorted(incomplete), column=column)
     return out
 
 
@@ -357,7 +399,20 @@ def main(argv=None) -> int:
         if paths and paths[0].startswith('--snapshots='):
             snaps = tuple(int(s) for s in paths[0].split('=', 1)[1].split(','))
             paths = paths[1:]
-        for key, cols in summarize(paths, snaps).items():
+        results = summarize(paths, snaps)
+        if not results:
+            raise ValueError('No evaluation rows')
+        for path in paths:
+            with open(path, encoding='utf-8', newline='') as fh:
+                for row in csv.DictReader(fh):
+                    if (row.get('early_iters'), row.get('final_iters')) != ('25', '200'):
+                        raise ValueError('Screening requires real 25/200 iteration budgets')
+        for key, cols in results.items():
+            expected = 24 if key[-1] == 'VAL' else 25
+            if len(cols) != 4 or any(c['incomplete'] or c['n_units'] != expected for c in cols.values()):
+                raise ValueError(f'Incomplete screening panel: {key}')
+            if any(c['n_shapes'] != 25 for c in cols.values()):
+                raise ValueError(f'Missing shape in screening panel: {key}')
             print(json.dumps(dict(zip(('candidate', 'run', 'weights', 'shape_set'), key)) | cols))
         return 0
     args = parse_args(argv)

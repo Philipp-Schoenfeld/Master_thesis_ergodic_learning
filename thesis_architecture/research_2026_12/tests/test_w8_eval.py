@@ -94,3 +94,33 @@ def test_eval_end_to_end_smoke_and_resume(tmp_path, capsys):
     assert [r['unit'] for r in rows] == ['A', 'A']
     res = eval_w8.summarize([str(out)], snapshots=(6,))
     assert res[('BB2', 'BB2-fake', 'raw', 'VAL')]['q_e_arc_it200']['n_units'] == 1
+
+    assert all(r['early_iters'] == '5' and r['final_iters'] == '10' for r in rows)
+    assert all(float(r['raw_e_arc_first']) >= float(r['raw_e_arc_best']) for r in rows)
+    with pytest.raises(ValueError, match='budgets'):
+        eval_w8.main(['summarize', '--snapshots=6', str(out)])
+    with pytest.raises(ValueError, match='Duplicate'):
+        eval_w8.summarize([str(out), str(out)], snapshots=(6,))
+    with (run / 'snapshots' / 'u000006.pt').open('ab') as f:
+        f.write(b'changed')
+    with pytest.raises(ValueError, match='Snapshot changed'):
+        eval_w8.main(argv)
+
+def test_screening_requires_both_duplicate_labels(tmp_path, capsys):
+    path = tmp_path / 'panel.csv'
+    shapes = ['A'] + [f'target{i}' for i in range(23)]
+    rows = _rows({(name, step): 1.0 for name in shapes + ['greek_upper_0']
+                  for step in eval_w8.LATE_SNAPSHOTS})
+    for row in rows:
+        row.update(early_iters=25, final_iters=200, qp_e_par_it200=1,
+                   q_e_arc_it25=1, qp_e_par_it25=1)
+    with path.open('w', encoding='utf-8', newline='') as fh:
+        writer = csv.DictWriter(fh, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows[:-3])
+    with pytest.raises(ValueError, match='Missing shape'):
+        eval_w8.main(['summarize', str(path)])
+    with path.open('a', encoding='utf-8', newline='') as fh:
+        csv.DictWriter(fh, fieldnames=list(rows[0])).writerows(rows[-3:])
+    assert eval_w8.main(['summarize', str(path)]) == 0
+    assert json.loads(capsys.readouterr().out)['q_e_arc_it200']['n_units'] == 24

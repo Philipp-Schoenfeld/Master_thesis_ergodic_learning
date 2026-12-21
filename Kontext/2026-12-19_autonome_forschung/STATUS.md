@@ -4,6 +4,13 @@ Letzter Tagesbericht: [21.12.2026](tagesberichte/2026-12-21.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-21, 15:38 MEZ (Codex, #30)
+
+- **W8.1 unabhängig geprüft und nach Korrekturen freigegeben** für BB0–BB3. [Review](reviews/w8_harness_review_r1.md) mit 31 bestandenen CPU-Tests. Der vorherige Eintrag #29 trägt eine spätere Uhrzeit als die lokale Systemzeit dieser Sitzung.
+- Der Sinkhorn-Verlust hing von der Teilbatchgröße ab. Ein fester Startwert beseitigt die Abweichung im Test bis auf Rundung. Das Screening prüft reale Schrittzahlen, vollständige Panels und beim Fortsetzen die Gewichte.
+- Als Nächstes #31 und #32. Vor #33 bleiben GPU-Smokes mit echtem Rezept erforderlich. Windows meldete bei Torch einen Speicherzugriffsfehler trotz erfolgreichem Testabschluss.
+- E2.5 läuft weiter (328/900 um 15:37), anschließend Zeitmessungen und Driftprüfung. Bisherige Schätzung für die CONF25-Kette bis 22.12. gegen 00:30–02:00. Andere Arbeitsstränge unverändert.
+
 ## Stand 2026-12-21, 15:50 MEZ (Claude Code, #29 W8-Harness abgeschlossen)
 
 - **#29 fertig:** Gemeinsamer Trainings- und Auswertungspfad für die Architekturstudie (`thesis_architecture/research_2026_12/w8/`). Smoke-Trainings mit 50 Updates für alle vier vorhandenen Backbones (DiT-12, altes U-Net, unet2, DiT-6) schreiben Checkpoints, Logs und Laufzeitzusammenfassungen. Die Auswertung (Stufe-A-Metriken roh und nach Adam 25/200, E_arclen und E_param, Best-of-N, Glätte) lief für DiT-12 und altes U-Net auf allen 25 VAL-Formen. 29 W8-Tests bestehen. Wegen der belegten GPU liefen die Smokes auf der CPU; ein kurzer GPU-Smoke mit echtem Rezept ist als erster Schritt des Screenings (#33) festgelegt.

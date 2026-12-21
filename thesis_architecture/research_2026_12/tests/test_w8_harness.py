@@ -10,7 +10,7 @@ import torch.nn as nn
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from w8 import data as w8data
 from w8 import formulations
-from w8.trainer import Recipe, W8Trainer, train_loop
+from w8.trainer import Recipe, W8Trainer, train_loop, build_ergodic
 
 
 class TinyModel(nn.Module):
@@ -67,6 +67,17 @@ def test_accumulation_equals_large_batch():
         grads.append([q.grad.clone() for q in tr.model.parameters() if q.grad is not None])
     for a, b in zip(*grads):
         assert torch.allclose(a, b, atol=1e-6, rtol=1e-5)
+
+
+def test_sinkhorn_accumulation_real_batch():
+    data = synthetic_data(64)
+    grads = []
+    for micro in (256, 64):
+        tr = make(recipe(micro_batch=micro, mini_batch=256, lambda_erg=630, erg_pts=32, p_drop=0))
+        tr.ergodic = build_ergodic(tr.recipe, 'cpu')
+        tr.backward(*w8data.make_batch(data, torch.arange(256), tr.streams, tr.recipe))
+        grads.append(torch.cat([p.grad.flatten() for p in tr.model.parameters() if p.grad is not None]))
+    torch.testing.assert_close(*grads, atol=1e-6, rtol=1e-5)
 
 
 def test_mini_batch_must_be_multiple():
