@@ -69,7 +69,7 @@ REF_FIELDS = (['q_e_arc_it25', 'q_e_arc_it200', 'q_len_it200', 'q_ms']
               + [f'q_{k}' for k in SMOOTH_KEYS]
               + ['qp_e_par_it25', 'qp_e_par_it200', 'qp_e_arc_it200', 'qp_ms']
               + [f'bom{m}_e_arc_it200' for m in BOM_SIZES])
-PAIRED_FIELDS = ['early_iters', 'final_iters', 'raw_e_arc_first', 'raw_e_par_first',
+PAIRED_FIELDS = ['sample_steps', 'reference', 'early_iters', 'final_iters', 'raw_e_arc_first', 'raw_e_par_first',
                  'raw_len_first', 'raw_e_par_at_arc', 'raw_e_arc_at_par', 'raw_len_at_par',
                  'q_e_par_it25', 'qp_e_arc_it25', 'q_len_it25', 'qp_len_it25',
                  'q_e_par_it200', 'qp_len_it200', 'bom1_e_par_it200', 'bom1_len_it200']
@@ -159,7 +159,8 @@ def load_weights(candidate: str, recipe: dict, snapshot: pathlib.Path, weights: 
     else:
         raise SystemExit(f'{snapshot.name} stores no {weights} weights (EMAs are kept only at '
                          f'Recipe.ema_snapshot_steps); evaluate raw weights or another snapshot')
-    model = cands.build_model(candidate, 'cpu', seed=int(recipe['seed']), nxi=int(recipe['nxi']))
+    model = cands.build_model(candidate, 'cpu', seed=int(recipe['seed']), nxi=int(recipe['nxi']),
+                              reference=recipe.get('extra', {}).get('reference'))
     model.load_state_dict(sd)
     return model.to(device).eval(), int(ck['cursor']['step'])
 
@@ -174,7 +175,7 @@ def evaluate_shape(model, target, basis, basis_t, device, protocol: str, iters: 
     start_t = torch.as_tensor(start_np, dtype=torch.float32)
     _sync(device)
     t0 = time.perf_counter()
-    cps = formulations.sample('cfm', model, parts, n=N_CAND, steps=STEPS, cfg=CFG, start=start_t,
+    cps = formulations.sample(model.formulation, model, parts, n=N_CAND, steps=iters.get("steps", STEPS), cfg=CFG, start=start_t,
                               x0=x0)
     _sync(device)
     sample_ms = (time.perf_counter() - t0) * 1e3
@@ -261,12 +262,13 @@ def _done_keys(csv_path: pathlib.Path) -> dict:
 def code_files() -> dict:
     here = pathlib.Path(__file__).resolve().parent
     files = {n: here / n for n in ('eval_w8.py', 'formulations.py', 'candidates.py',
-                                   'unet2_model.py')}
+                                   'unet2_model.py', 'backbones_extra.py', 'variants.py')}
     files['solver_adapters.py'] = _PHASE01 / 'solver_adapters.py'
     files['model_registry.py'] = _PHASE01 / 'model_registry.py'
     files['adam_svgd.py'] = w8data._THESIS / 'exploration' / 'common' / 'adam_svgd.py'
     for name in ('flow_matching_cond_particles_dit.py', 'flow_matching_cond_particles_start.py'):
         files[name] = w8data._THESIS / name
+    files['spectral'] = w8data._THESIS / 'flow_matching_cond_spectral_crossattn.py'
     return files
 
 
@@ -276,13 +278,20 @@ def evaluate(args) -> pathlib.Path:
     run_dir = args.run_dir.resolve()
     candidate, recipe = run_candidate(run_dir)
     tag = f'{args.shape_set}_{args.protocol}_{args.weights}' + ('_smoke' if args.smoke else '')
+    if args.steps != STEPS:
+        if candidate != 'GF2':
+            raise ValueError('Only GF2 uses alternate step budgets')
+        tag += f'_steps{args.steps}'
     out_dir = args.out_dir or (run_dir / 'eval' / tag)
-    iters = dict(refine=args.refine_iters, early=EARLY_ITERS if not args.smoke else min(EARLY_ITERS, 5))
+    iters = dict(steps=args.steps, refine=args.refine_iters, early=EARLY_ITERS if not args.smoke else min(EARLY_ITERS, 5))
     shapes = load_shapes(args.shape_set, args.n_shapes)
+    direct = candidate in ('GF3', 'GF4', 'GF5')
+    if direct:
+        iters['steps'] = 1
     config = dict(kind='w8_eval', grids=hashes(shapes), device=args.device, run=run_dir.name, candidate=candidate,
                   train_fingerprint=json.loads((run_dir / 'manifest.json').read_text('utf-8'))['fingerprint'],
                   shape_set=args.shape_set, n_shapes=args.n_shapes, protocol=args.protocol,
-                  weights=args.weights, n_cand=N_CAND, steps=STEPS, cfg=CFG, iters=iters,
+                  weights=args.weights, n_cand=N_CAND, steps=iters.get("steps", STEPS), cfg=None if direct else CFG, iters=iters,
                   bom_sizes=list(BOM_SIZES), pairing='stageA: starts seed 42, particles 100+i, x0 1000+i')
     prepare_run_dir(out_dir, config, code_files=code_files(), resume=True,
                     extra=dict(device=args.device))
@@ -293,6 +302,9 @@ def evaluate(args) -> pathlib.Path:
         raise SystemExit(f'no snapshots matching {args.snapshots!r} in {run_dir / "snapshots"}')
     device = torch.device(args.device)
     targets = prepare_targets(shapes, device)
+    from .variants import DENSE, pack
+    if recipe.get('extra', {}).get('encoder') in DENSE:
+        targets = [(*t[:5], pack(t[5], t[1]), *t[6:]) for t in targets]
     basis = sa.bspline_basis(25, 128, 5)
     basis_t = torch.as_tensor(basis)
     new = not csv_path.exists()
@@ -310,12 +322,13 @@ def evaluate(args) -> pathlib.Path:
                 continue
             model, step = load_weights(candidate, recipe, snap, args.weights, device)
             # warm-up: first-call overhead must not enter sample_ms
-            formulations.sample('cfm', model, pending[0][5], n=N_CAND, steps=STEPS, cfg=CFG,
+            formulations.sample(model.formulation, model, pending[0][5], n=N_CAND, steps=iters.get("steps", STEPS), cfg=CFG,
                                 start=torch.as_tensor(pending[0][6]))
             t_snap = time.perf_counter()
             for target in pending:
                 row = evaluate_shape(model, target, basis, basis_t, device, args.protocol, iters)
-                row.update(candidate=candidate, run=run_dir.name, snapshot=step, weights=args.weights,
+                row.update(sample_steps=iters['steps'], reference=recipe.get('extra', {}).get('reference'),
+                           candidate=candidate, run=run_dir.name, snapshot=step, weights=args.weights,
                            shape_set=args.shape_set, shape=target[0], snapshot_sha16=sha16)
                 writer.writerow(row)
                 fh.flush()
@@ -387,6 +400,7 @@ def parse_args(argv=None):
     ap.add_argument('--refine_iters', type=int, default=REFINE_ITERS)
     ap.add_argument('--out_dir', type=pathlib.Path, default=None)
     ap.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')
+    ap.add_argument('--steps', type=int, choices=(1, 2, 4, 16), default=16)
     ap.add_argument('--smoke', action='store_true', help='tiny settings for tests (own output tag)')
     return ap.parse_args(argv)
 
@@ -405,6 +419,8 @@ def main(argv=None) -> int:
         for path in paths:
             with open(path, encoding='utf-8', newline='') as fh:
                 for row in csv.DictReader(fh):
+                    if row['candidate'] == 'GF2' and row.get('sample_steps') != '16':
+                        raise ValueError('Shortcut screening requires 16 steps')
                     if (row.get('early_iters'), row.get('final_iters')) != ('25', '200'):
                         raise ValueError('Screening requires real 25/200 iteration budgets')
         for key, cols in results.items():

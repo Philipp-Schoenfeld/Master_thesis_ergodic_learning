@@ -97,7 +97,28 @@ def build_ergodic(recipe: Recipe, device):
     # GeomLoss otherwise sets the annealing schedule from each micro-batch's bounds.
     if metric._sinkhorn is not None:
         metric._sinkhorn.diameter = recipe.sinkhorn_diameter
+    if recipe.extra.get('training') == 'arclength':
+        if recipe.erg_metric != 'sinkhorn':
+            raise ValueError('TR3b requires Sinkhorn')
+        return ArcLoss(metric)
     return metric
+
+
+class ArcLoss:
+    def __init__(self, metric):
+        self.metric = metric
+        self.weight = metric.weight
+
+    def __call__(self, cp, particles, t):
+        curve = self.metric.render(cp).contiguous()
+        ds = curve.diff(dim=1).norm(dim=-1)
+        mass = torch.nn.functional.pad(ds, (1, 0)) + torch.nn.functional.pad(ds, (0, 1))
+        mass = mass + 1e-10
+        a = mass / mass.sum(-1, keepdim=True)
+        w = particles[..., 2].clamp_min(0)
+        b = w / w.sum(-1, keepdim=True).clamp_min(1e-8)
+        error = self.metric._sinkhorn(a, curve, b, particles[..., :2].contiguous())
+        return (error * t.pow(self.metric.t_power)).mean()
 
 
 class W8Trainer:
@@ -124,12 +145,19 @@ class W8Trainer:
         self.opt.zero_grad(set_to_none=True)
         totals = {}
         draws = formulations.draws(r.formulation, x, self.streams, r.p_drop)
+        training = r.extra.get('training')
+        if training == 'conditional':
+            if r.erg_t_power != 2:
+                raise ValueError('TR2 normalization assumes the registered quadratic time ramp')
+            keep = (~draws['drop']).float()
+            draws['keep_weight'] = keep * len(x) / keep.sum().clamp_min(1)
         for i in range(0, len(x), r.micro_batch):
             sl = slice(i, i + r.micro_batch)
             weight = len(x[sl]) / len(x)
             loss, parts = formulations.loss(r.formulation, self.model, x[sl], particles[sl],
                                             p_drop=r.p_drop, ergodic=self.ergodic,
                                             streams=self.streams,
+                                            fp32_aux=training in ('fp32', 'arclength'),
                                             draws={k: v[sl] for k, v in draws.items()})
             if not torch.isfinite(loss.detach()):
                 raise FloatingPointError(f'nonfinite loss at update {self.cursor["step"] + 1}: {parts}')
@@ -303,10 +331,12 @@ def train_loop(trainer: W8Trainer, data: tuple, run_dir, *, resume: bool = False
                 idx = perm[i:i + r.mini_batch]
                 epoch_end = i + r.mini_batch >= n
                 t0 = time.perf_counter()
-                x, parts = w8data.make_batch(data, idx, trainer.streams, r)
+                diagnostics = {}
+                x, parts = w8data.make_batch(data, idx, trainer.streams, r, diagnostics)
                 metrics = trainer.update(x, parts, epoch_end)
                 if trainer.device.type == 'cuda':
                     torch.cuda.synchronize()
+                metrics.update(diagnostics)
                 metrics.update(trainer.cursor, seconds_update=time.perf_counter() - t0,
                                seconds=time.perf_counter() - started)
                 if trainer.cursor['step'] % log_every == 0:

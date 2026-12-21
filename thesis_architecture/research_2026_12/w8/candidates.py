@@ -35,7 +35,51 @@ CANDIDATES = {
                 params_plan=19.8e6),
     'BB3': dict(backbone='dit', dit_depth=6, dit_heads=6, dit_mlp_ratio=4.0, formulation='cfm',
                 encoder='particle_tokens', label='DiT-6', params_plan=20.4e6),
+    # BB4-BB8 (w8/backbones_extra.py): the plan gave estimates (~20 M, BB7 ~10 M); 'params_plan'
+    # holds the count measured in W8.2 for the chosen sizes (decisions.md, W8.2 entry).
+    'BB4': dict(backbone='uvit', uvit_n_in=3, uvit_n_mid=0, uvit_n_heads=6, formulation='cfm',
+                encoder='particle_tokens', label='U-ViT (3+3 DiT cross blocks, long skips)',
+                params_plan=21.33e6),
+    'BB5': dict(backbone='mmdit', mmdit_depth=4, mmdit_n_heads=6, formulation='cfm',
+                encoder='particle_tokens', label='MM-DiT (joint attention, 4 blocks)',
+                params_plan=20.29e6),
+    'BB6': dict(backbone='perceiver', perc_n_latents=32, perc_n_latent_self=2, perc_depth=4,
+                perc_n_heads=6, formulation='cfm', encoder='particle_tokens',
+                label='Perceiver-IO style (32 latents, 1 read + 2 self, 4 DiT cross blocks)',
+                params_plan=19.27e6),
+    'BB7': dict(backbone='resmlp', mlp_H=768, mlp_depth=3, mlp_mlp_ratio=2.0, mlp_k_seeds=4,
+                formulation='cfm', encoder='particle_tokens',
+                label='residual MLP on flattened control points (PMA-pooled condition)',
+                params_plan=12.38e6),
+    'BB8': dict(backbone='ssm', ssm_depth=5, ssm_d_state=16, ssm_n_heads=6, formulation='cfm',
+                encoder='particle_tokens',
+                label='Mamba-style bidirectional selective SSM (pure PyTorch) + cross-attention',
+                params_plan=19.83e6),
 }
+
+
+# CE0/GF0 are R itself. GF1 uses a noise-to-data cosine rotation, GF2 conditions on dt.
+# GF3-GF5 predict endpoints in one pass without CFG or time weighting. GF4 uses the
+# teacher-selected head for the auxiliary loss. GF5 uses only the starting point and density.
+VARIANTS = {
+    'CE1': 'isab', 'CE2': 'spectral', 'CE3': 'hybrid', 'CE4': 'patch', 'CE5': 'multiscale',
+    'GF1': 'diffusion', 'GF2': 'shortcut', 'GF3': 'regression', 'GF4': 'wta', 'GF5': 'selfsup',
+    'TR1': 'reject', 'TR2': 'conditional', 'TR3a': 'fp32', 'TR3b': 'arclength',
+}
+
+
+def resolve(name, reference=None):
+    if name in CANDIDATES:
+        if reference is not None:
+            raise ValueError('Backbone runs do not take a reference')
+        return candidate_spec(name)
+    if reference not in CANDIDATES:
+        raise ValueError('Specify the frozen backbone with --reference BBx')
+    spec = candidate_spec(reference)
+    axis = {'CE': 'encoder', 'GF': 'formulation', 'TR': 'training'}[name[:2]]
+    spec.update(reference=reference, label=name, **{axis: VARIANTS[name]})
+    spec.pop('params_plan')
+    return spec
 
 
 def candidate_spec(name: str) -> dict:
@@ -56,19 +100,23 @@ def _construct(spec: dict, nxi: int, nd: int, start_inpaint: bool):
     if kind == 'unet2':
         from .unet2_model import ParticleUNet2FlowNetwork, unet2_kwargs
         return ParticleUNet2FlowNetwork(**common, **unet2_kwargs(spec))
+    from .backbones_extra import BACKBONES, backbone_kwargs
+    if kind in BACKBONES:
+        return BACKBONES[kind](**common, **backbone_kwargs(spec))
     raise ValueError(f'unknown backbone {kind!r}')
 
 
 def build_model(name: str, device, *, seed: int, nxi: int = 25, nd: int = 2,
-                start_inpaint: bool = True):
+                start_inpaint: bool = True, reference=None):
     """Fresh model of candidate ``name`` with the P1/P2 initialization for ``seed``."""
-    spec = candidate_spec(name)
+    spec = resolve(name, reference)
     torch.random.default_generator.manual_seed(seed)
     model = _construct(spec, nxi, nd, start_inpaint)
     w = model.particle_tokenizer.pos_enc.W
     with torch.no_grad():
         w.copy_(torch.randn(w.shape, generator=torch.Generator().manual_seed(RFF_SEED)).to(w))
-    return model.to(device)
+    from .variants import adapt
+    return adapt(model, spec, D_MODEL, nxi, nd).to(device)
 
 
 def count_params(model) -> int:

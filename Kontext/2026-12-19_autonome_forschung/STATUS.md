@@ -4,6 +4,15 @@ Letzter Tagesbericht: [21.12.2026](tagesberichte/2026-12-21.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-21, 16:38 MEZ (Codex, #31 und #32)
+
+- **#32 wartet auf Antigravity.** [Technische Vorprüfung](reviews/w8_candidates_review_r1.md) mit 12 bestandenen CPU-Tests. Beide bisherigen Agenten sind Mitautoren. #33 bleibt gesperrt.
+
+- **W8.2 implementiert, Review #32 offen.** Alle 23 Kandidaten absolvierten je 100 CPU-Updates und erzeugten 16 endliche Bahnen mit festem Start. [Tabelle](w8/smoke100_final/timings.csv) und [Testbedingungen](w8/README.md). BB7 ist nur Testträger. Das Screening bestimmt R.
+- **89 W8-Tests bestanden.** Windows meldete in AdamW eine Speicherzugriffsverletzung, pytest endete mit Code 0. TR1 bestand isoliert ohne Meldung. Ursache offen. BB8 bestand auch den Lerntest mit Batch 4. Vor dem Screening weiterhin GPU-Smokes mit echtem Rezept.
+- **W3/W4** E2.5 bei 468/900 um 16:35. Bei bisheriger mittlerer Rate bis etwa 19:10, danach Zeitmessungen und Driftprüfung. CONF25-Kette weiterhin grob bis 22.12. 00:30–02:00, Drift zusätzlich etwa eine Stunde. #46 wartet auf beide Abschlussdateien. E1.1-Review #44 offen.
+- **übrige Stränge unverändert.** Planprüfung #18 weiterhin offen. W8.2 basiert auf Vorarbeit von Claude Code und Ergänzungen von Codex. Für ein vollständig unabhängiges Review ist Antigravity erforderlich. Lokaler Commit am schreibgeschützten Git-Index gescheitert.
+
 ## Stand 2026-12-21, 15:38 MEZ (Codex, #30)
 
 - **W8.1 unabhängig geprüft und nach Korrekturen freigegeben** für BB0–BB3. [Review](reviews/w8_harness_review_r1.md) mit 31 bestandenen CPU-Tests. Der vorherige Eintrag #29 trägt eine spätere Uhrzeit als die lokale Systemzeit dieser Sitzung.

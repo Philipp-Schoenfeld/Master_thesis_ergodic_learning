@@ -111,7 +111,7 @@ def sample_particles(density_grids, shape_indices, n, device, threshold=1e-5, mo
 
 
 def augment_batch(x, particles, p_flip=0.2, rot_range=20.0, scale_range=(0.75, 1.25),
-                  trans_range=0.08, noise_std=0.01, *, geometry=None, noise=None):
+                  trans_range=0.08, noise_std=0.01, *, geometry=None, noise=None, grids=None, clamp=True):
     """Synchronized rotation/scale/translation/flip of trajectory and particles (worktree port).
 
     The clamp to [0, 1] is kept on purpose (current recipe); TR1 replaces it as a candidate."""
@@ -136,20 +136,67 @@ def augment_batch(x, particles, p_flip=0.2, rot_range=20.0, scale_range=(0.75, 1
         return torch.randn(z.shape, device=device, dtype=z.dtype, generator=noise)
 
     x_out = transform(x)
-    x_out = torch.clamp(x_out + jitter(x_out) * noise_std, 0.0, 1.0)
+    x_out = x_out + jitter(x_out) * noise_std
     coords = transform(particles[:, :, :2])
-    coords = torch.clamp(coords + jitter(coords) * noise_std, 0.0, 1.0)
-    return x_out, torch.cat([coords, particles[:, :, 2:3]], dim=-1)
+    coords = coords + jitter(coords) * noise_std
+    if clamp:
+        x_out, coords = x_out.clamp(0, 1), coords.clamp(0, 1)
+    parts = torch.cat([coords, particles[:, :, 2:3]], dim=-1)
+    if grids is not None:
+        from .variants import pack
+        line = torch.linspace(0, 1, 64, device=device)
+        dest = torch.cartesian_prod(line, line).flip(-1).expand(b, -1, -1).clone()
+        dest[flip, :, 0] = 1 - dest[flip, :, 0]
+        src = torch.bmm((dest-centroids-trans)/scales, rot) + centroids
+        image = torch.nn.functional.grid_sample(grids[:, None], (2*src-1).view(b, 64, 64, 2),
+                                                align_corners=True)
+        parts = pack(parts, image)
+    return x_out, parts
 
 
-def make_batch(data: tuple, idx, streams: dict, recipe) -> tuple:
+def make_batch(data: tuple, idx, streams: dict, recipe, diagnostics=None) -> tuple:
     """Clean targets -> (augmented trajectories, augmented particles) for one logical batch."""
     clean, dens_idx, grids = data
     parts = sample_particles(grids, dens_idx[idx], recipe.n_particles, clean.device,
                              mode=recipe.sample_mode, generator=streams['particles'])
+    from .variants import DENSE, pack
+    dense = recipe.extra.get('encoder') in DENSE
+    images = grids[dens_idx[idx]] if dense else None
     if not recipe.augment:
+        if dense:
+            parts = pack(parts, torch.nn.functional.interpolate(
+                images[:, None], size=64, mode='bilinear', align_corners=True))
         return clean[idx], parts
-    return augment_batch(clean[idx], parts, p_flip=recipe.p_flip, rot_range=recipe.rot_range,
+    kwargs = dict(p_flip=recipe.p_flip, rot_range=recipe.rot_range,
                          scale_range=tuple(recipe.scale_range), trans_range=recipe.trans_range,
                          noise_std=recipe.noise_std, geometry=streams['geometry'],
                          noise=streams['noise'])
+    if recipe.extra.get('training') != 'reject':
+        return augment_batch(clean[idx], parts, grids=images, **kwargs)
+    # TR1 rejects a complete synchronized proposal if any coordinate leaves the domain.
+    orig = torch.cat((clean[idx], parts[..., :2]), 1)
+    if ((orig < 0) | (orig > 1)).any():
+        raise ValueError('TR1 needs feasible unaugmented inputs')
+    pending = torch.arange(len(idx), device=clean.device)
+    accepted = orig.clone()
+    tries = torch.zeros_like(pending)
+    for _ in range(8):
+        if not len(pending):
+            break
+        traj, cloud = augment_batch(clean[idx[pending]], parts[pending], clamp=False, **kwargs)
+        prop = torch.cat((traj, cloud[..., :2]), 1)
+        valid = ((prop >= 0) & (prop <= 1)).all((1, 2))
+        accepted[pending] = prop
+        tries[pending] += 1
+        pending = pending[~valid]
+    if len(pending):
+        delta = accepted[pending] - orig[pending]
+        margin = torch.where(delta > 0, 1-orig[pending], orig[pending])
+        ratio = (margin / delta.abs().clamp_min(1e-12)).amin((1, 2)).clamp(max=1)
+        accepted[pending] = orig[pending] + (0.99999*ratio[:, None, None])*delta
+    if diagnostics is not None:
+        failed = torch.zeros_like(tries)
+        failed[pending] = 1
+        diagnostics['augmentation'] = torch.stack((dens_idx[idx], tries, failed), -1).tolist()
+    parts[..., :2] = accepted[:, recipe.nxi:]
+    return accepted[:, :recipe.nxi], parts

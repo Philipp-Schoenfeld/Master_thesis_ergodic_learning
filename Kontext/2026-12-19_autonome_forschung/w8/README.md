@@ -1,0 +1,54 @@
+# W8.2 – Funktionsprüfung der Architekturvarianten
+
+[Parametertabelle und CPU-Zeiten](smoke100_final/timings.csv) – [Prüfsummen und Rezept](smoke100_final/manifest.json)
+
+23 von 23 Kandidaten haben 100 Updates und einen endlichen Pool mit eingehaltenem Start geliefert. BB7 und TR3a ergeben in dieser Kontrolle denselben letzten Verlust (7,38555145). Für die Interpretation der Zeilen ist wichtig, dass die Varianten mit BB7 nur die technische Funktion prüfen. Die wissenschaftlichen Vergleiche folgen nach Auswahl von R.
+
+## Was die Messungen zeigen
+
+Jeder CPU-Smoke trainiert ein frisch initialisiertes Modell mit Seed 42 auf den ersten 32 Trainingszeilen der LM-Datenbank. Er benutzt den gemeinsamen W8Trainer, AdamW, beide EMAs, Sinkhorn mit Gewicht 630, 32 Kurvenpunkte, 32 Partikel, Batch und Mikrobatch 4, eine Kopie. Ein Durchlauf umfasst 100 Updates. Der kurze Epochenplan dient nur dem Test. Die CSV gibt die Zahl trainierbarer Parameter, die Dauer der Updates und den letzten Verlust an. Die Verluste verschiedener Formulierungen sind nicht direkt vergleichbar.
+
+Die Inferenzprüfung verlangt einen endlichen Pool von 16 Bahnen mit exakt eingehaltenem Start. Die separate Zeitmessung gilt für **eine** Bahn, Median aus drei warmen Aufrufen mit einem CPU-Thread, ohne Datenaufbereitung und Solver. GF4 berechnet dabei alle Köpfe und liefert den ersten. Mehrere CPU-Prozesse liefen parallel zur CONF25-Kette. Die absoluten Zeiten sind lastabhängig. Weder diese Messungen noch die Verluste dienen der Backbone-Auswahl.
+
+BB7 dient als kompakter Testträger für CE, GF und TR. Die Auswahl von R gemäß Plan §4 bleibt offen. CE0 und GF0 sind identisch mit R. Vor dem Screening muss #32 unabhängig prüfen. Danach sind die GPU-Tests mit vollständigem Rezept und der tatsächlich ausgewählten Referenz erforderlich.
+
+## Reproduktion
+
+Aus dem Verzeichnis `thesis_architecture` in PowerShell mit einem neuen Ausgabeordner. Bereits vorhandene CSV-Dateien werden abgewiesen. Die Tests schreiben keine Gewichte und unterstützen kein Resume.
+
+```powershell
+$env:CUDA_VISIBLE_DEVICES = '-1'
+$env:OMP_NUM_THREADS = '1'
+$env:MKL_NUM_THREADS = '1'
+$out = '../Kontext/2026-12-19_autonome_forschung/w8/smoke100_reproduction'
+New-Item -ItemType Directory -Path $out
+$names = 'BB0 BB1 BB2 BB3 BB4 BB5 BB6 BB7 BB8 CE1 CE2 CE3 CE4 CE5 GF1 GF2 GF3 GF4 GF5 TR1 TR2 TR3a TR3b'
+foreach ($name in $names.Split(' ')) {
+    ../.venv/Scripts/python.exe -m research_2026_12.w8.smoke_candidates $name --out "$out/$name.csv"
+    if ($LASTEXITCODE -ne 0) { throw $name }
+}
+../.venv/Scripts/python.exe -m research_2026_12.w8.smoke_candidates collect --out $out
+```
+
+Der Sammelschritt prüft die Vollständigkeit und speichert Prüfsummen für Tabelle, DB und den abschließenden Reproduktionscode. Der Fingerprint wird bei diesen kurzlebigen Funktionstests erst beim Einsammeln gebildet. Während der Tests wurden unter anderem die Protokollierung von TR1 und die Auswertung ergänzt. Für GF3 wurde die Berechnung identischer Bahnen im Pool zusammengefasst. Das Training sowie die gemessene Einzelinferenz benätigen jeweils dieselben Eingaben. Die regulären Trainings- und Auswertungsbefehle prüfen das Manifest vor dem Schreiben.
+
+## Implementierungsentscheidungen für das Review
+
+- **Backbones.** BB4 nutzt drei lange Verbindungen zwischen sechs DiT-Blöcken. BB5 koppelt beide Modalitäten in vier gemeinsamen Attention-Schichten. BB6 liest Partikel in 32 Latents und aktualisiert sie zweimal. Der Encoder wird je Schritt neu berechnet. BB7 kombiniert vier gelernte Attention-Abfragen mit einem MLP. BB8 führt zwei selektive Scans über 25 Positionen aus. Keine zusätzlichen CUDA-Erweiterungen.
+- **Encoder.** CE1 kombiniert zwei ISAB mit je 16 Induktionspunkten und einer Attention-Abfrage. CE2 bildet auf 64 – 64 Pixeln 16 – 16 Kosinusmomente. Die alte Frequenzkodierung addiert beide Achsen symmetrisch. Eine zusätzliche gerichtete Projektion unterscheidet vertauschte Frequenzen. CE3 addiert 4 – 4 Momente zur globalen Konditionierung und maskiert bei CFG auch diesen Anteil. CE4 nutzt 64 Patches mit gelernter Position. CE5 teilt die vorhandenen Fourier-Frequenzen gleichmäßig auf σ = 1, 4 und 16 auf.
+- **Geometrie.** Das dichte Bild wird durch inverse affine Abbildung bilinear abgetastet. Außerhalb des Quadrats ist es null. Der unabhängige Punkt-Jitter und das Clamping am Rand betreffen weiterhin die Partikel des Hilfsverlustes. Daher sind Bild und Partikel bei Randübertritt unterschiedliche Näherungen. Alle drei dichten Varianten behalten die Partikel für den identischen Hilfsverlust.
+- **Formulierungen.** GF1 verwendet die Zeitrichtung Rauschen – Daten und die zugehörige v-Rotation. GF2 lernt mit Schritt 1/16 auf drei von vier Zeilen. Die vierte verwendet zwei gradientenfreie halbe Schritte für die Ziele bei 1/8, 1/4, 1/2 oder 1. Für die Sensitivität `eval_w8 --steps 1`, `2`, `4` oder `16` getrennt ausführen. Nur 16 geht ins Screening ein.
+- **Direkte Modelle.** GF3, GF4 und GF5 benätigen kein CFG und verwenden den Hilfsverlust ohne Zeitrampe. GF3 wiederholt die deterministische Lösung. GF4 lernt 16 lineare Köpfe auf der gemeinsamen Bahnausgabe mit 95 % Gewinner-MSE und 5 % mittlerer MSE. Nur der Gewinner trägt den Hilfsverlust. Inferenz und Auswahl sehen keinen Lehrer. GF5 nutzt Rauschen und den Start, ohne Regressionsziel. Die gemeinsame Datenaugmentierung benutzt weiterhin den Schwerpunkt der Lehrerbahn. Selbstüberwachung bezieht sich hier auf die Verlustfunktion.
+- **Training.** TR1 verwirft nach dem Jitter unzulässige Vorschläge für die gesamte Bahn und Partikelwolke. Nach acht Fehlversuchen skaliert ein gemeinsamer Faktor alle Verschiebungen zur Identität ab. Das Log enthält Dichte-ID, Versuche und Rückfall. Die Zusammenfassung zählt akzeptierte Vorschläge je Versuch und erfolgreiche Beispiele innerhalb von acht Versuchen pro Familie. TR2 normiert über alle behaltenen Zeilen des logischen Batches. TR3a ist bei durchgehendem FP32 eine Negativkontrolle. TR3b gewichtet die gerenderte Bahn im Sinkhorn-Term nach halben angrenzenden Segmentlängen.
+
+## Prüfprotokoll vom 21.12.2026
+
+Mit denselben CPU-Umgebungsvariablen wie oben, ab `thesis_architecture`, jeweils ein frisches pytest-Verzeichnis verwenden.
+
+```powershell
+../.venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --tb=short research_2026_12/tests/test_w8_variants.py research_2026_12/tests/test_w8_backbones.py research_2026_12/tests/test_w8_cli.py research_2026_12/tests/test_w8_eval.py research_2026_12/tests/test_w8_harness.py --basetemp=../Kontext/2026-12-19_autonome_forschung/runs/pytest_tmp_w831b
+```
+
+89 Tests in 398,36 s bestanden, Exit 0. Nach zehn Tests meldete Windows eine Speicherzugriffsverletzung in Torch AdamW (adamw.py, Zeile 429). Der Prozess setzte den Lauf fort. Der zu dieser Stelle passende Einzeltest `test_w8_variants.py::test_one_update_and_sample[TR1]` bestand isoliert in 6,26 s ohne Meldung. Die Zuordnung anhand der Reihenfolge ist kein Nachweis einer Ursache. Keine Freigabe für lange GPU-Läufe aus diesem Befund ableiten.
+
+Zusätzliche Integrationskontrolle mit frisch initialisierten BB7-Testgewichten, einem VAL-Ziel und zehn Verfeinerungsschritten. CE2 (16 Schritte), GF2 (2 Schritte) und GF4 (1 Aufruf) wurden aus einem Test-Snapshot geladen und mit dem richtigen Backbone, korrekter Schrittzahl und Startfehler unter 0,0001 in die CSV geschrieben. Die Testgewichte sind kein trainiertes Ergebnis.

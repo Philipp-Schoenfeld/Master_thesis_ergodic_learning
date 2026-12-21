@@ -1,0 +1,75 @@
+{
+  "identity": {
+    "config": {
+      "reference": "BB7",
+      "seed": 42,
+      "updates": 100,
+      "batch": 4,
+      "micro_batch": 4,
+      "smoke": {
+        "limit_rows": 32,
+        "mini_batch": 4,
+        "micro_batch": 4,
+        "copies": 1,
+        "n_particles": 32,
+        "erg_pts": 32,
+        "max_updates": 100
+      },
+      "device": "cpu",
+      "torch": "2.5.1+cu121",
+      "threads": 1,
+      "db_sha256": "6b087788c5407186c94da7c6546cabdf352d6eb793fedcf83943eb3c03c59d06",
+      "candidates": [
+        "BB0",
+        "BB1",
+        "BB2",
+        "BB3",
+        "BB4",
+        "BB5",
+        "BB6",
+        "BB7",
+        "BB8",
+        "CE1",
+        "CE2",
+        "CE3",
+        "CE4",
+        "CE5",
+        "GF1",
+        "GF2",
+        "GF3",
+        "GF4",
+        "GF5",
+        "TR1",
+        "TR2",
+        "TR3a",
+        "TR3b"
+      ]
+    },
+    "checkpoints": {},
+    "code": {
+      "__init__.py": "31be43d43a8b40c54bce4284d5d9ce346b218aa3e61255786336234920fcd490",
+      "backbones_extra.py": "3dbdaeb3ec33cc54df4fc9877a2c638e57a0f7dd7ad3ab4afb4f7bbcdeb1fc79",
+      "candidates.py": "8614a4dd9bc382c182bcb377fb6dfdba6cc3b958f3c81a3707b9e3106a1eb83e",
+      "data.py": "cf5dc24cf0003691f897a003f649506869062a2bc968c298ffe9d414b1973c88",
+      "eval_w8.py": "06a443df2096bc62a828c985d437b4939a8ad6308bffe8ab322e45f181a625a9",
+      "formulations.py": "82cd898242ec2d8ec1dae04b7a95b673b6d06687c4c38f174222881f08f7395e",
+      "leakage.py": "173159c9f4c5c3b53ae80fa73ec61120048039bd6eebf6e3e1de28b941f08d45",
+      "smoke_candidates.py": "5087713bbf3cd7b26e480a2dc8066d05ec64d985f12a9941bc5a1085125b3b1d",
+      "train_w8.py": "19ea3747e5ea3e325916e9a57efc2fcb06b599ec34b9785db3ea042c01581a40",
+      "trainer.py": "7995b3e855324407dc866adc9e7be1a5179830a2e726853298275c9bc4bd9cf5",
+      "unet2_model.py": "d5621e5844f89fb433957b565a806b7b2451e387da6a67c74c3044e98a8bd4e3",
+      "variants.py": "96189ceabbb46578d42a336f7db2ac569739bbd231b969d291770816f63aabbb",
+      "flow_matching_cond_particles_dit.py": "5859734050eb72b5e5365ee7cbeab18ee3a8fc819faad5a7bb07cff4a127bb21",
+      "flow_matching_cond_particles_start.py": "c78db61d7e1abe21b767be08f8388f4968d411eae7360d31153dd1275baeec3d",
+      "flow_matching_cond_spectral_crossattn.py": "2b22404b7075625fb2936953ef8372fe491546a2a792475c65bd2401b7db267e",
+      "ergodic_metric.py": "b68c6ce03e5c1e5d7e5fb9872597184ae6b06ef70b2bbfe049d404cd2d076ea8"
+    }
+  },
+  "fingerprint": "c33e3cef123033c8167c11f07d360d00c6ec77539ce49f8dc75a35ead20b537d",
+  "git": {
+    "commit": "a37fb975fdb5ee271ca0b90cbc36d3438f524954",
+    "dirty": true
+  },
+  "table_sha256": "9ce71bc3a90e0a41ed10b1fce81f6722b7673bae472a689c81104852361e640d",
+  "scope": "post-test reproduction sources"
+}

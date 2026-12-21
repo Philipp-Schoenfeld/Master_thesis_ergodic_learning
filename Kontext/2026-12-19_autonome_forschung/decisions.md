@@ -283,3 +283,15 @@ Festgelegt, bevor irgendein Wert der Kontrolle angesehen wurde (Skript `analyze_
 
 - Nur für W8 wird der GeomLoss-Startdurchmesser bei 2,0 eingefroren und im Rezept gespeichert. Die automatische Wahl je Mikrobatch verletzte die geforderte Akkumulationsgleichheit. Der Test mit λ = 630 senkt die maximale absolute Gradientenabweichung von rund 0,001 auf 1,19 × 10⁻⁷. P1/P2 dienen weiterhin zur Kostenplanung, alle W8-Baselines werden mit demselben neuen Rezept trainiert. Keine bestehenden Solver oder laufenden Experimente geändert.
 - Smoke-Budgets und unvollständige Panels dürfen nicht in die Auswahl gelangen. Daher tatsächliche Budgets, beide Metriken und Längen ergänzen, Gewichte beim Fortsetzen prüfen und alte Smoke-Ordner getrennt lassen. Details und Windows-Diagnose in reviews/w8_harness_review_r1.md. Keine offene fachliche Meinungsverschiedenheit.
+
+## 21.12.2026 16:28 MEZ – #31 W8.2, vor Auswahl von R
+
+- Die Vorarbeit der unterbrochenen Sitzung zu BB4–BB8 ist übernommen. Alle Varianten sind über dasselbe Rezept erreichbar. CE0 und GF0 entsprechen dem noch zu wählenden Backbone R. Für die Funktionsprüfung von CE1–5, GF1–5 und TR1–3b dient BB7 als kompakter Träger. Das CLI verlangt dafür explizit `--reference`. Keine Änderung der Auswahlregel. Die Modellkonfiguration und Abweichungen stehen in [w8/README.md](w8/README.md).
+- Nullinitialisierung zusätzlicher Projektionen in BB6, BB7 und CE1 nach Prüfung ergänzt. Bei adaLN-Zero wird das Gate auf null gesetzt, bei ungegateter Attention die Ausgangsprojektion. Beides in demselben Zweig auf null zu setzen würde den Gradienten unterbrechen. Vor der Korrektur gestartete Tests dieser Modelle werden für die Tabelle ersetzt. In der alten Zwischenablage `w8/smoke100` liegen daher auch veraltete CSVs. Nur die zusammengeführte Tabelle ist für den Review vorgesehen.
+- Die 23 kurzen CPU-Funktionstests verwenden Batch 4 und einen Thread je Prozess nach den nativen Windows-Fehlern der vorherigen Sitzung. BB8 erreichte damit 100 Updates. Das ist keine Diagnose der ursprünglichen Ursache und keine Aussage zu 8 GB GPU-Speicher. Parallel lief E2.5, keine Messung der E2.7-Deadlines. Aufgrund der beobachteten Speicherlast künftige CPU-Smokes auf diesem System seriell ausführen.
+- TR1 prüft die komplette Wolke einschließlich Jitter. Alle 6816 Trainingsbahnen wurden direkt aus der schreibgeschützt geöffneten DB auf die Voraussetzung für den Rückfall geprüft. Minimum 0,0009804784 und Maximum 0,9999015 über alle Kontrollpunktkoordinaten, keine Verletzung. TR3a bleibt im Screening als FP32-Negativkontrolle. TR3b verwendet Trapezgewichte.
+- Der 16-Schritt-Screeningwert von GF2 ist von den 1/2/4-Schritt-Auswertungen getrennt. GF3–5 haben genau einen direkten Vorwärtsaufruf. Für GF5 bleibt die lehrerabhängige Wahl des Augmentierungszentrums eine Einschränkung. Die extern trainierte selfsup-Referenz bleibt davon getrennt.
+
+## 21.12.2026 16:38 MEZ - #32
+
+Die unabhängige Freigabe bleibt Antigravity vorbehalten, da Claude Code und Codex beide an #31 mitgewirkt haben. Die [Vorprüfung](reviews/w8_candidates_review_r1.md) dokumentiert die technischen Kontrollen. Keine GPU-Läufe gestartet.
