@@ -52,3 +52,52 @@ Mit denselben CPU-Umgebungsvariablen wie oben, ab `thesis_architecture`, jeweils
 89 Tests in 398,36 s bestanden, Exit 0. Nach zehn Tests meldete Windows eine Speicherzugriffsverletzung in Torch AdamW (adamw.py, Zeile 429). Der Prozess setzte den Lauf fort. Der zu dieser Stelle passende Einzeltest `test_w8_variants.py::test_one_update_and_sample[TR1]` bestand isoliert in 6,26 s ohne Meldung. Die Zuordnung anhand der Reihenfolge ist kein Nachweis einer Ursache. Keine Freigabe für lange GPU-Läufe aus diesem Befund ableiten.
 
 Zusätzliche Integrationskontrolle mit frisch initialisierten BB7-Testgewichten, einem VAL-Ziel und zehn Verfeinerungsschritten. CE2 (16 Schritte), GF2 (2 Schritte) und GF4 (1 Aufruf) wurden aus einem Test-Snapshot geladen und mit dem richtigen Backbone, korrekter Schrittzahl und Startfehler unter 0,0001 in die CSV geschrieben. Die Testgewichte sind kein trainiertes Ergebnis.
+
+## Vollbudget #34
+
+Ab thesis_architecture. Erst nach #33 und den Reviews die Auswahl aus decisions.md in
+`../Kontext/2026-12-19_autonome_forschung/w8/full_budget_selection.json` eintragen
+(Schema im Modulkopf von w8_full_budget.py). Die Beispieldaten sind keine Auswahl.
+
+```powershell
+../.venv/Scripts/python.exe -m research_2026_12.w8_full_budget plan --resolve
+../Kontext/2026-12-19_autonome_forschung/runs/logs/w8_full_chain.ps1 -DryRun
+../.venv/Scripts/python.exe -m research_2026_12.w8_full_budget status
+../.venv/Scripts/python.exe -m research_2026_12.w8_full_budget aggregate --out ../Kontext/2026-12-19_autonome_forschung/w8/val_final_units.csv
+```
+
+Echtlauf ausschließlich lokal über relay_detach.py mit der PowerShell-Kette ohne -DryRun, nach Prüfung
+der GPU, Prozesse, Speicher und Screening-Abschlussdateien. Pro Trainingsaufruf 120 Minuten.
+Die Kette schreibt w8/full_status.jsonl. Der Status listet vorhandene CSVs, erst aggregate prüft die
+Vollständigkeit der jeweiligen Gewichte. Zusätzlich mit --weights raw und --weights ema0.999 und eigenen
+CSV-Namen auswerten.
+
+### Option für den Nutzer, nur lokal geprüft
+
+Für eine spätere separate Clusterkopie werden der Code, die Auswahl, die Trainings-DB
+transfer/ergodic_dataset_lm_nxi25.db und thesis_architecture/ergodic_dataset_generator/ergodic_dataset_775.db
+benötigt. Trainierte lokale Läufe nicht doppelt starten. Bei Unterbrechung nur den betroffenen Index
+erneut einreichen. Aus dem Projektverzeichnis auf dem Cluster wären die Befehle
+
+```bash
+cd ~/Master_thesis/thesis_architecture
+source ~/miniconda3/etc/profile.d/conda.sh && conda activate thesis
+table=research_2026_12/w8_full_table.tsv
+python -m research_2026_12.w8_full_budget table --out "$table" &&
+DRY_RUN=1 SLURM_ARRAY_TASK_ID=0 bash research_2026_12/sbatch_w8_full.bash "$table" &&
+sbatch --array="0-$(($(wc -l < "$table")-2))%3" research_2026_12/sbatch_w8_full.bash "$table"
+```
+
+Der letzte Befehl würde Jobs einreichen. Kein Clusterzugriff durch die Agenten.
+
+## Bestätigung #35
+
+Nach Volltraining und Review ab thesis_architecture je aufgelöstem Lauf aus dem Vollbudgetplan
+`../.venv/Scripts/python.exe -m research_2026_12.w8.eval_w8 --run_dir <Lauf> --shape_set CONF25 --snapshots 119880 --weights ema0.9999 --protocol full`.
+Dann `../.venv/Scripts/python.exe -m research_2026_12.w8_confirm --out ../Kontext/2026-12-19_autonome_forschung/w8/f8`.
+Die Tabellen units.csv und contrasts.csv enthalten Seedmittel und gepaarte Vergleiche. Ohne
+`--frozen <CSV>` bleibt die Downstream-Entscheidung offen. Für die zusätzliche Auswertung ein neues Ziel wählen.
+Die Vergleichsdatei benötigt je 25 Zeilen für dit630, old500 und selfsup mit candidate, shape, shape_set,
+grid_sha256 aus confirm_shapes.hashes, early_iters, final_iters und den vier METRICS aus w8_confirm.py.
+Erzeugung und Prüfung dieser Datei stehen aus. Dieselben Stage-A-Starts, Teilchen, Rauschwerte und
+Auswahlregeln verwenden. Startbehandlung von selfsup separat dokumentieren. E2.5 hat andere Starts.

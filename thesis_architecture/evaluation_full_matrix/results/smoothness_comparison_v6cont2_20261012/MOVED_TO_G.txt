@@ -1,0 +1,1426 @@
+{
+ "moved": [
+  {
+   "source": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012",
+   "destination": "G:\\Master_thesis_archive\\thesis_architecture\\evaluation_full_matrix\\results\\smoothness_comparison_v6cont2_20261012",
+   "date": "2026-12-21 00:30",
+   "files": [
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/convergence.npz",
+     "bytes": 64646,
+     "sha256": "2d92a206d95166a25cbbccd8a4e90dfa3b98aadca6a7f1f836439ecdafe70fd0"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/convergence_linear.png",
+     "bytes": 197441,
+     "sha256": "aeb4a6bf65ff2f3fed5183d2812b84880a9b726b05bb9d02dbbad9b50b86bc9a"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/overview.png",
+     "bytes": 178455,
+     "sha256": "91e7991eee1bc4dbae3292a580d98bcf348a980c0fdbb1e1850547aea3702144"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/overview_convergence.png",
+     "bytes": 342973,
+     "sha256": "5bd3d24d4fded249fee4ecb24d9c4273f4a13312d54f7fb19803b82deb35d43f"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/aggregate.png",
+     "bytes": 292238,
+     "sha256": "b05a749e4075d23607b79132c4a60a5cd7825e7c53535281319b7be2bb36bfe7"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/A.png",
+     "bytes": 290281,
+     "sha256": "cbcb762aa11b6642eee72df19cb1b5d6af9aac61345c5a53905adf65cb12dbe1"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/A_cfm_adam_bspline_dist.png",
+     "bytes": 385131,
+     "sha256": "b605483cf0b1c10e140037782d77a1681e11b8b001abb80c7f12628d527c83f6"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/A_cfm_bspline_svgd_dist.png",
+     "bytes": 395537,
+     "sha256": "17ee653d6a8346a1e86991db9a81b9fbb160e2d345480d623260badd6daf3f13"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/a_lc.png",
+     "bytes": 288103,
+     "sha256": "225bd55fbb82aa5c097c689875dc27233b0a7e928b1aeeebd58ca58893310095"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/a_lc_cfm_adam_bspline_dist.png",
+     "bytes": 347492,
+     "sha256": "ece48866b89e18b49279ed40df7f3605e8a7dc3a90832b3a28637b25291b2551"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/a_lc_cfm_bspline_svgd_dist.png",
+     "bytes": 357232,
+     "sha256": "fe886019683765c1577aa462eca6bb57dbf89185d864040e14fbd67f7b1eab74"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/a_lc_linear_adam_bspline_dist.png",
+     "bytes": 382827,
+     "sha256": "3cd2ef67e298e581744b36c9260dbdbf124a439ebf33f09c29ade795145f64b1"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/a_lc_linear_adam_waypoint_dist.png",
+     "bytes": 387752,
+     "sha256": "2a30ea60fa8da390a9248328155a573517f2a060db232dd0e389682030140602"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/a_lc_linear_adam_waypoint_smooth_dist.png",
+     "bytes": 402704,
+     "sha256": "8d7dba8781b8913d22ec43e2ea8799c4e6261cd9a798e00edb6dd7b283953f44"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/a_lc_linear_bspline_svgd_dist.png",
+     "bytes": 408850,
+     "sha256": "1e638c2c0d31a9e8842f44f7929917f7dd28f456612e834aa0078976e688836b"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/a_lc_linear_sun_jerk_dist.png",
+     "bytes": 376058,
+     "sha256": "205165b4d52012312f6fe64d162b3df7ba3c1fd8a8bd00b8637b9ec8393a67c5"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/a_lc_linear_sun_pointmass_dist.png",
+     "bytes": 415639,
+     "sha256": "c509ee8cd881a99593ea51c500a5ed0a6b63c03d81b105fb415f95d82b395ebe"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/a_lc_linear_waypoint_svgd_dist.png",
+     "bytes": 459161,
+     "sha256": "943627ba3a32e88db951299ef2b733caec3889ab4229008f5ecc2e9a188d9f45"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/a_lc_linear_waypoint_svgd_smooth_dist.png",
+     "bytes": 408350,
+     "sha256": "66fdd045df3dd53c64e8c77bf4a69101e7ec989b9ed8e3f6d1b3214d57637328"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/A_linear_adam_bspline_dist.png",
+     "bytes": 395826,
+     "sha256": "94d7321dc66d6c012018fd23a84574047a3c6725f95f426ab954fe42042f2fd4"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/A_linear_adam_waypoint_dist.png",
+     "bytes": 417688,
+     "sha256": "e4dd90d18a0f19bd911c378ec30095c4afb3e0a613aa1b751db3f571fde5ce70"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/A_linear_adam_waypoint_smooth_dist.png",
+     "bytes": 417983,
+     "sha256": "8225a95ccfe194bee30b298ed38ef217e549f2c9d00d50656962d8b8d7fbb054"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/A_linear_bspline_svgd_dist.png",
+     "bytes": 415711,
+     "sha256": "aafc0a3190ad4fe7bd882df10107220900018dbc1d95cdfe07fa26668a32bcbe"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/A_linear_sun_jerk_dist.png",
+     "bytes": 398125,
+     "sha256": "7ca78212dc850c912a114cd57509435a91a46063470d94c1246b40a6ce072a4a"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/A_linear_sun_pointmass_dist.png",
+     "bytes": 440757,
+     "sha256": "60711832424d90387a249c898af76d16455713776c1c2ac62863582a67b92198"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/A_linear_waypoint_svgd_dist.png",
+     "bytes": 480262,
+     "sha256": "89c294c205d2faa5c270844b5aaa6c417da13aa34df79f0f2f57184fa15155f8"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/A_linear_waypoint_svgd_smooth_dist.png",
+     "bytes": 446556,
+     "sha256": "e175ef0e0ef8c80d2590fb30df4e862822ccaed1c11965d1019ee905f1cc1ed9"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_0.png",
+     "bytes": 281080,
+     "sha256": "b8aa1d45090502e18ab746af6f77ace64cc490f937591d71c90718aa7626023a"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_0_cfm_adam_bspline_dist.png",
+     "bytes": 624698,
+     "sha256": "9c7d1a99c0df24b95f352ebfb493fafbcb9c28e035e13c20bdb4311f1b01274b"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_0_cfm_bspline_svgd_dist.png",
+     "bytes": 714555,
+     "sha256": "2e9eaf3d60de05b541a96e9b8f226489b56e0d49c34aa767f6e16de1f2044031"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_0_linear_adam_bspline_dist.png",
+     "bytes": 649969,
+     "sha256": "4f23961326de5806f17f715a9185b59f946ea3ea0c30366a0b0b7b1cc71eb8a0"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_0_linear_adam_waypoint_dist.png",
+     "bytes": 714056,
+     "sha256": "c74d6131d09c0f840c5b1e15d3974ebc4dbd9ccdb0ad67cd13861f7ed93fc5a2"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_0_linear_adam_waypoint_smooth_dist.png",
+     "bytes": 719571,
+     "sha256": "58a0468fa21deb26ac04dc79f3ebc234f5bccbccd209fbc6436f64c745bfc47b"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_0_linear_bspline_svgd_dist.png",
+     "bytes": 670982,
+     "sha256": "5d7a6d4551255c86006ce19594148f315ce65d24caddff605a5bbe792655d5cd"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_0_linear_sun_jerk_dist.png",
+     "bytes": 528924,
+     "sha256": "98564e73793e604435be0c5de3210c24d6f637fd396ae21174c84b87a4075f6c"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_0_linear_sun_pointmass_dist.png",
+     "bytes": 710584,
+     "sha256": "3c1df594cb813ff871f080395086a1ae9367e85f97541c24c1733c3f6fd67e85"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_0_linear_waypoint_svgd_dist.png",
+     "bytes": 775286,
+     "sha256": "d2bc1a82429282d3de327dc8c5e053f244ec514a6e3150fc5d917968a723d19c"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_0_linear_waypoint_svgd_smooth_dist.png",
+     "bytes": 730013,
+     "sha256": "9e4e1bed4279069dc5e8bc928922a4578a65dd50ee117cd175c796df477486f9"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_10.png",
+     "bytes": 307708,
+     "sha256": "6a4439ddc8fb06d697d87a2289d54c34b53f13e7cd4753892433da967509ebc3"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_10_cfm_adam_bspline_dist.png",
+     "bytes": 487509,
+     "sha256": "b25a39971b2606021f1c56bc04190d4734e3dc712392b322353c6ccfc2936023"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_10_cfm_bspline_svgd_dist.png",
+     "bytes": 533854,
+     "sha256": "bd2ea1847c1cf32ddd12ee036985a27902409f4b1a1b6afabb76b1aca721d4ae"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_10_linear_adam_bspline_dist.png",
+     "bytes": 488157,
+     "sha256": "52969eb15f87c48fb807bfffd7b890317c302e3b6115c37a9cdff8936a104108"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_10_linear_adam_waypoint_dist.png",
+     "bytes": 524481,
+     "sha256": "f3a0b30cf5876a6258f9b406cc342fd10005a51785d4ba72d083aeb9b1524bb8"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_10_linear_adam_waypoint_smooth_dist.png",
+     "bytes": 530815,
+     "sha256": "6dd72c66fea8d379aaabb6f64129373f9c4ce1b2fc8daae638891fdcf6aa0cd1"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_10_linear_bspline_svgd_dist.png",
+     "bytes": 431170,
+     "sha256": "13c849344571014a941dd8fedfd5dec9a2b2d49f3a0fd11cb89c6a023186d48c"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_10_linear_sun_jerk_dist.png",
+     "bytes": 413491,
+     "sha256": "eb7cca6281dc9c76c7fd6c06397c967a9cb73f32857b1d211d30037a62733611"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_10_linear_sun_pointmass_dist.png",
+     "bytes": 516869,
+     "sha256": "97edafd859f3438f22556cde3e8a2f336f4e2af56a7a400f31d7de1a259a9ca9"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_10_linear_waypoint_svgd_dist.png",
+     "bytes": 577522,
+     "sha256": "d61d2fea7e0af82ac243c04e1c5bc793add9015a6a749ef7f96707d4c8269010"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_10_linear_waypoint_svgd_smooth_dist.png",
+     "bytes": 543218,
+     "sha256": "d0a2ab5bc63caffdcce7285dc140398cde02f9a9258380e1df1bb9ab96986c22"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_20.png",
+     "bytes": 303154,
+     "sha256": "adfb58c59e052fafffe280152f417665f8b75e763d26827b8b23e9af0f0469f1"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_20_cfm_adam_bspline_dist.png",
+     "bytes": 513662,
+     "sha256": "bbf10172503f3998523da31eff3e59d858f75805ff20ba097a828df9b4866040"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_20_cfm_bspline_svgd_dist.png",
+     "bytes": 581105,
+     "sha256": "11fb2eaa705aebd3a6ea24f5140bb5c5c3ac7e1e99b0c04dc29ec09fe909c3b4"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_20_linear_adam_bspline_dist.png",
+     "bytes": 507732,
+     "sha256": "149a62361989939702a0072094fed4e6cc71b868294b92909fbfa2534cde8672"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_20_linear_adam_waypoint_dist.png",
+     "bytes": 587560,
+     "sha256": "6ede94e0c84764220c900cbdf13e9b90c0d35fa7b858693b1533770651c51568"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_20_linear_adam_waypoint_smooth_dist.png",
+     "bytes": 519642,
+     "sha256": "5ec764fd807b2f1b3712882610e243ca4a9e4ca798f53daf5e3d02bbb5cbd8b3"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_20_linear_bspline_svgd_dist.png",
+     "bytes": 482175,
+     "sha256": "ad5f06788ad99fe77946dc6542af917e7ba98907a28ba70e7116764675858c74"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_20_linear_sun_jerk_dist.png",
+     "bytes": 399563,
+     "sha256": "344b8d7094e9261d5558356f8ad79df0213b09b96e97faaeeff1719701fc1f6c"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_20_linear_sun_pointmass_dist.png",
+     "bytes": 528057,
+     "sha256": "a9eae36281805acc19030e493c29f8c97a8ce58a71d2a9c7f4afe70e805a7511"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_20_linear_waypoint_svgd_dist.png",
+     "bytes": 640963,
+     "sha256": "d7924ea9cf1cf8230abe8c560d0d60a26ead957a6c6613a8f7339819cfb12b70"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/cjk_20_linear_waypoint_svgd_smooth_dist.png",
+     "bytes": 572998,
+     "sha256": "f292a4210e9d03304cd4b86abd3381de3827b9392076fbb7ce893bae05e644b9"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/digit_5.png",
+     "bytes": 286111,
+     "sha256": "f2a4bb9f78d1b298986fe861b85e2eccd61def99c73054ad858bd17353eb2cf7"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/digit_5_cfm_adam_bspline_dist.png",
+     "bytes": 400294,
+     "sha256": "35fa7a0e5b246cedc2ada3446c3c00258dd099242e0497e945dad8b928057eb4"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/digit_5_cfm_bspline_svgd_dist.png",
+     "bytes": 421448,
+     "sha256": "f8567a4f3e4ed57a3bcb0835ba39f081b6692cc92fbf6d0dca9c316ed8e7441a"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/digit_5_linear_adam_bspline_dist.png",
+     "bytes": 409069,
+     "sha256": "c9c2787aedbddf26e452b9cfceaae29ddf8df3572339c3d1eb06fd2c55960468"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/digit_5_linear_adam_waypoint_dist.png",
+     "bytes": 442379,
+     "sha256": "530e2794d69cb171d9008e5e5454a6632481838ab5453b074112ad374cd08f48"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/digit_5_linear_adam_waypoint_smooth_dist.png",
+     "bytes": 426123,
+     "sha256": "cb1a00782ae14d698e03c0082f2c2587273c2610f55a8fd577d95822f6c08ed2"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/digit_5_linear_bspline_svgd_dist.png",
+     "bytes": 429820,
+     "sha256": "4a05815082b9c25634c6d480d0cd62c533e9ba13fb74ce1cb013a296170f0e08"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/digit_5_linear_sun_jerk_dist.png",
+     "bytes": 404705,
+     "sha256": "58b113f872bca433b74650d475e21d857bf84c3ed89b78921804f8d92d206518"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/digit_5_linear_sun_pointmass_dist.png",
+     "bytes": 456045,
+     "sha256": "5b0dfa9e6b9f7232f63018becd0fba07abe13a8698cc9a1ebec83c2fedf9b7dd"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/digit_5_linear_waypoint_svgd_dist.png",
+     "bytes": 507186,
+     "sha256": "eed2353146fcfc87ee701e80dde86aa0c5019f7393b6a933509429c2305ae1f0"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/digit_5_linear_waypoint_svgd_smooth_dist.png",
+     "bytes": 461075,
+     "sha256": "3da69126bfd91ac84473eacff79020f93d8e77d3240a4307d904e390e42346fc"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/greek_upper_0.png",
+     "bytes": 293315,
+     "sha256": "c3ae825fc9b8d15355ceb2e5cd90b03b3858bffc88b5d8c1fc136fc8c0b7c2c8"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/greek_upper_0_cfm_adam_bspline_dist.png",
+     "bytes": 380374,
+     "sha256": "4e0906f1dd62fa3a4d045043a29f2149fbe4bf098758d52ed78e486262383a41"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/greek_upper_0_cfm_bspline_svgd_dist.png",
+     "bytes": 403198,
+     "sha256": "48c5da4807fe035cd53db00b8e66eab417eec9ed9ff4587c1ad3242145aed018"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/greek_upper_0_linear_adam_bspline_dist.png",
+     "bytes": 396447,
+     "sha256": "511315acd548143ec71cd0e7123dbdaa36a93b2935597e040bb59bc638fe4cbc"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/greek_upper_0_linear_adam_waypoint_dist.png",
+     "bytes": 418098,
+     "sha256": "5fea0453f8a0f335f634de91d80b223c20db29fffe6ab99baccf78431bdc2b51"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/greek_upper_0_linear_adam_waypoint_smooth_dist.png",
+     "bytes": 418169,
+     "sha256": "84f51491f0e1fbb4f928597fdf6c9199a46a4d7986ed19aaed477a0ef7c9b615"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/greek_upper_0_linear_bspline_svgd_dist.png",
+     "bytes": 416144,
+     "sha256": "273abee02349620ef2c1188a1f0f63711677ac1e72e084c34ed67baf77880d7e"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/greek_upper_0_linear_sun_jerk_dist.png",
+     "bytes": 398338,
+     "sha256": "eb4bafbc9f7c40379090e17abc712ba6e091de12ecd6ae8f37424799e2f6c2f2"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/greek_upper_0_linear_sun_pointmass_dist.png",
+     "bytes": 441277,
+     "sha256": "d67127a25e174c6c71885b26ad6e6bdffe96fc898aae3f7db4eb648507d84f18"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/greek_upper_0_linear_waypoint_svgd_dist.png",
+     "bytes": 480976,
+     "sha256": "4da5a7ce0c475499058fcf3a82e21e5305dbf1ddfb6deb55a05822d5afad9f40"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/greek_upper_0_linear_waypoint_svgd_smooth_dist.png",
+     "bytes": 447023,
+     "sha256": "7a70363d9e4abe02734e7d9ce2685e9317eaf476a41b8c87cdce86176c648068"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/korean_5.png",
+     "bytes": 290535,
+     "sha256": "506118dba84deed1bab4a7aca8d3660753a6ef6fa21a8f0876eafbe1289edfc8"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/korean_5_cfm_adam_bspline_dist.png",
+     "bytes": 519201,
+     "sha256": "30e48b2df050ba70fafa500a0631bea707259ba4b69f07827581a462cf3ac5a2"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/korean_5_cfm_bspline_svgd_dist.png",
+     "bytes": 545425,
+     "sha256": "49a9f83dc7bea1b5c1b78f3f431363a59da4a395b25ee5ea8e242c12b02a614a"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/korean_5_linear_adam_bspline_dist.png",
+     "bytes": 532085,
+     "sha256": "2a0bbf11e13f04da5e381d34e3ae5f2f2a08ae3822ff7c0f2d72b73a96dd921e"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/korean_5_linear_adam_waypoint_dist.png",
+     "bytes": 549721,
+     "sha256": "f672e4e37376f6c9b2b4c48464b29ee2a090312e3854ebc76955245786e3c89d"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/korean_5_linear_adam_waypoint_smooth_dist.png",
+     "bytes": 541937,
+     "sha256": "3c1d5311990ea29beef8e40707899781655ffa327e4af5a91baf69268ace1c75"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/korean_5_linear_bspline_svgd_dist.png",
+     "bytes": 478887,
+     "sha256": "05feac9e1e40dfea14c7e583b544a307544da99234aa08446158b6be2da88702"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/korean_5_linear_sun_jerk_dist.png",
+     "bytes": 443861,
+     "sha256": "31acac386761c47f05e4574b6e62228c821743e74ffb14277276f4c089769f0c"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/korean_5_linear_sun_pointmass_dist.png",
+     "bytes": 583491,
+     "sha256": "8fc903bcfd493370acf839f613d9d7a079a6c00b103c4fce4032961efe9f66fa"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/korean_5_linear_waypoint_svgd_dist.png",
+     "bytes": 627404,
+     "sha256": "94117134b6ad844677eee23aebc216b3e1e2e6e65187f50c3c5f7f4e868d7983"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/korean_5_linear_waypoint_svgd_smooth_dist.png",
+     "bytes": 577323,
+     "sha256": "4146e0bc6d102a97247011097612308df754cd2c22d9ff3b543d37069d7f3bd4"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_0.png",
+     "bytes": 291021,
+     "sha256": "22d8e5235099ea9cb74205560187a8f733c59da27e6fc67bb3ab5d3709a5695c"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_0_cfm_adam_bspline_dist.png",
+     "bytes": 565097,
+     "sha256": "dd6e575c268c752e095ca2032c207470d593bd83ae5e1c9df5ca48adc85034c6"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_0_cfm_bspline_svgd_dist.png",
+     "bytes": 671880,
+     "sha256": "1eb6f5eed19697754f1a306cbe0329b9d05a74ee8921158100164b356d6f4265"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_0_linear_adam_bspline_dist.png",
+     "bytes": 619314,
+     "sha256": "b978b19212c753c85e7ef48b6b666ffb47b1008c31cc2f736b27f99b69b95f91"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_0_linear_adam_waypoint_dist.png",
+     "bytes": 688804,
+     "sha256": "287f7e3d54c52ef5088ae6a066fdf55d089d5a136cd06cb7273eb2ac69181f3c"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_0_linear_adam_waypoint_smooth_dist.png",
+     "bytes": 648097,
+     "sha256": "507670752a614f8f2ef2fd2d3cd2c7d94c160fca93fe1974ebd5570c9b10738f"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_0_linear_bspline_svgd_dist.png",
+     "bytes": 594225,
+     "sha256": "3148d6cf991929a32d7b78763b211b1a17ee1de0171c47d02258e7919dabbff1"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_0_linear_sun_jerk_dist.png",
+     "bytes": 490849,
+     "sha256": "93f4a6539b21828b595bcb7518bbb962047035153e97f16ee7aefd2a462c26a8"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_0_linear_sun_pointmass_dist.png",
+     "bytes": 632090,
+     "sha256": "ae85fe043ec682923d0ec45f12d1aca8f2b03a4b688e9b79d7c044fb29a8b8e7"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_0_linear_waypoint_svgd_dist.png",
+     "bytes": 736763,
+     "sha256": "b58d46393a2aaed3896a23bc0035efb75a40c7a95d2e88b259aa5e8f3e52ce5b"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_0_linear_waypoint_svgd_smooth_dist.png",
+     "bytes": 706972,
+     "sha256": "30ad7b879b86a5131eed1ac90316561967c500ed203cb4ddbeecbfb479fc9c0c"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_10.png",
+     "bytes": 302867,
+     "sha256": "94cb5782f19dc3c054f0eacff6106d3bb2eddd578b907352dad8e3f8dd6547f1"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_10_cfm_adam_bspline_dist.png",
+     "bytes": 397258,
+     "sha256": "cfc421aea70aa6de879b1c20cb25fb5b471e47d00d4a003328428fd88c2bdadd"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_10_cfm_bspline_svgd_dist.png",
+     "bytes": 462010,
+     "sha256": "d686ae6fd45fefbe7bf3e74520efa3516962503a67d771e1ea350ea1a246f854"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_10_linear_adam_bspline_dist.png",
+     "bytes": 473981,
+     "sha256": "3cce493408b6cbfd51be8eacff31c9c84cc7977721a6d3cb8399bd8cf7c378f2"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_10_linear_adam_waypoint_dist.png",
+     "bytes": 529881,
+     "sha256": "4d015b9e3523cc376d5c80522103b34338254620dc585f4ccfdfb64c80b85bfa"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_10_linear_adam_waypoint_smooth_dist.png",
+     "bytes": 505704,
+     "sha256": "85cb9da969b763edb473ee5cc162f1d1dbc3ddd7d851e968f56d1398c745693f"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_10_linear_bspline_svgd_dist.png",
+     "bytes": 426855,
+     "sha256": "1dd356b37abde3d2609db12f9f2a98c0cd053c612f35f17e14663826663229b8"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_10_linear_sun_jerk_dist.png",
+     "bytes": 396145,
+     "sha256": "abe7a9e060c1abd86cc296ea306816ce0783a84feed56eefd0b5001b4357b191"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_10_linear_sun_pointmass_dist.png",
+     "bytes": 478349,
+     "sha256": "6af2e8280ebbd4b8c526743729b2a9f9cdbab119f0754ddf394263c1a9c4722b"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_10_linear_waypoint_svgd_dist.png",
+     "bytes": 550020,
+     "sha256": "08d89374c42f3a135108ac2dec428c1f9efc9a3b7071e18a6f0a0bc9c2f79eaa"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_10_linear_waypoint_svgd_smooth_dist.png",
+     "bytes": 548062,
+     "sha256": "6541daf8567e27c292c965e7180c30ed7e962c9f7c07972708b5cf76c90c7d28"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_20.png",
+     "bytes": 300062,
+     "sha256": "a20c399c858ce00304652a5dabde1077642d4b795b28f236859272680bda770e"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_20_cfm_adam_bspline_dist.png",
+     "bytes": 408879,
+     "sha256": "7290593f5457c64bc742d9a2c12e7273f22d2abc463a63b94c81cb80bc46294e"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_20_cfm_bspline_svgd_dist.png",
+     "bytes": 422826,
+     "sha256": "a7548acfaf5cabda869b26ae04975ec8af873b999300d4b902d6a3b9da74b90c"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_20_linear_adam_bspline_dist.png",
+     "bytes": 436012,
+     "sha256": "da2d210e67691c919bf2287b9e417c8ebba118330757c7b65c023c6682a8d8d2"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_20_linear_adam_waypoint_dist.png",
+     "bytes": 457244,
+     "sha256": "9da7353bd353e997ffc0d96a9ad47df11bdc54fd93ba43ae28f94674e560fdbc"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_20_linear_adam_waypoint_smooth_dist.png",
+     "bytes": 452403,
+     "sha256": "634dd7e1f0eaa2df7f78e0b492626fb1824b85ab0b189f8219ae1b0bf3b09f3c"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_20_linear_bspline_svgd_dist.png",
+     "bytes": 475002,
+     "sha256": "a8f970eca437137783bbebd019bc044cf7bc2c35b2d108249f0ad12c3d1dca59"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_20_linear_sun_jerk_dist.png",
+     "bytes": 423490,
+     "sha256": "e48f4c9439ba4e97638b4fbea87740f21a0d79ef25490fcf3f91dd686d133b71"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_20_linear_sun_pointmass_dist.png",
+     "bytes": 470964,
+     "sha256": "d95d1f4da697cd0eca13795bc39d0111811369668eb7d86543adc64e5b9fa6b2"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_20_linear_waypoint_svgd_dist.png",
+     "bytes": 526866,
+     "sha256": "b26528bd7f80a37c395c4d638ed3657b11f2f9337aabae25e18e6800ead13288"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_20_linear_waypoint_svgd_smooth_dist.png",
+     "bytes": 477648,
+     "sha256": "3ff4958e91efe2b7b6980fc46dbe82efccebdcf7cacc6a12ef087427ba9d6c28"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_30.png",
+     "bytes": 270884,
+     "sha256": "715ab6cf1df803a08ca2cb8544a0c91b84cea6bdee81e75f4eb694026fc3ceb1"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_30_cfm_adam_bspline_dist.png",
+     "bytes": 224217,
+     "sha256": "f2b493bc5ac283084c2bb547b0f273626612b4635c63455dc792f4aac1a2b206"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_30_cfm_bspline_svgd_dist.png",
+     "bytes": 227082,
+     "sha256": "c4d2e3347d90d316a8e4bd3b53fd79e723cad2f09761e1a472654bc9048489f9"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_30_linear_adam_bspline_dist.png",
+     "bytes": 275861,
+     "sha256": "8b73a5fea9fe7bd2b03500f702e7550d48e8c46ef2a51d9e08724f9a88b133f1"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_30_linear_adam_waypoint_dist.png",
+     "bytes": 277512,
+     "sha256": "69e7f3f077a20621014ddca4e91166d226c4dfb13a6fec8dd1e965f5752b5043"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_30_linear_adam_waypoint_smooth_dist.png",
+     "bytes": 274820,
+     "sha256": "014a3fbbfcb039974702f6bd7b7813985ae11cd96382af5fa683d65a2574d8e6"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_30_linear_bspline_svgd_dist.png",
+     "bytes": 278149,
+     "sha256": "b8893992e488c4a2e00267f37464b3f07689da778a6915d3ab508a8740e7608d"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_30_linear_sun_jerk_dist.png",
+     "bytes": 318738,
+     "sha256": "c4e6b924975bb42b2294eb44598cc0c1fec2867358c977269408a0fbca532a91"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_30_linear_sun_pointmass_dist.png",
+     "bytes": 320446,
+     "sha256": "88810535eabd3df6fc1e75edecfdecd599cdf00d445b5de75c20ff116137214d"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_30_linear_waypoint_svgd_dist.png",
+     "bytes": 325953,
+     "sha256": "69c2f385914250c2c8163ec77bf88a55e007f700bd3c45397ebef8eb1382cc28"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/organic_30_linear_waypoint_svgd_smooth_dist.png",
+     "bytes": 282737,
+     "sha256": "7cedbd246babac2a528d9eac4881de80e5fe1f069d56f7d7947acaa098cb59e0"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_10.png",
+     "bytes": 296509,
+     "sha256": "a9efd3b640c27a7626211af1903af69e23656758f8a61f5f53f2469c821d22ca"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_10_cfm_adam_bspline_dist.png",
+     "bytes": 308932,
+     "sha256": "dc01eeeddfc8e06634717e09544d96c8a29f35dafca54ca682cc1d527fe3d468"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_10_cfm_bspline_svgd_dist.png",
+     "bytes": 324507,
+     "sha256": "2cacc0cbae6a98329221a3b0109464c1307c17f8823901c8b2a619e86d2324a7"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_10_linear_adam_bspline_dist.png",
+     "bytes": 359801,
+     "sha256": "24df10412d8b9b76eb07653f1bcd967f31ee363fe903291ce51164f34761ab8b"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_10_linear_adam_waypoint_dist.png",
+     "bytes": 366273,
+     "sha256": "e1d0188886b4be8349550ea5a37833c3bc828ec83651a106664f7e71ddff9c77"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_10_linear_adam_waypoint_smooth_dist.png",
+     "bytes": 339255,
+     "sha256": "ab1b09ef6b70cca94a60a3ea4c4fd304632a4ba9f51d4a64c137fdc7038fe742"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_10_linear_bspline_svgd_dist.png",
+     "bytes": 351743,
+     "sha256": "4bdfcb8b11ea0b2ec0cc66be84555cd61196a4b16e41b97d337f99fedc4a191a"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_10_linear_sun_jerk_dist.png",
+     "bytes": 361122,
+     "sha256": "0cf689cf723966aedab93a932ea1d923fafd26230981b918165e5019db41afc2"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_10_linear_sun_pointmass_dist.png",
+     "bytes": 363403,
+     "sha256": "4f6d8fd1ba232c941449516a12064da5bcd8f5d2ac37f9eaaff6c0572201e719"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_10_linear_waypoint_svgd_dist.png",
+     "bytes": 409631,
+     "sha256": "b170bc4d6beee8678b4fcde3e6057038990323bb1ecb152c98cf5b775d8ed394"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_10_linear_waypoint_svgd_smooth_dist.png",
+     "bytes": 372763,
+     "sha256": "a813f2952640db1beac6ab30eedd8aded7f969e54ca106a949c5bb3907c04c60"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_20.png",
+     "bytes": 293777,
+     "sha256": "718b0b4e5f5301d7de7589f3a78b0192d35092c17343fb0e0e1aca79e397208c"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_20_cfm_adam_bspline_dist.png",
+     "bytes": 316350,
+     "sha256": "9366df39c4672088f48e740e570f95094d43031c9ad7bf079b384efa7f349189"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_20_cfm_bspline_svgd_dist.png",
+     "bytes": 340471,
+     "sha256": "e5a24f40bc832dc4b1b31776528b556f47a1942b8aebba62d0f53241125be2c6"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_20_linear_adam_bspline_dist.png",
+     "bytes": 356742,
+     "sha256": "98f8c1f55816b53590f6f7188360573a25da0b3634a039bf4197a580a505f9c5"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_20_linear_adam_waypoint_dist.png",
+     "bytes": 378579,
+     "sha256": "a0361b5c2b7f41826882ade17e889131a311465d28514650b44d66113024955d"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_20_linear_adam_waypoint_smooth_dist.png",
+     "bytes": 370740,
+     "sha256": "bcf13245645d572ff39fe949ab6b24e6c163dfeb0e2f9b683bd577f29c9a8569"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_20_linear_bspline_svgd_dist.png",
+     "bytes": 378785,
+     "sha256": "7924298acf9da8a4ce28ff6a72fc1f12abaec2f2c7d70861503c5179710607f8"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_20_linear_sun_jerk_dist.png",
+     "bytes": 368893,
+     "sha256": "2ccd6b2c4cd7cdf100b83d2680a352bc9cc81c3d41a4a6f7be324e2119e64576"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_20_linear_sun_pointmass_dist.png",
+     "bytes": 371412,
+     "sha256": "afbc110b5ef878d7a2781699c975faf947007adaa51fe2293e7e1e19d37e92c8"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_20_linear_waypoint_svgd_dist.png",
+     "bytes": 433328,
+     "sha256": "e5261d2c8a590c1d3da71a2a1ab1992f50d4a077e674ab1de9b967fa3f190d1c"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_20_linear_waypoint_svgd_smooth_dist.png",
+     "bytes": 392501,
+     "sha256": "6d1864c5fdf4450056ab4b3d26c86ec4f2a513264a3dd238407b875f61ebf961"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_30.png",
+     "bytes": 304245,
+     "sha256": "01355ac225afdf4a424c77c181ba062c2ed2dde9abb3eccc64e4943298da2f5a"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_30_cfm_adam_bspline_dist.png",
+     "bytes": 356937,
+     "sha256": "6e06ba7c722949e7e9b5c536f83ca4069d2da893c0a082c7f23f7d57d195394d"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_30_cfm_bspline_svgd_dist.png",
+     "bytes": 383301,
+     "sha256": "502ed734dcf903730334634fbd3263acb0b41fe607368aca9b07fc8264370df3"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_30_linear_adam_bspline_dist.png",
+     "bytes": 425326,
+     "sha256": "8700115808b09ca4bc5e6abee5207b3f13214edbddbbe284da1a06e0af08b46a"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_30_linear_adam_waypoint_dist.png",
+     "bytes": 464039,
+     "sha256": "4ebf261bd1828d89a3392ec800f9295aa7f1c78527f43e3aa0795a9b4d706594"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_30_linear_adam_waypoint_smooth_dist.png",
+     "bytes": 424241,
+     "sha256": "38a18066cb5297b50dd03dbccbc74baab36dcffec1c40bc04325db6a701e0ad3"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_30_linear_bspline_svgd_dist.png",
+     "bytes": 388622,
+     "sha256": "4a20cbb7e518dc2468bf0895eb9d28bd31d1e399f3d69178e8e81c5cd6015892"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_30_linear_sun_jerk_dist.png",
+     "bytes": 390481,
+     "sha256": "bfbefa2f3e0d43741b24ab34ef98ff6bf4f0a3f830b5e14388c162665749caef"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_30_linear_sun_pointmass_dist.png",
+     "bytes": 407009,
+     "sha256": "78a2c168691ffc3c3dec03de8c3ecc17b5641e30e1d78e1893bf080cd29488b9"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_30_linear_waypoint_svgd_dist.png",
+     "bytes": 469313,
+     "sha256": "78d639da9aebb25da8ebeac90f48b8ae431ab8beb07e3a0b1095a9dc943887d9"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_30_linear_waypoint_svgd_smooth_dist.png",
+     "bytes": 443024,
+     "sha256": "b850c78ce972ee9e2231e1d7557ebc56219d70faa301beee8f16896a69d7ff5c"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_0.png",
+     "bytes": 293938,
+     "sha256": "2f99df977c055447b8fe58805d138d7c95927fb025e2bc8bd293621d1e9408c5"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_0_cfm_adam_bspline_dist.png",
+     "bytes": 422959,
+     "sha256": "5014bcf9444c07e58c21c1283ad030ddf174c0a68b85f41a44f8e252ffac216d"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_0_cfm_bspline_svgd_dist.png",
+     "bytes": 447959,
+     "sha256": "8096d09fbed3ba6ad0148d0511c4a8f1cf1b6ddbe9429807d912639b7f51eadb"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_0_linear_adam_bspline_dist.png",
+     "bytes": 470939,
+     "sha256": "da4a30814bf94ca518902d32e80a44626bb8fe24e6acd08e01ae6301fe680a43"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_0_linear_adam_waypoint_dist.png",
+     "bytes": 477940,
+     "sha256": "497e72c2025ab3eee41e1d03cf9632835defed960f88e91b4b7fb11b632ac7aa"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_0_linear_adam_waypoint_smooth_dist.png",
+     "bytes": 477823,
+     "sha256": "534ddd538249f5aacce2b8ea401c656639f72088b60b64ea6ed4b737e5f63ce2"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_0_linear_bspline_svgd_dist.png",
+     "bytes": 491213,
+     "sha256": "0bebd156d5d1f1bc4074f269d358b6a2332f610151031e1cdbec91c3c612a23a"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_0_linear_sun_jerk_dist.png",
+     "bytes": 414132,
+     "sha256": "b97dec5480c01746a89d0340c763912c6bd033794b49a46f8d3147e94ab99850"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_0_linear_sun_pointmass_dist.png",
+     "bytes": 490488,
+     "sha256": "10bd4938ec05b98bd6f3b6b72215fa019f77b21640eb7cd72aa254d2700bfeaa"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_0_linear_waypoint_svgd_dist.png",
+     "bytes": 543928,
+     "sha256": "6966ece9c5083337bc36d6a10ea319baef3be1cf23c25c5b5f20f7ebfc9748a7"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_0_linear_waypoint_svgd_smooth_dist.png",
+     "bytes": 490047,
+     "sha256": "ff83f6583ee9c3278e6b6833af4c73cfebec0a052f3d329cb059d721cbebc00c"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_10.png",
+     "bytes": 284603,
+     "sha256": "578c40e30f5ef00c4260d6699837538dfa687cbb3cbca7d46696a7cc420d0a09"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_10_cfm_adam_bspline_dist.png",
+     "bytes": 505296,
+     "sha256": "17f41b1a00ac13b55f34d9934a3e4df1df87c5c6bae7c965a8fa92a24f504ae9"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_10_cfm_bspline_svgd_dist.png",
+     "bytes": 540498,
+     "sha256": "be5bbf06c20cf1ccaccd238e8d77f70789cd2597af012b816a071e1a4a5d9416"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_10_linear_adam_bspline_dist.png",
+     "bytes": 561277,
+     "sha256": "94635fe4a349bbe7fbc624c89a37f1c2635deb8c7e23031df61770dadc4c6723"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_10_linear_adam_waypoint_dist.png",
+     "bytes": 577266,
+     "sha256": "f0921eae6208de48861f8d2b2c1d10f69b1cc5ce672cde24262c3e3ade7dae7c"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_10_linear_adam_waypoint_smooth_dist.png",
+     "bytes": 588167,
+     "sha256": "5aebfc16262baa6a000e5d547577d1229125639ff9ecd330f6dcd1fb8d4d75e7"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_10_linear_bspline_svgd_dist.png",
+     "bytes": 545685,
+     "sha256": "cae8cf1fbb99292be3d2e7cfd2c7a03dd123cab34d3e01f173e85d52172978e2"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_10_linear_sun_jerk_dist.png",
+     "bytes": 479519,
+     "sha256": "f2bd6c7bec915a51bb685590760cb6f2d857ed0a373c60c753e1d7e5df4fc344"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_10_linear_sun_pointmass_dist.png",
+     "bytes": 579166,
+     "sha256": "6da11d6eb20dd5120892ff21852186ca73a7e6bd659f06f2990ad87f2fc7bc1a"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_10_linear_waypoint_svgd_dist.png",
+     "bytes": 658573,
+     "sha256": "deba5680dffeb7806ba604f08357f2bf7c98912360f712a543ab2465d0c16375"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_10_linear_waypoint_svgd_smooth_dist.png",
+     "bytes": 602909,
+     "sha256": "c99dec8b4fd69e43dc0a2eddd0861ba2fad707503c4ab276f6765203d0e6f96c"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_20.png",
+     "bytes": 304351,
+     "sha256": "a68f226e1e8fd13abe3954b6bdc775920bd61f0914819fa13f9f4432ca7a4970"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_20_cfm_adam_bspline_dist.png",
+     "bytes": 322378,
+     "sha256": "da8d39c5c5895343324b44bb6b104a40a0e554e67fe256e3f499cb141ad591f0"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_20_cfm_bspline_svgd_dist.png",
+     "bytes": 351529,
+     "sha256": "3449eb29f0fdb06849b25a7cff4a09df8e1647982936390b6d52af1315fad583"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_20_linear_adam_bspline_dist.png",
+     "bytes": 376353,
+     "sha256": "24fa39761ab5a9e8b322fb14b6ee273bd13d0113fb5806e6c6c557a3f2952c05"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_20_linear_adam_waypoint_dist.png",
+     "bytes": 413108,
+     "sha256": "2e2010c6a3f8419486c5cebbe060a6f9456ca77648a6285bbd7862a99bbd4a80"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_20_linear_adam_waypoint_smooth_dist.png",
+     "bytes": 382904,
+     "sha256": "ec50585604e9da6b63584e6784eae85efd2ca2b20dfd17ed74f965d84f81c7a9"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_20_linear_bspline_svgd_dist.png",
+     "bytes": 367030,
+     "sha256": "1d498b684b6fdb31afad9c734c4f9df88c9d6906c9b8891db1b1b82f5059c6a4"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_20_linear_sun_jerk_dist.png",
+     "bytes": 376950,
+     "sha256": "6c8395b6e8b9da1ddb7a59445b2b60464a9bb049350c5a24a1a22cd62b999058"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_20_linear_sun_pointmass_dist.png",
+     "bytes": 383484,
+     "sha256": "7e7d69ec20b070c752bb59ee84c191a1fe00592a0cf4c0d7dcda51e567a33bef"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_20_linear_waypoint_svgd_dist.png",
+     "bytes": 436588,
+     "sha256": "bac505e4cbe3d43bd67d84c3bd853c5f191dcafb9a541542c949d47b7bb145df"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_20_linear_waypoint_svgd_smooth_dist.png",
+     "bytes": 404152,
+     "sha256": "9e7d9e35ae44f6c8222695cf886e61a491c43413691082f95cfb7855b5fd34e2"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_30.png",
+     "bytes": 306838,
+     "sha256": "e1be529cab79bed81d6e0ad7498a177e45de2de9ebf45c798badf827e1ca7625"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_30_cfm_adam_bspline_dist.png",
+     "bytes": 354136,
+     "sha256": "c7c9d7a64d8249e1c5aee89d703f668e1cfd3aa290aa2a69c1a194eb611a2a4a"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_30_cfm_bspline_svgd_dist.png",
+     "bytes": 401417,
+     "sha256": "cc5cc5b913f1c11cc9d1cc5dc2e041472349abacfe0fecd116fb12c4d743ebec"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_30_linear_adam_bspline_dist.png",
+     "bytes": 419006,
+     "sha256": "9a0b9fe6b7c573c69e0c96848bcb386911f08d7e56d7c4c1d20464abf1393b41"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_30_linear_adam_waypoint_dist.png",
+     "bytes": 449807,
+     "sha256": "71747b41a29258533759a85db5722a21e68579a63cc636f7bb8ec2795ceb331b"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_30_linear_adam_waypoint_smooth_dist.png",
+     "bytes": 413464,
+     "sha256": "aa11267b4cd319e08c2edc9f27e7f5c9aec91b066a16932ca9e613fd990b4fed"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_30_linear_bspline_svgd_dist.png",
+     "bytes": 421884,
+     "sha256": "9f2810e7b742e9804ccdc5bad74fc70f96d9490d9f9c9b7e9f6e3a157e0cc176"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_30_linear_sun_jerk_dist.png",
+     "bytes": 368632,
+     "sha256": "e70c817cd6a277347eb7e1442ecda01b64acd1819c40b62deed97d08a127815c"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_30_linear_sun_pointmass_dist.png",
+     "bytes": 398696,
+     "sha256": "3c656441d68814b0a335ac6c9a03bdf604a07a472f41f2994fdc94584003d196"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_30_linear_waypoint_svgd_dist.png",
+     "bytes": 491594,
+     "sha256": "b8bb54dcc51eab8767cbcad42bb0bce7b3a1beb23df6f32874689ece5d4a066c"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_ana_poly_complex_30_linear_waypoint_svgd_smooth_dist.png",
+     "bytes": 473160,
+     "sha256": "7c3479219ab5f4ce605613a5a19fe983c43b6a92d0907178f544db841fa6708b"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_10.png",
+     "bytes": 303825,
+     "sha256": "77dd0f1d4f10cc9bfb600ef40458781e4aaf08aecac78bd368a4267b174929d2"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_10_cfm_adam_bspline_dist.png",
+     "bytes": 653306,
+     "sha256": "6500caaa5d8dd60b4242c32ac1efb0c862efc33fb20e40acb98a2934289e2025"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_10_cfm_bspline_svgd_dist.png",
+     "bytes": 686139,
+     "sha256": "77fc168ed1fe709e9e6597b649e60619b38d1a46dd795fd9ce64eb333461e359"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_10_linear_adam_bspline_dist.png",
+     "bytes": 574895,
+     "sha256": "409a3acefe1df9b84b4a3e09e58db4bbea0be949bcc4b680cc7b18cd2fd0e9f0"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_10_linear_adam_waypoint_dist.png",
+     "bytes": 689237,
+     "sha256": "8d1cf5d1147d908e05b9ac19744450cb97631a3104c89d7d4cdbf0f991abd1f9"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_10_linear_adam_waypoint_smooth_dist.png",
+     "bytes": 636636,
+     "sha256": "0b8d24841482e4d877a99ddef03e6739d73e803058c52ea888669ff667b0a854"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_10_linear_bspline_svgd_dist.png",
+     "bytes": 576439,
+     "sha256": "6e80c447dc8940d60630c55d0571ed9fea48b561b01449381ea3597535007f6c"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_10_linear_sun_jerk_dist.png",
+     "bytes": 531907,
+     "sha256": "09571ead08af38fc9b2ffe424d730781e6c2a0704c31b95879efa700d01c09ea"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_10_linear_sun_pointmass_dist.png",
+     "bytes": 696391,
+     "sha256": "7456d5d4d0f313e1f70971fe291ef6f2df9708df912a36fb68d97c8921e91112"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_10_linear_waypoint_svgd_dist.png",
+     "bytes": 763685,
+     "sha256": "0f77f7ebe107b4fadab06e36e324c65bf20397bc7c0a3c8a184482cd27d1759a"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_10_linear_waypoint_svgd_smooth_dist.png",
+     "bytes": 673336,
+     "sha256": "c7d79ad7371e99bce4426088c9a0b281888d55636539dae0e3cd48707439edfb"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_20.png",
+     "bytes": 299978,
+     "sha256": "55b7e9e974ddbce331032ed42fa18b41bd561896a5dc5678aa91b8caad533cfb"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_20_cfm_adam_bspline_dist.png",
+     "bytes": 624053,
+     "sha256": "648b150e5b2fca9942c562b90061607373cd6b0d9903d2b152d790820b8c1e1d"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_20_cfm_bspline_svgd_dist.png",
+     "bytes": 684520,
+     "sha256": "2fe633c9cb2fa1bb373fc483104d3dda3f2eb3c33d99ada953301ac69cf4f0bc"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_20_linear_adam_bspline_dist.png",
+     "bytes": 546195,
+     "sha256": "cb5f9b60714d89f87452a0d825885b2e390b0a02de9e124abed08eeb4d607876"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_20_linear_adam_waypoint_dist.png",
+     "bytes": 666211,
+     "sha256": "e020c5f6dea30627de2f715d09086373ae045dd480d3a5b5f662190528a043b9"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_20_linear_adam_waypoint_smooth_dist.png",
+     "bytes": 583468,
+     "sha256": "6d6d1bc344f53f0a9fe128158317325bc3cc9289cdf47aeb4c9a115d3a4f9a33"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_20_linear_bspline_svgd_dist.png",
+     "bytes": 527559,
+     "sha256": "c51fc138a86596740df843d6d384b32027eb3de3c894241885544972d332edf7"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_20_linear_sun_jerk_dist.png",
+     "bytes": 489161,
+     "sha256": "713386738846934c60a738971a7e062b5c07ff393e2f901480628589e26181d7"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_20_linear_sun_pointmass_dist.png",
+     "bytes": 642286,
+     "sha256": "e57c47dfb224731e3e798fd5a09c478ee310d49c28413b002acfa615b522796e"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_20_linear_waypoint_svgd_dist.png",
+     "bytes": 717697,
+     "sha256": "d59eb3a3c142fd47a1d1605ec566dc1e2b586dda6d0d571c739d73a873601f3b"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_20_linear_waypoint_svgd_smooth_dist.png",
+     "bytes": 618527,
+     "sha256": "132969544778857a3a95ce42201d254464cb0f67aed48e269f51f9390d7ae3eb"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_0.png",
+     "bytes": 288957,
+     "sha256": "a8defa63694c65b8a9c4317f421cd5930da14189206e35b297cfcc521cb4a24f"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_0_cfm_adam_bspline_dist.png",
+     "bytes": 668632,
+     "sha256": "30d9d5398d1208cbb2176440a8beadbb0cb615042a9d2df73788daa2d3f4ea72"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_0_cfm_bspline_svgd_dist.png",
+     "bytes": 724813,
+     "sha256": "7a8bfaf1b0444d25edbca39df64f699b145be9075a875f9dd10b0395da78e2cd"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_0_linear_adam_bspline_dist.png",
+     "bytes": 572863,
+     "sha256": "9e1f22fbebce8a67f99d33e1e114e7b90b6f27d8ac9de298e99557a04ae12907"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_0_linear_adam_waypoint_dist.png",
+     "bytes": 724108,
+     "sha256": "cc5ec944494330ef121e0f2b8a544536a1b82865c982fc00f37d21f9898c2b5b"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_0_linear_adam_waypoint_smooth_dist.png",
+     "bytes": 629954,
+     "sha256": "fa0f5d2f7b7eda404df0aa79a36e42c5d649fb21422530fcea512e5d222fd501"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_0_linear_bspline_svgd_dist.png",
+     "bytes": 571635,
+     "sha256": "d19d30e64814de1c29f5d57688a23e826d8a0c09a336cb767bfc59f8934d1485"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_0_linear_sun_jerk_dist.png",
+     "bytes": 523949,
+     "sha256": "9780e156462a10ae4b78ab2815f8b6d80a9a245d7aaf220d4bc5011aa1842e8b"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_0_linear_sun_pointmass_dist.png",
+     "bytes": 704158,
+     "sha256": "7d662679fb64d86fd130941d7b5b4268e0cb2db1d5f26a3fb33bef2c3fabde1d"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_0_linear_waypoint_svgd_dist.png",
+     "bytes": 767842,
+     "sha256": "beadf14ef3f4cffeb38335cd060dee3401f420698ea3ebbeed74b98c2c650d06"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_0_linear_waypoint_svgd_smooth_dist.png",
+     "bytes": 666964,
+     "sha256": "e7140b78f3ab494e098ffbb7cf6fde0273fa031a9bd06bce63d406edbe9d4bb7"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_10.png",
+     "bytes": 312816,
+     "sha256": "6b10acc6a294cd709f203aa420783ce90f9deaab254f1c4e8f9727ee37132d59"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_10_cfm_adam_bspline_dist.png",
+     "bytes": 641242,
+     "sha256": "89b34af4ab31ed6c12c040bebcc1bc29e9bb029e81a5c6aea812ced877e157c4"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_10_cfm_bspline_svgd_dist.png",
+     "bytes": 713600,
+     "sha256": "b7c8b3118281e01cfde1bd71b3779c039731674e059cdb892a7d6234966ae963"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_10_linear_adam_bspline_dist.png",
+     "bytes": 553563,
+     "sha256": "3f1a5bf013cc851a83bd0af901bb80d9a12be48e49f8d603d16b8d194d9f9685"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_10_linear_adam_waypoint_dist.png",
+     "bytes": 670937,
+     "sha256": "bad9da85b5be847eea822040809c7b0ee6d3b597f9020620c325aca34899653d"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_10_linear_adam_waypoint_smooth_dist.png",
+     "bytes": 583048,
+     "sha256": "c9c00bce6786caa67a550c7fa9e60171808244ac16575b5462c7e3d6bc01c7b3"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_10_linear_bspline_svgd_dist.png",
+     "bytes": 528513,
+     "sha256": "78dc03e4c6abb95e309e2ece2ed502fa841d26376845cc2f87fbb915ea00bf3f"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_10_linear_sun_jerk_dist.png",
+     "bytes": 528457,
+     "sha256": "5ee27acd3e623e4ade99b40dbda515028021bec2d29ad06f38d4cb92168b675e"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_10_linear_sun_pointmass_dist.png",
+     "bytes": 665082,
+     "sha256": "61b18c43d2e9ae9d5f113c63fd49dbd8c103b981b7d2a64af86791566b96917c"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_10_linear_waypoint_svgd_dist.png",
+     "bytes": 738416,
+     "sha256": "ab6635a07a04354ff541583fa5a4bf2de1cf146cc53274c64f0a1159a93dab1d"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_10_linear_waypoint_svgd_smooth_dist.png",
+     "bytes": 627701,
+     "sha256": "fab9cb0572b91acd3679a52878c7d4d496212df79fc17ce9b7ac37e76cb47647"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_20.png",
+     "bytes": 301036,
+     "sha256": "93ac6f292fbb5aa9b0f3c4b1077b5fc22397d4b00d26b2b93d017a72473f6639"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_20_cfm_adam_bspline_dist.png",
+     "bytes": 682079,
+     "sha256": "2baf91e0eacf81384fffb4e72d26864992f2b12086229423ebc346cadbba7995"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_20_cfm_bspline_svgd_dist.png",
+     "bytes": 724744,
+     "sha256": "54a92c5ca7c290b3c848e94f5e3a435473d4244b591d4abb47b3265361bfbfb0"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_20_linear_adam_bspline_dist.png",
+     "bytes": 585686,
+     "sha256": "5b9ed86a05e75b9113a6a3b49ac1fb76ffba7810d6c25844047f44fd1f7fe412"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_20_linear_adam_waypoint_dist.png",
+     "bytes": 706290,
+     "sha256": "6249f63860659e5172d15b5866aff1b29f292bdd9ea250036b776f1ae8821baf"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_20_linear_adam_waypoint_smooth_dist.png",
+     "bytes": 660723,
+     "sha256": "8781302a8a2c577c5a4606366d83361a6490b148a41d2d215a1778c621685112"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_20_linear_bspline_svgd_dist.png",
+     "bytes": 503210,
+     "sha256": "3a73ed0c3c4438617d2334aa94a2b601d417ae1f2e3279bbd7e6c84eb08010c9"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_20_linear_sun_jerk_dist.png",
+     "bytes": 567443,
+     "sha256": "3bc9e0b842aa93175473491d6ea9056aec2504ed2c6d70bb763c00954969aca1"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_20_linear_sun_pointmass_dist.png",
+     "bytes": 723229,
+     "sha256": "95d45fae174bd220b5196883119cd4d7eab64f74a75d6352cb26a4c2f272abe7"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_20_linear_waypoint_svgd_dist.png",
+     "bytes": 763978,
+     "sha256": "a8032b87cf0b85dccaff87ebe14464ada977eb4e945337571634d209f196af0d"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_20_linear_waypoint_svgd_smooth_dist.png",
+     "bytes": 704093,
+     "sha256": "ea03b1d627b464e46cc97cf77142626ce8a7c47586fe7cf2836cfdd42ae03764"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_30.png",
+     "bytes": 301455,
+     "sha256": "236e69e1fe77026d5bcb276b7a5bd1b3e71abf979df6c820cdb1f9ec1c71bfa0"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_30_cfm_adam_bspline_dist.png",
+     "bytes": 677555,
+     "sha256": "c547c15735ab3cb9ed78beca147bc08e5683f41d0844c200a11ea1c1fa34ba49"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_30_cfm_bspline_svgd_dist.png",
+     "bytes": 743280,
+     "sha256": "c9dd9cd30bf4b62c4d783c3751c20e062e3dba0f2d4227f54b80e531d2518702"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_30_linear_adam_bspline_dist.png",
+     "bytes": 632770,
+     "sha256": "98b7cf1ea149f5b38e6b798900b862dfc5012db9fcd0c7631cc03e3a22a1372d"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_30_linear_adam_waypoint_dist.png",
+     "bytes": 710325,
+     "sha256": "ab8944baa4b3657f550401065cda85509d6ebcf47ec92ab5b4e2307d1e9a5a75"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_30_linear_adam_waypoint_smooth_dist.png",
+     "bytes": 665505,
+     "sha256": "4021da42d640f68a5ed38a0234011a82775db0290d4f7eeb79a6173e099f2191"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_30_linear_bspline_svgd_dist.png",
+     "bytes": 557877,
+     "sha256": "8848ac01bc8645363247db15024925208a4a9b896cacfe50d9316b5571c82988"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_30_linear_sun_jerk_dist.png",
+     "bytes": 556448,
+     "sha256": "4c9b43d3a21363dd099e55d47e78c071261ba37833e172b1185a383240cfc5a2"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_30_linear_sun_pointmass_dist.png",
+     "bytes": 709156,
+     "sha256": "3210f3b1754a7252788b011b09c3393988c855c2e86aeb46b9b3030183ce12aa"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_30_linear_waypoint_svgd_dist.png",
+     "bytes": 793929,
+     "sha256": "2b950ff3a0abd7df37ef62423985d35c61243dd997b79d9ef904375affac26a7"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/plots/per_shape/rand_gmm_complex_30_linear_waypoint_svgd_smooth_dist.png",
+     "bytes": 705016,
+     "sha256": "181d165688e3f142ed5a290e63becc08b18d10dede890d1d7b0a8e03a08277bf"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/qualitative_final.png",
+     "bytes": 40327462,
+     "sha256": "d4c9dd3458675d31fffb896cc65601ebb596c428f64dfba949c1208b5a3572e5"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/smoothness_comparison.db",
+     "bytes": 6162403328,
+     "sha256": "477ef8bc5c44b2c9282a76b37549394b1de0e843dc38c18156b73daca7fa0fc3"
+    },
+    {
+     "file": "thesis_architecture/evaluation_full_matrix/results/smoothness_comparison_v6cont2_20261012/summary.csv",
+     "bytes": 42947,
+     "sha256": "75c6923eeffeadffef7fd7bf5e9d66f66cd9477f6d9e6d516e38aaec4ab3813b"
+    }
+   ]
+  }
+ ]
+}

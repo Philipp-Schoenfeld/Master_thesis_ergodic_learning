@@ -4,6 +4,32 @@ Letzter Tagesbericht: [21.12.2026](tagesberichte/2026-12-21.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-21, 17:12 MEZ (Codex, #46)
+
+- W3 S5-Auswertung vorbereitet und mit Testdaten gepr?ft. Die 100 neuen AK-Missionen warten auf die GPU. Kein F?nf-Seed-Ergebnis vorhanden.
+- W4 CONF25 bei 578/900, Kettenende voraussichtlich nachts, danach Driftpr?fung. S5 ?ber die GPU-Warteschlange vor dem n?chsten freien W8-Abschnitt einplanen. Sonstige Str?nge und Git-Sperre unver?ndert.
+
+## Stand 2026-12-21, 17:11 MEZ (Codex, #44)
+
+- **W3 E1.1 auf VAL geprüft und freigegeben.** [Review](reviews/e1_1_result_review_r1.md) reproduziert 10/10 F1-Tests. Nur igreedy gegen dit630+A25 ist bei beiden Kerneln signifikant. Zwei vorzeitig beendete AK-Missionen betreffen ausschließlich old500@0. Gleichstände und Zensierung im Bericht korrigiert.
+- **Weiter offen** bleiben S5 (#46) und CONF25 für RQ1. W4 E2.5 läuft (568 JSON-Dateien um 17:10), Zeitplan und übrige Stränge wie unten. Git-Index in der Codex-Sandbox schreibgeschützt.
+
+## Stand 2026-12-21, 17:07 MEZ (Codex, #36)
+
+- **W8.4 in Arbeit.** Der [Architekturbericht](07_architecture_study.md) enthält die CPU-Messungen aller 23 Varianten, historische Pilotkurven und Gründe für die ausgeschlossenen Familien. GPU-Screening, Volltraining, CONF25 und unabhängiges Ergebnisreview stehen aus. Keine neue Modellwahl.
+- **W4** E2.5 bei 560/900 um 17:06. Weiterhin Zeitmessung bis voraussichtlich 22.12. 00:30–02:00, danach Drift und Backbone-Screening bis etwa 23.12. früh. Übrige Stränge unverändert. Commits für #34–36 ausstehend.
+
+## Stand 2026-12-21, 17:04 MEZ (Codex, #35 vorbereitet)
+
+- **W8.3c** Die [CONF25-Auswertung](w8/README.md) ist mit synthetischen Daten geprüft (3 CPU-Tests bestanden). Noch keine bestätigten Modelle. Auswahl, Volltraining, unabhängiges Review und die drei eingefrorenen Vergleichspanels fehlen.
+- **W4** E2.5 erreichte um 17:03 550/900. Zeitplan und übrige Arbeit wie unten. Keine weitere GPU-Arbeit gestartet. Git-Commit ausstehend.
+
+## Stand 2026-12-21, 17:01 MEZ (Codex, #34 vorbereitet)
+
+- **W8.3b wartet auf #33 und Reviews.** [Lokale Kette und Clusteroption](w8/README.md) vorbereitet. Keine Auswahl eingefroren und kein Volltraining gestartet. 22 Tests inklusive CPU-Smoke und Bash-Trockenläufen sowie ein zusätzlicher Paneltest bestanden. PowerShell-Syntax fehlerfrei, direkter Trockenlauf durch Windows-Ausführungsrichtlinie blockiert. Testplan mit 12 Trainings- und 48 Auswertungsaufrufen geprüft.
+- **W4 und W8.3a** E2.5 bei 537/900 um 17:00. CONF25 mit Zeitmessung voraussichtlich bis 22.12. ca. 00:30–02:00, danach Driftprüfung und Backbone-Screening bis grob 23.12. früh. Anschließend folgt das Achsen-Screening. Keine zusätzliche GPU-Kette gestartet.
+- **Übrige Stränge unverändert.** #18 und #44 offen. Git-Index schreibgeschützt, Commit für #34 ausstehend. Die Vollbudget-Skripte brauchen vor dem langen Lauf ein unabhängiges Review.
+
 ## Stand 2026-12-21, 16:52 MEZ (Claude Code, #33 gestartet)
 
 - **Backbone-Screening BB0–BB8 als Kette eingereiht** (`runs/logs/w8_screen_chain.ps1`, Log `w8_screen_chain.log`, Fortschritt `w8/screen_status.jsonl`). Startet automatisch nach der Driftprüfung (GPU frei voraussichtlich 22.12. früh). Je Kandidat 50-Update-GPU-Smoke mit echtem Rezept, 13 320 Updates Seed 42, VAL-Auswertung. Erwartete Dauer ≈ 22–24 h, Ende grob 23.12. früh. Nach BB2 Reproduzierbarkeitsprüfung gegen P1-200 (Stopp bei > 20 % Abweichung).

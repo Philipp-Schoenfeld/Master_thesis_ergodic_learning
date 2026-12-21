@@ -104,9 +104,17 @@ def test_perceiver_latents_do_not_grow_with_particle_count():
 
 
 def test_resmlp_pool_is_attention_not_average():
-    """PMA output changes when one particle token is changed, but not like a mean would."""
+    """Distinguish PMA from averaging even after per-token normalization."""
+    torch.manual_seed(47)
     pool = bx.AttentionPool(16, 4, 2).eval()
     _perturb(pool)
+    eye = torch.eye(16)
+    pairs = torch.stack([eye[:2], -eye[:2]], dim=1)
+    with torch.no_grad():
+        means = pool.norm(pairs).mean(dim=1)
+        torch.testing.assert_close(means[0], means[1], atol=1e-6, rtol=0)
+        first, second = pool(pairs)
+        assert (first - second).abs().max() > 1e-4
     tok = torch.randn(1, 10, 16)
     tok2 = torch.cat([tok, tok], dim=1)        # duplicating every token leaves a mean unchanged
     with torch.no_grad():

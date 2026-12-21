@@ -303,3 +303,25 @@ Die unabhängige Freigabe bleibt Antigravity vorbehalten, da Claude Code und Cod
 - **Kette** `runs/logs/w8_screen_chain.ps1` (Log `w8_screen_chain.log`, Status je Schritt `w8/screen_status.jsonl`): Gate = `e2_0b_drift_chain.log.exitcode` plus keine anderen Runner. Je Kandidat: (1) 50-Update-GPU-Smoke mit echtem Rezept (eigener Ordner `runs/w8_gpusmoke/`, Spitzenspeicher und s/Update; erfüllt die Auflage aus #29/#30), (2) Screening Seed 42, 13 320 Updates, Aufrufe je ≤ 120 min, (3) VAL-Auswertung: späte Snapshots volles Protokoll (Q), alle Snapshots reduziert (Lernkurven). Reihenfolge BB2, BB3, BB0, BB4, BB6, BB7, BB8, BB5, BB1 (BB2 zuerst für die Reproduzierbarkeitsprüfung §4.1; das teure BB1 zuletzt). Nach BB2: weicht Q um mehr als 20 % von P1-200 = 0,104 ab, stoppt die Kette mit Exit 6 zur Diagnose (Hinweis: das Rezept unterscheidet sich von P1 durch den festen Sinkhorn-Startdurchmesser aus #30, eine Abweichung ist daher zuerst dort zu suchen).
 - **GPU-Vorrangprotokoll:** Die Kette pausiert vor jedem Aufruf, solange eine Datei `runs/logs/gpu_queue/*.request` existiert. Andere Ketten (z. B. #46) legen dort eine Anfrage an, warten, bis kein Runner-Prozess mehr läuft, und löschen die Anfrage am Ende. So wird #46 (≈ 2 h) spätestens nach ≈ 2 h eingeschoben, ohne das Screening abzubrechen.
 - **Nicht gemacht:** Die Parallelmessung zweier kleiner Läufe (Plan §2) entfällt im Screening (ein GPU-Job zur Zeit); sie kann vor den vollen Budgets nachgeholt werden.
+
+## 21.12.2026 17:01 MEZ – #34 W8.3b vor dem Screening
+
+- Die Vollauswertung verwendet primär EMA 0,9999 beim letzten Snapshot (119 880 Updates). Damit glätten wir Schwankungen über viele Updates ohne nachträgliche Gewichtsauswahl. Rohgewichte und EMA 0,999 sind Sensitivitätsanalysen. Das Screening bleibt bei Rohgewichten und geometrischem Mittel über drei Snapshots.
+- Für Q_full mitteln wir pro Form arithmetisch über die Seeds 42/43/44 wie bei der geplanten Bestätigung. A und greek_upper_0 werden gleichgewichtet zu einer Einheit zusammengefasst, anschließend folgt der Median über 24 Einheiten. Die CLI verlangt alle 25 Formen, die passenden Läufe und die Budgets 25/200. Das ersetzt keine gepaarte Inferenz auf CONF25.
+- BB0 und drei bis vier weitere Kandidaten erst nach #33 festlegen. Seed 42 nur mit kompatiblem Fingerprint fortsetzen, sonst separat neu beginnen. Keine parallelen Trainings. Ketten melden unvollständige Auswertungen als Fehler. Die optionale Clusterkette ist nur für den Nutzer vorbereitet. Vor jedem Vollstart Speicher neu kalkulieren, aktuell rund 82 GiB verfügbar.
+
+## 21.12.2026 17:04 MEZ – #35 Auswertung vor Volltraining
+
+Für F8 verwenden wir die arithmetischen Seedmittel je Form. Wilcoxon prüft zweiseitig die gepaarten Differenzen, Holm umfasst nur Q gegen BB0. Als relative Effektgröße berichten wir den Median der 25 formweisen Quotienten mit 10 000 Bootstrap-Ziehungen über Formen. Damit erhält jede Form gleiches Gewicht. Nur wenn die obere 95-%-Grenze gegenüber dit630 unter 1 liegt, löst der jeweilige Vergleich die Downstream-Prüfung aus. Externe Vergleiche bleiben deskriptiv. Ohne identisch gepaarte externe Panels bleibt die Entscheidung offen. Keine Nutzung der E2.5-Zellen als Ersatz wegen abweichender Starts.
+
+## 21.12.2026 17:07 MEZ – #36 Aussagegrenzen des Zwischenberichts
+
+Die historischen P2-Kurven bleiben getrennt von W8, weil Auswahlregel und Dichtecluster abweichen. Die 100 CPU-Updates messen nur die technische Ausführbarkeit. Insbesondere dürfen die BB7-Testvarianten keine Rangfolge der Achsen auf R begründen. Das Ergebnisreview folgt nach #33–35 durch einen Nichtautor.
+
+## 21.12.2026 17:11 MEZ – #44 Ergebnisreview VAL
+
+F1 unverändert freigegeben, da alle zehn Tests aus vollständigen Paaren reproduzierbar sind. Für old500@0 bei AK bleiben zwei administrative Zensierungen konservativ bei 60. Die alternative Wertung bis zum letzten Messpunkt ist nur eine Sensitivität. Halbe Punkte für Gleichstände getrennt von echten Siegen ausweisen. Die Erweiterung auf fünf Seeds bleibt als adaptive Analyse neben dem ursprünglichen Ergebnis sichtbar.
+
+## 21.12.2026 17:12 MEZ ? #46 Adaptive F1-Auswertung
+
+Nur AK dit630+A25 gegen lawn erh?lt 125 Paare. Die neun ?brigen Roh-p-Werte bleiben bei 75 Paaren, Holm wird ?ber alle zehn neu berechnet. So gehen die Zusatzseeds nicht in ungepaarte Vergleiche ein. Originaltabelle separat erhalten. S5 wartet auch auf die bereits eingereihte Driftpr?fung, da beide sonst gleichzeitig nach CONF25 starten k?nnten.
