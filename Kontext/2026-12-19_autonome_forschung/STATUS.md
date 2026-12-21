@@ -4,6 +4,11 @@ Letzter Tagesbericht: [21.12.2026](tagesberichte/2026-12-21.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-21, 15:10 MEZ (Claude Code, #27 R*-Drift-Check vorbereitet)
+
+- **CONF25-Kette läuft** (Referenz fertig, E2.5-Kurven bei 234/900 um 15:00; danach gemessene Zeit, Ende ≈ 22.12. 00:30–02:00). Nichts an der Kette geändert.
+- **#27 vorbereitet:** Prüfung, ob die eingefrorene Referenz R* (16 Neustarts × 3000 Adam-Schritte) schon konvergiert ist: 8 Neustarts × 6000 Schritte auf den 5 Stabilitätsformen × 3 Seeds, gepaart verglichen. Umgesetzt als eigener Wrapper `reference_drift.py`, damit die laufende Kette nicht gestört wird (10 Tests bestanden). Der Lauf wartet detached auf das Ende der CONF25-Kette (`runs/logs/e2_0b_drift_chain.log`, ≈ 1 h GPU). Kriterium vorab in `decisions.md`: Medianverbesserung über 5 % gilt als Befund.
+
 ## Stand 2026-12-21, 09:00 MEZ (Claude Code, #45 Kontrolle Planungsfrequenz)
 
 - **#25** wartet auf die CONF25-Kette (gestartet 08:39, R* bei 2/75 Zellen um 08:44, Ende ≈ 22.12. 00:00). Nichts an der Kette geändert.
