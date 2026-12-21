@@ -4,6 +4,12 @@ Letzter Tagesbericht: [21.12.2026](tagesberichte/2026-12-21.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-22, 01:20 MEZ (Claude Code, #57)
+
+- **TSVEC-Diagnose abgeschlossen** ([09_e2_7.md, „TSVEC-Diagnose“](09_e2_7.md)): Der Fehleranstieg von 100 auf 1 000 Schritte tritt nur im gekoppelten 16er-Pool bei beta = 1 auf. Ursache ist die Kernabstoßung: Bei kleiner Energie driftet der Schwarm auseinander. Mit einem Kandidaten fällt der Fehler weiter (Median ×0,65). Im Pool steigt er in 84–89 % der Zellen (Median ×2,3–2,6) und trifft gute Starts häufiger. In einer CPU-Probe auf 4 Zellen verschwindet der Anstieg mit beta = 100 weitgehend; ungekoppelt ist TSVEC dort monoton und am besten.
+- **Folge:** Der Befund „TSVEC + Netzstart schlechter“ ist aus der E2.7-Rangfolge gestrichen, weil er ein Konfigurationsartefakt ist. Adam- und Sun-Ergebnisse sind nicht betroffen. Als Neumessung ist E2.1-T angelegt: TSVEC im Pool mit beta = 100, ungekoppelt als Sensitivitätsanalyse; noch offen. Status: pending review.
+- GPU: Driftlauf #27 bei 14/15, danach startet das W8-Screening automatisch.
+
 ## Stand 2026-12-22, 00:50 MEZ (Claude Code, #56)
 
 - **Ergebnisreview E2.7** ([Review](reviews/e2_7_result_review_r1.md)): Alle E2.7-Tabellen sind bitgleich reproduziert (`*_paired.csv`, `*_residual.csv`, F2d aus `conf_confirm.json`). Der VAL-Teil ist von einem Nichtautor freigegeben. Drei Deutungen in [09_e2_7.md](09_e2_7.md) sind korrigiert. Erstens ist der Vorteil ohne Optimierung auf CONF25 nicht gesichert (KI schließt 1 ein). Zweitens ist der Adam-Vorteil auf CONF25 nur bei E_param signifikant, bei E_arclen gilt p ≈ 0,06. Drittens bleibt der TSVEC-Nachteil bis zur Klärung in #57 vorläufig. „F2d nicht bestätigt“ ist durch die Reproduktion gedeckt. Für die Deutung des CONF25-Teils fehlt noch ein Nichtautor (Codex oder Antigravity).
