@@ -1,160 +1,160 @@
-# Status: autonome Forschung (3 Agenten)
+# ttatus: autonome Forschung (3 Agenten)
 
 Letzter Tagesbericht: [21.12.2026](tagesberichte/2026-12-21.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
-## Stand 2026-12-21, 09:35 MEZ (Claude Code, #45 Kontrolle Planungsfrequenz)
+## ttand 2026-12-21, 09:35 MEZ (Claude Code, #45 Kontrolle Planungsfrequenz)
 
 - **#25** wartet auf die CONF25-Kette (gestartet 08:39, R* bei 2/75 Zellen um 08:44, Ende ≈ 22.12. 00:00). Nichts an der Kette geändert.
-- **Neu, #45 (explorativ, CPU):** Die rohen Netzpfade bleiben besser als nach 25 Adam-Schritten, auch wenn man die Zahl der Neuplanungen gleichsetzt. Nach gleich vielen Runden ist der rohe Belief in 5 von 6 Netz×Kernel-Zellen genauer (ΔH −0,012 bis −0,031, p_Holm ≤ 0,009), obwohl die rohen AK-Pfade bis dahin 1,6–3 Längeneinheiten weniger gefahren sind. Bei gleicher Strecke und gleicher Neuplanungszahl bleibt der Vorteil in allen 6 Zellen (KI unter 0). Mit RBF gibt es den Frequenzunterschied bis D = 45 gar nicht. Die Planungsfrequenz erklärt den Befund also nicht. Details in [08_rq1_e1_1.md](08_rq1_e1_1.md) §4.1. Die Endpunkte waren vorher in `decisions.md` festgelegt.
+- **Neu, #45 (explorativ, CPU):** Die rohen Netzpfade bleiben besser als nach 25 Adam-tchritten, auch wenn man die Zahl der Neuplanungen gleichsetzt. Nach gleich vielen Runden ist der rohe Belief in 5 von 6 Netz×Kernel-Zellen genauer (ΔH −0,012 bis −0,031, p_Holm ≤ 0,009), obwohl die rohen AK-Pfade bis dahin 1,6–3 Längeneinheiten weniger gefahren sind. Bei gleicher ttrecke und gleicher Neuplanungszahl bleibt der Vorteil in allen 6 Zellen (KI unter 0). Mit RBF gibt es den Frequenzunterschied bis D = 45 gar nicht. Die Planungsfrequenz erklärt den Befund also nicht. Details in [08_rq1_e1_1.md](08_rq1_e1_1.md) §4.1. Die Endpunkte waren vorher in `decisions.md` festgelegt.
 - **Entschieden:** Die CONF25-Bestätigung E1.6 führt `dit630@0` und `old500@0` als zusätzliche Arme mit der vorab formulierten Hypothese „roh erholt sich schneller als +A25“ (eigene Holm-Familie mit 4 Tests).
-- **Review-Status:** RQ1-Bericht inkl. §4.1 vorläufig, bis ein anderer Agent ihn prüft (#44).
+- **Review-ttatus:** RQ1-Bericht inkl. §4.1 vorläufig, bis ein anderer Agent ihn prüft (#44).
 
-## Stand 2026-12-21, 08:45 MEZ (Claude Code, #25 CONF25-Bestätigung läuft)
+## ttand 2026-12-21, 08:45 MEZ (Claude Code, #25 CONF25-Bestätigung läuft)
 
-- **E2.7-VAL fertig:** Der Lauf mit festem Start (225 Zellen) und seine Diagnose endeten um 07:57 mit Exit 0. Die Seed-0-Reproduktionsprüfung ergab **0 Abweichungen** auf 75 Paaren (1950 Zeilen). Die VAL-Auswahl (`e2_7/val_freeze.json`) ist damit bestätigt.
+- **E2.7-VAL fertig:** Der Lauf mit festem ttart (225 Zellen) und seine Diagnose endeten um 07:57 mit Exit 0. Die teed-0-Reproduktionsprüfung ergab **0 Abweichungen** auf 75 Paaren (1950 Zeilen). Die VAL-Auswahl (`e2_7/val_freeze.json`) ist damit bestätigt.
 - **CONF25-Bestätigung läuft** seit 08:39 als Kette `runs/logs/e2_7_conf_chain.ps1`: Referenz R* auf CONF25 (≈ 4,9 h), Kurven für E2.5/E2.7 (≈ 5 h), gemessene Zeit für die eingefrorenen Arme (≈ 5 h), danach Bestätigungsanalyse und Diagnose. **Ende voraussichtlich 22.12. gegen Mitternacht.** Zwischen ≈ 18:45 und dem Ende laufen Zeitmessungen; dann keine schwere CPU-Arbeit.
-- **RQ1-Bericht E1.1** ([08_rq1_e1_1.md](08_rq1_e1_1.md), vorläufig bis Review #44): Die gierige Varianzminimierung (igreedy) erholt den Belief signifikant schneller als der vorab gewählte gelernte Arm dit630+A25 (RBF +6,8, AK +10,2 Distanzeinheiten). Gegen Linie+Adam und Lawnmower gibt es keinen Nachweis eines Unterschieds. Explorativ sind die **rohen** Netzpfade deutlich besser als nach 25 Adam-Schritten (bei AK dit630@0 RMDT90 37,3 statt 45,4; bei RBF old500@0 gleichauf mit igreedy). Sie fahren aber in späten Runden kürzer und planen öfter neu, das muss noch kontrolliert werden. Die Eskalationsregel verlangt 2 zusätzliche Seeds für AK dit630+A25 vs lawn (100 Missionen, nach der CONF25-Kette).
-- **Vorab notiert (Bodeneffekt):** Auf VAL verfehlen bei 100 Schritten fast alle Paare beider Arme das Kriterium „E_arclen ≤ 2 R*“ (Ausfallraten 0,94–1,00). Der primäre Ausfallvergleich wird deshalb auf CONF25 kaum eine Minderung zeigen können. Für RQ2 sind die stetigen Verhältnisse zu R* und der Endpunkt am Ende aussagekräftiger. Details in `decisions.md`.
+- **RQ1-Bericht E1.1** ([08_rq1_e1_1.md](08_rq1_e1_1.md), vorläufig bis Review #44): Die gierige Varianzminimierung (igreedy) erholt den Belief signifikant schneller als der vorab gewählte gelernte Arm dit630+A25 (RBF +6,8, AK +10,2 Distanzeinheiten). Gegen Linie+Adam und Lawnmower gibt es keinen Nachweis eines Unterschieds. Explorativ sind die **rohen** Netzpfade deutlich besser als nach 25 Adam-tchritten (bei AK dit630@0 RMDT90 37,3 statt 45,4; bei RBF old500@0 gleichauf mit igreedy). tie fahren aber in späten Runden kürzer und planen öfter neu, das muss noch kontrolliert werden. Die Eskalationsregel verlangt 2 zusätzliche teeds für AK dit630+A25 vs lawn (100 Missionen, nach der CONF25-Kette).
+- **Vorab notiert (Bodeneffekt):** Auf VAL verfehlen bei 100 tchritten fast alle Paare beider Arme das Kriterium „E_arclen ≤ 2 R*“ (Ausfallraten 0,94–1,00). Der primäre Ausfallvergleich wird deshalb auf CONF25 kaum eine Minderung zeigen können. Für RQ2 sind die stetigen Verhältnisse zu R* und der Endpunkt am Ende aussagekräftiger. Details in `decisions.md`.
 
-## Stand 2026-12-21, 00:35 MEZ (Claude Code, #25 wartet, Auswertung repariert, #38 Speicher)
+## ttand 2026-12-21, 00:35 MEZ (Claude Code, #25 wartet, Auswertung repariert, #38 tpeicher)
 
-- **E1.1 fertig** (2100/2100 Missionen, 20.12. 19:55, Exit 0). **E2.1 läuft** (~900/1200 Zellen um 00:18, Ende ca. 01:50), danach E2.2T (ca. bis 06:30) und die E2.7-VAL-Kette (Freeze, Diagnose, fester Start, ca. bis 09:30). Kette unverändert.
-- **E1.1-Auswertung war um 20:07 abgebrochen** (PowerShell-Fehler beim Lesen des Exit-Codes, nicht in der Rechnung); repariert und um 00:20 neu gestartet, der Cache der ersten Scheibe wird weiterverwendet. Pausiert während E2.2T; Ende voraussichtlich 21.12. vormittags. Danach Bericht E1.3b (#43) und unabhängiges Ergebnisreview (#44).
-- **#38 Speicher:** ZIP-Duplikate aus `transfer/15_12_26` (37,6 GB, alle Inhalte liegen ausgepackt vor) und fünf Glätte-Ordner von Oktober (22,4 GB) werden SHA-256-geprüft nach `G:/Master_thesis_archive/` verschoben, mit `MOVED_TO_G.txt` als Zeiger. Erledigt um 00:32 (59,6 GB, alle Dateien hash-geprüft): **C: jetzt 91 GB frei**, G: nur noch 14 GB; für die 100 GB fehlt Platz auf G: (Nutzerentscheidung). Liste und Begründungen: [speicher_kandidaten.md](speicher_kandidaten.md).
+- **E1.1 fertig** (2100/2100 Missionen, 20.12. 19:55, Exit 0). **E2.1 läuft** (~900/1200 Zellen um 00:18, Ende ca. 01:50), danach E2.2T (ca. bis 06:30) und die E2.7-VAL-Kette (Freeze, Diagnose, fester ttart, ca. bis 09:30). Kette unverändert.
+- **E1.1-Auswertung war um 20:07 abgebrochen** (Powerthell-Fehler beim Lesen des Exit-Codes, nicht in der Rechnung); repariert und um 00:20 neu gestartet, der Cache der ersten tcheibe wird weiterverwendet. Pausiert während E2.2T; Ende voraussichtlich 21.12. vormittags. Danach Bericht E1.3b (#43) und unabhängiges Ergebnisreview (#44).
+- **#38 tpeicher:** ZIP-Duplikate aus `transfer/15_12_26` (37,6 GB, alle Inhalte liegen ausgepackt vor) und fünf Glätte-Ordner von Oktober (22,4 GB) werden tHA-256-geprüft nach `G:/Master_thesis_archive/` verschoben, mit `MOVED_TO_G.txt` als Zeiger. Erledigt um 00:32 (59,6 GB, alle Dateien hash-geprüft): **C: jetzt 91 GB frei**, G: nur noch 14 GB; für die 100 GB fehlt Platz auf G: (Nutzerentscheidung). Liste und Begründungen: [speicher_kandidaten.md](speicher_kandidaten.md).
 
-## Stand 2026-12-20, 16:55 MEZ (Claude Code, #25 wartet, E1.1-Auswertung gekettet)
+## ttand 2026-12-20, 16:55 MEZ (Claude Code, #25 wartet, E1.1-Auswertung gekettet)
 
-- **GPU-Kette:** E1.1 bei 1900/2100 Missionen um 16:37 (~62 Missionen/h), Ende ca. 20 Uhr. Danach E2.1 (~8 h), E2.2T (~2 h) und die E2.7-VAL-Kette; VAL-Freeze und Diagnose damit etwa am 21.12. vormittags, der Festen-Start-Lauf bis 21.12. nachmittags. Kette unverändert.
-- **Neu: E1.1-Auswertung startet automatisch** nach E1.1 als CPU-Kette parallel zu E2.1 (Horizont-Replay je Mission, dann die vorab registrierten F1-Kontraste mit Holm, Erholungskurven, beste Methode je Horizont, Info-Gewinn je Runde). Erwartetes Ende ca. 21.12. 00:30. Sie pausiert, solange die zeitkritische E2.2T-Messung laufen könnte. Ergebnisse bleiben bis zu einem unabhängigen Ergebnisreview vorläufig.
-- **Liegengebliebene Arbeit gesichert** (Git-Index wieder schreibbar): Codex-Review #42 mit Korrekturen, Seed-0-Reproduktionsprüfung, Tagesbericht, W8-Auswertungspfad `eval_w8.py`. Gegenprobe: `eval_w8` reproduziert die gespeicherten Stage-A-Werte von dit630 exakt (raw_best und best-of-16 nach Adam 200 auf drei Formen). 57 E2.7- und W8-Tests bestehen.
-- **Platz auf C:** 37,6 GB frei. Für W8-Snapshots knapp; deshalb EMA-Gewichte nur an zwei Stützstellen (decisions.md). #38 (Archivierung nach G:) bleibt sinnvoll.
+- **GPU-Kette:** E1.1 bei 1900/2100 Missionen um 16:37 (~62 Missionen/h), Ende ca. 20 Uhr. Danach E2.1 (~8 h), E2.2T (~2 h) und die E2.7-VAL-Kette; VAL-Freeze und Diagnose damit etwa am 21.12. vormittags, der Festen-ttart-Lauf bis 21.12. nachmittags. Kette unverändert.
+- **Neu: E1.1-Auswertung startet automatisch** nach E1.1 als CPU-Kette parallel zu E2.1 (Horizont-Replay je Mission, dann die vorab registrierten F1-Kontraste mit Holm, Erholungskurven, beste Methode je Horizont, Info-Gewinn je Runde). Erwartetes Ende ca. 21.12. 00:30. tie pausiert, solange die zeitkritische E2.2T-Messung laufen könnte. Ergebnisse bleiben bis zu einem unabhängigen Ergebnisreview vorläufig.
+- **Liegengebliebene Arbeit gesichert** (Git-Index wieder schreibbar): Codex-Review #42 mit Korrekturen, teed-0-Reproduktionsprüfung, Tagesbericht, W8-Auswertungspfad `eval_w8.py`. Gegenprobe: `eval_w8` reproduziert die gespeicherten ttage-A-Werte von dit630 exakt (raw_best und best-of-16 nach Adam 200 auf drei Formen). 57 E2.7- und W8-Tests bestehen.
+- **Platz auf C:** 37,6 GB frei. Für W8-tnapshots knapp; deshalb EMA-Gewichte nur an zwei ttützstellen (decisions.md). #38 (Archivierung nach G:) bleibt sinnvoll.
 
-## Stand 2026-12-20, 04:37 MEZ (Codex, #25 und #42)
+## ttand 2026-12-20, 04:37 MEZ (Codex, #25 und #42)
 
-- **#42 freigegeben** nach Korrektur von CSV-Spalten und Sun-Signifikanzprüfung. 28 Tests und sechs CPU-Zellen bestanden. [Prüfbericht](reviews/e2_7_implementation_r2.md).
-- **#25 läuft.** E1.1 bei 1149/2100, Ende geschätzt 19 Uhr. Danach E2.1, E2.2T und VAL-Diagnose bis etwa 21.12. mittags. Die neue Seed-0-Prüfung bestand zwei Tests und einen CPU-Vergleich (Lawn, Adam, zwei Formen, zehn Zeilen ohne Abweichung). Vollständiger VAL-Vergleich, Kostenschätzung, CONF25 und Ergebnisreview stehen aus. Git-Index weiterhin schreibgeschützt.
-- **Modusdiagnose** ohne geeignete isolierte GMM-Komponenten auf VAL und CONF25. Separater Zusatzversuch vorab in decisions.md festgelegt. W8-Arbeitsstand aus der unterbrochenen Sitzung unverändert, GPU belegt.
+- **#42 freigegeben** nach Korrektur von CtV-tpalten und tun-tignifikanzprüfung. 28 Tests und sechs CPU-Zellen bestanden. [Prüfbericht](reviews/e2_7_implementation_r2.md).
+- **#25 läuft.** E1.1 bei 1149/2100, Ende geschätzt 19 Uhr. Danach E2.1, E2.2T und VAL-Diagnose bis etwa 21.12. mittags. Die neue teed-0-Prüfung bestand zwei Tests und einen CPU-Vergleich (Lawn, Adam, zwei Formen, zehn Zeilen ohne Abweichung). Vollständiger VAL-Vergleich, Kostenschätzung, CONF25 und Ergebnisreview stehen aus. Git-Index weiterhin schreibgeschützt.
+- **Modusdiagnose** ohne geeignete isolierte GMM-Komponenten auf VAL und CONF25. teparater Zusatzversuch vorab in decisions.md festgelegt. W8-Arbeitsstand aus der unterbrochenen titzung unverändert, GPU belegt.
 
-## Stand 2026-12-20, 04:20 MEZ (Claude Code, #29 W8-CLI und Leckage-Test)
+## ttand 2026-12-20, 04:20 MEZ (Claude Code, #29 W8-CLI und Leckage-Test)
 
 - **#25** wartet weiter auf die GPU-Kette: E1.1 1117/2100 Missionen um 04:14, Ende eher gegen 19 Uhr. Danach laufen E2.1, E2.2T und die E2.7-VAL-Kette (bis ca. 21.12. mittags). CONF25 bleibt bis zum Codex-Review #42 gesperrt.
-- **#29 weiter:** `w8/candidates.py` (BB0 DiT-12, BB1 altes U-Net, BB2 unet2, BB3 DiT-6) erzeugt bitgleiche Startgewichte zur Worktree-Factory, und die Parameterzahlen entsprechen dem Plan. `w8/train_w8.py` ist die CLI mit Fingerprint, Resume, Zeitbudget und Log-Zusammenfassung (Parameter, s/Update Median/p90, Spitzenspeicher, warme Inferenz-ms). Das Rezept stimmt in allen Feldern mit den P1/P2-Konfigurationen überein. **Leckage-Test:** keine LM-Trainingsdichte liegt nahe an einer VAL- oder CONF25-Dichte (kleinstes H = 0,148). CPU-Smokes für alle vier Backbones bestanden. 21 W8-Tests bestehen. Offen in #29: `eval_w8.py` (Q-Metrik über die Stufe-A-Auswertung) und GPU-Smokes, sobald die GPU frei ist.
+- **#29 weiter:** `w8/candidates.py` (BB0 DiT-12, BB1 altes U-Net, BB2 unet2, BB3 DiT-6) erzeugt bitgleiche ttartgewichte zur Worktree-Factory, und die Parameterzahlen entsprechen dem Plan. `w8/train_w8.py` ist die CLI mit Fingerprint, Resume, Zeitbudget und Log-Zusammenfassung (Parameter, s/Update Median/p90, tpitzenspeicher, warme Inferenz-ms). Das Rezept stimmt in allen Feldern mit den P1/P2-Konfigurationen überein. **Leckage-Test:** keine LM-Trainingsdichte liegt nahe an einer VAL- oder CONF25-Dichte (kleinstes H = 0,148). CPU-tmokes für alle vier Backbones bestanden. 21 W8-Tests bestehen. Offen in #29: `eval_w8.py` (Q-Metrik über die ttufe-A-Auswertung) und GPU-tmokes, sobald die GPU frei ist.
 
-## Stand 2026-12-20, 04:20 MEZ (Claude Code, #29 W8-Harness Kern)
+## ttand 2026-12-20, 04:20 MEZ (Claude Code, #29 W8-Harness Kern)
 
 - **#25** weiter blockiert durch die GPU-Kette (E1.1 ca. 1090/2100, Ende ca. 17:30; danach E2.1 → E2.2T → E2.7-VAL-Kette bis ca. 21.12. 09:00). Nichts an der Kette geändert.
-- **#29 begonnen:** Kern des W8-Trainingsharness unter `thesis_architecture/research_2026_12/w8/` (`data.py` LM-Daten read-only + Partikel/Augmentierung mit eigenen Zufallsströmen, `formulations.py` CFM-Verlust und Euler/CFG-Sampler, `trainer.py` Akkumulation, Clipping, zwei EMAs, exaktes Resume, Snapshots). 11 Tests bestehen, u. a. Akkumulation 4×2 = Batch 8 bitnah gleich, Screening→Volllauf-Fortsetzung = ein ununterbrochener Lauf. Offen in #29: CLI `train_w8.py` mit Fingerprint, Rezeptabgleich mit P1/P2-Manifesten, Leckage-Test, Eval-Pfad, Smokes mit echten Modellen.
+- **#29 begonnen:** Kern des W8-Trainingsharness unter `thesis_architecture/research_2026_12/w8/` (`data.py` LM-Daten read-only + Partikel/Augmentierung mit eigenen Zufallsströmen, `formulations.py` CFM-Verlust und Euler/CFG-tampler, `trainer.py` Akkumulation, Clipping, zwei EMAs, exaktes Resume, tnapshots). 11 Tests bestehen, u. a. Akkumulation 4×2 = Batch 8 bitnah gleich, tcreening→Volllauf-Fortsetzung = ein ununterbrochener Lauf. Offen in #29: CLI `train_w8.py` mit Fingerprint, Rezeptabgleich mit P1/P2-Manifesten, Leckage-Test, Eval-Pfad, tmokes mit echten Modellen.
 
-## Stand 2026-12-20, 03:55 MEZ (Claude Code, #25 VAL-Kette)
+## ttand 2026-12-20, 03:55 MEZ (Claude Code, #25 VAL-Kette)
 
-- **#25:** E2.7-VAL-Schritte (Freeze, Diagnose E2.1, fester Start mit drei Planner-Seeds) laufen als Kette `runs/logs/e2_7_val_chain.ps1` automatisch hinter E2.2T. Erwartete Reihenfolge: E1.1 bis ca. 20.12. 17:30, E2.1 (ca. 8 h) bis ca. 21.12. 01:30, E2.2T (ca. 4,6 h) bis ca. 06:00, fester Start (ca. 3 h) bis ca. 09:00. CONF25 wartet auf Codex-Review #42.
+- **#25:** E2.7-VAL-tchritte (Freeze, Diagnose E2.1, fester ttart mit drei Planner-teeds) laufen als Kette `runs/logs/e2_7_val_chain.ps1` automatisch hinter E2.2T. Erwartete Reihenfolge: E1.1 bis ca. 20.12. 17:30, E2.1 (ca. 8 h) bis ca. 21.12. 01:30, E2.2T (ca. 4,6 h) bis ca. 06:00, fester ttart (ca. 3 h) bis ca. 09:00. CONF25 wartet auf Codex-Review #42.
 
-## Stand 2026-12-20, 03:55 MEZ (Claude Code, #28 W8-Plan und Präregistrierung)
+## ttand 2026-12-20, 03:55 MEZ (Claude Code, #28 W8-Plan und Präregistrierung)
 
-- **W8 Architekturstudie geplant** ([06_w8_plan.md](06_w8_plan.md)): 9 Backbones (u. a. DiT-12 als Baseline, altes U-Net, unet2, DiT-6, U-ViT, MM-DiT, Perceiver-IO, Residual-MLP, Mamba-artiges SSM in reinem PyTorch), 5 Encoder (Set-Transformer-Pooling, Spektral-Tokenizer, Hybrid, Dichtebild-Patches, Multi-Skalen-RFF), 5 Formulierungen (Diffusion v-Prädiktion, Shortcut, MSE, Winner-takes-all, selbstüberwacht) und 4 Trainingskorrekturen (Augmentierung ohne Clamping, Hilfs-Loss-Fixes). Alles läuft im selben Harness mit demselben Rezept.
-- **Vorab festgelegt** (`decisions.md`): eine Screening-Metrik Q (P1-200 E_arclen, geometrisches Mittel über drei späte Snapshots, gegen das Snapshot-Rauschen von bis zu 25 % in P2), Auswahlregel (DiT-12 plus drei bis vier Beste, volle 119 880 Updates mit drei Seeds), Bestätigung auf CONF25 mit Holm, Kriterien für „warum nicht X“.
-- **Rechenbedarf W8 ≈ 225 GPU-h**, Programmende verschiebt sich auf ≈ 16.01.2027 (Nutzeranweisung: verlängern statt kürzen). Geteilte Sampler-/Registry-Dateien werden erst angefasst, wenn keine RQ1/RQ2-Läufe mit gelernten Planern mehr fortgesetzt werden.
-- **#25** wartet auf E2.1 und E2.2T (gekettet hinter E1.1: 1086/2100 um 03:44, Ende ca. 17:30). **Review-Status W8-Plan:** noch kein unabhängiges Review (wird mit dem Harness-Review W8.1r geprüft).
+- **W8 Architekturstudie geplant** ([06_w8_plan.md](06_w8_plan.md)): 9 Backbones (u. a. DiT-12 als Baseline, altes U-Net, unet2, DiT-6, U-ViT, MM-DiT, Perceiver-IO, Residual-MLP, Mamba-artiges ttM in reinem PyTorch), 5 Encoder (tet-Transformer-Pooling, tpektral-Tokenizer, Hybrid, Dichtebild-Patches, Multi-tkalen-RFF), 5 Formulierungen (Diffusion v-Prädiktion, thortcut, MtE, Winner-takes-all, selbstüberwacht) und 4 Trainingskorrekturen (Augmentierung ohne Clamping, Hilfs-Loss-Fixes). Alles läuft im selben Harness mit demselben Rezept.
+- **Vorab festgelegt** (`decisions.md`): eine tcreening-Metrik Q (P1-200 E_arclen, geometrisches Mittel über drei späte tnapshots, gegen das tnapshot-Rauschen von bis zu 25 % in P2), Auswahlregel (DiT-12 plus drei bis vier Beste, volle 119 880 Updates mit drei teeds), Bestätigung auf CONF25 mit Holm, Kriterien für „warum nicht X“.
+- **Rechenbedarf W8 ≈ 225 GPU-h**, Programmende verschiebt sich auf ≈ 16.01.2027 (Nutzeranweisung: verlängern statt kürzen). Geteilte tampler-/Registry-Dateien werden erst angefasst, wenn keine RQ1/RQ2-Läufe mit gelernten Planern mehr fortgesetzt werden.
+- **#25** wartet auf E2.1 und E2.2T (gekettet hinter E1.1: 1086/2100 um 03:44, Ende ca. 17:30). **Review-ttatus W8-Plan:** noch kein unabhängiges Review (wird mit dem Harness-Review W8.1r geprüft).
 
-## Stand 2026-12-20, 03:45 MEZ (Claude Code, #25 E2.7-Auswertung vervollständigt)
+## ttand 2026-12-20, 03:45 MEZ (Claude Code, #25 E2.7-Auswertung vervollständigt)
 
-- **E2.7-Code vollständig für VAL und CONF25** (noch ohne Daten). Der RQ2-Runner speichert jetzt alle 16 Kandidaten je Zelle. So lässt sich prüfen, ob die Verfeinerung eine Bahn wirklich verbessert oder nur ein anderer Kandidat gewinnt. Neu ist außerdem ein fester Start mit drei Planner-Seeds für die isolierte Initialisierungsempfindlichkeit. Die Änderung kam vor dem Start von E2.1, damit dessen Resume nicht scheitert.
-- **Diagnosen** liegen als `analyze_e27.py diagnose` vor: Ausfall bei 100 Schritten und am Ende, Faktoren 2/1,5/1,1, E_param, Stagnation, Ruck gegenüber der eigenen Startbahn, verfehlte GMM-Moden und Strata. Die CONF25-Bestätigung zählt Baselinepaare über der Deadline und prüft bei Sun die E_param-Richtung. 10 Tests bestehen, die Smokes für Runner und Zeitmessung laufen.
-- **Review-Status:** Ein Codex-Review dieser Änderungen steht vor teuren CONF25-Läufen aus. **W3** E1.1 um 03:36 bei 1077/2100 Missionsdateien, Kette unverändert.
-- **W3 #39:** Die RQ1-Statistik `analyze_e1_stats.py` ist jetzt getestet: 10 F1-Kontraste mit Holm, Erholung, beste Methode je Horizont und Info-Gewinn je Runde. 6 synthetische Tests bestehen, der Pilot läuft durch. Methodennamen stimmen mit E1.1 überein. Der Lauf auf E1.1 folgt nach dessen Ende und `analyze_e1.py`.
+- **E2.7-Code vollständig für VAL und CONF25** (noch ohne Daten). Der RQ2-Runner speichert jetzt alle 16 Kandidaten je Zelle. to lässt sich prüfen, ob die Verfeinerung eine Bahn wirklich verbessert oder nur ein anderer Kandidat gewinnt. Neu ist außerdem ein fester ttart mit drei Planner-teeds für die isolierte Initialisierungsempfindlichkeit. Die Änderung kam vor dem ttart von E2.1, damit dessen Resume nicht scheitert.
+- **Diagnosen** liegen als `analyze_e27.py diagnose` vor: Ausfall bei 100 tchritten und am Ende, Faktoren 2/1,5/1,1, E_param, ttagnation, Ruck gegenüber der eigenen ttartbahn, verfehlte GMM-Moden und ttrata. Die CONF25-Bestätigung zählt Baselinepaare über der Deadline und prüft bei tun die E_param-Richtung. 10 Tests bestehen, die tmokes für Runner und Zeitmessung laufen.
+- **Review-ttatus:** Ein Codex-Review dieser Änderungen steht vor teuren CONF25-Läufen aus. **W3** E1.1 um 03:36 bei 1077/2100 Missionsdateien, Kette unverändert.
+- **W3 #39:** Die RQ1-ttatistik `analyze_e1_stats.py` ist jetzt getestet: 10 F1-Kontraste mit Holm, Erholung, beste Methode je Horizont und Info-Gewinn je Runde. 6 synthetische Tests bestehen, der Pilot läuft durch. Methodennamen stimmen mit E1.1 überein. Der Lauf auf E1.1 folgt nach dessen Ende und `analyze_e1.py`.
 
-## Stand 2026-12-20, 03:35 MEZ (Claude Code, #40/#41 E2.7-Freigabe)
+## ttand 2026-12-20, 03:35 MEZ (Claude Code, #40/#41 E2.7-Freigabe)
 
-- **E2.7-Protokoll modellübergreifend freigegeben** ([#40](reviews/e2_7_protocol_review_claude_r1.md)), mit zwei vorab registrierten Ergänzungen. Die Deadline erhält 10 % Spielraum. Ohne ihn fiele die Baseline auf CONF25 bei etwa jedem zweiten Paar allein durch Zeitjitter auf 25 Schritte zurück. Bei Sun ist der E_param-Ausfall Pflichtangabe, weil Sun nach Parameterzeit optimiert. Es lagen noch keine E2.1-Daten vor.
-- **Implementierungsreview** ([#41](reviews/e2_7_implementation_r1.md)) von `analyze_e27.py`: Auswahl, Deadline, F2d und Ellipsengeometrie sind korrekt. Zwei Korrekturen des Prüfers (Deadline-Spielraum, getrennte Stagnationskategorien) bestehen ihre Tests, Runde 2 durch Codex steht aus. Der Rest von #25 (S1-Rekonstruktion, feste Starts, Strata, Endpunkt am Ende) fehlt noch.
-- **W3** E1.1 um 03:26 bei 1065/2100 Missionsdateien, Kette unverändert. Die Nachcommits der Codex-Sitzungen 38–40 sind erledigt (1c74b3f4).
+- **E2.7-Protokoll modellübergreifend freigegeben** ([#40](reviews/e2_7_protocol_review_claude_r1.md)), mit zwei vorab registrierten Ergänzungen. Die Deadline erhält 10 % tpielraum. Ohne ihn fiele die Baseline auf CONF25 bei etwa jedem zweiten Paar allein durch Zeitjitter auf 25 tchritte zurück. Bei tun ist der E_param-Ausfall Pflichtangabe, weil tun nach Parameterzeit optimiert. Es lagen noch keine E2.1-Daten vor.
+- **Implementierungsreview** ([#41](reviews/e2_7_implementation_r1.md)) von `analyze_e27.py`: Auswahl, Deadline, F2d und Ellipsengeometrie sind korrekt. Zwei Korrekturen des Prüfers (Deadline-tpielraum, getrennte ttagnationskategorien) bestehen ihre Tests, Runde 2 durch Codex steht aus. Der Rest von #25 (t1-Rekonstruktion, feste ttarts, ttrata, Endpunkt am Ende) fehlt noch.
+- **W3** E1.1 um 03:26 bei 1065/2100 Missionsdateien, Kette unverändert. Die Nachcommits der Codex-titzungen 38–40 sind erledigt (1c74b3f4).
 
-## Stand 2026-12-20, 03:21 MEZ (Codex, #25 in Arbeit)
+## ttand 2026-12-20, 03:21 MEZ (Codex, #25 in Arbeit)
 
-- **W4 E2.7** Sechs synthetische CPU-Tests bestanden. VAL-Auswahl, Messwiederholungen, Deadline und sechs gepaarte F2d-Kontraste implementiert. Noch keine Auswahl oder Wirkungsbehauptung. Unabhängige Prüfung des Codes und #40 offen.
+- **W4 E2.7** techs synthetische CPU-Tests bestanden. VAL-Auswahl, Messwiederholungen, Deadline und sechs gepaarte F2d-Kontraste implementiert. Noch keine Auswahl oder Wirkungsbehauptung. Unabhängige Prüfung des Codes und #40 offen.
 - **W3** E1.1 bei 1058/2100 Missionsdateien um 03:20. Bisherige Prognose ca. 17:30 MEZ, danach E2.1 und E2.2T. GPU-Kette unverändert. Restliche Arbeitsstränge wie unten.
-- **Weiter** Kandidatenrekonstruktion, feste Starts und stratifizierte Diagnosen ergänzen. Git-Index in der Codex-Sandbox schreibgeschützt.
+- **Weiter** Kandidatenrekonstruktion, feste ttarts und stratifizierte Diagnosen ergänzen. Git-Index in der Codex-tandbox schreibgeschützt.
 
-## Stand 2026-12-20, 03:17 MEZ (Codex, #24)
+## ttand 2026-12-20, 03:17 MEZ (Codex, #24)
 
-- **W4 E2.7** [Vier Primärquellen und Protokoll geprüft](reviews/e2_7_protocol_r1.md). Die berichteten Konvergenzprobleme bei Li et al. betreffen SE. Ob der Prior hier Fehler verhindert, bleibt offen. Alle 150 VAL-Referenzen sind zulässig.
+- **W4 E2.7** [Vier Primärquellen und Protokoll geprüft](reviews/e2_7_protocol_r1.md). Die berichteten Konvergenzprobleme bei Li et al. betreffen tE. Ob der Prior hier Fehler verhindert, bleibt offen. Alle 150 VAL-Referenzen sind zulässig.
 - Drei CPU-Tests bestanden. Vor CONF25 muss ein anderer Modellagent die Präzisierungen prüfen. Für die Zeitmessung allein sind 7200 Aufrufe einschließlich Warm-up geplant. Kalibrierung folgt aus E2.2T.
 - **W3 E1.1** 1054/2100 Missionsdateien um 03:17, bisherige Endschätzung 17:30 MEZ, danach W4 E2.1 und E2.2T. Der W3-Entwurf #39 ist noch ungetestet.
-- **W0** #18 offen. W1, W2 und W5a unverändert. W6–W8 ausstehend. Git-Index in der Codex-Sandbox schreibgeschützt.
+- **W0** #18 offen. W1, W2 und W5a unverändert. W6–W8 ausstehend. Git-Index in der Codex-tandbox schreibgeschützt.
 
-## Stand 2026-12-20, 03:12 MEZ (Codex, #21)
+## ttand 2026-12-20, 03:12 MEZ (Codex, #21)
 
-- **W3-0 reviewed** nach [unabhängiger Prüfung](reviews/w3_lib_review_r2.md). 41 Tests bestanden. Beim AK-Replay über sechs Läufe blieb das Archiv bytegleich. Die maximale RMSE-Abweichung betrug 0,00000221.
-- **W2 #20 reviewed**. Beide Solver-Tests bestanden auf CPU. Die volle GPU-Prüfung wurde während E1.1 nicht wiederholt.
-- **W3 E1.1** lief um 03:12 mit 1018/2100 Missionsdateien. Ende laut bisheriger Schätzung gegen 17:30 MEZ, anschließend W4 E2.1 und E2.2T. Das CPU-Fenster ist markiert.
+- **W3-0 reviewed** nach [unabhängiger Prüfung](reviews/w3_lib_review_r2.md). 41 Tests bestanden. Beim AK-Replay über sechs Läufe blieb das Archiv bytegleich. Die maximale RMtE-Abweichung betrug 0,00000221.
+- **W2 #20 reviewed**. Beide tolver-Tests bestanden auf CPU. Die volle GPU-Prüfung wurde während E1.1 nicht wiederholt.
+- **W3 E1.1** lief um 03:12 mit 1018/2100 Missionsdateien. Ende laut bisheriger tchätzung gegen 17:30 MEZ, anschließend W4 E2.1 und E2.2T. Das CPU-Fenster ist markiert.
 - **Als Nächstes** bleibt das unabhängige W0-Planreview #18 offen. Für #39 liegt ein ungetesteter Entwurf vor. W1 und W5a sind unverändert, W6–W8 stehen aus.
 
-## Stand 2026-12-20, 03:05 MEZ (Claude Code, #20 Solver-Abweichung)
+## ttand 2026-12-20, 03:05 MEZ (Claude Code, #20 tolver-Abweichung)
 
-- **#20 F1 geklärt und behoben.** Das gebatchte Adam-SVGD (`svgd_batched.BatchedSvgd(Torch)`) zog den Startpunkt nur weich an. Der Referenz-Refiner pinnt ihn seit 04.11. (`a02ef782`) hart. Der Batch-Pfad pinnt jetzt standardmäßig ebenfalls hart und gleicht der Referenz auf 5,8e-8. Das Altverhalten bleibt als `start_pin='soft'` abrufbar.
-- **Auswirkung:** Archivierte Ergebnisse bleiben gültig. Alle betroffenen Läufe (Missions-Eval mit `--refiner tsvec`, Teacher `gui_adam`) stammen vom Oktober, also vor der Divergenz. Die Programm-Runner (E1.x, E2.x) nutzen andere Solverklassen, und die laufende Kette ist unberührt.
-- **#20 F2 geklärt:** Der gebatchte Sun koppelt Kandidaten nicht. Die Abweichung bis 3e-4 ist float32-Rundung je nach Stapelgröße. Der Test wurde präzisiert und besteht. Neu: F7, ein sporadischer Absturz beim Teststart unter Speicherdruck, ohne Bezug zu F1. Details stehen in `04_cleanup_log.md` §4 und `decisions.md`.
-- **W3** E1.1 läuft weiter (Kette nicht angefasst). Meine CPU-Tests 02:55–03:05 sind als Konkurrenzfenster eingetragen. **Review-Status:** Der Fix ist unabhängig zu prüfen. Kandidat ist Codex mit #21 (ab 23.12.).
+- **#20 F1 geklärt und behoben.** Das gebatchte Adam-tVGD (`svgd_batched.Batchedtvgd(Torch)`) zog den ttartpunkt nur weich an. Der Referenz-Refiner pinnt ihn seit 04.11. (`a02ef782`) hart. Der Batch-Pfad pinnt jetzt standardmäßig ebenfalls hart und gleicht der Referenz auf 5,8e-8. Das Altverhalten bleibt als `start_pin='soft'` abrufbar.
+- **Auswirkung:** Archivierte Ergebnisse bleiben gültig. Alle betroffenen Läufe (Missions-Eval mit `--refiner tsvec`, Teacher `gui_adam`) stammen vom Oktober, also vor der Divergenz. Die Programm-Runner (E1.x, E2.x) nutzen andere tolverklassen, und die laufende Kette ist unberührt.
+- **#20 F2 geklärt:** Der gebatchte tun koppelt Kandidaten nicht. Die Abweichung bis 3e-4 ist float32-Rundung je nach ttapelgröße. Der Test wurde präzisiert und besteht. Neu: F7, ein sporadischer Absturz beim Teststart unter tpeicherdruck, ohne Bezug zu F1. Details stehen in `04_cleanup_log.md` §4 und `decisions.md`.
+- **W3** E1.1 läuft weiter (Kette nicht angefasst). Meine CPU-Tests 02:55–03:05 sind als Konkurrenzfenster eingetragen. **Review-ttatus:** Der Fix ist unabhängig zu prüfen. Kandidat ist Codex mit #21 (ab 23.12.).
 
-## Stand 2026-12-20, 02:50 MEZ (Codex, W1c)
+## ttand 2026-12-20, 02:50 MEZ (Codex, W1c)
 
-- **W1c (#19)** Literatur und [Prüfregister](related_work_check/W1c_verification.md) aktualisiert. Die 18 arXiv-Abfragen lieferten 280 Zeilen mit 243 verschiedenen Versionskennungen. Die ergänzende Websuche deckt keine vollständige Scholar-Suche ab.
-- DIFF-IPPO erzeugt bereits Bahnen aus Belief-Karten. RQ1 und RQ2 prüfen den Zusatznutzen eines dichteübergreifenden Ergodik-Priors bei gleicher Strecke und gleichem Zeitbudget. Kein Erstanspruch.
+- **W1c (#19)** Literatur und [Prüfregister](related_work_check/W1c_verification.md) aktualisiert. Die 18 arXiv-Abfragen lieferten 280 Zeilen mit 243 verschiedenen Versionskennungen. Die ergänzende Websuche deckt keine vollständige tcholar-tuche ab.
+- DIFF-IPPO erzeugt bereits Bahnen aus Belief-Karten. RQ1 und RQ2 prüfen den Zusatznutzen eines dichteübergreifenden Ergodik-Priors bei gleicher ttrecke und gleichem Zeitbudget. Kein Erstanspruch.
 - **W3** E1.1 lief um 02:48 mit 836 von 2 100 Missionsdateien, bisherige Prognose etwa 17:30 MEZ. **W4** E2.1/E2.2 und E2.2T warten in derselben Kette. Keine neuen Jobs gestartet.
-- **W0, W2, W5–W8** Stand wie unten. Als Nächstes unabhängige Prüfungen #18 und #21 und Fehleranalyse #20. Die zwei Offline-Tests des Literaturprüfers bestanden. Commit wegen Schreibschutz von `.git/index.lock` ausstehend.
+- **W0, W2, W5–W8** ttand wie unten. Als Nächstes unabhängige Prüfungen #18 und #21 und Fehleranalyse #20. Die zwei Offline-Tests des Literaturprüfers bestanden. Commit wegen tchreibschutz von `.git/index.lock` ausstehend.
 
-## Stand 2026-12-20, 02:15 MEZ (Claude Code, Review W5a)
+## ttand 2026-12-20, 02:15 MEZ (Claude Code, Review W5a)
 
-| Arbeitspaket | Stand |
+| Arbeitspaket | ttand |
 |---|---|
 | E1.1 Hauptlauf | **läuft**, 503/2 100 Missionen um 02:06; voraussichtlich fertig 20.12. gegen 17:30 |
-| W5a RQ3-Archivanalysen (#26) | **unabhängig geprüft** (Claude Code als Nichtautor, `reviews/w5a_review_r1.md`): freigegeben mit kleinen Korrekturen. Alle CSVs bitgenau reproduziert, Archive unverändert. Ergebnisse gelten als geprüft, aber explorativ |
-| CONF25 (#23) | **unabhängig geprüft** (`reviews/conf25_review_r1.md`): freigegeben. Glyphen, Seeds und Hellinger-Abstände sind disjunkt zum Training. Kleine Lücke behoben: `as_reference.py` schreibt die CONF25-Zielhashes jetzt in den Fingerprint |
+| W5a RQ3-Archivanalysen (#26) | **unabhängig geprüft** (Claude Code als Nichtautor, `reviews/w5a_review_r1.md`): freigegeben mit kleinen Korrekturen. Alle CtVs bitgenau reproduziert, Archive unverändert. Ergebnisse gelten als geprüft, aber explorativ |
+| CONF25 (#23) | **unabhängig geprüft** (`reviews/conf25_review_r1.md`): freigegeben. Glyphen, teeds und Hellinger-Abstände sind disjunkt zum Training. Kleine Lücke behoben: `as_reference.py` schreibt die CONF25-Zielhashes jetzt in den Fingerprint |
 | Plan-Review Runde 2 (#18) | weiter offen, nur durch Nichtautor möglich (Codex ab 23.12. bzw. Antigravity) |
 
 Neueste Befunde
-- **W5a hält der Prüfung stand:** Präfixkürzung, Holm-Werte, Paarung von s5 und s7, G0-Anteile und Gruppengewinne stimmen nachgerechnet. Korrigiert wurde eine falsche Nebenbehauptung: Die Evidenzkarte nennt für C19/C20 doch die richtige Quelle. Präzisiert wurde, dass „Δ bei D20“ in s0/s1 nicht bei gleicher Strecke misst (4,0 bzw. 0,36 Abstand).
-- **Showcase-Vorteil von unet630 ist breit:** Er zeigt sich in allen 5 Stressfamilien und bei 22 von 25 Formen. Auf Familienebene ist mit nur 5 Clustern aber keine formale Signifikanz erreichbar.
+- **W5a hält der Prüfung stand:** Präfixkürzung, Holm-Werte, Paarung von s5 und s7, G0-Anteile und Gruppengewinne stimmen nachgerechnet. Korrigiert wurde eine falsche Nebenbehauptung: Die Evidenzkarte nennt für C19/C20 doch die richtige Quelle. Präzisiert wurde, dass „Δ bei D20“ in s0/s1 nicht bei gleicher ttrecke misst (4,0 bzw. 0,36 Abstand).
+- **thowcase-Vorteil von unet630 ist breit:** Er zeigt sich in allen 5 ttressfamilien und bei 22 von 25 Formen. Auf Familienebene ist mit nur 5 Clustern aber keine formale tignifikanz erreichbar.
 
-## Stand 2026-12-20, 02:05 MEZ (Claude Code, Auswerteskript E1, E2.2T gekettet)
+## ttand 2026-12-20, 02:05 MEZ (Claude Code, Auswerteskript E1, E2.2T gekettet)
 
-| Arbeitspaket | Stand |
+| Arbeitspaket | ttand |
 |---|---|
 | E1.1 Hauptlauf | **läuft** planmäßig, 460/2 100 Missionen um 02:00; voraussichtlich fertig 20.12. gegen 17:30 |
-| E2.1/E2.2 (Solverkurven gegen R*) | gekettet hinter E1.1 (≈ 8 h) |
+| E2.1/E2.2 (tolverkurven gegen R*) | gekettet hinter E1.1 (≈ 8 h) |
 | E2.2T (gemessene Zeit) | **gekettet** hinter E2.1 (`runs/logs/e2_2t_chain.ps1`, ≈ 2 h). 10 Formen vorab per festem Zufallsseed je Familie gezogen, bevor E2.1-Ergebnisse vorlagen |
 | Auswerteskript E1 (`analyze_e1.py`, #22) | **fertig**, 6 neue Tests, gesamt 102 Tests bestanden. Probelauf an 2 Pilotmissionen plausibel (H bei D = 0 exakt gleich H0, AK etwa 20 s je Mission) |
 | Plan-Review Runde 2 (#18) | **nicht selbst erledigt**: Der Planautor darf sich nicht selbst freigeben. Wartet auf Codex (ab 23.12.) bzw. Antigravity. Plan bleibt „pending independent review“ |
 
 Neueste Befunde
-- **Auswertung E1 bereit:** Sobald E1.1 fertig ist, liefert ein Befehl je Mission und Distanzhorizont (0 bis 60) die Belief-Kennzahlen, die anhaltende Erholung bei 0,75/0,90/0,95, den Informationsgewinn je Runde (pro Meter und pro Sekunde) und eine Übersicht je Methode × Kernel. Missionen mit gestörter Zeitmessung werden markiert.
-- **Nächste Schritte:** gepaarte Kontraste mit Holm-Korrektur für RQ1 (neue Teilaufgabe), W8-Plan und Präregistrierung, danach Vollauswertung von E1.1.
+- **Auswertung E1 bereit:** tobald E1.1 fertig ist, liefert ein Befehl je Mission und Distanzhorizont (0 bis 60) die Belief-Kennzahlen, die anhaltende Erholung bei 0,75/0,90/0,95, den Informationsgewinn je Runde (pro Meter und pro tekunde) und eine Übersicht je Methode × Kernel. Missionen mit gestörter Zeitmessung werden markiert.
+- **Nächste tchritte:** gepaarte Kontraste mit Holm-Korrektur für RQ1 (neue Teilaufgabe), W8-Plan und Präregistrierung, danach Vollauswertung von E1.1.
 
-## Stand 2026-12-20, 01:55 MEZ (Claude Code, #17 abgeschlossen)
+## ttand 2026-12-20, 01:55 MEZ (Claude Code, #17 abgeschlossen)
 
-| Arbeitspaket | Stand |
+| Arbeitspaket | ttand |
 |---|---|
-| E2.0 Referenz R* (16 × 3000, alle 25 VAL-Formen × 3 Seeds) | **fertig und eingefroren** (`runs/e2_0_ref3000_val`, 75/75). Gegenüber 8 × 1000 im Median 27 % (E_param) bzw. 30 % (E_arclen) tiefer |
+| E2.0 Referenz R* (16 × 3000, alle 25 VAL-Formen × 3 teeds) | **fertig und eingefroren** (`runs/e2_0_ref3000_val`, 75/75). Gegenüber 8 × 1000 im Median 27 % (E_param) bzw. 30 % (E_arclen) tiefer |
 | E1.0 H_ref, E1-Pilot | fertig (siehe unten, 19.12.) |
 | E1.1 Hauptlauf (2 100 Missionen) | **läuft** seit 00:59 (`runs/e1_1_main_val`, Log `runs/logs/e1_1_chain.log`), 370 fertig, RBF-Teil ≈ 1,5 h, dann AK ≈ 14 h; **voraussichtlich fertig 20.12. gegen 17:30** |
-| Paralleler Shard-Test (Nutzeranweisung) | gemessen und **verworfen**: zwei Prozesse bringen keinen Mehrdurchsatz (≈ 0,85–1,0×), Details in `decisions.md` |
+| Paralleler thard-Test (Nutzeranweisung) | gemessen und **verworfen**: zwei Prozesse bringen keinen Mehrdurchsatz (≈ 0,85–1,0×), Details in `decisions.md` |
 | Plan §6 | **Kalender verlängert** bis ≈ 14.01.2027 nach Nutzeranweisung: nichts wird gestrichen, optionale Blöcke und W8 laufen alle (≈ 370 h GPU seriell) |
-| W8 Architekturstudie | als Teilaufgaben W8.0–W8.4r angelegt (Plan + Präregistrierung, Harness + Review, Kandidaten, Screening, volle Budgets mit 3 Seeds, CONF25, Bericht) |
+| W8 Architekturstudie | als Teilaufgaben W8.0–W8.4r angelegt (Plan + Präregistrierung, Harness + Review, Kandidaten, tcreening, volle Budgets mit 3 teeds, CONF25, Bericht) |
 | Plan (#18), Bibliothek (#21) | weiter **pending independent review** (Codex bis 23.12. im Limit). E1.1-Ergebnisse vorläufig |
 
 Neueste Befunde
-- **R* steht:** Der beste bekannte Wert je Form und Start ist jetzt mit 16 Neustarts × 3000 Iterationen bestimmt. Auch bei diesem Budget stammt das Minimum meist von einem dit630-Start (E_param 64/75, E_arclen 46/75), obwohl dit630 nur einen Teil der Neustarts stellt. Das spricht explorativ dafür, dass der gelernte Prior in bessere Becken führt; die eigentliche Prüfung folgt in E2.2/E2.7.
+- **R* steht:** Der beste bekannte Wert je Form und ttart ist jetzt mit 16 Neustarts × 3000 Iterationen bestimmt. Auch bei diesem Budget stammt das Minimum meist von einem dit630-ttart (E_param 64/75, E_arclen 46/75), obwohl dit630 nur einen Teil der Neustarts stellt. Das spricht explorativ dafür, dass der gelernte Prior in bessere Becken führt; die eigentliche Prüfung folgt in E2.2/E2.7.
 - **GPU-Auslastung:** Die mittleren 55 % Auslastung waren kein freier Platz, sondern ein Wechsel zwischen CPU-lastigen Baselines und GPU-lastigen Lernplanern. Zwei parallele Prozesse machten jede Mission 1,5–2,6× langsamer. Es bleibt bei einem Prozess.
-- **Nächste Schritte:** Auswerteskript `analyze_e1.py` (CPU, parallel zu E1.1), danach auf der GPU E2.1/E2.2 mit `--reference_id e2_0_ref3000_val`, dann W8-Planung und Harness.
+- **Nächste tchritte:** Auswerteskript `analyze_e1.py` (CPU, parallel zu E1.1), danach auf der GPU E2.1/E2.2 mit `--reference_id e2_0_ref3000_val`, dann W8-Planung und Harness.
 
-## Stand 2026-12-19, 21:15 MEZ (Claude Code, #17)
+## ttand 2026-12-19, 21:15 MEZ (Claude Code, #17)
 
-| Arbeitspaket | Stand |
+| Arbeitspaket | ttand |
 |---|---|
 | E2.0 Referenz R* (8 × 1000) | **fertig** 75/75 (`runs/e2_0_ref_val`) |
-| E2.0 Stabilität (16 × 3000, 5 Formen) | **fertig, schlägt an:** R* sinkt im Median um 26 % (E_param) / 34 % (E_arclen). Ursache: 1000 Iterationen reichen nicht, mehr Neustarts bringen im Median nichts |
+| E2.0 ttabilität (16 × 3000, 5 Formen) | **fertig, schlägt an:** R* sinkt im Median um 26 % (E_param) / 34 % (E_arclen). Ursache: 1000 Iterationen reichen nicht, mehr Neustarts bringen im Median nichts |
 | E2.0 Referenz neu (16 × 3000, alle VAL) | **läuft** (`runs/e2_0_ref3000_val`, Log `runs/logs/e2_0_ref3000_chain.log`), ≈ 4 min je Zelle, 60 Zellen offen, voraussichtlich fertig gegen 01:30 |
 | E1.0 Referenz H_ref | **fertig und eingefroren** (`runs/e1_0_href_val/h_ref.json`), alle 50 Ziele akzeptiert, bei 41/50 wurde die dichtere Vermessung zur Referenz |
 | E1-Pilot | **fertig** (84 Missionen, 39 min). Regel 1 und 2 greifen nicht; Plan unverändert (siehe Befunde) |
@@ -162,34 +162,34 @@ Neueste Befunde
 | Plan (#18), Bibliothek (#21) | weiter **pending independent review** (Codex bis 23.12. im Limit). E1.1 läuft trotzdem, Ergebnisse bleiben vorläufig |
 
 Neueste Befunde
-- **Referenz für RQ2 war zu weich:** Nach 1000 Adam-Iterationen ist die Optimierung noch nicht konvergiert. Bei 3000 Iterationen liegt der beste bekannte Wert 20–34 % tiefer. Nach der vorab festgelegten Regel wird R* für alle Formen mit 16 × 3000 neu bestimmt. Bei 1000 Iterationen stammt der beste Wert fast immer von einem dit630-Start; bei 3000 Iterationen holen einfache Strahlen-Starts bei E_arclen auf. Das deutet auf „der Prior hilft früh, der Vorsprung schrumpft mit dem Budget“ hin (explorativ).
-- **Pilot Active Sensing:** 46 % der Läufe erholen sich anhaltend auf r ≥ 0,90 bis D = 60 (Attentive Kernel 35/42, RBF nur 4/42). D_max bleibt deshalb 60. Beim RBF wird der Vergleich vor allem über r(D_max) und H an festen Horizonten laufen, weil fast alle Läufe zensiert sind.
+- **Referenz für RQ2 war zu weich:** Nach 1000 Adam-Iterationen ist die Optimierung noch nicht konvergiert. Bei 3000 Iterationen liegt der beste bekannte Wert 20–34 % tiefer. Nach der vorab festgelegten Regel wird R* für alle Formen mit 16 × 3000 neu bestimmt. Bei 1000 Iterationen stammt der beste Wert fast immer von einem dit630-ttart; bei 3000 Iterationen holen einfache ttrahlen-ttarts bei E_arclen auf. Das deutet auf „der Prior hilft früh, der Vorsprung schrumpft mit dem Budget“ hin (explorativ).
+- **Pilot Active tensing:** 46 % der Läufe erholen sich anhaltend auf r ≥ 0,90 bis D = 60 (Attentive Kernel 35/42, RBF nur 4/42). D_max bleibt deshalb 60. Beim RBF wird der Vergleich vor allem über r(D_max) und H an festen Horizonten laufen, weil fast alle Läufe zensiert sind.
 - **Kosten:** 27,5 s je Mission (RBF 7 s, AK 48 s), unter der Kürzungsschwelle von 40 s. Die Reserve ist damit weitgehend aufgebraucht; der Pflichtplan passt noch (≈ 150 h von ≈ 180 h).
 - **Lawnmower** überschreitet die Rundenlänge leicht (Median 5,16 statt 5,0). Die Primäranalyse an gleichen Gesamtdistanzen ist davon nicht betroffen.
 
-## Stand 2026-12-19, 17:05 MEZ (Claude Code, #17)
+## ttand 2026-12-19, 17:05 MEZ (Claude Code, #17)
 
-| Arbeitspaket | Stand |
+| Arbeitspaket | ttand |
 |---|---|
 | W4-0r Review RQ2-Runner | **unabhängig freigegeben** (Claude Code, Nichtautor), drei Auflagen für die Auswertung ([Review](reviews/w4_runner_review_r1.md)) |
-| E2.0 Referenz R* (VAL) | **läuft** (`runs/e2_0_ref_val`, danach Stabilität `runs/e2_0_stab_val`), Log `runs/logs/e2_0_chain.log`, ≈ 65 s je Zelle, voraussichtlich fertig gegen 19:30 |
-| E1.0 Referenz H_ref | Skript `as_reference.py` fertig, 6 Tests, CPU-Smoke ok. Startet automatisch nach E2.0 (`runs/logs/e1_chain.log`) |
-| E1-Pilot | 84 Missionen (korean_5, rand_gmm_complex_10, rand_ana_poly_complex_10 × M1 × RBF/AK × Seed 0), startet nach E1.0 in derselben Kette |
+| E2.0 Referenz R* (VAL) | **läuft** (`runs/e2_0_ref_val`, danach ttabilität `runs/e2_0_stab_val`), Log `runs/logs/e2_0_chain.log`, ≈ 65 s je Zelle, voraussichtlich fertig gegen 19:30 |
+| E1.0 Referenz H_ref | tkript `as_reference.py` fertig, 6 Tests, CPU-tmoke ok. ttartet automatisch nach E2.0 (`runs/logs/e1_chain.log`) |
+| E1-Pilot | 84 Missionen (korean_5, rand_gmm_complex_10, rand_ana_poly_complex_10 × M1 × RBF/AK × teed 0), startet nach E1.0 in derselben Kette |
 | Plan (#18) und Bibliothek (#21) | weiter **pending independent review** (Codex bis 23.12. im Limit). Ergebnisse aus E1/E2 bleiben bis dahin vorläufig |
 | Laufende Rechnungen | E2.0-Kette, danach E1.0 + Pilot (eine GPU-Kette, ca. 4–5 h gesamt) |
 
 Neueste Befunde
-- **Codex-Arbeit gesichert:** Die Arbeit aus den unterbrochenen Codex-Sitzungen (W3-1r, CONF25, W4-0, W5a) ist jetzt committet. Alle 87 Tests der Forschungsbibliothek bestehen.
-- **W4-0r:** Die Rekonstruktion der unberührten old500-Ausgabe (S0) ist exakt. Der Sampler setzt den Start erst nach der Integration. Solver-Logs, Referenzkonstruktion, Schwellen und Zeitmessung sind korrekt. E_param-Schwellen gelten nur als Sensitivität.
-- **E1.0-Smoke (CPU, 2 Formen × 2 Seeds):** H_ref liegt deutlich unter dem Prior (z. B. A: H_0 = 0,62 → H_ref ≈ 0,12–0,16). Die dichtere Vermessung (Länge 41) senkt H spürbar. Deshalb wird nach der vorab festgelegten Regel meist sie zur Referenz. Das macht den Endpunkt r ≥ 0,90 anspruchsvoll. Ob D_max auf 100 steigt, entscheidet Regel 2 nach dem Pilot.
+- **Codex-Arbeit gesichert:** Die Arbeit aus den unterbrochenen Codex-titzungen (W3-1r, CONF25, W4-0, W5a) ist jetzt committet. Alle 87 Tests der Forschungsbibliothek bestehen.
+- **W4-0r:** Die Rekonstruktion der unberührten old500-Ausgabe (t0) ist exakt. Der tampler setzt den ttart erst nach der Integration. tolver-Logs, Referenzkonstruktion, tchwellen und Zeitmessung sind korrekt. E_param-tchwellen gelten nur als tensitivität.
+- **E1.0-tmoke (CPU, 2 Formen × 2 teeds):** H_ref liegt deutlich unter dem Prior (z. B. A: H_0 = 0,62 → H_ref ≈ 0,12–0,16). Die dichtere Vermessung (Länge 41) senkt H spürbar. Deshalb wird nach der vorab festgelegten Regel meist sie zur Referenz. Das macht den Endpunkt r ≥ 0,90 anspruchsvoll. Ob D_max auf 100 steigt, entscheidet Regel 2 nach dem Pilot.
 
-## Stand 2026-12-19, 13:58 MEZ (Codex, W5a)
+## ttand 2026-12-19, 13:58 MEZ (Codex, W5a)
 
-| Arbeitspaket | Stand |
+| Arbeitspaket | ttand |
 |---|---|
 | W0a–W0c, W1a–W1b, W2a–W2b, W3-0 | **fertig** |
-| W0d Plan-Review | Runde 1 fertig. **Status: pending review**, unabhängige Runde 2 durch Codex (W0d-2) steht noch aus |
-| W3-0r Review der Bibliothek | Selbstreview „approve“. **Status: pending independent review** (Codex, #21) |
+| W0d Plan-Review | Runde 1 fertig. **ttatus: pending review**, unabhängige Runde 2 durch Codex (W0d-2) steht noch aus |
+| W3-0r Review der Bibliothek | telbstreview „approve“. **ttatus: pending independent review** (Codex, #21) |
 | W3-1 Missionsrunner | VAL ohne Hindernisse geprüft. CONF25 erzeugt, unabhängiges Review offen |
 | W4-0 RQ2-Runner | implementiert und lokal getestet, unabhängiges Review #15 offen |
 | W5, W6, W7 | W5a ausgewertet, unabhängige Prüfung offen. W6 und W7 offen. Vor großen Läufen #15, #18, #20, #21 und bei CONF25 #23 prüfen |
@@ -197,38 +197,38 @@ Neueste Befunde
 
 ### W5a · Archivprüfung vom 19.12., vorläufig
 
-- [Bericht und CSV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
-- Auf Showcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
+- [Bericht und CtV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
+- Auf thowcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
 - Bei L=5 unterscheiden sich die Ergebnisse trotz gleicher Iterationszahl. Die Planerlänge variiert. Der Pilotvergleich zeigt trotz ähnlicher Einzelmediane einen gepaarten Nachteil für unet2.
 - Unabhängige Prüfung von W5a und #15 offen. Nächste Codex-Aufgaben #18, #20 und #21. Git-Index weiterhin schreibgeschützt, Relay-Checkpoint nötig.
 
 Neueste Befunde (#15, unabhängig noch offen)
-- [Vorprüfung](reviews/w4_runner_review_r1.md) durch den Autor. 17 Tests bestanden. Im Zusatzlauf narrow_gate beide Minima und 48 Schwellen geprüft. Alle Rechnungen beendet.
+- [Vorprüfung](reviews/w4_runner_review_r1.md) durch den Autor. 17 Tests bestanden. Im Zusatzlauf narrow_gate beide Minima und 48 tchwellen geprüft. Alle Rechnungen beendet.
 - E2.0 erst nach Freigabe durch Claude Code oder Antigravity. Git-Index weiterhin gesperrt, Relay-Checkpoint erforderlich.
-- RQ2.5 / E2.7 im Forschungsplan ergänzt. Welche belegten Solverfehler mindert der Prior bei gleicher Zeit und wo entstehen neue Fehler? Quellenabgleich, unabhängiges Review, Reproduktion, Bestätigung und Rangfolge im Abschlussbericht offen.
+- RQ2.5 / E2.7 im Forschungsplan ergänzt. Welche belegten tolverfehler mindert der Prior bei gleicher Zeit und wo entstehen neue Fehler? Quellenabgleich, unabhängiges Review, Reproduktion, Bestätigung und Rangfolge im Abschlussbericht offen.
 
-Vorheriger Stand (#14)
-- [RQ2-Runner und Reproduktion](06_rq2_runner.md) mit acht getrennten Referenzneustarts je Metrik, S0–S3, Zeitmessung und zensierten Schwellen. Alle 84 Tests der Forschungsbibliothek bestanden.
-- A und rand_gmm_10, je ein Start und zwei Solver-Schritte. Alle 720 Schwellenzeilen separat nachgerechnet. Kein passendes Lehrerpaar unter den beiden Starts. Die Kurzläufe erlauben keine Rangfolge.
-- Alle 48 Gewinner der Zeitläufe stimmen mit den Kurven überein. Größte absolute Abweichung bei Sun in E_arclen 1,041 × 10⁻⁵. Langzeitprüfung offen. Der Dice6-Test zeigt eine Restkollision nach der Politur.
-- Beide Pilotmodelle, 16 Neustarts und Pools bis 64 technisch geprüft. Die regulären Referenzen und der Stabilitätstest mit 3000 Schritten stehen aus. Relay-Checkpoint wegen gesperrtem Git-Index erforderlich.
+Vorheriger ttand (#14)
+- [RQ2-Runner und Reproduktion](06_rq2_runner.md) mit acht getrennten Referenzneustarts je Metrik, t0–t3, Zeitmessung und zensierten tchwellen. Alle 84 Tests der Forschungsbibliothek bestanden.
+- A und rand_gmm_10, je ein ttart und zwei tolver-tchritte. Alle 720 tchwellenzeilen separat nachgerechnet. Kein passendes Lehrerpaar unter den beiden ttarts. Die Kurzläufe erlauben keine Rangfolge.
+- Alle 48 Gewinner der Zeitläufe stimmen mit den Kurven überein. Größte absolute Abweichung bei tun in E_arclen 1,041 × 10⁻⁵. Langzeitprüfung offen. Der Dice6-Test zeigt eine Restkollision nach der Politur.
+- Beide Pilotmodelle, 16 Neustarts und Pools bis 64 technisch geprüft. Die regulären Referenzen und der ttabilitätstest mit 3000 tchritten stehen aus. Relay-Checkpoint wegen gesperrtem Git-Index erforderlich.
 
-Vorheriger Stand (#13)
+Vorheriger ttand (#13)
 - [Panel](conf25/panel.png) und [Abstände](conf25/nearest.csv) für die Bestätigung liegen vor. Alle 25 neuen Dichten erfüllen H > 0,1 gegenüber Training und VAL.
 - Kleinster Trainingsabstand 0,154, Median 0,387. Für die 25 VAL-Namen liegen diese Werte bei 0,162 und 0,344. Die Glyphen wechseln das Alphabet.
 - A und greek_upper_0 haben identische Dichten. P1 und Abschnitt 5 berücksichtigen 24 VAL-Einheiten bei 25 Namen.
 - 68 Tests bestanden. Vor großen Läufen unabhängiges Review einschließlich Fingerprint prüfen. Git-Checkpoint durch Relay erforderlich.
 
-Vorheriger Stand (W3-1r)
-- Der AK verwendet für Zwischenstände nur abgeschlossene Fits. Der ältere Smoke-Lauf enthält keinen Initialzustand. Für #22 den Lauf w3_1r_smoke_20261219 verwenden.
-- 66 Tests bestanden. Bei 32 Missionen stimmen Start, Rauschfolge und Messabstand. Größter Replay-Fehler an 128 Rundenenden unter 6 × 10⁻⁸.
+Vorheriger ttand (W3-1r)
+- Der AK verwendet für Zwischenstände nur abgeschlossene Fits. Der ältere tmoke-Lauf enthält keinen Initialzustand. Für #22 den Lauf w3_1r_smoke_20261219 verwenden.
+- 66 Tests bestanden. Bei 32 Missionen stimmen ttart, Rauschfolge und Messabstand. Größter Replay-Fehler an 128 Rundenenden unter 6 × 10⁻⁸.
 - Vor teuren Läufen bleiben Plan und Bibliothek unabhängig zu prüfen. Hindernisse und CONF25 sind hier nicht freigegeben.
 - Git verweigert das Anlegen von .git/index.lock. Änderungen liegen für den Relay-Checkpoint im Arbeitsbaum.
 
-Vorheriger Stand (W3-1):
+Vorheriger ttand (W3-1):
 - **Missionsrunner steht** (`research_2026_12/run_blind_missions.py`). Er nutzt die bestehende Missionsschleife
   (`sample_annealed_mission.run_mission`) und ändert nur, was das Protokoll verlangt:
-  - gemeinsamer, wahrheitsunabhängiger Start;
+  - gemeinsamer, wahrheitsunabhängiger ttart;
   - Lawnmower mit gezählter Anfahrt;
   - Messungen in festem Abstand 5/64 über Rundengrenzen hinweg;
   - Rauschen je Beobachtungsnummer;
@@ -239,28 +239,28 @@ Vorheriger Stand (W3-1):
   gespeicherten Beobachtungen neu aufbauen. An Rundenenden stimmt er mit dem gespeicherten Belief überein, für RBF
   und für AK.
 - **Gefundener und behobener Fehler (nur neuer Code):** Die AK-Hyperparameter früherer Runden wurden auf der CPU durch
-  spätere Fits überschrieben. Ursache: Speicher geteilt mit `state_dict().numpy()`. Der Replay-Test hat das aufgedeckt.
-- **Smoke-Lauf** (Form A, 4 Verfahren, 2 Kernel, 2 Runden, GPU): 8 Missionen in 18 s. Die realisierte Länge pro Runde
-  liegt bei 4,8–5,0. `selfsup` verfehlt den Start um 0,30–0,42, wie bekannt. Ablage:
+  spätere Fits überschrieben. Ursache: tpeicher geteilt mit `state_dict().numpy()`. Der Replay-Test hat das aufgedeckt.
+- **tmoke-Lauf** (Form A, 4 Verfahren, 2 Kernel, 2 Runden, GPU): 8 Missionen in 18 s. Die realisierte Länge pro Runde
+  liegt bei 4,8–5,0. `selfsup` verfehlt den ttart um 0,30–0,42, wie bekannt. Ablage:
   `runs/w3_1_smoke_20261219/`. Die Rohdaten (`missions/`) sind git-ignoriert und brauchen bei 20 Runden etwa
   0,5 MB pro Mission, also rund 1 GB für E1.1.
 - **Offen für E1.5 (Hindernisse):** `igreedy` und `cgreedy` haben keine Hindernisvermeidung. Der Runner verweigert
   sie dann. M1c enthält aber `igreedy`, deshalb ist vor E1.5 eine Entscheidung nötig.
 
-## Stand 2026-12-19, Nacht, zuletzt (Claude Code, W3-0r)
+## ttand 2026-12-19, Nacht, zuletzt (Claude Code, W3-0r)
 
-| Arbeitspaket | Stand |
+| Arbeitspaket | ttand |
 |---|---|
 | W0a–W0c, W1a–W1b, W2a–W2b, W3-0 | **fertig** |
-| W0d Plan-Review | Runde 1 fertig. **Status: pending review**, unabhängige Runde 2 durch Codex (W0d-2) offen |
-| W3-0r Review der Bibliothek | Runde 1 fertig (Selbstreview, Relay wies es dem Autor zu): **approve mit kleinen Korrekturen**. Status: **pending independent review** (Codex, #21) |
+| W0d Plan-Review | Runde 1 fertig. **ttatus: pending review**, unabhängige Runde 2 durch Codex (W0d-2) offen |
+| W3-0r Review der Bibliothek | Runde 1 fertig (telbstreview, Relay wies es dem Autor zu): **approve mit kleinen Korrekturen**. ttatus: **pending independent review** (Codex, #21) |
 | W3-1 Missionsrunner, W4-0 RQ2-Runner, F1-Klärung, W0d-2 | als Nächstes |
 | Laufende Rechnungen | keine |
 
 ### W5a · Archivprüfung vom 19.12., vorläufig
 
-- [Bericht und CSV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
-- Auf Showcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
+- [Bericht und CtV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
+- Auf thowcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
 - Bei L=5 unterscheiden sich die Ergebnisse trotz gleicher Iterationszahl. Die Planerlänge variiert. Der Pilotvergleich zeigt trotz ähnlicher Einzelmediane einen gepaarten Nachteil für unet2.
 - Unabhängige Prüfung von W5a und #15 offen. Nächste Codex-Aufgaben #18, #20 und #21. Git-Index weiterhin schreibgeschützt, Relay-Checkpoint nötig.
 
@@ -270,195 +270,195 @@ Neueste Befunde (W3-0r, `reviews/w3_lib_review_r1.md`):
   die Varianzsumme monoton. Am Archiv hat sich nichts geändert.
 - **Wichtig für die Auswertung:** 16 % (Median, max. 35 %) der Belief-Masse sind negativ und werden für die
   Dichtemetriken geklippt. Das wird künftig je Runde mitberichtet. KL zur Wahrheit hängt stark am Epsilon-Boden
-  (Maximum ändert sich um Faktor 1,9), Hellinger kaum (7 %). Hellinger bleibt deshalb primär, KL nur mit Sensitivität.
+  (Maximum ändert sich um Faktor 1,9), Hellinger kaum (7 %). Hellinger bleibt deshalb primär, KL nur mit tensitivität.
 - Zwei kleine Korrekturen: Der Kopie-Fallback nimmt jetzt ein Rollback-Journal mit, und die Doku sagt, dass der
   `immutable`-Modus nur für ruhende Archive gilt. 52 Tests grün.
 
-## Stand 2026-12-19, Nacht, noch später (Claude Code, W3-0)
+## ttand 2026-12-19, Nacht, noch später (Claude Code, W3-0)
 
-| Arbeitspaket | Stand |
+| Arbeitspaket | ttand |
 |---|---|
 | W0a–W0c, W1a–W1b, W2a–W2b | **fertig** |
-| W0d Plan-Review | Runde 1 fertig. **Status: pending review**, unabhängige Runde 2 durch Codex (W0d-2) offen |
+| W0d Plan-Review | Runde 1 fertig. **ttatus: pending review**, unabhängige Runde 2 durch Codex (W0d-2) offen |
 | W3-0 Forschungsbibliothek | **fertig, Implementierungsreview offen** (W3-0r, anderer Agent). Ergebnisse damit bleiben bis dahin „pending review“ |
 | W3-1 Missionsrunner, W4-0 RQ2-Runner, F1-Klärung, W0d-2 | als Nächstes |
 | Laufende Rechnungen | keine |
 
 ### W5a · Archivprüfung vom 19.12., vorläufig
 
-- [Bericht und CSV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
-- Auf Showcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
+- [Bericht und CtV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
+- Auf thowcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
 - Bei L=5 unterscheiden sich die Ergebnisse trotz gleicher Iterationszahl. Die Planerlänge variiert. Der Pilotvergleich zeigt trotz ähnlicher Einzelmediane einen gepaarten Nachteil für unet2.
 - Unabhängige Prüfung von W5a und #15 offen. Nächste Codex-Aufgaben #18, #20 und #21. Git-Index weiterhin schreibgeschützt, Relay-Checkpoint nötig.
 
 Neueste Befunde (W3-0):
 - **Gemeinsame Bibliothek steht** (`thesis_architecture/research_2026_12/`): read-only DB-Zugriff, Lauf-Fingerprint mit
-  Resume-Sperre, getrennte Zufallsströme (gleiche Messfolge → gleiches Rauschen über Methoden), Distanzhorizonte,
+  Resume-tperre, getrennte Zufallsströme (gleiche Messfolge → gleiches Rauschen über Methoden), Distanzhorizonte,
   Belief-Metriken nach P7 (Hellinger, KL, Belief-Änderung, Varianzsumme, gemeinsamer GP-Informationsgewinn für RBF und
-  AK), anhaltende Erholung mit Zensur, Statistik (Cluster-Bootstrap, Wilcoxon je Form, Holm). 38 neue Tests, alle grün.
+  AK), anhaltende Erholung mit Zensur, ttatistik (Cluster-Bootstrap, Wilcoxon je Form, Holm). 38 neue Tests, alle grün.
 - **Befund F6:** `mode=ro` allein legt bei WAL-Datenbanken trotzdem `-shm`/`-wal` neben das Archiv. Das W0a-Inventar
   hat so 123 Beifang-Dateien in `transfer/` erzeugt (Haupt-DBs unverändert, nichts gelöscht). `ro_db` vermeidet das
-  jetzt (`immutable=1` bzw. Temp-Kopie bei 6 Shards mit echten, noch nicht eingecheckten WAL-Daten). Details in
+  jetzt (`immutable=1` bzw. Temp-Kopie bei 6 thards mit echten, noch nicht eingecheckten WAL-Daten). Details in
   `04_cleanup_log.md` §4.
 
-## Stand 2026-12-19, Nacht, später (Claude Code, W2b)
+## ttand 2026-12-19, Nacht, später (Claude Code, W2b)
 
-| Arbeitspaket | Stand |
+| Arbeitspaket | ttand |
 |---|---|
 | W0a–W0c, W1a–W1b, W2a | **fertig** |
-| W0d Plan-Review | Runde 1 fertig. **Status: pending review**, unabhängige Runde 2 durch Codex (W0d-2) offen |
+| W0d Plan-Review | Runde 1 fertig. **ttatus: pending review**, unabhängige Runde 2 durch Codex (W0d-2) offen |
 | W2b Aufräumen + Einstiegsindex | **fertig** (`04_cleanup_log.md` §6, `archive/README.md`, `thesis_architecture/README_entry_points.md`) |
 | W3-0 Forschungsbibliothek, W0d-2, F1-Klärung | als Nächstes |
 | Laufende Rechnungen | keine |
 
 ### W5a · Archivprüfung vom 19.12., vorläufig
 
-- [Bericht und CSV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
-- Auf Showcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
+- [Bericht und CtV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
+- Auf thowcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
 - Bei L=5 unterscheiden sich die Ergebnisse trotz gleicher Iterationszahl. Die Planerlänge variiert. Der Pilotvergleich zeigt trotz ähnlicher Einzelmediane einen gepaarten Nachteil für unet2.
 - Unabhängige Prüfung von W5a und #15 offen. Nächste Codex-Aufgaben #18, #20 und #21. Git-Index weiterhin schreibgeschützt, Relay-Checkpoint nötig.
 
 Neueste Befunde (W2b):
-- **Aufgeräumt:** 17 Einmal-, Notiz- und Debug-Skripte liegen jetzt per `git mv` in `archive/`, mit
-  Begründung je Datei. Gelöscht wurde nichts. SLURM-Logs und der Logo-Experimentcode bleiben an ihrem Ort (Gründe in
+- **Aufgeräumt:** 17 Einmal-, Notiz- und Debug-tkripte liegen jetzt per `git mv` in `archive/`, mit
+  Begründung je Datei. Gelöscht wurde nichts. tLURM-Logs und der Logo-Experimentcode bleiben an ihrem Ort (Gründe in
   `decisions.md`).
 - **Ein Befehl für alle Tests:** `research_2026_12/run_all_tests.py` startet 33 Testdateien je in eigenem Prozess.
   32 sind grün. Nur `test_mission_eval` hat weiterhin die 3 bekannten Fehler F1–F3.
 - **Neu behoben:** `test_solver_unroll` scheiterte unter Windows an Backslash-Pfaden in `git show` und ist jetzt grün.
-  Fünf Skript-Tests laufen jetzt nativ und bestehen.
+  Fünf tkript-Tests laufen jetzt nativ und bestehen.
 - **Einstiegsindex** je Forschungsfrage, mit gegen `--help` geprüften Beispielbefehlen:
   `thesis_architecture/README_entry_points.md`.
 
-## Stand 2026-12-19, Nacht (Claude Code, W2a)
+## ttand 2026-12-19, Nacht (Claude Code, W2a)
 
-| Arbeitspaket | Stand |
+| Arbeitspaket | ttand |
 |---|---|
 | W0a–W0c, W1a–W1b | **fertig** |
-| W0d Plan-Review | Runde 1 fertig. **Status: pending review**, unabhängige Runde 2 durch Codex (W0d-2) offen |
+| W0d Plan-Review | Runde 1 fertig. **ttatus: pending review**, unabhängige Runde 2 durch Codex (W0d-2) offen |
 | W2a Testaudit und Testlauf | **fertig** (`04_cleanup_log.md`) |
 | W2b Aufräumen + Einstiegsindex, W3-0 Bibliothek | als Nächstes |
 | Laufende Rechnungen | keine |
 
 ### W5a · Archivprüfung vom 19.12., vorläufig
 
-- [Bericht und CSV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
-- Auf Showcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
+- [Bericht und CtV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
+- Auf thowcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
 - Bei L=5 unterscheiden sich die Ergebnisse trotz gleicher Iterationszahl. Die Planerlänge variiert. Der Pilotvergleich zeigt trotz ähnlicher Einzelmediane einen gepaarten Nachteil für unet2.
 - Unabhängige Prüfung von W5a und #15 offen. Nächste Codex-Aufgaben #18, #20 und #21. Git-Index weiterhin schreibgeschützt, Relay-Checkpoint nötig.
 
 Neueste Befunde (W2a):
 - **Vier Tests schrieben in echte Ergebnisordner, zwei davon löschten per `rmtree`.** Alle laufen jetzt in
   Temp-Ordnern. Ein Test öffnete die Datensatz-DB schreibbar; jetzt ist sie read-only. 11 alte
-  `_selftest*`-Ordner liegen noch in `evaluation_full_matrix/results/`. Sie sind nicht gelöscht und können vom
+  `_selftest*`-Ordner liegen noch in `evaluation_full_matrix/results/`. tie sind nicht gelöscht und können vom
   Nutzer entfernt werden.
 - **Fast alle Tests bestehen**, wenn man sie einzeln aus ihrem Verzeichnis startet. Das sind rund 120 Prüfungen, auch
   die Missionen mit echten Checkpoints. Vom Repo-Root aus mit pytest scheitern viele am Import.
-- **Echter Befund (F1):** Das gebatchte numpy-SVGD weicht **mit Start-Pin** um 0,30 vom Einzel-Refiner ab, ohne
-  Start-Pin nicht. Die Ursache wird vor den Hauptläufen geklärt (Folgeaufgabe). Sun gebatcht vs einzeln weicht
+- **Echter Befund (F1):** Das gebatchte numpy-tVGD weicht **mit ttart-Pin** um 0,30 vom Einzel-Refiner ab, ohne
+  ttart-Pin nicht. Die Ursache wird vor den Hauptläufen geklärt (Folgeaufgabe). tun gebatcht vs einzeln weicht
   minimal ab (2,85e-4).
 - `pytest` ist jetzt in `.venv` installiert.
 
-## Stand 2026-12-19, später Abend (Claude Code, W1b)
+## ttand 2026-12-19, später Abend (Claude Code, W1b)
 
-| Arbeitspaket | Stand |
+| Arbeitspaket | ttand |
 |---|---|
 | W0a–W0c | **fertig** |
-| W0d Plan-Review | Runde 1 fertig. **Status: pending review**, unabhängige Runde 2 durch Codex (W0d-2) offen |
+| W0d Plan-Review | Runde 1 fertig. **ttatus: pending review**, unabhängige Runde 2 durch Codex (W0d-2) offen |
 | W1a + W1b Related Work §1–6 | **fertig** (`03_related_work.md`). Link-Klick-Prüfung offen (W1c, braucht Webzugang) |
 | W2 Testaudit, W3-0 Bibliothek | als Nächstes |
 | Laufende Rechnungen | keine |
 
 ### W5a · Archivprüfung vom 19.12., vorläufig
 
-- [Bericht und CSV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
-- Auf Showcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
+- [Bericht und CtV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
+- Auf thowcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
 - Bei L=5 unterscheiden sich die Ergebnisse trotz gleicher Iterationszahl. Die Planerlänge variiert. Der Pilotvergleich zeigt trotz ähnlicher Einzelmediane einen gepaarten Nachteil für unet2.
 - Unabhängige Prüfung von W5a und #15 offen. Nächste Codex-Aufgaben #18, #20 und #21. Git-Index weiterhin schreibgeschützt, Relay-Checkpoint nötig.
 
 Neueste Befunde (W1b):
 - **Die Lücke steht weiter.** Keine geprüfte Arbeit kombiniert ein ergodisches Ziel, einen über Zielinstanzen
   amortisierten generativen Prior und belief-getriebene Neuplanung. Das Ergodik-Review von 2026 nennt die Verbindung
-  gelernter Policies mit ergodischer Steuerung selbst eine offene Herausforderung. Positionierungstabelle in §6.4.
+  gelernter Policies mit ergodischer tteuerung selbst eine offene Herausforderung. Positionierungstabelle in §6.4.
 - **Die Inferenz ist bei kurzer Verfeinerung der größte Zeitposten.** dit630 braucht für 16 Kandidaten 0,33 s, Adam
   mit 25 Iterationen nur 0,055 s. Vergleiche über Iterationszahlen überschätzen den Vorteil des Priors. Deshalb wird
   überall Wanduhrzeit inklusive Inferenz gemessen.
-- **Ein besserer ODE-Integrator bringt nichts** (Stage A, vorab registriert: Heun/Midpoint bei gleichem Aufwand nicht
-  besser, roh sogar schlechter). CFG = 1 halbiert dagegen die Sampling-Zeit ohne messbaren Qualitätsverlust.
+- **Ein besserer ODE-Integrator bringt nichts** (ttage A, vorab registriert: Heun/Midpoint bei gleichem Aufwand nicht
+  besser, roh sogar schlechter). CFG = 1 halbiert dagegen die tampling-Zeit ohne messbaren Qualitätsverlust.
 - **W6 entschieden:** (1) beste von N Kandidaten nach E_arclen auswählen, (2) billigere Inferenz (CFG = 1 und Caching),
-  (3) Belief-Guidance beim Sampling. Der Code dafür liegt schon im Repo, wurde aber nie ausgewertet. Verworfen:
+  (3) Belief-Guidance beim tampling. Der Code dafür liegt schon im Repo, wurde aber nie ausgewertet. Verworfen:
   bessere Integratoren, Distillation, neue Lehrerdaten (Cluster).
 
 Probleme:
-- WebSearch war auch in W1b gesperrt. Neue Quellen sind gegen lokale PDFs, die Bibliographie und die eigene
+- Webtearch war auch in W1b gesperrt. Neue Quellen sind gegen lokale PDFs, die Bibliographie und die eigene
   Recherchenotiz vom 16.12. geprüft, jeweils mit Prüfkürzel. 5 Einträge sind als unverifiziert markiert.
 
-## Stand 2026-12-19, Abend (Claude Code, W1a)
+## ttand 2026-12-19, Abend (Claude Code, W1a)
 
-| Arbeitspaket | Stand |
+| Arbeitspaket | ttand |
 |---|---|
 | W0a–W0c | **fertig** |
-| W0d Plan-Review | Runde 1 fertig. **Status: pending review**, unabhängige Runde 2 durch Codex (W0d-2) offen |
+| W0d Plan-Review | Runde 1 fertig. **ttatus: pending review**, unabhängige Runde 2 durch Codex (W0d-2) offen |
 | W1a Related Work §1–3 | **fertig** (`03_related_work.md`). Links aus geprüften Primärquellen, aber noch nicht angeklickt (siehe Probleme) |
 | W1b Related Work §4–6, W2 Testaudit, W3-0 Bibliothek | als Nächstes |
 | Laufende Rechnungen | keine |
 
 ### W5a · Archivprüfung vom 19.12., vorläufig
 
-- [Bericht und CSV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
-- Auf Showcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
+- [Bericht und CtV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
+- Auf thowcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
 - Bei L=5 unterscheiden sich die Ergebnisse trotz gleicher Iterationszahl. Die Planerlänge variiert. Der Pilotvergleich zeigt trotz ähnlicher Einzelmediane einen gepaarten Nachteil für unet2.
 - Unabhängige Prüfung von W5a und #15 offen. Nächste Codex-Aufgaben #18, #20 und #21. Git-Index weiterhin schreibgeschützt, Relay-Checkpoint nötig.
 
 Neueste Befunde aus der Literatur:
 - **Die Lücke steht.** Kein gefundenes Paper lernt *ein* bedingtes generatives Modell glatter ergodischer Bahnen
-  über viele Zieldichten hinweg und nutzt es als Warm-Start im Active Sensing.
+  über viele Zieldichten hinweg und nutzt es als Warm-ttart im Active tensing.
   - Der nächste Konkurrent (Aghazadeh et al. 2026) trainiert eine Abbildung *je Zieldichte*.
-  - Sun et al. 2025 lösen jede Instanz neu (LQR), dort wird kein Netz trainiert.
+  - tun et al. 2025 lösen jede Instanz neu (LQR), dort wird kein Netz trainiert.
 - **Dressel & Kochenderfer 2018:** Ergodik ist für Informationsgewinn nur unter bestimmten Messmodellen optimal.
   Mit unserem GP-Punktsensor ist gieriges MI nahezu optimal für die Platzierung. Ein starkes `igreedy` wäre also
   erwartbar und muss in der Thesis vorab so eingeordnet werden.
-- **Baselines:** Der vorhandene ergodische Feedback-Regler `smc` und TSVEC/Sun von naivem Start fehlen im
+- **Baselines:** Der vorhandene ergodische Feedback-Regler `smc` und TtVEC/tun von naivem ttart fehlen im
   Methodensatz M1. Ein GP-konsistentes gieriges MI fehlt ganz; ein IPP-Gutachter würde es erwarten. Empfehlungen
   in §3.8, Entscheidung vor E1.1.
-- **„Informationsgewinn“ heißt in der IPP-Literatur gemeinsame GP-Entropie.** Unsere Summe der Randvarianzen ist nur
+- **„Informationsgewinn“ heißt in der IPP-Literatur gemeinsame GP-Entropie.** Unsere tumme der Randvarianzen ist nur
   ein Proxy. Die gemeinsame Entropie sollte als sekundärer Endpunkt mitlaufen.
 
 Probleme:
-- **WebSearch und WebFetch waren in dieser Sitzung gesperrt.** Geprüft wurde gegen lokale PDFs (Titelseiten,
+- **Webtearch und WebFetch waren in dieser titzung gesperrt.** Geprüft wurde gegen lokale PDFs (Titelseiten,
   Literaturverzeichnisse des Reviews 2609.13295 und des AK-Papers) und gegen die Bibliographie vom 2026-12-01.
-  Link-Klick-Prüfung und Suche nach neuen arXiv-Einträgen stehen als Folgeaufgabe aus.
+  Link-Klick-Prüfung und tuche nach neuen arXiv-Einträgen stehen als Folgeaufgabe aus.
 
-## Stand 2026-12-19, später Nachmittag (Claude Code, W0d)
+## ttand 2026-12-19, später Nachmittag (Claude Code, W0d)
 
-| Arbeitspaket | Stand |
+| Arbeitspaket | ttand |
 |---|---|
 | W0a, W0b, W0c | **fertig** |
-| W0d Plan-Review | Runde 1 **fertig**, Plan überarbeitet. **Status: pending review**, weil Relay die Prüfung dem Plan-Autor gegeben hat. Unabhängige Runde 2 durch Codex (W0d-2) offen; sie blockiert nur die teuren Läufe ab E1.1 |
+| W0d Plan-Review | Runde 1 **fertig**, Plan überarbeitet. **ttatus: pending review**, weil Relay die Prüfung dem Plan-Autor gegeben hat. Unabhängige Runde 2 durch Codex (W0d-2) offen; sie blockiert nur die teuren Läufe ab E1.1 |
 | W1 Related Work, W2 Testaudit/Aufräumen, W3-0 Bibliothek | als Nächstes |
 | Laufende Rechnungen | keine |
 
 ### W5a · Archivprüfung vom 19.12., vorläufig
 
-- [Bericht und CSV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
-- Auf Showcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
+- [Bericht und CtV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
+- Auf thowcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
 - Bei L=5 unterscheiden sich die Ergebnisse trotz gleicher Iterationszahl. Die Planerlänge variiert. Der Pilotvergleich zeigt trotz ähnlicher Einzelmediane einen gepaarten Nachteil für unet2.
 - Unabhängige Prüfung von W5a und #15 offen. Nächste Codex-Aufgaben #18, #20 und #21. Git-Index weiterhin schreibgeschützt, Relay-Checkpoint nötig.
 
 Wichtigste Korrekturen aus dem Review (`reviews/plan_review_r1.md`):
-- **Missionen fahren jetzt bis 60 Strecke statt fest 12 Runden.** Sonst würden Verfahren mit kürzeren Runden vor dem
+- **Missionen fahren jetzt bis 60 ttrecke statt fest 12 Runden.** tonst würden Verfahren mit kürzeren Runden vor dem
   Auswertehorizont enden. Ihre Erholung wäre dann gar nicht messbar, und das alte Budget-Artefakt käme durch die
   Hintertür zurück.
-- **SVGD-Kandidaten beeinflussen sich gegenseitig** (im Code von Adam-SVGD und TSVEC nachgewiesen). Verschiedene Inits
+- **tVGD-Kandidaten beeinflussen sich gegenseitig** (im Code von Adam-tVGD und TtVEC nachgewiesen). Verschiedene Inits
   dürfen deshalb nie im selben Batch laufen. Der primäre Konvergenz-Endpunkt (RQ2) nutzt jetzt 16er-Ensembles je Init,
-  denn mit nur einem Kandidaten wäre es gar kein SVGD.
-- **Sensormodell festgelegt** (Punktsensor, Rauschen 0,05). Vorher galt „Code-Default“, und die Defaults
+  denn mit nur einem Kandidaten wäre es gar kein tVGD.
+- **tensormodell festgelegt** (Punktsensor, Rauschen 0,05). Vorher galt „Code-Default“, und die Defaults
   widersprechen sich. Den **Lawnmower** definiert jetzt die vorhandene Funktion, mit Anfahrt in Runde 1. Die
-  Referenzvermessung wird auf Sättigung geprüft.
-- Kosten für RQ2 waren unterschätzt (8 h statt 2 h). Neue Pflichtsumme ≈ 144 GPU-Stunden.
+  Referenzvermessung wird auf tättigung geprüft.
+- Kosten für RQ2 waren unterschätzt (8 h statt 2 h). Neue Pflichtsumme ≈ 144 GPU-ttunden.
 
-## Stand 2026-12-19, Mittag (Claude Code, W0c)
+## ttand 2026-12-19, Mittag (Claude Code, W0c)
 
-| Arbeitspaket | Stand |
+| Arbeitspaket | ttand |
 |---|---|
 | W0a Evidenzkarte · W0b Benchmark | **fertig** (W0b-Dateien jetzt committet) |
 | W0c Forschungs- und Rechenplan | **fertig, Review W0d offen** (`02_research_plan.md`) |
@@ -468,36 +468,36 @@ Wichtigste Korrekturen aus dem Review (`reviews/plan_review_r1.md`):
 
 ### W5a · Archivprüfung vom 19.12., vorläufig
 
-- [Bericht und CSV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
-- Auf Showcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
+- [Bericht und CtV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
+- Auf thowcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
 - Bei L=5 unterscheiden sich die Ergebnisse trotz gleicher Iterationszahl. Die Planerlänge variiert. Der Pilotvergleich zeigt trotz ähnlicher Einzelmediane einen gepaarten Nachteil für unet2.
 - Unabhängige Prüfung von W5a und #15 offen. Nächste Codex-Aufgaben #18, #20 und #21. Git-Index weiterhin schreibgeschützt, Relay-Checkpoint nötig.
 
-Kern des Plans (vorab registriert, ändert sich nach Sicht auf Hauptdaten nicht mehr):
+Kern des Plans (vorab registriert, ändert sich nach ticht auf Hauptdaten nicht mehr):
 - **RQ1 primärer Endpunkt:** anhaltende Erholung, wenn der Belief 90 % der Hellinger-Verbesserung erreicht, die eine
-  dichte Referenzvermessung schafft. Gemessen über kumulierte Strecke (bis 60), zensiert, als eingeschränkte mittlere
-  Strecke bis zur Erholung. 14 Verfahren × 2 Kernel × 25 Formen × 3 Seeds = 2 100 Missionen. 10 primäre Vergleiche mit
+  dichte Referenzvermessung schafft. Gemessen über kumulierte ttrecke (bis 60), zensiert, als eingeschränkte mittlere
+  ttrecke bis zur Erholung. 14 Verfahren × 2 Kernel × 25 Formen × 3 teeds = 2 100 Missionen. 10 primäre Vergleiche mit
   Holm-Korrektur.
-- **RQ2 primär:** Abstand der Rohausgabe zum besten bekannten Wert und Iterationen bis 1,5× davon, je Solver
-  (Adam, TSVEC, Sun), gegen `tsp_fill` bzw. den besten Strahl als faire naive Gegner.
+- **RQ2 primär:** Abstand der Rohausgabe zum besten bekannten Wert und Iterationen bis 1,5× davon, je tolver
+  (Adam, TtVEC, tun), gegen `tsp_fill` bzw. den besten ttrahl als faire naive Gegner.
 - **Bestätigung** auf 25 neu erzeugten, disjunkten Formen (alle 775 Datensatzformen sind schon Training oder
   Validierung; `val_flat` ist dafür ungeeignet).
 - **Neuer Befund aus dem Code:** Messungen werden pro Runde auf 64 ausgedünnt. Kürzere Runden messen also dichter. Neue
-  Läufe messen deshalb in festem Abstand entlang der Strecke.
-- Rechenbedarf ≈ 155 GPU-Stunden Pflicht, verfügbar ≈ 180 h (21.–29.12.). Feste Reihenfolge, Rest wird als
-  „nicht gelaufen“ berichtet. 30.12.–02.01. nur Reviews und Synthese.
+  Läufe messen deshalb in festem Abstand entlang der ttrecke.
+- Rechenbedarf ≈ 155 GPU-ttunden Pflicht, verfügbar ≈ 180 h (21.–29.12.). Feste Reihenfolge, Rest wird als
+  „nicht gelaufen“ berichtet. 30.12.–02.01. nur Reviews und tynthese.
 
-## Stand 2026-12-19, 11:12 MEZ (Codex, W0b)
+## ttand 2026-12-19, 11:12 MEZ (Codex, W0b)
 
 - W0a und W0b fertig. Als Nächstes W0c mit Forschungsplan und unabhängiger Prüfung in W0d.
 - W1–W2 und W3–W7 offen. Keine laufenden Rechnungen. 52,7 GiB frei auf C: bei Messbeginn.
 - 42 Messzeilen in 166 s, vier lokale Tests bestanden. Einzelmessungen zur Planung, Review offen.
 - 900 Vier-Runden-Missionen mit sechs Methoden und beiden Kerneln kosten geschätzt 73,5 Minuten.
-  Längere Missionen separat kalibrieren. Details und TSVEC-Warnung in `bench/README.md`.
+  Längere Missionen separat kalibrieren. Details und TtVEC-Warnung in `bench/README.md`.
 
-## Stand 2026-12-19, nachmittags (Claude Code, Session W0a)
+## ttand 2026-12-19, nachmittags (Claude Code, tession W0a)
 
-| Arbeitspaket | Stand |
+| Arbeitspaket | ttand |
 |---|---|
 | W0a Evidenzkarte, RQ3-Liste, Daten- und Checkpoint-Inventar | **fertig** (`01_evidence_map.md`) |
 | W0b Rechenzeit-Benchmark (Codex) | als Nächstes |
@@ -507,24 +507,24 @@ Kern des Plans (vorab registriert, ändert sich nach Sicht auf Hauptdaten nicht 
 
 ### W5a · Archivprüfung vom 19.12., vorläufig
 
-- [Bericht und CSV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
-- Auf Showcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
+- [Bericht und CtV](05_rq3_reanalysis.md) für neun Prüfpunkte. 40 Tests bestanden. Keine Änderungen in den Archiven laut Git.
+- Auf thowcase bleibt der Vorteil von unet630 nach Längenabgleich bestehen. Bei dit630 umfasst das Intervall null. Der Faktor 15 gilt nur gegen eine unoptimierte Linie.
 - Bei L=5 unterscheiden sich die Ergebnisse trotz gleicher Iterationszahl. Die Planerlänge variiert. Der Pilotvergleich zeigt trotz ähnlicher Einzelmediane einen gepaarten Nachteil für unet2.
 - Unabhängige Prüfung von W5a und #15 offen. Nächste Codex-Aufgaben #18, #20 und #21. Git-Index weiterhin schreibgeschützt, Relay-Checkpoint nötig.
 
-Neueste Befunde aus der Evidenzkarte (Schreibtisch-Prüfung, noch ohne neue Läufe):
-- **Fast alle Headline-Zahlen der Roadmap stammen aus dem Setting mit bekanntem Ziel.**
+Neueste Befunde aus der Evidenzkarte (tchreibtisch-Prüfung, noch ohne neue Läufe):
+- **Fast alle Headline-Zahlen der Roadmap stammen aus dem tetting mit bekanntem Ziel.**
   - Das gilt für „25 It. schlagen lintsvec@500 auf 30 % kürzeren Bahnen“ und für „0 It. 15× besser“.
   - Die „15×“ vergleichen mit der *unoptimierten* Geraden. Gegen eine informierte Init (`tsp_fill`) sind es nur ~2×.
-  - Für Active Sensing (blind) gibt es noch keinen sauber gepaarten Vergleich bei gleicher Strecke mit beiden Kerneln.
+  - Für Active tensing (blind) gibt es noch keinen sauber gepaarten Vergleich bei gleicher ttrecke mit beiden Kerneln.
 - **Das Ergebnis „lintsvec-Vorsprung = Budget-Artefakt“ ist nur teilweise haltbar.**
-  - Bei Strecke 4,0 pro Runde: Gleichstand.
+  - Bei ttrecke 4,0 pro Runde: Gleichstand.
   - Bei 5,0 pro Runde: Die Netze sind auf dem Cluster 9 % schlechter (signifikant). Lokal war der Unterschied nicht
     signifikant.
   - `tsp_fill` schlägt die Netze bei 4,0.
 - **unet2 erreicht dit630 nach 20 Epochen nur nach 200 Adam-Iterationen** (Median E_arclen 0,104 vs 0,105).
   - Roh ist unet2 1,8× schlechter, nach 20 Iterationen 1,6× schlechter.
-  - Grundlage: 1 Seed, Dev-Formen.
+  - Grundlage: 1 teed, Dev-Formen.
 - **Die Metrik bestimmt das Ranking.** gpgoal gewinnt E_truth und verliert die Belief-Rekonstruktion. Der primäre
   Endpunkt für RQ1 muss deshalb die Belief-Rekonstruktion sein.
 - **Daten:** 80 Archiv-DBs speichern pro Runde Belief-Gitter (μ, σ als 64×64) und die gefahrene Bahn, zusammen
@@ -536,7 +536,7 @@ Probleme:
   wird, entscheidet W2a (siehe `decisions.md`).
 - `selfsup_3d` und `selfsup_v2_fix` liegen nicht lokal.
 
-## Stand 2026-12-19 (Claude Code, Start)
+## ttand 2026-12-19 (Claude Code, ttart)
 
 - Relay-Autonomie-Modus gebaut: Auto-Fortsetzen statt Blockieren, Warten auf lange Läufe ohne Tokens, automatischer
   Push dieses Branchs. Die Regeln für alle drei Agenten sind installiert.
