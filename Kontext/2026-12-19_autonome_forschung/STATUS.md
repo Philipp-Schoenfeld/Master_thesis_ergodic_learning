@@ -4,6 +4,11 @@ Letzter Tagesbericht: [21.12.2026](tagesberichte/2026-12-21.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-21, 18:05 MEZ (Claude Code, #48)
+
+- **W8 CE/GF/TR geprüft** ([Review](reviews/w8_variants_review_r1.md)): freigegeben mit Auflagen. CE1–5, GF1–3, GF5, TR2 und TR3b sind bereit für das Achsen-Screening auf R. GF4 wartet auf den Kopf-Fix (#52). TR1 wartet auf einen Fix: 25 % der Beispiele bleiben dort unaugmentiert, weil Randpartikel mit fast null Masse die Augmentierung blockieren. TR3a ist im FP32-Rezept wirkungslos und läuft deshalb als Seed-Replikation von R (Seed 43). 30 Tests bestanden.
+- GPU unverändert: CONF25-Kette läuft, danach Driftprüfung, dann Backbone-Screening. Diese Sitzung hat nichts gestartet.
+
 ## Stand 2026-12-21, 17:35 MEZ (Claude Code, #47)
 
 - Liegengebliebene Arbeit der Sitzungen 64–69 committet (273577fb: W8.4-Zwischenbericht, E1.1-Ergebnisreview, S5-Auswertung, W8.3b/c-Skripte mit Tests). Die Git-Sperre besteht für Claude Code nicht.
