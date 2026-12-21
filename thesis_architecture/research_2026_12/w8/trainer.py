@@ -190,16 +190,41 @@ class W8Trainer:
         self.cursor = dict(ck['cursor'])
 
 
+REPLACE_ATTEMPTS = 10
+REPLACE_BASE_DELAY = 0.5      # seconds; doubled per attempt, capped at 30 s (~2.5 min in total)
+
+
+def _retry_on_lock(fn, *args, attempts: int | None = None, base_delay: float | None = None):
+    """Call ``fn(*args)``, retrying on PermissionError.
+
+    On Windows a freshly written multi-GB file is often held open for a moment by another
+    process (virus scanner, indexer), so ``os.replace``/``os.unlink`` fail with WinError 32
+    (found in the 50-update BB1 smoke, 2026-12-21). Retrying with backoff keeps a long run from
+    dying at a milestone save. Any other error, or the last failed attempt, is raised."""
+    attempts = REPLACE_ATTEMPTS if attempts is None else attempts
+    base_delay = REPLACE_BASE_DELAY if base_delay is None else base_delay
+    for k in range(attempts):
+        try:
+            return fn(*args)
+        except PermissionError:
+            if k == attempts - 1:
+                raise
+            time.sleep(min(30.0, base_delay * 2 ** k))
+
+
 def _atomic_save(obj, path: pathlib.Path):
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=path.parent, suffix='.tmp')
     os.close(fd)
     try:
         torch.save(obj, tmp)
-        os.replace(tmp, path)
+        _retry_on_lock(os.replace, tmp, path)
     finally:
         if os.path.exists(tmp):
-            os.unlink(tmp)
+            try:
+                _retry_on_lock(os.unlink, tmp)
+            except PermissionError:
+                pass    # never mask the original error with a cleanup failure
 
 
 def _publish_snapshot(trainer: W8Trainer, run_dir: pathlib.Path) -> pathlib.Path:

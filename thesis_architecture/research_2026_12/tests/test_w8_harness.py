@@ -206,3 +206,38 @@ def test_lm_split_loads_read_only():
     assert split.targets.shape == (6, 25, 2) and split.grids.shape[1:] == (32, 32)
     assert split.grids.max() == pytest.approx(1.0)
     assert w8data.DEFAULT_DB.stat().st_mtime_ns == before
+
+
+def test_atomic_save_retries_transient_windows_lock(tmp_path, monkeypatch):
+    """A file briefly locked by another process (WinError 32) must not kill a run."""
+    from w8 import trainer as tr
+    real_replace = tr.os.replace
+    calls = {'n': 0}
+
+    def flaky_replace(src, dst):
+        calls['n'] += 1
+        if calls['n'] <= 2:
+            raise PermissionError(32, 'file in use by another process')
+        return real_replace(src, dst)
+
+    monkeypatch.setattr(tr.os, 'replace', flaky_replace)
+    monkeypatch.setattr(tr, 'REPLACE_BASE_DELAY', 0.0)
+    target = tmp_path / 'ck.pt'
+    tr._atomic_save({'a': torch.arange(3)}, target)
+    assert calls['n'] == 3
+    assert torch.equal(torch.load(target, weights_only=True)['a'], torch.arange(3))
+    assert not list(tmp_path.glob('*.tmp'))
+
+
+def test_atomic_save_gives_up_and_cleans_tmp(tmp_path, monkeypatch):
+    from w8 import trainer as tr
+
+    def locked(src, dst):
+        raise PermissionError(32, 'file in use by another process')
+
+    monkeypatch.setattr(tr.os, 'replace', locked)
+    monkeypatch.setattr(tr, 'REPLACE_BASE_DELAY', 0.0)
+    with pytest.raises(PermissionError):
+        tr._atomic_save({'a': torch.zeros(1)}, tmp_path / 'ck.pt')
+    assert not (tmp_path / 'ck.pt').exists()
+    assert not list(tmp_path.glob('*.tmp'))

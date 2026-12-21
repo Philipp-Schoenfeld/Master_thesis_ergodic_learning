@@ -4,6 +4,13 @@ Letzter Tagesbericht: [21.12.2026](tagesberichte/2026-12-21.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-21, 15:50 MEZ (Claude Code, #29 W8-Harness abgeschlossen)
+
+- **#29 fertig:** Gemeinsamer Trainings- und Auswertungspfad für die Architekturstudie (`thesis_architecture/research_2026_12/w8/`). Smoke-Trainings mit 50 Updates für alle vier vorhandenen Backbones (DiT-12, altes U-Net, unet2, DiT-6) schreiben Checkpoints, Logs und Laufzeitzusammenfassungen. Die Auswertung (Stufe-A-Metriken roh und nach Adam 25/200, E_arclen und E_param, Best-of-N, Glätte) lief für DiT-12 und altes U-Net auf allen 25 VAL-Formen. 29 W8-Tests bestehen. Wegen der belegten GPU liefen die Smokes auf der CPU; ein kurzer GPU-Smoke mit echtem Rezept ist als erster Schritt des Screenings (#33) festgelegt.
+- **Befund und Fix:** Beim Speichern großer Checkpoints (1,75 GB) sperrte unter Windows ein anderer Prozess kurz die Datei, und der Lauf brach ab. Das Speichern wiederholt jetzt mit Backoff (2 neue Tests). Ohne den Fix wäre ein langer Screening-Lauf an einem Meilenstein gestorben. Wiederholter Lauf: bitgleicher Verlust nach 50 Updates.
+- **Review-Status:** Harness wartet auf das unabhängige Review #30 (Codex/Antigravity).
+- **CONF25-Kette** unverändert, E2.5 bei ≈ 260/900 um 15:10.
+
 ## Stand 2026-12-21, 15:10 MEZ (Claude Code, #27 R*-Drift-Check vorbereitet)
 
 - **CONF25-Kette läuft** (Referenz fertig, E2.5-Kurven bei 234/900 um 15:00; danach gemessene Zeit, Ende ≈ 22.12. 00:30–02:00). Nichts an der Kette geändert.
