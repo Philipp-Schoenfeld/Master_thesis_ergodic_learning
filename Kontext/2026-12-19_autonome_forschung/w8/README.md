@@ -97,7 +97,10 @@ Nach Volltraining und Review ab thesis_architecture je aufgelöstem Lauf aus dem
 Dann `../.venv/Scripts/python.exe -m research_2026_12.w8_confirm --out ../Kontext/2026-12-19_autonome_forschung/w8/f8`.
 Die Tabellen units.csv und contrasts.csv enthalten Seedmittel und gepaarte Vergleiche. Ohne
 `--frozen <CSV>` bleibt die Downstream-Entscheidung offen. Für die zusätzliche Auswertung ein neues Ziel wählen.
-Die Vergleichsdatei benötigt je 25 Zeilen für dit630, old500 und selfsup mit candidate, shape, shape_set,
-grid_sha256 aus confirm_shapes.hashes, early_iters, final_iters und den vier METRICS aus w8_confirm.py.
-Erzeugung und Prüfung dieser Datei stehen aus. Dieselben Stage-A-Starts, Teilchen, Rauschwerte und
-Auswahlregeln verwenden. Startbehandlung von selfsup separat dokumentieren. E2.5 hat andere Starts.
+Die Vergleichsdatei für dit630, old500 und selfsup erzeugt (GPU, eine Aufgabe zur Zeit, fortsetzbar)
+`../.venv/Scripts/python.exe -m research_2026_12.w8_frozen_panel --out ../Kontext/2026-12-19_autonome_forschung/w8/frozen_conf25`.
+Danach `w8_confirm` mit `--frozen ../Kontext/2026-12-19_autonome_forschung/w8/frozen_conf25/rows.csv`. `load_frozen`
+prüft das Manifest (kein Smoke, Paarung, Gitter, 16 Kandidaten, 16 Schritte, CFG 2,0) und die 75 Zeilen. Der Lauf nutzt
+dieselben Stage-A-Starts, Teilchen, Rauschwerte, Auswahlregeln und `eval_w8.evaluate_shape`. selfsup ignoriert den
+Start. Deshalb wird Kontrollpunkt 0 projiziert, und der Startfehler davor steht in `start_err_untouched`. Details stehen
+in reviews/w8_confirm_review_r1.md. E2.5 hat andere Starts.

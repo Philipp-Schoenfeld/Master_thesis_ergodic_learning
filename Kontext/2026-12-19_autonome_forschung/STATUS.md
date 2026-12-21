@@ -38,7 +38,7 @@ Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entsch
 
 ## Stand 2026-12-21, 17:04 MEZ (Codex, #35 vorbereitet)
 
-- **W8.3c** Die [CONF25-Auswertung](w8/README.md) ist mit synthetischen Daten geprüft (3 CPU-Tests bestanden). Noch keine bestätigten Modelle. Auswahl, Volltraining, unabhängiges Review und die drei eingefrorenen Vergleichspanels fehlen.
+- **W8.3c** Die [CONF25-Auswertung](w8/README.md) ist von einem Nichtautor geprüft und nach Korrekturen freigegeben ([Review](reviews/w8_confirm_review_r1.md), 21.12. 19:30). Der Erzeugungspfad für die drei eingefrorenen Vergleichspanels (dit630, old500, selfsup) ist gebaut: `w8_frozen_panel.py`, mit derselben Paarung und denselben Metriken wie der Harness. selfsup wird auf den Start projiziert, der Startfehler davor wird berichtet. 6 CPU-Tests bestanden. Noch offen: der GPU-Lauf der 75 Vergleichszeilen (#35, 30–60 min, sobald die GPU frei ist), ein Nichtautor-Review von `w8_frozen_panel.py`, Auswahl und Volltraining.
 - **W4** E2.5 erreichte um 17:03 550/900. Zeitplan und übrige Arbeit wie unten. Keine weitere GPU-Arbeit gestartet. Git-Commit ausstehend.
 
 ## Stand 2026-12-21, 17:01 MEZ (Codex, #34 vorbereitet)

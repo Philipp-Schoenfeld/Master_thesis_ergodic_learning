@@ -93,6 +93,30 @@ def comparisons(units, frozen=None, n_boot=10000):
     return out
 
 
+def load_frozen(path, grids):
+    """Frozen benchmark rows from ``w8_frozen_panel`` (rows.csv next to its manifest.json).
+
+    Refuses smoke runs, foreign pairings, other shape grids and incomplete panels."""
+    path = Path(path)
+    man = json.loads((path.parent / 'manifest.json').read_text('utf-8'))
+    cfg = man['identity']['config']
+    if (cfg.get('kind') != 'w8_frozen_panel' or cfg.get('smoke') or cfg.get('shape_set') != 'CONF25'
+            or cfg.get('pairing') != 'stageA: starts seed 42, particles 100+i, x0 1000+i'
+            or cfg.get('grids') != grids or cfg.get('n_cand') != 16 or cfg.get('steps') != 16
+            or cfg.get('cfg') != 2.0):
+        raise ValueError(f'incompatible frozen panel manifest: {path.parent}')
+    with path.open(encoding='utf-8', newline='') as f:
+        rows = list(csv.DictReader(f))
+    shapes = sorted(grids)
+    index = {(r['candidate'], r['shape']): r for r in rows}
+    if (len(rows) != 75 or set(index) != {(c, t) for c in FROZEN for t in shapes}
+            or any(r['shape_set'] != 'CONF25' or r['early_iters'] != '25'
+                   or r['final_iters'] != '200' or r['grid_sha256'] != grids[r['shape']]
+                   for r in rows)):
+        raise ValueError('incompatible frozen panel')
+    return {c: np.array([[float(index[c, t][m]) for m in METRICS] for t in shapes]) for c in FROZEN}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--selection', type=Path, default=full.DEFAULT_SELECTION)
@@ -106,22 +130,18 @@ def main():
     names = [e['candidate'] for e in sel['candidates']]
     panels = {(j['candidate'], j['seed']): read_panel(j, grids) for j in full.jobs(sel, resolve=True)}
     units = unit_means(panels, names, shapes)
-    frozen = None
-    if args.frozen:
-        with args.frozen.open(encoding='utf-8', newline='') as f:
-            rows = list(csv.DictReader(f))
-        index = {(r['candidate'], r['shape']): r for r in rows}
-        if (len(rows) != 75 or set(index) != {(c, t) for c in FROZEN for t in shapes}
-                or any(r['shape_set'] != 'CONF25' or r['early_iters'] != '25'
-                       or r['final_iters'] != '200' or r['grid_sha256'] != grids[r['shape']]
-                       for r in rows)):
-            raise ValueError('incompatible frozen panel')
-        frozen = {c: np.array([[float(index[c, t][m]) for m in METRICS] for t in shapes])
-                  for c in FROZEN}
+    frozen = load_frozen(args.frozen, grids) if args.frozen else None
     result = comparisons(units, frozen)
     means = [dict(candidate=c, shape=t, **dict(zip(METRICS, a[i])))
              for c, a in units.items() for i, t in enumerate(shapes)]
     args.out.mkdir(parents=True, exist_ok=False)
+    from .fingerprint import file_sha256, git_state
+    inputs = dict(selection=str(args.selection), selection_sha256=file_sha256(args.selection),
+                  frozen=str(args.frozen) if args.frozen else None,
+                  frozen_sha256=file_sha256(args.frozen) if args.frozen else None,
+                  runs=sorted(j['run_dir'] for j in full.jobs(sel, resolve=True)),
+                  code_sha256=file_sha256(__file__), git=git_state())
+    (args.out / 'inputs.json').write_text(json.dumps(inputs, indent=2), encoding='utf-8')
     for filename, rows in [('units.csv', means), ('contrasts.csv', result)]:
         with (args.out / filename).open('x', encoding='utf-8', newline='') as f:
             writer = csv.DictWriter(f, fieldnames=list(rows[0]))
