@@ -4,6 +4,12 @@ Letzter Tagesbericht: [21.12.2026](tagesberichte/2026-12-21.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-21, 08:45 MEZ (Claude Code, #25 CONF25-Bestätigung läuft)
+
+- **E2.7-VAL fertig:** Der Lauf mit festem Start (225 Zellen) und seine Diagnose endeten um 07:57 mit Exit 0. Die Seed-0-Reproduktionsprüfung ergab **0 Abweichungen** auf 75 Paaren (1950 Zeilen). Die VAL-Auswahl (`e2_7/val_freeze.json`) ist damit bestätigt.
+- **CONF25-Bestätigung läuft** seit 08:39 als Kette `runs/logs/e2_7_conf_chain.ps1`: Referenz R* auf CONF25 (≈ 4,9 h), Kurven für E2.5/E2.7 (≈ 5 h), gemessene Zeit für die eingefrorenen Arme (≈ 5 h), danach Bestätigungsanalyse und Diagnose. **Ende voraussichtlich 22.12. gegen Mitternacht.** Zwischen ≈ 18:45 und dem Ende laufen Zeitmessungen; dann keine schwere CPU-Arbeit.
+- **Vorab notiert (Bodeneffekt):** Auf VAL verfehlen bei 100 Schritten fast alle Paare beider Arme das Kriterium „E_arclen ≤ 2 R*“ (Ausfallraten 0,94–1,00). Der primäre Ausfallvergleich wird deshalb auf CONF25 kaum eine Minderung zeigen können. Für RQ2 sind die stetigen Verhältnisse zu R* und der Endpunkt am Ende aussagekräftiger. Details in `decisions.md`.
+
 ## Stand 2026-12-21, 00:35 MEZ (Claude Code, #25 wartet, Auswertung repariert, #38 Speicher)
 
 - **E1.1 fertig** (2100/2100 Missionen, 20.12. 19:55, Exit 0). **E2.1 läuft** (~900/1200 Zellen um 00:18, Ende ca. 01:50), danach E2.2T (ca. bis 06:30) und die E2.7-VAL-Kette (Freeze, Diagnose, fester Start, ca. bis 09:30). Kette unverändert.

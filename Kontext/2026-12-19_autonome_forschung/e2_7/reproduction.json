@@ -1,0 +1,24 @@
+{
+  "fingerprints": [
+    "617fae556ace72d63177a47d84928d36cf07ddec7dbbc6f327edcc5ad7845454",
+    "4c9f93b8ff4ac9ead453d54f7799738413af69db21294f06aac12db819c84111"
+  ],
+  "pairs": 75,
+  "rows": 1950,
+  "differences": [],
+  "freeze_sha256": "2a31da4df74c31b025ff25cdfb577f72e7853153a5dd428d723487f3037c2947",
+  "estimates": {
+    "adam": {
+      "confirm_timing_seconds": 1818.512220014236,
+      "peak_100_seconds": 148.0741289978614
+    },
+    "tsvec": {
+      "confirm_timing_seconds": 1849.5004799886374,
+      "peak_100_seconds": 130.58014319627546
+    },
+    "sun": {
+      "confirm_timing_seconds": 14029.25187004439,
+      "peak_100_seconds": 874.5257988029625
+    }
+  }
+}
