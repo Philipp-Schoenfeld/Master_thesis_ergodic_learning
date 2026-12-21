@@ -4,6 +4,11 @@ Letzter Tagesbericht: [21.12.2026](tagesberichte/2026-12-21.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-22, 01:10 MEZ (Claude Code, #56)
+
+- **Ergebnisreview E2.7** ([Review](reviews/e2_7_result_review_r1.md)): Alle E2.7-Tabellen sind bitgleich reproduziert (`*_paired.csv`, `*_residual.csv`, F2d aus `conf_confirm.json`). Der VAL-Teil ist von einem Nichtautor freigegeben. Drei Deutungen in [09_e2_7.md](09_e2_7.md) sind korrigiert. Erstens ist der Vorteil ohne Optimierung auf CONF25 nicht gesichert (KI schließt 1 ein). Zweitens ist der Adam-Vorteil auf CONF25 nur bei E_param signifikant, bei E_arclen gilt p ≈ 0,06. Drittens bleibt der TSVEC-Nachteil bis zur Klärung in #57 vorläufig. „F2d nicht bestätigt“ ist durch die Reproduktion gedeckt. Für die Deutung des CONF25-Teils fehlt noch ein Nichtautor (Codex oder Antigravity).
+- GPU: R*-Driftlauf (#27) bei 12/15, danach startet das W8-Screening automatisch.
+
 ## Stand 2026-12-22, 00:55 MEZ (Claude Code, #25)
 
 - **E2.7 CONF25 ausgewertet** ([Bericht](09_e2_7.md)): Der vorab registrierte Endpunkt (Rettung vor 2 × R* bei 100 Schritten bzw. gemessener Frist) wird nicht bestätigt, Holm-p = 1. Er ist gesättigt, weil fast alle Gewinner beider Arme nach 100 Schritten noch darüber liegen. Der VAL-Vorteil nach 1 000 Adam-Schritten schrumpft auf +9 Pp (KI schließt 0 ein).
