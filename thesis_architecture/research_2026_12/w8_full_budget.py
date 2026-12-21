@@ -23,6 +23,7 @@ Commands (run from ``thesis_architecture/``)::
     python -m research_2026_12.w8_full_budget plan     [--selection F] [--resolve]
     python -m research_2026_12.w8_full_budget status   [--selection F]
     python -m research_2026_12.w8_full_budget table    [--selection F] --out w8_full_table.tsv
+    python -m research_2026_12.w8_full_budget codehash   (hash of all fingerprinted W8 sources)
 
 ``plan`` prints the ordered job list as JSON (used by ``runs/logs/w8_full_chain.ps1``); with
 ``--resolve`` the seed-42 run directory is resolved against the existing manifests. ``table``
@@ -243,6 +244,23 @@ def validate_panel(panel, job, weights, expected, shape_set='VAL'):
                 raise ValueError(f"missing or invalid {col} for {job['run_name']}")
 
 
+def code_hash() -> str:
+    """SHA-256 over every source file that enters a W8 training or evaluation fingerprint
+    (train_w8.code_files, eval_w8.code_files, analyze_e27.py for TR1).
+
+    Any edit to one of them makes every unfinished run unresumable (IncompatibleResumeError) and
+    would mix code versions across the seeds of one candidate. The full-budget chain records this
+    hash once and stops before the next training/evaluation call when it changes (review #49 F1)."""
+    import hashlib
+    from fingerprint import file_sha256
+    from research_2026_12.w8 import eval_w8, train_w8
+    files = dict(train_w8.code_files())
+    files.update({f'eval:{k}': v for k, v in eval_w8.code_files().items()})
+    files['family'] = w8data._RESEARCH / 'analyze_e27.py'
+    lines = [f'{k}={file_sha256(v)}' for k, v in sorted(files.items())]
+    return hashlib.sha256('\n'.join(lines).encode('utf-8')).hexdigest()
+
+
 def write_table(job_list: list[dict], path) -> None:
     """Tab-separated task table for the SLURM array (one line per job, index = array task id).
     Columns: index, candidate, reference ('-' if none), seed, run_name."""
@@ -255,7 +273,7 @@ def write_table(job_list: list[dict], path) -> None:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description='W8.3b full-budget job list, status and cluster table.')
-    ap.add_argument('command', choices=['plan', 'status', 'table', 'aggregate'])
+    ap.add_argument('command', choices=['plan', 'status', 'table', 'aggregate', 'codehash'])
     ap.add_argument('--selection', type=pathlib.Path, default=DEFAULT_SELECTION)
     ap.add_argument('--out_root', type=pathlib.Path, default=DEFAULT_OUT_ROOT)
     ap.add_argument('--resolve', action='store_true',
@@ -264,6 +282,9 @@ def main(argv=None) -> int:
                     help='table: output TSV path; aggregate: per-unit CSV path (optional)')
     ap.add_argument('--weights', default='ema0.9999', help='aggregate: weight set (primary ema0.9999)')
     args = ap.parse_args(argv)
+    if args.command == 'codehash':     # needs no selection
+        print(code_hash())
+        return 0
     try:
         sel = load_selection(args.selection)
     except SelectionError as err:

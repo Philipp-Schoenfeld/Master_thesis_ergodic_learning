@@ -183,6 +183,31 @@ def test_planner_module_is_outside_the_fingerprinted_w8_package():
     assert pathlib.Path(fb.__file__).parent.name == 'research_2026_12'
 
 
+def test_code_hash_tracks_every_fingerprinted_source(tmp_path, monkeypatch, capsys):
+    """Review #49 F1: the chain's code-freeze guard must change with any train/eval source."""
+    a, b = tmp_path / 'a.py', tmp_path / 'b.py'
+    a.write_text('x = 1\n', encoding='utf-8')
+    b.write_text('y = 1\n', encoding='utf-8')
+    monkeypatch.setattr(train_w8, 'code_files', lambda: {'a.py': a})
+    monkeypatch.setattr(eval_w8, 'code_files', lambda: {'b.py': b})
+    h0 = fb.code_hash()
+    assert h0 == fb.code_hash() and len(h0) == 64
+    b.write_text('y = 2\n', encoding='utf-8')
+    h1 = fb.code_hash()
+    assert h1 != h0
+    a.write_text('x = 2\n', encoding='utf-8')
+    assert fb.code_hash() not in (h0, h1)
+    # the CLI needs no frozen selection for this command
+    assert fb.main(['codehash', '--selection', str(tmp_path / 'none.json')]) == 0
+    assert capsys.readouterr().out.strip() == fb.code_hash()
+
+
+def test_real_code_hash_covers_trainer_and_eval_sources():
+    names = set(train_w8.code_files()) | {f'eval:{k}' for k in eval_w8.code_files()}
+    assert {'trainer.py', 'data.py', 'train_w8.py', 'eval:eval_w8.py', 'eval:adam_svgd.py'} <= names
+    assert len(fb.code_hash()) == 64
+
+
 def _table(tmp_path):
     s = tmp_path / 'sel.json'
     s.write_text(json.dumps(sel()), encoding='utf-8')
