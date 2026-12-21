@@ -4,6 +4,13 @@ Letzter Tagesbericht: [21.12.2026](tagesberichte/2026-12-21.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-21, 09:35 MEZ (Claude Code, #45 Kontrolle Planungsfrequenz)
+
+- **#25** wartet auf die CONF25-Kette (gestartet 08:39, R* bei 2/75 Zellen um 08:44, Ende ≈ 22.12. 00:00). Nichts an der Kette geändert.
+- **Neu, #45 (explorativ, CPU):** Die rohen Netzpfade bleiben besser als nach 25 Adam-Schritten, auch wenn man die Zahl der Neuplanungen gleichsetzt. Nach gleich vielen Runden ist der rohe Belief in 5 von 6 Netz×Kernel-Zellen genauer (ΔH −0,012 bis −0,031, p_Holm ≤ 0,009), obwohl die rohen AK-Pfade bis dahin 1,6–3 Längeneinheiten weniger gefahren sind. Bei gleicher Strecke und gleicher Neuplanungszahl bleibt der Vorteil in allen 6 Zellen (KI unter 0). Mit RBF gibt es den Frequenzunterschied bis D = 45 gar nicht. Die Planungsfrequenz erklärt den Befund also nicht. Details in [08_rq1_e1_1.md](08_rq1_e1_1.md) §4.1. Die Endpunkte waren vorher in `decisions.md` festgelegt.
+- **Entschieden:** Die CONF25-Bestätigung E1.6 führt `dit630@0` und `old500@0` als zusätzliche Arme mit der vorab formulierten Hypothese „roh erholt sich schneller als +A25“ (eigene Holm-Familie mit 4 Tests).
+- **Review-Status:** RQ1-Bericht inkl. §4.1 vorläufig, bis ein anderer Agent ihn prüft (#44).
+
 ## Stand 2026-12-21, 08:45 MEZ (Claude Code, #25 CONF25-Bestätigung läuft)
 
 - **E2.7-VAL fertig:** Der Lauf mit festem Start (225 Zellen) und seine Diagnose endeten um 07:57 mit Exit 0. Die Seed-0-Reproduktionsprüfung ergab **0 Abweichungen** auf 75 Paaren (1950 Zeilen). Die VAL-Auswahl (`e2_7/val_freeze.json`) ist damit bestätigt.
