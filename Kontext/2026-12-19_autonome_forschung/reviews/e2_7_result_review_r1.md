@@ -1,6 +1,6 @@
 # Ergebnisreview E2.7 (#56), Runde 1
 
-Datum: 22.12.2026, 00:45–01:30 MEZ. Prüfer: Claude Code.
+Datum: 22.12.2026, 00:20–00:50 MEZ. Prüfer: Claude Code.
 Gegenstand: `09_e2_7.md`, `e2_7/{val,val_fixed,conf}_paired.csv`, `e2_7/{val,conf}_residual.csv`,
 `e2_7/conf_confirm.json`, `research_2026_12/{analyze_e27,e27_pairs,e27_residual}.py`.
 

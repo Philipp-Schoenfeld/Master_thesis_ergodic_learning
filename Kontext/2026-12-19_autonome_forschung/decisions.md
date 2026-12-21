@@ -383,7 +383,7 @@ Codex hat die Vorschlagsverteilung aus #53 implementiert. Die neuen Tests sind d
 - **#25 abgeschlossen bis auf das Ergebnisreview:** Unabhängige Ergebnisprüfung und Peak-Zusatzversuch als eigene Folgeaufgaben angelegt. Die Ergebnisse bleiben bis dahin „pending review“.
 - Hinweis zur Testausführung: Ein gemeinsamer pytest-Lauf über test_w8_variants, test_w8_frozen_panel, test_w8_confirm, test_w8_system und test_e27 bricht unter Windows mit einem nativen Fehler ab (Exit 5). Einzeln laufen alle Dateien grün (35/5/2/2/11). Das entspricht dem bekannten nativen CPU-Fehler. Die Tests werden deshalb je Datei ausgeführt.
 
-## 2026-12-22 01:10 · E2.7 Ergebnisreview #56 (Claude Code)
+## 2026-12-22 00:50 · E2.7 Ergebnisreview #56 (Claude Code)
 
 - **Aufteilung nach Autorenschaft:** Claude Code prüft den Codex-Teil (VAL, `analyze_e27` Kern, `e27_pairs`) als Nichtautor. Den eigenen CONF25-Teil und `e27_residual.py` prüft Claude Code nur als Mitautor. Begründung: Antigravity ist nicht verfügbar, und #56 sieht genau diese Aufteilung vor. Die Deutung des CONF25-Teils geht an Codex (neue Teilaufgabe).
 - **Ergebnis:** Alle Tabellen sind bitgleich reproduziert, die VAL-Analyse ist freigegeben. Korrigiert wurden drei Überdeutungen: der Vorteil ohne Optimierung auf CONF25 (KI schließt 1 ein), „robust“ beim Adam-Vorteil (bei E_arclen p ≈ 0,06) und der TSVEC-Nachteil (vorläufig bis #57). Dazu kommen kleinere Korrekturen: `fixed` ist die Frist mit festem Budget, keine Seed-Kontrolle; vier Rundungen; der Gewinner wird immer nach E_arclen gewählt.
