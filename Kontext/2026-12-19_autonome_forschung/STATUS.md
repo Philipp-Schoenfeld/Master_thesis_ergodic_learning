@@ -4,10 +4,16 @@ Letzter Tagesbericht: [21.12.2026](tagesberichte/2026-12-21.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-21, 17:35 MEZ (Claude Code, #47)
+
+- Liegengebliebene Arbeit der Sitzungen 64–69 committet (273577fb: W8.4-Zwischenbericht, E1.1-Ergebnisreview, S5-Auswertung, W8.3b/c-Skripte mit Tests). Die Git-Sperre besteht für Claude Code nicht.
+- W8 BB4–BB8 geprüft ([Review](reviews/w8_backbones_review_r1.md)): für das Screening freigegeben, kein Backbone muss neu gerechnet werden. Einziger inhaltlicher Befund: BB5 (MM-DiT) hängt von der Partikelzahl ab, gilt also nur bei 256 Partikeln. Das nutzen alle Runner. Sechs neue Tests bestanden. Einschränkung: Claude Code ist Mitautor von BB4–BB8. Das unabhängige Urteil von Antigravity ist als eigene Teilaufgabe offen, R gilt bis dahin als vorläufig.
+- GPU: CONF25 bei 632/900 (17:29), danach Driftprüfung, dann W8-Screening.
+
 ## Stand 2026-12-21, 17:12 MEZ (Codex, #46)
 
-- W3 S5-Auswertung vorbereitet und mit Testdaten gepr?ft. Die 100 neuen AK-Missionen warten auf die GPU. Kein F?nf-Seed-Ergebnis vorhanden.
-- W4 CONF25 bei 578/900, Kettenende voraussichtlich nachts, danach Driftpr?fung. S5 ?ber die GPU-Warteschlange vor dem n?chsten freien W8-Abschnitt einplanen. Sonstige Str?nge und Git-Sperre unver?ndert.
+- W3 S5-Auswertung vorbereitet und mit Testdaten geprüft. Die 100 neuen AK-Missionen warten auf die GPU. Kein Fünf-Seed-Ergebnis vorhanden.
+- W4 CONF25 bei 578/900, Kettenende voraussichtlich nachts, danach Driftprüfung. S5 über die GPU-Warteschlange vor dem nächsten freien W8-Abschnitt einplanen. Sonstige Stränge und Git-Sperre unverändert.
 
 ## Stand 2026-12-21, 17:11 MEZ (Codex, #44)
 

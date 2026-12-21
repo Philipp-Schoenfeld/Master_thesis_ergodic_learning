@@ -96,6 +96,61 @@ def test_selective_scan_is_causal_and_mixer_is_bidirectional():
     assert (z[:, 0] - z2[:, 0]).abs().max() > 0         # backward scan carries token 24 to token 0
 
 
+def test_selective_scan_matches_closed_form():
+    """h_t = sum_s exp(A * sum_{r=s+1..t} dt_r) dt_s u_s B_s, y_t = C_t h_t + D u_t (review #47)."""
+    torch.manual_seed(3)
+    scan = bx.SelectiveScan(6, d_state=3)
+    scan.reset_dt()
+    with torch.no_grad():
+        scan.dt_proj.bias.add_(2.0)            # larger dt, so the state part is not negligible
+        u = torch.randn(2, 7, 6)
+        y = scan(u)
+        L = u.shape[1]
+        uc = torch.nn.functional.silu(scan.conv(u.transpose(1, 2))[..., :L].transpose(1, 2))
+        dt, Bm, Cm = scan.x_proj(uc).split([scan.dt_rank, 3, 3], dim=-1)
+        dt = torch.nn.functional.softplus(scan.dt_proj(dt))
+        A = -torch.exp(scan.A_log)
+        ref = torch.empty_like(y)
+        for b in range(2):
+            for t in range(L):
+                h = torch.zeros(6, 3)
+                for s in range(t + 1):
+                    decay = torch.exp(A * dt[b, s + 1:t + 1].sum(0).unsqueeze(-1))
+                    h += decay * (dt[b, s] * uc[b, s]).unsqueeze(-1) * Bm[b, s].unsqueeze(0)
+                ref[b, t] = h @ Cm[b, t] + uc[b, t] * scan.D
+    assert (y - uc * scan.D).abs().max() > 1e-2
+    torch.testing.assert_close(y, ref, atol=1e-5, rtol=1e-4)
+
+
+@pytest.mark.parametrize('name', ['BB4', 'BB6', 'BB7', 'BB8'])
+def test_cross_attention_backbones_ignore_particle_multiplicity(name):
+    """Cross-attention / PMA read the particle set as a distribution: duplicating every particle
+    and changing the count of null tokens leave the velocity unchanged (review #47)."""
+    m = _perturb(cands.build_model(name, 'cpu', seed=0)).eval()
+    x, t, p, _ = _inputs(b=2, n=16)
+    drop = torch.ones(2, dtype=torch.bool)
+    with torch.no_grad():
+        a, _ = m(x, t, p, start=x[:, 0])
+        b, _ = m(x, t, torch.cat([p, p], dim=1), start=x[:, 0])
+        u16, _ = m(x, t, p, cond_drop_mask=drop, start=x[:, 0])
+        u48, _ = m(x, t, torch.rand(2, 48, 3), cond_drop_mask=drop, start=x[:, 0])
+    assert torch.allclose(a, b, atol=1e-4)
+    assert torch.allclose(u16, u48, atol=1e-4)
+
+
+def test_mmdit_depends_on_particle_count_usage_constraint():
+    """Known property, not a bug (review #47): in MM-DiT joint attention the S particle tokens share
+    one softmax with the 25 trajectory tokens, so the output (also the unconditional CFG branch)
+    depends on S. BB5 is only valid at the training count (256, as in every runner)."""
+    m = _perturb(cands.build_model('BB5', 'cpu', seed=0)).eval()
+    x, t, p, _ = _inputs(b=2, n=16)
+    drop = torch.ones(2, dtype=torch.bool)
+    with torch.no_grad():
+        u16, _ = m(x, t, p, cond_drop_mask=drop, start=x[:, 0])
+        u48, _ = m(x, t, torch.rand(2, 48, 3), cond_drop_mask=drop, start=x[:, 0])
+    assert (u16 - u48).abs().max() > 1e-3
+
+
 def test_perceiver_latents_do_not_grow_with_particle_count():
     m = cands.build_model('BB6', 'cpu', seed=0).eval()
     for n in (16, 300):
