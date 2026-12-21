@@ -1,0 +1,44 @@
+{
+ "version": "analyze_e1_stats_v1",
+ "analysis_dir": "C:\\Users\\Philipp\\Documents\\Uni\\Master_Thesis\\Master_thesis_ergodic_learning\\Kontext\\2026-12-19_autonome_forschung\\runs\\e1_1_main_val\\analysis",
+ "inputs": {
+  "missions": "15ca0b086dff02a1",
+  "horizons": "bb93ad60559da9b4",
+  "rounds_info": "f23d24e811f06168"
+ },
+ "n_boot": 10000,
+ "d_max": 60.0,
+ "duplicates": {
+  "greek_upper_0": "A"
+ },
+ "git": "a2c9b7b48b3ad3d565172bce27f451a0e945ddfc",
+ "n_missions": 2100,
+ "incomplete_cells": 0,
+ "primary_contrasts": [
+  [
+   "dit630+A25",
+   "lin+A100"
+  ],
+  [
+   "old500+A25",
+   "lin+A100"
+  ],
+  [
+   "lin+A100",
+   "lawn"
+  ],
+  [
+   "dit630+A25",
+   "lawn"
+  ],
+  [
+   "dit630+A25",
+   "igreedy"
+  ]
+ ],
+ "kernels": [
+  "rbf",
+  "ak"
+ ],
+ "status": "pending review (non-author result review required)"
+}
