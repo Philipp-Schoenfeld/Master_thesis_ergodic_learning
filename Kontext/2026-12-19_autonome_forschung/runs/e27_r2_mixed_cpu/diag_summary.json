@@ -1,0 +1,581 @@
+{
+ "rows": 6,
+ "components": 0,
+ "summary": {
+  "adam/lawn": {
+   "all": {
+    "any_missed_end": {
+     "rate": null,
+     "n": 0,
+     "densities": 0,
+     "missing": 6
+    },
+    "invalid_end": {
+     "rate": 0.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "invalid_100": {
+     "rate": 0.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "winner_switch": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "fail_100_E_arclen_x2": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "fail_end_E_arclen_x2": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "fail_100_E_arclen_x1.5": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "fail_end_E_arclen_x1.5": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "fail_100_E_arclen_x1.1": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "fail_end_E_arclen_x1.1": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "fail_100_E_param_x2": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "fail_end_E_param_x2": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "fail_100_E_param_x1.5": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "fail_end_E_param_x1.5": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "fail_100_E_param_x1.1": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "fail_end_E_param_x1.1": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "jerk_loss_jerk_constant": {
+     "rate": 0.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "jerk_loss_jerk_param": {
+     "rate": 0.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    }
+   },
+   "family=glyph": {
+    "any_missed_end": {
+     "rate": null,
+     "n": 0,
+     "densities": 0,
+     "missing": 3
+    },
+    "invalid_end": {
+     "rate": 0.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "invalid_100": {
+     "rate": 0.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "winner_switch": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "fail_100_E_arclen_x2": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "fail_end_E_arclen_x2": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "fail_100_E_arclen_x1.5": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "fail_end_E_arclen_x1.5": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "fail_100_E_arclen_x1.1": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "fail_end_E_arclen_x1.1": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "fail_100_E_param_x2": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "fail_end_E_param_x2": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "fail_100_E_param_x1.5": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "fail_end_E_param_x1.5": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "fail_100_E_param_x1.1": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "fail_end_E_param_x1.1": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "jerk_loss_jerk_constant": {
+     "rate": 0.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "jerk_loss_jerk_param": {
+     "rate": 0.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    }
+   },
+   "family=gmm": {
+    "any_missed_end": {
+     "rate": null,
+     "n": 0,
+     "densities": 0,
+     "missing": 3
+    },
+    "invalid_end": {
+     "rate": 0.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "invalid_100": {
+     "rate": 0.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "winner_switch": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "fail_100_E_arclen_x2": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "fail_end_E_arclen_x2": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "fail_100_E_arclen_x1.5": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "fail_end_E_arclen_x1.5": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "fail_100_E_arclen_x1.1": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "fail_end_E_arclen_x1.1": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "fail_100_E_param_x2": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "fail_end_E_param_x2": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "fail_100_E_param_x1.5": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "fail_end_E_param_x1.5": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "fail_100_E_param_x1.1": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "fail_end_E_param_x1.1": {
+     "rate": 1.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "jerk_loss_jerk_constant": {
+     "rate": 0.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    },
+    "jerk_loss_jerk_param": {
+     "rate": 0.0,
+     "n": 3,
+     "densities": 1,
+     "missing": 0
+    }
+   },
+   "long_path": {
+    "any_missed_end": {
+     "rate": null,
+     "n": 0,
+     "densities": 0,
+     "missing": 0
+    },
+    "invalid_end": {
+     "rate": null,
+     "n": 0,
+     "densities": 0,
+     "missing": 0
+    },
+    "invalid_100": {
+     "rate": null,
+     "n": 0,
+     "densities": 0,
+     "missing": 0
+    },
+    "winner_switch": {
+     "rate": null,
+     "n": 0,
+     "densities": 0,
+     "missing": 0
+    },
+    "fail_100_E_arclen_x2": {
+     "rate": null,
+     "n": 0,
+     "densities": 0,
+     "missing": 0
+    },
+    "fail_end_E_arclen_x2": {
+     "rate": null,
+     "n": 0,
+     "densities": 0,
+     "missing": 0
+    },
+    "fail_100_E_arclen_x1.5": {
+     "rate": null,
+     "n": 0,
+     "densities": 0,
+     "missing": 0
+    },
+    "fail_end_E_arclen_x1.5": {
+     "rate": null,
+     "n": 0,
+     "densities": 0,
+     "missing": 0
+    },
+    "fail_100_E_arclen_x1.1": {
+     "rate": null,
+     "n": 0,
+     "densities": 0,
+     "missing": 0
+    },
+    "fail_end_E_arclen_x1.1": {
+     "rate": null,
+     "n": 0,
+     "densities": 0,
+     "missing": 0
+    },
+    "fail_100_E_param_x2": {
+     "rate": null,
+     "n": 0,
+     "densities": 0,
+     "missing": 0
+    },
+    "fail_end_E_param_x2": {
+     "rate": null,
+     "n": 0,
+     "densities": 0,
+     "missing": 0
+    },
+    "fail_100_E_param_x1.5": {
+     "rate": null,
+     "n": 0,
+     "densities": 0,
+     "missing": 0
+    },
+    "fail_end_E_param_x1.5": {
+     "rate": null,
+     "n": 0,
+     "densities": 0,
+     "missing": 0
+    },
+    "fail_100_E_param_x1.1": {
+     "rate": null,
+     "n": 0,
+     "densities": 0,
+     "missing": 0
+    },
+    "fail_end_E_param_x1.1": {
+     "rate": null,
+     "n": 0,
+     "densities": 0,
+     "missing": 0
+    },
+    "jerk_loss_jerk_constant": {
+     "rate": null,
+     "n": 0,
+     "densities": 0,
+     "missing": 0
+    },
+    "jerk_loss_jerk_param": {
+     "rate": null,
+     "n": 0,
+     "densities": 0,
+     "missing": 0
+    }
+   },
+   "short_path": {
+    "any_missed_end": {
+     "rate": null,
+     "n": 0,
+     "densities": 0,
+     "missing": 6
+    },
+    "invalid_end": {
+     "rate": 0.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "invalid_100": {
+     "rate": 0.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "winner_switch": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "fail_100_E_arclen_x2": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "fail_end_E_arclen_x2": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "fail_100_E_arclen_x1.5": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "fail_end_E_arclen_x1.5": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "fail_100_E_arclen_x1.1": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "fail_end_E_arclen_x1.1": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "fail_100_E_param_x2": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "fail_end_E_param_x2": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "fail_100_E_param_x1.5": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "fail_end_E_param_x1.5": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "fail_100_E_param_x1.1": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "fail_end_E_param_x1.1": {
+     "rate": 1.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "jerk_loss_jerk_constant": {
+     "rate": 0.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    },
+    "jerk_loss_jerk_param": {
+     "rate": 0.0,
+     "n": 6,
+     "densities": 2,
+     "missing": 0
+    }
+   }
+  }
+ },
+ "stagnation": {
+  "adam/lawn": {
+   "improved": 6
+  }
+ },
+ "sensitivity": [
+  {
+   "solver": "adam",
+   "method": "lawn",
+   "shape": "A",
+   "start_seed": 0,
+   "sensitive": false,
+   "duplicates": 0
+  },
+  {
+   "solver": "adam",
+   "method": "lawn",
+   "shape": "rand_gmm_20",
+   "start_seed": 0,
+   "sensitive": false,
+   "duplicates": 0
+  }
+ ]
+}

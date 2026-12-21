@@ -76,9 +76,14 @@ def _write_panel(folder, grids, smoke=False, drop=0):
     folder.mkdir(parents=True)
     cfg = dict(kind='w8_frozen_panel', grids=grids, shape_set='CONF25', n_cand=16, steps=16, cfg=2.0,
                pairing=fp.PAIRING, smoke=smoke)
-    (folder / 'manifest.json').write_text(json.dumps(dict(identity=dict(config=cfg))), 'utf-8')
+    from research_2026_12.fingerprint import fingerprint_of
+    cfg.update(protocol='full', iters=dict(steps=16, early=25, refine=200))
+    identity = dict(config=cfg, checkpoints=dict.fromkeys(c.FROZEN, 'a'*64))
+    (folder / 'manifest.json').write_text(json.dumps(dict(identity=identity,
+        fingerprint=fingerprint_of(identity))), 'utf-8')
     rows = [dict(candidate=m, shape=t, shape_set='CONF25', early_iters=25, final_iters=200,
-                 grid_sha256=grids[t], **{k: 1.0 + i for i, k in enumerate(c.METRICS)})
+                 grid_sha256=grids[t], sample_steps=16, start_err_max=0, start_err_untouched=0,
+                 sampler_max_diff=0, checkpoint_sha16='a'*16, snapshot_sha16='a'*16, **{k: 1.0 + i for i, k in enumerate(c.METRICS)})
             for m in c.FROZEN for t in sorted(grids)][drop:]
     with (folder / 'rows.csv').open('w', encoding='utf-8', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
@@ -98,3 +103,25 @@ def test_load_frozen_guards(tmp_path):
         c.load_frozen(_write_panel(tmp_path / 'grid', grids), dict(grids, s00='other'))
     with pytest.raises(ValueError, match='incompatible frozen panel'):
         c.load_frozen(_write_panel(tmp_path / 'short', grids, drop=1), grids)
+
+
+def test_resume_and_checkpoint_binding(tmp_path):
+    grids = {f's{i:02d}': f'h{i}' for i in range(25)}
+    path = _write_panel(tmp_path / 'resume', grids)
+    identity = json.loads((path.parent / 'manifest.json').read_text())['identity']
+    with path.open() as f:
+        rows = list(csv.DictReader(f))
+    with path.open('w', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=fp.FIELDS)
+        writer.writeheader()
+        writer.writerows(rows)
+    assert len(fp._done(path, identity)) == 75
+    data = path.read_bytes()
+    path.write_bytes(data.replace(b'a'*16, b'b'*16, 1))
+    with pytest.raises(ValueError):
+        c.load_frozen(path, grids)
+    with pytest.raises(ValueError):
+        fp._done(path, identity)
+    path.write_bytes(data[:-5])
+    with pytest.raises(ValueError, match='unterminated'):
+        fp._done(path, identity)

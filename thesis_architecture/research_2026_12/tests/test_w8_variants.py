@@ -38,6 +38,88 @@ def test_one_update_and_sample(name):
         assert not torch.equal(y[0], y[1])
 
 
+def _tr1_case(edge_value, **extra):
+    """Central trajectory, a 2x2 heavy blob in the centre and one boundary pixel at x = 0."""
+    from research_2026_12.w8.trainer import Recipe
+    grid = torch.zeros(1, 64, 64)
+    grid[0, 31:33, 31:33] = 1.0
+    grid[0, 32, 0] = edge_value
+    traj = 0.4 + 0.2 * torch.rand(1, 25, 2, generator=torch.Generator().manual_seed(3))
+    r = Recipe(extra={'training': 'reject', **extra}, n_particles=64, rot_range=0.0,
+               scale_range=(1.2, 1.2), trans_range=0.0, noise_std=0.0)
+    return (traj, torch.zeros(1, dtype=torch.long), grid), r
+
+
+def test_tr1_ignores_negligible_mass_boundary_particles():
+    # Review #48 G5: a fixed 1.2x scale pushes the boundary pixel's particles outside the domain.
+    dataset, r = _tr1_case(1e-4)
+    info = {}
+    x, p = data.make_batch(dataset, torch.tensor([0]), data.make_streams(5, 'cpu'), r, info)
+    assert info['augmentation'] == [[0, 1, 0]]          # accepted on the first try, no fallback
+    assert info['augmentation_light_clamped'] > 0      # the light particle left and was clamped
+    torch.testing.assert_close(x - x.mean(1, keepdim=True),
+                               1.2 * (dataset[0] - dataset[0].mean(1, keepdim=True)))
+    assert p[..., :2].min() >= 0 and p[..., :2].max() <= 1 and x.min() >= 0 and x.max() <= 1
+    # The same pixel with non-negligible mass still vetoes every proposal -> identity fallback.
+    dataset, r = _tr1_case(1.0)
+    info = {}
+    x, _ = data.make_batch(dataset, torch.tensor([0]), data.make_streams(5, 'cpu'), r, info)
+    assert info['augmentation'] == [[0, 8, 1]]
+    torch.testing.assert_close(x, dataset[0])
+
+
+@pytest.mark.parametrize("success", [7, 8])
+def test_tr1_late_proposals(monkeypatch, success):
+    dataset, recipe = _tr1_case(1.)
+    recipe.scale_range, recipe.rot_range, recipe.trans_range = (.75, 1.25), 20., .08
+    calls = []
+
+    def propose(x, particles, **kw):
+        calls.append((kw["scale_range"], kw["rot_range"], kw["trans_range"]))
+        assert not kw["clamp"]
+        # Only the last proposal fits after translating the entire cloud.
+        cloud = particles.clone()
+        cloud[..., :2] = .5
+        cloud[:, 0, 0] = -.04 if len(calls) == success else -.12
+        return x, cloud
+
+    monkeypatch.setattr(data, "augment_batch", propose)
+    info = {}
+    x, p = data.make_batch(dataset, torch.tensor([0]), data.make_streams(5, "cpu"), recipe, info)
+    assert calls[:6] == [((.75, 1.25), 20., .08)] * 6
+    assert calls[6:] == [((.75, .8), 5., 0.)] * (success - 6)
+    assert info["augmentation"] == [[0, success, 0]]
+    shift = p[:, 1:2, :2] - .5
+    assert .04 <= shift[0, 0, 0] <= .08
+    torch.testing.assert_close(x, dataset[0] + shift)
+    torch.testing.assert_close(p[:, 0, 0], shift[:, 0, 0] - .04)
+
+
+def test_tr1_shift_preserves_geometry_and_respects_limits():
+    points = torch.tensor([[[-.04, .2], [.91, 1.03], [1.4, .4]],
+                           [[-.12, .2], [.71, .8], [.5, .5]]])
+    mask = torch.tensor([[True, True, False], [True, True, True]])
+    out = data._bounded_shift(points, mask, .08, torch.Generator().manual_seed(7))
+    diff = out - points
+    torch.testing.assert_close(diff, diff[:, :1].expand_as(diff))
+    assert diff.abs().max() <= .08
+    assert ((out[0, :2] >= 0) & (out[0, :2] <= 1)).all()
+    torch.testing.assert_close(out[1], points[1])  # insufficient translation budget
+
+
+def test_tr1_and_tr3b_guards():
+    dataset, r = _tr1_case(1e-4)
+    r.p_flip = 0.2
+    with pytest.raises(ValueError, match='p_flip'):
+        data.make_batch(dataset, torch.tensor([0]), data.make_streams(5, 'cpu'), r)
+    dataset, r = _tr1_case(1e-4, encoder='patch')
+    with pytest.raises(ValueError, match='dense'):
+        data.make_batch(dataset, torch.tensor([0]), data.make_streams(5, 'cpu'), r)
+    from research_2026_12.w8.trainer import Recipe
+    with pytest.raises(ValueError, match='uniform'):
+        build_ergodic(Recipe(extra={'training': 'arclength'}, sample_mode='importance'), 'cpu')
+
+
 def test_spectral_axes_and_flip():
     grid = torch.zeros(1, 64, 64)
     grid[0, 0, -1] = 1

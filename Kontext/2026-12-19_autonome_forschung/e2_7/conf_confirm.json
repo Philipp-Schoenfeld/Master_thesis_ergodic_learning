@@ -1,0 +1,7291 @@
+{
+  "sha256": {
+    "Kontext\\2026-12-19_autonome_forschung\\runs\\e2_0_ref3000_conf\\best_known.csv": "cdc2dec1858b15a049895b1e362aee158d3a1d821aa79a4cfbf93f0a7fd5490e",
+    "Kontext\\2026-12-19_autonome_forschung\\runs\\e2_5_curves_conf\\curves.csv": "4ab50019842c209c7117cefa53af67a1937c32c7f1df22149634f2cf7638f85e",
+    "Kontext\\2026-12-19_autonome_forschung\\e2_7\\conf_timing_merged.csv": "59d6ee706021bfe4f7049092b00f49d90440500d203df35075d5c0247142fc36",
+    "C:\\Users\\Philipp\\Documents\\Uni\\Master_Thesis\\Master_thesis_ergodic_learning\\thesis_architecture\\research_2026_12\\analyze_e27.py": "6e697b33886d35c86df8d6c707bcdfe11ebe9578cd3d97a6ad04ca36776f3fcf",
+    "C:\\Users\\Philipp\\Documents\\Uni\\Master_Thesis\\Master_thesis_ergodic_learning\\thesis_architecture\\research_2026_12\\stats.py": "a5470a0d2d70f2fd1af08cb43cb3e3abe92fc69cdd53b7e64f92635fcbb8f4c9",
+    "Kontext\\2026-12-19_autonome_forschung\\e2_7\\val_freeze.json": "2a31da4df74c31b025ff25cdfb577f72e7853153a5dd428d723487f3037c2947"
+  },
+  "primary": [
+    {
+      "solver": "adam",
+      "endpoint": "100",
+      "rescue": 1,
+      "regression": 7,
+      "both_fail": 66,
+      "both_pass": 1,
+      "estimate": -0.07999999999999999,
+      "lo": -0.2,
+      "hi": 0.013333333333333334,
+      "n_units": 25,
+      "n_clusters": 25,
+      "n_boot": 10000,
+      "risk_base": 0.8933333333333333,
+      "risk_net": 0.9733333333333333,
+      "missing": 0,
+      "p": 0.25,
+      "holm": 1.0
+    },
+    {
+      "solver": "adam",
+      "endpoint": "deadline",
+      "rescue": 2,
+      "regression": 6,
+      "both_fail": 67,
+      "both_pass": 0,
+      "estimate": -0.05333333333333334,
+      "lo": -0.13333333333333336,
+      "hi": 0.013333333333333338,
+      "n_units": 25,
+      "n_clusters": 25,
+      "n_boot": 10000,
+      "risk_base": 0.9199999999999998,
+      "risk_net": 0.9733333333333333,
+      "missing": 0,
+      "p": 0.375,
+      "holm": 1.0
+    },
+    {
+      "solver": "tsvec",
+      "endpoint": "100",
+      "rescue": 0,
+      "regression": 1,
+      "both_fail": 74,
+      "both_pass": 0,
+      "estimate": -0.013333333333333334,
+      "lo": -0.04,
+      "hi": 0.0,
+      "n_units": 25,
+      "n_clusters": 25,
+      "n_boot": 10000,
+      "risk_base": 0.9866666666666667,
+      "risk_net": 1.0,
+      "missing": 0,
+      "p": 1.0,
+      "holm": 1.0
+    },
+    {
+      "solver": "tsvec",
+      "endpoint": "deadline",
+      "rescue": 0,
+      "regression": 1,
+      "both_fail": 74,
+      "both_pass": 0,
+      "estimate": -0.013333333333333334,
+      "lo": -0.04,
+      "hi": 0.0,
+      "n_units": 25,
+      "n_clusters": 25,
+      "n_boot": 10000,
+      "risk_base": 0.9866666666666667,
+      "risk_net": 1.0,
+      "missing": 0,
+      "p": 1.0,
+      "holm": 1.0
+    },
+    {
+      "solver": "sun",
+      "endpoint": "100",
+      "rescue": 1,
+      "regression": 1,
+      "both_fail": 72,
+      "both_pass": 1,
+      "estimate": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_units": 25,
+      "n_clusters": 25,
+      "n_boot": 10000,
+      "risk_base": 0.9733333333333334,
+      "risk_net": 0.9733333333333334,
+      "missing": 0,
+      "p": 1.0,
+      "holm": 1.0
+    },
+    {
+      "solver": "sun",
+      "endpoint": "deadline",
+      "rescue": 0,
+      "regression": 1,
+      "both_fail": 73,
+      "both_pass": 1,
+      "estimate": -0.013333333333333334,
+      "lo": -0.04,
+      "hi": 0.0,
+      "n_units": 25,
+      "n_clusters": 25,
+      "n_boot": 10000,
+      "risk_base": 0.9733333333333334,
+      "risk_net": 0.9866666666666667,
+      "missing": 0,
+      "p": 1.0,
+      "holm": 1.0
+    }
+  ],
+  "secondary": [
+    {
+      "solver": "adam",
+      "endpoint": "fixed",
+      "rescue": 2,
+      "regression": 6,
+      "both_fail": 67,
+      "both_pass": 0,
+      "estimate": -0.05333333333333334,
+      "lo": -0.13333333333333336,
+      "hi": 0.013333333333333338,
+      "n_units": 25,
+      "n_clusters": 25,
+      "n_boot": 10000,
+      "risk_base": 0.9199999999999998,
+      "risk_net": 0.9733333333333333,
+      "missing": 0,
+      "p": 0.375
+    },
+    {
+      "solver": "adam",
+      "endpoint": "100_E_param",
+      "rescue": 0,
+      "regression": 0,
+      "both_fail": 75,
+      "both_pass": 0,
+      "estimate": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_units": 25,
+      "n_clusters": 25,
+      "n_boot": 10000,
+      "risk_base": 1.0,
+      "risk_net": 1.0,
+      "missing": 0,
+      "p": 1.0
+    },
+    {
+      "solver": "adam",
+      "endpoint": "deadline_E_param",
+      "rescue": 0,
+      "regression": 0,
+      "both_fail": 75,
+      "both_pass": 0,
+      "estimate": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_units": 25,
+      "n_clusters": 25,
+      "n_boot": 10000,
+      "risk_base": 1.0,
+      "risk_net": 1.0,
+      "missing": 0,
+      "p": 1.0
+    },
+    {
+      "solver": "tsvec",
+      "endpoint": "fixed",
+      "rescue": 0,
+      "regression": 1,
+      "both_fail": 74,
+      "both_pass": 0,
+      "estimate": -0.013333333333333334,
+      "lo": -0.04,
+      "hi": 0.0,
+      "n_units": 25,
+      "n_clusters": 25,
+      "n_boot": 10000,
+      "risk_base": 0.9866666666666667,
+      "risk_net": 1.0,
+      "missing": 0,
+      "p": 1.0
+    },
+    {
+      "solver": "tsvec",
+      "endpoint": "100_E_param",
+      "rescue": 0,
+      "regression": 0,
+      "both_fail": 75,
+      "both_pass": 0,
+      "estimate": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_units": 25,
+      "n_clusters": 25,
+      "n_boot": 10000,
+      "risk_base": 1.0,
+      "risk_net": 1.0,
+      "missing": 0,
+      "p": 1.0
+    },
+    {
+      "solver": "tsvec",
+      "endpoint": "deadline_E_param",
+      "rescue": 0,
+      "regression": 0,
+      "both_fail": 75,
+      "both_pass": 0,
+      "estimate": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_units": 25,
+      "n_clusters": 25,
+      "n_boot": 10000,
+      "risk_base": 1.0,
+      "risk_net": 1.0,
+      "missing": 0,
+      "p": 1.0
+    },
+    {
+      "solver": "sun",
+      "endpoint": "fixed",
+      "rescue": 0,
+      "regression": 1,
+      "both_fail": 73,
+      "both_pass": 1,
+      "estimate": -0.013333333333333334,
+      "lo": -0.04,
+      "hi": 0.0,
+      "n_units": 25,
+      "n_clusters": 25,
+      "n_boot": 10000,
+      "risk_base": 0.9733333333333334,
+      "risk_net": 0.9866666666666667,
+      "missing": 0,
+      "p": 1.0
+    },
+    {
+      "solver": "sun",
+      "endpoint": "100_E_param",
+      "rescue": 0,
+      "regression": 0,
+      "both_fail": 75,
+      "both_pass": 0,
+      "estimate": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_units": 25,
+      "n_clusters": 25,
+      "n_boot": 10000,
+      "risk_base": 1.0,
+      "risk_net": 1.0,
+      "missing": 0,
+      "p": 1.0
+    },
+    {
+      "solver": "sun",
+      "endpoint": "deadline_E_param",
+      "rescue": 0,
+      "regression": 0,
+      "both_fail": 75,
+      "both_pass": 0,
+      "estimate": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_units": 25,
+      "n_clusters": 25,
+      "n_boot": 10000,
+      "risk_base": 1.0,
+      "risk_net": 1.0,
+      "missing": 0,
+      "p": 1.0
+    }
+  ],
+  "baseline_over_deadline": {
+    "adam": {
+      "over_deadline": 7,
+      "measured": 75,
+      "share": 0.09333333333333334,
+      "descriptive_only": false
+    },
+    "tsvec": {
+      "over_deadline": 7,
+      "measured": 75,
+      "share": 0.09333333333333334,
+      "descriptive_only": false
+    },
+    "sun": {
+      "over_deadline": 6,
+      "measured": 75,
+      "share": 0.08,
+      "descriptive_only": false
+    }
+  },
+  "sun_e_param_agrees": {
+    "100": false,
+    "deadline": false
+  },
+  "pairs": [
+    {
+      "shape": "conf_U0411",
+      "seed": 0,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0411",
+      "seed": 1,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0411",
+      "seed": 2,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0414",
+      "seed": 0,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          0
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          0
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          0
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0414",
+      "seed": 1,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0414",
+      "seed": 2,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0416",
+      "seed": 0,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0416",
+      "seed": 1,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0416",
+      "seed": 2,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0418",
+      "seed": 0,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0418",
+      "seed": 1,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0418",
+      "seed": 2,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0424",
+      "seed": 0,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0424",
+      "seed": 1,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0424",
+      "seed": 2,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0426",
+      "seed": 0,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0426",
+      "seed": 1,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0426",
+      "seed": 2,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0428",
+      "seed": 0,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0428",
+      "seed": 1,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0428",
+      "seed": 2,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U042F",
+      "seed": 0,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U042F",
+      "seed": 1,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U042F",
+      "seed": 2,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900006",
+      "seed": 0,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900006",
+      "seed": 1,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900006",
+      "seed": 2,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900007",
+      "seed": 0,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900007",
+      "seed": 1,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900007",
+      "seed": 2,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900008",
+      "seed": 0,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900008",
+      "seed": 1,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900008",
+      "seed": 2,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900009",
+      "seed": 0,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900009",
+      "seed": 1,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900009",
+      "seed": 2,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900010",
+      "seed": 0,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900010",
+      "seed": 1,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900010",
+      "seed": 2,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900011",
+      "seed": 0,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900011",
+      "seed": 1,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900011",
+      "seed": 2,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900012",
+      "seed": 0,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900012",
+      "seed": 1,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900012",
+      "seed": 2,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_900000",
+      "seed": 0,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_900000",
+      "seed": 1,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_900000",
+      "seed": 2,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_900001",
+      "seed": 0,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_900001",
+      "seed": 1,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_900001",
+      "seed": 2,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900002",
+      "seed": 0,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900002",
+      "seed": 1,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900002",
+      "seed": 2,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900003",
+      "seed": 0,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900003",
+      "seed": 1,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900003",
+      "seed": 2,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900004",
+      "seed": 0,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900004",
+      "seed": 1,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900004",
+      "seed": 2,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900005",
+      "seed": 0,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900005",
+      "seed": 1,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900005",
+      "seed": 2,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900013",
+      "seed": 0,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          0,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900013",
+      "seed": 1,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          0,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          0,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          0,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900013",
+      "seed": 2,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          0,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          0,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          0,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900014",
+      "seed": 0,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          0,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          0,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          0,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900014",
+      "seed": 1,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          0,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          0,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          0,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900014",
+      "seed": 2,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          0,
+          0
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          0
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          0
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900015",
+      "seed": 0,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900015",
+      "seed": 1,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900015",
+      "seed": 2,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900016",
+      "seed": 0,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          0,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          0,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          0,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900016",
+      "seed": 1,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900016",
+      "seed": 2,
+      "solver": "adam",
+      "outcomes": {
+        "100": [
+          0,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          0,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          0,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0411",
+      "seed": 0,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0411",
+      "seed": 1,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0411",
+      "seed": 2,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0414",
+      "seed": 0,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0414",
+      "seed": 1,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0414",
+      "seed": 2,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0416",
+      "seed": 0,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0416",
+      "seed": 1,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0416",
+      "seed": 2,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0418",
+      "seed": 0,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0418",
+      "seed": 1,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0418",
+      "seed": 2,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0424",
+      "seed": 0,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0424",
+      "seed": 1,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0424",
+      "seed": 2,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0426",
+      "seed": 0,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0426",
+      "seed": 1,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0426",
+      "seed": 2,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0428",
+      "seed": 0,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0428",
+      "seed": 1,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0428",
+      "seed": 2,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U042F",
+      "seed": 0,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U042F",
+      "seed": 1,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U042F",
+      "seed": 2,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900006",
+      "seed": 0,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900006",
+      "seed": 1,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900006",
+      "seed": 2,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900007",
+      "seed": 0,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900007",
+      "seed": 1,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900007",
+      "seed": 2,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900008",
+      "seed": 0,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900008",
+      "seed": 1,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900008",
+      "seed": 2,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900009",
+      "seed": 0,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900009",
+      "seed": 1,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900009",
+      "seed": 2,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900010",
+      "seed": 0,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900010",
+      "seed": 1,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900010",
+      "seed": 2,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900011",
+      "seed": 0,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900011",
+      "seed": 1,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900011",
+      "seed": 2,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900012",
+      "seed": 0,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900012",
+      "seed": 1,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900012",
+      "seed": 2,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_900000",
+      "seed": 0,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_900000",
+      "seed": 1,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_900000",
+      "seed": 2,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_900001",
+      "seed": 0,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_900001",
+      "seed": 1,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_900001",
+      "seed": 2,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900002",
+      "seed": 0,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900002",
+      "seed": 1,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          0,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          0,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          0,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900002",
+      "seed": 2,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900003",
+      "seed": 0,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900003",
+      "seed": 1,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900003",
+      "seed": 2,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900004",
+      "seed": 0,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900004",
+      "seed": 1,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900004",
+      "seed": 2,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900005",
+      "seed": 0,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900005",
+      "seed": 1,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900005",
+      "seed": 2,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900013",
+      "seed": 0,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900013",
+      "seed": 1,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900013",
+      "seed": 2,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900014",
+      "seed": 0,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900014",
+      "seed": 1,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900014",
+      "seed": 2,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900015",
+      "seed": 0,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900015",
+      "seed": 1,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900015",
+      "seed": 2,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900016",
+      "seed": 0,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900016",
+      "seed": 1,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900016",
+      "seed": 2,
+      "solver": "tsvec",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0411",
+      "seed": 0,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0411",
+      "seed": 1,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0411",
+      "seed": 2,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0414",
+      "seed": 0,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0414",
+      "seed": 1,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0414",
+      "seed": 2,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0416",
+      "seed": 0,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0416",
+      "seed": 1,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0416",
+      "seed": 2,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0418",
+      "seed": 0,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0418",
+      "seed": 1,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0418",
+      "seed": 2,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0424",
+      "seed": 0,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0424",
+      "seed": 1,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0424",
+      "seed": 2,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0426",
+      "seed": 0,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0426",
+      "seed": 1,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0426",
+      "seed": 2,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0428",
+      "seed": 0,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0428",
+      "seed": 1,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U0428",
+      "seed": 2,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U042F",
+      "seed": 0,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U042F",
+      "seed": 1,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_U042F",
+      "seed": 2,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900006",
+      "seed": 0,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900006",
+      "seed": 1,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900006",
+      "seed": 2,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900007",
+      "seed": 0,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900007",
+      "seed": 1,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900007",
+      "seed": 2,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900008",
+      "seed": 0,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900008",
+      "seed": 1,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_900008",
+      "seed": 2,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900009",
+      "seed": 0,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900009",
+      "seed": 1,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900009",
+      "seed": 2,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900010",
+      "seed": 0,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900010",
+      "seed": 1,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900010",
+      "seed": 2,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900011",
+      "seed": 0,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900011",
+      "seed": 1,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900011",
+      "seed": 2,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900012",
+      "seed": 0,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900012",
+      "seed": 1,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_ana_poly_complex_900012",
+      "seed": 2,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_900000",
+      "seed": 0,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_900000",
+      "seed": 1,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_900000",
+      "seed": 2,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_900001",
+      "seed": 0,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_900001",
+      "seed": 1,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_900001",
+      "seed": 2,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900002",
+      "seed": 0,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900002",
+      "seed": 1,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900002",
+      "seed": 2,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900003",
+      "seed": 0,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900003",
+      "seed": 1,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900003",
+      "seed": 2,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900004",
+      "seed": 0,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900004",
+      "seed": 1,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900004",
+      "seed": 2,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900005",
+      "seed": 0,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900005",
+      "seed": 1,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_gmm_complex_900005",
+      "seed": 2,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900013",
+      "seed": 0,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900013",
+      "seed": 1,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          0,
+          0
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          0,
+          0
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          0,
+          0
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900013",
+      "seed": 2,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900014",
+      "seed": 0,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900014",
+      "seed": 1,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900014",
+      "seed": 2,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900015",
+      "seed": 0,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900015",
+      "seed": 1,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900015",
+      "seed": 2,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900016",
+      "seed": 0,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          0
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900016",
+      "seed": 1,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          1,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          1,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          1,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shape": "conf_organic_900016",
+      "seed": 2,
+      "solver": "sun",
+      "outcomes": {
+        "100": [
+          0,
+          1
+        ],
+        "100_E_param": [
+          1,
+          1
+        ],
+        "deadline": [
+          0,
+          1
+        ],
+        "deadline_E_param": [
+          1,
+          1
+        ],
+        "fixed": [
+          0,
+          1
+        ],
+        "fixed_E_param": [
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

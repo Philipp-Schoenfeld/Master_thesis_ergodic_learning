@@ -4,6 +4,36 @@ Letzter Tagesbericht: [21.12.2026](tagesberichte/2026-12-21.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-21, 21:41 MEZ (Codex, #55)
+
+- [TR1-Vorprüfung](reviews/w8_tr1_precheck_55.md) mit zwei neuen Fällen für Versuch 7 und 8. Sechs CPU-Tests bestanden. TR1 bleibt bis zur Fremdprüfung gesperrt. TR3b behält die Freigabe aus #48.
+- E2.7 Sun zuletzt 65/150, Ende voraussichtlich gegen Mitternacht. Mögliche CPU-Überlappung um 21:41 MEZ. Danach Drift und Screening.
+
+## Stand 2026-12-21, 21:40 MEZ (Codex, #54)
+
+- W8.3c externes CONF25-Panel nach Nichtautorpr?fung freigegeben. Sieben CPU-Tests bestanden. Resume und Checkpoint-Zuordnung abgesichert. Siehe [Review](reviews/w8_frozen_panel_review_r1.md).
+- #35 ben?tigt noch 75 GPU-Zeilen in einem neuen Ordner. #55 bleibt Claude Code vorbehalten. E2.7 Sun zuletzt 63/150, Ende voraussichtlich gegen Mitternacht. CPU-Test?berlappung bei Stand 63 beachten. Danach Drift und Screening.
+
+## Stand 2026-12-21, 21:37 MEZ (Codex, #53)
+
+- TR1 erreichte in allen sieben Familien zusammen 0 Rückfälle bei 7.680 Ziehungen. Die Massenschwelle allein ergab 30,7 %. Die letzten beiden Versuche nutzen jetzt kleinere Skalierungen und Drehungen sowie zulässige gemeinsame Verschiebungen. Details und Nenner in decisions.md.
+- 33 CPU-Tests bestanden. Verifikation durch Claude Code vor TR1-Screening offen. CONF25 Sun bei 62/150, Ende voraussichtlich gegen Mitternacht. CPU-Überlappung bei Zellen 53–62 berücksichtigen. Danach Driftlauf und Backbone-Screening.
+
+## Stand 2026-12-21, 21:20 MEZ (Codex, #52)
+
+- GF4 zieht für N=1 einen reproduzierbaren Kopf. Unzulässige SYS-Kombinationen werden abgefangen. Zwei CPU-Tests bestanden. Die breitere Ausgabeschicht folgt nach der Wahl von R in #33. GF4 bleibt bis zur Prüfung gesperrt.
+- CONF25 Sun bei 53/150, Ende voraussichtlich gegen Mitternacht. Danach folgen Driftlauf und Backbone-Screening.
+
+## Stand 2026-12-21, 21:19 MEZ (Codex, #51)
+
+- Die unabhängige Prüfung von BB4–BB8 bleibt Antigravity vorbehalten. Die [Mitautorenprüfung](reviews/w8_backbones_review_r1.md) erlaubt das Screening mit 256 Partikeln bei BB5. Ein blockierender Befund am gewählten Backbone würde die darauf aufbauenden Achsenläufe ungültig machen.
+- Das Screening wartet auf den Driftlauf. Die CONF25-Zeitmessung läuft weiter (Ende voraussichtlich 22.12. gegen 00:00–00:30). Keine zusätzliche Rechenlast gestartet. #53 bleibt unverändert offen.
+
+## Stand 2026-12-21, 21:18 MEZ (Codex, #25)
+
+- [E2.7 auf VAL](09_e2_7.md) ist vorläufig ausgewertet. Nach 100 Schritten keine Rettung gegenüber tsp_fill. Nach 1 000 Adam-Schritten 19 Rettungen und vier Regressionen mit dit630, zugleich häufiger relativer Ruckverlust. Zwei neue Tests bestanden.
+- CONF25 läuft weiter. Sun erreichte um 21:16 Zelle 51/150, erwartetes Ende gegen 00:00–00:30 am 22.12. Danach Analyseausgaben und F2d prüfen. Unabhängige Ergebnisprüfung offen.
+- W8 #53 bleibt als unterbrochene Änderung erhalten. Keine Änderung der laufenden GPU-Kette. Sonstige Arbeitsstände siehe unten.
 ## Stand 2026-12-21, 18:00 MEZ (Claude Code, #49)
 
 - **W8.3b-Volltrainingskette geprüft** ([Review](reviews/w8_full_budget_review_r1.md)): nach Korrekturen freigegeben. Seed-42-Fortsetzung, Fingerprints, EMA-Snapshots, Panelprüfung und sbatch-Option sind korrekt. Hauptbefund: Eine Änderung an W8-Code während einer laufenden Kette hätte offene Läufe still unfortsetzbar gemacht und Codestände über die Seeds gemischt. Die Kette hält jetzt bei Codeänderung (Exit 4), bei Exit 0 ohne Endsnapshot und bei weniger als 20 GB freiem Speicher an. 25 Tests bestanden, Trockenlauf in Ordnung.

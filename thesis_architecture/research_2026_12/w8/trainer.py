@@ -86,6 +86,10 @@ class Recipe:
 
 
 def build_ergodic(recipe: Recipe, device):
+    arc = recipe.extra.get('training') == 'arclength'
+    if arc and recipe.sample_mode != 'uniform':
+        # ArcLoss already weights targets by density. Importance sampling would weight them twice.
+        raise ValueError("TR3b requires sample_mode == 'uniform'")
     if recipe.lambda_erg <= 0:
         return None
     from ergodic_metric import ErgodicLoss
@@ -97,7 +101,7 @@ def build_ergodic(recipe: Recipe, device):
     # GeomLoss otherwise sets the annealing schedule from each micro-batch's bounds.
     if metric._sinkhorn is not None:
         metric._sinkhorn.diameter = recipe.sinkhorn_diameter
-    if recipe.extra.get('training') == 'arclength':
+    if arc:
         if recipe.erg_metric != 'sinkhorn':
             raise ValueError('TR3b requires Sinkhorn')
         return ArcLoss(metric)

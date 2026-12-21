@@ -8,6 +8,10 @@ from research_2026_12.w8.trainer import Recipe
 
 torch.manual_seed(0)
 split = d.load_split(split='train')
+from analyze_e27 import family
+names = [name.split('#')[0].split('@')[0] for name in split.shape_names]
+groups = ['flat' if name.startswith('flat_') else family(name) for name in names]
+counts = {}
 data = d.tile_copies(split, 1, 'cpu')
 streams = d.make_streams(42, 'cpu')
 r = Recipe(extra={'training': 'reject'})
@@ -19,6 +23,10 @@ for _ in range(30):
     diag = {}
     x, p = d.make_batch(data, idx, streams, r, diag)
     a = torch.tensor(diag['augmentation'])
+    for row, failed in zip(idx.tolist(), a[:, 2].tolist()):
+        group = groups[row]
+        total, rejected = counts.get(group, (0, 0))
+        counts[group] = total + 1, rejected + failed
     n_items += len(a); fails += int(a[:, 2].sum()); tries += int(a[:, 1].sum())
     assert ((x >= 0) & (x <= 1)).all() and ((p[..., :2] >= 0) & (p[..., :2] <= 1)).all()
     # baseline clamp: fraction of items where clamping changed a trajectory coordinate
@@ -36,6 +44,8 @@ for _ in range(30):
         moved = (x[f] - o).norm(dim=-1).mean(1)
         shrink += moved.tolist()
 print(f'items {n_items}  fallback rate {fails / n_items:.4f}  mean tries {tries / n_items:.3f}')
+for group, (total, rejected) in sorted(counts.items()):
+    print(f'{group}: accepted {total-rejected}/{total} ({1-rejected/total:.2%})')
 print(f'baseline: items with >=1 clamped trajectory coordinate {sum(clamp_frac) / len(clamp_frac):.3f}')
 if shrink:
     s = torch.tensor(shrink)

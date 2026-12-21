@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import math
 import pathlib
 import sys
 import time
@@ -123,9 +124,29 @@ def load_arm(name: str, device) -> tuple[FrozenArm, pathlib.Path]:
     return FrozenArm(name, planner.model), pathlib.Path(CHECKPOINTS_2D[name])
 
 
-def _done(csv_path: pathlib.Path) -> set:
+def valid_row(row, identity):
+    cfg = identity['config']
+    sha = identity['checkpoints'].get(row['candidate'], '')
+    return (len(sha) == 64 and row.get('checkpoint_sha16') == row.get('snapshot_sha16') == sha[:16]
+            and row.get('shape_set') == cfg['shape_set']
+            and row.get('grid_sha256') == cfg['grids'].get(row['shape'], '')
+            and row.get('sample_steps') == str(cfg['steps'])
+            and row.get('early_iters') == str(cfg['iters']['early'])
+            and row.get('final_iters') == str(cfg['iters']['refine'])
+            and all(row.get(k) and math.isfinite(float(row[k])) for k in
+                    ('start_err_max', 'start_err_untouched', 'sampler_max_diff',
+                     'q_e_arc_it200', 'qp_e_par_it200', 'q_e_arc_it25', 'qp_e_par_it25')))
+
+
+def _done(csv_path: pathlib.Path, identity) -> set:
     if not csv_path.exists():
         return set()
+    with csv_path.open('rb') as raw:
+        if not raw.seek(0, 2):
+            raise ValueError(f'empty CSV: {csv_path}')
+        raw.seek(-1, 2)
+        if raw.read() != b'\n':
+            raise ValueError(f'unterminated CSV row: {csv_path}')
     with csv_path.open(encoding='utf-8', newline='') as fh:
         reader = csv.DictReader(fh)
         if reader.fieldnames != FIELDS:
@@ -133,7 +154,7 @@ def _done(csv_path: pathlib.Path) -> set:
         done = set()
         for r in reader:
             key = (r['candidate'], r['shape'])
-            if key in done or not r.get('final_iters'):
+            if key in done or None in r or not valid_row(r, identity):
                 raise ValueError(f'duplicate or truncated row in {csv_path}: {key}')
             done.add(key)
         return done
@@ -154,21 +175,21 @@ def run(args) -> pathlib.Path:
     from research_2026_12.confirm_shapes import hashes
     from model_registry import CHECKPOINTS_2D
     models = list(args.models)
-    if not set(models) <= set(FROZEN):
+    if len(set(models)) != len(models) or not set(models) <= set(FROZEN):
         raise ValueError(f'unknown frozen model in {models}')
     shapes = ev.load_shapes(args.shape_set, args.n_shapes)
     grids = hashes(shapes)
     iters = dict(steps=ev.STEPS, refine=args.refine_iters,
-                 early=ev.EARLY_ITERS if not args.smoke else min(ev.EARLY_ITERS, 5))
-    config = dict(kind='w8_frozen_panel', grids=grids, shape_set=args.shape_set,
+                 early=min(args.refine_iters, ev.EARLY_ITERS, 5 if args.smoke else ev.EARLY_ITERS))
+    config = dict(device=args.device, kind='w8_frozen_panel', grids=grids, shape_set=args.shape_set,
                   n_shapes=args.n_shapes, models=models, protocol='full', n_cand=ev.N_CAND,
                   steps=ev.STEPS, cfg=ev.CFG, iters=iters, bom_sizes=list(ev.BOM_SIZES),
                   pairing=PAIRING, smoke=bool(args.smoke))
     out = args.out.resolve()
-    prepare_run_dir(out, config, checkpoints={m: CHECKPOINTS_2D[m] for m in models},
+    manifest = prepare_run_dir(out, config, checkpoints={m: CHECKPOINTS_2D[m] for m in models},
                     code_files=code_files(), resume=True, extra=dict(device=args.device))
     csv_path = out / 'rows.csv'
-    done = _done(csv_path)
+    done = _done(csv_path, manifest['identity'])
     device = torch.device(args.device)
     targets = ev.prepare_targets(shapes, device)
     basis = ev.sa.bspline_basis(25, 128, 5)

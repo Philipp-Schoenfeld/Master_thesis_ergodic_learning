@@ -99,7 +99,15 @@ def load_frozen(path, grids):
     Refuses smoke runs, foreign pairings, other shape grids and incomplete panels."""
     path = Path(path)
     man = json.loads((path.parent / 'manifest.json').read_text('utf-8'))
-    cfg = man['identity']['config']
+    from .fingerprint import fingerprint_of
+    from .w8_frozen_panel import valid_row
+    identity = man['identity']
+    cfg = identity['config']
+    if (man.get('fingerprint') != fingerprint_of(identity)
+            or set(identity.get('checkpoints', {})) != set(FROZEN)
+            or cfg.get('protocol') != 'full'
+            or cfg.get('iters') != dict(steps=16, early=25, refine=200)):
+        raise ValueError('incompatible frozen panel manifest')
     if (cfg.get('kind') != 'w8_frozen_panel' or cfg.get('smoke') or cfg.get('shape_set') != 'CONF25'
             or cfg.get('pairing') != 'stageA: starts seed 42, particles 100+i, x0 1000+i'
             or cfg.get('grids') != grids or cfg.get('n_cand') != 16 or cfg.get('steps') != 16
@@ -110,8 +118,7 @@ def load_frozen(path, grids):
     shapes = sorted(grids)
     index = {(r['candidate'], r['shape']): r for r in rows}
     if (len(rows) != 75 or set(index) != {(c, t) for c in FROZEN for t in shapes}
-            or any(r['shape_set'] != 'CONF25' or r['early_iters'] != '25'
-                   or r['final_iters'] != '200' or r['grid_sha256'] != grids[r['shape']]
+            or any(not valid_row(r, identity)
                    for r in rows)):
         raise ValueError('incompatible frozen panel')
     return {c: np.array([[float(index[c, t][m]) for m in METRICS] for t in shapes]) for c in FROZEN}

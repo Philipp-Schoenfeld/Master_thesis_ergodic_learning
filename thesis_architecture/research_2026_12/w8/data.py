@@ -154,6 +154,21 @@ def augment_batch(x, particles, p_flip=0.2, rot_range=20.0, scale_range=(0.75, 1
     return x_out, parts
 
 
+# TR1: particles below this fraction of their density's maximum do not take part in the rejection
+# check (review #48 G5). The cutoff applies to each sampled density value individually.
+TR1_MASS_FLOOR = 1e-3
+
+
+def _bounded_shift(prop, checked, limit, generator):
+    """Draw one common translation from the feasible box after jitter, or leave infeasible rows."""
+    ignore = ~checked[..., None]
+    low = (-prop.masked_fill(ignore, torch.inf).amin(1)).clamp_min(-limit)
+    high = (1 - prop.masked_fill(ignore, -torch.inf).amax(1)).clamp_max(limit)
+    u = torch.rand(low.shape, device=prop.device, generator=generator)
+    shift = torch.where((low <= high).all(1, keepdim=True), low + u * (high - low), 0.)
+    return prop + shift[:, None]
+
+
 def make_batch(data: tuple, idx, streams: dict, recipe, diagnostics=None) -> tuple:
     """Clean targets -> (augmented trajectories, augmented particles) for one logical batch."""
     clean, dens_idx, grids = data
@@ -173,30 +188,56 @@ def make_batch(data: tuple, idx, streams: dict, recipe, diagnostics=None) -> tup
                          noise=streams['noise'])
     if recipe.extra.get('training') != 'reject':
         return augment_batch(clean[idx], parts, grids=images, **kwargs)
-    # TR1 rejects a complete synchronized proposal if any coordinate leaves the domain.
+    # TR1 rejects a complete synchronized proposal if a trajectory control point or a particle with
+    # non-negligible mass leaves the domain (review #48 G5: checking every particle let near-zero-mass
+    # boundary particles veto about a third of all proposals). Negligible-mass particles that leave
+    # the domain are clamped afterwards; their count is logged.
+    if recipe.p_flip != 0:
+        raise ValueError('TR1 requires p_flip == 0: the fallback (1-r)I + rF is a similarity only '
+                         'without flips')
+    if dense:
+        raise ValueError('TR1 is not combined with dense encoders (review #48 G3)')
+    nxi = recipe.nxi
     orig = torch.cat((clean[idx], parts[..., :2]), 1)
     if ((orig < 0) | (orig > 1)).any():
         raise ValueError('TR1 needs feasible unaugmented inputs')
+    mu_max = grids[dens_idx[idx]].flatten(1).amax(1).clamp_min(1e-12)
+    heavy = parts[..., 2] >= TR1_MASS_FLOOR * mu_max[:, None]
+    checked = torch.cat((torch.ones_like(heavy[:, :1]).expand(-1, nxi), heavy), 1)
     pending = torch.arange(len(idx), device=clean.device)
     accepted = orig.clone()
     tries = torch.zeros_like(pending)
-    for _ in range(8):
+    for attempt in range(8):
         if not len(pending):
             break
-        traj, cloud = augment_batch(clean[idx[pending]], parts[pending], clamp=False, **kwargs)
+        # Reserve two proposals for wide supports. Stay within the configured ranges.
+        proposal = kwargs
+        if attempt >= 6:
+            lo, hi = recipe.scale_range
+            proposal = dict(kwargs, scale_range=(lo, lo + 0.1 * (hi - lo)),
+                            rot_range=recipe.rot_range / 4, trans_range=0.)
+        traj, cloud = augment_batch(clean[idx[pending]], parts[pending], clamp=False, **proposal)
         prop = torch.cat((traj, cloud[..., :2]), 1)
-        valid = ((prop >= 0) & (prop <= 1)).all((1, 2))
+        if attempt >= 6:
+            prop = _bounded_shift(prop, checked[pending], recipe.trans_range, streams['geometry'])
+        inside = ((prop >= 0) & (prop <= 1)).all(-1)
+        valid = (inside | ~checked[pending]).all(1)
         accepted[pending] = prop
         tries[pending] += 1
         pending = pending[~valid]
     if len(pending):
         delta = accepted[pending] - orig[pending]
         margin = torch.where(delta > 0, 1-orig[pending], orig[pending])
-        ratio = (margin / delta.abs().clamp_min(1e-12)).amin((1, 2)).clamp(max=1)
+        ratio = margin / delta.abs().clamp_min(1e-12)
+        ratio = ratio.masked_fill(~checked[pending][..., None] | (delta == 0), float('inf'))
+        ratio = ratio.amin((1, 2)).clamp(max=1)
         accepted[pending] = orig[pending] + (0.99999*ratio[:, None, None])*delta
+    outside = ((accepted < 0) | (accepted > 1)).any(-1)
+    accepted = accepted.clamp(0, 1)
     if diagnostics is not None:
         failed = torch.zeros_like(tries)
         failed[pending] = 1
         diagnostics['augmentation'] = torch.stack((dens_idx[idx], tries, failed), -1).tolist()
-    parts[..., :2] = accepted[:, recipe.nxi:]
-    return accepted[:, :recipe.nxi], parts
+        diagnostics['augmentation_light_clamped'] = int((outside & ~checked).sum())
+    parts[..., :2] = accepted[:, nxi:]
+    return accepted[:, :nxi], parts

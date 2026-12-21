@@ -93,7 +93,9 @@ def cfm_sample(model, particles, *, n=1, nxi=25, nd=2, steps=16, cfg=2.0, start=
         if start_b.shape[0] == 1 and n > 1:
             start_b = start_b.expand(n, -1)
         start_b = start_b.contiguous()
-    if x0 is not None:
+    if x0 is None and getattr(model, 'formulation', None) == 'wta':
+        x = torch.zeros(n, nxi, nd, device=device)
+    elif x0 is not None:
         if tuple(x0.shape) != (n, nxi, nd):
             raise ValueError(f'x0 has shape {tuple(x0.shape)}, expected {(n, nxi, nd)}')
         x = x0.to(device=device, dtype=torch.float32).clone()
@@ -116,10 +118,19 @@ def cfm_sample(model, particles, *, n=1, nxi=25, nd=2, steps=16, cfg=2.0, start=
             if n > 16:
                 raise ValueError('WTA has only 16 hypotheses')
             same = particles.stride(0) == 0 or torch.equal(particles, particles[:1].expand_as(particles))
+            if start_b is None:
+                raise ValueError('WTA requires a shared start')
             if not same or not torch.equal(start_b, start_b[:1].expand_as(start_b)):
                 raise ValueError('WTA expects one shared condition')
             z, _ = model(x[:1], x.new_zeros(1), particles[:1], start=start_b[:1])
-            x = model.heads(z.flatten(1)).reshape(16, nxi, nd)[:n]
+            # Evaluation scores the first member as N=1 even when it requests all 16.
+            if generator is None and x0 is not None and nxi * nd >= 16:
+                # Rank 16 iid Gaussian coordinates from the paired Stage A source.
+                order = x0[0].flatten()[:16].argsort()
+            else:
+                rng_device = generator.device if generator is not None else device
+                order = torch.randperm(16, generator=generator, device=rng_device)
+            x = model.heads(z.flatten(1)).reshape(16, nxi, nd)[order[:n].to(device)]
         elif (form == 'regression' and start_b is not None
               and torch.equal(particles, particles[:1].expand_as(particles))
               and torch.equal(start_b, start_b[:1].expand_as(start_b))):
@@ -162,6 +173,8 @@ def shortcut_draws(x1, streams=None, p_drop=0.0):
 
 
 def variant_loss(model, x1, particles, *, draws=None, ergodic=None, streams=None, p_drop=0., **kw):
+    if draws is not None and 'keep_weight' in draws:
+        raise ValueError('TR2 requires the CFM loss')
     form = model.formulation
     if draws is None:
         draws = FORMULATIONS[form][2](x1, streams, p_drop)

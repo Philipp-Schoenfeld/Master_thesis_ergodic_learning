@@ -108,6 +108,12 @@ class Conditional(nn.Module):
 def adapt(model, spec, d, nxi, nd):
     encoder = spec['encoder']
     form = spec['formulation']
+    if form == 'shortcut' and encoder != 'particle_tokens':
+        raise ValueError('Shortcut requires the default particle encoder')
+    if form != 'cfm' and encoder in DENSE:
+        raise ValueError('Dense encoders require the CFM loss')
+    if form != 'cfm' and spec.get('training') == 'conditional':
+        raise ValueError('TR2 requires the CFM loss')
     if encoder == 'isab':
         model.particle_tokenizer = SetEncoder(model.particle_tokenizer, d)
     elif encoder == 'spectral':
