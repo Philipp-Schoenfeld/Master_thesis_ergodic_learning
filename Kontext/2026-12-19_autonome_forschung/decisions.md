@@ -669,3 +669,12 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 - **Folgerung:** Ergodik und Rekonstruktion trennen die Verfahren verschieden. Der Vorsprung roher Netze gegen lin+A100 lässt sich bei RBF nicht mit besserer Ergodik erklären, bei D = 30 sind sie dort 13–17 % weniger ergodisch.
 
 **Abschlussbericht:** Der Entwurf liegt in `99_abschlussbericht.md`. Er kennzeichnet jedes Ergebnis als geprüft, ungeprüft oder offen. Den Befehl für die W8-Trainings auf dem Cluster verlinkt er nur (`w8/README.md`). Die Schutzregel hatte einen Schreibbefehl mit diesem Text blockiert. Eingereicht wurde nichts.
+
+
+## 22.12.2026 15:10 MEZ · Claude Code #77 · Vorprüfung W6 ohne Urteil, Klarstellungen vor den Läufen
+
+- **Kein Selbstreview.** Ich habe W6 geschrieben. #77 geht an einen Nichtautor zurück. V2 und V3 bleiben gesperrt. Mechanische Prüfung in `reviews/w6_precheck_77.md`.
+- **V2, zusätzliche Kontrolle (explorativ, vor den Daten):** `V2b_cached` vergleicht CFG 1 mit CFG 2 bei gleicher Zeit, beide mit Cache. Ist V2b erfüllt, `V2b_cached` aber nicht, wird der Gewinn dem Cache zugeschrieben und nicht dem Verzicht auf CFG. Die Annahmeregel bleibt.
+- **V3, Klarstellung (vor den Daten):** Angenommen wird je Zelle (Kernel × roh oder A25) und Endpunkt, nicht V3 als Ganzes. Bestätigt wird auf CONF25 nur dieselbe Zelle mit demselben Endpunkt. Über beide Endpunkte zusammen liegt die Fehlerwahrscheinlichkeit bei höchstens 10 %, das steht dann im Bericht.
+- **V3, β bleibt 1,** obwohl der Informationsterm in Runde 1 50- bis 98-mal so stark ist wie das Ziel und später fast verschwindet. Gemessen wurden nur Gradienten, kein Endpunkt.
+- **Ketten:** `w6_chain.ps1` und `e1_4_5_chain.ps1` (beide nicht gestartet) weichen bei gleichzeitiger GPU-Anforderung aus.

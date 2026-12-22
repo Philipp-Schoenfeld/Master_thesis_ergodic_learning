@@ -171,6 +171,15 @@ def v2(cur, times):
                        a=f'{n}_c1', b=n, metric=metric, it_a=below, it_b=25)
             r.update(seconds=target, k_equal_time=k, p_one_sided=p_less(d, 0.0))
             (timed if metric == 'E_arclen' else extra).append(r)
+            # Exploratory control: CFG 2 with the same cached conditioning (_c2, identical curves). Separates the
+            # effect of dropping the unconditional pass from that of caching.
+            seconds = times[f'{n}_c2', 16, 'adam', 25]
+            k_c2 = equal_time_budget(times, seconds, f'{n}_c1', 16)
+            it = neighbours(k_c2, stored)[0]
+            r, d = row(log_energy(cur, f'{n}_c1', 16, it, metric), log_energy(cur, n, 16, 25, metric),
+                       family='V2b_cached', a=f'{n}_c1', b=f'{n}_c2', metric=metric, it_a=it, it_b=25)
+            r.update(seconds=seconds, k_equal_time=k_c2, p_one_sided=p_less(d, 0.0))
+            extra.append(r)
         for it in (0, 25, 100):
             for metric in e2.METRICS:
                 r, d = row(log_energy(cur, f'{n}_c1', 16, it, metric), log_energy(cur, n, 16, it, metric),

@@ -147,9 +147,11 @@ def test_v2_families(monkeypatch):
     monkeypatch.setattr(w6.e2, 'density', lambda s: s)
     times = {(n + s, pool, 'adam', k): b + 0.002 * k for n in w6.NETS for s, b in (('', 0.4), ('_c2', 0.3), ('_c1', 0.2))
              for pool in (1, 16) for k in (0, 25, 100, 500)}
-    main, _, speed = w6.v2(w6.e2.Curves(_curve_rows(1.0)), times)
+    main, extra, speed = w6.v2(w6.e2.Curves(_curve_rows(1.0)), times)
     assert [r['family'] for r in main] == ['V2a'] * 3 + ['V2b'] * 3 and all(r['accept'] for r in main)
     assert {(r['it_a'], r['it_b']) for r in main[3:]} == {(100, 25)}           # 0.2 s saved = 100 steps, 125 -> 100
+    cached = [r for r in extra if r['family'] == 'V2b_cached']
+    assert len(cached) == 6 and {(r['b'][-3:], r['it_a']) for r in cached} == {('_c2', 50)}   # 0.1 s saved: 75 -> 50
     assert speed[-1]['time_factor'] == pytest.approx(0.4 / 0.6)
     worse = w6.v2(w6.e2.Curves(_curve_rows(1.2)), times)[0]
     assert not any(r['accept'] for r in worse[:3])

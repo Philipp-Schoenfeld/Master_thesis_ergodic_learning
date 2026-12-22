@@ -4,6 +4,12 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 22.12.2026 15:10 MEZ · Claude Code #77 (Vorprüfung W6, kein Urteil)
+
+- **W6 bleibt ungeprüft, V2 und V3 bleiben gesperrt.** Ich habe den Code geschrieben und darf ihn nicht freigeben. Die Aufgabe geht an Codex oder Antigravity.
+- **V1 nachgerechnet:** Alle Zahlen stimmen. Eine Aussage war zu stark: Nach E_param ist der Vorteil von 16 Kandidaten bei gleicher Zeit nur für dit630 und unet630 belegt, nicht für old500. Korrigiert.
+- **V2 hat jetzt eine Kontrolle,** die den Gewinn durch den Cache vom Gewinn durch den Verzicht auf CFG trennt.
+- **Läuft unverändert:** W8-Screening bis gegen 23 Uhr, danach E2.1-T und E1.6 (Ende voraussichtlich 23.12. gegen 17 Uhr).
 ## 22.12.2026 14:51 MEZ · Claude Code #83 (und Vorprüfung #75)
 
 - **Entwurf des Abschlussberichts liegt vor:** [99_abschlussbericht.md](99_abschlussbericht.md). Er beantwortet RQ1 bis RQ3 mit dem heutigen Stand, nennt je Ergebnis den Prüfstatus und listet offene Punkte und deine Entscheidungen. Noch nicht unabhängig geprüft.

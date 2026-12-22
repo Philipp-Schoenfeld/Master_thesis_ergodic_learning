@@ -46,7 +46,16 @@ Write-Output "[$Stage] waiting for the E1.6 chain since $(Get-Date -Format o)"
 while (-not (Test-Path $gate) -and (Test-GateAlive)) { Start-Sleep -Seconds 120 }
 Write-Output "[$Stage] gate open at $(Get-Date -Format o), exit code file present: $(Test-Path $gate)"
 New-Item -ItemType Directory -Force $queue | Out-Null
-Set-Content -Encoding utf8 $req "e1_4_5_chain.ps1 $Stage requested at $(Get-Date -Format o)"
+# One GPU request at a time. Two chains can pass the empty-queue check together: then this one yields and waits
+# a random time, so that both cannot repeat it in lockstep.
+while ($true) {
+  while (@(Get-ChildItem $queue -Filter *.request).Count -gt 0) { Start-Sleep -Seconds 120 }
+  Set-Content -Encoding utf8 $req "e1_4_5_chain.ps1 $Stage requested at $(Get-Date -Format o)"
+  Start-Sleep -Seconds 10
+  if (@(Get-ChildItem $queue -Filter *.request).Count -eq 1) { break }
+  Remove-Item -Force $req
+  Start-Sleep -Seconds (Get-Random -Minimum 20 -Maximum 200)
+}
 try {
   if ($Stage -eq 'e14') {
     $ok = Invoke-Runner 'e1_4_factorial_val' @($ext, 'missions', '--exp_id', 'e1_4_factorial_val',

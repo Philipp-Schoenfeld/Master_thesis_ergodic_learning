@@ -183,7 +183,7 @@ Angegeben ist der Faktor im Fehler E_arclen, unter 1 ist das Netz besser. Alle R
 
 ### 4.6 Neue Varianten (W6, [Bericht](11_w6_varianten.md), ungeprüft)
 
-- **V1, bester von 16 Kandidaten:** senkt den Rohfehler auf das 0,49- bis 0,60-Fache. Bei gleicher Rechenzeit gewinnt nach E_arclen ein einzelner Kandidat mit mehr Adam-Schritten, nach E_param ist es umgekehrt. Nach der vorab festgelegten Regel nicht angenommen.
+- **V1, bester von 16 Kandidaten:** senkt den Rohfehler auf das 0,49- bis 0,60-Fache. Bei gleicher Rechenzeit gewinnt nach E_arclen ein einzelner Kandidat mit mehr Adam-Schritten, nach E_param ist es bei dit630 und unet630 umgekehrt, bei old500 nicht belegt. Nach der vorab festgelegten Regel nicht angenommen.
 - **V2, billigere Inferenz,** und **V3, Lenkung durch den Belief:** **offen**, vorbereitet, nicht gelaufen.
 
 ## 5 RQ3 · Frühere Aussagen im Test

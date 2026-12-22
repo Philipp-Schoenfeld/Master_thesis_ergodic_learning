@@ -50,8 +50,16 @@ function Invoke-Runner([string]$id, [string[]]$a) {
 Write-Output "[w6 $Stage] waiting for the E1.6 chain since $(Get-Date -Format o)"
 while (-not (Test-Path $gate) -and (Test-GateAlive)) { Start-Sleep -Seconds 120 }
 New-Item -ItemType Directory -Force $queue | Out-Null
-while (@(Get-ChildItem $queue -Filter *.request).Count -gt 0) { Start-Sleep -Seconds 120 }
-Set-Content -Encoding utf8 $req "w6_chain.ps1 $Stage requested at $(Get-Date -Format o)"
+# One GPU request at a time. Two chains can pass the empty-queue check together: then this one yields and waits
+# a random time, so that both cannot repeat it in lockstep.
+while ($true) {
+  while (@(Get-ChildItem $queue -Filter *.request).Count -gt 0) { Start-Sleep -Seconds 120 }
+  Set-Content -Encoding utf8 $req "w6_chain.ps1 $Stage requested at $(Get-Date -Format o)"
+  Start-Sleep -Seconds 10
+  if (@(Get-ChildItem $queue -Filter *.request).Count -eq 1) { break }
+  Remove-Item -Force $req
+  Start-Sleep -Seconds (Get-Random -Minimum 20 -Maximum 200)
+}
 Write-Output "[w6 $Stage] gate open at $(Get-Date -Format o)"
 try {
   if ($Stage -eq 'v2') {

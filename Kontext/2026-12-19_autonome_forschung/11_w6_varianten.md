@@ -1,12 +1,12 @@
 # W6 · Neue Varianten V1–V3
 
-Stand 22.12.2026 · Autor: Claude Code (#71) · **Status: noch nicht unabhängig geprüft.** V1 ist ausgewertet. V2 und V3 sind vorbereitet, aber noch nicht gelaufen.
+Stand 22.12.2026 · Autor: Claude Code (#71) · **Status: noch nicht unabhängig geprüft.** Es gibt nur eine [Vorprüfung durch den Autor](reviews/w6_precheck_77.md) ohne Urteil. V1 ist ausgewertet. V2 und V3 sind vorbereitet, aber noch nicht gelaufen.
 
 ## Kurzantwort
 
 | Variante | Frage | Stand |
 |---|---|---|
-| **V1** Bester von 16 Kandidaten | Lohnt sich die Auswahl? | **Roh ja, bei gleicher Rechenzeit nein.** Nach E_arclen ist ein einzelner Kandidat mit mehr Adam-Schritten besser. Nach E_param ist es umgekehrt. V1 ist nach der vorab festgelegten Regel **nicht angenommen**. |
+| **V1** Bester von 16 Kandidaten | Lohnt sich die Auswahl? | **Roh ja, bei gleicher Rechenzeit nein.** Nach E_arclen ist ein einzelner Kandidat mit mehr Adam-Schritten besser. Nach E_param ist es bei dit630 und unet630 umgekehrt, bei old500 ist kein klarer Unterschied nachweisbar. V1 ist nach der vorab festgelegten Regel **nicht angenommen**. |
 | **V2** Billigere Inferenz (CFG 1, Konditionierung nur einmal berechnet) | Gleiche Qualität in weniger Zeit? | Gespeicherte Daten reichen nicht. Lauf vorbereitet, geschätzt 3 h GPU. |
 | **V3** Belief-Guidance beim Sampling | Weniger Strecke bis zur Rekonstruktion? | Runner und Auswertung getestet, geschätzt 6–8 h GPU. |
 
@@ -32,7 +32,7 @@ Daten: E2.1 (VAL, 24 Dichten), E2.5 (CONF25, 25 Dichten), je drei Starts, Zeiten
 
 - Alle drei Tests auf Nichtunterlegenheit nach E_arclen scheitern (p_Holm = 1), auf VAL ebenso.
 - **Der gewählte Messpunkt gibt N = 1 etwas mehr Zeit.** Mit dem nächstniedrigeren Messpunkt bleiben die U-Nets klar unterlegen (Faktor 2,2 bei 200 Schritten für unet630, 3,4 für old500). Bei dit630 liegt N = 16 dann gleichauf: 1,04 [0,95; 1,16] gegen 50 Schritte.
-- **Das Ergebnis hängt vom Maß ab.** Adam minimiert hier E_arclen. Mehr Schritte helfen diesem Maß direkt, E_param dagegen kaum. Mehr Kandidaten verbessern beide. Diese Abhängigkeit gehört zur offenen Entscheidung E_param oder E_arclen.
+- **Das Ergebnis hängt vom Maß ab.** Adam minimiert hier E_arclen. Mehr Schritte helfen diesem Maß direkt, E_param dagegen kaum. Mehr Kandidaten verbessern beide. Bei old500 reicht das KI für E_param bis 1,00, und gegen 200 statt 500 Schritte liegt der Faktor bei 0,97 [0,84; 1,07]. Dort ist die Umkehr also nicht belegt. Diese Abhängigkeit gehört zur offenen Entscheidung E_param oder E_arclen.
 - **Bei gleicher Schrittzahl** bleibt der Auswahlgewinn erhalten: nach 25 Schritten 0,63–0,72, nach 1 000 Schritten 0,73–0,82 (E_arclen, CONF25). Nach E_param ist er bei 1 000 Schritten nicht mehr nachweisbar.
 - **Kein Merkmal des gelernten Priors:** 16 Strahlen statt einem bringen roh sogar mehr (0,42 auf CONF25).
 - **Grenze:** Die Zeiten stammen von zehn VAL-Formen, die Schrittzahl K′ ist zwischen gemessenen Budgets interpoliert. Bei den U-Nets dominiert die Inferenz für 16 Kandidaten (0,83 s gegen 0,13 s). Genau das verkleinert V2, deshalb wird V1b mit dem schnellen Sampler wiederholt.
@@ -43,11 +43,14 @@ Daten: E2.1 (VAL, 24 Dichten), E2.5 (CONF25, 25 Dichten), je drei Starts, Zeiten
 
 **Planung:** Die Streuung je Form ist groß (Standardabweichung 0,33–0,36 auf der Logskala). Selbst mit zehn Starts je Form erreicht der ±5-%-Test im günstigsten Fall nur 48 % Power. Er bleibt trotzdem registriert. Dazu kommt ein Endpunkt, der die praktische Frage direkt beantwortet: Ist CFG 1 besser, wenn die gesparte Zeit in Adam-Schritte fließt?
 
+**Kontrolle (explorativ, `V2b_cached`):** Der registrierte Vergleich läuft gegen das Original ohne Cache. Ein Vorteil könnte also allein vom Cache kommen. Deshalb wird CFG 1 zusätzlich gegen CFG 2 mit Cache bei gleicher Zeit verglichen. Das kostet keine GPU-Zeit.
+
 ## V3 · Belief-Guidance
 
 Das Netz wird während der Integration auf das Planungsziel und auf die erwartete Verringerung der Unsicherheit gelenkt (`belief_guidance.py`). Zwei Fassungen, mit Informationsterm (β = 1) und ohne (β = 0), je roh und mit 25 Adam-Schritten. Starts, Rauschen und Planer-Seeds sind mit E1.1 gepaart. Codehashes, Checkpoints und Protokoll stimmen mit E1.1 überein.
 
 - **Einschränkung:** Der beste Kandidat wird weiter nach der ergodischen Energie gewählt, nicht nach dem Informationsterm. Das kann den Effekt verkleinern.
+- **Der Informationsterm wirkt fast nur in den ersten Runden.** In sechs kurzen Testmissionen war sein Gradient in Runde 1 im Median 50- bis 98-mal so groß wie der des Planungsziels, in Runde 2 noch 1- bis 10-mal, in Runde 5 höchstens 0,22-mal. β = 1 heißt also: erst fast nur Information, später fast nur Ziel. Ein möglicher Nutzen ist deshalb vor allem in der frühen Phase zu erwarten.
 - Die Guidance bewertet die ganze Bahn, gefahren werden höchstens 5 Längeneinheiten.
 
 ## Reproduktion
