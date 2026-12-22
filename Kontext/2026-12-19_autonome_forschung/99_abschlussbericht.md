@@ -224,7 +224,7 @@ Archivanalysen in [05_rq3_reanalysis.md](05_rq3_reanalysis.md) (geprüft, explor
 [Literaturbericht](03_related_work.md).
 - **Kein Anspruch auf „erstmals“.** Die Suche war nicht erschöpfend.
 - **Nächste Arbeiten:** Aghazadeh et al. 2026 (arXiv 2605.13063) trainieren eine Abbildung je Zieldichte. Ebenfalls nah ist DIFF-IPPO (arXiv 2606.16780).
-- **Fehlende Vergleiche:** GP-konsistente gierige Informationsmaximierung, `smc`, TSVEC und Sun im Active Sensing (die beiden letzten folgen in E1.4), RIG-tree/MCTS und gelernte Informationsplaner. Die gierige Variante wurde vorab empfohlen, falls `igreedy` unter die besten drei kommt. Das ist eingetreten.
+- **Fehlende Vergleiche:** GP-konsistente gierige Informationsmaximierung, `smc`, TSVEC und Sun im Active Sensing (die beiden letzten folgen in E1.4), RIG-tree/MCTS und gelernte Informationsplaner. Die gierige Variante wurde vorab empfohlen, falls `igreedy` unter die besten drei kommt. Das ist eingetreten. Sie ist als `gpmi1` umgesetzt und registriert (E1.8), der Lauf steht aus.
 
 ## 8 Gefahren für die Gültigkeit
 

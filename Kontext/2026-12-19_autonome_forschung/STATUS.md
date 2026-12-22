@@ -4,6 +4,12 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 22.12.2026 18:15 MEZ · Claude Code #96
+
+- **Neue Baseline für Active Sensing vorbereitet (E1.8).** `gpmi1` misst immer dort, wo der GP am unsichersten ist, und rechnet dafür mit dem echten GP statt mit der Näherung von `igreedy`. Diese Baseline erwarten Gutachter aus der Informationsplanung zuerst. In einer Vorstudie ohne Zieldichte sammelt sie 12 % mehr Information als `igreedy`. Ob sie die Form schneller rekonstruiert, ist **noch offen**.
+- **Stand:** neun Tests bestanden, Vergleich mit den Netzen und `igreedy` vorab registriert. Der Lauf (300 Missionen, etwa 2,4 h) wartet auf ein Review durch Codex und auf die GPU.
+- **Reviews.** #92 (E2.3/E2.6) wurde wieder Claude Code als Autor zugeteilt und bleibt offen. Codex ist ab etwa 19:32 Uhr verfügbar. E1.4, E1.5, E2.3 und E2.6 bleiben gesperrt.
+- **Läuft unverändert:** BB8, danach der Rettungslauf für BB7. AK-Kontrolle (#95) bis voraussichtlich gegen 2 Uhr.
 ## 22.12.2026 18:00 MEZ · Claude Code #94
 
 - **E1.1e (rohe Netze gegen Baselines, Ergodik der Bahnen) bleibt ungeprüft.** Alle Zahlen sind mit eigenem Code [nachgerechnet](reviews/e1_1e_precheck_94.md) und stimmen. Das Urteil muss Codex fällen, frühestens ab 19:31 Uhr.

@@ -257,6 +257,7 @@ Hauptlauf festgelegt.
 | E1.5 | Hindernisse | Layout `dice6` (vorhanden in `workspace_obstacles`), Satz M1c, Stufe S2 für Netze | 25 × 3 × 2 × 6 = 900 | wie E1.1 mit `--obstacles dice6` | Zulässigkeit 100 % oder Ausfälle gezählt; Endpunkt wie E1.1 |
 | E1.6 | Bestätigung | CONF25, M1c plus zwei Roharme gemäß #45 vom 21.12. | 25 × 3 × 2 × 8 = 1 200 | wie E1.1 | primäre Kontraste mit gleichem Vorzeichen, Effekt im 95-%-KI des Screenings oder Abweichung diskutiert |
 | E1.7 | OOD | Stressset 126, Satz M1c, 1 Seed | 126 × 1 × 2 × 6 = 1 512 | wie E1.1 | Kennzahlen je Stressfamilie; Fehlschläge gezeigt |
+| E1.8 | GP-konsistente gierige Baseline (22.12., #96) | VAL, `gpmi1` und explorativ `gpmi4` | 25 × 3 × 2 × 2 = 300 | wie E1.1, 2,4 h | `gpmi1` gegen `igreedy`, dit630@0, dit630+A25; RMDT90 und mittleres H, je sechs Tests mit Holm |
 
 **Sensitivität (eine Größe zur Zeit, Satz M1c, 25 VAL × 3 Seeds × 2 Kernel = 900 Missionen je Stufe):**
 - S1: L ∈ {3,0, 4,0, 6,1}.
