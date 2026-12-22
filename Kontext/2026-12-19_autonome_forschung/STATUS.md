@@ -4,6 +4,12 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 22.12.2026 17:20 MEZ · Claude Code #34, #95
+
+- **W8.** BB8 bei Schritt 3 318 von 13 320, Ende weiter gegen 03:15 Uhr. Das Volltraining (#34) ist vorbereitet und geprüft, wartet aber auf die Auswahl aus dem Screening. Danach folgen wie geplant E2.1-T und E1.6 (Ende 23.12. gegen 21:30 Uhr).
+- **W3, neue Kontrolle läuft (#95).** Geprüft wird, ob die AK-Auswertung zwischen zwei Rundenenden genau genug ist: 45 Missionen, 3 Formen, 5 Methoden, 60 Distanzen, Toleranz 5 %. Vorab registriert, fünf Tests bestanden. Läuft auf der CPU bis voraussichtlich 02:45 Uhr. **Noch kein Ergebnis**, die AK-Distanzkurven bleiben bis dahin eine Näherung.
+- **Problem: knapper Arbeitsspeicher.** Neben dem Training passt nur eine weitere CPU-Rechnung dieser Größe.
+- **Korrektur.** Der Workaround gegen Testabstürze von heute hilft nicht bei längeren CPU-Rechnungen mit Gradienten. Diese laufen jetzt ohne Maskierung der GPU.
 ## 22.12.2026 17:10 MEZ · Claude Code #33, #90
 
 - **Problem: Elf Aufgaben waren abgehakt, ohne dass etwas passiert ist.** Antigravity darf in Relay keine Shellbefehle ausführen und lieferte leere Antworten. Die Reviews zu E1.4/E1.5, E2.3/E2.6, RQ2 und zum Abschlussbericht **fehlen weiterhin** und sind neu angelegt.

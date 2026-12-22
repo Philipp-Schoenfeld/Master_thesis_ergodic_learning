@@ -1,0 +1,36 @@
+{
+  "created": "2026-12-22T17:14:37",
+  "extra": {},
+  "fingerprint": "81925534ff1f570293973b36011ecc2fed5d8069282f8abddab5158ae0aa769f",
+  "git": {
+    "commit": "a2dbbca89036f4ffe2e3b85a6f7fa28ddba05ae0",
+    "dirty": true
+  },
+  "identity": {
+    "checkpoints": {},
+    "code": {
+      "ak_belief.py": "8a3f8184f8abba690f359ca9d5f7ba9b7eb33d7fade4817411a8ce124ff9d195",
+      "ak_refit_control.py": "e0c552fa3b64994cad6fb3bdd06de668ebc0ce9fa6ac21bd76c8d6d40fd70a0d",
+      "belief_metrics.py": "c394f24ac7ececfd72290418792523a92bed0721e533d15946cf493fcbaf98a6",
+      "h_ref.json": "fd18ae69aefbced47f4947dc453bbe57f02ab5d6a28af23edcce5f44728da28c",
+      "run_blind_missions.py": "73578dfee7cd5136a311cf9c129ce793be218ae26ed4d9ed02a659a477b34499"
+    },
+    "config": {
+      "ak_fit_iters": 200,
+      "d_max": 60.0,
+      "device": "cpu",
+      "kind": "ak_refit_control_v1",
+      "source": "bf9ea8e194522cdc79aa23dba42c99de1411b5ebb1343a5f51fb65f5732c0388",
+      "step": 1.0
+    }
+  },
+  "resumes": [
+    {
+      "git": {
+        "commit": "a2dbbca89036f4ffe2e3b85a6f7fa28ddba05ae0",
+        "dirty": true
+      },
+      "time": "2026-12-22T17:15:03"
+    }
+  ]
+}

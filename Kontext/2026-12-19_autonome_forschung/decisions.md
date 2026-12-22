@@ -705,3 +705,23 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 - **Native Abstürze der CPU-Tests erklärt.** Windows meldet seit dem 20.12. 57 Python-Abstürze, 54 davon in der bereits entladenen NVIDIA-Datei `nvdxgdmal64.dll`. Hardwarefehler (WHEA) stehen nicht im Protokoll. Auslöser ist `CUDA_VISIBLE_DEVICES=-1`: torch initialisiert den Treiber trotzdem. Mit `PYTORCH_NVML_BASED_CUDA_CHECK=1` wird er nicht geladen, danach liefen fünf von fünf Wiederholungen durch, vorher stürzten mindestens drei von vier ab. Das steht jetzt in `tests/conftest.py`. Die laufenden Ketten setzen die Variable nicht und sind davon nicht betroffen. Die drei Abstürze in `python312.dll` sind nicht einzeln geklärt. CPU-Aufrufe von Hand sollten beide Variablen setzen.
 - **Gerichtete Tests (#90).** `analyze_directional.py` nimmt die Richtung nur aus den gespeicherten VAL-Tabellen, rechnet Holm immer über die volle Familie und bricht ab, wenn die neu berechneten Differenzen nicht zur zweiseitigen Tabelle passen. F2 ist gerechnet und als nachträglich präzisiert markiert, F1 wartet auf E1.6.
 - **Zeitplan verschoben.** BB8 braucht 3,56 s je Update und endet gegen 03:15 Uhr statt 23 Uhr. E2.1-T und E1.6 verschieben sich entsprechend, E1.6 endet voraussichtlich am 23.12. gegen 21:30 Uhr. BB8 wird nicht abgekürzt, weil alle Kandidaten dasselbe Budget bekommen müssen.
+
+## 22.12.2026 17:20 MEZ · Claude Code #95 · AK-Kontrolle gegen Neuanpassung (P6, R1-m1), vor Sicht auf Abweichungen
+
+- **Frage.** Zwischen zwei Rundenenden nutzt die AK-Auswertung den letzten abgeschlossenen Fit. Wie stark weicht der Belief von dem ab, der entstünde, wenn die Runde bei D geendet hätte?
+- **Vergleich.** Neuanpassung bei D: gespeicherter Zustand und Adam-Momente des letzten Rundenendes, dann 200 Schritte auf allen Beobachtungen bis D. Das ist genau die Regel der Mission. Die Momente sind nicht gespeichert und werden aus der Fitkette ab dem gespeicherten Initialzustand neu gerechnet. Nach jeder Runde werden die Parameter auf den gespeicherten Zustand gesetzt. Die Abweichung der Kette vom gespeicherten Rundenende wird als Rauschgrenze (CPU gegen GPU) ausgewiesen.
+- **Formen:** digit_5, rand_ana_poly_complex_30, rand_gmm_complex_30. Je eine pro Familie, aus der schon in P9 festgelegten Stabilitätsliste. **Methoden:** dit630+A25, dit630@0, lin+A100, lawn, igreedy. **Seeds:** 0 bis 2. **Horizonte:** das volle Gitter D = 1 bis 60. Zusammen 45 Missionen.
+- **Primär:** Median über alle Zellen von |ΔH| / (H_0 − H_ref) ≤ 5 %. Bei Überschreitung gilt P6: AK nur an Rundenenden.
+- **Zusätzlich, ohne Einfluss auf das Urteil:** Median je Form, Methode und Horizont, 90-%-Quantil, vorzeichenbehaftete Differenz, der Abschnitt vor dem ersten Rundenende (dort gilt der ungefittete Initialzustand) getrennt, sowie Änderung von Zeit bis r ≥ 0,90 und RMDT. Fällt ein Teilbereich über 5 %, wird er als Einschränkung benannt.
+- Bei zu hoher Laufzeit wird nur die Zahl der Seeds gekürzt, in der Reihenfolge 0, 1, 2, und das vermerkt. E1.1 wird nur gelesen.
+### Nachtrag #95, 17:20 MEZ · Umsetzung und Start
+
+- Die Überschrift oben trägt eine zu späte Uhrzeit. Der Eintrag entstand gegen 17:08 Uhr, vor dem ersten Lauf auf Missionsdaten.
+- **Code:** `ak_refit_control.py`, fünf Tests bestanden. Einer prüft, dass die Neuanpassung bei D exakt eine Mission ergibt, deren Runde bei D endete, ein anderer, dass spätere Messungen nichts ändern.
+- **Rauschgrenze, eine Mission (digit_5, lawn, Seed 0):** Die auf der CPU nachgerechnete Fitkette trifft alle zwölf gespeicherten Rundenenden bis auf 3e-8. Die fehlenden Adam-Momente sind damit für diese Mission praktisch exakt rekonstruiert. Die Abweichungen zwischen den Rundenenden habe ich noch nicht angesehen.
+- **Ein Prozess statt zwei.** Mit zwei Prozessen blieben nur 0,5 GB RAM frei. Der zweite wurde nach drei Minuten beendet, damit das Training von BB8 nicht gefährdet ist. Dessen Exitcode in `ak_refit_b.log.exitcode` ist deshalb kein Rechenfehler.
+- **Korrektur zum Absturz-Workaround.** `PYTORCH_NVML_BASED_CUDA_CHECK=1` reicht nicht für CPU-Rechnungen mit `backward()`. Drei von drei Smoke-Läufen stürzten bei maskierter GPU ab, im einen mit Stacktrace innerhalb der Autograd-Engine. Vermutlich initialisiert sie den Treiber selbst. Ohne `CUDA_VISIBLE_DEVICES=-1` und mit `device='cpu'` lief derselbe Befehl durch und belegte keinen GPU-Speicher. **Regel:** Längere CPU-Rechnungen mit Gradienten ohne Maskierung starten.
+
+### #34 W8.3b, Stand 17:20 MEZ
+
+- Kein Volltraining gestartet. Die Auswahl der drei bis vier Kandidaten braucht BB8 und danach das Achsen-Screening. Planer, lokale Kette und sbatch-Skript sind fertig und seit #49 geprüft. Es gibt daran nichts vorzuziehen.

@@ -3,7 +3,9 @@
 With CUDA_VISIBLE_DEVICES=-1, torch.cuda.is_available() still initialises the NVIDIA driver, which loads
 and unloads nvdxgdmal64.dll. A leftover driver thread can later jump into the unloaded DLL (exit code
 -1073741819, reported in whatever Python code happens to run). The NVML-based check skips that
-initialisation. It must be set before torch checks for CUDA; the same variable helps CPU-only scripts.
+initialisation. It must be set before torch checks for CUDA; the same variable helps CPU-only scripts
+that never call backward(). It is not sufficient for longer CPU runs with gradients: they still crashed in
+the autograd engine with the GPU masked. Start those without CUDA_VISIBLE_DEVICES=-1 and use device='cpu'.
 """
 import os
 import pathlib
