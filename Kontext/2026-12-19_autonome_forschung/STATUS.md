@@ -4,7 +4,16 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
-## 22.12.2026 13:45 MEZ · Claude Code #70
+## 22.12.2026 13:50 MEZ · Claude Code #72 (Teil RQ2)
+
+- **W4 · Hauptauswertung zu RQ2 nachgeholt:** [10_rq2_prior.md](10_rq2_prior.md). Sie war geplant, stand aber in keinem Bericht. Noch nicht unabhängig geprüft.
+  - Eine einzelne Netzbahn hat ohne Optimierung nur 7–18 % des Fehlers einer geraden Linie, auf beiden Formsätzen.
+  - Gegen den stärksten einfachen Start (`tsp_fill`, kurze Rundreise durch die Maxima des Ziels) ist kein Rohvorteil nachgewiesen. old500 ist dort klar schlechter (Faktor 1,7 bzw. 2,3).
+  - Der Netzvorteil ist bei 25–100 Adam-Schritten am größten. Lange Verfeinerung verdoppelt den Ruck bei konstanter Geschwindigkeit.
+- **Lücke:** E2.3 (Hindernisse, fremde Formen) und E2.6 (ODE-Schritte, Poolgröße) sind noch nicht gelaufen. Teilaufgabe angelegt.
+- **Offen:** Der Entwurf des Abschlussberichts (#72) folgt in der nächsten Sitzung.
+
+## 22.12.2026 13:35 MEZ · Claude Code #70
 
 - **W3 · E1.4 und E1.5 sind startbereit, aber nicht gestartet.** E1.4 trennt den Nutzen des gelernten Starts vom Nutzen der Verfeinerung (1 650 Missionen, rund 18 h). E1.5 prüft Hindernisse (1 200 Missionen, rund 14 h). Regeln und Tests stehen in `decisions.md`. Vor dem Start prüft ein anderer Agent den Code (#73).
 - **Geprüft:** Der neue Lauf passt in Code, Modellen und Protokoll exakt zu E1.1 und lässt sich damit auswerten.

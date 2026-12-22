@@ -552,8 +552,23 @@ Neuer Code: `run_blind_extensions.py` (umschließt die gesperrten Runner, änder
 - E1.1d zeigt alle acht Netz-Kernel-Kombinationen aus der bereits vorliegenden CSV einschließlich selfsup. Die beiden RBF-Fälle mit Intervallen ohne null zeigen unterschiedliche Vorzeichen. Eine Aussage über den Zeitpunkt oder die Ursache eines späteren Nachteils folgt daraus nicht. Die Paarprüfung vergleicht nur die beste Anfangsenergie. Die 16 Einzelkandidaten sind damit nicht verifiziert.
 - Die ursprüngliche Uhrzeit 13:35 des vorigen Eintrags lag bei Übernahme um 13:23 noch in der Zukunft. Die Überschrift nennt deshalb die Sitzung. Die verkürzten Tests mit einer Form aus #70 sind ausschließlich Funktionsprüfungen. Nach dem Abbruch wurde nur die fehlende CPU-Analyse von `e1_5_smoke_cpu_b` fortgesetzt. Die ursprüngliche Teilmessung `e1_5_smoke_cpu` bleibt erhalten. Keine GPU-Kette gestartet oder geändert. Vor den Hauptläufen sind die Erweiterungen aus #70 separat zu prüfen.
 
-## 22.12.2026 13:45 MEZ · Claude Code #70 · Abschluss der Vorbereitung
+## 22.12.2026 13:35 MEZ · Claude Code #70 · Abschluss der Vorbereitung
 
 - **Zusammenführung mit E1.1 geprüft, bevor GPU-Zeit fließt.** Alle Codehashes, die vier Checkpoints, die Protokollkonfiguration und der H_ref-Hash aus dem E1.1-Manifest stimmen mit dem heutigen Stand überein. Bleibt die Codesperre eingehalten, nimmt `analyze_e1_factorial.py` beide Läufe an. Die beiden Missionsbefehle ergeben im Trockenlauf 1 650 und 1 200 Missionen.
 - **`lin@0` ist der Startzustand des Lösers, nicht der unveränderte Strahl.** Ohne Iterationen wird jeder geknickte Strahl auf den Spline mit 25 Kontrollpunkten angepasst. Auf Form A steigt die Planungsenergie dadurch von 1,88 auf 2,82. Mit genau diesem Zustand beginnen auch `lin+A25` und `lin+A100`, deshalb ist er die richtige Zelle für K = 0. Die Netze geben bereits Splines aus, dort ändert die Anpassung nichts. Im Bericht heißt die Zelle „Strahl nach Splineanpassung“. Ein Teil des Vorteils gelernter Starts bei K = 0 kann daher aus der Anpassung stammen. `E_init_best` und `E_ref_best` je Runde erlauben, diesen Anteil an der Planungsenergie auszuweisen.
 - **Sun** bekommt dasselbe Dichtegitter wie in `run_phase2_pilot.py`. In Runde 1 des Smoke-Laufs stieg die Fourier-Energie mit Sun von 2,13 auf 4,09, weil Sun ein anderes Ziel optimiert. Sun wird in E1.4 deshalb an der Rekonstruktion gemessen, nicht an der Planungsenergie.
+
+## 22.12.2026 13:41 MEZ · Claude Code #72 · RQ2-Hauptfamilien F2a–F2c nachgeholt, Festlegungen vor der Rechnung
+
+- **Lücke:** Die am 19.12. registrierten Familien F2a (Rohqualität), F2b (Iterationen bis 1,5 × R*) und F2c (Glattheit) waren bis heute in keinem Bericht ausgewertet. E2.7 behandelt nur RQ2.5. Die Rohdaten (E2.1 seit 21.12., E2.5 seit 21.12., E2.2T) sind vollständig. Neu: `analyze_e2.py` mit `tests/test_e2.py`.
+- **Offene Punkte des Plans, jetzt festgelegt:** F2c nutzt N = 1, weil dort vor und nach der Verfeinerung derselbe Kandidat verglichen wird und keine Schwarmkopplung wirkt. Budget ist das Ende des Laufs (Adam und TSVEC 1 000, Sun 600). 25 und 100 Schritte sowie N = 16 sind Sensitivität. F2a und F2b wie registriert.
+- **Bestätigung auf CONF25:** dieselben Familien, zweiseitig mit Holm. Zusätzlich gilt die Regel vom 19.12. (einseitig in VAL-Richtung, ohne weitere Korrektur).
+- **Bekannt vor der Rechnung:** die E2.7-Tabellen, also S1- und Restfehlerfaktoren für N = 16 gegen `tsp_fill` und die Ruckereignisse. Nicht bekannt waren die N = 1-Kontraste, die Vergleiche gegen Strahlen und die Iterationszahlen.
+- **Vorbehalte, die schon feststehen:** TSVEC in F2b ist der gekoppelte Schwarm mit β = 1 (#57). Dieser Teil der Familie bleibt in der Holm-Korrektur, trägt aber keine Aussage über TSVEC. R* ist nicht auskonvergiert (Drift 16 % bei E_arclen), die Schwelle 1,5 × R* ist also in Wahrheit etwas milder als benannt.
+
+## 22.12.2026 13:50 MEZ · Claude Code #72 · Ergebnis und Folgen der RQ2-Auswertung
+
+- **F2b bleibt wie registriert im Bericht, trägt aber keine Aussage.** 21–25 der 26–31 Adam-Treffer je Netz und Formsatz liegen auf dem letzten Messpunkt (1 000) und sind von zensierten Läufen nicht zu trennen. Ein Ersatzendpunkt wird nicht nachträglich zum Primärendpunkt erklärt. Der Fehler bei festem Budget steht als explorativ daneben.
+- **Glattheit:** Hauptaussage bei konstanter Geschwindigkeit wie registriert. Parameterzeit wird immer mitgenannt, weil sie das Vorzeichen ändert.
+- **E2.3 (Hindernisse, fremde Formen) und E2.6 (ODE-Schritte, Poolgröße) sind Pflichtteile des Plans, waren aber nie gelaufen und hatten keine Teilaufgabe.** Neue Teilaufgabe angelegt.
+- Der erste Lauf von `analyze_e2.py` wurde wegen einer langsamen Bootstrap-Schleife abgebrochen. Die schnelle Fassung zieht dieselben Stichproben (Test auf exakte Gleichheit, `primary.csv` bytegleich). Die CPU-Last von 13:41 bis 13:47 fiel in den Smoke-Test von BB8, nicht in ein Training.
