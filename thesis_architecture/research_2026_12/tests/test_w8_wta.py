@@ -20,6 +20,25 @@ def _build(reference, seed=0):
     return candidates.build_model('GF4', 'cpu', seed=seed, reference=reference)
 
 
+@pytest.mark.parametrize('reference', [f'BB{i}' for i in range(9)])
+def test_paired_head_layout(reference):
+    model = _build(reference).eval()
+    head = variants.wta_head(model)
+    assert head.layout == ('flat' if reference == 'BB7' else 'token')
+    source = torch.randn(16, NXI, ND, generator=torch.Generator().manual_seed(1000))
+    order = source[0].flatten()[:16].argsort()
+    cloud = torch.rand(256, 3)
+    start = torch.tensor([0.3, 0.4])
+    with torch.no_grad():
+        head.linear.weight.zero_()
+        head.linear.bias.copy_(torch.arange(16 * head.out))
+        pool = formulations.sample('wta', model, cloud, n=16, start=start, x0=source)
+    expected = torch.arange(16 * head.out).float().view(16, -1, ND)[order]
+    torch.testing.assert_close(pool[:, 1:], expected.expand(-1, NXI, -1)[:, 1:])
+    torch.testing.assert_close(pool[:, 0], start.expand(16, -1))
+    assert head.hypotheses is None
+
+
 def _perturb(model, std=0.05, seed=1):
     """Leave the zero-init regime so the hidden features depend on the condition."""
     g = torch.Generator().manual_seed(seed)

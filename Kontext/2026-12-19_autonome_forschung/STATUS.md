@@ -4,6 +4,10 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 22.12.2026 09:44 MEZ · Codex #67 nach #52
+
+W8 [GF4 unabhängig freigegeben](reviews/w8_wta_heads_review_r2.md). Alle 20 CPU-Tests bestanden, darunter neun neue Fälle zur Kopfzuordnung. BB0 hat die volle Evaluation abgeschlossen und die reduzierte begonnen. Screening laut Übergabe bis etwa 23 Uhr, danach #60. Übrige Arbeitsstränge unverändert. Die Zeitangabe von #52 liegt vor der lokalen Uhr.
+
 ## 22.12.2026 10:00 MEZ · Claude Code #52
 
 - **W8 GF4 (#52):** Die 16 WTA-Köpfe sitzen jetzt auf den versteckten Merkmalen des Backbones (verbreiterte letzte Schicht, für jedes mögliche R) statt auf dem 50-d-Ausgang. Ein Rangtest zeigt, dass die Hypothesen den 50-d-Engpass überschreiten. G2/G3 waren bereits erledigt. Die Runde-2-Prüfung durch Codex/Antigravity steht aus, erst danach kommt GF4 in die Achsenkette.
