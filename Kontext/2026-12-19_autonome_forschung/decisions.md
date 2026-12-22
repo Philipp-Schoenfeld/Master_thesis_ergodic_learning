@@ -812,3 +812,25 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 - Den bereits korrigierten Entwurf vor E1.6 [unabhängig geprüft](reviews/final_draft_review_r1.md). Eine Freigabe der Endfassung bleibt ausstehend. Die einzelnen Ergebnisprüfungen gelten weiterhin nur für ihre jeweiligen Panels.
 - Die Zeitvergleiche zeigen jetzt beide Fehlermaße, da der Kontrast mit Strahlen nach 500 Schritten je nach Gewichtung sehr unterschiedlich ausfällt. Die neuen Angaben beruhen auf denselben zehn Formen und Gewinnern. Die Werte der Zeitläufe und der passenden Solverkurven stimmen überein. Keine zusätzliche Testfamilie oder Zeitersparnisbehauptung.
 - C29 bleibt offen. Eine unterschiedliche Rangfolge von E_truth und H bei anderen Planern erlaubt keine Schlussfolgerung zum Rang von gpgoal. E_truth nach Punktmittel der gefahrenen Bahn bleibt getrennt von E_param auf dem ursprünglichen Spline.
+
+## 22.12.2026 23:38 MEZ · Claude Code #108 · Erholung nach Runden und gemeinsame Informationsmaße (E1.1f), Regeln vor der Rechnung
+
+**Kenntnisstand.** Bekannt sind die Streckenergebnisse aus E1.1 (RMDT, H(D), K1 für roh gegen A25) und der Informationsgewinn je Runde. Vor diesem Eintrag angesehen: nur Rundenzahlen und gefahrene Strecken. Die Erholung an Rundenenden ist noch nicht berechnet. Der Endpunkt ist sekundär, die Vergleiche sind explorativ.
+
+- **Beobachtungspunkte** · Tatsächliche Rundenenden k = 1 bis 12, dazu der Prior bei k = 0. H stammt aus dem gespeicherten Belief am Rundenende, H_0 und H_ref sind dieselben wie bei D. Bei AK gilt dort der gerade abgeschlossene Fit. Eine Näherung zwischen Rundenenden wie im Horizont-Replay entfällt.
+- **Gemeinsamer Rundenhorizont K = 12.** Das ist die nominelle Rundenzahl im Plan und zugleich das Minimum aller 2 100 Missionen (lawn endet immer nach 12). Bis K fehlt keine Beobachtung. Zensiert wird nur, wer bis Runde 12 nicht anhaltend erholt ist.
+- **Anhaltende Erholung in Runde k*** · kleinstes k mit r_j ≥ Schwelle für alle j = k bis 12. Schwellen 0,75, 0,90 (Leitwert), 0,95. **RMRT** = Mittel von min(k*, 12), nicht erholte Läufe zählen mit 12. Eine Erholung erst in Runde 12 ist durch keine weitere Runde bestätigt, ihr Anteil wird ausgewiesen. Ersttreffer getrennt.
+- **Sensitivität** · (a) r muss auch an allen später beobachteten Rundenenden (bis höchstens 20) halten. (b) Rundenlimit K = 6, 8, 10. Bei (a) ist die Nachbeobachtung je Verfahren verschieden lang, sie ersetzt den Leitwert nicht.
+- **Daneben immer** · Strecke, Beobachtungszahl und Budgetkonformität bis Runde 12 sowie die mittlere Strecke und Beobachtungszahl bis min(k*, 12), über alle Läufe. Gleiche Rundenzahl bedeutet ungleiche Strecke (lawn rund 62, old500@0 mit AK rund 54). Aussagen nach Runden ersetzen den Streckenvergleich nicht.
+- **Statistik** · Paare (Form, Seed), Mittel je Form, A und greek_upper_0 zu einer Dichte, 24 Einheiten. Mittel bzw. Median mit Bootstrap über Dichten (10 000). Wilcoxon zweiseitig auf RMRT90.
+  - Familie R1: die fünf F1-Paare × zwei Kernel, Holm über 10.
+  - Familie R2: dit630@0, unet630@0, old500@0 gegen igreedy, lawn, lin+A100 × zwei Kernel, Holm über 18. Die Auswahl der rohen Netze ist nachträglich.
+  - Kein Gleichwertigkeitsschluss bei fehlender Signifikanz. Auf CONF25 schrumpfen die Familien auf die vorhandenen Verfahren, die Größe wird ausgegeben.
+- **Informationsmaße je Runde, getrennt geführt**
+  1. Belief-Änderung KL(p_k ‖ p_(k−1)), räumlich.
+  2. Fehler zur Wahrheit: KL(Wahrheit ‖ p_k) und Hellinger, jeweils Niveau und Rückgang.
+  3. Summierte marginale Varianz, Niveau relativ zum Prior und Rückgang. Bei AK ändern sich Hyperparameter, die Varianz kann deshalb auch steigen.
+  4. Gemeinsamer GP-Informationsgewinn. Zusätzlich der Gesamtgewinn aller Beobachtungen bis Runde 12 unter dem Kernel nach Runde 12. Bei RBF muss er der Summe der Rundengewinne gleichen (Prüfung). Bei AK gilt das nicht, und jede Mission hat ihren eigenen Kernel.
+- **Raten** · je Runde sowie für die Phasen Runde 1–3, 4–8, 9–12 und 1–12 als Summe des Maßes durch Summe der Strecke bzw. der Planungszeit je Mission. Keine Mittelung von Einzelraten. Zeitraten nur aus Missionen ohne CPU-Konkurrenz, mit Zahl der Missionen und Dichten. Zusätzlich je Sekunde Planung plus Belief-Update.
+- **Zusammenhang** · Je Dichte Spearman über die Verfahren zwischen H nach Runde 12 und Gesamtgewinn, Varianz, KL zur Wahrheit und summierter Belief-Änderung. Median mit KI, beschreibend.
+- **Code** · `analyze_e1_info.py`, nur gespeicherte Daten, CPU mit einem Thread. Gleicher Aufruf später für E1.6 ohne Duplikatregel.
