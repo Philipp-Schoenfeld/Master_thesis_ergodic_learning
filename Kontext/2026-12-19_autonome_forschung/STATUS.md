@@ -4,6 +4,10 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 22.12.2026 18:20 MEZ · Claude Code #95
+
+- **AK-Kontrolle (#95) läuft weiter.** 4 von 45 Missionen sind fertig, je knapp 12 Minuten. Ende voraussichtlich gegen 2 Uhr am 23.12., danach folgt die Auswertung. Die Abweichungen wurden noch nicht angesehen.
+- **GPU:** Der Rettungslauf für BB7 trainiert seit 18:02 Uhr, BB8 macht danach weiter.
 ## 22.12.2026 18:15 MEZ · Claude Code #96
 
 - **Neue Baseline für Active Sensing vorbereitet (E1.8).** `gpmi1` misst immer dort, wo der GP am unsichersten ist, und rechnet dafür mit dem echten GP statt mit der Näherung von `igreedy`. Diese Baseline erwarten Gutachter aus der Informationsplanung zuerst. In einer Vorstudie ohne Zieldichte sammelt sie 12 % mehr Information als `igreedy`. Ob sie die Form schneller rekonstruiert, ist **noch offen**.
