@@ -4,6 +4,12 @@ Letzter Tagesbericht: [21.12.2026](tagesberichte/2026-12-21.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-22, 01:25 MEZ (Claude Code, #58 und #27)
+
+- **#27 R*-Drift abgeschlossen:** 8 × 6000 statt 16 × 3000 Adam-Schritte senken R* im Median um 5,6 % (E_param) und 16 % (E_arclen). Das liegt über der 5-%-Schwelle, R* ist also nicht voll konvergiert. Gepaarte Prior-gegen-Baseline-Kontraste sind davon nicht betroffen. Absolute Abstände zu R* und Schwellenquoten gelten als Untergrenzen ([09_e2_7.md, „R*-Drift“](09_e2_7.md)). R* bleibt eingefroren.
+- **#58 Peak-Zusatzversuch umgesetzt und getestet** (9 Tests bestanden, CPU-Smoke). Smoke-Befund: Der kleine ferne Nebenmodus wird fast immer schon vor der Optimierung besucht, verloren geht er erst im Solver, und bei Gewicht 0,05 ist Auslassen nach E_arclen sogar besser. Deshalb wurde vor dem Volllauf eine Deutungsregel über die Hülle der besten Pfade festgelegt. GPU-Lauf (≈ 1 h) nach unabhängigem Implementierungsreview. Status: pending review.
+- GPU: W8-Backbone-Screening läuft seit 01:03 (Kette `w8_screen_chain.ps1`), voraussichtlich ~12 h.
+
 ## Stand 2026-12-22, 01:00 MEZ (Claude Code, #57)
 
 - **TSVEC-Diagnose abgeschlossen** ([09_e2_7.md, „TSVEC-Diagnose“](09_e2_7.md)): Der Fehleranstieg von 100 auf 1 000 Schritte tritt nur im gekoppelten 16er-Pool bei beta = 1 auf. Ursache ist die Kernabstoßung: Bei kleiner Energie driftet der Schwarm auseinander. Mit einem Kandidaten fällt der Fehler weiter (Median ×0,65). Im Pool steigt er in 84–89 % der Zellen (Median ×2,3–2,6) und trifft gute Starts häufiger. In einer CPU-Probe auf 4 Zellen verschwindet der Anstieg mit beta = 100 weitgehend; ungekoppelt ist TSVEC dort monoton und am besten.

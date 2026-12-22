@@ -32,6 +32,9 @@ PILOT_MANIFEST = PILOT_ROOT / "evaluation_snapshots/e3b/manifest.json"
 
 
 def targets(split):
+    if split == "PEAK36":
+        from research_2026_12 import peak_shapes
+        return peak_shapes.load_peak36(64)
     if split == "CONF25":
         return confirm_shapes.load_conf25(64)
     if split == "stress":
@@ -342,6 +345,15 @@ def start_seed(a, seed):
     return seed if fixed is None else fixed
 
 
+def target_start(a, shape, seed, obstacle):
+    """Common truth-independent RQ2 start, except E2.7-P, which starts on the main mode."""
+    if a.shape_set == "PEAK36":
+        from research_2026_12 import peak_shapes
+        return peak_shapes.start_of(shape)
+    return blind.common_start(rng_streams.RngStreams("RQ2", shape, start_seed(a, seed)),
+                              obstacle).astype(np.float32)
+
+
 def read_reference(a, config):
     if not re.fullmatch(r"[a-zA-Z0-9_-]+", a.reference_id):
         raise ValueError("Invalid reference ID")
@@ -396,7 +408,7 @@ def teacher_matches(shapes, seeds):
 def parse(mode):
     p = argparse.ArgumentParser(description=f"Paired RQ2 {mode} experiment")
     p.add_argument("--exp_id", required=True)
-    p.add_argument("--shape_set", choices=["VAL", "CONF25", "stress"], default="VAL")
+    p.add_argument("--shape_set", choices=["VAL", "CONF25", "stress", "PEAK36"], default="VAL")
     p.add_argument("--shapes", help="Comma-separated target names")
     p.add_argument("--seeds", default="0" if mode == "timing" else "0,1,2")
     p.add_argument("--device", choices=["cpu", "cuda"], default="cuda")
@@ -423,6 +435,9 @@ def parse(mode):
     if not re.fullmatch(r"[a-zA-Z0-9_-]+", a.exp_id) or not 0 < a.max_minutes <= 1440:
         p.error("Invalid experiment name or time budget")
     a.seeds = list(map(int, a.seeds.split(",")))
+    if a.shape_set == "PEAK36" and (mode != "curves" or a.obstacles != "none" or a.reference_id
+                                    or a.fixed_start_seed is not None):
+        p.error("PEAK36 (E2.7-P) is a curves-only test without obstacles, R* or a start seed")
     if mode == "reference":
         a.methods, a.pools, a.steps = ["reference"], [16], [16]
         a.solvers = ["adam"]
@@ -481,9 +496,11 @@ def run(mode="curves", evaluate=curves):
                   beta=dict(adam=100, tsvec=1), grid=64, particles=256, cfg=2., length=LENGTH,
                   torch_version=str(torch.__version__), numpy_version=np.__version__,
                   gpu=torch.cuda.get_device_name() if a.device == "cuda" else None)
+    if a.shape_set == "PEAK36":
+        config["start_family"] = "PEAK36 main centre"
     refs = read_reference(a, config) if a.reference_id else {}
     files = blind.code_files()
-    for name in ("run_prior_quality", "build_reference", "time_end_to_end", "bench_cells",
+    for name in ("run_prior_quality", "peak_shapes", "build_reference", "time_end_to_end", "bench_cells",
                  "solver_adapters", "sun_refine", "tsvec_svgd", "obstacles", "tsp_tour",
                  "apply_cfm_belief", "ergodic_solver", "run_phase1_init_sensitivity",
                  "flow_matching_cond_particles_start", "flow_matching_cond_particles_dit"):
@@ -515,8 +532,7 @@ def run(mode="curves", evaluate=curves):
     jobs = list(itertools.product(shapes, a.seeds, a.methods, a.pools, a.steps))
     for index, (shape, seed, method, n, steps) in enumerate(jobs):
         streams = rng_streams.RngStreams("RQ2", shape, seed)
-        start = blind.common_start(rng_streams.RngStreams("RQ2", shape, start_seed(a, seed)),
-                                   obstacle).astype(np.float32)
+        start = target_start(a, shape, seed, obstacle)
         meta = dict(shape=shape, seed=seed, start_x=float(start[0]), start_y=float(start[1]),
                     layout=a.obstacles, method=method, pool=n, steps=steps)
         if getattr(a, "fixed_start_seed", None) is not None:
