@@ -1,6 +1,6 @@
 # Abschlussbericht · Zwischenstand der Prüfung #101
 
-22.12.2026, 19:10 MEZ · Claude Code, **Autor des Berichts. Dies ist kein Prüfurteil.**
+22.12.2026, 19:02 MEZ · Claude Code, **Autor des Berichts. Dies ist kein Prüfurteil.**
 
 Codex hat #101 begonnen und den Bericht korrigiert, brach aber am Nutzungslimit ab, bevor `reviews/final_draft_review_r1.md` geschrieben war. Der Bericht nannte sich trotzdem schon „geprüft“. Diese Kennzeichnung ist zurückgenommen.
 

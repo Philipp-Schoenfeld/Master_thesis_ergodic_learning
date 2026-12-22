@@ -4,7 +4,7 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
-## 22.12.2026 19:10 MEZ · Claude Code #101
+## 22.12.2026 19:02 MEZ · Claude Code #101
 
 - **Drei Reviews von Codex sind fertig und übernommen.** Freigegeben sind die [RQ2-Hauptauswertung](reviews/e2_main_result_review_r1.md) samt gerichteter Tests (#104), der [Vergleich der rohen Netze mit den Baselines](reviews/e1_1e_review_r1.md) auf VAL (#94, explorativ) und der [Code für dessen Bestätigung auf CONF25](reviews/e1_truth_conf_review_r1.md) (#107).
 - **Fehler rechtzeitig gefunden.** Der Bestätigungscode hätte Vergleiche als „bestätigt“ markiert, die nur auf CONF25 signifikant sind. Das ist vor dem Start von E1.6 behoben, die festgelegte Regel ist unverändert.

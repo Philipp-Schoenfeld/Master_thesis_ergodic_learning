@@ -289,7 +289,7 @@ Im Entscheidungsprotokoll steht kein ungelöster Streit zwischen den Agenten. Wa
 
 1. **Welches Maß ist in der Thesis primär?** Bei konstanter Fahrgeschwindigkeit empfehle ich E_arclen. Für eine Ausführung nach Spline-Parameter ist E_param sinnvoll. Beide Maße sollten nebeneinanderstehen. Die Auswahl der Metrik sollte sich nach der Ausführung richten und vor weiteren Vergleichen feststehen.
 2. **Welcher gelernte Planer steht im Active Sensing im Mittelpunkt?** Registriert war dit630+A25. Die rohen Pfade sind auf VAL besser. Ich empfehle, E1.6 abzuwarten.
-3. **Speicherplatz** · Am 22.12. gegen 19:05 Uhr waren auf C rund 65 GiB und auf G rund 15 GiB frei. Das lokale Ziel von 100 GB ist noch offen. [Inventar und Archivierungsstand](speicher_kandidaten.md).
+3. **Speicherplatz** · Am 22.12. gegen 19:00 Uhr waren auf C rund 65 GiB und auf G rund 15 GiB frei. Das lokale Ziel von 100 GB ist noch offen. [Inventar und Archivierungsstand](speicher_kandidaten.md).
 4. **Temporäre Testordner** · Für einige ältere Verzeichnisse unter `runs/` fehlen Leserechte. Inhalt und Löschbarkeit sind ungeprüft. Für die laufenden Analysen ist dort kein Eingriff erforderlich.
 5. **Volle W8-Trainings auf dem Cluster (optional).** Das entlastet den lokalen Rechner und geht erst, wenn das Screening die Auswahl eingefroren hat. Der genaue Befehlsblock steht in [w8/README.md](w8/README.md). Nichts davon wurde eingereicht. Lokal begonnene Läufe nicht doppelt starten.
 6. **Merge.** Alles liegt auf `research/autonomous-2026-12`. Ob und wann das nach `main` geht, entscheidest du.
