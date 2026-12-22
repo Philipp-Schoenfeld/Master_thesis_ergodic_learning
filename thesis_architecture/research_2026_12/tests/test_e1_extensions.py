@@ -1,0 +1,188 @@
+"""Tests of the E1.4 / E1.5 extension runner and analyses. CPU only, no networks, writes to tmp_path."""
+import copy
+import json
+
+import numpy as np
+import pytest
+import torch
+
+from research_2026_12 import analyze_e1_factorial as fac
+from research_2026_12 import analyze_e1_obstacles as obs
+from research_2026_12 import run_blind_extensions as ext
+from research_2026_12 import run_blind_missions as rbm
+
+
+def _args(*extra):
+    return rbm.build_parser().parse_args(['--exp_id', 'x', '--device', 'cpu', '--max_rounds', '2',
+                                          '--ak_fit_iters', '5', *extra])
+
+
+@pytest.fixture(scope='module')
+def truth():
+    return dict(rbm.load_shape_set('VAL', ['A'], 96))['A']
+
+
+@pytest.fixture(scope='module')
+def ctx():
+    return rbm.Context(_args())
+
+
+@pytest.fixture(scope='module')
+def ctx_obst():
+    return rbm.Context(_args('--obstacles', 'dice6'))
+
+
+def test_method_names():
+    assert ext.parse_method('lin@0') == dict(kind='rays', model=None, iters=0)
+    assert ext.parse_method('dit630+T40') == dict(kind='net', model='dit630', iters=40, solver='tsvec')
+    assert ext.parse_method('lin+S60')['solver'] == 'sun'
+    for m in rbm.M1:
+        assert ext.parse_method(m) == rbm.parse_method(m)
+    for bad in ('foo+T40', 'dit630+T0', 'dit630+X4', 'lin@5'):
+        with pytest.raises(ValueError):
+            ext.parse_method(bad)
+
+
+def test_base_methods_are_unchanged(ctx, truth):
+    """The extension must not alter a cell that E1.1 already contains."""
+    a = rbm.run_one_mission(ctx, 'rbf', 'A', truth, 0, 'lin+A100')[0]
+    pseed = int(rbm.rng_streams.RngStreams('E1', 'A', 0).seed_of('planner') % (2 ** 31 - 1))
+    b = rbm.run_one_mission(ctx, 'rbf', 'A', truth, 0, 'lin+A100',
+                            sources=ext.method_sources('lin+A100', ctx, pseed))[0]
+    np.testing.assert_array_equal(a['path_xy'], b['path_xy'])
+    np.testing.assert_array_equal(a['obs_val'], b['obs_val'])
+
+
+def test_solver_cells_share_the_candidates_and_reduce_the_objective(ctx, truth):
+    start = None
+    init = None
+    for m in ('lin@0', 'lin+T40', 'lin+U40', 'lin+S60'):
+        arr, s = rbm.run_one_mission(ctx, 'rbf', 'A', truth, 0, m, sources=ext.method_sources(m, ctx, 1))
+        start = arr['start'] if start is None else start
+        np.testing.assert_array_equal(arr['start'], start)
+        first = s['rounds'][0]
+        init = first['E_init_best'] if init is None else init
+        assert first['E_init_best'] == pytest.approx(init, rel=1e-6)
+        assert np.isfinite(arr['path_xy']).all()
+        np.testing.assert_allclose(arr['path_xy'][0], start, atol=1e-5)
+        # Only the uncoupled Gauss-Newton solver has to descend: swarm repulsion can raise the energy (#57).
+        if m == 'lin+U40':
+            assert first['E_ref_best'] < init
+
+
+def test_greedy_avoids_obstacles(ctx_obst, truth):
+    for m in ('igreedy', 'cgreedy'):
+        arr, s = rbm.run_one_mission(ctx_obst, 'rbf', 'A', truth, 0, m, sources=ext.method_sources(m, ctx_obst, 1))
+        f = obs.feasibility(arr['path_xy'], s['rounds'], ctx_obst.obst)
+        assert not f['collision'], f
+        assert max(r['realized_len'] for r in s['rounds']) <= 5.0 + 1e-3
+    with pytest.raises(NotImplementedError):
+        ext.method_sources('lin+T40', ctx_obst, 1)
+
+
+def test_missions_cli_restores_the_base_module(tmp_path):
+    before = rbm.parse_method, rbm.method_sources, rbm.code_files, rbm.protocol_config
+    args = ['--out_root', str(tmp_path), '--exp_id', 'e', '--methods', 'lin@0', '--kernels', 'rbf', '--shapes', 'A',
+            '--seeds', '0', '--max_rounds', '1', '--device', 'cpu']
+    assert ext.main(['missions', *args]) == 0
+    assert (rbm.parse_method, rbm.method_sources, rbm.code_files, rbm.protocol_config) == before
+    man = json.loads((tmp_path / 'e/manifest.json').read_text())['identity']
+    assert man['config']['extension']['tsvec']['settings'] == ext.TSVEC
+    assert {'run_blind_extensions.py', 'tsvec_svgd.py', 'sun_refine.py'} <= set(man['code'])
+    with pytest.raises(rbm.fingerprint.IncompatibleResumeError):
+        rbm.main([*args, '--resume', '--methods', 'lin+A100'])
+
+
+def test_obstacle_survey_stays_free_and_is_fingerprinted(tmp_path):
+    import workspace_obstacles as wo
+    obst = wo.make_obstacles('dice6')
+    path = ext.detour_boustrophedon(obst)(0.05, np.array([0.5, 0.5]))
+    assert wo.path_stats(path, obst)['pen_max'] == 0
+    assert ext.main(['href', '--obstacles', 'dice6', '--out_root', str(tmp_path), '--exp_id', 'h', '--shapes', 'A',
+                     '--kernels', 'rbf', '--seeds', '0', '--device', 'cpu']) == 0
+    cfg = json.loads((tmp_path / 'h/manifest.json').read_text())['identity']['config']
+    assert cfg['obstacles'] == 'dice6'
+    ref = json.loads((tmp_path / 'h/h_ref.json').read_text())['rbf']['A']
+    assert ref['H_ref'] < ref['H0']
+
+
+# --- factorial analysis -----------------------------------------------------------------------
+
+def _synthetic(prior=-6.0, refine=2.0, inter=5.0):
+    """Known additive structure: prior effect at K=0, refinement effect, interaction at K=100."""
+    rng = np.random.default_rng(0)
+    ms, hz = [], []
+    shapes = [f'rand_gmm_simple_{i}' for i in range(12)] + [f'g{i}' for i in range(12)]
+    for s in shapes:
+        for seed in range(3):
+            level = rng.normal(40, 3)          # shared by all methods: must cancel in the pairing
+            for k in fac.base.KERNELS:
+                for m in fac.CELLS + fac.SOLVER_CELLS:
+                    net = not m.startswith('lin')
+                    t = level + prior * net + refine * (not m.endswith('@0')) + inter * (net and m.endswith('A100'))
+                    ms.append(dict(kernel=k, method=m, shape=s, seed=seed, rec90=True, time90=t, rec75=True,
+                                   time75=t / 2))
+                    hz += [dict(kernel=k, method=m, shape=s, seed=seed, D=float(D), hellinger=t / 100)
+                           for D in (0, 10, 30, 50)]
+    return ms, hz
+
+
+def test_factorial_recovers_known_effects():
+    ms, hz = _synthetic()
+    t = fac.analyse(ms, hz, {}, 200)
+    assert len(t['e14_primary']) == 12 and {r['family_size'] for r in t['e14_primary']} == {6}
+    for r in t['e14_primary']:
+        assert r['median_diff'] == pytest.approx(5.0 if r['endpoint'] == 'RMDT90' else 0.05)
+        assert r['reject_holm'] and r['n_units'] == 24
+    by = {(r['effect'], r['net'], r['endpoint']): r['median_diff'] for r in t['e14_exploratory']}
+    assert by['prior_at_K0', 'dit630', 'RMDT90'] == pytest.approx(-6)
+    assert by['refinement_25_vs_0', 'lin', 'RMDT90'] == pytest.approx(2)
+    assert by['interaction_25_vs_0', 'old500', 'RMDT90'] == pytest.approx(0, abs=1e-9)
+    assert {(r['prior'], r['refinement']) for r in t['e14_reading']} == {('helps', 'hurts')}
+
+
+def test_factorial_rejects_incomplete_and_duplicate_cells():
+    ms, hz = _synthetic()
+    with pytest.raises(ValueError, match='incomplete|unpaired'):
+        fac.analyse(ms[:-1], hz, {}, 50)
+    with pytest.raises(ValueError, match='duplicate'):
+        fac.analyse(ms + ms[-1:], hz, {}, 50)
+
+
+def test_compatibility_guard():
+    man = dict(fingerprint='a', identity=dict(config=dict(d_max=60), checkpoints=dict(x='1'), code=dict(f='h')))
+    cfg = dict(version=1, d_max=60, step=1, ak_rule='causal', gp_noise=.05, lengthscale=.08, href_sha='r',
+               fingerprint='a')
+    other = copy.deepcopy(man)
+    other['identity']['config']['extension'] = {}
+    other['identity']['code']['new'] = 'n'
+    fac.check_compatible(man, other, cfg, cfg)
+    for path, val in (('config', dict(d_max=50)), ('code', dict(f='changed')), ('checkpoints', dict(x='2'))):
+        bad = copy.deepcopy(other)
+        bad['identity'][path] = val
+        with pytest.raises(ValueError):
+            fac.check_compatible(man, bad, cfg, cfg)
+    with pytest.raises(ValueError):
+        fac.check_compatible(man, other, cfg, dict(cfg, href_sha='other'))
+
+
+def test_collision_is_detected(ctx_obst):
+    import workspace_obstacles as wo
+    c = wo.arrays(ctx_obst.obst)[0][0]
+    rounds = [dict(obs_fallback=float('nan'), obs_viol_ref=float('nan'), realized_len=1.0)]
+    line = np.array([[c[0] - 0.2, c[1]], [c[0] + 0.2, c[1]]])     # both ends free, segment through the centre
+    assert obs.feasibility(line, rounds, ctx_obst.obst)['collision']
+
+
+def test_round1_contrast_requires_pairing():
+    from research_2026_12 import analyze_e1_round1 as r1
+    raw = {(f's{i}', j): dict(E_init=1.0 + i, log_E_plan=0.0, hellinger=0.4, realized_len=5.0, info_gain=10.0,
+                              info_gain_per_m=2.0) for i in range(8) for j in range(3)}
+    ref = {k: dict(v, log_E_plan=-0.5 - 0.01 * int(k[0][1:]), hellinger=0.4 + 0.001 * int(k[0][1:]))
+           for k, v in raw.items()}
+    rows = {r['outcome']: r for r in r1.contrast(raw, ref, {}, 100)}
+    assert rows['log_E_plan']['median_diff'] == pytest.approx(-0.535) and rows['log_E_plan']['n_refined_lower'] == 8
+    assert rows['hellinger']['spearman_E_vs_H'] == pytest.approx(-1)
+    ref['s0', 0]['E_init'] = 2.0
+    with pytest.raises(ValueError, match='not paired'):
+        r1.contrast(raw, ref, {}, 100)

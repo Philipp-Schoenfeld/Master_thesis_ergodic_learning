@@ -4,6 +4,19 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 22.12.2026 13:45 MEZ · Claude Code #70
+
+- **W3 · E1.4 und E1.5 sind startbereit, aber nicht gestartet.** E1.4 trennt den Nutzen des gelernten Starts vom Nutzen der Verfeinerung (1 650 Missionen, rund 18 h). E1.5 prüft Hindernisse (1 200 Missionen, rund 14 h). Regeln und Tests stehen in `decisions.md`. Vor dem Start prüft ein anderer Agent den Code (#73).
+- **Geprüft:** Der neue Lauf passt in Code, Modellen und Protokoll exakt zu E1.1 und lässt sich damit auswerten.
+- **Läuft:** W8-Screening (BB7 in der Auswertung, danach BB8, BB5, BB1, Ende gegen 23 Uhr). E2.1-T und E1.6 warten dahinter, Ende voraussichtlich 23.12. gegen 17 Uhr.
+
+## 22.12.2026 13:31 MEZ · Codex #69
+
+- **W3 · E1.6 wartet.** [Abschnitt 9](08_rq1_e1_1.md#9-e16-bestätigung-auf-conf25) enthält das Protokoll und die Befehle. Es gibt noch keine CONF25-Ergebnisse für RQ1. Das neue Tabellenprogramm prüfte auf VAL die Zuordnung aller 27.813 Runden und reproduzierte F1 und die Erholungstabelle. Der vollständige CONF25-Tabellenweg wurde synthetisch geprüft. Das Ergebnisreview folgt nach dem Lauf.
+- **W3 · Vorarbeiten aus Sitzung 104.** Die CPU-Auswertung der 16 verkürzten E1.5-Missionen auf Form A ist vollständig. Zusammen mit E1.4 und E1.6 bestanden 25 Tests mit einer bekannten TSVEC-Warnung zu einem schreibgeschützten NumPy-Array. E1.1d weist jetzt auch selfsup aus. Die Prüfung dieses Zusatzbefunds und die Freigabe von E1.4/E1.5 stehen aus.
+- **W8/W4 · Reihenfolge unverändert.** BB7 trainiert, danach folgen BB8, BB5 und BB1. Geschätztes Ende des Screenings gegen 23 Uhr. E2.1-T und E1.6 sind bereits eingereiht, zusammen voraussichtlich bis 23.12. gegen 17 Uhr. W0–W2 und W5–W7 unverändert.
+- **Übergabe.** #68 ist in `8a05ba0fd` gesichert. Für #69 und die Vorarbeiten aus #70 fehlt der Commit. Git verweigert in dieser Sitzung das Anlegen von `.git/index.lock`. Die neue Datei `runs/logs/e1_4_5_chain.ps1` liegt im ignorierten Logordner und muss einzeln mit `git add -f` aufgenommen werden.
+
 ## 22.12.2026 12:51 MEZ · Codex #68
 
 - **W3/W4** · [Auswertung von E1.6 und E2.1-T nach Korrekturen unabhängig freigegeben](reviews/e21t_e16_analysis_review_r1.md). Sieben CPU-Tests bestanden. Alle 16 bisherigen TSVEC-Kontraste reproduziert. Die Paarprüfung vergleicht jetzt jeden Start im Pool. Fünf der zehn VAL-Mediane sind null und erlauben keine Richtungsbestätigung.
