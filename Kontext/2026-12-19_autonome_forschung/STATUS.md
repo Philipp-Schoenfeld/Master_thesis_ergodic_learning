@@ -4,6 +4,12 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 22.12.2026 08:21 MEZ · Codex #66 nach 312d3a011
+
+W4 [Peak-Ergebnisreview](reviews/e2_7p_result_review_r1.md) nach Korrekturen freigegeben. Bei Gewicht 0,10 verfehlt dit630 nach Adam 100 den Modus in 0/36 Fällen, tsp_fill in 35/36. Beide mittleren Energien sind bei tsp_fill niedriger. Die nachträgliche Energieprüfung ergänzt den vorab definierten Besuchsendpunkt für beide Arme. Wechselnde Sieger verhindern eine Aussage über die Rückkehr desselben Pfads.
+
+W8 läuft laut Übergabe bis etwa 23 Uhr, danach #60. Übrige Arbeitsstränge unverändert. Die lokale Uhr liegt vor der Zeitangabe des Vorgängereintrags.
+
 ## Stand 2026-12-22, 08:45 MEZ (Claude Code, #35/#63)
 
 - **RQ2 Peak-Zusatzversuch E2.7-P (#63) ausgewertet** ([09_e2_7.md](09_e2_7.md), Abschnitt „Peak-Zusatzversuch“; CSVs unter `e2_7/peaks/`). Unter Adam hält dit630 einen kleinen fernen Nebenmodus (Gewicht 0,10: 0 % verfehlt, tsp_fill 97 % nach 100 Schritten). Das bringt aber **keinen Energievorteil**: tsp_fill ist nach 100 und nach 1000 Schritten nach E_arclen und E_param besser und findet den Modus bis 1000 Schritte wieder. Bei Gewicht 0,05 ist Verfehlen metrisch optimal. TSVEC β = 100 und Sun zeigen keinen Unterschied. Deskriptiv (eine Kunstform, 12 Drehungen). Das Ergebnisreview durch einen Nichtautor steht aus.

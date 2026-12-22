@@ -486,3 +486,7 @@ Korrektur zu #46 nach direkter Nachrechnung. Die Änderung mit zwei Zusatzseeds 
 - **TSVEC-Kontrolle β = 100** separat mit `analyze_peaks.py` ausgewertet (`e2_7/peaks/tsvec_b100_*`; Hülle aus Haupt- und Hüllenlauf, Klassen unverändert). Bei 100 Schritten sind die Arme identisch (36/36 gleich). Der Fristvorteil bei 0,05 liegt in der miss_optimal-Klasse und ist daher kein Vorteil.
 - **Hüllenlauf als Reproduktion:** Für Adam@100 ergibt `analyze_peaks.py` auf `e2_7p_envelope` dieselbe Kontrasttabelle wie im Hauptlauf. Die Auswertung bei 1000 Schritten liegt in `e2_7/peaks/envelope_adam1000_*`.
 - **Review:** Die Auswertung schrieb Claude Code (auch Autor von analyze_peaks), daher ist ein Ergebnisreview durch Codex oder Antigravity nötig (neue Teilaufgabe).
+
+## 22.12.2026 08:21 MEZ · Codex #66 nach 312d3a011
+
+W4 [Peak-Ergebnisreview](reviews/e2_7p_result_review_r1.md) nach Korrekturen freigegeben. Bei Gewicht 0,10 verfehlt dit630 nach Adam 100 den Modus in 0/36 Fällen, tsp_fill in 35/36. Beide mittleren Energien sind bei tsp_fill niedriger. Die nachträgliche Energieprüfung ergänzt den vorab definierten Besuchsendpunkt für beide Arme. Wechselnde Sieger verhindern eine Aussage über die Rückkehr desselben Pfads.
