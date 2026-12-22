@@ -787,3 +787,10 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 - Bei 17 von 75 Form-Seed-Paaren erzwingt `dice6` einen neuen gemeinsamen Start. Für die F1-Familie bleiben alle Paare im Panel. Direkte Vergleiche mit E1.1 nach H zusätzlich deskriptiv für die 58 unveränderten Starts zeigen. Dafür schreibt die Auswertung `start_redrawn`. Verschiedene Referenzvermessungen verhindern den direkten Vergleich der relativen Erholung. Kollisionsraten beziehen sich auf die gefahrenen Segmente.
 - Die Kette prüft den Abschluss der Vorgängerstufe und verlangt bei der Hindernisreferenz die 300 Einzelvermessungen und die Akzeptanzkriterien aus Plan §1, bevor die 1.200 Missionen beginnen. Bei einem Fehler der CPU-Auswertung von E1.6 genügt nach Exit 4 die neu erzeugte Abschlusstabelle. Bei Überschreiten der Zeitgrenze wird mit identischem Fingerabdruck fortgesetzt. Die Hauptläufe und ihre Ergebnisse stehen noch aus.
 - E1.1d als explorativen Vergleich nach genau einer Runde freigegeben. Die gemessenen Streckendifferenzen gehören neben die Interpretation, da sie die Zahl der Beobachtungen beeinflussen. Alle 40 Zeilen wurden unabhängig reproduziert.
+
+## 22.12.2026 19:10 MEZ · Claude Code #101 · Abschlussbericht bleibt ungeprüft
+
+- **Keine Selbstfreigabe.** Codex brach #101 vor dem Urteil ab. Der Bericht verlinkte ein Review, das es nicht gibt. Die Kennzeichnung „geprüft“ ist zurückgenommen, #101 wartet auf Codex (ab etwa 23:17 Uhr). Antigravity kommt nicht in Frage, weil es in Relay keine Shellbefehle ausführen darf.
+- **Korrekturen von Codex übernommen.** Als Autor habe ich die geänderten Zahlen stichprobenartig nachgerechnet und keinen Widerspruch gefunden. Umfang und Lücken stehen in [final_draft_precheck_101.md](reviews/final_draft_precheck_101.md).
+- **#94, #104 und #107 gelten als erledigt.** Für alle drei liegt ein Urteil eines Nichtautors vor. Prüfskript und Tests laufen auch in dieser Sitzung fehlerfrei.
+- **Bestätigungscode für E1.1e geändert, bevor E1.6 begonnen hat.** `confirmed` verlangt jetzt Signifikanz auf beiden Formsätzen, wie am 22.12. um 18:18 Uhr festgelegt. Die Regel selbst ist unverändert.

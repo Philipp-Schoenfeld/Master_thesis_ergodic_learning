@@ -19,6 +19,8 @@ import math
 import pathlib
 import sys
 
+import numpy as np
+
 _HERE = pathlib.Path(__file__).resolve().parent
 if str(_HERE.parent) not in sys.path:
     sys.path.insert(0, str(_HERE.parent))
@@ -62,7 +64,10 @@ def evaluate(val_contrasts, conf_contrasts, conf_missions, dup):
     for family, (endpoint, fn) in ENDPOINTS.items():
         fam = ad.directional_family(family, select(val_contrasts, endpoint), select(conf_contrasts, endpoint),
                                     unit_diffs(conf_missions, fn, dup), 'preregistered')
-        rows += [dict(r, endpoint=endpoint, status=status(r)) for r in fam]
+        for r in fam:
+            label = status(r)
+            rows.append(dict(r, endpoint=endpoint, status=label, conf_reject=r['confirmed'],
+                             confirmed=label == 'confirmed'))
     return rows
 
 
@@ -73,7 +78,45 @@ def load(run, tables):
     energy = ad.index(base.read_csv(tables / 'e_truth.csv'), ('kernel', 'shape', 'seed', 'method'))
     if {key(m) for m in missions} != set(energy) or len(missions) != len(energy):
         raise ValueError(f'{tables} does not match the missions of {run}')
-    return [{**m, **energy[key(m)]} for m in missions]
+    joined = []
+    for m in missions:
+        e = energy[key(m)]
+        if set(m).intersection(e) != {'kernel', 'shape', 'seed', 'method'}:
+            raise ValueError('energy table would overwrite mission data')
+        reached = m['final_cum_dist'] >= 60 - 1e-3
+        value = e['Earc_60']
+        if (reached and not (math.isfinite(value) and value > 0)) or (not reached and not math.isnan(value)):
+            raise ValueError(f'invalid E_truth availability at D=60 for {key(m)}')
+        joined.append({**m, **e})
+    return joined
+
+
+def verify_panel(missions, table, val):
+    """Reconstruct screening directions, family membership and paired denominators before confirmation."""
+    nets, bases = (truth.RAW, truth.BASELINES) if val else (NETS, BASELINES)
+    dup = base.DEFAULT_DUPLICATES if val else {}
+    for endpoint, fn in ENDPOINTS.values():
+        for kernel in base.KERNELS:
+            group = [r for r in table if r['family'] == 'raw_vs_baseline' and r['kernel'] == kernel
+                     and r['endpoint'] == endpoint]
+            index = ad.index(group, ('method_a', 'method_b'))
+            if set(index) != {(a, b) for a in nets for b in bases}:
+                raise ValueError(f'incomplete screening table for {kernel}/{endpoint}')
+            ps = []
+            for (a, b), row in index.items():
+                ms = truth.finite_pairs(missions, kernel, a, b, fn)
+                x, y = (base.mission_values(ms, kernel, m, fn) for m in (a, b))
+                d = base.paired_unit_diffs(x, y, dup)[1]
+                p = base.stats.wilcoxon_units(d)['p']
+                if (len(d) != (24 if val else 25) or row['n_pairs'] != len(x)
+                        or row['n_units'] != len(d) or row['family_size'] != len(group)
+                        or not math.isclose(np.median(d), row['median_diff'], abs_tol=ad.TOL)
+                        or not math.isclose(p, row['p'], abs_tol=ad.TOL)):
+                    raise ValueError(f'stale or incomplete contrast for {kernel}/{endpoint}/{a}/{b}')
+                ps.append(p)
+            for row, adjusted in zip(index.values(), base.stats.holm(ps)['p_adj']):
+                if not math.isclose(adjusted, row['p_holm'], abs_tol=ad.TOL):
+                    raise ValueError(f'stale Holm correction for {kernel}/{endpoint}')
 
 
 def main(argv=None):
@@ -89,8 +132,18 @@ def main(argv=None):
     cfg, _ = e1conf.read_panel(conf_run / 'analysis', 'CONF25')
     val, conf = (load(r, r / 'analysis' / a.tables) for r in (val_run, conf_run))
     e1conf.check_missions(conf, cfg['truth_sha256'])
+    names = {m['shape'] for m in val}  # VAL has a missions hash but no truth_sha256 map.
+    if (len(names) != 25 or {(m['kernel'], m['method'], m['shape'], m['seed']) for m in val} !=
+            {(k, m, s, i) for k in base.KERNELS for m in base.METHOD_ORDER
+             for s in names for i in range(3)}):
+        raise ValueError('incomplete VAL panel')
     contrasts = [base.read_csv(r / 'analysis' / a.tables / 'contrasts.csv') for r in (val_run, conf_run)]
+    verify_panel(val, contrasts[0], True)
+    verify_panel(conf, contrasts[1], False)
     rows = evaluate(*contrasts, conf, {})
+    for row in rows:
+        key = tuple(row['position'].split(' | '))
+        row['n_pairs'] = select(contrasts[1], row['endpoint'])[key]['n_pairs']
     shared = [m for m in val if m['method'] in e1conf.METHODS]
     ranks = [dict(r, panel=panel) for panel, ms, dup in
              (('VAL', shared, base.DEFAULT_DUPLICATES), ('CONF25', conf, {}))

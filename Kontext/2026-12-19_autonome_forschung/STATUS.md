@@ -4,6 +4,14 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 22.12.2026 19:10 MEZ · Claude Code #101
+
+- **Drei Reviews von Codex sind fertig und übernommen.** Freigegeben sind die [RQ2-Hauptauswertung](reviews/e2_main_result_review_r1.md) samt gerichteter Tests (#104), der [Vergleich der rohen Netze mit den Baselines](reviews/e1_1e_review_r1.md) auf VAL (#94, explorativ) und der [Code für dessen Bestätigung auf CONF25](reviews/e1_truth_conf_review_r1.md) (#107).
+- **Fehler rechtzeitig gefunden.** Der Bestätigungscode hätte Vergleiche als „bestätigt“ markiert, die nur auf CONF25 signifikant sind. Das ist vor dem Start von E1.6 behoben, die festgelegte Regel ist unverändert.
+- **Der Abschlussbericht ist noch nicht freigegeben (#101).** Codex hat ihn korrigiert, brach aber vor dem Urteil am Nutzungslimit ab. Der Bericht nannte sich schon „geprüft“, das ist zurückgenommen. Weiter geht es ab etwa 23:17 Uhr.
+- **Neue Einschränkung bei RQ2.** Ohne Hindernisse zählen auch Bahnen, die den Rand verletzen. Bei old500 sind nur 69 von 75 Einzelbahnen zulässig, bei dit630 und unet630 alle.
+- **Läuft:** Der BB7-Rettungslauf ist fertig und ausgewertet, BB8 trainiert seit 18:56 Uhr weiter. AK-Kontrolle (#95) bei 8 von 45 Missionen, Ende gegen 3 Uhr. E1.6 weiter erwartet am 24.12. gegen 6 Uhr.
+
 ## 22.12.2026 18:46 MEZ · Claude Code #100
 
 - **RQ1, Bestätigung auf CONF25 (#100) wartet auf E1.6.** Es gibt noch keine Ergebnisse. Die Entscheidungsregel steht seit 18:18 Uhr fest und bleibt unverändert, die Auswertung ist getestet.
