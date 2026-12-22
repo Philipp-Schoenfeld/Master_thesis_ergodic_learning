@@ -64,4 +64,4 @@ Das Netz wird während der Integration auf das Planungsziel und auf die erwartet
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_w6.py plan_v2 --out <neu>
 ```
 
-Tabellen: `w6/v1_val`, `w6/v1_conf`, `w6/v2_plan`. V2 und V3 laufen über `runs/logs/w6_chain.ps1 -Stage v2` und `-Stage v3`, **erst nach dem Implementierungsreview**.
+Tabellen: `w6/v1_val`, `w6/v1_conf`, `w6/v2_plan`. V2 und V3 laufen über `runs/logs/w6_chain.ps1 -Stage v2` und `-Stage v3`. Der Code ist freigegeben, beide Stufen starten in der registrierten Reihenfolge nach E1.6.

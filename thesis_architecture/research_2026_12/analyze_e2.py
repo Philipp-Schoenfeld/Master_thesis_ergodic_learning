@@ -238,6 +238,22 @@ def timing_table(rows, thresholds):
     return out
 
 
+def equal_time_table(cur, time_rows):
+    """Exploratory error ratios on the timing panel, dit630 (N = 16, 100 Adam steps) vs a baseline budget.
+
+    The baseline budgets are chosen from the measured seconds: rays get about twice the time, tsp_fill the same.
+    """
+    panel = {unit_key(r) for r in time_rows if int(r['pool']) == 16}
+    out = []
+    for b, it in (('ray', 500), ('tsp_fill', 100)):
+        for q in METRICS:
+            x, y = (cur.values(m, 16, 'adam', i, f'log_ratio_{q}') for m, i in (('dit630', 100), (b, it)))
+            out.append(add_factor(contrast({k: x[k] for k in panel}, {k: y[k] for k in panel}, kind='timing_panel',
+                                           solver='adam', pool=16, metric=q, a='dit630', iterations_a=100,
+                                           b=b, iterations_b=it)))
+    return out
+
+
 def write(path, rows):
     names = list(dict.fromkeys(k for r in rows for k in r))
     with open(path, 'x', newline='', encoding='utf-8') as fh:
@@ -265,8 +281,9 @@ def main(argv=None):
     write(out / 'arms.csv', arm_table(cur, thr))
     write(out / 'smoothness.csv', smooth_table(cur))
     if a.time_run:
-        write(out / 'timing.csv', timing_table(read(RUNS / a.time_run / 'timing.csv'),
-                                               read(RUNS / a.time_run / 'thresholds.csv')))
+        time_rows = read(RUNS / a.time_run / 'timing.csv')
+        write(out / 'timing.csv', timing_table(time_rows, read(RUNS / a.time_run / 'thresholds.csv')))
+        write(out / 'timing_error.csv', equal_time_table(cur, time_rows))
     for f in fams:
         for r in f:
             print(f"{r['family']} {r['solver']:5s} {r['a']:7s} vs {r['b']:9s} median {r['median_diff']:+.3f} "

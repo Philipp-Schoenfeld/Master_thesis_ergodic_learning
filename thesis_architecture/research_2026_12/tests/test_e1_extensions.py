@@ -227,3 +227,6 @@ def test_round1_contrast_requires_pairing():
     ref['s0', 0]['E_init'] = 2.0
     with pytest.raises(ValueError, match='not paired'):
         r1.contrast(raw, ref, {}, 100)
+    ref['s0', 0]['E_init'] = float('nan')
+    with pytest.raises(ValueError, match='invalid raw energies'):
+        r1.contrast(raw, ref, {}, 100)

@@ -4,7 +4,7 @@ Stand 22.12.2026 · Autor: Claude Code (#72) · **Status: noch nicht unabhängig
 
 ## Kurzantwort
 
-1. **Gegen einfache Starts hilft der gelernte Start deutlich.** Ohne Optimierung liegt eine einzelne Netzbahn beim 0,07- bis 0,18-Fachen des Fehlers einer geraden Linie, auf beiden Formsätzen und bei allen drei Netzen. Der Abstand schrumpft mit der Optimierung, bleibt aber nach 1 000 Adam-Schritten bestehen (Faktor 0,56–0,67).
+1. **Gegen einfache Starts hilft der gelernte Start deutlich.** Ohne Optimierung liegt eine einzelne Netzbahn beim 0,07- bis 0,18-Fachen des Fehlers einer geraden Linie, auf beiden Formsätzen und bei allen drei Netzen. Der Abstand schrumpft mit der Optimierung, bleibt aber nach 1 000 Adam-Schritten bestehen (Faktor 0,49–0,62 je Einzelbahn, 0,56–0,67 beim besten von 16 Kandidaten).
 2. **Gegen den stärksten einfachen Start (`tsp_fill`) ist kein Vorteil der Rohausgabe nachgewiesen.** `tsp_fill` legt eine kurze Rundreise durch die Maxima der bekannten Zieldichte. dit630 und unet630 liegen auf VAL gleichauf. old500 ist auf beiden Formsätzen schlechter, unet630 auf CONF25 knapp.
 3. **Die Verfeinerung zerstört einen Teil der Glattheit.** Bis zum Ende der Optimierung verdoppelt sich der Ruck der dit630-Bahn bei Adam und TSVEC, bei Sun steigt er auf das 1,8- bis 1,9-Fache. Nach 25 Adam-Schritten sind es nur 7 %. Das gilt für die Fahrt mit konstanter Geschwindigkeit. In der Zeitparametrisierung des Splines steigt der Ruck mit Adam nicht.
 4. **Praktische Folge:** Wenige Adam-Schritte (25–100) auf dem Netzstart nutzen den Vorteil am besten. Dort ist der Fehlerabstand noch groß und die Bahn noch glatt.
@@ -88,7 +88,7 @@ Gemessene Gesamtzeit mit Adam und N = 16, Median über zehn Formen (`e2_main/val
 | unet630 / old500 | 0,83 / 0,84 s | 0,90 / 0,91 s | 1,09 / 1,09 s | 2,09 / 2,12 s |
 
 - **dit630 gegen Strahlen:** Das Netz mit 100 Schritten braucht 0,69 s, Strahlen mit 500 Schritten 1,42 s. Trotz halber Zeit ist der Fehler des Netzes im Median beim 0,77-Fachen (besser auf 6 von 10 Formen). Das ist ein Hinweis, kein Nachweis.
-- **dit630 gegen `tsp_fill`:** gleiche Zeit bei 100 Schritten, Fehler im Median beim 0,67-Fachen (7 von 10 Formen).
+- **dit630 gegen `tsp_fill`:** gleiche Zeit bei 100 Schritten, Fehler im Median beim 0,67-Fachen (7 von 10 Formen). Beide Fehlerverhältnisse gelten für E_arclen und den besten von 16 Kandidaten. Ihre Intervalle schließen 1 ein (`e2_main/val/timing_error.csv`).
 - **unet630 und old500** zahlen rund 0,8 s allein für die Inferenz. In dieser Zeit schafft `tsp_fill` bereits über 100 Schritte.
 - Ein Zeitvergleich bis 1,5 × R* ist wegen der Sättigung nicht möglich.
 
@@ -127,7 +127,7 @@ Ruck bei konstanter Geschwindigkeit nach geteilt durch vor der Verfeinerung, der
 ```powershell
 # from the repo root, CPU, about one minute each; --out must not exist
 $k = 'Kontext/2026-12-19_autonome_forschung'
-.venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_e2.py --run e2_1_curves_val --time_run e2_2t_time_val --out $k/e2_main/<new>
+.venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_e2.py --run e2_1_curves_val --time_run e2_2t_time_val --out $k/e2_main/<new>  # incl. timing_error.csv
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_e2.py --run e2_5_curves_conf --out $k/e2_main/<new>
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_directional.py --family F2 --out $k/e2_main/<new>
 ```

@@ -89,6 +89,20 @@ def test_time_to_threshold_is_paired():
     assert r['faster_than_ray'] == 6 and r['reached'] == 1
 
 
+def test_equal_time_table_uses_the_timing_panel_and_budgets():
+    class Cur:
+        def values(self, method, pool, solver, it, column):
+            level = {('dit630', 100): 0.0, ('ray', 500): 1.0, ('tsp_fill', 100): 2.0}[method, it]
+            return {k: level for k in keys} | {('off', 'off', 0): 99.0}
+
+    timing = [dict(shape=f's{i}', seed='0', pool='16') for i in range(6)]
+    keys = [e2.unit_key(r) for r in timing]
+    rows = {(r['b'], r['metric']): r for r in e2.equal_time_table(Cur(), timing)}
+    assert rows['ray', 'E_arclen']['factor'] == pytest.approx(math.exp(-1))
+    assert rows['tsp_fill', 'E_param']['factor'] == pytest.approx(math.exp(-2))
+    assert all(r['n_pairs'] == 6 for r in rows.values())
+
+
 def test_fast_bootstrap_equals_the_shared_implementation():
     d = np.random.default_rng(3).normal(size=24)
     want, got = cluster_bootstrap_ci(d), e2.median_ci(d)

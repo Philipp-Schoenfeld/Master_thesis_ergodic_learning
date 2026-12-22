@@ -1,6 +1,6 @@
 # Abschlussbericht: Active Sensing und gelernter ergodischer Prior
 
-**Entwurf, Stand 22.12.2026, 15 Uhr · Claude Code (#83).** Der Bericht wächst mit den laufenden Experimenten. Fehlende Teile sind als **offen** markiert. Jedes Ergebnis trägt seinen Prüfstatus:
+**Entwurf, Stand 22.12.2026, 18:45 Uhr · Claude Code (#83, ergänzt durch #90, #36, #94 und Korrekturen aus dem Antigravity-Review).** Der Bericht wächst mit den laufenden Experimenten. Fehlende Teile sind als **offen** markiert. Jedes Ergebnis trägt seinen Prüfstatus:
 
 - **geprüft:** Ein anderer Agent hat Zahlen und Deutung freigegeben.
 - **ungeprüft:** ausgewertet, aber noch nicht unabhängig freigegeben. Nicht als gesichert zitieren.
@@ -62,6 +62,8 @@ Vollständig in [08_rq1_e1_1.md](08_rq1_e1_1.md). Grundlage sind 2 100 blinde Mi
 | Lawnmower | 0,64 | 48,0 | 0,04 | 59,6 | 44,2 |
 | Random Walk | 0,45 | 55,4 | 0,08 | 59,6 | 53,1 |
 
+Die Tabelle gewichtet alle 75 Läufe gleich, die doppelte Form zählt also zweimal (`summary.csv`). Mit 24 gleich gewichteten Dichten wie in den Tests (`stats/recovery_by_method.csv`) ändern sich die Anteile um höchstens 0,02 und die Strecken um höchstens 0,5. Bei AK liegen lin+A100 und dit630+A25 dann gleichauf (beide RMDT90 45,3).
+
 Die Werte der beiden Kernel sind nicht miteinander vergleichbar, weil jeder Kernel seine eigene Referenz hat. selfsup@0 gehört mit AK zu den schwächsten Planern (RMDT90 55,2). Es ignoriert den vorgegebenen Start.
 
 ### 3.2 Registrierte Vergleiche (geprüft, VAL)
@@ -84,7 +86,7 @@ Rang 1 nach medianem Hellinger-Fehler. **Fett:** Das Intervall des Abstands zum 
 | Strecke | AK | RBF |
 |---|---|---|
 | 5 | Lawnmower | dit630+A25 |
-| 10 | Lawnmower | **Lawnmower** |
+| 10 | **Lawnmower** | **Lawnmower** |
 | 15–20 | Lawnmower | **`igreedy`** |
 | 30 | **`igreedy`** | **`igreedy`** |
 | 45 | dit630@0 | old500@0 |
@@ -274,8 +276,8 @@ Archivanalysen in [05_rq3_reanalysis.md](05_rq3_reanalysis.md) (geprüft, explor
 | E2.7 mit Spitzentest und TSVEC-Diagnose | geprüft |
 | RQ3-Archivanalysen | geprüft |
 | W6, V1 und Code zu V2 und V3 | [#77 geprüft](reviews/w6_review_r1.md), Ergebnisse zu V2 und V3 offen |
-| Code zu E1.4, E1.5, E2.3, E2.6 | **offen** (#80, #81), Läufe bis dahin gesperrt |
-| W8 | BB4–BB8 warten auf Antigravity, TR1 **offen** |
+| Code zu E1.4, E1.5, E2.3, E2.6 | **offen** (#91, #103), Läufe bis dahin gesperrt |
+| W8 | BB4–BB8 nur [vom Mitautor geprüft](reviews/w8_backbones_review_r1.md), Urteil eines Nichtautors **offen**. TR1 **offen**. Zwischenergebnisse des Screenings ungeprüft (Abschnitt 6) |
 | dieser Bericht | **offen** |
 
 Im Entscheidungsprotokoll steht kein ungelöster Streit zwischen den Agenten. Was fehlt, sind Prüfungen.
@@ -296,7 +298,7 @@ Skripte unter `thesis_architecture/research_2026_12/`, Ausgaben unter diesem Ord
 | Tabelle oder Abbildung | Skript | Ausgabe |
 |---|---|---|
 | 3.1 (Tabelle) | `analyze_e1.py` | `runs/e1_1_main_val/analysis/summary.csv` |
-| 3.1 (Kurven), 3.2, 3.4, 3.5 | `analyze_e1_stats.py` | `runs/e1_1_main_val/analysis/stats/` |
+| 3.1 (Gewichtung nach Dichten), 3.1 (Kurven), 3.2, 3.4, 3.5 | `analyze_e1_stats.py` | `runs/e1_1_main_val/analysis/stats/` |
 | 3.2 (fünf Seeds) | `analyze_e1_s5.py` | `runs/e1_1_s5_ak/analysis/f1_adaptive_s5.csv` |
 | 3.3 (roh gegen verfeinert) | `analyze_e1_rounds.py`, `analyze_e1_round1.py` | `runs/e1_1_main_val/analysis/stats_rounds/`, `stats/round1_refinement.csv` |
 | 3.3 (roh gegen Baselines), 3.6 | `analyze_e1_truth.py --run e1_1_main_val --out <neu>` | `runs/e1_1_main_val/analysis/stats_truth/` |

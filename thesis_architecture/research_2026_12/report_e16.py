@@ -33,12 +33,15 @@ def check_protocol(val, panel, ref):
     if (settings(val) != settings(panel) or val["checkpoints"] != panel["checkpoints"]
             or any(panel["code"].get(k) != h for k, h in val["code"].items())):
         raise ValueError("VAL and CONF25 protocols, shared code or checkpoints differ")
-    cfg = panel["config"]
+    cfg, ref_code, ref = panel["config"], ref["code"], ref["config"]
     hashes = cfg["truth_sha256"]
     if (len(set(hashes.values())) != 25 or hashes != ref["truth_sha256"]
             or ref["shape_set"] != "CONF25" or ref["ds_survey"] != cfg["ds"] / 2
             or ref["noise"] != cfg["sensor"]["noise_std"]
-            or any(ref[k] != cfg["belief"][k] for k in ("ak_fit_iters", "lengthscale", "gp_noise"))):
+            or ref["truth_res"] != cfg["sensor"]["truth_res"]
+            or any(ref[k] != cfg[k] for k in ("family", "seg_budget", "device_type"))
+            or any(ref[k] != cfg["belief"][k] for k in ("ak_fit_iters", "lengthscale", "gp_noise"))
+            or any(panel["code"][k] != h for k, h in ref_code.items() if k in panel["code"])):
         raise ValueError("Incompatible CONF25 reference")
 
 
@@ -83,7 +86,7 @@ def check_export(path, expected):
     for row, target in zip(rows, expected):
         for field, value in target.items():
             if row[field] != value and not (isinstance(value, float) and np.isnan(value)
-                                             and np.isnan(row[field])):
+                                             and isinstance(row[field], float) and np.isnan(row[field])):
                 raise ValueError(f"Stale {field} in {path.name}")
     return rows
 
@@ -98,7 +101,7 @@ def build(root):
     if not all(load(d / "status.json")["complete"] for d in (run, ref)):
         raise ValueError("Incomplete missions or reference")
     check_protocol(*(load(d / "manifest.json")["identity"] for d in (val, run)),
-                   load(ref / "manifest.json")["identity"]["config"])
+                   load(ref / "manifest.json")["identity"])
     cfg, f1 = conf.read_panel(ad, "CONF25")
     _, screening = conf.read_panel(val / "analysis", "VAL")
     ms = base.read_csv(ad / "missions.csv")
@@ -107,6 +110,8 @@ def build(root):
     hfile = ref / "h_ref.json"
     if base._sha(hfile) != load(ad / "analysis_config.json")["href_sha"]:
         raise ValueError("Reference changed after replay")
+    if any(load(p)["n_boot"] != 10_000 for p in (stats / "stats_config.json", controls / "stats_rounds_config.json")):
+        raise ValueError("Statistics need 10 000 bootstrap draws")
     for stem in ("rounds_info", "horizons"):
         filename = stem + ".csv"
         digest = base._sha(ad / filename)

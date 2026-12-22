@@ -26,15 +26,17 @@ def test_full_report_and_stale_exports(tmp_path, monkeypatch):
     hashes = {f"conf_{s}": str(s) for s in range(25)}
     settings = dict(ak_fit_iters=200, gp_noise=.05, lengthscale=.08)
     dump(ref / "status.json", dict(complete=True))
-    dump(ref / "manifest.json", dict(identity=dict(config=dict(
-        shape_set="CONF25", truth_sha256=hashes, ds_survey=.04, noise=.05, **settings))))
+    shared = dict(family="E1", seg_budget=5.0, device_type="cuda")
+    ref_config = dict(shape_set="CONF25", truth_sha256=hashes, ds_survey=.04, noise=.05, truth_res=96,
+                      **shared, **settings)
+    dump(ref / "manifest.json", dict(identity=dict(config=ref_config, code=dict(belief="a", as_reference="r"))))
     h = dict(n_seeds=3, H0=.5, H_ref=.1, saturated=True, accept_spread=True)
     dump(ref / "h_ref.json", {k: dict.fromkeys(hashes, h) for k in base.KERNELS})
     for folder, panel in ((val, "VAL"), (run, "CONF25")):
-        cfg = dict(shape_set=panel, ds=.08, belief=settings, sensor=dict(noise_std=.05), d_max=60)
+        cfg = dict(shape_set=panel, ds=.08, belief=settings, sensor=dict(noise_std=.05, truth_res=96), d_max=60, **shared)
         if folder == run:
             cfg["truth_sha256"] = hashes
-        dump(folder / "manifest.json", dict(fingerprint=panel, identity=dict(config=cfg, code={}, checkpoints={})))
+        dump(folder / "manifest.json", dict(fingerprint=panel, identity=dict(config=cfg, code=dict(belief="a"), checkpoints={})))
         dump(folder / "status.json", dict(complete=True))
         ad = folder / "analysis"
         dump(ad / "analysis_config.json", dict(fingerprint=panel, step=1, d_max=60, ak_rule="causal",
@@ -56,11 +58,11 @@ def test_full_report_and_stale_exports(tmp_path, monkeypatch):
         hz = [dict(key, D=d, hellinger=.2) for key in keys for d in base.BEST_HORIZONS]
         base.write_csv(ad / "horizons.csv", hz)
         inputs = {n: base._sha(ad / f"{n}.csv") for n in ("missions", "rounds_info", "horizons")}
-        dump(stats / "stats_config.json", dict(inputs=inputs, d_max=60))
+        dump(stats / "stats_config.json", dict(inputs=inputs, d_max=60, n_boot=10_000))
         base.write_csv(stats / "f1_primary_contrasts.csv", base.primary_family(ms, 60, base.DEFAULT_DUPLICATES, 10_000))
 
     controls = ad / "stats_rounds"
-    dump(controls / "stats_rounds_config.json", dict(inputs={f"{k}.csv": v for k, v in inputs.items()}))
+    dump(controls / "stats_rounds_config.json", dict(n_boot=10_000, inputs={f"{k}.csv": v for k, v in inputs.items()}))
     pairs = [dict(kernel=k, net=n, n_pairs=75, n_units=25, p_holm=1) for k in base.KERNELS for n in report.conf.RAW_NETS]
     base.write_csv(controls / "k1_equal_rounds.csv", [dict(p, round=12, median_diff=0, ci_lo=0, ci_hi=0,
                                                          dist_diff_median=0, n_carried=0) for p in pairs])
@@ -76,6 +78,16 @@ def test_full_report_and_stale_exports(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="Stale"):
         report.build(tmp_path)
     raw.write_text(contents, encoding="utf-8")
+    for config, code in ((dict(ref_config, device_type="cpu"), dict(belief="a")), (ref_config, dict(belief="b"))):
+        dump(ref / "manifest.json", dict(identity=dict(config=config, code=code)))
+        with pytest.raises(ValueError, match="Incompatible CONF25 reference"):
+            report.build(tmp_path)
+    dump(ref / "manifest.json", dict(identity=dict(config=ref_config, code=dict(belief="a"))))
+    stored = report.load(controls / "stats_rounds_config.json")
+    dump(controls / "stats_rounds_config.json", dict(stored, n_boot=200))
+    with pytest.raises(ValueError, match="bootstrap draws"):
+        report.build(tmp_path)
+    dump(controls / "stats_rounds_config.json", stored)
     dump(ref / "h_ref.json", {})
     with pytest.raises(ValueError, match="Reference changed"):
         report.build(tmp_path)

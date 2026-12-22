@@ -15,6 +15,7 @@ Exploratory: no Holm correction, the question was raised by the E1.1 results.
 from __future__ import annotations
 
 import argparse
+import json
 import pathlib
 import sys
 
@@ -49,7 +50,10 @@ def first_round(rounds, info):
 def contrast(raw, refined, duplicates, n_boot):
     if raw.keys() != refined.keys():
         raise ValueError('unpaired missions')
-    dev = max(abs(raw[k]['E_init'] - refined[k]['E_init']) / raw[k]['E_init'] for k in raw)
+    e_raw, e_ref = (np.array([x[k]['E_init'] for k in raw], float) for x in (raw, refined))
+    if not (np.isfinite(e_raw).all() and np.isfinite(e_ref).all() and (e_raw > 0).all()):
+        raise ValueError('invalid raw energies in round 1')
+    dev = float((np.abs(e_raw - e_ref) / e_raw).max())
     if dev > INIT_RTOL:
         raise ValueError(f'round 1 is not paired: raw energies differ by {dev:.2g}')
     rows, diffs = [], {}
@@ -74,7 +78,8 @@ def main(argv=None):
     a = p.parse_args(argv)
     run = base.RUNS_ROOT / a.run
     data = first_round(base.read_csv(run / 'rounds.csv'), base.read_csv(run / 'analysis/rounds_info.csv'))
-    dup = base.DEFAULT_DUPLICATES if a.run.endswith('val') else {}
+    config = json.loads((run / 'manifest.json').read_text(encoding='utf-8'))['identity']['config']
+    dup = base.DEFAULT_DUPLICATES if config['shape_set'] == 'VAL' else {}
     rows = []
     for k in base.KERNELS:
         for net in NETS:
