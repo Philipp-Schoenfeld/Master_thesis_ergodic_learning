@@ -1,0 +1,92 @@
+{
+  "created": "2026-12-22T06:49:05",
+  "extra": {
+    "device": "cuda"
+  },
+  "fingerprint": "a94b8cb9fa480346518edd7e2c0dde08cb8e798e14361dc380a4ac2d6dae44ab",
+  "git": {
+    "commit": "1535514493ee083b15e351afa5fd7f90f6e25132",
+    "dirty": true
+  },
+  "identity": {
+    "checkpoints": {
+      "dit630": "f4fee97a7021448b63338e546fdd8fecddac487987a6321dd266174138b63b15",
+      "old500": "318cb7d69084d77d8c759f826ab90fb498a97d77fe42b668fc01a84ae1c28be9",
+      "selfsup": "5b8c97c67f1e4f4888cca305822b0b145a75d6f0a6a1c354aad1f51012e59cdb"
+    },
+    "code": {
+      "adam_svgd.py": "5e354ab4ca9463194c07f806d9f341d9a28a3d7f1bfab6c42d18ae44756bab28",
+      "apply_cfm_belief.py": "f846aaf53a543539f92470fb5a11fc4179b2ea5d3040870426f2b537f48f6a44",
+      "backbones_extra.py": "3dbdaeb3ec33cc54df4fc9877a2c638e57a0f7dd7ad3ab4afb4f7bbcdeb1fc79",
+      "candidates.py": "8614a4dd9bc382c182bcb377fb6dfdba6cc3b958f3c81a3707b9e3106a1eb83e",
+      "eval_w8.py": "06a443df2096bc62a828c985d437b4939a8ad6308bffe8ab322e45f181a625a9",
+      "flow_matching_cond_particles_dit.py": "5859734050eb72b5e5365ee7cbeab18ee3a8fc819faad5a7bb07cff4a127bb21",
+      "flow_matching_cond_particles_start.py": "c78db61d7e1abe21b767be08f8388f4968d411eae7360d31153dd1275baeec3d",
+      "formulations.py": "01c95c50fa5b6f2f24db201444b5840b754336b0309dcc750f5fc12ebcc41c39",
+      "model_registry.py": "a9ae7615b3bb2035fa7120d65ea9bdbde50bdf520c75de48765978b01dfcc81b",
+      "sampler_variants.py": "05b30f0e3019043cb4afe5763ea15372bfacd37b17c55654b152315c27d6c180",
+      "selfsup_model": "9e1b0f5dd64e27f775c151e3b57b632f9d1e34b127efa38955fa53ed8d21b25e",
+      "selfsup_planner.py": "7e2c5021efa2d0416cfc5b5b7395ebb92136c0bc56dba2707105bf37f7eb7cf5",
+      "solver_adapters.py": "b77f43b7d7acc0efa3c91e39d2785e4ce25fb3c63ea928ef04a36ec4f5a87b66",
+      "spectral": "2b22404b7075625fb2936953ef8372fe491546a2a792475c65bd2401b7db267e",
+      "unet2_model.py": "d5621e5844f89fb433957b565a806b7b2451e387da6a67c74c3044e98a8bd4e3",
+      "variants.py": "db17f8a2c360c07a2034ab3799309a4a8766c3843647cb3209380c4a8a76bbec",
+      "w8_frozen_panel.py": "e271468bea283aeab03d9db89c998566f3b88bfdf196d0a6fff9685919e40d54"
+    },
+    "config": {
+      "bom_sizes": [
+        1,
+        4,
+        16
+      ],
+      "cfg": 2.0,
+      "device": "cuda",
+      "grids": {
+        "conf_U0411": "2973ca689f6cfe63ba5b335db1b7519c16a05dd10ff56981970d82bdff6a7f09",
+        "conf_U0414": "54c479b1e156c44e72329877735a65dfa0da5d78d3fadcaaf8100d6ea8a49da7",
+        "conf_U0416": "9c0d662e97e45f76025fcd2c0a972038c311428164cda651064c38f525b4d05f",
+        "conf_U0418": "2d654f55dc356ffafb7bcb6069af4cdb155c978892478e38532b8931580623e7",
+        "conf_U0424": "09cafe1ecccf2f54eb2ea8bd85f499127435d0093b8278ee9e74c47552370eda",
+        "conf_U0426": "52f572c98833c83c9a4686fab284c77a7c6ff0d8ca8ca2a90927fa20164b9ee3",
+        "conf_U0428": "5d1d4952976c97e0a261adc7c7d64040e6e6a7e0d21e545afc8de5511b77920f",
+        "conf_U042F": "a19b2ac1b6dfa741cab6f94f3bc4db1f9a8d7ad7367fc7d1716dd504ec6b9ae9",
+        "conf_ana_poly_900006": "460822cdd7b38e39f1eb4aa846c42c8e6bc09afb14579e0bfefbbed1d42b5863",
+        "conf_ana_poly_900007": "bb46f01dc4ea4bf3cfbbd9518872cd782be7a9c07191b9d9c4c5f48290a6b207",
+        "conf_ana_poly_900008": "b19a791c27bba8ff5584f4a145e7d674ea54b7c5163663ef891bc65ab3691f33",
+        "conf_ana_poly_complex_900009": "e255f6c516ca7b29da7c96b5dd5e44d023be7d94c3e3ecf1411c62ebd81578b5",
+        "conf_ana_poly_complex_900010": "d96798c8b5b6d6afbd03e1b068552a3c033404a2442fc814dbd10e137f66bc07",
+        "conf_ana_poly_complex_900011": "b0e0d6f8f18c0220e5485c2b0ed3e2f0a9d772493ab844956dd1eda760642435",
+        "conf_ana_poly_complex_900012": "6d1e186fde06aa07e00882a4536b5a977335a621f7a2eb3268de95991d08a9fb",
+        "conf_gmm_900000": "f9af0049494771c9ebc6b0311a8b29e0d0e84453e5dd4b34381be9e0ea08c78c",
+        "conf_gmm_900001": "ae53c6f79142017a828e06062ba75b7f46f0863b9c69574f8ec8c6a8ab093781",
+        "conf_gmm_complex_900002": "ebea9ccc1322a3faddd9e590a135893b8cd29e02b1ab95d094ee1399d6e54a27",
+        "conf_gmm_complex_900003": "ec58e8b0bb2aded49879b8a367fbf016d5040a40a2ad4fc28cd068559a8c9c03",
+        "conf_gmm_complex_900004": "e4e77a1bd8bb399120cdff1f3ee232906ba89fda1123ea8a420b1240f6cf2518",
+        "conf_gmm_complex_900005": "d69d6a617e898d4b37d085f1dae3d6ea2981ec6230e41fa1d1b31bd0186038b3",
+        "conf_organic_900013": "156949ccf7094320adea602fd8711d7926fbb83b83e981954dbbc59002dc34fc",
+        "conf_organic_900014": "31ba71c17fded0f840de77b2c0e4f8500721d73b9e3b621084585a97464407b5",
+        "conf_organic_900015": "2a2faaf9ce099e22e19886b98d0ad6e0dad743a97b367a2252b95fe68729fcc9",
+        "conf_organic_900016": "301680b1f5a7bb1260114ef544be99fb555aa3d04bc02cf6f6b8bf5d4b7d7557"
+      },
+      "iters": {
+        "early": 25,
+        "refine": 200,
+        "steps": 16
+      },
+      "kind": "w8_frozen_panel",
+      "models": [
+        "dit630",
+        "old500",
+        "selfsup"
+      ],
+      "n_cand": 16,
+      "n_shapes": 25,
+      "pairing": "stageA: starts seed 42, particles 100+i, x0 1000+i",
+      "protocol": "full",
+      "shape_set": "CONF25",
+      "smoke": false,
+      "steps": 16
+    }
+  },
+  "resumes": []
+}

@@ -4,6 +4,17 @@ Letzter Tagesbericht: [21.12.2026](tagesberichte/2026-12-21.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-22, 07:15 MEZ (Claude Code, #46)
+
+- **S5-Eskalation abgeschlossen** ([08_rq1_e1_1.md §2a](08_rq1_e1_1.md)): AK dit630+A25 vs lawn über 5 Seeds Median Δ RMDT90 −1,20 [−3,20; +0,30], p_Holm = 0,77. Kein Nachweis eines Vorteils des gelernt-ergodischen Planers gegenüber lawnmower bei AK; die neuen Seeds allein zeigen 0,0. Gleichwertigkeit ebenfalls nicht belegt. Abschnitt wartet auf ein Nichtautor-Review.
+- **GPU:** S5/Peak-Kette (Exit 0, 06:41) und eingefrorene CONF25-Panels (75 Zeilen vollständig, 06:53) fertig. Das W8-Screening läuft wieder (BB3 ausgewertet, jetzt BB0; Rest bis ca. 23:00). Peak-Ergebnisse liegen unter `e2_7/peaks/`, der Bericht (#63) folgt.
+
+## Stand 2026-12-22, 05:17 MEZ (Codex, #36)
+
+- [Architekturstudie](07_architecture_study.md) als Zwischenbericht mit 23 CPU-Kurztests, Lernkurve und Dichteintervallen für BB2. Alle 14 gemeinsamen Kennzahlen stimmen mit der Screening-Tabelle überein. Ergebnisreview offen.
+- BB2 erreicht Q = 0,1046 [0,0614 bis 0,1373] bei einem Trainingsseed. Nach Adam sinkt der Ruck in Parameterzeit und steigt bei konstanter Geschwindigkeit. Die Wahl von R bleibt offen.
+- BB3 ist trainiert. S5 läuft, danach Peaks und eingefrorene Vergleichsmodelle bis voraussichtlich 08:00. Anschließend BB3-Auswertung und übrige Backbones bis etwa 23:00. W0–W7 unverändert. Vollbudget und CONF25 bleiben Voraussetzungen für die Architekturentscheidung.
+
 ## Stand 2026-12-22, 05:15 MEZ (Claude Code, #35 vorgezogen)
 
 - **W8.3c (#35):** Die eigentliche CONF25-Bestätigung wartet auf die Vollbudget-Modelle (ab ~10.01.). Vorgezogen: (1) die 75 eingefrorenen Vergleichszeilen dit630/old500/selfsup auf CONF25 sind gekettet (`runs/logs/w8_frozen_conf25_chain.ps1`), sie laufen direkt nach der S5/Peak-Kette (~07:00) für ~30–60 min per Vorrangprotokoll, danach setzt das W8-Screening fort; (2) neuer Adapter `research_2026_12/w8_planner.py`, der einen W8-Checkpoint als Planer in die RQ1/RQ2-Runner einsteckt (3 Tests bestanden, CPU-Smoke mit BB2 erfolgreich). Die Runner werden erst bei #35 verdrahtet, damit laufende Fingerprints unverändert bleiben.
