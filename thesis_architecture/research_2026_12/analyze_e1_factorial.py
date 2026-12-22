@@ -151,9 +151,9 @@ def effect_row(values, kernel, label, terms, endpoint, duplicates, n_boot, shape
     if endpoint in PHASES and 'last_observed' in values[kernel, terms[0][1]]:
         short = sum(values[kernel, m].get('last_observed', {}).get(key, 60) < PHASES[endpoint][1]
                     for _, m in terms for key in d)
+        extra.update(short_window_missions=short, p_observed=w['p'])     # descriptive only
         if short:
             w['p'] = 1.0
-        extra['short_window_missions'] = short
     return dict(kernel=kernel, effect=label, endpoint=endpoint, **extra,
                 terms=' '.join(f'{"+" if s > 0 else "-"}[{m}]' for s, m in terms),
                 n_units=len(units), n_pairs=len(d), n_nonzero=int(np.count_nonzero(u)),

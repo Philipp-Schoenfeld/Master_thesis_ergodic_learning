@@ -1,8 +1,9 @@
 """E1.1d (exploratory): what do 25 refinement steps change in round 1 of the blind missions?
 
 Round 1 is the only exactly paired round: raw (`X@0`) and refined (`X+A25`) missions share the start,
-the planning target and the 16 raw candidates (checked: identical best raw energy). Later rounds are
-planned from different beliefs. Per network and kernel, over base shapes (seeds averaged, duplicate
+the planning target and the random streams of the 16 raw candidates (checked: equal best raw energy,
+which does not prove that all 16 are identical). Later rounds are planned from different beliefs.
+Per network and kernel, over base shapes (seeds averaged, duplicate
 density merged), refined minus raw:
     planning energy of the driven prefix (log ratio), Hellinger(truth, belief) after the round, joint GP
     information gain of the round (per unit length), driven length;

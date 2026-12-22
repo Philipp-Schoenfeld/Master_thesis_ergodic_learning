@@ -176,6 +176,7 @@ def test_truncated_mean_cannot_trigger_a_claim():
     affected = [r for r in tables['e14_primary'] if r.get('short_window_missions')]
     assert len(affected) == 1
     assert affected[0]['p_holm'] == 1 and affected[0]['family_size'] == 6
+    assert affected[0]['p_observed'] < 0.05                # kept for the report, not used for the decision
     assert affected[0]['kernel'] == ms[0]['kernel'] and affected[0]['net'] == 'dit630'
     assert next(r for r in tables['e14_reading'] if r['kernel'] == ms[0]['kernel']
                 and r['net'] == 'dit630' and r['endpoint'] == 'H_mean')['prior'] == 'unresolved'

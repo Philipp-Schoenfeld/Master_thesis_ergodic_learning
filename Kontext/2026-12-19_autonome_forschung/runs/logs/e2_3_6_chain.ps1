@@ -1,10 +1,10 @@
-﻿param([Parameter(Mandatory = $true)][ValidateSet('steps', 'ood', 'obs')][string]$Stage, [switch]$DryRun)
+param([Parameter(Mandatory = $true)][ValidateSet('steps', 'ood', 'obs')][string]$Stage, [switch]$DryRun)
 Set-Location 'C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning'
 # Mandatory RQ2 runs that were never executed: E2.6 (steps) and E2.3 (ood = stress set, obs = four obstacle
 # layouts), one stage per call so that other chains can use the GPU in between. Pre-registration, cost and
 # reading rules: decisions.md 22.12.2026 (#76).
 # DO NOT START before the non-author implementation review of #76 approves. -DryRun only prints the commands.
-# Gate: e1_6_conf_chain.log.exitcode, or that chain's process no longer exists; then no other gpu_queue request.
+# Gate: e1_6_conf_chain.log.exitcode must exist; then no other gpu_queue request.
 # Exit codes: 0 done, 3 runs incomplete, 4 analysis failed.
 $py = '.venv/Scripts/python.exe'
 $k = 'Kontext/2026-12-19_autonome_forschung'
@@ -52,17 +52,10 @@ if ($DryRun) {
   exit 0
 }
 
-function Test-GateAlive {
-  @(Get-CimInstance Win32_Process -Filter "Name like 'powershell%'" |
-    Where-Object { $_.CommandLine -match '-File .*e1_6_conf_chain\.ps1' }).Count -gt 0
-}
-function Get-OtherRequest {
-  @(Get-ChildItem $queue -Filter *.request | Where-Object { $_.Name -ne "e2_$Stage.request" })
-}
 function Wait-Free {
   $free = 0
   while ($free -lt 2) {
-    $busy = @(Get-CimInstance Win32_Process -Filter "Name like 'python%'" |
+    $busy = @(Get-CimInstance Win32_Process -Filter "Name like 'python%'" -ErrorAction Stop |
               Where-Object { $_.CommandLine -match $pattern })
     if ($busy.Count -gt 0) { $free = 0; Start-Sleep -Seconds 120 } else { $free += 1; Start-Sleep -Seconds 60 }
   }
@@ -88,15 +81,20 @@ function Invoke-Runner([string]$id, [string]$script, [string[]]$a) {
 }
 
 Write-Output "[e2 $Stage] waiting for the E1.6 chain since $(Get-Date -Format o)"
-while (-not (Test-Path $gate) -and (Test-GateAlive)) { Start-Sleep -Seconds 120 }
+while (-not (Test-Path $gate)) { Start-Sleep -Seconds 120 }
 New-Item -ItemType Directory -Force $queue | Out-Null
+# One GPU request at a time. Two chains can pass the empty-queue check together: then this one yields and waits
+# a random time, so that both cannot repeat it in lockstep.
 while ($true) {
-  while ((Get-OtherRequest).Count -gt 0) { Start-Sleep -Seconds 120 }
-  Set-Content -Encoding utf8 $req "e2_3_6_chain.ps1 $Stage requested at $(Get-Date -Format o)"
+  while (@(Get-ChildItem $queue -Filter *.request).Count -gt 0) { Start-Sleep -Seconds 120 }
+  # Create exclusively so two invocations of the same stage cannot share a request.
+  New-Item -ItemType File -Path $req -Value "e2_3_6_chain.ps1 $Stage requested at $(Get-Date -Format o)" -ErrorAction Stop | Out-Null
   Start-Sleep -Seconds 10
-  # Two chains can pass the empty-queue check at the same time: this one yields and waits again.
-  if ((Get-OtherRequest).Count -eq 0) { break }
+  # A failed listing counts as a conflict: aborting here would leave the request behind and block the queue.
+  $n = try { @(Get-ChildItem $queue -Filter *.request -ErrorAction Stop).Count } catch { 99 }
+  if ((Test-Path $req) -and $n -eq 1) { break }
   Remove-Item -Force $req
+  Start-Sleep -Seconds (Get-Random -Minimum 20 -Maximum 200)
 }
 Write-Output "[e2 $Stage] gate open at $(Get-Date -Format o)"
 try {

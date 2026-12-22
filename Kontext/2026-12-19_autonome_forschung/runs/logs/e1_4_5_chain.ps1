@@ -49,7 +49,9 @@ while ($true) {
   # Create exclusively so two invocations of the same stage cannot share a request.
   New-Item -ItemType File -Path $req -Value "e1_4_5_chain.ps1 $Stage requested at $(Get-Date -Format o)" -ErrorAction Stop | Out-Null
   Start-Sleep -Seconds 10
-  if ((Test-Path $req) -and @(Get-ChildItem $queue -Filter *.request -ErrorAction Stop).Count -eq 1) { break }
+  # A failed listing counts as a conflict: aborting here would leave the request behind and block the queue.
+  $n = try { @(Get-ChildItem $queue -Filter *.request -ErrorAction Stop).Count } catch { 99 }
+  if ((Test-Path $req) -and $n -eq 1) { break }
   Remove-Item -Force $req
   Start-Sleep -Seconds (Get-Random -Minimum 20 -Maximum 200)
 }

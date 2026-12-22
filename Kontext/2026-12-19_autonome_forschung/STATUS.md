@@ -4,6 +4,12 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 22.12.2026 17:45 MEZ · Claude Code #91
+
+- **E1.4 und E1.5 bleiben gesperrt.** Die PrÜfung muss Codex abschließen, weil Claude Code den Code geschrieben hat. Die [VorprÜfung](reviews/e1_4_5_precheck_91.md) ist fertig und verkÜrzt sie. Das kostet derzeit keine Zeit, da beide Läufe ohnehin erst nach E1.6 (24.12. gegen 6 Uhr) beginnen können.
+- **Auswertung in voller Größe geprobt.** Mit umbenannten echten E1.1-Missionen laufen beide Auswertungen durch. Alle zwölf Haupttests und die Kollisionsberechnung stimmen mit unabhängigen Nachrechnungen Überein. Die Korrekturen von Codex sind in Ordnung.
+- **Fehler in den wartenden GPU-Ketten behoben.** Ein Lesefehler hätte die Warteschlange dauerhaft blockieren können. Die Kette fÜr E2.3/E2.6 hätte außerdem ohne abgeschlossenes E1.6 starten können. Keine dieser Ketten lief bisher.
+- **Läuft weiter:** BB8 (Schritt 3 628 von 13 320), danach der Rettungslauf fÜr BB7. Die AK-Kontrolle (#95) braucht knapp 12 Minuten je Mission und endet voraussichtlich gegen 2 Uhr.
 ## 22.12.2026 17:26 MEZ · Claude Code #36
 
 - **[Architekturstudie](07_architecture_study.md), neuer Zwischenstand (ungeprüft).** Sechs von neun Netzen sind ausgewertet. Fünf lassen sich nach E_arclen nicht unterscheiden, nur das MLP (BB7) ist klar schlechter. Ein Trainingsseed, noch keine Empfehlung.
