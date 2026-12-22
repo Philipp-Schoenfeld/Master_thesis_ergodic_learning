@@ -1,6 +1,6 @@
 # Abschlussbericht: Active Sensing und gelernter ergodischer Prior
 
-**Entwurf vom 22.12.2026 vor E1.6 · [Nach unabhängiger Prüfung #101 als Zwischenstand freigegeben](reviews/final_draft_review_r1.md).** Der Prüfstatus der einzelnen Ergebnisse steht in Abschnitt 10. Offene Versuche und ungeprüfte Befunde bleiben als solche gekennzeichnet. Die Endfassung benötigt nach den Ergänzungen eine eigene Prüfung. Nach #101 kamen die Auswertung nach Runden und der Vergleich der Informationsmaße hinzu (#108, ungeprüft).
+**Entwurf vom 23.12.2026 vor E1.6 · [Nach unabhängiger Prüfung #101 als Zwischenstand freigegeben](reviews/final_draft_review_r1.md).** Der Prüfstatus der einzelnen Ergebnisse steht in Abschnitt 10. Offene Versuche und ungeprüfte Befunde bleiben als solche gekennzeichnet. Die Endfassung benötigt nach den Ergänzungen eine eigene Prüfung. Die ergänzende VAL-Auswertung nach Runden und der Vergleich der Informationsmaße sind [separat geprüft](reviews/e1_1f_result_review_r1.md).
 
 - **geprüft:** Ein anderer Agent hat Zahlen und Deutung freigegeben.
 - **ungeprüft:** ausgewertet, aber noch nicht unabhängig freigegeben. Nicht als gesichert zitieren.
@@ -11,7 +11,7 @@ Die [unabhängige Planprüfung](reviews/plan_review_r2.md) erfolgte nach E1.1 un
 
 **RQ1 · Active Sensing.** Auf VAL hängt die Wahl des Planers vom Kernel, der verfügbaren Strecke und dem Ziel ab.
 - **Wann ist die Wahrheit rekonstruiert?** Beim Attentive Kernel (AK) erreicht `igreedy` die anhaltende Erholung in allen 75 Missionen. Die mittlere Strecke beträgt 30,5. Bei RBF liegen `old500@0` und `igreedy` bei 49,9 und 50,2, mit Erholungsanteilen von 73 % und 57 %. Diese Mittelwerte sind bei 60 begrenzt. (geprüft, VAL)
-- **Nach wie vielen Runden?** Mit AK braucht `igreedy` im Mittel 6,6 Runden, die rohen überwachten Netze 7,8–8,3, die verfeinerten Netze und der Lawnmower 9,3–9,6. Mit RBF hat bis Runde 12 nur bei den drei rohen Netzen und `igreedy` mindestens die Hälfte der Läufe die Erholung erreicht. Nicht erholte Läufe zählen mit 12. (ungeprüft, explorativ)
+- **Nach wie vielen Runden?** Mit AK braucht `igreedy` im Mittel 6,6 Runden, die drei überwachten Netze ohne Verfeinerung 7,8–8,3, mit 25 Adam-Schritten 9,3–9,6 und der Lawnmower 9,5. Mit RBF hat bis Runde 12 nur bei den drei rohen überwachten Netzen und `igreedy` mindestens die Hälfte der Läufe die Erholung erreicht. Nicht erholte Läufe zählen mit 12. (geprüft, explorativ auf VAL)
 - **Registrierter Vergleich** · dit630 mit 25 Adam-Schritten benötigt bei beiden Kerneln mehr Strecke als `igreedy`. Gegen reflektierte Strahlen mit 100 Adam-Schritten und gegen den Lawnmower ist kein Unterschied nachweisbar. (geprüft, VAL)
 - **Ohne Adam-Verfeinerung** erreichen die drei überwachten Netze auf VAL niedrigere RMDT90-Werte als mit 25 Schritten. Auch gegenüber dem Lawnmower und in den meisten Vergleichen mit den Strahlen schneiden sie besser ab. Gegen `igreedy` ist mit RBF kein Unterschied in RMDT90 nachweisbar, mit AK benötigen sie mehr Strecke. (geprüft, explorativ, Bestätigung für zwei Netze offen)
 - **Ergodik und Rekonstruktion sind verschiedene Ziele.** Bei D = 60 liegt der ergodische Fehler der drei unverfeinerten Netze je nach Kernel beim 0,24- bis 0,45-Fachen von `igreedy`. Dessen Rekonstruktionsfehler ist mit AK geringer. Bei RBF bleibt der Unterschied in der Rekonstruktion unsicher. (geprüft, explorativ)
@@ -67,7 +67,7 @@ Die Tabelle gewichtet alle 75 Läufe gleich, die doppelte Form zählt also zweim
 
 Die kernelabhängige Referenz erlaubt keinen direkten Vergleich von RMDT90 zwischen AK und RBF. Bei gleicher Gewichtung der 24 Dichten liegt die RMDT90 für `igreedy` mit AK bei 30,53 [27,08 bis 34,22], für `old500@0` mit RBF bei 49,90 [46,86 bis 52,85]. selfsup@0 gehört mit AK zu den schwächsten Planern (55,2 je Mission). Das Netz ignoriert den gewünschten Start, der Runner passt die Bahn anschließend an.
 
-**Nach Runden gezählt (ungeprüft, explorativ).** Hier zählt die erste Runde, ab der r ≥ 0,90 bis Runde 12 hält. So viele Runden hat jede Mission abgeschlossen. RMRT90 ist die mittlere, bei 12 begrenzte Rundenzahl über 24 Dichten.
+**Nach Runden gezählt (geprüft, explorativ).** Hier zählt die erste Runde, ab der r ≥ 0,90 bis Runde 12 hält. So viele Runden hat jede Mission abgeschlossen. RMRT90 ist die mittlere, bei 12 begrenzte Rundenzahl über 24 Dichten. „Hälfte erholt“ zählt mindestens 38 der 75 Läufe.
 
 | Verfahren | AK: RMRT90 | AK: Hälfte erholt nach Runde | RBF: RMRT90 | RBF: Hälfte erholt nach Runde |
 |---|---:|---:|---:|---:|
@@ -78,7 +78,7 @@ Die kernelabhängige Referenz erlaubt keinen direkten Vergleich von RMDT90 zwisc
 | dit630+A25 | 9,3 [8,4; 10,2] | 10 | 11,7 [11,4; 11,9] | – |
 | Lawnmower | 9,5 [8,7; 10,4] | 10 | 11,9 [11,8; 12,0] | – |
 
-Die Rangfolge gleicht der nach Strecke. Mit einem Limit von 8 oder 10 Runden führt `igreedy` auch bei RBF. Gleiche Rundenzahl bedeutet ungleiche Strecke, der Lawnmower fährt am meisten. Alle 14 Verfahren und die Sensitivitäten stehen in [Bericht 08, Abschnitt 12](08_rq1_e1_1.md).
+Die niedrigsten Mittelwerte haben dieselben Verfahren wie beim Streckenvergleich. Mit einem Limit von 8 oder 10 Runden führt `igreedy` auch bei RBF. Nach zwölf Runden mit AK hat der Lawnmower im Median 62,4 Einheiten und 798 Messungen erreicht, old500@0 dagegen 53,8 und 688. Alle 14 Verfahren und die Sensitivitäten stehen in [Bericht 08, Abschnitt 12](08_rq1_e1_1.md).
 
 ### 3.2 Registrierte Vergleiche (geprüft, VAL)
 
@@ -91,7 +91,7 @@ Die Rangfolge gleicht der nach Strecke. Mit einem Limit von 8 oder 10 Runden fü
 - **Roh gegen verfeinert** · Bei allen drei überwachten Netzen und beiden Kerneln fällt RMDT90 ohne Verfeinerung um 4,4–8,0 Einheiten niedriger aus. Kontrollen mit gleicher Rundenzahl stützen das Muster für H in fünf von sechs Vergleichen nach zwölf Runden. Den Beitrag der Neuplanung zu RMDT90 können sie nicht isolieren. (geprüft, explorativ)
 - **Roh gegen die Baselines mit RBF** · Alle drei Netze schneiden bei RMDT90 besser ab als lin+A100, lin+A500 und Lawnmower. (geprüft, explorativ)
 - **Roh gegen die Baselines mit AK** · dit630 liegt vor allen drei, unet630 vor lin+A100 und Lawnmower, old500 nur vor dem Lawnmower. `igreedy` benötigt 5,6–8,3 Einheiten weniger Strecke als die Netze. Die 15 Vergleiche je Endpunkt und Kernel sind intern Holm-korrigiert. (geprüft, explorativ)
-- **Gleiche Rundenzahl** · Auch nach Runden gezählt sind die rohen Netze früher fertig als der Lawnmower und in fünf von sechs Vergleichen früher als lin+A100 (0,5–1,7 Runden im Median). Bis Runde 12 fahren sie dabei weniger oder höchstens etwa gleich weit. Häufigeres Neuplanen erklärt den Vorteil also nicht allein. (ungeprüft, explorativ)
+- **Gleiches Rundenlimit** · Die rohen überwachten Netze erreichen eine niedrigere RMRT90 als der Lawnmower in allen sechs Vergleichen und als lin+A100 in fünf von sechs (0,5–1,7 Runden im Median, Holm über 18 Tests). Bei old500@0 gegen lin+A100 mit AK bleibt der Unterschied unsicher (p_Holm = 0,097). Der Vergleich lässt offen, wie stark die Neuplanung je Strecke zum Vorteil beiträgt. (geprüft, explorativ)
 - **Warum kann die Verfeinerung schaden?** Die Ursache bleibt offen. In Runde 1 sinkt die Planungsenergie im Median um 33–50 %. Die Rekonstruktion wird dabei nur in einzelnen Vergleichen besser. Auch die gefahrene Strecke ändert sich (E1.1d, explorativ). E1.4 untersucht, wie die Wirkung der Verfeinerung vom Startpfad abhängt.
 
 ### 3.4 Welches Verfahren in welcher Phase?
@@ -119,7 +119,7 @@ Kein Netz auf Rang 1 hat an diesen Horizonten ein Abstandsintervall, das null au
 - **In Runde 10** liegen die rohen überwachten Netze vor `igreedy` (AK, old500 5,5 gegen 3,9). Die medianen Rundenlängen unterscheiden sich dabei (4,06 gegen 4,88). Bei RBF führt in dieser Runde der Random Walk mit 5,4. Die Raten hängen von der Vorgeschichte ab und liefern keine Rangfolge der Rekonstruktionsqualität.
 - **Planungszeit je Runde** · `igreedy` und `cgreedy` rund 0,2–0,3 s, dit630@0 0,39–0,51 s, die U-Nets rund 1 s. Wegen gleichzeitiger CPU-Last entfallen je Verfahren bei RBF 35–37 und bei AK 6–10 von 75 Missionen aus der Zeitbetrachtung.
 
-**Vergleich der Maße (ungeprüft, explorativ).** Rangkorrelation über die 14 Verfahren mit dem Hellinger-Fehler nach Runde 12, Median über 24 Dichten. +1 heißt: Der bessere Wert des Maßes geht mit kleinerem Fehler einher.
+**Vergleich der Maße (geprüft, explorativ).** Rangkorrelation über die 14 Verfahren mit dem Hellinger-Fehler nach Runde 12, Median über 24 Dichten. Positive Werte stehen für kleineren Fehler bei kleinerer Varianz, größerem Gewinn bzw. größerer Belief-Änderung. Der Gesamtgewinn bewertet alle Messorte mit dem Kernel am Ende von Runde 12. Bei AK kann er von der Summe der Rundengewinne abweichen.
 
 | Maß | RBF | AK |
 |---|---|---|
@@ -130,7 +130,7 @@ Kein Netz auf Rang 1 hat an diesen Horizonten ein Abstandsintervall, das null au
 - **Die KL-Änderung des Beliefs ist kein Gütemaß.** Beim Random Walk ist sie am größten, sein Endfehler gehört zu den höchsten.
 - **Varianz und Informationsgewinn** ordnen die Verfahren bei festem RBF-Kernel fast wie der Fehler. Mit AK passt jede Mission ihren eigenen Kernel an. Ohne selfsup und Random Walk bleibt dort beim Informationsgewinn kein klarer Zusammenhang (0,21 [−0,06; 0,36]).
 - **Information senkt den Fehler nicht sofort.** Nach Runde 1 steigt KL(Wahrheit ‖ Belief) mit RBF bei `igreedy` im Median von 1,14 auf 1,70, obwohl die Varianz auf 46 % fällt.
-- **Pro Sekunde Planung** führt der Lawnmower, unter den adaptiven Verfahren ohne selfsup `igreedy`. Mit AK überwiegt der Kernel-Fit. Rechnet man ihn mit, liegen alle Verfahren nahe beieinander.
+- **Hellinger-Rückgang pro Sekunde Planung** · Unter den adaptiven Verfahren ohne selfsup führt `igreedy`, insgesamt der Lawnmower. Mit AK liegen die Raten bei rund 0,008–0,012 je Sekunde, wenn auch Pfadaufbereitung, simulierte Messung und Belief-Update einschließlich Kernel-Fit zählen. Die Zeitstichprobe deckt bei AK alle 24 Dichten ab, bei RBF je Verfahren nur 14–15. Der Vergleich ist deskriptiv.
 
 ### 3.6 Wie ergodisch sind die gefahrenen Bahnen? (geprüft, explorativ)
 
@@ -155,7 +155,7 @@ Je Dichte wurde die Rangkorrelation zwischen E_truth und H bei D = 60 über 14 V
 | `igreedy` schlägt dit630+A25 | mittel bis hoch | registriert, beide Kernel, geprüft. Bestätigung auf CONF25 offen |
 | kein nachgewiesener Vorteil von dit630+A25 gegen lin+Adam und Lawnmower | mittel | registriert und geprüft, bei RBF stark zensiert |
 | rohe Netze besser als verfeinert | mittel | große, einheitliche Effekte, aber nachträglich gefunden |
-| rohe Netze besser als Lawnmower und häufig besser als lin+Adam | niedrig bis mittel | geprüft, nachträglich gewählt. Der Vergleich nach Runden stützt es (ungeprüft). Bestätigung auf CONF25 offen |
+| rohe Netze besser als Lawnmower und häufig besser als lin+Adam | niedrig bis mittel | geprüft, nachträglich gewählt. Der geprüfte Vergleich nach Runden stützt das Muster auf VAL. Bestätigung auf CONF25 offen |
 | Ergodik und Rekonstruktion fallen auseinander | mittel | geprüft, explorativ, ein Formsatz |
 
 **Offen** bleiben die AK-Kontrolle, E1.6 (CONF25, eingereiht), E1.4 (Prior und Verfeinerung), E1.5 (Hindernisse), E1.7 (Stressformen), E1.8 (GP-Informationsplanung) und die Sensitivitäten S1–S4 und S6–S8. Die [Implementierung von E1.8](reviews/e1_8_implementation_r1.md) ist freigegeben. Der Lauf folgt nach V3.
@@ -265,7 +265,7 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 4. **Gesättigte Endpunkte.** Die registrierten Schwellen in RQ2 trennen die Verfahren kaum. Die Aussagen stützen sich deshalb auf explorative Fehlerverhältnisse.
 5. **Referenz nicht konvergiert.** In Fehlerverhältnissen zweier Starts kürzt sich dieselbe Referenz je Paar heraus. Trefferquoten und Iterationen bis zur Schwelle hängen auch bei gepaarten Vergleichen vom Referenzwert ab.
 6. **Metrikwahl.** Das Urteil zu V1 und die Signifikanz des frühen Adam-Vorteils hängen davon ab, ob E_param oder E_arclen zählt.
-7. **Planungsfrequenz.** Rohe Netze fahren mit AK kürzere Runden und planen öfter neu. Bei gleicher Rundenzahl bleibt ihr Vorteil gegen Lawnmower und meist gegen lin+A100 bestehen (ungeprüft). Eine kausale Zerlegung ist das nicht.
+7. **Planungsfrequenz.** Rohe Netze fahren mit AK kürzere Runden und planen je Strecke öfter neu. Bei gleichem Rundenlimit bleibt der Vorteil gegen Lawnmower und meist gegen lin+A100 bestehen. Strecke, Messzahl und Häufigkeit der Neuplanung je Strecke variieren weiter. Ihr jeweiliger kausaler Beitrag bleibt offen.
 8. **Zeitmessung** · E2.2T beruht auf zehn VAL-Formen und einem Rechner. In E1.1 fallen bei Zeitvergleichen Missionen mit CPU-Konkurrenz heraus.
 9. **Einzelne Checkpoints** · old500, dit630 und unet630 stehen für einzelne Trainingsläufe. Aussagen über die Architekturfamilien bleiben offen.
 10. **Geltungsbereich** · 2D, Punktsensor, keine Dynamik. Pfadproben nach Bogenlänge approximieren eine Fahrt mit konstanter Geschwindigkeit. Grenzverletzungen bleiben in den RQ2-Energien ohne Hindernisse enthalten.
@@ -276,7 +276,7 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 | Punkt | Stand |
 |---|---|
 | mindestens drei Seeds | je drei in E1.1 und den RQ2-Hauptpanels, fünf für einen AK-Vergleich. Zeitmessung und geplante Stresstests mit je einem Start, W8 bisher ein Trainingsseed |
-| Zahl der Runden, Strecke | erledigt für VAL: Streckenhorizonte, H und Erholung nach Runden, Rundenlimit 6, 8, 10 und 12 (#108, ungeprüft). CONF25 **offen** |
+| Zahl der Runden, Strecke | auf VAL geprüft für Streckenhorizonte, H und Erholung nach Runden, Rundenlimit 6, 8, 10 und 12 sowie spätere Rundenenden (#109). CONF25 **offen** |
 | Budget je Runde | **offen**, nur Archivdaten |
 | Kernel | erledigt für RBF und AK. Längenskala **offen** |
 | Kandidaten und Partikel | RQ2 mit 1 und 16 Kandidaten, weitere in E2.6. RQ1-Kandidatenzahl und Partikelzahl **offen** |
@@ -302,7 +302,7 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 | E1.1 (registrierte Vergleiche, Kontrollen) und fünf Seeds | geprüft für VAL |
 | E1.1d (erste Runde) | [#91 geprüft](reviews/e1_4_5_implementation_r1.md), explorativ bei potenziell unterschiedlicher Strecke |
 | E1.1e | [#94 geprüft](reviews/e1_1e_review_r1.md), explorativ. [#107 Bestätigungscode geprüft](reviews/e1_truth_conf_review_r1.md), E1.6 und Ergebnisprüfung offen |
-| E1.1f, Erholung nach Runden und Informationsmaße | **offen**, ungeprüft (#108) |
+| E1.1f, Erholung nach Runden und Informationsmaße | [#109 geprüft](reviews/e1_1f_result_review_r1.md), explorativ auf VAL. CONF25 offen (#110) |
 | E2.1, E2.2, E2.2T, E2.4, E2.5 und gerichtete Tests | [#104 geprüft](reviews/e2_main_result_review_r1.md), gerichtete Auswertung nachträglich präzisiert |
 | E2.7 mit Spitzentest und TSVEC-Diagnose | geprüft |
 | RQ3-Archivanalysen | [W5a geprüft](reviews/w5a_review_r1.md), Reichweite je Aussage in Abschnitt 5 |
@@ -334,7 +334,7 @@ Die Skripte liegen unter `thesis_architecture/research_2026_12/`. Die Aufrufe un
 | 3.2 (fünf Seeds) | `analyze_e1_s5.py` | `runs/e1_1_s5_ak/analysis/f1_adaptive_s5.csv` |
 | 3.3 (roh gegen verfeinert) | `analyze_e1_stats.py`, `analyze_e1_rounds.py`, `analyze_e1_round1.py` | `runs/e1_1_main_val/analysis/stats/exploratory_contrasts.csv`, `stats_rounds/`, `stats/round1_refinement.csv` |
 | 3.3 (roh gegen Baselines), 3.6 | `analyze_e1_truth.py --run e1_1_main_val --out <neu>` | `runs/e1_1_main_val/analysis/stats_truth/` |
-| 3.1 (nach Runden), 3.3 (gleiche Rundenzahl), 3.5 (Vergleich der Maße) | `analyze_e1_info.py --run e1_1_main_val --out <neu>` | `runs/e1_1_main_val/analysis/stats_info/` |
+| 3.1 (nach Runden), 3.3 (gleiches Rundenlimit), 3.5 (Vergleich der Maße) | `analyze_e1_info.py --run e1_1_main_val --out <neu>` | `e1_1f_reviewed/` |
 | 4.1–4.4 (F2a–c, Zeiten, Glattheit) | `analyze_e2.py` und `analyze_directional.py --family F2`, Aufrufe in [Bericht 10](10_rq2_prior.md) | `e2_main/{val,conf,directional}/` |
 | 4.2 (fester Aufwand, Rettungsquote) | `e27_residual.py`, `analyze_e27.py`, Aufrufe in [09_e2_7.md](09_e2_7.md) | `e2_7/` |
 | 4.5 (Nebenspitze) | `analyze_peaks.py` | `e2_7/peaks/` |

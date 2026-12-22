@@ -48,10 +48,11 @@ def _mission(kernel, method, shape, seed, k_rec, step=5.0, contended=False, ig=1
     for k in range(1, K + 1):
         h = .05 if k >= k_rec else .5
         rows.append(dict(k=k, hellinger=h, kl_truth=2 * h, var_rel=1 / (k + 1), cum_dist=k * step, n_obs=64 * k,
-                         t_plan=.5 * k, t_comp=1.0 * k, realized_len=step, info_gain=float(k),
+                         t_plan=.5 * k, t_belief=.5 * k, t_comp=1.0 * k, realized_len=step, info_gain=float(k),
                          belief_change=1 / k, kl_drop=.1, hellinger_drop=.05, var_drop=.02))
     return dict(kernel=kernel, method=method, shape=shape, seed=seed, contended=contended, rounds=rows,
-                rec=ai.recovery_record(rows, 1.0, 0.0), phases=ai.phase_sums(rows), ig_total=ig)
+                rec=ai.recovery_record(rows, 1.0, 0.0), phases=ai.phase_sums(rows), ig_total=ig,
+                conforming_kmax=1.0 if method == 'lawn' else .75)
 
 
 def _panel(k_of):
@@ -61,6 +62,23 @@ def _panel(k_of):
 
 
 DUP = {'greek_upper_0': 'A'}
+
+
+@pytest.mark.parametrize("panel", ["VAL", "CONF25"])
+def test_fixed_panels_reject_a_missing_arm_or_seed(panel):
+    from research_2026_12 import analyze_e1_conf, run_blind_missions as rbm
+    methods = rbm.M1 if panel == "VAL" else analyze_e1_conf.METHODS
+    shapes = [f"conf_{s}" for s in range(25)]
+    ms = [dict(kernel=k, shape=s, seed=i, method=m, rec90=False, contended=False)
+          for k in ai.KERNELS for m in methods for s in shapes for i in range(3)]
+    ai.check_panel(ms, shapes, panel)
+    for bad in ([x for x in ms if x['method'] != 'lawn'], [x for x in ms if x['seed'] != 2],
+                ms[:-1] + [ms[0]], ms[:-1] + [dict(ms[-1], contended='False')]):
+        with pytest.raises(ValueError):
+            ai.check_panel(bad, shapes, panel)
+    if panel == "CONF25":
+        rows = ai.contrast_rows(_panel({m: 5 for m in methods}), {}, 50)
+        assert {(r['family'], r['family_size']) for r in rows} == {('R1', 10), ('R2', 12)}
 
 
 def test_recovery_table_includes_unrecovered_runs_and_effort():
@@ -77,6 +95,7 @@ def test_recovery_table_includes_unrecovered_runs_and_effort():
     lawn = rows['ak', 'lawn', .9]
     assert lawn['p_recovered'] == 0 and lawn['rmrt'] == 12 and lawn['rm_first_hit'] == 12
     assert r['rmrt_K6'] == pytest.approx((6 * 4 + 5) / 7)
+    assert r['budget_conforming_kmax'] == .75 and lawn['budget_conforming_kmax'] == 1
 
 
 def test_contrasts_direction_family_size_and_duplicate_weight():
@@ -89,6 +108,18 @@ def test_contrasts_direction_family_size_and_duplicate_weight():
     assert by['rbf', 'dit630+A25', 'lin+A100']['p_holm'] == 1 and by['rbf', 'dit630+A25', 'lin+A100']['n_tied'] == 7
 
 
+def test_rounding_preserves_fractional_rank_ties():
+    # (-1/3 + 1)/2 for A and its duplicate must tie in magnitude with -1/3.
+    ms = []
+    for name, delta in zip(['A', 'greek_upper_0', 'B', 'C', 'D', 'E', 'F'], [-1, 3, -1, -1, 2, 2, 2]):
+        for seed in range(3):
+            ms.append(_mission('ak', 'dit630+A25', name, seed, 8 + (delta if seed == 0 else 0)))
+            ms.append(_mission('ak', 'igreedy', name, seed, 8))
+    got = ai.contrast_rows(ms, DUP, 50)
+    assert len(got) == 1
+    assert got[0]['p'] == ai.stats.wilcoxon_units([1, -1, -1, 2, 2, 2])['p']
+
+
 def test_rates_are_ratios_of_sums_and_skip_contended_missions():
     ms = _panel({'igreedy': 4, 'lawn': 5})
     r = next(x for x in ai.rate_rows(ms, DUP, 100)
@@ -96,6 +127,34 @@ def test_rates_are_ratios_of_sums_and_skip_contended_missions():
     assert r['total'] == 6 and r['per_length'] == pytest.approx(6 / 15)
     assert r['per_plan_s'] == pytest.approx(2) and r['per_compute_s'] == pytest.approx(1)
     assert (r['n_missions'], r['n_missions_timed'], r['n_units_timed']) == (16, 8, 7)
+
+
+def test_single_round_rates_and_timed_units():
+    ms = _panel({'igreedy': 4, 'lawn': 5})
+    rows = {(x['method'], x['phase'], x['measure']): x for x in ai.rate_rows(ms, DUP, 50) if x['kernel'] == 'ak'}
+    assert {p for _, p, _ in rows} >= {f'round_{k}' for k in range(1, K + 1)}
+    r = rows['lawn', 'round_4', 'belief_change']
+    assert r['total'] == pytest.approx(1 / 4) and r['per_length'] == pytest.approx(1 / 20)
+    assert r['per_plan_s'] == pytest.approx(1 / 8) and r['per_compute_s'] == pytest.approx(1 / 16)
+    assert r['n_units_timed'] == 7
+    rr = [x for x in ai.round_rows(ms, DUP, 50) if (x['kernel'], x['method']) == ('ak', 'lawn')]
+    assert all(x['n_units_timed'] == 7 and x['n_missions_timed'] == 8 for x in rr if x['k'])
+
+
+def test_budget_conformity_stops_at_the_horizon_and_allows_the_approach():
+    rec = dict(realized_len=[5.0] * 9 + [4.0] * 3 + [1.0] * 4, start=[0.06, 0.56])
+    assert ai.budget_conforming(rec, 'dit630@0', 5.0) == pytest.approx(9 / 12)
+    assert ai.budget_conforming(rec, 'dit630@0', 5.0, None) == pytest.approx(9 / 16)
+    assert ai.budget_conforming(rec, 'lawn', 5.0) == pytest.approx(8 / 12)      # round 1 needs 0.95 * 5.5
+
+
+def test_chain_rule_check_fails_closed():
+    ms = _panel({'igreedy': 4})
+    with pytest.raises(ValueError, match='cannot be checked'):
+        ai.chain_rule_error([m for m in ms if m['kernel'] == 'ak'])
+    ms[1]['rounds'][3]['info_gain'] = float('nan')
+    with pytest.raises(ValueError, match='cannot be checked'):
+        ai.chain_rule_error(ms)
 
 
 def test_agreement_sign():

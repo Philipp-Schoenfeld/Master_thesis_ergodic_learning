@@ -1,0 +1,50 @@
+{
+ "version": "analyze_e1_info_v3",
+ "git": "326300c365798a4f3c656a69b2e6eca1cf2fc178",
+ "k_max": 12,
+ "k_sens": [
+  6,
+  8,
+  10
+ ],
+ "thresholds": [
+  0.75,
+  0.9,
+  0.95
+ ],
+ "phases": [
+  [
+   "rounds_1-3",
+   1,
+   3
+  ],
+  [
+   "rounds_4-8",
+   4,
+   8
+  ],
+  [
+   "rounds_9-12",
+   9,
+   12
+  ],
+  [
+   "rounds_1-12",
+   1,
+   12
+  ]
+ ],
+ "n_boot": 10000,
+ "n_boot_descriptive": 10000,
+ "duplicates": {
+  "greek_upper_0": "A"
+ },
+ "n_missions": 2100,
+ "script_sha": "12deb2f47f9555e1",
+ "rbf_chain_rule_max_rel_error": 1.4988010832439613e-14,
+ "inputs": {
+  "missions.csv": "15ca0b086dff02a1",
+  "rounds_info.csv": "f23d24e811f06168"
+ },
+ "status": "reviewed for exploratory VAL analysis, see ../reviews/e1_1f_result_review_r1.md"
+}

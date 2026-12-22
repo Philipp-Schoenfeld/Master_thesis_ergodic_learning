@@ -2,8 +2,8 @@
 
 Rules fixed in decisions.md (22.12.2026, #108) before the computation. Secondary, exploratory.
 
-Recovery at observed round ends k = 1..K (K = 12, reached by every mission, so there is no
-administrative censoring): sustained recovery in round k* if r_j >= threshold for all j = k*..K;
+Recovery at observed round ends k = 1..K (K = 12, reached by every mission, with no
+loss before the common censoring horizon): sustained recovery in round k* if r_j >= threshold for all j = k*..K;
 RMRT = mean of min(k*, K), unrecovered runs count with K. First hits, a stricter rule that also uses
 round ends after K, and smaller round limits are reported separately. The distance and the number of
 observations are always reported alongside, because equal rounds are not equal distance.
@@ -17,7 +17,7 @@ Inputs: <run>/analysis/{missions,rounds_info}.csv and <run>/missions/**.npz (rea
 Outputs: <run>/analysis/stats_info/.
 
     python research_2026_12/analyze_e1_info.py --run e1_1_main_val
-    python research_2026_12/analyze_e1_info.py --run e1_6_conf --duplicates ""
+    python research_2026_12/analyze_e1_info.py --run e1_6_conf --duplicates=
 """
 from __future__ import annotations
 
@@ -32,12 +32,12 @@ _HERE = pathlib.Path(__file__).resolve().parent
 if str(_HERE.parent) not in sys.path:
     sys.path.insert(0, str(_HERE.parent))
 
-from research_2026_12 import belief_metrics, recovery, stats  # noqa: E402
+from research_2026_12 import belief_metrics, horizons, recovery, stats  # noqa: E402
 from research_2026_12.analyze_e1_stats import (  # noqa: E402
     KERNELS, PRIMARY_CONTRASTS, RUNS_ROOT, _git_commit, _plt, _sha, _style_ax,
-    check_complete, method_style, methods_of, paired_unit_diffs, read_csv, two_step_unit_means, write_csv)
+    method_style, methods_of, paired_unit_diffs, read_csv, two_step_unit_means, write_csv)
 
-VERSION = 'analyze_e1_info_v1'
+VERSION = 'analyze_e1_info_v3'        # per-round rates, budget conformity and exact RMRT rank ties
 K_MAX = 12
 K_SENS = (6, 8, 10)
 THRESHOLDS = (0.75, 0.90, 0.95)
@@ -45,6 +45,7 @@ RAW_CONTRASTS = tuple((n, b) for n in ('dit630@0', 'unet630@0', 'old500@0')
                       for b in ('igreedy', 'lawn', 'lin+A100'))
 FAMILIES = (('R1', PRIMARY_CONTRASTS), ('R2', RAW_CONTRASTS))
 PHASES = (('rounds_1-3', 1, 3), ('rounds_4-8', 4, 8), ('rounds_9-12', 9, 12), ('rounds_1-12', 1, 12))
+SPANS = PHASES + tuple((f'round_{k}', k, k) for k in range(1, K_MAX + 1))     # rates: phases and single rounds
 # measure -> label; each is a per-round amount that can be summed over rounds
 AMOUNTS = {'info_gain': 'joint GP information gain [nats]',
            'belief_change': 'belief change KL(p_k || p_(k-1)) [nats]',
@@ -64,12 +65,12 @@ def mission_rounds(rec, truth64, info_rows) -> list[dict]:
         raise ValueError('rounds_info does not match the stored rounds')
     mus, sds = np.asarray(rec['mu'], np.float64), np.asarray(rec['sd'], np.float64)
     t_belief = np.asarray(rec['t_belief'], np.float64)
-    rows, n_obs, t_plan, t_comp = [], 0, 0.0, 0.0
+    rows, n_obs = [], 0
     v0 = belief_metrics.uncertainty_proxy(sds[0])
     for k in range(mus.shape[0]):
         b = belief_metrics.belief_row(mus[k], sds[k], truth64)
         row = dict(k=k, hellinger=b['hellinger'], kl_truth=b['kl_truth_belief'],
-                   var_rel=b['uncertainty_proxy'] / v0, cum_dist=0.0, n_obs=0, t_plan=0.0, t_comp=0.0,
+                   var_rel=b['uncertainty_proxy'] / v0, cum_dist=0.0, n_obs=0, t_plan=0.0, t_comp=0.0, t_belief=0.0,
                    realized_len=0.0, **{a: 0.0 for a in AMOUNTS})
         if k:
             i, prev = info_rows[k - 1], rows[-1]
@@ -77,7 +78,7 @@ def mission_rounds(rec, truth64, info_rows) -> list[dict]:
                 raise ValueError('stored belief and rounds_info disagree')
             n_obs += int(i['n_new'])
             row.update(cum_dist=i['cum_dist'], realized_len=i['realized_len'], n_obs=n_obs,
-                       t_plan=i['t_plan'], t_comp=i['t_plan'] + float(t_belief[k - 1]),
+                       t_plan=i['t_plan'], t_belief=float(t_belief[k - 1]), t_comp=i['t_plan'] + float(t_belief[k - 1]),
                        info_gain=i['info_gain'], belief_change=i['belief_change'],
                        kl_drop=prev['kl_truth'] - row['kl_truth'],
                        hellinger_drop=prev['hellinger'] - row['hellinger'],
@@ -131,9 +132,23 @@ def recovery_record(rows: list[dict], H0: float, H_ref: float, k_max: int = K_MA
     return out
 
 
+def sum_to(m: dict, col: str, k_max: int) -> float:
+    return float(sum(m['rounds'][k][col] for k in range(1, k_max + 1)))
+
+
+def budget_conforming(rec, method: str, seg_budget: float, k_max: int | None = K_MAX) -> float:
+    """Share of the first k_max rounds (None: all) that used at least 95 % of the length budget, with the
+    runner's rule: the approach path of the lawnmower is added to the budget of its first round."""
+    lens = np.asarray(rec['realized_len'], np.float64)[:k_max]
+    budgets = np.full(lens.size, float(seg_budget))
+    if method == 'lawn':
+        budgets[0] += float(np.linalg.norm(np.asarray(rec['start'], np.float64) - np.array([0.06, 0.06])))
+    return horizons.budget_conformity(lens, budgets, tol=0.95)['fraction']
+
+
 def phase_sums(rows: list[dict]) -> dict:
     out = {}
-    for name, a, b in PHASES:
+    for name, a, b in SPANS:
         sel = [r for r in rows if a <= r['k'] <= b]
         out[name] = {c: float(sum(r[c] for r in sel))
                      for c in (*AMOUNTS, 'realized_len', 't_plan', 't_comp')}
@@ -142,7 +157,7 @@ def phase_sums(rows: list[dict]) -> dict:
 
 # ---------------------------------------------------------------------------------------------
 # Tables over missions. `missions` rows: kernel, method, shape, seed, contended, rec (recovery_record),
-# rounds (mission_rounds), ig_total
+# rounds (mission_rounds), ig_total, conforming_kmax
 # ---------------------------------------------------------------------------------------------
 
 def _values(ms, fn):
@@ -200,6 +215,7 @@ def recovery_rows(missions, duplicates, n_boot, k_max=K_MAX):
             for ks in K_SENS:
                 row[f'p_recovered_K{ks}'] = mean(lambda m: m['rec'][f'rec{t}_K{ks}'])['estimate']
                 row[f'rmrt_K{ks}'] = mean(lambda m: m['rec'][f'k{t}_K{ks}'])['estimate']
+            _put(row, 'budget_conforming_kmax', mean(lambda m: m['conforming_kmax']))
             row['dist_kmax_median'] = float(np.median([m['rounds'][k_max]['cum_dist'] for m in ms]))
             row['dist_kmax_min'] = float(min(m['rounds'][k_max]['cum_dist'] for m in ms))
             row['dist_kmax_max'] = float(max(m['rounds'][k_max]['cum_dist'] for m in ms))
@@ -221,7 +237,9 @@ def contrast_rows(missions, duplicates, n_boot, tag='90', k_max=K_MAX):
                     continue
                 va, vb = (_values(sel[m], lambda m_: m_['rec'][f'k{tag}']) for m in (a, b))
                 units, d = paired_unit_diffs(va, vb, duplicates)
-                ci, w = _boot_ci(d, np.median, n_boot), stats.wilcoxon_units(d)
+                # Integer rounds averaged over three seeds (six for the duplicate).
+                # Averaging two name means can split a tie by one ulp in the signed ranks.
+                ci, w = _boot_ci(d, np.median, n_boot), stats.wilcoxon_units(np.round(d, 12))
                 mci = _boot_ci(d, np.mean, n_boot)
                 da, db = (_values(sel[m], lambda m_: m_['rounds'][k_max]['cum_dist']) for m in (a, b))
                 _, dd = paired_unit_diffs(da, db, duplicates)
@@ -250,18 +268,20 @@ def round_rows(missions, duplicates, n_boot, k_max=K_MAX):
                 _put(row, c, _cell(ms, lambda m: m['rounds'][k][c], duplicates, n_boot))
             row['share_recovered90'] = float(np.mean([m['rec']['rec90'] and m['rec']['k90'] <= k for m in ms]))
             if k:
-                for c in ('t_plan', 't_comp'):
-                    _put(row, c, _cell(free, lambda m: m['rounds'][k][c], duplicates, n_boot))
+                for c in ('t_plan', 't_belief', 't_comp'):
+                    cell = _cell(free, lambda m: m['rounds'][k][c], duplicates, n_boot)
+                    _put(row, c, cell)
+                    row['n_units_timed'] = cell['n_units']
             out.append(row)
     return out
 
 
 def rate_rows(missions, duplicates, n_boot):
-    """Per phase: sum of each measure and its rate per unit length and per measured second."""
+    """Per phase and per single round: sum of each measure and its rate per unit length and per measured second."""
     out = []
     for kernel, meth, ms in _groups(missions):
         free = [m for m in ms if not m['contended']]
-        for phase, _, _ in PHASES:
+        for phase, _, _ in SPANS:
             for a in AMOUNTS:
                 row = dict(kernel=kernel, method=meth, phase=phase, measure=a, n_missions=len(ms),
                            n_missions_timed=len(free))
@@ -283,7 +303,7 @@ def agreement_rows(missions, duplicates, n_boot, k_max=K_MAX):
     from scipy.stats import spearmanr
     fns = {'ig_total': (lambda m: m['ig_total'], -1), 'var_rel': (lambda m: m['rounds'][k_max]['var_rel'], 1),
            'kl_truth': (lambda m: m['rounds'][k_max]['kl_truth'], 1),
-           'belief_change_sum': (lambda m: m['phases']['rounds_1-12']['belief_change'], -1),
+           'belief_change_sum': (lambda m: sum_to(m, 'belief_change', k_max), -1),
            'cum_dist': (lambda m: m['rounds'][k_max]['cum_dist'], -1)}
     out = []
     for kernel, subset in [(k, s) for k in KERNELS for s in ('all', 'without_selfsup_rw')]:
@@ -375,16 +395,33 @@ def fig_measures(rr, out):
 # Driver
 # ---------------------------------------------------------------------------------------------
 
+def check_panel(ms, shapes, shape_set):
+    """Do not shrink the test families if an entire method or seed is missing."""
+    from research_2026_12 import analyze_e1_conf, run_blind_missions as rbm
+    if shape_set == 'CONF25':
+        analyze_e1_conf.check_missions(ms, shapes)
+    elif shape_set == 'VAL':
+        want = {(k, m, s, i) for k in KERNELS for m in rbm.M1 for s in shapes for i in range(3)}
+        have = {(x['kernel'], x['method'], x['shape'], x['seed']) for x in ms}
+        if len(shapes) != 25 or have != want or len(ms) != len(want):
+            raise ValueError('expected 2100 distinct VAL missions')
+    else:
+        raise ValueError('expected VAL or CONF25')
+    if any(not isinstance(x['contended'], bool) for x in ms):
+        raise ValueError('missing or invalid contention flag')
+
+
 def load_missions(run_dir: pathlib.Path, k_max: int = K_MAX) -> list[dict]:
     from research_2026_12 import run_blind_missions as rbm
     adir = run_dir / 'analysis'
-    pc = json.loads((run_dir / 'manifest.json').read_text(encoding='utf-8'))['identity']['config']
+    manifest = json.loads((run_dir / 'manifest.json').read_text(encoding='utf-8'))
+    pc = manifest['identity']['config']
+    if json.loads((adir / 'analysis_config.json').read_text(encoding='utf-8'))['fingerprint'] != manifest['fingerprint']:
+        raise SystemExit('the analysis tables belong to another run fingerprint')
     shapes = dict(rbm.load_shape_set(pc['shape_set'], None, pc['sensor']['truth_res']))
     truth = {s: rbm.truth_on_grid(t) for s, t in shapes.items()}
     ms_csv = read_csv(adir / 'missions.csv')
-    miss = check_complete(ms_csv)
-    if miss:
-        raise SystemExit(f'incomplete factorial, e.g. {miss[:2]}')
+    check_panel(ms_csv, shapes, pc['shape_set'])
     info: dict = {}
     for r in read_csv(adir / 'rounds_info.csv'):
         info.setdefault((r['kernel'], r['shape'], r['seed'], r['method']), []).append(r)
@@ -397,22 +434,28 @@ def load_missions(run_dir: pathlib.Path, k_max: int = K_MAX) -> list[dict]:
     out = []
     for m in ms_csv:
         key = (m['kernel'], m['shape'], m['seed'], m['method'])
+        if any(r['contended'] is not m['contended'] for r in info[key]):
+            raise ValueError(f'conflicting contention flags for {key}')
         with np.load(files[key]) as z:
-            rec = {k: z[k] for k in z.files if k in ('mu', 'sd', 't_belief', 'realized_len', 'obs_xy', 'obs_round')
+            rec = {k: z[k] for k in z.files if k in ('mu', 'sd', 't_belief', 'realized_len', 'obs_xy', 'obs_round',
+                                                    'start')
                    or k.startswith(f'ak_r{k_max - 1}__')}
         rows = mission_rounds(rec, truth[m['shape']], sorted(info[key], key=lambda r: r['round']))
         out.append(dict(kernel=m['kernel'], shape=m['shape'], seed=m['seed'], method=m['method'],
                         contended=bool(m['contended']), rounds=rows,
+                        conforming_kmax=budget_conforming(rec, m['method'], pc['seg_budget'], k_max),
                         rec=recovery_record(rows, m['H0'], m['H_ref'], k_max), phases=phase_sums(rows),
                         ig_total=total_info_gain(rec, m['kernel'], k_max, pc['belief']['gp_noise'],
                                                  pc['belief']['lengthscale'])))
     return out
 
 
-def chain_rule_error(missions) -> float:
+def chain_rule_error(missions, k_max: int = K_MAX) -> float:
     """Largest relative gap between the summed round gains and the total gain, fixed RBF kernel only."""
-    e = [abs(m['phases']['rounds_1-12']['info_gain'] / m['ig_total'] - 1) for m in missions if m['kernel'] == 'rbf']
-    return max(e, default=float('nan'))
+    e = np.array([abs(sum_to(m, 'info_gain', k_max) / m['ig_total'] - 1) for m in missions if m['kernel'] == 'rbf'])
+    if not e.size or not np.isfinite(e).all():
+        raise ValueError('the RBF chain rule cannot be checked: no RBF missions or undefined gains')
+    return float(e.max())
 
 
 def build_parser():
@@ -441,13 +484,14 @@ def main(argv=None) -> int:
         raise SystemExit(f'RBF chain rule violated: relative error {err:.2e}')
     keys = ('kernel', 'shape', 'seed', 'method')
     write_csv(out / 'mission_recovery.csv', [dict({k: m[k] for k in keys}, contended=m['contended'],
-                                                  ig_total=m['ig_total'], **m['rec']) for m in ms])
+                                                  ig_total=m['ig_total'],
+                                                  budget_conforming_kmax=m['conforming_kmax'], **m['rec']) for m in ms])
     write_csv(out / 'recovery_rounds.csv', recovery_rows(ms, dup, a.n_boot))
     con = contrast_rows(ms, dup, a.n_boot)
     write_csv(out / 'contrasts_rmrt90.csv', con)
-    rr = round_rows(ms, dup, min(a.n_boot, 2000))
+    rr = round_rows(ms, dup, a.n_boot)
     write_csv(out / 'rounds.csv', rr)
-    write_csv(out / 'rates.csv', rate_rows(ms, dup, min(a.n_boot, 2000)))
+    write_csv(out / 'rates.csv', rate_rows(ms, dup, a.n_boot))
     write_csv(out / 'agreement.csv', agreement_rows(ms, dup, a.n_boot))
     if not a.no_figures:
         fig_recovery(rr, out / 'recovery_by_round.png')
@@ -455,7 +499,8 @@ def main(argv=None) -> int:
     adir = run_dir / 'analysis'
     (out / 'stats_info_config.json').write_text(json.dumps(dict(
         version=VERSION, git=_git_commit(), k_max=K_MAX, k_sens=K_SENS, thresholds=THRESHOLDS, phases=PHASES,
-        n_boot=a.n_boot, n_boot_descriptive=min(a.n_boot, 2000), duplicates=dup, n_missions=len(ms),
+        n_boot=a.n_boot, n_boot_descriptive=a.n_boot, duplicates=dup, n_missions=len(ms),
+        script_sha=_sha(pathlib.Path(__file__)),
         rbf_chain_rule_max_rel_error=err,
         inputs={f: _sha(adir / f) for f in ('missions.csv', 'rounds_info.csv')},
         status='pending review (non-author result review required)'), indent=1), encoding='utf-8')

@@ -143,7 +143,7 @@ def main(argv=None):
     rows = evaluate(*contrasts, conf, {})
     for row in rows:
         key = tuple(row['position'].split(' | '))
-        row['n_pairs'] = select(contrasts[1], row['endpoint'])[key]['n_pairs']
+        row['n_pairs'] = int(select(contrasts[1], row['endpoint'])[key]['n_pairs'])
     shared = [m for m in val if m['method'] in e1conf.METHODS]
     ranks = [dict(r, panel=panel) for panel, ms, dup in
              (('VAL', shared, base.DEFAULT_DUPLICATES), ('CONF25', conf, {}))

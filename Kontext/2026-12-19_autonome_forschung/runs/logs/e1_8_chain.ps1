@@ -19,7 +19,7 @@ function Test-Prerequisites {
       @($gate, "$k/runs/e1_6_conf/analysis/stats/f1_replication.csv"),
       @("$logs/w6_v3_chain.log.exitcode", "$k/w6/v3_val/v3_time.csv"))) {
     if (-not (Test-Path $pair[0] -PathType Leaf) -or
-        (Get-Content $pair[0] -Raw -ErrorAction Stop).Trim() -notin '0','4' -or
+        "$(Get-Content $pair[0] -Raw -ErrorAction Stop)".Trim() -notin '0','4' -or
         -not (Test-Path $pair[1] -PathType Leaf)) { return $false }
   }
   return $true
@@ -68,7 +68,7 @@ while ($true) {
   # A failed listing counts as a conflict: aborting here would leave the request behind and block the queue.
   $n = try { @(Get-ChildItem $queue -Filter *.request -ErrorAction Stop).Count } catch { 99 }
   if ((Test-Path $req) -and $n -eq 1) { break }
-  Remove-Item -Force $req
+  Remove-Item -Force $req -ErrorAction SilentlyContinue
   Start-Sleep -Seconds (Get-Random -Minimum 20 -Maximum 200)
 }
 try {

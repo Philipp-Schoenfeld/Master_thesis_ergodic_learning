@@ -9,8 +9,11 @@ $gate = "$logs/ak_refit_a.log.exitcode"
 
 Write-Output "[ak_finish] waiting for $gate since $(Get-Date -Format o)"
 while (-not (Test-Path $gate)) {
-  $alive = @(Get-CimInstance Win32_Process -Filter "Name like 'python%'" |
-             Where-Object { $_.CommandLine -match 'ak_refit_control\.py run' })
+  # A failed query must not look like a finished process: keep waiting.
+  try {
+    $alive = @(Get-CimInstance Win32_Process -Filter "Name like 'python%'" -ErrorAction Stop |
+               Where-Object { $_.CommandLine -match 'ak_refit_control\.py run' })
+  } catch { Start-Sleep -Seconds 60; continue }
   if ($alive.Count -eq 0) {
     Start-Sleep -Seconds 60   # the exit code file is written shortly after the process ends
     if (-not (Test-Path $gate)) { Write-Output '[ak_finish] first run ended without exit code'; break }

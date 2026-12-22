@@ -841,3 +841,10 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 - **Nachträglich ergänzt und so gekennzeichnet:** Rangkorrelationen ohne selfsup und Random Walk. Diese beiden schneiden durchgehend schwach ab und könnten den Zusammenhang allein tragen. Bei AK und Informationsgewinn ist das weitgehend der Fall (0,57 auf 0,21).
 - **Technik:** Der erste Lauf wurde wegen einer langsamen Bootstrap-Schleife abgebrochen. Die schnelle Fassung zieht dieselben Stichproben, ein Test vergleicht beide.
 - Für E1.6 gilt derselbe Aufruf mit `--run e1_6_conf --duplicates ""`. Die Kette ruft ihn nicht auf, er folgt danach auf der CPU.
+
+## 23.12.2026 00:18 MEZ · Codex #109 · Unabhängige Prüfung E1.1f
+
+- Die Regeln aus `13b6a83c7` bleiben bestehen. Die frühere Auswertung unter `runs/e1_1_main_val/analysis/stats_info/` bleibt unverändert. Für Zitate gilt [e1_1f_reviewed](e1_1f_reviewed/) mit Codeversion v3 und Skript-Hash in der Konfiguration. Die lokale Zwischenrechnung `e1_1f_v2` vor der Rangkorrektur wird nicht übernommen.
+- Die vorgefundenen Änderungen zu Einzelraten und Budgettreue übernommen und geprüft. Zeitauswertungen weisen die Zahl der Dichten aus. Alle Intervalle verwenden die vereinbarten 10 000 Ziehungen. Für jedes Panel werden sämtliche registrierten Verfahren, Seeds und Formen verlangt. E1.6 in PowerShell mit `--duplicates=` auswerten, damit das leere Argument sicher ankommt. Es bleiben zehn R1- und zwölf R2-Tests.
+- Das Mittel der beiden Namen derselben Dichte konnte rechnerisch identische Ränge um eine Gleitkommastelle trennen. Rundung nur der Wilcoxon-Eingabe auf zwölf Nachkommastellen erhält die Bindungen. Gegenprüfung über ganzzahlige Sechstel. Drei R2-p-Werte ändern sich geringfügig, keine Entscheidung ändert sich.
+- Aus der Begrenzung auf zwölf Runden folgt keine Kontrolle der Planungsfrequenz je Strecke. Die kausale Aussage aus #108 entfällt. `t_belief` umfasst auch die Pfadaufbereitung und Messung. Die Rundengewinne und der Gesamtgewinn sind bei wechselndem AK getrennt zu interpretieren. [Prüfung und Befehle](reviews/e1_1f_result_review_r1.md).

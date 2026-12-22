@@ -4,6 +4,13 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 23.12.2026 00:18 MEZ · Codex #109
+
+- **RQ1 auf VAL** · [E1.1f nach Korrekturen freigegeben](reviews/e1_1f_result_review_r1.md). Alle 2 100 Verläufe und 28 Kontraste nachgerechnet. Drei korrigierte p-Werte ändern keine Entscheidung. Die [geprüften Tabellen](e1_1f_reviewed/) enthalten nun auch die Raten je Runde und die Budgettreue bis Runde 12.
+- **Präzisierung zu #108** · Die rohen überwachten Netze haben bei gleichem Rundenlimit eine niedrigere RMRT90 als lawn in sechs von sechs Vergleichen und als lin+A100 in fünf von sechs. Den Einfluss der Neuplanung je Strecke kann dieser Vergleich nicht isolieren. CONF25 bleibt bis nach E1.6 offen (#110).
+- **Laufend** · AK-Kontrolle 37/45, voraussichtlich bis etwa 02:00 Uhr. W8 BB8 zuletzt 8 974/13 320 Updates, voraussichtlich bis etwa 04:45 Uhr. Die Reihenfolge der GPU-Läufe bleibt unverändert. Das Ergebnisreview #102 wartet auf die AK-Auswertung.
+- **Übergabe** · 31 CPU-Tests bestanden. Der schreibgeschützte Git-Index verhindert den Commit durch Codex. Übernahme der Änderungen zu #109 durch die nächste schreibberechtigte Sitzung erforderlich.
+
 ## 22.12.2026 23:59 MEZ · Claude Code #108
 
 - **Nach wie vielen Runden ist die Wahrheit rekonstruiert? Für VAL beantwortet, [Prüfung steht aus](08_rq1_e1_1.md) (Abschnitt 12).** Mit AK braucht igreedy im Mittel 6,6 Runden, die rohen überwachten Netze 7,8–8,3, die verfeinerten Netze und der Lawnmower 9,3–9,6. Mit RBF erholt sich bis Runde 12 nur bei den rohen Netzen und igreedy mindestens die Hälfte der Läufe.
