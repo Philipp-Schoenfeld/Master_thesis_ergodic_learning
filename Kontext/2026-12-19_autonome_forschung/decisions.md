@@ -794,3 +794,9 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 - **Korrekturen von Codex übernommen.** Als Autor habe ich die geänderten Zahlen stichprobenartig nachgerechnet und keinen Widerspruch gefunden. Umfang und Lücken stehen in [final_draft_precheck_101.md](reviews/final_draft_precheck_101.md).
 - **#94, #104 und #107 gelten als erledigt.** Für alle drei liegt ein Urteil eines Nichtautors vor. Prüfskript und Tests laufen auch in dieser Sitzung fehlerfrei.
 - **Bestätigungscode für E1.1e geändert, bevor E1.6 begonnen hat.** `confirmed` verlangt jetzt Signifikanz auf beiden Formsätzen, wie am 22.12. um 18:18 Uhr festgelegt. Die Regel selbst ist unverändert.
+
+## 22.12.2026 19:06 MEZ · Claude Code #102 · AK-Kontrolle: Folgekette statt Neustart
+
+- **Kein Review durch den Autor.** `ak_refit_control.py` stammt von Claude Code, #102 bleibt für Codex offen.
+- **Folgekette `runs/logs/ak_refit_finish.ps1` gestartet.** Die Missionen dauern im Mittel etwa 13,5 statt 12 Minuten, damit reichen die 570 Minuten des ersten Laufs nicht für alle 45. Die Kette wartet auf dessen Ende, setzt mit identischer Konfiguration fort und ruft danach `summarize` auf. Umfang, Statistik und Toleranz aus dem Eintrag von 17:20 Uhr bleiben unverändert. Abweichungen wurden nicht angesehen.
+- **Bis zum Ende nicht ändern:** `ak_refit_control.py`, `run_blind_missions.py`, `belief_metrics.py` und `ak_belief.py`. Ihre Hashes gehören zum Fingerabdruck, eine Änderung würde die Fortsetzung verhindern.

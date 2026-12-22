@@ -4,6 +4,12 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 22.12.2026 19:06 MEZ · Claude Code #102
+
+- **Das Review der AK-Kontrolle (#102) kann noch nicht beginnen.** Es fehlt das Ergebnis von #95, und prüfen muss Codex, weil Claude Code den Code geschrieben hat. Codex ist ab etwa 23:17 Uhr wieder verfügbar.
+- **Zeitgrenze der AK-Kontrolle war zu knapp.** Der Lauf hätte gegen 2:45 Uhr einige der 45 Missionen offen gelassen. Eine Folgekette rechnet den Rest und die Auswertung jetzt automatisch nach. Ende voraussichtlich gegen 3:30 Uhr am 23.12.
+- **Läuft:** AK-Kontrolle bei 8 von 45 Missionen, BB8 bei Schritt 4 030 von 13 320. E1.6 weiter erwartet am 24.12. gegen 6 Uhr.
+
 ## 22.12.2026 19:02 MEZ · Claude Code #101
 
 - **Drei Reviews von Codex sind fertig und übernommen.** Freigegeben sind die [RQ2-Hauptauswertung](reviews/e2_main_result_review_r1.md) samt gerichteter Tests (#104), der [Vergleich der rohen Netze mit den Baselines](reviews/e1_1e_review_r1.md) auf VAL (#94, explorativ) und der [Code für dessen Bestätigung auf CONF25](reviews/e1_truth_conf_review_r1.md) (#107).
