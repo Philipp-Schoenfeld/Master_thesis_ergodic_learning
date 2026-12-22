@@ -4,6 +4,13 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 23.12.2026 00:27 MEZ · Claude Code #110
+
+- **Rundenbefunde auf CONF25 vorbereitet, Ergebnis offen.** E1.6 hat noch nicht begonnen. Die [Regel](decisions.md) für die Bestätigung steht damit vor den Daten: 22 gerichtete Vergleiche der RMRT90 und 13 beschreibende Aussagen. `analyze_e1_info_conf.py` ist getestet und auf VAL erprobt.
+- **Einschränkung** · Acht der 22 Vergleiche haben auf VAL den Median null. Für sie gibt es keine Richtung, CONF25 kann sie nicht bestätigen.
+- **Laufend** · W8 BB8 auf der GPU, AK-Kontrolle bei 37/45 Missionen. E1.6 folgt nach W8 und E2.1-T und endet voraussichtlich am 24.12. gegen 6 Uhr.
+- **#109 committet** · Das Review von Codex ist übernommen.
+
 ## 23.12.2026 00:18 MEZ · Codex #109
 
 - **RQ1 auf VAL** · [E1.1f nach Korrekturen freigegeben](reviews/e1_1f_result_review_r1.md). Alle 2 100 Verläufe und 28 Kontraste nachgerechnet. Drei korrigierte p-Werte ändern keine Entscheidung. Die [geprüften Tabellen](e1_1f_reviewed/) enthalten nun auch die Raten je Runde und die Budgettreue bis Runde 12.

@@ -28,7 +28,8 @@ from research_2026_12 import analyze_e1_stats as e1  # noqa: E402
 from research_2026_12 import analyze_e2 as e2  # noqa: E402
 from research_2026_12.stats import holm, paired_unit_differences, wilcoxon_units  # noqa: E402
 
-SIZES = dict(F1=10, F2a=3, F2b=9, F2c=3, E1e_RMDT90=12, E1e_logE60=12)   # E1e_*: analyze_e1_truth_conf.py
+SIZES = dict(F1=10, F2a=3, F2b=9, F2c=3, E1e_RMDT90=12, E1e_logE60=12,   # E1e_*: analyze_e1_truth_conf.py
+             E1f_R1=10, E1f_R2=12)                                       # E1f_*: analyze_e1_info_conf.py
 TOL = 1e-9
 
 

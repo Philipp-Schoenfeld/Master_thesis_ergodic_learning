@@ -1,0 +1,14 @@
+panel,statement,kernel,holds,detail
+VAL,igreedy has the lowest RMRT90,ak,True,igreedy 6.59; dit630@0 7.79; old500@0 8.23; dit630+A25 9.31; lin+A100 9.35; unet630+A25 9.44; lawn 9.52; old500+A25 9.64
+VAL,igreedy recovers the largest share,ak,True,lawn 0.60; old500+A25 0.63; unet630+A25 0.68; lin+A100 0.69; dit630+A25 0.75; old500@0 0.85; dit630@0 0.86; igreedy 1.00
+VAL,raw networks and igreedy have the three lowest RMRT90,rbf,True,old500@0 10.33; igreedy 10.41; dit630@0 10.54; lin+A100 11.56; dit630+A25 11.68; unet630+A25 11.82; old500+A25 11.85; lawn 11.93
+VAL,dit630@0 has a lower RMRT90 than dit630+A25,rbf,True,10.54 vs 11.68
+VAL,old500@0 has a lower RMRT90 than old500+A25,rbf,True,10.33 vs 11.85
+VAL,dit630@0 has a lower RMRT90 than dit630+A25,ak,True,7.79 vs 9.31
+VAL,old500@0 has a lower RMRT90 than old500+A25,ak,True,8.23 vs 9.64
+VAL,lower summed variance goes with lower final error,rbf,True,"+0.82 [+0.74, +0.88]"
+VAL,larger total information gain goes with lower final error,rbf,True,"+0.83 [+0.76, +0.87]"
+VAL,larger belief change does not go with lower final error,rbf,True,"+0.10 [-0.07, +0.24]"
+VAL,lower summed variance goes with lower final error,ak,True,"+0.67 [+0.62, +0.79]"
+VAL,larger total information gain goes with lower final error,ak,False,"+0.13 [-0.21, +0.38]"
+VAL,larger belief change does not go with lower final error,ak,True,"+0.05 [-0.07, +0.45]"
