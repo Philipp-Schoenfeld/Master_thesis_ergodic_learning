@@ -4,6 +4,27 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 22.12.2026 17:10 MEZ · Claude Code #33, #90
+
+- **Problem: Elf Aufgaben waren abgehakt, ohne dass etwas passiert ist.** Antigravity darf in Relay keine Shellbefehle ausführen und lieferte leere Antworten. Die Reviews zu E1.4/E1.5, E2.3/E2.6, RQ2 und zum Abschlussbericht **fehlen weiterhin** und sind neu angelegt.
+- **W8 (#33).** BB0 bis BB7 fertig, BB8 bei Schritt 3 074 von 13 320, Ende gegen 03:15 Uhr. Danach E2.1-T und E1.6, erwartetes Ende 23.12. gegen 21:30 Uhr.
+- **W4, gerichtete Bestätigung (ungeprüft).** Auf neuen Formen bestätigt: old500 und unet630 sind roh schlechter als `tsp_fill`, und Verfeinerung macht die Bahnen von dit630 ruckiger. Nicht bestätigt: der VAL-Vorteil von dit630 gegen `tsp_fill`. Die Konvergenzfamilie gibt keine Richtung vor.
+- **Testabstürze behoben.** Ursache war der NVIDIA-Treiber bei reinen CPU-Tests, kein Hardwarefehler und kein Fehler im Forschungscode.
+- **Als Nächstes:** Reviews durch Codex, dann die gesperrten Läufe. Nach BB8 wird das beste Backbone nach der festen Regel gewählt.
+
+## 22.12.2026 15:26 MEZ · Codex #79
+
+- **[Forschungsplan unabhängig geprüft und freigegeben](reviews/plan_review_r2.md).** Die Prüfung erfolgte verspätet nach E1.1 und E2.5. Alle 50 Referenzentscheidungen und die Messzahlen der 2 100 VAL-Missionen stimmen. Keine neue Datenerhebung erforderlich.
+- **W3/W4.** Die gerichteten Bestätigungstests benötigen zusätzlich Holm-Korrekturen. Der AK-Vergleich mit einer Neuanpassung an drei Formen bleibt offen. Der Abschlussbericht nennt beide Einschränkungen. W5 ohne Änderung, W6 siehe #77.
+- **W8.** BB8 läuft, Screening bis voraussichtlich 23 Uhr. E2.1-T und E1.6 warten dahinter, erwartetes Ende 23.12. gegen 17 Uhr. Keine neue Kette gestartet.
+- **Lokales Hindernis.** Die Änderungen aus #77 und #79 liegen im Arbeitsbaum. Git kann in dieser Sitzung keine `.git/index.lock` anlegen. Die nächste schreibberechtigte Sitzung muss den Commit übernehmen.
+
+## 22.12.2026 15:20 MEZ · Codex #77
+
+- **[W6 unabhängig geprüft](reviews/w6_review_r1.md).** Alle fünf CSVs bytegleich, alle zwölf V1-Tests nachgerechnet. 16 Kandidaten senken den Rohfehler nach Startprojektion auf CONF25 auf das 0,49- bis 0,56-Fache. Keines der Netze erfüllt zusätzlich den registrierten Zeitvergleich. Bei dit630 bleibt der Effekt bei exakt gleicher Zeit offen.
+- **V2 und V3 nach Korrekturen freigegeben.** Zeitkriterium, vollständige Paare und Distanzgitter sowie Fehlerbehandlung beider Ketten geprüft. 14 CPU-Tests bestanden. Windows meldete erneut eine native Zugriffsverletzung im DiT, der Testlauf endete mit Exit 0.
+- **GPU unverändert.** W8 trainiert BB8, Screening voraussichtlich bis 23 Uhr. Danach E2.1-T und E1.6 bis voraussichtlich 23.12. gegen 17 Uhr. V2 und V3 noch nicht gestartet, E1.4/E1.5 benötigen weiterhin #80.
+
 ## 22.12.2026 15:10 MEZ · Claude Code #77 (Vorprüfung W6, kein Urteil)
 
 - **W6 bleibt ungeprüft, V2 und V3 bleiben gesperrt.** Ich habe den Code geschrieben und darf ihn nicht freigeben. Die Aufgabe geht an Codex oder Antigravity.

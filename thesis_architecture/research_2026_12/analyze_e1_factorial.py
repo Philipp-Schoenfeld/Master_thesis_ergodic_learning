@@ -60,6 +60,54 @@ def check_compatible(man_a, man_b, cfg_a, cfg_b):
         raise ValueError('stale analysis: fingerprint does not match the run manifest')
 
 
+def check_missions(missions, horizons, cells, shapes):
+    """Require the registered grid, allowing only right-censored suffixes of H(D)."""
+    if len(set(shapes)) != 25:
+        raise ValueError('expected 25 distinct shape names')
+    expected = {(k, m, s, j) for k, m in cells for s in shapes for j in range(3)}
+    last, seen, short = {}, {}, {}
+    for r in missions:
+        cell = r['kernel'], r['method']
+        if cell not in cells:
+            continue
+        key = (*cell, r['shape'], r['seed'])
+        if key in last:
+            raise ValueError(f'duplicate mission {key}')
+        last[key] = r['last_observed']
+        if last[key] not in range(61) or (last[key] < 60) != r['admin_censored']:
+            raise ValueError(f'inconsistent censoring {key}')
+        short[cell] = short.get(cell, 0) + int(last[key] < 60)
+    if set(last) != expected:
+        raise ValueError('incomplete or unexpected missions')
+    for r in horizons:
+        key = r['kernel'], r['method'], r['shape'], r['seed']
+        if key[:2] not in cells:
+            continue
+        d = r['D']
+        grid = seen.setdefault(key, set())
+        if key not in last or d not in range(61) or d in grid:
+            raise ValueError(f'unexpected or duplicate horizon {key} at {d}')
+        grid.add(d)
+        if np.isfinite(r['hellinger']) != (d <= last[key]):
+            raise ValueError(f'inconsistent H at {key}, D={d}')
+    if set(seen) != expected or any(len(grid) != 61 for grid in seen.values()):
+        raise ValueError('incomplete horizons')
+    return short
+
+
+def validate_panel(missions, horizons, methods, shapes):
+    """Validate the selected VAL cells before computing any E1.4 or E1.5 contrasts."""
+    cells = {(k, m) for k in base.KERNELS for m in methods}
+    check_missions(missions, horizons, cells, shapes)
+    for r in missions:
+        if (r['kernel'], r['method']) not in cells:
+            continue
+        for tag in ('75', '90', '95'):
+            event = r[f'rec{tag}']
+            if not isinstance(event, bool) or (event and (r['admin_censored'] or not 0 <= r[f'time{tag}'] <= 60)):
+                raise ValueError(f'invalid recovery at {tag}%')
+
+
 def endpoint_values(missions, horizons, d_max=60.0):
     """{(kernel, method): {endpoint: {(shape, seed): value}}}; lower is better for every endpoint."""
     out = {}
@@ -99,6 +147,13 @@ def effect_row(values, kernel, label, terms, endpoint, duplicates, n_boot, shape
     units, u, _ = base.two_step_unit_means(d, duplicates)
     ci = base.stats.cluster_bootstrap_ci(u, n_boot=n_boot)
     w = base.stats.wilcoxon_units(u)
+    # Keep truncated H averages descriptive. RMDT always uses the conservative horizon.
+    if endpoint in PHASES and 'last_observed' in values[kernel, terms[0][1]]:
+        short = sum(values[kernel, m].get('last_observed', {}).get(key, 60) < PHASES[endpoint][1]
+                    for _, m in terms for key in d)
+        if short:
+            w['p'] = 1.0
+        extra['short_window_missions'] = short
     return dict(kernel=kernel, effect=label, endpoint=endpoint, **extra,
                 terms=' '.join(f'{"+" if s > 0 else "-"}[{m}]' for s, m in terms),
                 n_units=len(units), n_pairs=len(d), n_nonzero=int(np.count_nonzero(u)),
@@ -138,6 +193,8 @@ def exploratory_effects():
 def benefit(prior, refine):
     """Reading rule per kernel x network from the K = 0 prior effect and the 25-step refinement of the net."""
     def side(r):
+        if r.get('short_window_missions'):
+            return 'unresolved'
         return 'helps' if r['ci_hi'] < 0 else 'hurts' if r['ci_lo'] > 0 else 'unresolved'
     return dict(prior=side(prior), refinement=side(refine))
 
@@ -160,6 +217,8 @@ def check_grid(values):
 
 def analyse(missions, horizons, duplicates, n_boot):
     values = endpoint_values(missions, horizons)
+    for r in missions:
+        values[r['kernel'], r['method']].setdefault('last_observed', {})[r['shape'], r['seed']] = r['last_observed']
     shapes = check_grid(values)
     primary = primary_rows(values, duplicates, n_boot)
     endpoints = ('RMDT90', 'RMDT75') + tuple(PHASES)
@@ -205,6 +264,14 @@ def main(argv=None):
     man_a, cfg_a, ms_a, hz_a = read_run(a.base)
     man_b, cfg_b, ms_b, hz_b = read_run(a.ext)
     check_compatible(man_a, man_b, cfg_a, cfg_b)
+    from research_2026_12 import run_blind_missions as rbm
+    from research_2026_12.run_blind_extensions import EXTENSION
+    cfg = man_b['identity']['config']
+    if (cfg['shape_set'] != 'VAL' or cfg['obstacles'] != 'none' or cfg['extension'] != EXTENSION
+            or cfg_b['d_max'] != 60 or cfg_b['step'] != 1 or cfg_b['ak_rule'] != 'causal'):
+        raise ValueError('unexpected E1.4 protocol')
+    shapes = {s for s, _ in rbm.load_shape_set('VAL', None, cfg['sensor']['truth_res'])}
+    validate_panel(ms_a + ms_b, hz_a + hz_b, CELLS + SOLVER_CELLS, shapes)
     tables = analyse(ms_a + ms_b, hz_a + hz_b, base.DEFAULT_DUPLICATES, a.n_boot)
     out = pathlib.Path(a.out) if a.out else base.RUNS_ROOT / a.ext / 'analysis' / 'factorial'
     out.mkdir(parents=True, exist_ok=True)

@@ -5,7 +5,7 @@
 - **geprüft:** Ein anderer Agent hat Zahlen und Deutung freigegeben.
 - **ungeprüft:** ausgewertet, aber noch nicht unabhängig freigegeben. Nicht als gesichert zitieren.
 
-Der Forschungsplan selbst hat bisher nur eine Selbstprüfung durch den Autor (#79 offen). Dieser Vorbehalt gilt für alle Ergebnisse.
+Die [unabhängige Planprüfung](reviews/plan_review_r2.md) erfolgte nach E1.1 und E2.5. Offen ist die Kontrolle des AK-Replays durch Neuanpassung. Die gerichteten Holm-Tests zur Bestätigung auf CONF25 liegen für RQ2 vor ([Bericht 10](10_rq2_prior.md), ungeprüft). Bestätigt sind die Nachteile von old500 und unet630 gegen `tsp_fill` und der steigende Ruck durch Verfeinerung. Der VAL-Vorteil von dit630 ist nicht bestätigt. Für RQ1 folgt der Test nach E1.6. Die zweiseitigen Tabellen bleiben separat ausgewiesen.
 
 ## 1 Die Antworten in Kürze
 
@@ -181,9 +181,9 @@ Angegeben ist der Faktor im Fehler E_arclen, unter 1 ist das Netz besser. Alle R
 
 **Offen:** fremde Formen und Hindernisse (E2.3), Zahl der ODE-Schritte und Kandidaten (E2.6). Beide sind vorbereitet und warten auf ein Review.
 
-### 4.6 Neue Varianten (W6, [Bericht](11_w6_varianten.md), ungeprüft)
+### 4.6 Neue Varianten (W6, [Bericht](11_w6_varianten.md), [Review](reviews/w6_review_r1.md))
 
-- **V1, bester von 16 Kandidaten:** senkt den Rohfehler auf das 0,49- bis 0,60-Fache. Bei gleicher Rechenzeit gewinnt nach E_arclen ein einzelner Kandidat mit mehr Adam-Schritten, nach E_param ist es bei dit630 und unet630 umgekehrt, bei old500 nicht belegt. Nach der vorab festgelegten Regel nicht angenommen.
+- **V1, bester von 16 Kandidaten**, senkt E_arclen nach Startprojektion auf CONF25 auf das 0,49- bis 0,56-Fache. Die registrierte Nichtunterlegenheit bei zeitbasiertem Schrittbudget scheitert für alle drei Netze. Der Einzelkandidat bekommt durch Aufrunden 3,5–36 % mehr Zeit. Bei beiden U-Nets gewinnt er auch am niedrigeren Messpunkt, bei dit630 bleibt der Vergleich dann offen. E_param spricht bei dit630 und unet630 explorativ für 16 Kandidaten. V1 ist nach der vorab festgelegten Regel nicht angenommen.
 - **V2, billigere Inferenz,** und **V3, Lenkung durch den Belief:** **offen**, vorbereitet, nicht gelaufen.
 
 ## 5 RQ3 · Frühere Aussagen im Test
@@ -265,7 +265,7 @@ Archivanalysen in [05_rq3_reanalysis.md](05_rq3_reanalysis.md) (geprüft, explor
 
 | Ergebnis | Status |
 |---|---|
-| Forschungsplan | nur Selbstprüfung, unabhängige Runde **offen** (#79) |
+| Forschungsplan | [#79 unabhängig geprüft](reviews/plan_review_r2.md), Nachweis zu P6 offen, §5 für RQ2 gerechnet (ungeprüft), für RQ1 nach E1.6 |
 | CONF25 | geprüft |
 | E1.1 (registrierte Vergleiche, Kontrollen) und fünf Seeds | geprüft für VAL |
 | E1.1d (erste Runde) | **offen** |
@@ -273,7 +273,7 @@ Archivanalysen in [05_rq3_reanalysis.md](05_rq3_reanalysis.md) (geprüft, explor
 | E2.1, E2.2, E2.2T, E2.4, E2.5 | **offen**. Der Autor hat die Tabellen reproduziert ([Vorprüfung](reviews/e2_main_precheck_75.md)), das Urteil eines Nichtautors fehlt |
 | E2.7 mit Spitzentest und TSVEC-Diagnose | geprüft |
 | RQ3-Archivanalysen | geprüft |
-| W6: V1, Code zu V2 und V3 | **offen** (#77) |
+| W6, V1 und Code zu V2 und V3 | [#77 geprüft](reviews/w6_review_r1.md), Ergebnisse zu V2 und V3 offen |
 | Code zu E1.4, E1.5, E2.3, E2.6 | **offen** (#80, #81), Läufe bis dahin gesperrt |
 | W8 | BB4–BB8 warten auf Antigravity, TR1 **offen** |
 | dieser Bericht | **offen** |

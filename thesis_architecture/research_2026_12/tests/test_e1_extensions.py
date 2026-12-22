@@ -120,7 +120,7 @@ def _synthetic(prior=-6.0, refine=2.0, inter=5.0):
                 for m in fac.CELLS + fac.SOLVER_CELLS:
                     net = not m.startswith('lin')
                     t = level + prior * net + refine * (not m.endswith('@0')) + inter * (net and m.endswith('A100'))
-                    ms.append(dict(kernel=k, method=m, shape=s, seed=seed, rec90=True, time90=t, rec75=True,
+                    ms.append(dict(kernel=k, method=m, shape=s, seed=seed, last_observed=60, rec90=True, time90=t, rec75=True,
                                    time75=t / 2))
                     hz += [dict(kernel=k, method=m, shape=s, seed=seed, D=float(D), hellinger=t / 100)
                            for D in (0, 10, 30, 50)]
@@ -149,6 +149,38 @@ def test_factorial_rejects_incomplete_and_duplicate_cells():
         fac.analyse(ms + ms[-1:], hz, {}, 50)
 
 
+def test_panel_and_censoring_guards():
+    shapes = [f's{i}' for i in range(25)]
+    ms = [dict(kernel=k, method='lin@0', shape=s, seed=i, last_observed=60,
+               admin_censored=False, rec75=False, rec90=False, rec95=False)
+          for k in fac.base.KERNELS for s in shapes for i in range(3)]
+    hz = [dict(m, D=d, hellinger=0.3) for m in ms for d in range(61)]
+    fac.validate_panel(ms, hz, ['lin@0'], shapes)
+    with pytest.raises(ValueError, match='incomplete'):
+        fac.validate_panel([r for r in ms if r['shape'] != 's0'], hz, ['lin@0'], shapes)
+    with pytest.raises(ValueError, match='incomplete'):
+        fac.validate_panel(ms, hz[:-1], ['lin@0'], shapes)
+    ms[-1].update(last_observed=59, admin_censored=True, rec90=True, time90=30)
+    hz[-1]['hellinger'] = np.nan
+    with pytest.raises(ValueError, match='invalid recovery'):
+        fac.validate_panel(ms, hz, ['lin@0'], shapes)
+    ms[-1]['rec90'] = False
+    fac.validate_panel(ms, hz, ['lin@0'], shapes)
+    assert fac.base.rmdt_value('90', 60)(ms[-1]) == 60
+
+
+def test_truncated_mean_cannot_trigger_a_claim():
+    ms, hz = _synthetic()
+    ms[0].update(last_observed=59, rec90=False, rec75=False)
+    tables = fac.analyse(ms, hz, {}, 50)
+    affected = [r for r in tables['e14_primary'] if r.get('short_window_missions')]
+    assert len(affected) == 1
+    assert affected[0]['p_holm'] == 1 and affected[0]['family_size'] == 6
+    assert affected[0]['kernel'] == ms[0]['kernel'] and affected[0]['net'] == 'dit630'
+    assert next(r for r in tables['e14_reading'] if r['kernel'] == ms[0]['kernel']
+                and r['net'] == 'dit630' and r['endpoint'] == 'H_mean')['prior'] == 'unresolved'
+
+
 def test_compatibility_guard():
     man = dict(fingerprint='a', identity=dict(config=dict(d_max=60), checkpoints=dict(x='1'), code=dict(f='h')))
     cfg = dict(version=1, d_max=60, step=1, ak_rule='causal', gp_noise=.05, lengthscale=.08, href_sha='r',
@@ -172,6 +204,14 @@ def test_collision_is_detected(ctx_obst):
     rounds = [dict(obs_fallback=float('nan'), obs_viol_ref=float('nan'), realized_len=1.0)]
     line = np.array([[c[0] - 0.2, c[1]], [c[0] + 0.2, c[1]]])     # both ends free, segment through the centre
     assert obs.feasibility(line, rounds, ctx_obst.obst)['collision']
+    assert obs.path_stats(line, ctx_obst.obst)['len_in_frac'] == pytest.approx(0.4)
+    # A shallow chord whose endpoints (and hence a 0.002-spaced scan) are both free.
+    for depth in (0.5e-6, 2e-6):
+        a = c + [-0.0009, 0.08 - depth]
+        b = c + [0.0009, 0.08 - depth]
+        stats = obs.feasibility(np.array([a, a, b]), rounds, ctx_obst.obst)
+        assert stats['pen_max'] == pytest.approx(depth)
+        assert stats['collision'] == (depth > obs.PEN_TOL)
 
 
 def test_round1_contrast_requires_pairing():

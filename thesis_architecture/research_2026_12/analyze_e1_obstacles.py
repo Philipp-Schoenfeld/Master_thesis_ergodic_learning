@@ -1,11 +1,11 @@
 """E1.5 feasibility check: driven paths of an obstacle run against the physical obstacles.
 
 Recovery endpoints come from analyze_e1.py / analyze_e1_stats.py with the obstacle-aware H_ref. This
-script adds what those do not measure: penetration of the driven path (dense check on its segments),
+script adds what those do not measure: penetration of the driven path (analytic check on its segments),
 use of the geometric detour fallback, violation before the clearance step, realized length and how much
 truth mass lies inside the obstacles (it cannot be measured directly by any method).
 
-    python research_2026_12/analyze_e1_obstacles.py --run e1_5_dice6_val
+    python research_2026_12/analyze_e1_obstacles.py --run e1_5_dice6_val --href e1_0_href_val_dice6
 """
 from __future__ import annotations
 
@@ -21,14 +21,38 @@ if str(_HERE.parent) not in sys.path:
     sys.path.insert(0, str(_HERE.parent))
 from research_2026_12 import run_blind_missions as rbm  # noqa: E402  (also sets sys.path)
 from research_2026_12 import stats  # noqa: E402
+from research_2026_12 import analyze_e1_factorial as fac  # noqa: E402
+from research_2026_12 import report_e16  # noqa: E402
 from research_2026_12.analyze_e1_stats import write_csv  # noqa: E402
 
 PEN_TOL = 1e-6
 
 
-def feasibility(path, rounds, obst):
+def path_stats(path, obst):
+    """Closest segment approach and clipped chord lengths for disjoint physical circles."""
     import workspace_obstacles as wo
-    s = wo.path_stats(path, obst)
+    centers, radii, _ = wo.arrays(obst)
+    p = np.asarray(path, dtype=np.float64)
+    if not len(p) or not np.isfinite(p).all():
+        raise ValueError('invalid driven path')
+    if len(p) == 1:
+        return wo.path_stats(p, obst)
+    v = np.diff(p, axis=0)
+    lengths = np.linalg.norm(v, axis=1)[:, None]
+    u = v / np.where(lengths > 0, lengths, 1)
+    offsets = centers - p[:-1, None]
+    projected = np.einsum('nmd,nd->nm', offsets, u)
+    nearest = np.clip(projected, 0, lengths)
+    distance = np.linalg.norm(offsets - nearest[..., None] * u[:, None], axis=-1)
+    perp = offsets - projected[..., None] * u[:, None]
+    half_chord = np.sqrt(np.maximum(0, radii ** 2 - np.sum(perp ** 2, axis=-1)))
+    inside = np.clip(projected + half_chord, 0, lengths) - np.clip(projected - half_chord, 0, lengths)
+    return dict(pen_max=max(0., float(np.max(radii - distance))),
+                len_in_frac=float(inside.sum() / max(lengths.sum(), 1e-12)))
+
+
+def feasibility(path, rounds, obst):
+    s = path_stats(path, obst)
     fb = np.array([r['obs_fallback'] for r in rounds], float)
     viol = np.array([r['obs_viol_ref'] for r in rounds], float)
     known = np.isfinite(fb)
@@ -44,38 +68,70 @@ def summarize(rows):
     for key in sorted({(r['kernel'], r['method']) for r in rows}):
         g = [r for r in rows if (r['kernel'], r['method']) == key]
         bad = sum(r['collision'] for r in g)
-        lo, hi = stats.wilson_ci(bad, len(g))
+        rates = {(r['shape'], r['seed']): float(r['collision']) for r in g}
+        _, units, _ = fac.base.two_step_unit_means(rates, fac.base.DEFAULT_DUPLICATES)
+        ci = stats.cluster_bootstrap_ci(units, stat=np.mean)
         col = lambda k: np.array([r[k] for r in g], float)      # noqa: E731
         mean = lambda v: float(np.mean(v[np.isfinite(v)])) if np.isfinite(v).any() else float('nan')  # noqa: E731
-        out.append(dict(kernel=key[0], method=key[1], n=len(g), n_collision=bad, collision_lo=lo, collision_hi=hi,
+        out.append(dict(kernel=key[0], method=key[1], n=len(g), n_collision=bad, n_units=len(units),
+                        collision_rate=ci['estimate'], collision_lo=ci['lo'], collision_hi=ci['hi'],
                         pen_max=float(col('pen_max').max()), fallback_frac=mean(col('fallback_frac')),
                         infeasible_winner_frac=mean(col('infeasible_winner_frac')),
                         mean_round_len=mean(col('mean_round_len'))))
     return out
 
 
+def validate_run(run, ref, man, shapes):
+    """Fail before F1 if the panel, obstacle reference or replay is incomplete or stale."""
+    load = report_e16.load
+    cfg = man['identity']['config']
+    rc = load(ref / 'manifest.json')['identity']['config']
+    replay = load(run / 'analysis/analysis_config.json')
+    if (cfg['shape_set'] != 'VAL' or cfg['obstacles'] != 'dice6' or cfg['d_max'] != 60
+            or any(rc[k] != cfg[k] for k in ('family', 'shape_set', 'obstacles', 'seg_budget'))
+            or any(rc[k] != cfg['belief'][k] for k in ('ak_fit_iters', 'lengthscale', 'gp_noise'))
+            or rc['ds_survey'] != cfg['ds'] / 2 or rc['noise'] != cfg['sensor']['noise_std']
+            or rc['truth_res'] != cfg['sensor']['truth_res'] or not load(ref / 'status.json')['complete']
+            or replay['href_sha'] != fac.base._sha(ref / 'h_ref.json') or replay['fingerprint'] != man['fingerprint']
+            or replay['ak_rule'] != 'causal' or replay['d_max'] != 60 or replay['step'] != 1):
+        raise ValueError('incompatible dice6 reference or replay')
+    methods = rbm.M1C + ('dit630@0', 'old500@0')
+    missions = fac.base.read_csv(run / 'analysis/missions.csv')
+    if {r['method'] for r in missions} != set(methods) or {r['kernel'] for r in missions} != set(fac.base.KERNELS):
+        raise ValueError('unexpected dice6 methods or kernels')
+    fac.validate_panel(missions, fac.base.read_csv(run / 'analysis/horizons.csv'), methods, shapes)
+    report_e16.check_distances(missions, fac.base.read_csv(run / 'rounds.csv'), load(ref / 'h_ref.json'))
+    return {(r['kernel'], r['method'], r['shape'], r['seed']) for r in missions}
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     p.add_argument('--run', required=True)
+    p.add_argument('--href', required=True, help='Registered dice6 reference run ID')
     p.add_argument('--out_root', default=str(rbm.DEFAULT_OUT_ROOT))
     a = p.parse_args(argv)
     run = pathlib.Path(a.out_root) / a.run
-    cfg = json.loads((run / 'manifest.json').read_text(encoding='utf-8'))['identity']['config']
-    if cfg['obstacles'] == 'none':
-        raise SystemExit('this run has no obstacles')
+    man = report_e16.load(run / 'manifest.json')
+    cfg = man['identity']['config']
+    shapes = dict(rbm.load_shape_set('VAL', None, cfg['sensor']['truth_res']))
+    expected = validate_run(run, pathlib.Path(a.out_root) / a.href, man, shapes)
     import workspace_obstacles as wo
     obst = wo.make_obstacles(cfg['obstacles'])
     rows = []
     for jp in sorted((run / 'missions').rglob('*.json')):
         s = json.loads(jp.read_text(encoding='utf-8'))
+        key = s['kernel'], s['method'], s['shape'], s['seed']
+        if key not in expected:
+            raise ValueError(f'duplicate or unexpected mission {key}')
+        expected.remove(key)
         with np.load(jp.with_suffix('.npz')) as z:
             f = feasibility(z['path_xy'], s['rounds'], obst)
         rows.append(dict(kernel=s['kernel'], shape=s['shape'], seed=s['seed'], method=s['method'], **f))
-    if not rows:
-        raise SystemExit('no missions found')
+    if expected:
+        raise ValueError('missing raw missions')
     free = wo.free_mask(obst, rbm.GRID, inflated=False).numpy()
     mass = []
-    for name, truth in rbm.load_shape_set(cfg['shape_set'], None, cfg['sensor']['truth_res']):
+    for name, truth in shapes.items():
         t = np.clip(rbm.truth_on_grid(truth), 0, None)
         mass.append(dict(shape=name, truth_mass_in_obstacles=float(t[~free].sum() / t.sum())))
     out = run / 'analysis' / 'obstacles'

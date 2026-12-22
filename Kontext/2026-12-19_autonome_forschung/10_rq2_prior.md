@@ -49,7 +49,17 @@ Dafür gibt es zwei Gründe. Mit TSVEC und Sun erreicht fast kein Lauf die Schwe
 
 Die wenigen Unterschiede gehen alle in dieselbe Richtung: Bei Adam erreicht der Netzstart die Schwelle auf 3–7 Dichten je Vergleich früher und auf keiner später.
 
-**Einseitige Bestätigung auf CONF25** (Regel vom 19.12., Richtung aus VAL): Bei F2a bestätigt sich der Nachteil von old500 (p = 1·10⁻⁵) und die auf VAL nicht signifikante Richtung von unet630 (p = 0,011). Der VAL-Vorteil von dit630 bestätigt sich nicht, die Richtung dreht sich um. Bei F2b gibt der VAL-Median 0 keine Richtung vor. Liest man die einheitlichen Vorzeichen als Richtung, ergibt sich für dit630 mit Adam p = 0,008 unkorrigiert und 0,07 nach Holm.
+**Gerichtete Bestätigung auf CONF25** (Plan §5, Richtung aus dem VAL-Median, einseitiger Wilcoxon-Test, Holm über die volle Familie, `e2_main/directional/f2_directional.csv`). Die Regel stammt vom 19.12. Wie Positionen mit VAL-Median 0 zählen, wurde erst nach Sicht der Daten festgelegt.
+
+| Familie | Position | Richtung auf VAL | p einseitig | p_Holm | bestätigt |
+|---|---|---|---:|---:|---|
+| F2a | old500 gegen `tsp_fill` | schlechter | 1·10⁻⁵ | 3·10⁻⁵ | ja |
+| F2a | unet630 gegen `tsp_fill` | schlechter | 0,011 | 0,022 | ja |
+| F2a | dit630 gegen `tsp_fill` | besser | 0,88 | 0,88 | nein, Median dreht sich um |
+| F2b | alle neun | keine (Median 0) | 1 | 1 | nicht prüfbar |
+| F2c | Adam, TSVEC, Sun | Ruck steigt | 3·10⁻⁸ | 9·10⁻⁸ | ja, alle drei |
+
+Bei unet630 enthält das zweiseitige Intervall des Medians weiterhin die 1, und auf VAL war der Unterschied nicht signifikant. Der Nachteil ist also klein und unsicher in der Größe. Liest man bei F2b nachträglich die einheitlichen Vorzeichen als Richtung, ergibt sich für dit630 mit Adam p = 0,008 unkorrigiert und 0,07 nach Holm.
 
 Aussagekräftiger ist der Fehler bei festem Budget (Median E_arclen/R*, Adam, `arms.csv`):
 
@@ -119,4 +129,5 @@ Ruck bei konstanter Geschwindigkeit nach geteilt durch vor der Verfeinerung, der
 $k = 'Kontext/2026-12-19_autonome_forschung'
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_e2.py --run e2_1_curves_val --time_run e2_2t_time_val --out $k/e2_main/<new>
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_e2.py --run e2_5_curves_conf --out $k/e2_main/<new>
+.venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_directional.py --family F2 --out $k/e2_main/<new>
 ```

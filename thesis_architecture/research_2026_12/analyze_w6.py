@@ -12,6 +12,7 @@ averaged over the three starts first. Factors below 1 favour the first arm.
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import math
 import pathlib
@@ -23,6 +24,7 @@ _HERE = pathlib.Path(__file__).resolve().parent
 if str(_HERE.parent) not in sys.path:
     sys.path.insert(0, str(_HERE.parent))
 from research_2026_12 import analyze_e2 as e2  # noqa: E402
+from research_2026_12.analyze_e1_factorial import check_missions  # noqa: E402
 from research_2026_12.stats import holm, paired_unit_differences  # noqa: E402
 
 NETS = e2.NETS
@@ -43,9 +45,12 @@ def tost(d, margin):
     """Paired t TOST on the mean of d against +-log(1 + margin); larger of the two one-sided p-values."""
     from scipy.stats import t
     d, m = np.asarray(d, float), math.log1p(margin)
+    if d.size < 2 or not np.isfinite(d).all():
+        raise ValueError('TOST requires at least two finite differences')
     se, df = d.std(ddof=1) / math.sqrt(d.size), d.size - 1
     half = t.ppf(0.95, df) * se
-    p = max(t.sf((d.mean() + m) / se, df), t.cdf((d.mean() - m) / se, df))
+    p = (max(t.sf((d.mean() + m) / se, df), t.cdf((d.mean() - m) / se, df))
+         if se else float(abs(d.mean()) >= m))
     return dict(margin=margin, mean_factor=math.exp(d.mean()), lo90=math.exp(d.mean() - half),
                 hi90=math.exp(d.mean() + half), sd_log=float(d.std(ddof=1)), n_units=int(d.size), p_tost=float(p))
 
@@ -160,7 +165,7 @@ def v2(cur, times):
 
     V2a: equivalence after 25 steps. V2b: the saved time is spent on more Adam steps, rounded down to a
     stored checkpoint, i.e. against V2; superiority over CFG 2 after 25 steps."""
-    main, timed, extra = [], [], []
+    main, secondary, timed, extra = [], [], [], []
     stored = sorted({k[3] for k in cur.cells if k[1] == 'S3' and k[2] == 'adam'} | {0})
     for n in NETS:
         target = times[n, 16, 'adam', 25]
@@ -185,13 +190,18 @@ def v2(cur, times):
                 r, d = row(log_energy(cur, f'{n}_c1', 16, it, metric), log_energy(cur, n, 16, it, metric),
                            family='V2a', a=f'{n}_c1', b=n, metric=metric, it_a=it, it_b=it)
                 for m in MARGINS:
-                    main_row = (it, metric, m) == (25, 'E_arclen', 0.05)
-                    (main if main_row else extra).append(dict(r, **tost(d, m)))
+                    group = (main if m == 0.05 else secondary) if (it, metric) == (25, 'E_arclen') else extra
+                    group.append(dict(r, **tost(d, m)))
     speed = [dict(a=f'{n}_{v}', b=n, pool=pool, iterations=it, seconds_a=times[f'{n}_{v}', pool, 'adam', it],
                   seconds_b=times[n, pool, 'adam', it],
                   time_factor=times[f'{n}_{v}', pool, 'adam', it] / times[n, pool, 'adam', it])
              for n in NETS for v in ('c2', 'c1') for pool in (1, 16) for it in (0, 25, 100)]
-    return with_holm(main, 'p_tost') + with_holm(timed, 'p_one_sided'), extra, speed
+    extra.extend(with_holm(secondary, 'p_tost'))
+    timed = with_holm(timed, 'p_one_sided')
+    for r in timed:
+        ratio = times[r['a'], 16, 'adam', 0] / times[r['b'], 16, 'adam', 0]
+        r.update(raw_time_factor=ratio, time_ok=ratio <= 0.60, accept_v2=r['accept'] and ratio <= 0.60)
+    return with_holm(main, 'p_tost') + timed, extra, speed
 
 
 def v3_effects(net='dit630', refined=False):
@@ -206,7 +216,7 @@ def v3_effects(net='dit630', refined=False):
     return out
 
 
-def v3(values, duplicates, n_boot, refined=False):
+def v3(values, duplicates, n_boot, refined=False, censored=None):
     """Registered: g1 against the unguided planner, raw and +A25, both kernels; Holm within each endpoint."""
     from research_2026_12 import analyze_e1_factorial as fac
     main, extra = [], []
@@ -218,13 +228,15 @@ def v3(values, duplicates, n_boot, refined=False):
                 a, b = (float(np.mean(fac.base.two_step_unit_means(values[kernel, m][endpoint], duplicates)[1]))
                         for _, m in terms)
                 r.update(mean_a=a, mean_b=b, mean_reduction=1 - a / b)
+                r['short_missions'] = sum((censored or {}).get((kernel, m), 0) for _, m in terms)
                 registered = endpoint in fac.PRIMARY and label.startswith('guided_vs_plain')
                 (fam if registered else extra).append(r)
         if fam:
-            h = holm([r['p'] for r in fam])
+            # A truncated distance average is descriptive only. Keep the four-test family intact.
+            h = holm([1.0 if endpoint == 'H_mean' and r['short_missions'] else r['p'] for r in fam])
             main += [dict(r, family=f'V3-{endpoint}', family_size=len(fam), p_holm=float(p),
-                          accept=bool(j and r['median_diff'] < 0 and r['mean_reduction'] >= 0.10))
-                     for r, p, j in zip(fam, h['p_adj'], h['reject'])]
+                          accept=bool(p < 0.05 and r['mean_a'] <= 0.90 * r['mean_b']))
+                     for r, p in zip(fam, h['p_adj'])]
     return main, extra
 
 
@@ -245,20 +257,49 @@ def load_v3(base_run, run, refined_run=''):
         m, c, ms, hz = fac.read_run(other)
         fac.check_compatible(man, m, cfg, c)
         missions, horizons = missions + ms, horizons + hz
-    values = fac.endpoint_values(missions, horizons)
     cells = {(k, m) for k in fac.base.KERNELS for _, terms in v3_effects(refined=bool(refined_run)) for _, m in terms}
-    keys = {c: set(values[c]['H_mean']) for c in cells}
-    if len(set(map(frozenset, keys.values()))) != 1 or len(next(iter(keys.values()))) != 75:
-        raise SystemExit(f'incomplete panel: { {c: len(v) for c, v in keys.items()} }')
-    return values, fac.base.DEFAULT_DUPLICATES
+    with (e2.RUNS / base_run / 'invocations.jsonl').open(encoding='utf-8') as fh:
+        shapes = {s for line in fh for s in json.loads(line)['shapes']}
+    short = check_missions(missions, horizons, cells, shapes)
+    return fac.endpoint_values(missions, horizons), fac.base.DEFAULT_DUPLICATES, short
 
 
-def load(run):
+def load(run, mode='curves', *, v2_panel=False):
     d = e2.RUNS / run
     status = json.loads((d / 'status.json').read_text(encoding='utf-8'))
     if status['complete_cells'] != status['total_cells']:
         raise SystemExit(f'incomplete run {run}: {status}')
-    return e2.Curves(e2.read(d / 'curves.csv'))
+    cfg = json.loads((d / 'manifest.json').read_text(encoding='utf-8'))['identity']['config']
+    timing = mode == 'timing'
+    n_seeds = 1 if timing else 10 if v2_panel and cfg['shape_set'] == 'CONF25' else 3
+    if (cfg['mode'] != mode or cfg['smoke'] or cfg['steps'] != [16] or cfg['obstacles'] != 'none'
+            or cfg['seeds'] != list(range(n_seeds)) or cfg.get('fixed_start_seed') is not None
+            or len(cfg['targets']) != (10 if timing else 25) or cfg['shape_set'] not in ('VAL', 'CONF25')):
+        raise ValueError(f'unexpected W6 design: {run}')
+    rows = e2.read(d / f'{mode}.csv')
+    keys = set(itertools.product(cfg['targets'], cfg['seeds']))
+    starts = {}
+    for r in rows:
+        key = r['shape'], int(r['seed'])
+        xy = float(r['start_x']), float(r['start_y'])
+        if key not in keys or starts.setdefault(key, xy) != xy or r['steps'] != '16' or r['layout'] != 'none':
+            raise ValueError(f'unpaired W6 row in {run}: {key}')
+    if timing:
+        expected = set(itertools.product(keys, cfg['methods'], (1, 16), (0, 25, 100, 500), range(3)))
+        for r in rows:
+            if r['solver'] != 'adam':
+                continue
+            key = ((r['shape'], int(r['seed'])), r['method'], int(r['pool']), int(r['iterations']), int(r['repeat']))
+            if key not in expected or not 0 < float(r['measured_seconds']) < math.inf:
+                raise ValueError(f'invalid or duplicate timing row {key}')
+            expected.remove(key)
+        if expected or cfg['shape_set'] != 'VAL':
+            raise ValueError(f'incomplete VAL timing panel: {run}')
+        return median_times(rows)
+    cur = e2.Curves(rows)
+    if any(len(c) != len(keys) for c in cur.cells.values()):
+        raise ValueError(f'incomplete W6 panel: {run}')
+    return cur
 
 
 def show(rows, p):
@@ -286,21 +327,24 @@ def main(argv=None):
     if a.command == 'plan_v2':
         tables = dict(v2_plan=plan_v2(e2.read(STAGE_A)))
     elif a.command == 'v3':
-        values, duplicates = load_v3(a.base_run, a.run, a.refined_run)
-        tables = dict(zip(('v3_primary', 'v3_exploratory'), v3(values, duplicates, a.n_boot, bool(a.refined_run))))
+        values, duplicates, short = load_v3(a.base_run, a.run, a.refined_run)
+        tables = dict(zip(('v3_primary', 'v3_exploratory'), v3(values, duplicates, a.n_boot, bool(a.refined_run), short)))
         tables['v3_time'] = planning_times(filter(None, (a.base_run, a.run, a.refined_run)))
         for r in tables['v3_primary']:
             print(f"{r['family']} {r['kernel']} {r['effect']}: {r['median_diff']:+.4g} [{r['ci_lo']:+.4g}, "
                   f"{r['ci_hi']:+.4g}] mean reduction {r['mean_reduction']:.1%} p_holm={r['p_holm']:.3g} "
                   f"accept={r['accept']}")
     else:
-        times = median_times(e2.read(e2.RUNS / a.time_run / 'timing.csv'))
+        times = load(a.time_run, 'timing')
         if a.command == 'v1':
             tables = dict(zip(('v1_primary', 'v1_exploratory'), v1(load(a.run), times, [n + a.suffix for n in NETS])))
             show(tables['v1_primary'], 'p_one_sided')
         else:
-            tables = dict(zip(('v2_primary', 'v2_exploratory', 'v2_time'), v2(load(a.run), times)))
+            tables = dict(zip(('v2_primary', 'v2_exploratory', 'v2_time'), v2(load(a.run, v2_panel=True), times)))
             show(tables['v2_primary'], 'p_one_sided')
+            for r in tables['v2_primary']:
+                if r['family'] == 'V2b':
+                    print(f"{r['a']} raw time factor={r['raw_time_factor']:.3f} accept_v2={r['accept_v2']}")
     out = pathlib.Path(a.out)
     out.mkdir(parents=True)                      # refuses an existing directory
     for name, rows in tables.items():

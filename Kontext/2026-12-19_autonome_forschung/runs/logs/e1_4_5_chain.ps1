@@ -3,7 +3,7 @@ Set-Location 'C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic
 # E1.4 (prior x refinement factorial) or E1.5 (dice6 obstacles), one stage per call so that the W8 chains
 # can use the GPU in between. Pre-registration and commands: decisions.md 22.12.2026 (#70).
 # DO NOT START before the non-author implementation review of #70 approves.
-# Gate: e1_6_conf_chain.log.exitcode, or that chain's process no longer exists. GPU request via the W8
+# Require the E1.6 exit marker before requesting the GPU via the W8
 # gpu_queue protocol, held during the GPU part only. Exit codes: 0 done, 2 H_ref incomplete,
 # 3 missions incomplete, 4 analysis failed.
 $py = '.venv/Scripts/python.exe'
@@ -16,14 +16,10 @@ $pattern = 'run_w6|run_prior_quality|time_end_to_end|build_reference|reference_d
 $code = 'thesis_architecture/research_2026_12'
 $ext = "$code/run_blind_extensions.py"
 
-function Test-GateAlive {
-  @(Get-CimInstance Win32_Process -Filter "Name like 'powershell%'" |
-    Where-Object { $_.CommandLine -match '-File .*e1_6_conf_chain\.ps1' }).Count -gt 0
-}
 function Wait-Free {
   $free = 0
   while ($free -lt 2) {
-    $busy = @(Get-CimInstance Win32_Process -Filter "Name like 'python%'" |
+    $busy = @(Get-CimInstance Win32_Process -Filter "Name like 'python%'" -ErrorAction Stop |
               Where-Object { $_.CommandLine -match $pattern })
     if ($busy.Count -gt 0) { $free = 0; Start-Sleep -Seconds 120 } else { $free += 1; Start-Sleep -Seconds 60 }
   }
@@ -37,22 +33,23 @@ function Invoke-Runner([string]$id, [string[]]$a) {
     & $py @args1 | Out-Host
     Write-Host "[$Stage] $id invocation $i exit $LASTEXITCODE at $(Get-Date -Format o)"
     $st = "$k/runs/$id/status.json"
-    if ((Test-Path $st) -and (Get-Content $st -Raw | ConvertFrom-Json).complete) { return $true }
+    if ($LASTEXITCODE -eq 0 -and (Test-Path $st) -and (Get-Content $st -Raw | ConvertFrom-Json).complete) { return $true }
   }
   return $false
 }
 
 Write-Output "[$Stage] waiting for the E1.6 chain since $(Get-Date -Format o)"
-while (-not (Test-Path $gate) -and (Test-GateAlive)) { Start-Sleep -Seconds 120 }
+while (-not (Test-Path $gate)) { Start-Sleep -Seconds 120 }
 Write-Output "[$Stage] gate open at $(Get-Date -Format o), exit code file present: $(Test-Path $gate)"
 New-Item -ItemType Directory -Force $queue | Out-Null
 # One GPU request at a time. Two chains can pass the empty-queue check together: then this one yields and waits
 # a random time, so that both cannot repeat it in lockstep.
 while ($true) {
   while (@(Get-ChildItem $queue -Filter *.request).Count -gt 0) { Start-Sleep -Seconds 120 }
-  Set-Content -Encoding utf8 $req "e1_4_5_chain.ps1 $Stage requested at $(Get-Date -Format o)"
+  # Create exclusively so two invocations of the same stage cannot share a request.
+  New-Item -ItemType File -Path $req -Value "e1_4_5_chain.ps1 $Stage requested at $(Get-Date -Format o)" -ErrorAction Stop | Out-Null
   Start-Sleep -Seconds 10
-  if (@(Get-ChildItem $queue -Filter *.request).Count -eq 1) { break }
+  if ((Test-Path $req) -and @(Get-ChildItem $queue -Filter *.request -ErrorAction Stop).Count -eq 1) { break }
   Remove-Item -Force $req
   Start-Sleep -Seconds (Get-Random -Minimum 20 -Maximum 200)
 }
@@ -86,9 +83,9 @@ if ($Stage -eq 'e14') {
 else {
   $steps = @(
     @("$code/analyze_e1.py", '--run', 'e1_5_dice6_val', '--href', 'e1_0_href_val_dice6', '--threads', '4'),
+    @("$code/analyze_e1_obstacles.py", '--run', 'e1_5_dice6_val', '--href', 'e1_0_href_val_dice6'),
     @("$code/analyze_e1_stats.py", '--run', 'e1_5_dice6_val'),
-    @("$code/analyze_e1_rounds.py", '--run', 'e1_5_dice6_val', '--no_figures'),
-    @("$code/analyze_e1_obstacles.py", '--run', 'e1_5_dice6_val')
+    @("$code/analyze_e1_rounds.py", '--run', 'e1_5_dice6_val', '--no_figures')
   )
 }
 foreach ($s in $steps) {

@@ -114,6 +114,7 @@ def test_patches_are_restored_and_fingerprinted(tmp_path):
 
 
 def test_statistics():
+    assert w6.tost(np.zeros(25), 0.05)['p_tost'] == 0
     d = np.random.default_rng(0).normal(0, 0.02, 24)
     assert w6.tost(d, 0.05)['p_tost'] < 1e-3
     assert w6.tost(d + math.log(1.05) + 0.02, 0.05)['p_tost'] > 0.5
@@ -153,6 +154,11 @@ def test_v2_families(monkeypatch):
     cached = [r for r in extra if r['family'] == 'V2b_cached']
     assert len(cached) == 6 and {(r['b'][-3:], r['it_a']) for r in cached} == {('_c2', 50)}   # 0.1 s saved: 75 -> 50
     assert speed[-1]['time_factor'] == pytest.approx(0.4 / 0.6)
+    assert all(r['accept_v2'] for r in main[3:])
+    assert sum(r.get('family_size') == 3 and r.get('margin') == 0.1 for r in extra) == 3
+    slow = {k: v + (0.05 if k[0].endswith('_c1') else 0) for k, v in times.items()}
+    slow_results = w6.v2(w6.e2.Curves(_curve_rows(1.0)), slow)[0]
+    assert all(r['accept'] and not r['accept_v2'] for r in slow_results[3:])
     worse = w6.v2(w6.e2.Curves(_curve_rows(1.2)), times)[0]
     assert not any(r['accept'] for r in worse[:3])
 
@@ -175,3 +181,42 @@ def test_v3_acceptance_needs_direction_and_size():
         assert len(main) == 8 and all(r['accept'] == accepted and r['family_size'] == 4 for r in main)
         assert all(r['p_holm'] < 0.05 for r in main)
     assert {r['effect'] for r in extra} >= {'info_term@0', 'target_term+A25'}
+    main, _ = w6.v3(values(0.8), {}, 200, censored={('ak', 'dit630g1@0'): 1})
+    assert [(r['kernel'], r['effect'], r['endpoint']) for r in main if not r['accept']] == [
+        ('ak', 'guided_vs_plain@0', 'H_mean')]
+
+
+def test_v3_requires_the_full_distance_grid():
+    cells = {('rbf', 'dit630@0')}
+    shapes = [f's{i}' for i in range(25)]
+    ms = [dict(kernel='rbf', method='dit630@0', shape=s, seed=j, last_observed=60, admin_censored=False)
+          for s in shapes for j in range(3)]
+    hz = [dict(m, D=d, hellinger=0.1) for m in ms for d in range(61)]
+    assert w6.check_missions(ms, hz, cells, shapes) == {('rbf', 'dit630@0'): 0}
+    for bad in (hz[:-1], hz + hz[:1], hz[:-1] + [dict(hz[-1], hellinger=np.nan)]):
+        with pytest.raises(ValueError):
+            w6.check_missions(ms, bad, cells, shapes)
+    ms[-1].update(last_observed=59, admin_censored=True)
+    hz[-1]['hellinger'] = np.nan
+    assert w6.check_missions(ms, hz, cells, shapes) == {('rbf', 'dit630@0'): 1}
+    with pytest.raises(ValueError):
+        w6.check_missions(ms[:-1], hz[:-61], cells, shapes)
+
+
+@pytest.mark.parametrize('kernel', ['rbf', 'ak'])
+def test_guide_preserves_belief_and_start(ctx, kernel):
+    b = rbm.make_belief(kernel, 0.05, 0.08)
+    b.observe(torch.tensor([[0.3, 0.4]], dtype=torch.float64), torch.tensor([0.6], dtype=torch.float64))
+    state = [b.X, b.y] + (list(b.ak.parameters()) if kernel == 'ak' else [])
+    before = [t.clone() for t in state]
+    capture = run.BeliefCapture(lambda: b)
+    capture()
+    p = run.GuidedPlanner(ctx.planner('dit630'), ctx.ee, ctx.B32, 1, capture)
+    start = torch.tensor([0.3, 0.4])
+    phi = np.ones((64, 64), np.float32)
+    particles = rq.registry.sample_particles_from_grid(phi, 256, seed=0, device='cpu')
+    cps = p.plan(particles, 2, start=start, target_k=ctx.ee.target_coeffs(torch.tensor(phi)))
+    torch.testing.assert_close(cps[:, 0], start.expand(2, 2))
+    after = [b.X, b.y] + (list(b.ak.parameters()) if kernel == 'ak' else [])
+    for old, new in zip(before, after, strict=True):
+        assert torch.equal(old, new)
