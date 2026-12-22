@@ -49,8 +49,9 @@ def test_tsvec_options(case):
     assert not np.array_equal(last("tsvec"), last("tsvec", tsvec_coupling="none"))
     assert not np.array_equal(last("tsvec"), last("tsvec", tsvec_beta=100.))
     np.testing.assert_array_equal(last("adam", tsvec_coupling="none", tsvec_beta=100.), last("adam"))
-    with pytest.raises(ValueError):
-        last("tsvec", tsvec_beta=0.)
+    for invalid in (0., -1., np.inf, np.nan):
+        with pytest.raises(ValueError):
+            last("tsvec", tsvec_beta=invalid)
 
 
 def test_tsvec_defaults_reproduce_stored_cell():

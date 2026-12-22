@@ -151,7 +151,7 @@ def solve(name, cp, phi, fk, start, budgets, device, arc=True, obstacle=None,
     ``independent`` uncouples every SVGD solver; ``tsvec_coupling='none'`` uncouples only TSVEC
     (E2.1-T, decisions.md 22.12. 01:00). The defaults reproduce the E2.1/E2.5/E2.7 runs.
     """
-    if tsvec_coupling not in ("fixed", "none") or not tsvec_beta > 0:
+    if tsvec_coupling not in ("fixed", "none") or not (np.isfinite(tsvec_beta) and tsvec_beta > 0):
         raise ValueError("Invalid TSVEC options")
     if not budgets:
         return

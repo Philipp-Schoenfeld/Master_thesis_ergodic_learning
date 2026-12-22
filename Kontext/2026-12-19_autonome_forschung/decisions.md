@@ -429,3 +429,15 @@ Die F2d-Auswertung bleibt an die präregistrierte Referenz gebunden. Korrektur z
   Sensitivität: dieselben zwei Zeilen mit `--exp_id e2_1t_tsvec_free_val` bzw. `e2_5t_tsvec_free_conf` und `--tsvec_coupling none` statt `--tsvec_beta 100`.
   Zusätzlich PEAK36-TSVEC bei beta = 100 (~5 min), wenn #63 läuft: der erste E2.7-P-Befehl mit `--exp_id e2_7p_peaks_tsvec_b100 --solvers tsvec --tsvec_beta 100`.
 - Auswertung danach: `tsvec_diag.py` und `e27_residual.py` auf den neuen Kurven; Pool-16-Kontrast Prior gegen Baseline für TSVEC explorativ in 09_e2_7.md.
+
+## 22.12.2026 01:35 MEZ · #61 TSVEC-Berichtsregel
+
+Der Ausschluss aus der allgemeinen Rangfolge bleibt bestehen. Abweichend von #57 bleibt der ursprüngliche β-1-Kontrast im Abschlussbericht sichtbar, damit die nachträgliche Parameterwahl keinen ungünstigen Befund verdeckt. β = 100 und die Entkopplung sind explorative Kontrollen. Die Vier-Zellen-Probe trennt Abstoßung, Score-Mischung und Vorkonditionierung nicht vollständig.
+
+## 22.12.2026 01:37 MEZ · #62 Peak-Auswertung
+
+Unvollständige oder doppelte Zellen relativ zum Manifest verhindern die Auswertung, weil sonst ungepaarte Seedmittel entstehen. Bei exakt gleicher minimaler Energie mit unterschiedlichem Besuch enthält sich die Richtung, damit die Dateireihenfolge die Klasse nicht bestimmt. Das Quorum bleibt acht von zwölf. Die Hülle beschreibt für beide Metriken ausschließlich gespeicherte E_arclen-Sieger. Die β-100-Kontrolle bleibt separat, damit die nachträgliche Erweiterung die Klassen nicht verschiebt.
+
+## 22.12.2026 01:40 MEZ · #63 und #64
+
+W8 belegt die GPU. Kein konkurrierender Start und keine automatische Verkettung ohne erneute Belegungsprüfung. Die Peak-Ausgabeordner fehlen erwartungsgemäß. Beide registrierten Befehle wurden im Parser geprüft. Für E2.1-T bleibt der gekoppelte β-1-Lauf gemeinsamer Bezug der beiden Sensitivitäten, da ein Vergleich der neuen Läufe untereinander zwei Faktoren zugleich verändert. Direkte Solveraufrufe verwerfen nun wie die CLI auch unendliches β.

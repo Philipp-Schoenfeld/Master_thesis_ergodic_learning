@@ -151,3 +151,24 @@ def test_envelope_classes():
     assert ap.envelope_classes(env) == {0.05: "miss_optimal", 0.10: "ambiguous",
                                         0.20: "visit_optimal"}
     assert ap.envelope_classes(env[:-1])[0.20] == "incomplete"
+
+
+def test_panel_requires_all_seeds_once():
+    rows = ap.cell_rows(_cell())
+    cfg = dict(targets=[rows[0]["shape"]], seeds=[0], methods=["tsp_fill"],
+               solvers=["adam"], budgets=[0, 25, 100])
+    ap.check_panel(rows, cfg)
+    with pytest.raises(ValueError, match="panel"):
+        ap.check_panel(rows + rows, cfg)
+    with pytest.raises(ValueError, match="panel"):
+        ap.check_panel(rows, dict(cfg, seeds=[0, 1]))
+
+
+def test_conflicting_equal_energy_winners_abstain():
+    rows = [dict(weight=.05, angle=a, method=str(m), solver="adam", iterations=100,
+                 feasible=1, E_param=1., E_arclen=1., miss_side=m)
+            for a in ps.ANGLES for m in (0, 1)]
+    for order in (rows, rows[::-1]):
+        env = ap.envelope(order)
+        assert ap.envelope_classes(env)[.05] == "ambiguous"
+        assert ap.envelope_classes(env, "E_param")[.05] == "ambiguous"

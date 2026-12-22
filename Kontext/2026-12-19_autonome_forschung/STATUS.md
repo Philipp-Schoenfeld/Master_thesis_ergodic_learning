@@ -4,6 +4,21 @@ Letzter Tagesbericht: [21.12.2026](tagesberichte/2026-12-21.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 22.12.2026 01:40 MEZ · Codex #63 und #64
+
+- W8 trainiert BB2, GPU bei Prüfung zu 91 % ausgelastet. Screening voraussichtlich bis etwa 13 Uhr. #63 wartet auf die freie GPU. Beide Peak-Befehle im Parser geprüft, 324 und 540 Zellen vorgesehen. Noch keine GPU-Ergebnisse.
+- [E2.1-T freigegeben](reviews/e2_1t_implementation_r1.md). 20 CPU-Tests bestanden. Nach #63 folgen die TSVEC-Kontrollen. Commit wegen schreibgeschütztem Git-Index offen.
+
+## 22.12.2026 01:37 MEZ · Codex #62
+
+- [Peak-Implementierung freigegeben](reviews/e2_7p_implementation_r1.md). 11 Tests bestanden, alle fünf Smoke-Tabellen bytegleich reproduziert. Fehlende Seeds und Gleichstände sind abgesichert.
+- W8 belegt die GPU, zuletzt BB2, bisherige Schätzung bis ca. 13 Uhr. Danach #63 mit beiden registrierten Läufen. #64 bleibt offen. Der Git-Index war zuletzt schreibgeschützt.
+
+## 22.12.2026 01:35 MEZ · Codex #61
+
+- [TSVEC-Diagnose geprüft](reviews/tsvec_diag_review_r1.md). Beide Tabellen bytegleich reproduziert. Die Schwarmkopplung beeinflusst den Verlauf, der isolierte Anteil der Abstoßung bleibt offen.
+- β = 1 bleibt als ursprüngliches Ergebnis dokumentiert. E2.1-T ist explorativ und wartet auf #64. W8 lief zuletzt mit BB2, bisherige Schätzung bis ca. 13 Uhr. Keine neue GPU-Aufgabe.
+
 ## Stand 2026-12-22, 01:45 MEZ (Claude Code, #60)
 
 - **E2.1-T vorbereitet:** Der RQ2-Runner kann TSVEC jetzt mit eigenem beta (`--tsvec_beta`) und ungekoppelt (`--tsvec_coupling none`) laufen lassen. Mit den Standardwerten bleibt alles wie bisher; ein Test spielt eine gespeicherte E2.1-Zelle nach (20 Tests bestanden). Im CPU-Smoke auf 4 Zellen verschwindet der Fehleranstieg 100 → 1000 bei beta = 100 in 3 von 4 Fällen. TSVEC bleibt aber weit über R*. Das ist nur ein Smoke-Ergebnis.

@@ -14,7 +14,8 @@ import argparse
 import csv
 import json
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
+from itertools import product
 from pathlib import Path
 
 import numpy as np
@@ -154,8 +155,11 @@ def envelope(rows):
         for (weight, angle), r in sorted(best.items()):
             visit = [x for x in rows if (x["weight"], x["angle"]) == (weight, angle)
                      and x["feasible"] and not x["miss_side"]]
+            tied = any(x["feasible"] and (x["weight"], x["angle"]) == (weight, angle)
+                       and x["miss_side"] != r["miss_side"] and x[metric] == r[metric]
+                       for x in rows)
             out.append(dict(metric=metric, weight=weight, angle=angle, best=float(r[metric]),
-                            best_misses_side=r["miss_side"], best_source=r.get("source"),
+                            best_misses_side=None if tied else r["miss_side"], best_source=r.get("source"),
                             best_method=r["method"],
                             best_solver=r["solver"], best_iterations=r["iterations"],
                             best_visiting=min((float(x[metric]) for x in visit), default=None)))
@@ -171,9 +175,9 @@ def envelope_classes(env, metric="E_arclen", quorum=8):
         flags = [e["best_misses_side"] for e in env if e["metric"] == metric and e["weight"] == weight]
         if len(flags) != len(ps.ANGLES):
             out[weight] = "incomplete"
-        elif len(flags) - sum(flags) >= quorum:
+        elif flags.count(0) >= quorum:
             out[weight] = "visit_optimal"
-        elif sum(flags) >= quorum:
+        elif flags.count(1) >= quorum:
             out[weight] = "miss_optimal"
         else:
             out[weight] = "ambiguous"
@@ -200,6 +204,17 @@ def write(path, rows):
         writer.writerows(rows)
 
 
+def check_panel(rows, cfg):
+    """Reject partial or duplicated cells before taking seed means."""
+    points = [("S1", 0)] + [(s, k) for s in cfg["solvers"]
+                            for k in ae._rq().checkpoints(s, cfg["budgets"])]
+    expected = Counter(product(cfg["targets"], cfg["seeds"], cfg["methods"], points))
+    actual = Counter((r["shape"], r["seed"], r["method"], (r["solver"], r["iterations"]))
+                     for r in rows)
+    if actual != expected or any(n != 1 for n in expected.values()):
+        raise ValueError("Incomplete or duplicated PEAK36 panel relative to manifest")
+
+
 def load_run(run_dir, pool=16, steps=16):
     manifest = json.loads((Path(run_dir)/"manifest.json").read_text(encoding="utf-8"))
     if manifest["identity"]["config"]["shape_set"] != "PEAK36":
@@ -212,6 +227,7 @@ def load_run(run_dir, pool=16, steps=16):
         rows += [dict(r, source=Path(run_dir).name) for r in cell_rows(cell)]
     if not rows:
         raise ValueError("No matching cells in "+str(run_dir))
+    check_panel(rows, manifest["identity"]["config"])
     return rows
 
 
