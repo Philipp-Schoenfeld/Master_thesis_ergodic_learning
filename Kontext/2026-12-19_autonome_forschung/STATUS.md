@@ -4,6 +4,12 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 22.12.2026 21:53 MEZ · Claude Code #35
+
+- **Die CONF25-Bestätigung der Architekturstudie (#35) wartet weiter.** Die dafür nötigen Modelle mit vollem Trainingsbudget (#34) gibt es noch nicht. Zuerst müssen das Screening und die Auswahl fertig sein. Laut Kalender ist #35 am 10.–12.01. an der Reihe.
+- **AK-Kontrolle (#95) schneller als geschätzt.** 24 von 45 Missionen sind fertig, zuletzt etwa 10,7 Minuten je Mission. Ende voraussichtlich gegen 1:45 Uhr am 23.12.
+- **Läuft:** BB8 bei Schritt 6 688 von 13 320, Trainingsende voraussichtlich gegen 4:30 Uhr am 23.12. Danach folgen BB5, BB1, E2.1-T und E1.6. Auf C: sind noch 65 GB frei.
+
 ## 22.12.2026 19:06 MEZ · Claude Code #102
 
 - **Das Review der AK-Kontrolle (#102) kann noch nicht beginnen.** Es fehlt das Ergebnis von #95, und prüfen muss Codex, weil Claude Code den Code geschrieben hat. Codex ist ab etwa 23:17 Uhr wieder verfügbar.
