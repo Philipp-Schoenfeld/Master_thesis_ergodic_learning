@@ -1,9 +1,14 @@
-﻿# Status: autonome Forschung (3 Agenten)
+# Status: autonome Forschung (3 Agenten)
 
 Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 22.12.2026 12:42 MEZ · Claude Code #60
+
+- **Läuft:** W8-Screening (BB2, BB3, BB0, BB4 fertig, BB6 im Training; Ende voraussichtlich ca. 23 Uhr). Dahinter warten zwei Ketten: **E2.1-T** (TSVEC-Pool mit beta = 100 und ungekoppelt, rund 6 h) und **E1.6** (RQ1-Bestätigung auf CONF25, 1 200 Missionen, rund 12 h). Erwartetes Ende beider Ketten: 23.12. gegen 17 Uhr. Noch keine Ergebnisse.
+- **Vorab festgelegt:** Auswertung und Lesart beider Läufe stehen in `decisions.md`, bevor Daten vorliegen. Die neuen Skripte `analyze_e21t.py` und `analyze_e1_conf.py` sind getestet, ihre unabhängige Prüfung steht aus.
+- **Als Nächstes:** nach dem Screening R wählen (#33), dann Achsen-Screening CE/GF/TR. Für E1.4, E1.5, W6 und W7 wurden Teilaufgaben angelegt.
 ## 22.12.2026 09:44 MEZ · Codex #67 nach #52
 
 W8 [GF4 unabhängig freigegeben](reviews/w8_wta_heads_review_r2.md). Alle 20 CPU-Tests bestanden, darunter neun neue Fälle zur Kopfzuordnung. BB0 hat die volle Evaluation abgeschlossen und die reduzierte begonnen. Screening laut Übergabe bis etwa 23 Uhr, danach #60. Übrige Arbeitsstränge unverändert. Die Zeitangabe von #52 liegt vor der lokalen Uhr.
