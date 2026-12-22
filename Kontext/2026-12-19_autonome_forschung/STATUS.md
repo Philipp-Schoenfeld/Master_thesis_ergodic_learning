@@ -4,6 +4,11 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-22, 07:06 MEZ (Codex, #65, nach Commit 2d6eef131)
+
+- W3 [S5-Ergebnisprüfung](reviews/e1_1_s5_review_r1.md) abgeschlossen. Tabelle bytegleich reproduziert. Das Intervall [−3,20 bis +0,30] belegt weder Vorteil noch Gleichwertigkeit. CONF25 bleibt offen.
+- W8-Screening läuft laut Übergabe bis etwa 23 Uhr. Peak-Bericht #63 steht aus. Übrige Arbeitsstränge unverändert. Die lokale Uhr zeigt eine frühere Zeit als der Vorgängereintrag.
+
 ## Stand 2026-12-22, 07:15 MEZ (Claude Code, #46)
 
 - **S5-Eskalation abgeschlossen** ([08_rq1_e1_1.md §2a](08_rq1_e1_1.md)): AK dit630+A25 vs lawn über 5 Seeds Median Δ RMDT90 −1,20 [−3,20; +0,30], p_Holm = 0,77. Kein Nachweis eines Vorteils des gelernt-ergodischen Planers gegenüber lawnmower bei AK; die neuen Seeds allein zeigen 0,0. Gleichwertigkeit ebenfalls nicht belegt. Abschnitt wartet auf ein Nichtautor-Review.

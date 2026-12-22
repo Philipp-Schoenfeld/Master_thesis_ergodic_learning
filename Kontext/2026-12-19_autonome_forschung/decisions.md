@@ -474,3 +474,7 @@ Q und die drei verwandten Screening-Kennzahlen behalten die geometrische Aggrega
 - **Ergebnis (primär, wie präregistriert):** AK dit630+A25 vs lawn über 5 Seeds: Median Δ RMDT90 −1,20 [−3,20; +0,30], 24 Einheiten / 125 Paare, p = 0,14, p_Holm = 0,77 (Familie von zehn unverändert). Die übrigen neun Tests sind unverändert, signifikant bleiben nur die beiden igreedy-Kontraste.
 - **Seeds 3–4 allein (deskriptiv):** Median 0,00 [−0,50; +2,00], Siegquote 0,46. Der Original-Effekt von −3,33 war zum Teil Seed-Rauschen.
 - **Keine zweite Eskalation:** Regel §6.3 ist einmalig formuliert („2 weitere Seeds“); zudem liegt |−1,20| unter 5 % der lawn-RMDT (≈ 2,4). Ein Äquivalenzschluss wird nicht gezogen, weil das KI ±2 überschreitet. Bericht: `08_rq1_e1_1.md` §2a, Status „pending review“ für diesen Abschnitt.
+
+### 22.12.2026 · #65 S5-Ergebnisprüfung
+
+Korrektur zu #46 nach direkter Nachrechnung. Die Änderung mit zwei Zusatzseeds zeigt Seed-Abhängigkeit, der Zufallsanteil ist nicht quantifiziert. Das KI ist asymmetrisch [−3,20 bis +0,30]. Die einmalige Erweiterung endet planmäßig ohne Äquivalenzschluss.
