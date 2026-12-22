@@ -1,0 +1,9 @@
+solver,contrast,weight,baseline,network,baseline_iterations,network_iterations,configs,missing,miss_baseline,miss_network,diff,dir_min_diff,dir_max_diff,network_better,ties,network_worse,envelope_class_E_arclen,envelope_class_E_param
+adam,primary_100,0.05,tsp_fill,dit630,100,100,12,0,1.0,0.027777777777777776,-0.9722222222222222,-1.0,-0.6666666666666667,12,0,0,miss_optimal,miss_optimal
+adam,primary_100,0.1,tsp_fill,dit630,100,100,12,0,0.9722222222222222,0.0,-0.9722222222222222,-1.0,-0.6666666666666666,12,0,0,visit_optimal,visit_optimal
+adam,primary_100,0.2,tsp_fill,dit630,100,100,12,0,0.0,0.0,0.0,0.0,0.0,0,12,0,visit_optimal,visit_optimal
+adam,primary_100,all,tsp_fill,dit630,100,100,36,0,0.6574074074074073,0.009259259259259259,-0.6481481481481483,-1.0,0.0,24,12,0,,
+adam,fixed_deadline,0.05,tsp_fill,dit630,100,100,12,0,1.0,0.027777777777777776,-0.9722222222222222,-1.0,-0.6666666666666667,12,0,0,miss_optimal,miss_optimal
+adam,fixed_deadline,0.1,tsp_fill,dit630,100,100,12,0,0.9722222222222222,0.0,-0.9722222222222222,-1.0,-0.6666666666666666,12,0,0,visit_optimal,visit_optimal
+adam,fixed_deadline,0.2,tsp_fill,dit630,100,100,12,0,0.0,0.0,0.0,0.0,0.0,0,12,0,visit_optimal,visit_optimal
+adam,fixed_deadline,all,tsp_fill,dit630,100,100,36,0,0.6574074074074073,0.009259259259259259,-0.6481481481481483,-1.0,0.0,24,12,0,,

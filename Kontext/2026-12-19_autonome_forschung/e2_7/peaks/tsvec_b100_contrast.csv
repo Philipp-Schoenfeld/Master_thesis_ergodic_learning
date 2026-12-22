@@ -1,0 +1,9 @@
+solver,contrast,weight,baseline,network,baseline_iterations,network_iterations,configs,missing,miss_baseline,miss_network,diff,dir_min_diff,dir_max_diff,network_better,ties,network_worse,envelope_class_E_arclen,envelope_class_E_param
+tsvec,primary_100,0.05,tsp_fill,dit630,100,100,12,0,1.0,1.0,0.0,0.0,0.0,0,12,0,miss_optimal,miss_optimal
+tsvec,primary_100,0.1,tsp_fill,dit630,100,100,12,0,0.0,0.0,0.0,0.0,0.0,0,12,0,visit_optimal,visit_optimal
+tsvec,primary_100,0.2,tsp_fill,dit630,100,100,12,0,0.0,0.0,0.0,0.0,0.0,0,12,0,visit_optimal,visit_optimal
+tsvec,primary_100,all,tsp_fill,dit630,100,100,36,0,0.3333333333333333,0.3333333333333333,0.0,0.0,0.0,0,36,0,,
+tsvec,fixed_deadline,0.05,tsp_fill,dit630,100,25,12,0,1.0,0.027777777777777776,-0.9722222222222223,-1.0,-0.6666666666666667,12,0,0,miss_optimal,miss_optimal
+tsvec,fixed_deadline,0.1,tsp_fill,dit630,100,25,12,0,0.0,0.0,0.0,0.0,0.0,0,12,0,visit_optimal,visit_optimal
+tsvec,fixed_deadline,0.2,tsp_fill,dit630,100,25,12,0,0.0,0.0,0.0,0.0,0.0,0,12,0,visit_optimal,visit_optimal
+tsvec,fixed_deadline,all,tsp_fill,dit630,100,25,36,0,0.3333333333333333,0.009259259259259259,-0.3240740740740741,-1.0,0.0,12,24,0,,

@@ -478,3 +478,11 @@ Q und die drei verwandten Screening-Kennzahlen behalten die geometrische Aggrega
 ### 22.12.2026 · #65 S5-Ergebnisprüfung
 
 Korrektur zu #46 nach direkter Nachrechnung. Die Änderung mit zwei Zusatzseeds zeigt Seed-Abhängigkeit, der Zufallsanteil ist nicht quantifiziert. Das KI ist asymmetrisch [−3,20 bis +0,30]. Die einmalige Erweiterung endet planmäßig ohne Äquivalenzschluss.
+
+## 22.12.2026 08:45 MEZ · #63 Peak-Zusatzversuch ausgewertet, #35 weiter blockiert (Claude Code)
+
+- **#35:** Der Kern (CONF25-Bestätigung der Vollbudget-Modelle, Downstream-Einbau) setzt die Modelle aus #34 voraus (Kalender 06_w8_plan §7: 10.–12.01.). Die vorgezogenen Teile sind erledigt (eingefrorene CONF25-Zeilen, Adapter `w8_planner.py`). Deshalb hat diese Sitzung den Bericht zu #63 übernommen. Die GPU-Läufe von #63 waren schon fertig, Codex wartete nur noch darauf.
+- **Peak-Deutung nach der vorab festgelegten Hüllenregel:** Gewicht 0,05 ist miss_optimal, 0,10 und 0,20 sind visit_optimal, jeweils 12/12 Richtungen und für beide Metriken. Die Regel zählt den Adam-Vorteil von dit630 bei 0,10 (0 gegen 97 % Verfehlen) formal als Vorteil. **Zusätzliche Entscheidung:** Im Bericht steht daneben, dass die Energien diesen Vorteil nicht stützen (Adam 100: tsp_fill besser nach E_arclen und E_param; Adam 1000 aus dem Hüllenlauf: tsp_fill findet den Modus wieder und bleibt besser). Grund: Die Regel sollte metrikkonsistentes Verfehlen ausschließen, nicht eine niedrigere Verfehlungsquote zum Nutzen erklären, wenn beide Metriken widersprechen. Der Befund steht deshalb in der Rangfolge als Zeile 6, „kein Nutzen nachgewiesen“.
+- **TSVEC-Kontrolle β = 100** separat mit `analyze_peaks.py` ausgewertet (`e2_7/peaks/tsvec_b100_*`; Hülle aus Haupt- und Hüllenlauf, Klassen unverändert). Bei 100 Schritten sind die Arme identisch (36/36 gleich). Der Fristvorteil bei 0,05 liegt in der miss_optimal-Klasse und ist daher kein Vorteil.
+- **Hüllenlauf als Reproduktion:** Für Adam@100 ergibt `analyze_peaks.py` auf `e2_7p_envelope` dieselbe Kontrasttabelle wie im Hauptlauf. Die Auswertung bei 1000 Schritten liegt in `e2_7/peaks/envelope_adam1000_*`.
+- **Review:** Die Auswertung schrieb Claude Code (auch Autor von analyze_peaks), daher ist ein Ergebnisreview durch Codex oder Antigravity nötig (neue Teilaufgabe).

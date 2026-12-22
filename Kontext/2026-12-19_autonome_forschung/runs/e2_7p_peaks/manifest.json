@@ -1,0 +1,149 @@
+{
+  "created": "2026-12-22T05:33:51",
+  "extra": {},
+  "fingerprint": "caed07ba0264e73294e8a966f6563a19aa077bc718a41b189ce7bc4847fa9ab1",
+  "git": {
+    "commit": "1535514493ee083b15e351afa5fd7f90f6e25132",
+    "dirty": true
+  },
+  "identity": {
+    "checkpoints": {
+      "dit630": "f4fee97a7021448b63338e546fdd8fecddac487987a6321dd266174138b63b15",
+      "old500": "318cb7d69084d77d8c759f826ab90fb498a97d77fe42b668fc01a84ae1c28be9"
+    },
+    "code": {
+      "acquisition.py": "c572d0667d79771d63670f00d06092af01078225be12f869117e21d214116188",
+      "adam_svgd.py": "5e354ab4ca9463194c07f806d9f341d9a28a3d7f1bfab6c42d18ae44756bab28",
+      "ak_belief.py": "8a3f8184f8abba690f359ca9d5f7ba9b7eb33d7fade4817411a8ce124ff9d195",
+      "apply_cfm_belief.py": "f846aaf53a543539f92470fb5a11fc4179b2ea5d3040870426f2b537f48f6a44",
+      "belief.py": "986a27b27fc492f6515695d0adb5bccbbb220ec98fe9f2c28ca8a08a0b1053ab",
+      "belief_metrics.py": "c394f24ac7ececfd72290418792523a92bed0721e533d15946cf493fcbaf98a6",
+      "bench_cells.py": "315130d3e6d69ca74c8d774ec318b2d6cffc63622454e683dcc823572f8ac627",
+      "build_reference.py": "b4c422a4392eef78e1604802ada459275baa3099dcbdf09b60ad4d7d75d70541",
+      "common_metrics.py": "d0ab9ead395fb1f47ab74b37f249e600141a6a6df835139ee816d128575f9ad1",
+      "ergodic_energy_torch.py": "14e9f52d3ea01991bbe75c2c2979218283cdf2a648aba1214ab36b54159a21c4",
+      "ergodic_solver.py": "6b20fa78552d74594bab815634f1574d0f04749acae7ea1673c6e713121e8cce",
+      "exploration_optimierung_mission.py": "257e59527aed34d17e3f974813f674d2416eee83cc7d59fb45cbeb4ad35b9c58",
+      "fingerprint.py": "6d6cc908eda0ca74635b7f0fedaa4220f88320a34d63ea3024983cc61e4a4221",
+      "flow_matching_cond_particles_dit.py": "5859734050eb72b5e5365ee7cbeab18ee3a8fc819faad5a7bb07cff4a127bb21",
+      "flow_matching_cond_particles_start.py": "c78db61d7e1abe21b767be08f8388f4968d411eae7360d31153dd1275baeec3d",
+      "horizons.py": "57727e273d28646cce9b69c1707f5cf324160adff8c69b10f623d4ec2466d190",
+      "init_baselines.py": "3dd9fbbd9086ff3f6bb9d10d3bf0dd6bd4e038e491f6492d9e0f017592cae33b",
+      "metrics_explore_exploit.py": "39d34a2ff604f7da4bc8893fd63ec8a6d38029e421851a27efdd5d9e6e8df219",
+      "mission_baselines.py": "dbb24e8988ef27ce2e44dd5c298536ae7aee0ad03d0f7364db4b454dd0ebbdec",
+      "model_registry.py": "a9ae7615b3bb2035fa7120d65ea9bdbde50bdf520c75de48765978b01dfcc81b",
+      "observation.py": "1428b991dc068cddf1f5caffc1aa568d16e932a73085dd2b122b11f5dd6c7979",
+      "obstacles.py": "07589d9acf080325b4d3b947bf676098dcf3bf956814d923000ada4f226f5151",
+      "peak_shapes.py": "ef4d358599611bd406ec4ce512b8fd78e49d335725e0236f6fd4b7cced19bcdb",
+      "replay_belief_metrics.py": "6b66275d69957c010588c1539685d6a12a4be87e122736837b8634458ec5164d",
+      "rng_streams.py": "76861167e2700a8699a6d66978fcf83967fa1396426f8447281b97f6152df76f",
+      "run_blind_missions.py": "73578dfee7cd5136a311cf9c129ce793be218ae26ed4d9ed02a659a477b34499",
+      "run_phase1_init_sensitivity.py": "aff0f868614227fe1944efeaa4ba197f261fa52ff74d30e1a3903f7825fc01ef",
+      "run_phase2_pilot.py": "dedb69f3a2e25d47a95e06f61b9ffca5b02e86b6fd67d9ad40b282a2c4ac63b7",
+      "run_prior_quality.py": "de15519641d07a7fa5c26b9a68b9073a726819253ce4058f58433fae749d7ade",
+      "run_svgd_convergence.py": "6e39d1f2e10dda50afba632f745485f7c7a99bd2f6ee674a9e06a07048406e28",
+      "sample_annealed_mission.py": "69dd0868a7f39a5c42d2dc0255096590f59fe67cc615a2bee63c28e7d964a6ad",
+      "sample_annealed_mission_overview.py": "2154abc200be40a919fd786877fd513bb1a010374bf18facb57dbba27b714ebb",
+      "selfsup_planner.py": "7e2c5021efa2d0416cfc5b5b7395ebb92136c0bc56dba2707105bf37f7eb7cf5",
+      "solver_adapters.py": "b77f43b7d7acc0efa3c91e39d2785e4ce25fb3c63ea928ef04a36ec4f5a87b66",
+      "sun_refine.py": "f7d8a98ffd2d92916abc1ec0cf82704291ea09d879b17ca870cf7fd19d793340",
+      "time_end_to_end.py": "3e14ddde6b15f1af118008ff5267a9e6b2f75a044998ad98a426fa753fdff2ca",
+      "tsp_tour.py": "3b2c7974ad9697588a4d209f89efb4b653e07f49e1edca2d8a257ea546eba397",
+      "tsvec_svgd.py": "ccefb1a15d94bd51ba5670fc271bb71779ef2a7822d7015c29effe6f11c15342",
+      "variant_runner.py": "5da119ff610c73ec4e511c884b9453f6533a15e3f064326cef095ad1daee403d",
+      "workspace_obstacles.py": "55af38d5e4f7216f89db5c00835b250d712d3bf330e61deacb56a47e7de556b4"
+    },
+    "config": {
+      "beta": {
+        "adam": 100,
+        "tsvec": 1
+      },
+      "budgets": [
+        0,
+        25,
+        100
+      ],
+      "cfg": 2.0,
+      "device": "cuda",
+      "exp_id": "e2_7p_peaks",
+      "fixed_start_seed": null,
+      "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+      "grid": 64,
+      "jitter_sigma": 0.01,
+      "length": 6.1,
+      "methods": [
+        "tsp_fill",
+        "dit630",
+        "old500"
+      ],
+      "mode": "curves",
+      "numpy_version": "2.4.4",
+      "observation": "known density",
+      "obstacle_weight": 1000.0,
+      "obstacles": "none",
+      "particles": 256,
+      "pools": [
+        16
+      ],
+      "reference_id": null,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "shape_set": "PEAK36",
+      "shapes": null,
+      "smoke": false,
+      "solver_weighting": "arc except Sun and param reference",
+      "solvers": [
+        "adam",
+        "tsvec",
+        "sun"
+      ],
+      "start_family": "PEAK36 main centre",
+      "steps": [
+        16
+      ],
+      "targets": {
+        "peak_a000_w05": "f42e6ca956d9c94fee51d068ca2e9aedd44625d18458cdf59cd131a9218b377d",
+        "peak_a000_w10": "8119ba1593d62c92a61d61662ffd3051041cf88299ba961dc09f5baf134d320c",
+        "peak_a000_w20": "ad92d05e8a34938563151e4853a3cf50d74096d8c76749b30871ce2d5a8ff11e",
+        "peak_a030_w05": "68b47c9e4aa2c6e5521b4af84b523eb18e942eed5053f130f6b94eeeb15f2fae",
+        "peak_a030_w10": "2080b7d149f0294c7063d8cd2dc8149eaf91fa4649b5edf3feb1cde89fe17187",
+        "peak_a030_w20": "5202375324a560d46000dc3cbca0e8d39f1ff6d09962c0dea2532dd73c6ac8ef",
+        "peak_a060_w05": "8b9f4ee46a0d7d476d7791e620f297e121b79c99de309e49f1c18d85d3d5ac08",
+        "peak_a060_w10": "32ba8ae36db29872c4b07d7c21028cb8eb877338f3b39db6152ca3ad02e1de1f",
+        "peak_a060_w20": "85a2a4b4816d967b93adf2209e1fa7df4cacd4fee86f7f8c35a1be42648bb053",
+        "peak_a090_w05": "5b15015a74a51b39d06bbf95b919285e37b29ab8c02aec1591c99df9c2ff566a",
+        "peak_a090_w10": "5027c94c92b5107798526afd9a9f6cff4af795de95a40d5a7c7a91ccf01647eb",
+        "peak_a090_w20": "4cf3afa22e072df5a383b4d821167cbec8510d71e6302bd3dc450d7f7fc46537",
+        "peak_a120_w05": "0cb323a03b0cdbc416de357be5abdacbb536094b70351e13d038c8b70a20f2bf",
+        "peak_a120_w10": "1b8758d2eeb45ad0d3f0a8def56aae5ef17624bad42e9d086446735d3c938b57",
+        "peak_a120_w20": "e62b99a4c9a10f651c3e5d157b2ac63bd40ab34847f3014b6f962eb223ca7420",
+        "peak_a150_w05": "fb5c116c280dcfd8d06d5dc6ad5490fb6975a0cf083c0b6792661e9f9f2aed5e",
+        "peak_a150_w10": "03ebf585fa72dc4c9c52525eb85b87c8fef5499662c917eddf16ce77956ba1bb",
+        "peak_a150_w20": "a31d5e49f29af902445d5ae0bbdd28047c755559eb82fbc195d994b6f4ccc778",
+        "peak_a180_w05": "54fc9f6790ff07b0d315941ecf81f52fd95742f1a330a7fa99219eccd5cddc3c",
+        "peak_a180_w10": "2f5875c76c5dadaf866d1fb63d7304019eb34e4dace54562a5e1cd2f5580d131",
+        "peak_a180_w20": "7a1ab56b3d72d77dbab1c500f1b5856e9acfe03188be782c19fb7a032586ae52",
+        "peak_a210_w05": "19e4e2401d4e7a59f52df177cab6e53b622b71f6a068e3939941c24faac9d096",
+        "peak_a210_w10": "ce536d8686f24bfd08598ac08c7ec8e72321874de289cc8de3c8ca2d4c91e290",
+        "peak_a210_w20": "a005c9626b94439fa22374da9cc3dcb4a55c17aab5fe34fe29f927111b944fa2",
+        "peak_a240_w05": "1150f4645ac515ed0ebc123c050803739533331cb56d4925d425c611cdbbd732",
+        "peak_a240_w10": "ba9fb369adc7f1db0602e4874734f8ede021889506ab175524703327d25b886d",
+        "peak_a240_w20": "a50e00a6e0a42fb47f4bca322a84a62a31d0e3f845a7133d051e9534bf9d8e0e",
+        "peak_a270_w05": "46f95c3ef7327a381bce6b9f55c505a6687a032a48f271714caf116cbbfcf648",
+        "peak_a270_w10": "ee7b0e0df1a813981ee9f29c68d9897755f3e3bc9426933ceeef459f067e92c3",
+        "peak_a270_w20": "b8665fff30e6a61a1f9d93deba79b79a2defa4b78e84cba1021ef462449a515d",
+        "peak_a300_w05": "349d84fce6d3557539a758c12a10c359f6fff6ba0ff3856cea92dec99df18e2c",
+        "peak_a300_w10": "7974a6101c1f0800d1168f47050f91642c08f8d2ef0937ba4ae5548c6670313b",
+        "peak_a300_w20": "1801e8ed226d5a1e852e32e403d0139d53b4f806a72741502bca95706f68d770",
+        "peak_a330_w05": "b5bbf868e9b227c3c4294b5cee48ec8f243e00200b7b4b596ac7a3b57f71be4a",
+        "peak_a330_w10": "a381d7a84b39b2a8fd8a9c442846ec272f86f8ca7e5d9781f6f9c00f91cfc672",
+        "peak_a330_w20": "9b7871d95cf56c932be3e211af43529ad783b14fd195aef2450ad0ba674ea5b8"
+      },
+      "torch_version": "2.5.1+cu121"
+    }
+  },
+  "resumes": []
+}

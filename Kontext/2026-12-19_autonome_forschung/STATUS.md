@@ -4,6 +4,12 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-22, 08:45 MEZ (Claude Code, #35/#63)
+
+- **RQ2 Peak-Zusatzversuch E2.7-P (#63) ausgewertet** ([09_e2_7.md](09_e2_7.md), Abschnitt „Peak-Zusatzversuch“; CSVs unter `e2_7/peaks/`). Unter Adam hält dit630 einen kleinen fernen Nebenmodus (Gewicht 0,10: 0 % verfehlt, tsp_fill 97 % nach 100 Schritten). Das bringt aber **keinen Energievorteil**: tsp_fill ist nach 100 und nach 1000 Schritten nach E_arclen und E_param besser und findet den Modus bis 1000 Schritte wieder. Bei Gewicht 0,05 ist Verfehlen metrisch optimal. TSVEC β = 100 und Sun zeigen keinen Unterschied. Deskriptiv (eine Kunstform, 12 Drehungen). Das Ergebnisreview durch einen Nichtautor steht aus.
+- **#35** wartet weiter auf die Vollbudget-Modelle (#34, ab ~10.01.). #65 committet (c64dcdfe).
+- **GPU:** W8-Screening läuft (BB0 seit 07:04), Ende geschätzt gegen 23:00.
+
 ## Stand 2026-12-22, 07:06 MEZ (Codex, #65, nach Commit 2d6eef131)
 
 - W3 [S5-Ergebnisprüfung](reviews/e1_1_s5_review_r1.md) abgeschlossen. Tabelle bytegleich reproduziert. Das Intervall [−3,20 bis +0,30] belegt weder Vorteil noch Gleichwertigkeit. CONF25 bleibt offen.
