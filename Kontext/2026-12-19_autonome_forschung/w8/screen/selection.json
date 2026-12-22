@@ -3,22 +3,25 @@
  "tie": 0.05,
  "primary": "q_e_arc_it200",
  "backbones_complete": [
-  "BB2"
- ],
- "backbones_missing": [
   "BB0",
-  "BB1",
+  "BB2",
   "BB3",
   "BB4",
-  "BB5",
   "BB6",
-  "BB7",
+  "BB7"
+ ],
+ "backbones_missing": [
+  "BB1",
+  "BB5",
   "BB8"
  ],
  "R": "BB2",
  "R_status": "provisional",
  "full_budget": [
-  "BB2"
+  "BB0",
+  "BB2",
+  "BB6",
+  "BB4"
  ],
  "fourth": null,
  "full_budget_status": "provisional"

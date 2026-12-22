@@ -1,42 +1,86 @@
-# Architekturstudie W8 – Zwischenstand am 22.12.2026
+# Architekturstudie W8 – Zwischenstand am 22.12.2026, 17:25 Uhr
 
-**Die Architekturwahl bleibt offen.** Für die laufenden Vergleiche behalten wir dit630, old500 und selfsup als feste Bezugspunkte. BB0 trainiert einen DiT-12 neu. Sein Ergebnis lässt sich deshalb getrennt vom vorhandenen dit630-Checkpoint beurteilen. BB2 ist als erstes von neun Netzen vollst?ndig ausgewertet. Eine unabhängige Ergebnisprüfung ist erst nach der Bestätigung möglich.
+**Die Architekturwahl bleibt offen.** Sechs von neun Backbones sind im Screening ausgewertet. Fünf davon lassen sich nach Q nicht unterscheiden. Klar schlechter ist nur das MLP ohne Token-Attention (BB7). Welches Netz vorn liegt, hängt von der Fehlermetrik ab: nach E_arclen gewinnt die Auswahlregel für das schmale U-Net BB2, nach E_param für den Perceiver BB6.
 
-## Was BB2 bereits zeigt
+Alle Zahlen sind explorativ (ein Trainingsseed, 11 % des vollen Budgets) und **ungeprüft**. BB8, BB5 und BB1 fehlen noch. Für laufende Vergleiche bleiben dit630, old500 und selfsup die festen Bezugspunkte. BB0 ist ein neu trainierter DiT-12 und nicht der vorhandene dit630-Checkpoint.
 
-Das schmale U-Net erreicht **Q = 0,1046 [0,0614 bis 0,1373]**. Für E_param ergibt sich über dieselben drei Trainingsstände 0,0855 [0,0500 bis 0,1145]. Die folgende Tabelle betrachtet nur den letzten Stand, damit sich der Beitrag der Auswahl und der Verfeinerung bei festen Gewichten beurteilen lässt.
+## Vergleich der Backbones
 
-| BB2 bei 13 320 Updates | E_arclen [95 % KI] | E_param [95 % KI] |
-|---|---:|---:|
-| Erster Pfad | 1,603 [1,230 bis 2,243] | 1,619 [1,312 bis 2,221] |
-| Bester von 16 vor Adam | 0,761 [0,626 bis 1,536] | 1,140 [0,932 bis 1,420] |
-| Nach 25 Schritten | 0,320 [0,217 bis 0,359] | 0,240 [0,190 bis 0,327] |
-| Nach 200 Schritten | 0,125 [0,063 bis 0,157] | 0,095 [0,052 bis 0,138] |
+Q ist der registrierte Auswahlwert: E_arclen nach 200 Adam-Schritten für die beste von 16 Bahnen, gemittelt über drei späte Trainingsstände. Q_param ist dasselbe vollständig in Parameterzeit. Kleiner ist besser. Das Verhältnis zu BB0 ist je Dichte gepaart, ein Wert unter 1 spricht für das Netz in der Zeile.
 
-Jede Spalte wählt und optimiert nach ihrer eigenen Metrik. Bewertet man den nach Bogenlänge gewählten Pfad in Parameterzeit, liegt E_param vor Adam bei 1,558 und danach bei 0,942. Die mediane Pfadlänge steigt im Bogenlängenzweig von 3,49 auf 3,96, im Parameterzeitzweig von 3,71 auf 3,81. Die mittlere paarweise RMS-Distanz der 16 erzeugten Kurven beträgt im Dichtemedian 0,235 [0,226 bis 0,263].
+| Netz | Q [95 % KI] | Verhältnis zu BB0 | Q_param [95 % KI] | Verhältnis zu BB0 |
+|---|---:|---:|---:|---:|
+| BB0 DiT-12 | 0,102 [0,050 bis 0,160] | 1 | 0,051 [0,043 bis 0,107] | 1 |
+| BB2 unet2 | 0,105 [0,061 bis 0,137] | 0,98 [0,92 bis 1,18] | 0,086 [0,050 bis 0,115] | **1,16 [1,07 bis 1,30]** |
+| BB4 U-ViT | 0,108 [0,061 bis 0,143] | 1,01 [0,87 bis 1,11] | 0,059 [0,038 bis 0,112] | 1,02 [0,91 bis 1,15] |
+| BB6 Perceiver | 0,110 [0,065 bis 0,181] | 1,04 [0,97 bis 1,18] | 0,053 [0,032 bis 0,110] | 1,11 [0,95 bis 1,27] |
+| BB3 DiT-6 | 0,116 [0,054 bis 0,161] | 1,03 [0,95 bis 1,15] | 0,070 [0,043 bis 0,116] | 1,12 [0,94 bis 1,30] |
+| BB7 MLP | 0,127 [0,073 bis 0,190] | **1,27 [1,09 bis 1,43]** | 0,098 [0,051 bis 0,140] | **1,35 [1,24 bis 1,66]** |
 
-**Glattheit.** Beim nach Bogenlänge ausgewählten Pfad hängt die Richtung der Änderung von der Ausführung ab. Die Änderungen nach 200 Adam-Schritten sind je Dichte gepaart. Die Differenz zweier Tabellenmediane kann davon abweichen.
+Der Median der gepaarten Verhältnisse kann vom Quotienten der beiden Mediane abweichen. Bei BB2 und BB6 fällt das nach Q_param besonders auf. Fett markiert sind Intervalle ohne die 1.
 
-| Größe | Vor Adam | Nach Adam | Mediane Änderung [95 % KI] |
-|---|---:|---:|---:|
-| RMS-Ruck in Parameterzeit | 5 354 | 4 622 | −841 [−1 384 bis −85] |
-| RMS-Ruck bei konstanter Geschwindigkeit | 14 567 | 16 776 | +3 897 [535 bis 4 932] |
-| Krümmung, 95. Perzentil | 29,5 | 34,5 | +3,7 [−2,4 bis 11,6] |
+**Die Wahl des Referenznetzes R ist nicht stabil.**
 
-**Unsicherheit.** VAL umfasst 25 Formen bei Trainingsseed 42. A und greek_upper_0 bilden eine gemeinsame Dichte. Die Tabellen zeigen Mediane über 24 Dichten nach arithmetischer Mittelung der Doppelbelegung. Für Q gilt das geometrische Mittel über die drei späten Trainingsstände und die Doppelbelegung vor dem Median. Die Perzentilintervalle aus 10 000 Bootstrap-Stichproben über Dichten erfassen weder Trainingsstreuung noch Modellselektion. Sie sind deskriptiv und ohne Mehrfachtestkorrektur.
+- **Nach Q** liegt BB0 vorn und BB2 innerhalb der 5-Prozent-Grenze. Dann entscheidet die Inferenzzeit für BB2. In den vollen Lauf kämen BB0, BB2, BB6 und BB4.
+- **Nach Q_param** gilt dasselbe für BB0 und BB6. In den vollen Lauf kämen BB0, BB6, BB4 und BB3. BB2 fiele heraus.
+- **Zieht man die 24 Dichten neu,** wird BB2 nach Q nur in 56 % der Fälle gewählt, BB0 in 27 %. Nach Q_param gewinnt BB6 in 59 % und BB2 in 2 % der Fälle.
+
+Es gilt weiter die registrierte Auswahl nach Q. Ob die Arbeit E_arclen oder E_param verwendet, ist deine offene Entscheidung. Sie wirkt sich hier direkt aus.
+
+### Was aus den Hypothesen wird
+
+| Vorab registriert | Stand |
+|---|---|
+| Kein Backbone ist mehr als 10 % besser als BB0 | bisher kein Gegenbeispiel, drei Netze fehlen |
+| BB2, BB3 und BB4 liegen innerhalb von ±10 % bei halber Inferenzzeit | Punktwerte passen (0,98 bis 1,03 bei 39 bis 50 % der Zeit). Alle drei Intervalle reichen über ±10 % hinaus, **Gleichwertigkeit ist also nicht gezeigt** |
+| BB7 ist mehr als 20 % schlechter | Punktwert 27 %. Das Intervall schließt 20 % ein, belegt ist nur „schlechter“ |
+
+## Roher Pfad, Verfeinerung und Glattheit
+
+Die Werte gelten für den letzten Stand (13 320 Updates) und E_arclen.
+
+| Netz | Erster Pfad | Bester von 16 | Nach 25 Schritten | Nach 200 Schritten | Diversität |
+|---|---:|---:|---:|---:|---:|
+| BB0 | 1,32 | 0,74 | 0,22 | 0,099 | 0,245 |
+| BB2 | 1,60 | 0,76 | 0,32 | 0,125 | 0,235 |
+| BB3 | 1,52 | 0,69 | 0,24 | 0,099 | 0,233 |
+| BB4 | 1,42 | 0,68 | 0,25 | 0,112 | 0,231 |
+| BB6 | 1,26 | 0,76 | 0,27 | 0,099 | 0,228 |
+| BB7 | 2,26 | 1,28 | 0,50 | 0,124 | 0,162 |
+
+- **Verfeinerung verdeckt Unterschiede.** BB7 startet mit dem 1,7-Fachen von BB0. Nach 200 Schritten bleibt am letzten Stand das 1,3-Fache.
+- **BB7 streut weniger.** Diversität ist der mittlere paarweise RMS-Abstand der 16 Bahnen.
+- **Die Pfadlänge erklärt die Rangfolge nicht.** Nach 200 Schritten liegen alle Mediane zwischen 3,80 und 3,96.
+- **Adam macht die Bahnen bei konstanter Geschwindigkeit ruckiger.** Die mediane Änderung des RMS-Rucks liegt je nach Netz zwischen +3 230 und +4 363, alle sechs Intervalle über null. In Parameterzeit sinkt der Ruck, nur bei BB6 schließt das Intervall die Null ein.
+- **Die Krümmung** (95. Perzentil) steigt nur bei BB7 erkennbar (+9,0 [5,4 bis 11,6]).
+
+Nach Formfamilie zeigt sich bei zwei bis sieben Dichten je Gruppe kein Muster, das über die Streuung hinausgeht ([families.csv](w8/screen/families.csv)).
+
+**Unsicherheit.** VAL umfasst 25 Formen. A und greek_upper_0 sind dieselbe Dichte, daher 24 Einheiten. Für Q gilt das geometrische Mittel über Trainingsstände und Doppelbelegung vor dem Median. Die Perzentilintervalle (10 000 Bootstrap-Stichproben über Dichten) erfassen weder Trainingsstreuung noch Modellselektion. Es gibt keine Korrektur für mehrfaches Testen.
 
 ## Lernverlauf und Kosten
 
 ![Lernkurven über Updates und gemessene Trainingszeit](w8/screen/learning_curves.png)
 
-Im [reduzierten Protokoll](w8/screen/learning_curves.csv) sinkt E_arclen nach 25 Adam-Schritten von 0,460 bei 1 998 Updates auf 0,255 bei 11 655 und steigt zuletzt auf 0,320. Die Auswahl folgt weiterhin Q über drei Trainingsstände.
+Die [Kurven](w8/screen/learning_curves.csv) zeigen E_arclen nach 25 Adam-Schritten und schwanken zwischen benachbarten Ständen deutlich. BB2 geht zuletzt von 0,255 auf 0,320 zurück. Deshalb verwendet Q drei Stände. Bei gleicher Trainingszeit statt gleicher Updatezahl hat BB0 keinen sichtbaren Vorsprung vor BB3, BB4 und BB6.
 
-| GPU, Seed 42 | Updates | Median s/Update | Warme Inferenz in ms für 16 Pfade | VAL |
-|---|---:|---:|---:|---|
-| BB2 | 13 320 | 0,295 | 141,9 | vollständig |
-| BB3 | 13 320 | 0,357 | 181,8 | ausstehend |
+| GPU, Seed 42 | Parameter (Mio.) | Median s/Update | Reine Updatezeit (h) | Warme Inferenz, 16 Pfade (ms) | Speicher (MiB) |
+|---|---:|---:|---:|---:|---:|
+| BB0 | 40,0 | 0,633 | 2,35 | 367 | 2 601 |
+| BB2 | 19,8 | 0,295 | 1,09 | 142 | 1 309 |
+| BB3 | 20,4 | 0,357 | 1,33 | 182 | 1 509 |
+| BB4 | 21,3 | 0,365 | 1,36 | 180 | 1 561 |
+| BB6 | 19,3 | 0,257 | 0,96 | 171 | 1 320 |
+| BB7 | 12,4 | 0,131 | 0,50 | 45 | 758 |
+| BB8, 50 Updates | 19,8 | 3,55 | läuft | 697 | 3 483 |
 
-Quelle sind die letzten abgeschlossenen Einträge in runs/w8/BB{2,3}-s42/summaries.jsonl. Die Inferenz umfasst 16 Schritte, Median aus fünf Wiederholungen, ohne Adam. Die aufsummierte Updatezeit von BB2 beträgt 1,093 h. Der vollständige Trainingsaufruf dauerte 3 948 s bei BB2 und 4 786 s bei BB3.
+**BB8 ist viel teurer als geplant.** Der selektive Scan läuft als Python-Schleife und braucht je Update rund achtmal so lang wie geschätzt (0,45 s). Ein volles Training würde etwa 119 Stunden je Seed dauern. Das liegt an der Umsetzung ohne CUDA-Kernel und sagt nichts über die Modellfamilie.
+
+Die Inferenz umfasst 16 Schritte ohne Adam (Median aus fünf Wiederholungen).
+
+## Rettungslauf für BB7
+
+Der Plan sieht einen zweiten Versuch mit Lernrate 3e-5 vor, wenn ein Netz nach 3 996 Updates mehr als 50 % hinter R liegt. **BB7 löst diese Regel aus** (1,98-Faches von BB2). Das war bisher übersehen worden. Der Lauf ist eingereiht, ein Ergebnis gibt es noch nicht. In die Auswahl geht der bessere der beiden Läufe ein, als Rettungslauf markiert. BB7 hat damit einen Versuch mehr als die übrigen Netze.
 
 ## Frühere Pilotstudie
 
@@ -86,7 +130,7 @@ CE, GF und TR laufen hier auf BB7. Nach der Backbone-Auswahl ändern sich damit 
 
 ## Welche Messungen fehlen?
 
-Für **22 der 23 Zeilen** fehlen die vergleichbaren W8-Lernkurven über Updates und verstrichene Zeit, GPU-Kosten, Rohqualität, Qualität nach 25 und 200 Adam-Schritten, Pfadlänge, Diversität und Glattheit. Aus einem letzten Trainingsverlust lässt sich dafür kein Konfidenzintervall bestimmen.
+Für **17 der 23 Zeilen** fehlt das Screening auf der GPU: BB8, BB5, BB1 und alle Encoder-, Formulierungs- und Trainingsvarianten. Diese 14 Varianten starten erst, wenn R feststeht. Offen sind außerdem der Rettungslauf für BB7, alle vollen Trainings und CONF25.
 
 1. Im [Screening](06_w8_plan.md) entscheidet E_arclen nach 200 Schritten für die vorab nach E_arclen beste von 16 Bahnen. Q aggregiert zunächst geometrisch über 9 990, 11 655 und 13 320 Updates, dann per Median über 24 VAL-Einheiten. Innerhalb von 5 % entscheidet die warme Inferenzzeit. Die Auswahl mit Seed 42 bleibt explorativ.
 2. Im Volltraining vergleichen wir BB0 und die eingefrorene Auswahl bei 119 880 Updates mit EMA 0,9999. Für jede Form mitteln wir über Seeds 42–44. E_param und E_arclen, Einzelbahn und Pool sowie Glattheit bei Zeit- und Bogenlängenparametrisierung zeigen mögliche Zielkonflikte.
@@ -115,10 +159,11 @@ Die Zuordnung folgt dem [Literaturbericht](03_related_work.md) und den Kriterien
 
 ## Reproduktion des Screenings
 
-Die [Screening-Tabelle](w8/screen/screen_table.csv) und [Intervalle mit Mittelwert und Maximum](w8/screen/intervals.csv) beruhen auf den vollständigen VAL-Panels. Die [Kurztestanleitung](w8/README.md) nennt die Befehle für die CPU-Tabelle. Für Tabellen und Lernkurven ab thesis_architecture in PowerShell ausführen.
+Die [Screening-Tabelle](w8/screen/screen_table.csv) und [Intervalle mit Mittelwert und Maximum](w8/screen/intervals.csv) beruhen auf den vollständigen VAL-Panels. Metrikvergleich, Stabilität von R und Rettungsregel stehen in [sensitivity.json](w8/screen/sensitivity.json). Die [Kurztestanleitung](w8/README.md) nennt die Befehle für die CPU-Tabelle. Für Tabellen und Lernkurven ab thesis_architecture in PowerShell ausführen.
 
 ~~~powershell
 $d = '../Kontext/2026-12-19_autonome_forschung'
 ../.venv/Scripts/python.exe -m research_2026_12.w8_screen_summary --runs_dir "$d/runs/w8" --out_dir "$d/w8/screen"
 ../.venv/Scripts/python.exe -m research_2026_12.w8_intervals $d
+../.venv/Scripts/python.exe -m research_2026_12.w8_screen_sensitivity --runs_dir "$d/runs/w8" --out_dir "$d/w8/screen"
 ~~~

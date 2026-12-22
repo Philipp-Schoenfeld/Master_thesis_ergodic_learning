@@ -4,6 +4,13 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 22.12.2026 17:26 MEZ · Claude Code #36
+
+- **[Architekturstudie](07_architecture_study.md), neuer Zwischenstand (ungeprüft).** Sechs von neun Netzen sind ausgewertet. Fünf lassen sich nach E_arclen nicht unterscheiden, nur das MLP (BB7) ist klar schlechter. Ein Trainingsseed, noch keine Empfehlung.
+- **Die offene Metrikfrage entscheidet mit.** Nach E_arclen würde BB2 (schmales U-Net) Referenz, nach E_param BB6 (Perceiver). BB2 käme dann nicht einmal ins volle Training.
+- **Übersehene Regel nachgeholt.** BB7 lag früh so weit zurück, dass der Plan einen zweiten Versuch mit kleinerer Lernrate vorsieht. Der Lauf ist eingereiht und startet gegen 18 Uhr, Dauer rund eine Stunde. BB8 pausiert so lange.
+- **Zeitplan korrigiert.** 03:15 Uhr war nur das Ende von BB8. Danach fehlen noch BB5 und BB1. Das Screening endet nach neuer Schätzung am 23.12. gegen Mittag, E1.6 am 24.12. gegen 6 Uhr statt am 23.12. abends.
+- **Korrektur zum Eintrag von 17:10 Uhr.** „BB0 bis BB7 fertig“ stimmte nicht. BB1 und BB5 sind noch nicht trainiert.
 ## 22.12.2026 17:20 MEZ · Claude Code #34, #95
 
 - **W8.** BB8 bei Schritt 3 318 von 13 320, Ende weiter gegen 03:15 Uhr. Das Volltraining (#34) ist vorbereitet und geprüft, wartet aber auf die Auswahl aus dem Screening. Danach folgen wie geplant E2.1-T und E1.6 (Ende 23.12. gegen 21:30 Uhr).

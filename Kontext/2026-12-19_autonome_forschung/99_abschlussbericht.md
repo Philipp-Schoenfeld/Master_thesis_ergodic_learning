@@ -217,7 +217,7 @@ Archivanalysen in [05_rq3_reanalysis.md](05_rq3_reanalysis.md) (geprüft, explor
 
 ## 6 Architekturstudie (W8) · offen
 
-[Zwischenbericht](07_architecture_study.md). Das Screening der Backbones läuft. Vollständig ausgewertet ist erst das schmale U-Net BB2. Danach folgen volle Trainings und die Bestätigung auf CONF25. **Bis dahin gibt es keine Architekturempfehlung.** Voraussichtliches Ende: Januar 2027.
+[Zwischenbericht](07_architecture_study.md). Das Screening der Backbones läuft. Sechs von neun Netzen sind ausgewertet, fünf davon lassen sich nach E_arclen nicht unterscheiden. Nur das MLP ohne Token-Attention ist klar schlechter (Verhältnis 1,27 [1,09 bis 1,43] zum DiT-12). Die Auswahl hängt von der Metrik ab: nach E_arclen läge das schmale U-Net vorn, nach E_param der Perceiver. Ein Trainingsseed, explorativ, **ungeprüft**. Danach folgen volle Trainings und die Bestätigung auf CONF25. **Bis dahin gibt es keine Architekturempfehlung.** Voraussichtliches Ende: Januar 2027.
 
 ## 7 Einordnung in die Forschung
 
@@ -305,6 +305,6 @@ Skripte unter `thesis_architecture/research_2026_12/`, Ausgaben unter diesem Ord
 | 4.5 (Nebenspitze) | `analyze_peaks.py` | `e2_7/peaks/` |
 | 4.6 | `analyze_w6.py`, Aufruf in [11_w6_varianten.md](11_w6_varianten.md) | `w6/` |
 | 5 (Archive) | Aufrufe in [05_rq3_reanalysis.md](05_rq3_reanalysis.md) | `rq3/` |
-| 6 | `w8_screen_summary.py` | `w8/screen/` |
+| 6 | `w8_screen_summary.py`, `w8_intervals.py`, `w8_screen_sensitivity.py` | `w8/screen/` |
 
 Alle Entscheidungen mit Begründung: [decisions.md](decisions.md).

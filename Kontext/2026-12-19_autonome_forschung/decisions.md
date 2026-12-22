@@ -725,3 +725,12 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 ### #34 W8.3b, Stand 17:20 MEZ
 
 - Kein Volltraining gestartet. Die Auswahl der drei bis vier Kandidaten braucht BB8 und danach das Achsen-Screening. Planer, lokale Kette und sbatch-Skript sind fertig und seit #49 geprüft. Es gibt daran nichts vorzuziehen.
+## 22.12.2026 17:25 MEZ · Claude Code #36 · W8: Rettungslauf für BB7 und Metrikabhängigkeit der Auswahl
+
+- **Die registrierte Rettungsregel (20.12., Punkt 7) war bisher nicht geprüft worden.** BB7 löst sie aus. Nach 3 996 Updates liegt E_arclen nach 25 Adam-Schritten beim 1,98-Fachen von BB2, dem vorläufigen R. Gegen jedes andere der fünf ausgewerteten Netze liegt der Faktor ebenfalls über 1,5. BB0, BB3, BB4 und BB6 lösen sie nicht aus. BB8, BB5 und BB1 sind nach ihrer Auswertung zu prüfen.
+- **Präzisierung.** Die Regel nennt keine Metrik. Verwendet wird E_arclen nach 25 Schritten, weil Q bei 3 996 Updates nicht gemessen wird und dieser Wert ihm am nächsten kommt. Die Präzisierung entstand nach Sicht auf die Kurven.
+- **Lauf:** BB7, Seed 42, 13 320 Updates, einzige Änderung lr 3e-5, danach dieselbe VAL-Auswertung. Eigener Ordner `runs/w8_rescue`. `w8/*.py` bleibt unverändert, weil sonst kein Screening-Lauf mehr fortsetzbar wäre. Der Wrapper `w8_rescue.py` setzt nur die Lernrate, ein Test vergleicht das gesamte Rezept.
+- **Deutung, vor dem Ergebnis festgelegt.** Beide Läufe stehen im Bericht. In die Auswahl geht das kleinere Q ein, als Rettungslauf markiert. Gewinnt der Rettungslauf, gilt lr 3e-5 auch im Volltraining. BB7 hat damit zwei Versuche und die übrigen Netze einen, das wird bei jeder Rangaussage genannt.
+- **Vorrang vor BB8.** Die Kette meldet sich in `gpu_queue` an und läuft, sobald der aktuelle Abschnitt von BB8 endet. Erwartet werden 45 bis 60 Minuten. Alles dahinter verschiebt sich entsprechend. Vor dem Einfrieren von R muss das Ergebnis vorliegen. Kein eigenes Implementierungsreview, da der Lauf kurz ist und der Trainingscode unverändert bleibt.
+- **Metrikabhängigkeit.** Nach Q wäre R derzeit BB2, nach Q_param BB6. BB2 rutscht nach Q_param auf Platz fünf von sechs. Es gilt weiter die registrierte Auswahl nach Q. Weil die Metrikfrage beim Nutzer liegt, steht die Abweichung im Bericht an vorderer Stelle. Noch keine Festlegung von R.
+- **Zeitplan korrigiert.** Das Ende gegen 03:15 Uhr galt nur für BB8. Danach folgen BB5 und BB1 mit geschätzt 7 bis 8 Stunden. Die bisher genannten Endzeiten von E2.1-T und E1.6 haben das übersehen.
