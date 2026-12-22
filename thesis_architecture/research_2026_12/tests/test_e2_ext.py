@@ -1,4 +1,5 @@
 """Tests of the E2.3/E2.6 analysis on synthetic panels with known effects."""
+import itertools
 import json
 import math
 
@@ -44,6 +45,8 @@ def test_step_noninferiority_uses_the_margin_not_zero():
     assert len(good) == 3 and all(r['reject_holm'] and r['n_units'] == 11 for r in good)
     assert good[0]['factor'] == pytest.approx(1.02, rel=.01)
     assert not any(r['reject_holm'] for r in ext.steps_primary(_steps(1.2)))
+    x = {(s, 0): math.log(.01*1.1) for s in SHAPES}
+    assert ext.noninferior(x, dict.fromkeys(x, math.log(.01)))['p'] == 1.
 
 
 def test_pool_rule_picks_smallest_saturated_pool():
@@ -122,6 +125,9 @@ def test_cli_writes_new_directory_and_refuses_incomplete_runs(tmp_path, monkeypa
     with pytest.raises(SystemExit, match='incomplete'):
         ext.main(args)
     (run / 'status.json').write_text(json.dumps(dict(total_cells=2, complete_cells=2)))
+    # Reduced synthetic panels test the writers only. Exercise the full input checks separately below.
+    monkeypatch.setattr(ext, 'validate_panel', lambda *_: {})
+    monkeypatch.setattr(ext, 'check_manifests', lambda *_: None)
     assert ext.main(args) == 0
     arms = ext.read(tmp_path / 'out/arms.csv')
     assert float(arms[0]['ratio_E_arclen']) == pytest.approx(math.exp(.5)) and arms[0]['n_reference_E_param'] == '0'
@@ -129,3 +135,69 @@ def test_cli_writes_new_directory_and_refuses_incomplete_runs(tmp_path, monkeypa
         ext.main(args)
     with pytest.raises(ValueError, match='duplicate'):
         ext.load(['r', 'r'])
+
+
+@pytest.mark.parametrize('mode,count', [('steps', 6750), ('ood', 27216), ('obs', 22800)])
+def test_registered_grid_rejects_symmetric_losses(mode, count):
+    shapes = ext.target_names(mode)
+    if mode == 'ood':
+        assert len({ext.stress_unit(s) for s in shapes}) == 42
+    layouts = ext.LAYOUTS if mode == 'obs' else ['none']
+    grid = [(p, s, j) for p in (1, 4, 16, 64) for s in (4, 8, 16, 32, 100)
+            for j in range(3 if p == 16 else 1)] if mode == 'steps' else [(1, 16, 0), (16, 16, 0)]
+    states = [(q, 'none', 0) for q in (['S0', 'S1', 'S2'] if mode == 'obs' else ['S0', 'S1'])]
+    states += [('S3', 'adam', 25)] if mode == 'steps' else [
+        ('S3', s, i) for s in ('adam', 'tsvec') for i in (5, 10, 25, 50, 100, 200, 500, 1000)]
+    rows = [dict(_row(shape, m, 1., j, l, p, s, stage, solver, k),
+                 start_x='0.5', start_y='0.2', tsvec_beta='100', tsvec_coupling='fixed')
+            for shape, m, l, (p, s, j), (stage, solver, k) in itertools.product(
+                shapes, NETS if mode == 'steps' else ext.ARMS, layouts, grid, states)]
+    assert len(rows) == count
+    ext.validate_panel(mode, rows)
+    with pytest.raises(ValueError, match='incomplete'):
+        ext.validate_panel(mode, [r for r in rows if r['shape'] != rows[0]['shape']])
+    with pytest.raises(ValueError, match='unpaired'):
+        ext.validate_panel(mode, [dict(rows[0], start_y='0.3'), *rows[1:]])
+    if mode != 'steps':
+        with pytest.raises(ValueError, match='TSVEC'):
+            ext.validate_panel(mode, [dict(rows[0], tsvec_coupling='none'), *rows[1:]])
+
+
+def test_timing_separates_steps_and_rejects_missing_repeat(tmp_path, monkeypatch):
+    names = [f's{i}' for i in range(10)]
+    monkeypatch.setattr(ext, 'target_names', lambda _: set(names))
+    monkeypatch.setattr(ext, 'RUNS', tmp_path)
+    starts = {(n, 0, 'none'): (.3, .5) for n in names}
+    rows = [dict(shape=n, seed=0, start_x=.3, start_y=.5, layout='none', method=m, solver='adam',
+                 iterations=k, pool=p, steps=s, repeat=j, measured_seconds=s+j)
+            for n, m, k, p, s, j in itertools.product(names, NETS, (0, 25), (1, 16), ext.STEPS, range(3))]
+    for run, data in [('all', rows), ('missing', rows[1:])]:
+        (tmp_path / run).mkdir()
+        (tmp_path / run / 'status.json').write_text(json.dumps(dict(total_cells=300, complete_cells=300)))
+        ext.write(tmp_path / run / 'timing.csv', data)
+    table = ext.step_times('all', starts)
+    assert len(table) == 60 and all(r['median_s'] == r['steps'] + 1 and r['n'] == 10 for r in table)
+    with pytest.raises(ValueError, match='incomplete timing'):
+        ext.step_times('missing', starts)
+
+
+def test_stale_reference_or_changed_checkpoint(tmp_path, monkeypatch):
+    monkeypatch.setattr(ext, 'RUNS', tmp_path)
+    ref = tmp_path / 'ref'
+    ref.mkdir()
+    (ref / 'best_known.csv').write_text('reference')
+    rc = dict(obstacles='none', stability=True, budgets=[3000], targets={'A': 'hash'})
+    (ref / 'manifest.json').write_text(json.dumps(dict(identity=dict(config=rc), fingerprint='fp')))
+    cfg = dict(reference_id='ref', reference_csv=ext.file_sha256(ref / 'best_known.csv'),
+               reference_fingerprint='fp', mode='curves', smoke=False, shape_set='VAL', beta={'adam': 100},
+               device='cuda', cfg=2, particles=256, obstacles='none', targets=rc['targets'])
+    for name in ('a', 'b'):
+        (tmp_path / name).mkdir()
+        ident = dict(config=cfg, code={}, checkpoints={'dit630': name})
+        (tmp_path / name / 'manifest.json').write_text(json.dumps(dict(identity=ident)))
+    ext.check_manifests('steps', ['a'], None)
+    with pytest.raises(ValueError, match='incompatible'):
+        ext.check_manifests('steps', ['a', 'b'], None)
+    (ref / 'best_known.csv').write_text('changed reference')
+    with pytest.raises(ValueError, match='incompatible'):
+        ext.check_manifests('steps', ['a'], None)

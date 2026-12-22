@@ -19,6 +19,7 @@ R* cancels in every registered contrast, so the cheaper 8 x 1000 references only
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import math
 import pathlib
@@ -30,8 +31,10 @@ import numpy as np
 _HERE = pathlib.Path(__file__).resolve().parent
 if str(_HERE.parent) not in sys.path:
     sys.path.insert(0, str(_HERE.parent))
-from research_2026_12.analyze_e2 import METRICS, NETS, RUNS, add_factor, contrast, read, with_holm, write  # noqa: E402
+from research_2026_12.analyze_e2 import (METRICS, NETS, RUNS, add_factor, contrast, read,  # noqa: E402
+                                         timing_table, with_holm, write)
 from research_2026_12.analyze_e27 import density  # noqa: E402
+from research_2026_12.fingerprint import file_sha256  # noqa: E402
 from research_2026_12.stats import cluster_bootstrap_ci, paired_unit_differences  # noqa: E402
 
 BASE = 'tsp_fill'
@@ -39,6 +42,97 @@ MARGIN = math.log(1.1)
 LAYOUTS = ('narrow_gate', 'diagonal_barrier', 'u_trap', 'dice6')
 STRESS = re.compile(r'stress_(?P<family>[a-z]+)_(?P<level>.+)_s(?P<instance>\d+)$')
 ID = ('shape', 'seed', 'layout', 'method', 'pool', 'steps', 'stage', 'solver', 'iterations')
+STEPS = (4, 8, 16, 32, 100)
+ARMS = (*NETS, 'selfsup', BASE, 'ray')
+CHECKPOINTS = (5, 10, 25, 50, 100, 200, 500, 1000)
+
+
+def target_names(mode):
+    if mode == 'ood':
+        from evaluation_full_matrix.stress_shapes import FAMILIES
+        return {f'stress_{fam}_{tag}{v:g}_s{i}' for fam, (tag, levels, _) in FAMILIES.items()
+                for v in levels for i in range(6)}
+    frozen = json.loads((RUNS / 'e2_0_ref3000_val' / 'manifest.json').read_bytes())
+    names = set(frozen['identity']['config']['targets'])
+    if len(names) != 25 or len(set(map(density, names))) != 24:
+        raise ValueError('incomplete frozen VAL panel')
+    return names
+
+
+def validate_panel(mode, rows):
+    """Check the registered grid independently of the reported job counts, including symmetric losses."""
+    steps = mode == 'steps'
+    layouts = LAYOUTS if mode == 'obs' else ('none',)
+    states = [(s, 'none', 0) for s in (('S0', 'S1', 'S2') if mode == 'obs' else ('S0', 'S1'))]
+    states += [('S3', 'adam', 25)] if steps else [
+        ('S3', solver, k) for solver in ('adam', 'tsvec') for k in CHECKPOINTS]
+    expected = {(shape, seed, layout, method, pool, count, *state)
+                for shape, layout, method, pool, count, state in itertools.product(
+                    target_names(mode), layouts, NETS if steps else ARMS,
+                    (1, 4, 16, 64) if steps else (1, 16), STEPS if steps else (16,), states)
+                for seed in range(3 if steps and pool == 16 else 1)}
+    starts = {}
+    for r in rows:
+        key = (r['shape'], int(r['seed']), r['layout'], r['method'], int(r['pool']), int(r['steps']),
+               r['stage'], r['solver'], int(r['iterations']))
+        if key not in expected:
+            raise ValueError(f'unexpected or duplicate curve row {key}')
+        expected.remove(key)
+        xy = (float(r['start_x']), float(r['start_y']))
+        if not all(map(math.isfinite, xy)) or starts.setdefault(key[:3], xy) != xy:
+            raise ValueError(f'unpaired start {key}')
+        if not steps and (float(r['tsvec_beta']), r['tsvec_coupling']) != (100., 'fixed'):
+            raise ValueError(f'wrong TSVEC setting {key}')
+        if r['feasible'] not in ('True', 'False') or not all(0 < float(r[q]) < math.inf for q in METRICS):
+            raise ValueError(f'invalid outcome {key}')
+    if expected:
+        raise ValueError(f'incomplete {mode} panel, missing {len(expected)} rows, e.g. {min(expected)}')
+    return starts
+
+
+def check_manifests(mode, runs, time_run):
+    """A smoke run, mismatched model, or a stale reference must never enter a registered table."""
+    first = None
+    for name in [*runs, *([time_run] if time_run else [])]:
+        identity = json.loads((RUNS / name / 'manifest.json').read_bytes())['identity']
+        c = identity['config']
+        if first is None:
+            first = identity
+        ref = RUNS / c['reference_id'] if c.get('reference_id') else None
+        if (c['mode'] != ('timing' if name == time_run else 'curves') or c['smoke']
+                or c['shape_set'] != ('stress' if mode == 'ood' else 'VAL')
+                or c['beta']['adam'] != 100 or c.get('fixed_start_seed') is not None
+                or c['device'] != 'cuda' or c['cfg'] != 2 or c['particles'] != 256
+                or identity['checkpoints'] != first['checkpoints'] or identity['code'] != first['code']
+                or not ref or file_sha256(ref / 'best_known.csv') != c['reference_csv']):
+            raise ValueError(f'incompatible run {name}')
+        src = json.loads((ref / 'manifest.json').read_bytes())
+        rc = src['identity']['config']
+        if (src['fingerprint'] != c['reference_fingerprint'] or rc['obstacles'] != c['obstacles']
+                or rc['stability'] != (mode == 'steps') or rc['budgets'] != ([3000] if mode == 'steps' else [1000])
+                or any(rc['targets'][k] != v for k, v in c['targets'].items())):
+            raise ValueError(f'incompatible reference for {name}')
+
+
+def step_times(name, starts):
+    """Summarize measured warm timings separately for each ODE count, never pooling different counts."""
+    folder = RUNS / name
+    status = json.loads((folder / 'status.json').read_bytes())
+    names = sorted(target_names('steps') - {'greek_upper_0'})
+    targets = [names[i] for i in np.linspace(0, len(names)-1, 10, dtype=int)]
+    expected = set(itertools.product(targets, NETS, (1, 16), STEPS, (0, 25), range(3)))
+    per_step = {s: [] for s in STEPS}
+    for r in read(folder / 'timing.csv'):
+        key = (r['shape'], r['method'], int(r['pool']), int(r['steps']), int(r['iterations']), int(r['repeat']))
+        if (key not in expected or r['solver'] != 'adam' or r['layout'] != 'none' or r['seed'] != '0'
+                or starts[r['shape'], 0, 'none'] != (float(r['start_x']), float(r['start_y']))
+                or not 0 < float(r['measured_seconds']) < math.inf):
+            raise ValueError(f'invalid or duplicate timing row {key}')
+        expected.remove(key)
+        per_step[key[3]].append(r)
+    if expected or status['complete_cells'] != status['total_cells']:
+        raise ValueError('incomplete timing panel')
+    return [dict(row, steps=s) for s, part in per_step.items() for row in timing_table(part, [])]
 
 
 def load(runs):
@@ -95,7 +189,9 @@ def noninferior(x, y, margin=MARGIN, **labels):
     """One-sided Wilcoxon of the unit differences against ``margin`` (H0: median >= margin)."""
     from scipy.stats import wilcoxon
     _, d = paired_unit_differences(x, y)
-    shifted = (d - margin)[d != margin]
+    # Subtracting separately rounded log energies can turn a tie at 1.10 into a signed difference.
+    shifted = np.round(d - margin, decimals=12)
+    shifted = shifted[shifted != 0]
     return dict(add_factor(contrast(x, y, **labels)), margin=math.exp(margin),
                 p=float(wilcoxon(shifted, alternative='less').pvalue) if len(shifted) else 1.0)
 
@@ -134,7 +230,7 @@ def pool_rule(table, methods=NETS):
         part = [r for r in table if r['kind'] == 'vs_pool_64' and r['steps'] == 16 and r['metric'] == 'E_arclen'
                 and r['iterations'] == it]
         ok = [n for n in sorted({r['pool'] for r in part})
-              if {r['method'] for r in part if r['pool'] == n and r['factor_hi'] <= 1.1} >= set(methods)]
+              if {r['method'] for r in part if r['pool'] == n and round(r['factor_hi'], 12) <= 1.1} >= set(methods)]
         out.append(dict(iterations=it, pool=ok[0] if ok else 'no saturation below 64' if part else 'N = 64 not run'))
     return out
 
@@ -203,7 +299,8 @@ def obs_contrast(x, y, metric='E_arclen', /, **labels):
         raise ValueError('unpaired obstacle cells')
     both = [k for k in x if feasible(x[k]) and feasible(y[k])]
     row = contrast({k: win_score(x[k], y[k], metric) for k in x}, **labels)
-    row = dict(row, better_units=row.pop('n_higher'), worse_units=row.pop('n_lower'))   # +1 is a network win
+    row['better_units'] = row.pop('n_higher')   # +1 is a network win
+    row['worse_units'] = row.pop('n_lower')
     row.update(feasible_a=float(np.mean([feasible(r) for r in x.values()])),
                feasible_b=float(np.mean([feasible(r) for r in y.values()])), n_both_feasible=len(both))
     if both:
@@ -269,9 +366,15 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     p.add_argument('mode', choices=['steps', 'ood', 'obs'])
     p.add_argument('--runs', nargs='+', required=True, help='complete run_prior_quality.py run directory names')
+    p.add_argument('--time_run', help='E2.6 time_end_to_end.py run directory name')
     p.add_argument('--out', required=True, help='new output directory')
     a = p.parse_args(argv)
     rows = load(a.runs)
+    if a.time_run and a.mode != 'steps':
+        p.error('--time_run applies only to steps')
+    starts = validate_panel(a.mode, rows)
+    check_manifests(a.mode, a.runs, a.time_run)
+    times = step_times(a.time_run, starts) if a.time_run else []
     if a.mode == 'steps':
         prim, table, unit = steps_primary(rows), grid_table(rows), density
         extra = pool_rule(table)
@@ -287,6 +390,8 @@ def main(argv=None):
     write(out / 'primary.csv', prim)
     write(out / 'exploratory.csv', table)
     write(out / 'arms.csv', arms)
+    if times:
+        write(out / 'timing.csv', times)
     if extra:
         write(out / 'pool_rule.csv', extra)
         print(extra)

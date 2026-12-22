@@ -215,6 +215,50 @@ def test_collision_is_detected(ctx_obst):
         assert stats['collision'] == (depth > obs.PEN_TOL)
 
 
+def test_survey_requires_both_spacings_shared_starts_and_fresh_reference():
+    rows = [dict(kernel=k, shape='A', seed=j, spacing=h, H0=0.6, H=0.1 + h,
+                 start_x=0.1 + j / 10, start_y=0.5)
+            for k in fac.base.KERNELS for h in ext.asr.SPACINGS for j in range(3)]
+    ref = ext.asr.freeze(rows)
+    assert obs.check_survey(rows, ref, ['A'])['A', 1] == (0.2, 0.5)
+    for bad in (rows[:-1], rows[:-1] + [rows[0]], [r for r in rows if r['spacing'] == 0.05]):
+        with pytest.raises(ValueError, match='Missing'):
+            obs.check_survey(bad, ref, ['A'])
+    with pytest.raises(ValueError, match='starts'):
+        obs.check_survey([dict(rows[0], start_y=0.6), *rows[1:]], ref, ['A'])
+    with pytest.raises(ValueError, match='stale'):
+        obs.check_survey(rows, {}, ['A'])
+    rows[3]['H'] = 0.5
+    with pytest.raises(ValueError, match='criteria'):
+        obs.check_survey(rows, ext.asr.freeze(rows), ['A'])
+
+
+def test_dice6_survey_geometry_for_all_val_starts(ctx_obst):
+    obst = ctx_obst.obst
+    survey = ext.detour_boustrophedon(obst)
+    redrawn = 0
+    for shape, _ in rbm.load_shape_set('VAL', None, 96):
+        for seed in range(3):
+            streams = rbm.rng_streams.RngStreams('E1', shape, seed)
+            start = rbm.common_start(streams, obst)
+            redrawn += not np.array_equal(start, streams.start())
+            for spacing in ext.asr.SPACINGS:
+                path = survey(spacing, start)
+                np.testing.assert_array_equal(path[0], start)
+                assert obs.path_stats(path, obst)['pen_max'] == 0.
+    assert redrawn == 17
+
+
+def test_first_round_join_is_one_to_one():
+    from research_2026_12 import analyze_e1_round1 as r1
+    row = dict(kernel='ak', shape='A', method='selfsup@0', seed=1, round=0, E_init_best=1.,
+               E_ref_best=0.5, hellinger=0.1, realized_len=4., info_gain=1., info_gain_per_m=0.25)
+    assert len(r1.first_round([row], [row])) == 1
+    for a, b in ((2, 1), (1, 2), (1, 0), (0, 1)):
+        with pytest.raises(ValueError, match='duplicate|unmatched'):
+            r1.first_round([row] * a, [row] * b)
+
+
 def test_round1_contrast_requires_pairing():
     from research_2026_12 import analyze_e1_round1 as r1
     raw = {(f's{i}', j): dict(E_init=1.0 + i, log_E_plan=0.0, hellinger=0.4, realized_len=5.0, info_gain=10.0,

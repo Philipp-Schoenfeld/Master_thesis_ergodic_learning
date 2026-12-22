@@ -23,6 +23,8 @@ from research_2026_12 import run_blind_missions as rbm  # noqa: E402  (also sets
 from research_2026_12 import stats  # noqa: E402
 from research_2026_12 import analyze_e1_factorial as fac  # noqa: E402
 from research_2026_12 import report_e16  # noqa: E402
+from research_2026_12 import as_reference  # noqa: E402
+from research_2026_12.run_blind_extensions import EXTENSION  # noqa: E402
 from research_2026_12.analyze_e1_stats import write_csv  # noqa: E402
 
 PEN_TOL = 1e-6
@@ -81,14 +83,40 @@ def summarize(rows):
     return out
 
 
+def check_survey(rows, href, shapes):
+    """Three distinct registered seeds at BOTH spacings, using the same starts."""
+    expected = {(k, s, j, h) for k in fac.base.KERNELS for s in shapes
+                for j in range(3) for h in as_reference.SPACINGS}
+    report_e16.index(rows, ('kernel', 'shape', 'seed', 'spacing'), expected)
+    starts = {}
+    for row in rows:
+        key = row['shape'], row['seed']
+        xy = row['start_x'], row['start_y']
+        if starts.setdefault(key, xy) != xy:
+            raise ValueError(f'unpaired survey starts for {key}')
+    if as_reference.freeze(rows) != href:
+        raise ValueError('stale obstacle reference')
+    if not all(v['accept_spread'] and v['accept_below_prior'] for targets in href.values()
+               for v in targets.values()):
+        raise ValueError('obstacle survey fails the registered reference criteria')
+    return starts
+
+
 def validate_run(run, ref, man, shapes):
     """Fail before F1 if the panel, obstacle reference or replay is incomplete or stale."""
     load = report_e16.load
     cfg = man['identity']['config']
-    rc = load(ref / 'manifest.json')['identity']['config']
+    reference = load(ref / 'manifest.json')['identity']
+    rc = reference['config']
+    val = load(fac.base.RUNS_ROOT / 'e1_1_main_val/manifest.json')['identity']
+    registered = dict(val['config'], obstacles='dice6', w_obstacle=rbm.W_OBSTACLE_SVGD, extension=EXTENSION)
+    if (cfg != registered or man['identity']['checkpoints'] != val['checkpoints']
+            or any(man['identity']['code'].get(k) != h for k, h in val['code'].items())
+            or any(reference['code'].get(k) != h for k, h in man['identity']['code'].items())):
+        raise ValueError('different mission protocol, checkpoints or shared survey code')
     replay = load(run / 'analysis/analysis_config.json')
     if (cfg['shape_set'] != 'VAL' or cfg['obstacles'] != 'dice6' or cfg['d_max'] != 60
-            or any(rc[k] != cfg[k] for k in ('family', 'shape_set', 'obstacles', 'seg_budget'))
+            or any(rc[k] != cfg[k] for k in ('family', 'shape_set', 'obstacles', 'seg_budget', 'device_type'))
             or any(rc[k] != cfg['belief'][k] for k in ('ak_fit_iters', 'lengthscale', 'gp_noise'))
             or rc['ds_survey'] != cfg['ds'] / 2 or rc['noise'] != cfg['sensor']['noise_std']
             or rc['truth_res'] != cfg['sensor']['truth_res'] or not load(ref / 'status.json')['complete']
@@ -100,8 +128,10 @@ def validate_run(run, ref, man, shapes):
     if {r['method'] for r in missions} != set(methods) or {r['kernel'] for r in missions} != set(fac.base.KERNELS):
         raise ValueError('unexpected dice6 methods or kernels')
     fac.validate_panel(missions, fac.base.read_csv(run / 'analysis/horizons.csv'), methods, shapes)
-    report_e16.check_distances(missions, fac.base.read_csv(run / 'rounds.csv'), load(ref / 'h_ref.json'))
-    return {(r['kernel'], r['method'], r['shape'], r['seed']) for r in missions}
+    href = load(ref / 'h_ref.json')
+    starts = check_survey(fac.base.read_csv(ref / 'surveys.csv'), href, shapes)
+    report_e16.check_distances(missions, fac.base.read_csv(run / 'rounds.csv'), href)
+    return {(r['kernel'], r['method'], r['shape'], r['seed']): starts[r['shape'], r['seed']] for r in missions}
 
 
 def main(argv=None):
@@ -123,10 +153,13 @@ def main(argv=None):
         key = s['kernel'], s['method'], s['shape'], s['seed']
         if key not in expected:
             raise ValueError(f'duplicate or unexpected mission {key}')
-        expected.remove(key)
+        if tuple(s['start']) != expected.pop(key):
+            raise ValueError(f'mission and survey starts differ for {key}')
         with np.load(jp.with_suffix('.npz')) as z:
             f = feasibility(z['path_xy'], s['rounds'], obst)
-        rows.append(dict(kernel=s['kernel'], shape=s['shape'], seed=s['seed'], method=s['method'], **f))
+        original = rbm.rng_streams.RngStreams(cfg['family'], s['shape'], s['seed']).start()
+        rows.append(dict(kernel=s['kernel'], shape=s['shape'], seed=s['seed'], method=s['method'],
+                         start_redrawn=not np.array_equal(s['start'], original), **f))
     if expected:
         raise ValueError('missing raw missions')
     free = wo.free_mask(obst, rbm.GRID, inflated=False).numpy()

@@ -155,6 +155,7 @@ def check_c(tmp, man):
     dump(ref / 'manifest.json', rman)
     dump(ref / 'status.json', dict(complete=True))
     shutil.copy(HREF / 'h_ref.json', ref / 'h_ref.json')
+    shutil.copy(HREF / 'surveys.csv', ref / 'surveys.csv')
     cfg = json.loads((E11 / 'analysis/analysis_config.json').read_text(encoding='utf-8'))
     dump(run / 'analysis/analysis_config.json', dict(cfg, fingerprint='mock15'))
     same = {m: m for m in E15}

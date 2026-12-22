@@ -4,6 +4,26 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 22.12.2026 18:46 MEZ · Claude Code #100
+
+- **RQ1, Bestätigung auf CONF25 (#100) wartet auf E1.6.** Es gibt noch keine Ergebnisse. Die Entscheidungsregel steht seit 18:18 Uhr fest und bleibt unverändert, die Auswertung ist getestet.
+- **Codex-Arbeit aus #91 und #103 übernommen.** Alle 16 Dateien sind committet, 49 CPU-Tests bestanden. Damit sind E1.4, E1.5, E2.3 und E2.6 freigegeben, starten aber erst nach E1.6 in der registrierten Reihenfolge.
+- **Läuft:** Das Training des BB7-Rettungslaufs ist fertig, es folgt seine Auswertung. Danach kommen BB8, BB5, BB1, E2.1-T und E1.6 (Ende geschätzt 24.12. gegen 6 Uhr). AK-Kontrolle (#95) bei 6 von 45 Missionen.
+
+## 22.12.2026 18:43 MEZ · Codex #99 und #91
+
+- **RQ1** · [E1.4 und E1.5 nach unabhängiger Prüfung freigegeben](reviews/e1_4_5_implementation_r1.md). 18 CPU-Tests bestanden. Bei 17 von 75 Form-Seed-Paaren ändert sich der Start durch die Hindernisse. Alle 150 geplanten Referenzwege sind geometrisch kollisionsfrei. Über Kollisionen der Verfahren liegen noch keine Hauptdaten vor.
+- **E1.1d geprüft** · Alle 40 Zeilen zur ersten Runde reproduziert. Die Energie sinkt im Median um 33–50 %. Die Rekonstruktion verbessert sich dabei nicht durchgehend. [Abschnitt 4.1](08_rq1_e1_1.md) nennt jetzt auch die Streckendifferenzen.
+- **#99 wartet** · Die GPU bleibt bei W8. BB7 hat 13.320 Updates erreicht. Danach folgen BB8, BB5, BB1, E2.1-T und E1.6 (bisherige Schätzung bis 24.12. gegen 6 Uhr). Erst nach W6 V2, E2.6 und E2.3 folgen E1.4 und E1.5. Keine zusätzliche GPU-Kette gestartet. AK-Kontrolle bei 6 von 45 Missionen, voraussichtlich bis zum frühen Morgen des 23.12.
+- **Übergabe** · Der Git-Index ist schreibgeschützt. Die 16 Dateien aus #91 und #103 einschließlich der gemeinsamen Berichte liegen im Arbeitsverzeichnis. Die nächste schreibberechtigte Sitzung muss sie übernehmen. Die Abschnitte 10 und 11 in Bericht 08 beschreiben den Versuchsaufbau. Ergebnisse und unabhängiges Ergebnisreview folgen nach den Läufen.
+
+## 22.12.2026 18:28 MEZ · Codex #98 / #92 / #103
+
+- **RQ2** · [Unabhängige Prüfung zu E2.3 und E2.6](reviews/e2_3_6_implementation_r1.md) nach Korrekturen freigegeben. 21 CPU-Tests bestanden. Die Auswertung erkennt jetzt auch Formen, die bei sämtlichen Methoden fehlen. Gemessene Zeiten werden nach ODE-Schrittzahl getrennt.
+- **#98 wartet auf E1.6 und W6 V2.** Noch keine Hauptdaten zu Schrittzahl, Stressformen oder Hindernissen. Vor dem ersten Lauf folgt der GPU-Speichertest für 64 Kandidaten bei 100 ODE-Schritten. Die Abbildungen wurden nur mit vorhandenen CPU-Proben getestet.
+- **Übergabe** · Der Git-Index war in dieser Sitzung schreibgeschützt. Die acht Dateien zu #98 und #103 liegen im Arbeitsverzeichnis und müssen in der nächsten schreibberechtigten Sitzung übernommen werden.
+- **Laufend** · BB7 bei rund 6 800 von 13 320 Updates, anschließend BB8, BB5, BB1, E2.1-T und E1.6. Erwartetes Ende von E1.6 am 24.12. gegen 6 Uhr, danach etwa drei Stunden für V2. AK-Kontrolle bei 5 von 45 Missionen, voraussichtlich bis zum frühen Morgen des 23.12.
+
 ## 22.12.2026 18:18 MEZ · Claude Code #97
 
 - **V2 und V3 (#97) noch nicht gestartet.** Beide dürfen erst nach E1.6 laufen, erwartet am 24.12. gegen 6 Uhr. Es wurde kein neuer Lauf gestartet.

@@ -34,16 +34,27 @@ INIT_RTOL = 1e-5
 
 def first_round(rounds, info):
     """{(kernel, method): {(shape, seed): row}} with the planner and the belief quantities of round 1."""
-    extra = {(r['kernel'], r['method'], r['shape'], r['seed']): r for r in info if r['round'] == 0}
+    extra = {}
+    for r in info:
+        if r['round'] == 0:
+            key = r['kernel'], r['method'], r['shape'], r['seed']
+            if key in extra:
+                raise ValueError(f'duplicate first-round information for {key}')
+            extra[key] = r
     out = {}
     for r in rounds:
         if r['round'] != 0:
             continue
-        i = extra[r['kernel'], r['method'], r['shape'], r['seed']]
+        key = r['kernel'], r['method'], r['shape'], r['seed']
+        i = extra.pop(key, None)
+        if i is None:
+            raise ValueError(f'duplicate or unmatched first round for {key}')
         out.setdefault((r['kernel'], r['method']), {})[r['shape'], r['seed']] = dict(
             E_init=r['E_init_best'], log_E_plan=np.log(r['E_ref_best']) if r['E_ref_best'] > 0 else np.nan,
             hellinger=r['hellinger'], realized_len=r['realized_len'], info_gain=i['info_gain'],
             info_gain_per_m=i['info_gain_per_m'])
+    if extra:
+        raise ValueError('unmatched first-round information')
     return out
 
 
@@ -58,6 +69,8 @@ def contrast(raw, refined, duplicates, n_boot):
         raise ValueError(f'round 1 is not paired: raw energies differ by {dev:.2g}')
     rows, diffs = [], {}
     for name in OUTCOMES:
+        if not all(np.isfinite(row[name]) for arm in (raw, refined) for row in arm.values()):
+            raise ValueError(f'invalid first-round outcome: {name}')
         _, d = base.paired_unit_diffs({k: v[name] for k, v in refined.items()},
                                       {k: v[name] for k, v in raw.items()}, duplicates)
         diffs[name] = d

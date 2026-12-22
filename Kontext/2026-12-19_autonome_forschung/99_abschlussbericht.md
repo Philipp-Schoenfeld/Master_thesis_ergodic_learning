@@ -77,7 +77,7 @@ Die Werte der beiden Kernel sind nicht miteinander vergleichbar, weil jeder Kern
 - **Roh schlägt verfeinert.** Der Abstand beträgt bei allen drei überwachten Netzen und beiden Kerneln 4,4–8,0 Einheiten. Die häufigere Neuplanung allein erklärt das nicht. (geprüft als explorativer Befund)
 - **Roh gegen die Baselines, RBF:** Alle drei Netze schlagen lin+A100, lin+A500 und Lawnmower. (ungeprüft)
 - **Roh gegen die Baselines, AK:** dit630 schlägt alle drei, unet630 schlägt lin+A100 und Lawnmower, old500 nur den Lawnmower. `igreedy` ist 5,6–8,3 Einheiten schneller als die Netze. (ungeprüft)
-- **Warum schadet die Verfeinerung?** Offen. In der ersten Runde senkt sie die Planungsenergie um 33–50 %, die Rekonstruktion wird dadurch nicht durchgehend besser (ungeprüft). Eine Zerlegung nach Prior und Verfeinerung soll E1.4 liefern.
+- **Warum kann die Verfeinerung schaden?** Die Ursache bleibt offen. In Runde 1 sinkt die Planungsenergie im Median um 33–50 %. Die Rekonstruktion wird dabei nur in einzelnen Vergleichen besser. Auch die gefahrene Strecke ändert sich (E1.1d, explorativ). E1.4 untersucht, wie die Wirkung der Verfeinerung vom Startpfad abhängt.
 
 ### 3.4 Welches Verfahren in welcher Phase?
 
@@ -270,13 +270,13 @@ Archivanalysen in [05_rq3_reanalysis.md](05_rq3_reanalysis.md) (geprüft, explor
 | Forschungsplan | [#79 unabhängig geprüft](reviews/plan_review_r2.md), Nachweis zu P6 offen, §5 für RQ2 gerechnet (ungeprüft), für RQ1 nach E1.6 |
 | CONF25 | geprüft |
 | E1.1 (registrierte Vergleiche, Kontrollen) und fünf Seeds | geprüft für VAL |
-| E1.1d (erste Runde) | **offen** |
+| E1.1d (erste Runde) | [#91 geprüft](reviews/e1_4_5_implementation_r1.md), explorativ bei potenziell unterschiedlicher Strecke |
 | E1.1e (rohe Netze gegen Baselines, E_truth) | **offen**. Zahlen nachgerechnet ([Vorprüfung](reviews/e1_1e_precheck_94.md)), Urteil eines Nichtautors fehlt |
 | E2.1, E2.2, E2.2T, E2.4, E2.5 | **offen**. Der Autor hat die Tabellen reproduziert ([Vorprüfung](reviews/e2_main_precheck_75.md)), das Urteil eines Nichtautors fehlt |
 | E2.7 mit Spitzentest und TSVEC-Diagnose | geprüft |
 | RQ3-Archivanalysen | geprüft |
 | W6, V1 und Code zu V2 und V3 | [#77 geprüft](reviews/w6_review_r1.md), Ergebnisse zu V2 und V3 offen |
-| Code zu E1.4, E1.5, E2.3, E2.6 | **offen** (#91, #103), Läufe bis dahin gesperrt |
+| Code zu E1.4, E1.5, E2.3, E2.6 | [#91](reviews/e1_4_5_implementation_r1.md) und [#103](reviews/e2_3_6_implementation_r1.md) geprüft, Hauptläufe und Ergebnisprüfungen offen |
 | W8 | BB4–BB8 nur [vom Mitautor geprüft](reviews/w8_backbones_review_r1.md), Urteil eines Nichtautors **offen**. TR1 **offen**. Zwischenergebnisse des Screenings ungeprüft (Abschnitt 6) |
 | dieser Bericht | **offen** |
 
