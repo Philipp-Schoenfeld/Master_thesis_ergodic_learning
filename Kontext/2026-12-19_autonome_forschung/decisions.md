@@ -411,3 +411,7 @@ Codex hat die Vorschlagsverteilung aus #53 implementiert. Die neuen Tests sind d
   `.venv/Scripts/python.exe thesis_architecture/research_2026_12/run_prior_quality.py --exp_id e2_7p_peaks --shape_set PEAK36 --seeds 0,1,2 --methods tsp_fill,dit630,old500 --pools 16 --steps 16 --solvers adam,tsvec,sun --budgets 0,25,100 --device cuda --max_minutes 90`
   `.venv/Scripts/python.exe thesis_architecture/research_2026_12/run_prior_quality.py --exp_id e2_7p_envelope --shape_set PEAK36 --seeds 0,1,2 --methods tsp_fill,ray,rw,dit630,old500 --pools 16 --steps 16 --solvers adam --budgets 0,100,1000 --device cuda --max_minutes 90`
   `.venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_peaks.py Kontext/2026-12-19_autonome_forschung/runs/e2_7p_peaks Kontext/2026-12-19_autonome_forschung/e2_7/val_freeze.json Kontext/2026-12-19_autonome_forschung/e2_7/peaks/peaks --envelope_runs Kontext/2026-12-19_autonome_forschung/runs/e2_7p_envelope`
+
+## 22.12.2026 01:15 MEZ · #59 Ergebnisreview E2.7
+
+Die F2d-Auswertung bleibt an die präregistrierte Referenz gebunden. Korrektur zu #27 — nur im gepaarten Log-Energieverhältnis kürzt sich R* heraus. Schwellenwechsel können Rettungen und Regressionen verändern. Deshalb keine Übertragung der VAL-Drift auf CONF25 und keine Aussage über Nähe zum Optimum. Frühe Energievorteile und spätere Ruckereignisse werden wegen verschiedener Budgets getrennt interpretiert. Siehe reviews/e2_7_result_review_r2.md.

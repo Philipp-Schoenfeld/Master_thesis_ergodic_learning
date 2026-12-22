@@ -4,6 +4,12 @@ Letzter Tagesbericht: [21.12.2026](tagesberichte/2026-12-21.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-22, 01:15 MEZ (Codex, #59)
+
+- **E2.7 CONF25 unabhängig freigegeben** nach [Review #59](reviews/e2_7_result_review_r2.md). F2d zeigt keinen gesicherten Rettungsvorteil. Bei Adam nach 25 und 100 Schritten liegt der explorative E_param-Faktor bei 0,73 und 0,70. Beide Wilcoxon-Tests für E_arclen bleiben über 0,05.
+- Korrektur zum Driftbericht #27 unten (dessen Zeitangabe 01:25 lag beim Review in der Zukunft). R* kürzt sich in den gepaarten Log-Differenzen heraus. Schwellenkontraste einschließlich F2d können sich ändern.
+- W8 läuft separat (BB2-Smoke laut Log ab 01:08, bisherige Schätzung bis ca. 13 Uhr). Offen bleiben die TSVEC-Prüfung #61 und das Peak-Review #62.
+
 ## Stand 2026-12-22, 01:25 MEZ (Claude Code, #58 und #27)
 
 - **#27 R*-Drift abgeschlossen:** 8 × 6000 statt 16 × 3000 Adam-Schritte senken R* im Median um 5,6 % (E_param) und 16 % (E_arclen). Das liegt über der 5-%-Schwelle, R* ist also nicht voll konvergiert. Gepaarte Prior-gegen-Baseline-Kontraste sind davon nicht betroffen. Absolute Abstände zu R* und Schwellenquoten gelten als Untergrenzen ([09_e2_7.md, „R*-Drift“](09_e2_7.md)). R* bleibt eingefroren.
