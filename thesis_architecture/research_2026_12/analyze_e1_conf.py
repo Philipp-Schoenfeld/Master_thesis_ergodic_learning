@@ -9,6 +9,7 @@ Reads the analyze_e1 / analyze_e1_stats output of the CONF25 run and writes next
     python research_2026_12/analyze_e1_conf.py --run e1_6_conf --val_run e1_1_main_val
 """
 import argparse
+import json
 import pathlib
 
 import numpy as np
@@ -24,14 +25,19 @@ METHODS = {'dit630+A25', 'old500+A25', 'unet630+A25', 'lin+A100', 'lawn', 'igree
            'dit630@0', 'old500@0'}
 
 
-def check_missions(missions):
+def check_missions(missions, expected_shapes=None):
     """Exactly 8 methods x 2 kernels x 25 CONF25 shapes x 3 seeds."""
     keys = [(m['kernel'], m['method'], m['shape'], m['seed']) for m in missions]
     shapes = {m['shape'] for m in missions}
     want = {(k, m, s, i) for k in base.KERNELS for m in METHODS for s in shapes for i in range(3)}
     if (len(keys) != len(set(keys)) or set(keys) != want or len(shapes) != 25
-            or not all(s.startswith('conf_') for s in shapes)):
+            or not all(s.startswith('conf_') for s in shapes)
+            or (expected_shapes is not None and shapes != set(expected_shapes))):
         raise ValueError(f'expected 1200 distinct CONF25 missions, got {len(keys)} over {len(shapes)} shapes')
+    for m in missions:
+        if not isinstance(m['rec90'], bool) or (m['rec90'] and
+                (m.get('admin_censored') or not 0 <= m['time90'] <= 60)):
+            raise ValueError('invalid sustained recovery at D_max=60')
 
 
 def one_sided_p(d):
@@ -52,6 +58,8 @@ def raw_family(missions, d_max=60.0, n_boot=10_000):
             _, d = base.paired_unit_diffs(base.mission_values(missions, kernel, a, fn),
                                           base.mission_values(missions, kernel, b, fn), {})
             r['p_two_sided'] = r.pop('p')
+            r['wilcoxon_stat_two_sided'] = r.pop('wilcoxon_stat')
+            r['n_nonzero'] = int(np.count_nonzero(d))
             r['p_one_sided'] = one_sided_p(d)
             rows.append(r)
     h = base.stats.holm([r['p_one_sided'] for r in rows])
@@ -63,7 +71,8 @@ def raw_family(missions, d_max=60.0, n_boot=10_000):
 def replication(conf, val):
     """Join F1 on (kernel, a, b). A zero median has no direction, so it is reported as 'none'."""
     index = {(r['kernel'], r['method_a'], r['method_b']): r for r in val}
-    if len(conf) != 10 or len(index) != 10:
+    if (len(conf) != 10 or len(val) != 10 or len(index) != 10
+            or {(r['kernel'], r['method_a'], r['method_b']) for r in conf} != index.keys()):
         raise ValueError('both panels need the full F1 family of 10 tests')
     out = []
     for c in conf:
@@ -76,8 +85,27 @@ def replication(conf, val):
             val_mean=v['mean_diff'], conf_mean=c['mean_diff'],
             direction='none' if 0 in signs else ('same' if signs[0] == signs[1] else 'opposite'),
             conf_median_in_val_ci=bool(v['ci_lo'] <= c['median_diff'] <= v['ci_hi']),
-            significant_in_both=bool(v['reject_holm'] and c['reject_holm'] and signs[0] == signs[1])))
+            significant_in_both=bool(v['reject_holm'] and c['reject_holm'] and signs[0] * signs[1] > 0)))
     return out
+
+
+def read_panel(adir, panel):
+    """Reject stale or partial F1 exports before comparing them to the new raw family."""
+    manifest = json.loads((adir.parent / 'manifest.json').read_text(encoding='utf-8'))
+    cfg = manifest['identity']['config']
+    replay = json.loads((adir / 'analysis_config.json').read_text(encoding='utf-8'))
+    stats = json.loads((adir / 'stats/stats_config.json').read_text(encoding='utf-8'))
+    if (cfg['shape_set'] != panel or any(x['d_max'] != 60 for x in (cfg, replay, stats))
+            or replay['fingerprint'] != manifest['fingerprint'] or replay['step'] != 1
+            or replay['ak_rule'] != 'causal' or stats['inputs']['missions'] != base._sha(adir / 'missions.csv')):
+        raise ValueError(f'incompatible or stale {panel} analysis')
+    rows = base.read_csv(adir / 'stats/f1_primary_contrasts.csv')
+    expected = {(k, a, b) for k in base.KERNELS for a, b in base.PRIMARY_CONTRASTS}
+    if ({(r['kernel'], r['method_a'], r['method_b']) for r in rows} != expected
+            or any(r['endpoint'] != 'RMDT90' or r['n_pairs'] != 75 or r['family_size'] != 10
+                   or r['n_units'] != (24 if panel == 'VAL' else 25) for r in rows)):
+        raise ValueError(f'incomplete F1 contrasts for {panel}')
+    return cfg, rows
 
 
 def main(argv=None):
@@ -87,11 +115,12 @@ def main(argv=None):
     p.add_argument('--n_boot', type=int, default=10_000)
     a = p.parse_args(argv)
     adir = pathlib.Path(base.RUNS_ROOT) / a.run / 'analysis'
+    cfg, conf = read_panel(adir, 'CONF25')
+    _, val = read_panel(base.RUNS_ROOT / a.val_run / 'analysis', 'VAL')
     missions = base.read_csv(adir / 'missions.csv')
-    check_missions(missions)
+    check_missions(missions, cfg['truth_sha256'])
     raw = raw_family(missions, n_boot=a.n_boot)
-    f1 = 'stats/f1_primary_contrasts.csv'
-    rep = replication(base.read_csv(adir / f1), base.read_csv(base.RUNS_ROOT / a.val_run / 'analysis' / f1))
+    rep = replication(conf, val)
     base.write_csv(adir / 'stats' / 'f1_raw.csv', raw)
     base.write_csv(adir / 'stats' / 'f1_replication.csv', rep)
     for r in raw:

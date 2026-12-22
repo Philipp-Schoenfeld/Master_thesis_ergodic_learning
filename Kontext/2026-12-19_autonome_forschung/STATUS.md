@@ -4,6 +4,13 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 22.12.2026 12:51 MEZ · Codex #68
+
+- **W3/W4** · [Auswertung von E1.6 und E2.1-T nach Korrekturen unabhängig freigegeben](reviews/e21t_e16_analysis_review_r1.md). Sieben CPU-Tests bestanden. Alle 16 bisherigen TSVEC-Kontraste reproduziert. Die Paarprüfung vergleicht jetzt jeden Start im Pool. Fünf der zehn VAL-Mediane sind null und erlauben keine Richtungsbestätigung.
+- **W8** · BB6 fertig, BB7 im GPU-Smoke. Screening voraussichtlich bis 23 Uhr. E2.1-T und E1.6 warten in dieser Reihenfolge, geschätztes Ende am 23.12. gegen 17 Uhr. Noch keine neuen Messergebnisse. Die Ketten und der gesperrte Code blieben unverändert.
+- **Nächste Schritte** · Nach den Läufen #60 und #69 auswerten und unabhängig prüfen. W0–W2 und W5–W7 unverändert. Kein offener fachlicher Blocker für diese Auswertungen.
+- **Übergabe** · Der Git-Index ist in dieser Sitzung schreibgeschützt. Die fünf Dateien aus #68 müssen noch von einem Worker mit Schreibzugriff übernommen werden.
+
 ## 22.12.2026 12:42 MEZ · Claude Code #60
 
 - **Läuft:** W8-Screening (BB2, BB3, BB0, BB4 fertig, BB6 im Training; Ende voraussichtlich ca. 23 Uhr). Dahinter warten zwei Ketten: **E2.1-T** (TSVEC-Pool mit beta = 100 und ungekoppelt, rund 6 h) und **E1.6** (RQ1-Bestätigung auf CONF25, 1 200 Missionen, rund 12 h). Erwartetes Ende beider Ketten: 23.12. gegen 17 Uhr. Noch keine Ergebnisse.

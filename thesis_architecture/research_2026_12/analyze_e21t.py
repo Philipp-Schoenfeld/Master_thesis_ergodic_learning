@@ -17,6 +17,7 @@ Usage (from thesis_architecture):
 """
 import argparse
 import csv
+import hashlib
 import json
 import math
 from collections import defaultdict
@@ -27,6 +28,7 @@ import numpy as np
 
 from .analyze_e27 import BASE, NET, density, failure
 from .e27_residual import collect, compare
+from .fingerprint import canonical_json, file_sha256
 from .tsvec_diag import late_rise
 
 SETTINGS = ("b1", "b100", "free")
@@ -34,6 +36,7 @@ EXPECTED = {"b1": (1.0, "fixed"), "b100": (100.0, "fixed"), "free": (1.0, "none"
 # Conventional starts measured on both panels; only these can be confirmed on CONF25.
 BASE_BOTH = ("ray", "tsp_fill")
 S1_RTOL = 1e-3
+CP_ATOL = 1e-6
 
 
 def load(run_dir, setting):
@@ -49,6 +52,32 @@ def load(run_dir, setting):
     found = {(float(r.get("tsvec_beta", 1)), r.get("tsvec_coupling", "fixed")) for r in rows}
     if found != {EXPECTED[setting]}:
         raise ValueError(f"{run_dir.name}: solver setting {found} is not '{setting}'")
+    # A complete status file does not establish that the exported CSV is complete.
+    cells = {(r["shape"], r["seed"], r["method"]) for r in rows}
+    expected = {(s, str(i), m) for s in {r["shape"] for r in rows}
+                for i in range(3) for m in methods_of(rows)}
+    if cells != expected:
+        raise ValueError(f"Incomplete shape/seed/method grid in {run_dir.name}")
+    solvers = ("tsvec", "adam") if setting == "b1" else ("tsvec",)
+    needed = {("S1", "none", "0")} | {
+        ("S3", solver, it) for solver in solvers for it in ("25", "100", "1000")}
+    seen = defaultdict(set)
+    starts = {}
+    for r in rows:
+        slot = r["stage"], r["solver"], r["iterations"]
+        if slot not in needed:
+            continue
+        key = r["shape"], r["seed"], r["method"]
+        start = r["start_x"], r["start_y"]
+        if slot in seen[key] or starts.setdefault(key[:2], start) != start:
+            raise ValueError(f"Duplicate or unpaired curve in {run_dir.name}: {key} {slot}")
+        seen[key].add(slot)
+        for metric in ("E_arclen", "E_param"):
+            e, value = float(r[metric]), float(r["log_ratio_" + metric])
+            if not (math.isfinite(e) and e > 0 and math.isfinite(value)):
+                raise ValueError(f"Invalid energy in {run_dir.name}: {key} {slot}")
+    if any(seen[key] != needed for key in cells):
+        raise ValueError(f"Incomplete solver budgets in {run_dir.name}")
     return rows
 
 
@@ -57,31 +86,89 @@ def methods_of(rows):
 
 
 def start_pool_check(base, other):
-    """Largest relative S1 deviation; the settings must refine the same start pools."""
+    """Relative S1 winner energy check, additional to the full control point comparison."""
     def s1(rows):
         return {(r["shape"], r["seed"], r["method"]): float(r["E_arclen"])
                 for r in rows if r["stage"] == "S1"}
     a, b = s1(base), s1(other)
     if a.keys() != b.keys():
         raise ValueError("The runs cover different cells")
+    def starts(rows):
+        return {(r["shape"], r["seed"], r["start_x"], r["start_y"]) for r in rows if r["stage"] == "S1"}
+    if starts(base) != starts(other):
+        raise ValueError("The runs use different starts")
     worst = max(abs(a[k] - b[k]) / abs(a[k]) for k in a)
     if worst > S1_RTOL:
         raise ValueError(f"Start pools differ between settings (relative S1 deviation {worst:.3g})")
     return worst
 
 
+def read_pools(directory, rows):
+    """Read only the matched S1 cells, preserving the solver's candidate order."""
+    pools = {}
+    for r in rows:
+        if r["stage"] != "S1":
+            continue
+        meta = dict(shape=r["shape"], seed=int(r["seed"]), method=r["method"], layout="none",
+                    start_x=float(r["start_x"]), start_y=float(r["start_y"]), pool=16, steps=16)
+        if "tsvec_beta" in r:
+            meta.update(tsvec_beta=float(r["tsvec_beta"]), tsvec_coupling=r["tsvec_coupling"])
+        stem = hashlib.sha256(canonical_json(meta).encode()).hexdigest()[:24]
+        cell = json.loads((directory / "cells" / (stem + ".json")).read_bytes())
+        s1, = (x for x in cell if x["stage"] == "S1")
+        cp = np.asarray(s1["candidates_cp"], dtype=float)
+        if (cp.shape != (16, 25, 2) or not np.isfinite(cp).all()
+                or any(s1[k] != v for k, v in meta.items()) or s1["E_arclen"] != float(r["E_arclen"])):
+            raise ValueError(f"Invalid S1 cell or CSV mismatch: {directory.name}/{stem}")
+        pools[r["shape"], r["seed"], r["method"]] = cp
+    return pools
+
+
+def verify_panel(panel, dirs, runs, val_refs):
+    """Check the runner manifests and all 16 initializations, including non-winners."""
+    methods = set((BASE if panel == "VAL" else BASE_BOTH) + NET)
+    worst = {}
+    for setting, directory in zip(SETTINGS, dirs):
+        identity = json.loads((directory / "manifest.json").read_bytes())["identity"]
+        cfg = identity["config"]
+        if setting == "b1":
+            original = identity
+        same = ("targets", "reference_csv", "reference_fingerprint", "budgets")
+        if (cfg["shape_set"] != panel or len(cfg["targets"]) != 25
+                or set(cfg["targets"]) != {r["shape"] for r in runs[setting]}
+                or methods_of(runs[setting]) != methods or cfg["fixed_start_seed"] is not None
+                or (cfg["beta"]["tsvec"], cfg.get("tsvec_coupling", "fixed")) != EXPECTED[setting]
+                or cfg["beta"]["adam"] != 100 or identity["checkpoints"] != original["checkpoints"]
+                or any(cfg[k] != original["config"][k] for k in same)
+                or (panel == "VAL" and file_sha256(val_refs) != cfg["reference_csv"])):
+            raise ValueError(f"Incompatible {panel} run: {directory.name}")
+        pools = read_pools(directory, runs[setting])
+        if setting == "b1":
+            initial = pools
+        else:
+            worst[setting] = max(float(np.max(np.abs(initial[k] - pools[k]))) for k in initial)
+            if worst[setting] > CP_ATOL:
+                raise ValueError(f"Start pools differ in {panel}/{setting}: {worst[setting]:.3g}")
+    return worst
+
+
 def rank_arms(rows, refs, methods):
     """E2.7 VAL rule: failure rate (2 x R*) at 100 steps, then median E_arclen/R*, then name."""
-    ref = {(r["shape"], int(r["seed"])): r for r in refs
-           if r["objective"] == "E_arclen" and r["layout"] == "none"}
+    eligible = [r for r in refs if r["objective"] == "E_arclen" and r["layout"] == "none"]
+    ref = {(r["shape"], int(r["seed"])): r for r in eligible}
+    if len(ref) != len(eligible) or ref.keys() != {(r["shape"], int(r["seed"])) for r in rows}:
+        raise ValueError("Duplicate or unmatched VAL references")
     ranks = {}
     for m in methods:
         units = defaultdict(list)
-        for r in rows:
-            if (r["method"], r["stage"], r["solver"], r["iterations"]) != (m, "S3", "tsvec", "100"):
-                continue
+        selected = [r for r in rows if (r["method"], r["stage"], r["solver"], r["iterations"])
+                    == (m, "S3", "tsvec", "100")]
+        for r in sorted(selected, key=lambda x: (x["shape"], int(x["seed"]))):
             q = ref[r["shape"], int(r["seed"])]
-            units[density(r["shape"])].append((failure(r, q), float(r["E_arclen"]) / float(q["R_frozen"])))
+            failed = failure(r, q)
+            if failed is None:
+                raise ValueError("Ineligible VAL reference")
+            units[density(r["shape"])].append((failed, float(r["E_arclen"]) / float(q["R_frozen"])))
         if not units:
             raise ValueError(f"No TSVEC rows at 100 steps for {m}")
         ranks[m] = (float(np.mean([np.mean([f for f, _ in u]) for u in units.values()])),
@@ -133,15 +220,20 @@ def main(argv=None):
     p.add_argument("--out_dir", type=Path, required=True, help="output directory (files must not exist)")
     a = p.parse_args(argv)
 
-    frozen = json.loads(a.freeze.read_text())["choices"]["tsvec"]
+    freeze = json.loads(a.freeze.read_text())
+    frozen = freeze["choices"]["tsvec"]
     with open(a.val_refs, newline="") as stream:
         refs = list(csv.DictReader(stream))
     panels = {name: {s: load(d, s) for s, d in zip(SETTINGS, dirs)}
               for name, dirs in (("VAL", a.val), ("CONF25", a.conf))}
-    arms = dict(s1_max_relative_deviation={}, ranks={}, reselected={})
+    arms = dict(s1_max_relative_deviation={}, ranks={}, reselected={}, s1_max_abs_cp_delta={})
     for name, runs in panels.items():
         arms["s1_max_relative_deviation"][name] = {
             s: start_pool_check(runs["b1"], runs[s]) for s in SETTINGS[1:]}
+    # CSV-only fixtures have neither the E2.7 freeze hashes nor runner manifests.
+    if "sha256" in freeze or any((d / "manifest.json").exists() for d in a.val + a.conf):
+        for name, dirs in (("VAL", a.val), ("CONF25", a.conf)):
+            arms["s1_max_abs_cp_delta"][name] = verify_panel(name, dirs, panels[name], a.val_refs)
     pairs = {}
     for s in SETTINGS:  # arms are chosen on VAL only and carried over to CONF25
         ranks = rank_arms(panels["VAL"][s], refs, BASE + NET)
