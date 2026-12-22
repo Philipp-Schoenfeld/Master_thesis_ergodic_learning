@@ -609,3 +609,41 @@ Neuer Code: `run_w6.py` (umschließt die gesperrten Runner, ändert sie nicht), 
 - **Reihenfolge nach E1.6:** V2 (3 h), dann E1.4, E1.5, dann V3. V3 profitiert von E1.4 als Zeitkontrolle.
 - **Reproduzierbarkeit von AK:** Auf der CPU mit mehreren Threads weichen zwei Läufe des unveränderten AK-Runners in vier Runden um bis zu 0,002 im Pfad ab (Kernelanpassung). Gepaarte AK-Vergleiche sind also in Start, Rauschen und Seeds identisch, aber nicht bitgleich.
 - **Codesperre** ab Kettenstart zusätzlich: `run_w6.py`, `sampler_variants.py`, `belief_guidance.py`, `run_mission_eval.py`, `flow_matching_cond_particles_{start,dit}.py`.
+
+
+## 22.12.2026 14:17 MEZ · Claude Code #74/#76 · Falsche Haken, Planprüfung, Präregistrierung E2.6 und E2.3 (vor den Läufen)
+
+**#72 und #73 sind als erledigt markiert, aber nicht erledigt.** Die Antigravity-Sitzungen 108–111 meldeten „completed“. Es gibt weder `99_abschlussbericht.md` noch `reviews/e1_4_5_implementation_r1.md`, keinen Commit und keine Dateiänderung. Folgen:
+- **E1.4 und E1.5 bleiben gesperrt.** Der Haken an #73 ist keine Freigabe. `e1_4_5_chain.ps1` darf erst starten, wenn das Review als Datei vorliegt.
+- Beide Aufgaben werden neu angelegt. Regel ab jetzt: Ein Haken zählt nur, wenn die genannte Datei existiert.
+
+**#74 (Planprüfung Runde 2) nicht selbst ausgeführt.** Der Plan stammt von Claude Code. Eine Freigabe durch den Autor wäre wertlos. Die Prüfung bleibt offen und wird für Codex neu angelegt. Alle Ergebnisse stehen weiter unter dem Vorbehalt „Plan nicht unabhängig geprüft“.
+
+**#76 · Stress-Set verfügbar.** `stress_shapes.build(6)` erzeugt alle 126 Formen neu. Verglichen mit der archivierten `stress_shapes.db` (read-only, `transfer/15_12_26/…/evaluation_full_matrix/stress_shapes/`) stimmen alle Namen überein, der Hellinger-Abstand auf dem 64er-Gitter ist höchstens 1,5·10⁻⁸. 25 Formen weichen nur in Rundungsstellen der Parameter ab. Keine Lücke.
+
+**Vor der Festlegung bekannt:** E2.1/E2.5 (`10_rq2_prior.md`), Stage A und CPU-Smokes auf zwei VAL-Formen mit `narrow_gate` (dort lag `tsp_fill` nach 100 Schritten vor `dit630`). Die Smokes für die übrigen Layouts, das Stress-Set und die ODE-Schritte sind Funktionsprüfungen und ändern die Regeln nicht.
+
+**E2.6 · ODE-Schritte und Poolgröße (VAL, `-Stage steps`)**
+- Raster wie im Plan: Schritte 4/8/16/32/100, N = 1/4/16/64, dit630/unet630/old500, Adam 0 und 25 Schritte. **Erweiterung:** N = 16 mit drei Starts statt einem. Bei einer Streuung des log-Verhältnisses um 0,33 je Start (Stage A) hätte ein Start für die 10-%-Grenze nur rund 40 % Power ohne Holm, drei Starts erreichen bis zu etwa 80 %, falls die Streuung zwischen Starts unabhängig ist.
+- **F-STEP (registriert, 3 Tests, Holm):** 16 Schritte nicht schlechter als 100. log E_arclen, N = 16, Adam@25, Mittel je Dichte, einseitiger Wilcoxon gegen log 1,1. Verfehlt heißt „nicht gezeigt“, nicht „schlechter“.
+- **Poolregel:** kleinstes N, dessen obere KI-Grenze gegen N = 64 bei 16 Schritten für alle drei Netze höchstens Faktor 1,10 ist. Sonst „keine Sättigung unter 64“. Ein Start je Form, deshalb als Orientierung gelesen. V1 (#71) bleibt davon unberührt.
+- Gemessene Zeiten für alle Schrittzahlen bei N = 1 und 16 (`e2_6_time_val`).
+
+**E2.3 · fremde Formen (Stress, 126 × 1 Start, `-Stage ood`)**
+- Arme: vier Netze, `ray`, `tsp_fill` (wie E2.5). `rw` und `lawn` entfallen, sie waren in E2.1 nie die stärkste Baseline und kosten ein Viertel der Zeit.
+- **F-OOD (6 Tests, Holm):** old500, dit630, unet630 gegen `tsp_fill`, log E_arclen, bei S1 mit N = 1 und bei Adam@100 mit N = 16, zweiseitig.
+- **Einheit = Familie × Instanz (42), nicht Form (126).** Die drei Schwierigkeitsstufen einer Instanz teilen sich oft das Gerüst. Zusätzlich ein KI über ganze Familien (7). Aussagen je Familie sind explorativ (6 Instanzen).
+
+**E2.3 · Hindernisse (VAL, vier Layouts × 25 Formen × 1 Start, `-Stage obs`)**
+- Die Netze planen hier **ohne** Hindernisführung. Jeder Arm bekommt dieselbe Freiräumung (S2). Gemessen wird also der Prior, nicht die Guidance aus E1.5.
+- **F-OBS (6 Tests, Holm):** dieselben Netze gegen `tsp_fill`, bei S2 mit N = 1 und bei Adam@100 mit N = 16. Endpunkt ist ein Gewinn-Score je Zelle: +1, wenn nur das Netz zulässig ist oder beide zulässig sind und das Netz weniger E_arclen hat, −1 umgekehrt, 0 wenn beide unzulässig sind. Mittel über die Layouts je Dichte. Ein reiner Energievergleich würde Bahnen belohnen, die durch Wände fahren. Der Energiefaktor steht daneben, nur für Paare mit zwei zulässigen Bahnen.
+- Nachrichtlich je Layout: Zulässigkeit, Korrekturweg, Freiräumzeit, Zahl der Formen ohne zulässige Referenz.
+
+**Gemeinsam**
+- **TSVEC läuft mit β = 100, gekoppelt** (Haupteinstellung aus E2.1-T) und ist überall explorativ. Sun entfällt wie im Plan.
+- **Referenz 8 × 1000 statt 16 × 3000.** R* kürzt sich in allen registrierten Vergleichen heraus. Auf den fünf Stabilitätsformen lag 16 × 3000 im Median 34 % (E_arclen) bzw. 26 % (E_param) tiefer. Absolute Abstände zu R* sind dadurch zu klein und nicht direkt mit E2.1 vergleichbar. Die lange Referenz würde rund 12 h GPU zusätzlich kosten.
+- **Kosten** (Zellzeiten aus E2.0, E2.1 und E2.7-P): steps rund 2–3 h, ood rund 4,5 h, obs rund 4–5 h, zusammen etwa 11–12 h und unter 1 GB. Für Hindernisse und N = 64 bei 100 Schritten fehlt eine GPU-Messung, weil W8 die Karte belegt. Vor dem Start einmal N = 64 auf der GPU prüfen (8 GB).
+- **Kette:** `runs/logs/e2_3_6_chain.ps1`, **nicht gestartet**, Start erst nach Review durch einen Nichtautor. Sie wartet auf E1.6 und nutzt `gpu_queue`. Laufen zwei Ketten gleichzeitig durch das Tor, tritt diese zurück.
+- **Reihenfolge nach E1.6 (ersetzt die von 14:04):** V2, E2.6, E2.3, dann E1.4, E1.5, V3. E2.3 und E2.6 sind Pflicht und kurz.
+- **Codesperre** bleibt unverändert. Neu ist nur die Auswertung `analyze_e2_ext.py` mit `tests/test_e2_ext.py`, kein gesperrter Runner wurde geändert.
+**Nachtrag 14:35, Smoke-Ergebnisse (CPU, Regeln danach unverändert):** Alle vier Layouts, zwei Stress-Formen und die Schrittzahlen 4/16/100 laufen durch, Auswertung eingeschlossen. Der erste `u_trap`-Lauf brach mit Exit 1 ab, zeitgleich mit dem 10-Minuten-Limit des Hintergrundbefehls. Fortgesetzt lief er fehlerfrei. Gesehen habe ich dabei: Mit Hindernissen lag `dit630` auf den zwei VAL-Formen eher hinter `tsp_fill` (Score −0,63 roh, −0,25 nach 100 Schritten). Adam zieht freigeräumte Bahnen teils wieder ins Hindernis. Vor der Freiräumung war in N = 1 keine Bahn zulässig. Bei zwei Formen ist das kein Ergebnis.

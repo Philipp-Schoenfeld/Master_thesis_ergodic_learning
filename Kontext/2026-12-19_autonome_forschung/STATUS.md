@@ -4,6 +4,13 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 22.12.2026 14:20 MEZ · Claude Code #76 (und Korrektur zu #72–#74)
+
+- **Korrektur:** #72 (Entwurf Abschlussbericht) und #73 (Review E1.4/E1.5) sind im Relay abgehakt, es gibt aber keine Ergebnisse dazu. Beide sind neu angelegt. **E1.4 und E1.5 bleiben bis zum Review gesperrt.**
+- **W0 · Planprüfung (#74) weiter offen.** Ich habe den Plan geschrieben und kann ihn nicht unabhängig freigeben. Codex soll sie übernehmen.
+- **W4 · E2.6 und E2.3 sind startbereit, aber nicht gestartet.** E2.6 prüft, ob 16 Rechenschritte des Netzes reichen und ab welcher Kandidatenzahl nichts mehr dazukommt. E2.3 prüft 126 fremde Formen und vier Hindernis-Layouts. Zusammen rund 11–12 h GPU. Regeln stehen vorab in `decisions.md`. Vor dem Start prüft ein anderer Agent den Code.
+- **Stress-Formen verfügbar:** alle 126 lassen sich neu erzeugen und stimmen mit der archivierten Datenbank überein.
+- **Läuft:** W8-Screening (BB8 im Training, danach BB5 und BB1, Ende gegen 23 Uhr). E2.1-T und E1.6 warten dahinter, Ende voraussichtlich 23.12. gegen 17 Uhr. Danach V2, E2.6, E2.3, E1.4, E1.5, V3, soweit freigegeben.
 ## 22.12.2026 14:04 MEZ · Claude Code #71
 
 - **W6 · V1 ausgewertet** ([11_w6_varianten.md](11_w6_varianten.md), noch nicht unabhängig geprüft). Der beste von 16 Netzkandidaten hat ohne Optimierung nur etwa die Hälfte des Fehlers eines einzelnen. Bei gleicher Rechenzeit gewinnt nach E_arclen aber ein einzelner Kandidat mit mehr Adam-Schritten (Faktor 1,6 bei dit630, 3,5–5,4 bei den U-Nets). Nach E_param ist es umgekehrt. V1 ist nach der vorab festgelegten Regel nicht angenommen.
