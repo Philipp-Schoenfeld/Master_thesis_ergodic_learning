@@ -763,3 +763,13 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 - **Schon gesehen:** eine Mission je Verfahren auf digit_5 (CPU-Smoke, RBF voll, AK zwei Runden). Kein Kontrast wurde danach gewählt.
 - **Grenze.** Geplant wird an den Eckpunkten des Pfads. Die Mission tastet ihn neu ab und verkürzt ihn je Runde um 1 bis 4 %, die Messorte verschieben sich entlang des Pfads. Das kostet bis Runde 12 rund 2 % Information, bei `igreedy` ebenso viel. Das Kriterium ist die Entropie der Messungen, nicht I(X_A; X_V\A) nach Krause et al.
 - **Start** erst nach Freigabe durch einen Nichtautor und nach V3: `runs/logs/e1_8_chain.ps1`. Sensitivitäten haben keinen Vorrang davor.
+
+## 22.12.2026 18:18 MEZ · Claude Code #97/#100 · Regel für die rohen Netze auf CONF25, vor dem Start von E1.6
+
+- **#97 wartet.** V2 darf erst nach E1.6 starten. E1.6 wartet seinerseits auf das W8-Screening und E2.1-T, erwartetes Ende 24.12. gegen 6 Uhr. Eine vorab gestartete V2-Kette würde nur warten. Sie bleibt aus, damit die registrierte Reihenfolge überprüfbar ist.
+- **Bestätigung von E1.1e, vorab festgelegt.** Zwei Familien zu je zwölf Tests: `dit630@0` und `old500@0` gegen `lin+A100`, `lawn` und `igreedy`, je Kernel. Endpunkte RMDT90 und log E_truth bei D = 60 (bogenlängengewichtet). Einseitiger Wilcoxon auf 25 Formwerten in Richtung des VAL-Medians, Holm je Familie über alle zwölf Positionen.
+- **Lesart.** „Bestätigt“ heißt: auf CONF25 nach Holm signifikant und schon auf VAL nach Holm signifikant (15er-Familie von E1.1e). War VAL nicht signifikant, heißt es „nur CONF25“. „Widersprochen“ heißt: Median auf der anderen Seite und zweiseitiges p < 0,05 ohne Korrektur. Alles andere ist „nicht bestätigt“ und kein Beleg für Gleichwertigkeit.
+- **Folge für den Bericht.** Nur bestätigte Positionen dürfen als Ergebnis zu RQ1 stehen, der Rest bleibt explorativ. Der fehlende Unterschied zu `igreedy` bei RBF ist kein bestätigbarer Befund, dort wird nur das Intervall berichtet. RMDT75, H(30), H(60) und log E_truth(30) bleiben beschreibend.
+- **Rangkorrelation** von E_truth und H bei D = 60 beschreibend, auf beiden Panels über dieselben acht Verfahren. Auf VAL waren es bisher 14, das wäre nicht vergleichbar.
+- **Umsetzung:** `analyze_e1_truth_conf.py`, probeweise auf den VAL-Tabellen gerechnet. Mediane und p-Werte werden dabei reproduziert.
+- **Schon gesehen:** alle VAL-Ergebnisse und ein CPU-Smoke mit drei Missionen auf einer CONF25-Form (`conf_U0411`, RBF, Seed 0). Kein Kontrast wurde danach gewählt.

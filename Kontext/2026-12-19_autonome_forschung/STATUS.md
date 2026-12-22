@@ -4,6 +4,11 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 22.12.2026 18:18 MEZ · Claude Code #97
+
+- **V2 und V3 (#97) noch nicht gestartet.** Beide dürfen erst nach E1.6 laufen, erwartet am 24.12. gegen 6 Uhr. Es wurde kein neuer Lauf gestartet.
+- **Regel für die rohen Netze vorab festgelegt.** Bevor E1.6 beginnt, steht jetzt fest, wann der auf VAL gefundene Vorsprung der unverfeinerten Netzpfade gegen `lin+A100`, `lawn` und `igreedy` als bestätigt gilt. Das Auswertungsprogramm ist fertig und getestet, Ergebnisse gibt es noch nicht.
+- **Läuft:** Rettungslauf für BB7, danach BB8 weiter (Schritt 4 029 von 13 320), dahinter BB5, BB1, E2.1-T und E1.6. AK-Kontrolle (#95) bei 4 von 45 Missionen, Ende gegen 2 Uhr.
 ## 22.12.2026 18:20 MEZ · Claude Code #95
 
 - **AK-Kontrolle (#95) läuft weiter.** 4 von 45 Missionen sind fertig, je knapp 12 Minuten. Ende voraussichtlich gegen 2 Uhr am 23.12., danach folgt die Auswertung. Die Abweichungen wurden noch nicht angesehen.
