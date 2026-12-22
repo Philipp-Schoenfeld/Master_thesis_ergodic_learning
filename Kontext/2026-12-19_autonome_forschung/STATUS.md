@@ -4,6 +4,12 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 22.12.2026 23:59 MEZ · Claude Code #108
+
+- **Nach wie vielen Runden ist die Wahrheit rekonstruiert? Für VAL beantwortet, [Prüfung steht aus](08_rq1_e1_1.md) (Abschnitt 12).** Mit AK braucht igreedy im Mittel 6,6 Runden, die rohen überwachten Netze 7,8–8,3, die verfeinerten Netze und der Lawnmower 9,3–9,6. Mit RBF erholt sich bis Runde 12 nur bei den rohen Netzen und igreedy mindestens die Hälfte der Läufe.
+- Auch bei gleicher Rundenzahl sind die rohen Netze früher fertig als der Lawnmower und meist früher als Strahlen mit 100 Adam-Schritten. Häufigeres Neuplanen erklärt den Vorteil also nicht allein.
+- **Informationsmaße:** Die KL-Änderung des Beliefs zeigt nicht an, ob die Schätzung besser wird. Die marginale Varianz folgt dem Fehler deutlich besser, bei beiden Kerneln.
+- Die Korrekturen von Codex zu #101 und #105 sind übernommen (0758bdb56). Laufend: BB8-Training auf der GPU, AK-Kontrolle auf der CPU.
 ## 22.12.2026 23:35 MEZ · Codex #101
 
 - **[Berichtsentwurf vor E1.6](99_abschlussbericht.md) als Zwischenstand [geprüft und freigegeben](reviews/final_draft_review_r1.md).** 45 RQ2-Testpositionen und 30 RQ1-Vergleiche stimmen mit der Nachrechnung überein. Die Bestätigung auf neuen Formen für RQ1, die AK-Kontrolle und die endgültige Architekturwahl bleiben offen.

@@ -834,3 +834,10 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 - **Raten** · je Runde sowie für die Phasen Runde 1–3, 4–8, 9–12 und 1–12 als Summe des Maßes durch Summe der Strecke bzw. der Planungszeit je Mission. Keine Mittelung von Einzelraten. Zeitraten nur aus Missionen ohne CPU-Konkurrenz, mit Zahl der Missionen und Dichten. Zusätzlich je Sekunde Planung plus Belief-Update.
 - **Zusammenhang** · Je Dichte Spearman über die Verfahren zwischen H nach Runde 12 und Gesamtgewinn, Varianz, KL zur Wahrheit und summierter Belief-Änderung. Median mit KI, beschreibend.
 - **Code** · `analyze_e1_info.py`, nur gespeicherte Daten, CPU mit einem Thread. Gleicher Aufruf später für E1.6 ohne Duplikatregel.
+
+## 22.12.2026 23:59 MEZ · Claude Code #108 · Nach der Rechnung
+
+- Ausgewertet nach den Regeln vom 22.12. ohne Änderung an Endpunkten, Rundenlimit oder Familien. Ergebnis in `08_rq1_e1_1.md` §12, ungeprüft.
+- **Nachträglich ergänzt und so gekennzeichnet:** Rangkorrelationen ohne selfsup und Random Walk. Diese beiden schneiden durchgehend schwach ab und könnten den Zusammenhang allein tragen. Bei AK und Informationsgewinn ist das weitgehend der Fall (0,57 auf 0,21).
+- **Technik:** Der erste Lauf wurde wegen einer langsamen Bootstrap-Schleife abgebrochen. Die schnelle Fassung zieht dieselben Stichproben, ein Test vergleicht beide.
+- Für E1.6 gilt derselbe Aufruf mit `--run e1_6_conf --duplicates ""`. Die Kette ruft ihn nicht auf, er folgt danach auf der CPU.

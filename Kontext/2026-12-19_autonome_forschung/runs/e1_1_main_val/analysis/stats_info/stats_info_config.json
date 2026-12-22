@@ -1,0 +1,49 @@
+{
+ "version": "analyze_e1_info_v1",
+ "git": "13b6a83c7e9dd6e0125fa2c683ba3ca422817562",
+ "k_max": 12,
+ "k_sens": [
+  6,
+  8,
+  10
+ ],
+ "thresholds": [
+  0.75,
+  0.9,
+  0.95
+ ],
+ "phases": [
+  [
+   "rounds_1-3",
+   1,
+   3
+  ],
+  [
+   "rounds_4-8",
+   4,
+   8
+  ],
+  [
+   "rounds_9-12",
+   9,
+   12
+  ],
+  [
+   "rounds_1-12",
+   1,
+   12
+  ]
+ ],
+ "n_boot": 10000,
+ "n_boot_descriptive": 2000,
+ "duplicates": {
+  "greek_upper_0": "A"
+ },
+ "n_missions": 2100,
+ "rbf_chain_rule_max_rel_error": 1.4988010832439613e-14,
+ "inputs": {
+  "missions.csv": "15ca0b086dff02a1",
+  "rounds_info.csv": "f23d24e811f06168"
+ },
+ "status": "pending review (non-author result review required)"
+}
