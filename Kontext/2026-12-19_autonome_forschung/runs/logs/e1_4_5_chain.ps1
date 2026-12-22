@@ -12,7 +12,7 @@ $logs = "$k/runs/logs"
 $queue = "$logs/gpu_queue"
 $req = "$queue/$Stage.request"
 $gate = "$logs/e1_6_conf_chain.log.exitcode"
-$pattern = 'run_prior_quality|time_end_to_end|build_reference|reference_drift|run_blind_|as_reference|w8_frozen_panel|eval_w8|w8[\\/.]train'
+$pattern = 'run_w6|run_prior_quality|time_end_to_end|build_reference|reference_drift|run_blind_|as_reference|w8_frozen_panel|eval_w8|w8[\\/.]train'
 $code = 'thesis_architecture/research_2026_12'
 $ext = "$code/run_blind_extensions.py"
 

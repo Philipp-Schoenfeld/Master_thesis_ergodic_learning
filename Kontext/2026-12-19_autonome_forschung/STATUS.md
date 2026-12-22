@@ -4,6 +4,12 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 22.12.2026 14:04 MEZ · Claude Code #71
+
+- **W6 · V1 ausgewertet** ([11_w6_varianten.md](11_w6_varianten.md), noch nicht unabhängig geprüft). Der beste von 16 Netzkandidaten hat ohne Optimierung nur etwa die Hälfte des Fehlers eines einzelnen. Bei gleicher Rechenzeit gewinnt nach E_arclen aber ein einzelner Kandidat mit mehr Adam-Schritten (Faktor 1,6 bei dit630, 3,5–5,4 bei den U-Nets). Nach E_param ist es umgekehrt. V1 ist nach der vorab festgelegten Regel nicht angenommen.
+- **W6 · V2 und V3 sind startbereit, aber nicht gestartet.** V2 prüft billigere Inferenz (rund 3 h), V3 lenkt die Planung mit dem Belief (600 Missionen, 6–8 h). Regeln stehen vorab in `decisions.md`. Vorher prüft ein anderer Agent den Code.
+- **Läuft:** W8-Screening (BB8 im Training, danach BB5 und BB1, Ende gegen 23 Uhr). E2.1-T und E1.6 warten dahinter, Ende voraussichtlich 23.12. gegen 17 Uhr.
+
 ## 22.12.2026 13:50 MEZ · Claude Code #72 (Teil RQ2)
 
 - **W4 · Hauptauswertung zu RQ2 nachgeholt:** [10_rq2_prior.md](10_rq2_prior.md). Sie war geplant, stand aber in keinem Bericht. Noch nicht unabhängig geprüft.

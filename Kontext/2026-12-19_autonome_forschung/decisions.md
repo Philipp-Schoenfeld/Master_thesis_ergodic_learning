@@ -572,3 +572,40 @@ Neuer Code: `run_blind_extensions.py` (umschließt die gesperrten Runner, änder
 - **Glattheit:** Hauptaussage bei konstanter Geschwindigkeit wie registriert. Parameterzeit wird immer mitgenannt, weil sie das Vorzeichen ändert.
 - **E2.3 (Hindernisse, fremde Formen) und E2.6 (ODE-Schritte, Poolgröße) sind Pflichtteile des Plans, waren aber nie gelaufen und hatten keine Teilaufgabe.** Neue Teilaufgabe angelegt.
 - Der erste Lauf von `analyze_e2.py` wurde wegen einer langsamen Bootstrap-Schleife abgebrochen. Die schnelle Fassung zieht dieselben Stichproben (Test auf exakte Gleichheit, `primary.csv` bytegleich). Die CPU-Last von 13:41 bis 13:47 fiel in den Smoke-Test von BB8, nicht in ein Training.
+
+## 22.12.2026 · Claude Code #71 · W6 V1/V2: Regeln vor der Auswertung der gespeicherten Daten
+
+- **Bekannt bei der Festlegung:** Armmediane für N = 1 und N = 16 aus `e2_main/*/arms.csv` (#72), die gemessenen Zeiten aus E2.2T und die Stage-A-Tabelle (C4 = CFG 1). Nicht bekannt: die gepaarten Kontraste N = 16 gegen N = 1 und jeder Vergleich bei gleicher Zeit.
+- **V1a (roh).** Endpunkt: log E_arclen(N = 16) − log E_arclen(N = 1) in S1, Seedmittel je Dichte. „20 % weniger“ heißt Faktor ≤ 0,8 auf E_arclen. Geprüft wird gegen diese Grenze, einseitiger Wilcoxon mit H0: Median ≥ log 0,8. Ein Test gegen 0 wäre bei Auswahl nach demselben Maß fast immer signifikant. Holm über old500, dit630, unet630. Angenommen je Netz, wenn CONF25 signifikant ist. VAL ist Screening.
+- **V1b (gleiche gemessene Zeit).** T = Median der Zeit für N = 16 + Adam@25 aus E2.2T. K′ ist die Schrittzahl, mit der N = 1 dieselbe Zeit braucht, linear zwischen den gemessenen Budgets 0/25/100/500. Verglichen wird mit dem nächsten gespeicherten Messpunkt ≥ K′. Das gibt N = 1 etwas mehr Zeit und ist damit streng gegenüber V1. Nichtunterlegenheit: einseitiger Wilcoxon mit H0: log-Verhältnis ≥ log 1,05, Holm über drei Netze, CONF25. Sensitivität: nächster Messpunkt < K′ und N = 16 + Adam@100.
+- **V1 gilt als angenommen,** wenn V1a und V1b auf CONF25 für dasselbe Netz erfüllt sind.
+- **Kontrollen (explorativ):** derselbe Auswahlgewinn für `ray`, E_param unter der Auswahl nach E_arclen, Länge.
+- **V2 aus Stage A.** Stage A hat nur VAL, einen Seed je Form und 20 statt 25 Schritte. Die Daten entscheiden V2 deshalb nicht. Sie liefern die Streuung für die Planung: Welche Äquivalenzgrenze ist mit 24 Dichten und drei Seeds erreichbar? Reicht ±5 % nicht für 80 % Power, bleibt ±5 % der registrierte Test, und ±10 % kommt als zweite, vorab benannte Grenze dazu.
+
+## 22.12.2026 14:04 MEZ · Claude Code #71 · V1-Ergebnis, Präregistrierung V2 und V3 (vor den Läufen)
+
+**V1 (gespeicherte Daten, `11_w6_varianten.md`):** V1a auf CONF25 für alle drei Netze erfüllt, V1b für keines. V1 ist damit nicht angenommen. Nach E_param kehrt sich V1b um. Das bleibt explorativ und wird berichtet, die Regel wird nicht nachträglich gewechselt.
+
+Neuer Code: `run_w6.py` (umschließt die gesperrten Runner, ändert sie nicht), `analyze_w6.py`, `tests/test_w6.py`. Kette `runs/logs/w6_chain.ps1 -Stage v2|v3`, **nicht gestartet**. Start erst nach Review durch einen Nichtautor.
+
+**V2 (CFG 1 und einmal berechnete Konditionierung, Euler 16)**
+- Arme: old500, dit630, unet630, je Original (CFG 2) und `_c1`. `_c2` (CFG 2 mit Cache) nur in der Zeitmessung, um beide Ursachen der Ersparnis zu trennen. Partikel, Rauschen und Starts sind identisch. selfsup entfällt, dort gibt es keine CFG.
+- **V2a, Äquivalenz (registriert):** TOST ±5 % auf dem Mittel des formweise gemittelten log-Verhältnisses E_arclen, N = 16, Adam@25, CONF25, zehn Starts je Form, Holm über drei Netze. Aus Stage A folgt eine Power von höchstens 48 % (dit630) bzw. 35 % (unet630). Zweite, vorab benannte Grenze: ±10 %. Ist nur sie erfüllt, heißt es „gleich gut innerhalb von 10 %“. Ein verfehlter Test heißt „nicht gezeigt“, nicht „verschieden“.
+- **V2b, gleiche gemessene Zeit (neu, vor den Daten):** Die eingesparte Zeit geht in weitere Adam-Schritte, abgerundet auf einen gespeicherten Messpunkt (streng gegen V2). Test: E_arclen kleiner als beim Original nach 25 Schritten, einseitiger Wilcoxon, Holm über drei Netze, CONF25. Grund: V2a allein könnte wegen der Streuung nichts entscheiden.
+- **Zeitkriterium:** gesamter Planungsaufruf ohne Verfeinerung, N = 16, höchstens 60 % der Originalzeit.
+- **Annahme je Netz:** Zeitkriterium und V2b erfüllt. V2a wird daneben berichtet und bestimmt, ob von „gleicher Qualität“ gesprochen werden darf. Damit ist die Annahmeregel aus `03_related_work.md` §6.6 geändert. Dort war ±5 % allein maßgeblich.
+- V1b wird mit dem schnellen Sampler wiederholt (`e6_2_pool_conf`, explorativ).
+- Kosten geschätzt: Zeitmessung 40 min, VAL 25 min, CONF25 75 min, Pools 30 min, zusammen rund 3 h.
+
+**V3 (Belief-Guidance, VAL, 3 Seeds, 2 Kernel, 600 Missionen)**
+- Zellen: `dit630g1@0`, `dit630g0@0`, `dit630g1+A25`, `dit630g0+A25`. Ungelenkte Gegenstücke aus E1.1, gepaart. β = 1 und β = 0 wie am 19.12. festgelegt. Stärke 0,5, Beginn bei t = 0,3, 32 Messorte und 32er Gitter sind die Voreinstellungen aus `run_mission_eval.py`. Nichts davon wird angepasst.
+- **Registriert:** g1 gegen das ungelenkte dit630, roh und mit A25, zwei Kernel. Zwei Familien zu je vier Tests (Holm): RMDT90 (Planendpunkt) und mittleres H über D = 1–60, weil RMDT90 bei RBF meist an der Obergrenze liegt (wie in E1.4). Die rohe Variante kommt hinzu, weil E1.1 roh schneller war als mit A25 und Adam die Wirkung der Guidance wieder aufheben kann.
+- **Annahme:** p_Holm < 0,05 und mindestens 10 % kleinerer Mittelwert. Nur dann folgt eine Bestätigung auf CONF25 gegen E1.6.
+- **Explorativ:** g1 gegen g0 (Wirkung des Informationsterms), g0 gegen ungelenkt, Phasen D 1–15, 16–40, 41–60. Die gemessene Planungszeit je Runde wird immer mitberichtet. Kostet die Guidance mehr Zeit, dient `dit630+A100` aus E1.4 als Kontrolle mit mehr Rechenzeit (`--refined_run`). Fehlt E1.4, gilt die Aussage nur bei gleicher Strecke, nicht bei gleicher Zeit.
+- Kosten geschätzt: ohne Guidance 5,3 h nach den E1.1-Zeiten (AK 57 s, RBF 6 s je Mission), mit Guidance 6–8 h. Der Aufpreis auf der GPU ist noch nicht gemessen, weil das W8-Screening sie belegt.
+
+**Weitere Festlegungen**
+- `w6_chain.ps1` wartet auf das Ende von E1.6 und bis keine andere GPU-Anmeldung offen ist. Im Suchmuster von `e1_4_5_chain.ps1` (noch nicht gestartet) steht jetzt auch `run_w6`. Sonst hätte die Kette laufende W6-Jobs nicht erkannt. Künftige W8-Ketten müssen `gpu_queue` beachten.
+- **Reihenfolge nach E1.6:** V2 (3 h), dann E1.4, E1.5, dann V3. V3 profitiert von E1.4 als Zeitkontrolle.
+- **Reproduzierbarkeit von AK:** Auf der CPU mit mehreren Threads weichen zwei Läufe des unveränderten AK-Runners in vier Runden um bis zu 0,002 im Pfad ab (Kernelanpassung). Gepaarte AK-Vergleiche sind also in Start, Rauschen und Seeds identisch, aber nicht bitgleich.
+- **Codesperre** ab Kettenstart zusätzlich: `run_w6.py`, `sampler_variants.py`, `belief_guidance.py`, `run_mission_eval.py`, `flow_matching_cond_particles_{start,dit}.py`.
