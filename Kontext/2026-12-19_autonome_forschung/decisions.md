@@ -647,3 +647,25 @@ Neuer Code: `run_w6.py` (umschließt die gesperrten Runner, ändert sie nicht), 
 - **Reihenfolge nach E1.6 (ersetzt die von 14:04):** V2, E2.6, E2.3, dann E1.4, E1.5, V3. E2.3 und E2.6 sind Pflicht und kurz.
 - **Codesperre** bleibt unverändert. Neu ist nur die Auswertung `analyze_e2_ext.py` mit `tests/test_e2_ext.py`, kein gesperrter Runner wurde geändert.
 **Nachtrag 14:35, Smoke-Ergebnisse (CPU, Regeln danach unverändert):** Alle vier Layouts, zwei Stress-Formen und die Schrittzahlen 4/16/100 laufen durch, Auswertung eingeschlossen. Der erste `u_trap`-Lauf brach mit Exit 1 ab, zeitgleich mit dem 10-Minuten-Limit des Hintergrundbefehls. Fortgesetzt lief er fehlerfrei. Gesehen habe ich dabei: Mit Hindernissen lag `dit630` auf den zwei VAL-Formen eher hinter `tsp_fill` (Score −0,63 roh, −0,25 nach 100 Schritten). Adam zieht freigeräumte Bahnen teils wieder ins Hindernis. Vor der Freiräumung war in N = 1 keine Bahn zulässig. Bei zwei Formen ist das kein Ergebnis.
+
+
+## 22.12.2026 14:38 MEZ · Claude Code #75/#83 · Zwei Lücken in RQ1, Festlegung vor der Rechnung
+
+**#75 nicht freigegeben.** Der Bericht `10_rq2_prior.md` stammt von Claude Code. Ich habe nur den mechanischen Teil erledigt (Reproduktion, Nachrechnung mit eigenem Code, `reviews/e2_main_precheck_75.md`). Das Urteil bleibt einem Nichtautor vorbehalten, die Aufgabe wird für Codex neu angelegt.
+
+**Lücke 1:** E_truth, die Ergodik der gefahrenen Bahn gegen die wahre Dichte, ist im Plan §1 als sekundärer Endpunkt registriert. Für E1.1 wurde sie nie berechnet. **Lücke 2:** Für die rohen Netzpfade fehlt jeder gepaarte Vergleich mit igreedy, cgreedy, lin+Adam und lawn. In `08_rq1_e1_1.md` stehen nur ungepaarte Tabellenwerte nebeneinander.
+
+Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kein Einfluss auf F1):
+- E_truth in beiden Fassungen (Punktmittel und bogenlängengewichtet) bei D = 10, 20, 30, 45, 60. Die Missionen fahren mit konstanter Geschwindigkeit, beide Fassungen sollten also fast gleich sein. Leitgröße ist die bogenlängengewichtete.
+- Kontraste: `dit630@0`, `unet630@0`, `old500@0` gegen `lin+A100`, `lin+A500`, `lawn`, `cgreedy`, `igreedy`, je Kernel. Endpunkte RMDT90, RMDT75, H(30), H(60) und log E_truth bei 30 und 60. Dazu die F1-Paare und roh gegen A25 für log E_truth.
+- Holm je Endpunkt und Kernel über die 15 Vergleiche der rohen Netze. Ex post gewählt, weil roh auf VAL als besser aufgefallen ist. Deshalb gilt ein signifikanter Test nicht als bestätigt. E1.6 enthält `dit630@0` und `old500@0`, dort lassen sich dieselben Vergleiche auf CONF25 wiederholen (ohne `cgreedy` und `lin+A500`).
+- Zusätzlich: Rangkorrelation von E_truth(60) und H(60) über die 14 Verfahren, je Dichte (Prüfpunkt E3.14 zu C29).
+
+## 22.12.2026 14:51 MEZ · Claude Code #83 · Ergebnis E1.1e und Entwurf des Abschlussberichts
+
+**E1.1e (explorativ, VAL, ungeprüft), Tabellen in `08_rq1_e1_1.md` §4 Punkte 5 und 6:**
+- **Roh gegen Baselines, RMDT90:** Mit RBF schlagen alle drei rohen Netze lin+A100, lin+A500 und lawn (p_Holm < 0,05), gegen igreedy ist kein Unterschied nachweisbar. Mit AK schlägt dit630 alle drei, unet630 lin+A100 und lawn, old500 nur lawn. igreedy ist dort 5,6–8,3 Einheiten schneller.
+- **E_truth bei D = 60:** Die rohen Netze liegen beim 0,34- bis 0,45-Fachen (RBF) bzw. 0,24- bis 0,35-Fachen (AK) von igreedy.
+- **Folgerung:** Ergodik und Rekonstruktion trennen die Verfahren verschieden. Der Vorsprung roher Netze gegen lin+A100 lässt sich bei RBF nicht mit besserer Ergodik erklären, bei D = 30 sind sie dort 13–17 % weniger ergodisch.
+
+**Abschlussbericht:** Der Entwurf liegt in `99_abschlussbericht.md`. Er kennzeichnet jedes Ergebnis als geprüft, ungeprüft oder offen. Den Befehl für die W8-Trainings auf dem Cluster verlinkt er nur (`w8/README.md`). Die Schutzregel hatte einen Schreibbefehl mit diesem Text blockiert. Eingereicht wurde nichts.

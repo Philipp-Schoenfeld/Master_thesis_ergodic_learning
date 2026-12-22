@@ -1,6 +1,6 @@
 # RQ2 · Was bringt der gelernte Start? (E2.1, E2.2, E2.2T, E2.4, E2.5)
 
-Stand 22.12.2026 · Autor: Claude Code (#72) · **Status: noch nicht unabhängig geprüft.** Die Fehleranalyse (RQ2.5) steht in [09_e2_7.md](09_e2_7.md).
+Stand 22.12.2026 · Autor: Claude Code (#72) · **Status: noch nicht unabhängig geprüft.** Tabellen reproduziert und F2a sowie der Adam-Teil von F2b nachgerechnet ([Vorprüfung durch den Autor](reviews/e2_main_precheck_75.md), kein Urteil). Die Fehleranalyse (RQ2.5) steht in [09_e2_7.md](09_e2_7.md).
 
 ## Kurzantwort
 
@@ -45,7 +45,11 @@ Gegen Starts ohne Zielwissen ist das Bild eindeutig (explorativ, `exploratory.cs
 
 **Der registrierte Endpunkt ist gesättigt.** Gezählt werden Schritte bis 1,5 × R*, höchstens 1 000 (Sun 600). In allen neun Vergleichen ist der Median der Differenz 0, kein Test ist nach Holm signifikant (kleinstes p_Holm 0,14).
 
-Dafür gibt es zwei Gründe. Mit TSVEC und Sun erreicht fast kein Lauf die Schwelle. Bei Adam erreichen Netzstarts sie in 35–40 % der Läufe und Strahlen in 0–3 %, aber 21–25 der jeweils 26–31 Treffer fallen auf den letzten Messpunkt 1 000. Ein Treffer bei 1 000 zählt genauso viel wie ein Fehlschlag. **Eine Zahl gesparter Schritte lässt sich daraus nicht ableiten.**
+Dafür gibt es zwei Gründe. Mit TSVEC und Sun erreicht fast kein Lauf die Schwelle. Bei Adam erreichen Netzstarts sie in 35–40 % der Läufe und Strahlen in 0–3 %, aber 21–25 der jeweils 26–30 Treffer fallen auf den letzten Messpunkt 1 000. Ein Treffer bei 1 000 zählt genauso viel wie ein Fehlschlag. **Eine Zahl gesparter Schritte lässt sich daraus nicht ableiten.**
+
+Die wenigen Unterschiede gehen alle in dieselbe Richtung: Bei Adam erreicht der Netzstart die Schwelle auf 3–7 Dichten je Vergleich früher und auf keiner später.
+
+**Einseitige Bestätigung auf CONF25** (Regel vom 19.12., Richtung aus VAL): Bei F2a bestätigt sich der Nachteil von old500 (p = 1·10⁻⁵) und die auf VAL nicht signifikante Richtung von unet630 (p = 0,011). Der VAL-Vorteil von dit630 bestätigt sich nicht, die Richtung dreht sich um. Bei F2b gibt der VAL-Median 0 keine Richtung vor. Liest man die einheitlichen Vorzeichen als Richtung, ergibt sich für dit630 mit Adam p = 0,008 unkorrigiert und 0,07 nach Holm.
 
 Aussagekräftiger ist der Fehler bei festem Budget (Median E_arclen/R*, Adam, `arms.csv`):
 

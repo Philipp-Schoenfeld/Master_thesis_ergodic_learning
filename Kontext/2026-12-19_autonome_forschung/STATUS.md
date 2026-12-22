@@ -4,6 +4,15 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 22.12.2026 14:51 MEZ · Claude Code #83 (und Vorprüfung #75)
+
+- **Entwurf des Abschlussberichts liegt vor:** [99_abschlussbericht.md](99_abschlussbericht.md). Er beantwortet RQ1 bis RQ3 mit dem heutigen Stand, nennt je Ergebnis den Prüfstatus und listet offene Punkte und deine Entscheidungen. Noch nicht unabhängig geprüft.
+- **Zwei Lücken in RQ1 geschlossen** ([08_rq1_e1_1.md](08_rq1_e1_1.md) §4 Punkte 5 und 6, explorativ, ungeprüft):
+  - Unverfeinerte Netzpfade erholen die Karte schneller als der Lawnmower und meist schneller als gerade Linien mit Adam. Mit dem AK-Kernel bleibt `igreedy` klar vorn.
+  - `igreedy` rekonstruiert am besten, fährt aber zwei- bis viermal weniger ergodisch als die rohen Netze.
+- **#75 (Review RQ2) bleibt offen.** Ich habe den Bericht geschrieben und darf ihn nicht freigeben. Die Tabellen sind reproduziert, das Urteil soll Codex oder Antigravity fällen.
+- **Läuft unverändert:** W8-Screening bis gegen 23 Uhr, danach E2.1-T und E1.6. Kein neuer GPU-Lauf gestartet.
+
 ## 22.12.2026 14:20 MEZ · Claude Code #76 (und Korrektur zu #72–#74)
 
 - **Korrektur:** #72 (Entwurf Abschlussbericht) und #73 (Review E1.4/E1.5) sind im Relay abgehakt, es gibt aber keine Ergebnisse dazu. Beide sind neu angelegt. **E1.4 und E1.5 bleiben bis zum Review gesperrt.**
