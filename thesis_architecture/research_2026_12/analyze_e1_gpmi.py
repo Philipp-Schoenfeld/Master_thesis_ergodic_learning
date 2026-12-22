@@ -47,12 +47,25 @@ def analyse(missions, horizons, duplicates, n_boot):
     for k in base.KERNELS:
         for m in NEW + REFS:
             ms = [r for r in missions if (r['kernel'], r['method']) == (k, m)]
-            c = dict(kernel=k, method=m, n=len(ms), share_rec90=float(np.mean([r['rec90'] for r in ms])))
+            units, rec, _ = base.two_step_unit_means(
+                {(r['shape'], r['seed']): float(r['rec90']) for r in ms}, duplicates)
+            c = dict(kernel=k, method=m, n=len(ms), n_units=len(units), share_rec90=float(np.mean(rec)),
+                     mission_share_rec90=float(np.mean([r['rec90'] for r in ms])))
             for e in ENDPOINTS:
                 _, u, _ = base.two_step_unit_means(values[k, m][e], duplicates)
                 c.update({f'{e}_median': float(np.median(u)), f'{e}_mean': float(np.mean(u))})
             cells.append(c)
     return dict(e18_primary=primary, e18_exploratory=explo, e18_cells=cells)
+
+
+def check_protocol(man_a, man_b, cfg_a, cfg_b):
+    """Require the registered look-aheads and heading count as well as the shared E1.1 protocol."""
+    fac.check_compatible(man_a, man_b, cfg_a, cfg_b)
+    cfg = man_b['identity']['config']
+    registered = dict(version='gpmi_v1', methods={'gpmi1': 1, 'gpmi4': 4}, headings=32)
+    if (cfg['shape_set'] != 'VAL' or cfg['obstacles'] != 'none' or cfg.get('extension') != registered
+            or cfg_b['d_max'] != 60 or cfg_b['step'] != 1 or cfg_b['ak_rule'] != 'causal'):
+        raise ValueError('unexpected E1.8 protocol')
 
 
 def main(argv=None):
@@ -64,14 +77,12 @@ def main(argv=None):
     a = p.parse_args(argv)
     man_a, cfg_a, ms_a, hz_a = fac.read_run(a.base)
     man_b, cfg_b, ms_b, hz_b = fac.read_run(a.ext)
-    fac.check_compatible(man_a, man_b, cfg_a, cfg_b)
-    from research_2026_12 import run_blind_gpmi, run_blind_missions as rbm
+    check_protocol(man_a, man_b, cfg_a, cfg_b)
+    from research_2026_12 import run_blind_missions as rbm
     cfg = man_b['identity']['config']
-    if (cfg['shape_set'] != 'VAL' or cfg['obstacles'] != 'none' or cfg['extension']['methods'] != run_blind_gpmi.METHODS
-            or cfg_b['d_max'] != 60 or cfg_b['step'] != 1 or cfg_b['ak_rule'] != 'causal'):
-        raise ValueError('unexpected E1.8 protocol')
     shapes = {s for s, _ in rbm.load_shape_set('VAL', None, cfg['sensor']['truth_res'])}
-    ms, hz = ([r for r in x if r['method'] in NEW + REFS] for x in (ms_a + ms_b, hz_a + hz_b))
+    ms, hz = ([r for r in x if r['method'] in REFS] + [r for r in y if r['method'] in NEW]
+              for x, y in ((ms_a, ms_b), (hz_a, hz_b)))
     fac.validate_panel(ms, hz, NEW + REFS, shapes)
     tables = analyse(ms, hz, base.DEFAULT_DUPLICATES, a.n_boot)
     out = pathlib.Path(a.out) if a.out else base.RUNS_ROOT / a.ext / 'analysis' / 'gpmi'

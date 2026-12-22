@@ -1,6 +1,6 @@
 # Abschlussbericht: Active Sensing und gelernter ergodischer Prior
 
-**Entwurf vom 22.12.2026, Stand vor E1.6 · Gesamtprüfung #101 nicht abgeschlossen.** Codex hat den Text durchgesehen und korrigiert, das Urteil über den ganzen Bericht fehlt noch ([Zwischenstand](reviews/final_draft_precheck_101.md)). Der Prüfstatus der einzelnen Ergebnisse stammt aus deren eigenen Reviews (Abschnitt 10). Fehlende Teile sind als **offen** markiert. Neue Ergebnisse und die Endfassung benötigen eigene Prüfungen.
+**Entwurf vom 22.12.2026 vor E1.6 · [Nach unabhängiger Prüfung #101 als Zwischenstand freigegeben](reviews/final_draft_review_r1.md).** Der Prüfstatus der einzelnen Ergebnisse steht in Abschnitt 10. Offene Versuche und ungeprüfte Befunde bleiben als solche gekennzeichnet. Die Endfassung benötigt nach den Ergänzungen eine eigene Prüfung.
 
 - **geprüft:** Ein anderer Agent hat Zahlen und Deutung freigegeben.
 - **ungeprüft:** ausgewertet, aber noch nicht unabhängig freigegeben. Nicht als gesichert zitieren.
@@ -20,7 +20,7 @@ Die [unabhängige Planprüfung](reviews/plan_review_r2.md) erfolgte nach E1.1 un
 - **Nach 25–100 Adam-Schritten** liegt der geschätzte Fehler von dit630 bei Auswahl aus 16 Kandidaten rund ein Viertel unter dem von `tsp_fill`. Auf neuen Formen sind nur die unbereinigten Tests für E_param signifikant. Nach 1 000 Schritten ist dort kein Vorteil nachweisbar. (geprüft, explorativ)
 - **Glattheit** · Bei einem dit630-Kandidaten steigt der Ruck nach Bogenlängen-Resampling um rund 7 % nach 25 Adam-Schritten. Nach 1 000 Schritten liegt er etwa doppelt so hoch. (geprüft, Zwischenwert explorativ)
 
-**RQ3 · Frühere Aussagen.** Mehrere zentrale Aussagen gelten nur eingeschränkt. „15-mal besser ohne Optimierung“ gilt nur gegen eine unoptimierte Linie. „Der lintsvec-Vorsprung ist ein Budget-Artefakt“ gilt nicht bei jedem Budget (Abschnitt 5).
+**RQ3 · Frühere Aussagen.** Der Faktor 15 gilt im ursprünglichen Fünf-Runden-Vergleich gegen unoptimierte Strahlen. Die Fahrstrecke beeinflusst den Vergleich mit lintsvec. Selbst bei ähnlicher Strecke ergeben zwei Archive unterschiedliche Resultate. Wie viel davon das Budget erklärt, bleibt offen (Abschnitt 5).
 
 **Folge für die Thesis** · Der Prior liefert bei wenigen Adam-Schritten niedrigere Fehler als einfache Strahlenstarts. Gegen eine zielinformierte Tour bleibt die Größe des Vorteils unsicher. Für eine allgemeine Zeitersparnis und für eine Überlegenheit beim Active Sensing fehlt der Nachweis.
 
@@ -98,9 +98,9 @@ Kein Netz auf Rang 1 hat an diesen Horizonten ein Abstandsintervall, das null au
 
 ![Informationsgewinn je Runde](runs/e1_1_main_val/analysis/stats/info_gain.png)
 
-- **Maß** · Gemeinsamer Informationsgewinn des Gauß-Prozesses je Längeneinheit in Nats. Bei AK werden alte und neue Beobachtungen mit denselben Hyperparametern der jeweiligen Runde ausgewertet. Das ist eine modellabhängige Größe.
+- **Maß** · Gemeinsamer Informationsgewinn des Gauß-Prozesses je Längeneinheit in Nats. Bei AK werden alte und neue Beobachtungsorte mit demselben Kernel bewertet, der am Ende der jeweiligen Runde angepasst wurde. Die Rate beschreibt den Gewinn rückblickend unter diesem Modell. Sie kann von der vor der Fahrt erwarteten Information abweichen.
 - **Erste Runde:** Alle Verfahren außer dem Random Walk liegen nahe beieinander, bei AK um 22, bei RBF um 33.
-- **Ab der dritten Runde** fällt der Lawnmower zurück.
+- **In der dritten Runde** liegt der Lawnmower mit 9,7 (AK) und 10,8 (RBF) hinter `igreedy` mit 12,9 und 18,6.
 - **In Runde 10** liegen die rohen überwachten Netze vor `igreedy` (AK, old500 5,5 gegen 3,9). Die medianen Rundenlängen unterscheiden sich dabei (4,06 gegen 4,88). Bei RBF führt in dieser Runde der Random Walk mit 5,4. Die Raten hängen von der Vorgeschichte ab und liefern keine Rangfolge der Rekonstruktionsqualität.
 - **Planungszeit je Runde** · `igreedy` und `cgreedy` rund 0,2–0,3 s, dit630@0 0,39–0,51 s, die U-Nets rund 1 s. Wegen gleichzeitiger CPU-Last entfallen je Verfahren bei RBF 35–37 und bei AK 6–10 von 75 Missionen aus der Zeitbetrachtung.
 - **Noch offen** sind die systematische Gegenüberstellung von räumlicher KL-Änderung, Fehler zur Wahrheit und marginaler Varianz sowie die Raten pro Sekunde. Die Rohwerte liegen in `rounds_info.csv` und `horizons.csv`.
@@ -131,7 +131,7 @@ Je Dichte wurde die Rangkorrelation zwischen E_truth und H bei D = 60 über 14 V
 | rohe Netze besser als Lawnmower und häufig besser als lin+Adam | niedrig bis mittel | geprüft, nachträglich gewählt, Neuplanungsfrequenz gegenüber Baselines offen |
 | Ergodik und Rekonstruktion fallen auseinander | mittel | geprüft, explorativ, ein Formsatz |
 
-**Offen** bleiben die AK-Kontrolle, E1.6 (CONF25, eingereiht), E1.4 (Prior und Verfeinerung), E1.5 (Hindernisse), E1.7 (Stressformen), E1.8 (GP-Informationsplanung) und die Sensitivitäten S1–S4 und S6–S8.
+**Offen** bleiben die AK-Kontrolle, E1.6 (CONF25, eingereiht), E1.4 (Prior und Verfeinerung), E1.5 (Hindernisse), E1.7 (Stressformen), E1.8 (GP-Informationsplanung) und die Sensitivitäten S1–S4 und S6–S8. Die [Implementierung von E1.8](reviews/e1_8_implementation_r1.md) ist freigegeben. Der Lauf folgt nach V3.
 
 ## 4 RQ2 · Wert des gelernten Priors
 
@@ -166,6 +166,7 @@ Die Tabelle zeigt Fehlerfaktoren für E_arclen. Unter 1 ist das Netz besser. Der
 - Für 16 Bahnen ohne Verfeinerung braucht dit630 im Median 0,36 s, die U-Nets 0,83–0,84 s. Die Messung nach Aufwärmen enthält Zielaufbereitung, Projektion und Auswahl.
 - Mit 100 Adam-Schritten liegen die Medianzeiten von dit630 (0,69 s) und `tsp_fill` (0,68 s) nahe beieinander. Der gepaarte E_arclen-Faktor beträgt 0,67 [0,44 bis 1,09], mit niedrigerem Fehler für dit630 auf 7 von 10 Formen.
 - dit630 mit 100 Schritten braucht etwa die halbe Zeit der Strahlen mit 500 Schritten (0,69 gegen 1,42 s). Der E_arclen-Faktor beträgt 0,77 [0,47 bis 1,20], mit niedrigerem Fehler auf 6 von 10 Formen. Eine Zeitersparnis bei gleicher Zielqualität ist damit nicht belegt.
+- Für dieselben nach E_arclen ausgewählten Bahnen beträgt der E_param-Faktor gegenüber `tsp_fill` 0,54 [0,31 bis 1,27], gegenüber den Strahlen 0,19 [0,12 bis 0,27]. Auf allen zehn Formen ist E_param im zweiten Vergleich kleiner. Diese deskriptive Auswertung zweier fester Budgets misst keine Zeit bis zu einer vorgegebenen Fehlerschwelle.
 
 ### 4.4 Glattheit (geprüft)
 
@@ -204,7 +205,7 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 | C9 | 16 ODE-Schritte reichen | **bestätigt als Kostenkompromiss für dit630** | 9,3 % mehr mittlerer Fehler als bei 100 Schritten, 338 gegenüber 2 094 ms für die Erzeugung. Kein allgemeines Plateau. E2.6 folgt. |
 | C10 | selfsup ist am schnellsten, hat die beste Rohenergie und ignoriert den Start | **teilweise gestützt** | Die Phase-0-Zeit und der Rohvergleich gelten im damaligen Protokoll. In E2.1 und E2.5 verfehlen alle 75 S0-Einzelbahnen je Panel die Zulässigkeit. Die Startprojektion verändert den Vergleich. |
 | C11 | Nur dit630 verbessert die Flächenabdeckung durchgehend | **offen** | E1.1 prüft primär Rekonstruktion. Das reproduziert weder swept06 noch den Vergleich aller drei Löser. Weitere Vergleiche folgen in E1.4. |
-| C12 | old500 hat schlechteres E_truth als Strahlen | **teilweise gestützt** | Bei D = 60 liegen old500+A25 gegenüber lin+A100 mit RBF um 17 % höher, mit AK ohne nachweisbaren Unterschied. Unverfeinert ist der Fehler mit AK um 41 % geringer. Andere Budgets als in Phase 2, explorativ. |
+| C12 | old500 hat schlechteres E_truth als Strahlen | **teilweise gestützt** | Bei D = 60 liegt E_truth von old500+A25 gegenüber lin+A100 mit RBF um 17 % höher, bei AK ist kein Unterschied nachweisbar. Beide Tests sind unkorrigiert. Unverfeinert ist der Fehler mit AK um 41 % geringer. Andere Budgets als in Phase 2, explorativ. |
 | C13 | selfsup hat das beste mittlere E_truth und schlechtere Beliefs | **abgeschwächt** | Bei D = 60 ist selfsup in E1.1 nach medianem E_truth nicht führend. Die geringe Erholungsrate ist ein anderer Endpunkt als der ursprüngliche RMSE. |
 | C14 | E_param und E_arclen ordnen Bahnen verschieden | **bestätigt** mit Einschränkung | Rangkorrelation je Form für dit630 im Median 0,25. Die Zahl hängt vom Lauf ab |
 | C15, C16 | Faktor sechs bei Adam, Gewichtungseffekt bei TSVEC | **bestätigt im jeweiligen Archivlauf** | Bei Adam β = 100 nach 300 Schritten Faktor 5,76 für dit630 gegenüber Random Walk. TSVEC β = 1 nach 150 Schritten zeigt die Gewichtungsabhängigkeit. |
@@ -214,7 +215,7 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 | C23, C24 | Sun profitiert von CFM, Verfeinerung kostet Glattheit | **teilweise gestützt** | Der Ruck steigt bei dit630 auf beiden Panels nach Bogenlängen-Resampling. Die ursprünglichen Sun- und GN-Zahlen sowie das Glattheitsranking wurden nicht direkt reproduziert. |
 | C26 | TSVEC driftet, Adam bei 1 000 Schritten ist eine hinreichende Referenz | **abgeschwächt** | Die späte Verschlechterung betrifft hier den gekoppelten TSVEC-Schwarm mit β = 1. Auf fünf Formen findet 8 × 6 000 gegenüber 16 × 3 000 Adam-Schritten im Median 5,6 % bzw. 16,1 % niedrigere Werte für E_param bzw. E_arclen. |
 | C28 | lintsvec liegt in allen Szenarien vorn | **abgeschwächt** | Die Archivkontraste hängen von Strecke und Szenario ab. Eine globale Rangfolge ist nicht gesichert. |
-| C29 | gpgoal erreicht das niedrigste E_truth und den höchsten Rekonstruktionsfehler | **indirekt gestützt, Einzelrang offen** | E1.1e zeigt unterschiedliche Rangfolgen der beiden Maße. gpgoal war dort nicht enthalten, ein Ausbeutungsmechanismus ist nicht nachgewiesen. |
+| C29 | gpgoal erreicht das niedrigste E_truth und den höchsten Rekonstruktionsfehler | **offen** | E1.1e zeigt unterschiedliche Rangfolgen der beiden Maße. gpgoal fehlt dort. Daraus folgt keine Aussage über dessen Rang oder einen Ausbeutungsmechanismus. |
 | C21, C22, C25, C27, C30 | Solverempfindlichkeit, Iterationszahl, iSVGD, Hindernisse und 3D | **nicht unabhängig nachgeprüft** | Quellen und Bedingungen je Aussage in der Evidenzkarte, Zeilen C21 bis C30. Hindernisse werden in E2.3 zusätzlich untersucht. |
 | C31 | λ₀-Warmstart bringt nichts | **außerhalb des Auftrags** | nicht geprüft |
 
@@ -235,7 +236,7 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 2. **Nachträgliche Befunde.** Der Vorteil roher Netzpfade wurde nach Sicht auf die Daten gefunden.
 3. **Zensierung.** Bei RBF erholen sich viele Läufe nicht bis D = 60. „Kein Unterschied“ heißt dort oft „beide nicht erholt“.
 4. **Gesättigte Endpunkte.** Die registrierten Schwellen in RQ2 trennen die Verfahren kaum. Die Aussagen stützen sich deshalb auf explorative Fehlerverhältnisse.
-5. **Referenz nicht konvergiert.** Verhältnisse zwischen zwei Starts sind davon nicht betroffen, Schwellenquoten schon.
+5. **Referenz nicht konvergiert.** In Fehlerverhältnissen zweier Starts kürzt sich dieselbe Referenz je Paar heraus. Trefferquoten und Iterationen bis zur Schwelle hängen auch bei gepaarten Vergleichen vom Referenzwert ab.
 6. **Metrikwahl.** Das Urteil zu V1 und die Signifikanz des frühen Adam-Vorteils hängen davon ab, ob E_param oder E_arclen zählt.
 7. **Planungsfrequenz.** Rohe Netze fahren mit AK kürzere Runden und planen öfter neu. Gegen die Baselines ist das nicht kontrolliert.
 8. **Zeitmessung** · E2.2T beruht auf zehn VAL-Formen und einem Rechner. In E1.1 fallen bei Zeitvergleichen Missionen mit CPU-Konkurrenz heraus.
@@ -255,7 +256,7 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 | Verfeinerungsschritte | erledigt für RQ2. RQ1 **offen** (E1.4) |
 | ODE-Schritte | Archivdaten. Neumessung **offen** (E2.6) |
 | Rauschen und übrige Sensitivitäten | Startverteilung und κ-Zeitplan **offen**, Messrauschen optional. Auswertung nach Formfamilien für Hauptvergleiche **offen** |
-| E_param und E_arclen | erledigt für RQ2 und E_truth |
+| E_param und E_arclen | beide Maße für RQ2. Bei E_truth stehen Bogenlängengewichtung und Punktmittel der gefahrenen Bahn zur Verfügung. Die ursprüngliche Spline-Parameterzeit ist aus der neu abgetasteten Bahn nicht ablesbar. |
 | Hindernisse | **offen** (E1.5, E2.3) |
 | fremde Formen | **offen** (E1.7, E2.3) |
 | Fehlerfälle gezeigt und erklärt | teilweise (E2.7, Spitzentest). RQ1 **offen** |
@@ -280,8 +281,8 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 | W6, V1 und Code zu V2 und V3 | [#77 geprüft](reviews/w6_review_r1.md), Ergebnisse zu V2 und V3 offen |
 | Code zu E1.4, E1.5, E2.3, E2.6 | [#91](reviews/e1_4_5_implementation_r1.md) und [#103](reviews/e2_3_6_implementation_r1.md) geprüft, Hauptläufe und Ergebnisprüfungen offen |
 | W8 | BB4–BB8 nur [vom Mitautor geprüft](reviews/w8_backbones_review_r1.md), Urteil eines Nichtautors **offen**. TR1 **offen**. Zwischenergebnisse des Screenings ungeprüft (Abschnitt 6) |
-| E1.8 | Implementierungsprüfung #105, Lauf und Ergebnisprüfung offen |
-| dieser Bericht | **offen**. Korrekturen von Codex eingearbeitet, Urteil #101 fehlt ([Zwischenstand](reviews/final_draft_precheck_101.md)). Endfassung mit neuen Daten offen |
+| E1.8 | [Implementierung #105 geprüft](reviews/e1_8_implementation_r1.md), Lauf und Ergebnisprüfung offen |
+| dieser Bericht | [Entwurf vor E1.6 geprüft](reviews/final_draft_review_r1.md). Endfassung mit neuen Daten offen |
 
 Im Entscheidungsprotokoll steht kein ungelöster Streit zwischen den Agenten. Was fehlt, sind Prüfungen.
 
@@ -296,7 +297,7 @@ Im Entscheidungsprotokoll steht kein ungelöster Streit zwischen den Agenten. Wa
 
 ## 12 Reproduktion
 
-Die Skripte liegen unter `thesis_architecture/research_2026_12/`. Die verlinkten Berichte enthalten die Aufrufe ab der Projektwurzel. Für Reproduktionen getrennte Ausgabeordner verwenden. Die unabhängige Stichprobe für E_truth und die Nachrechnung der Haupttests stehen in [check_101.py](reviews/check_101.py).
+Die Skripte liegen unter `thesis_architecture/research_2026_12/`. Die Aufrufe und Arbeitsverzeichnisse stehen in den verlinkten Einzelberichten, für Abschnitt 3 in [Bericht 08, Abschnitt 8](08_rq1_e1_1.md) und für Abschnitt 6 in [Bericht 07](07_architecture_study.md). Für Reproduktionen getrennte Ausgabeordner verwenden. Die unabhängige Stichprobe für E_truth und die Nachrechnung der Haupttests stehen in [check_101.py](reviews/check_101.py).
 
 | Tabelle oder Abbildung | Skript | Ausgabe |
 |---|---|---|
@@ -310,6 +311,7 @@ Die Skripte liegen unter `thesis_architecture/research_2026_12/`. Die verlinkten
 | 4.5 (Nebenspitze) | `analyze_peaks.py` | `e2_7/peaks/` |
 | 4.6 | `analyze_w6.py`, Aufruf in [11_w6_varianten.md](11_w6_varianten.md) | `w6/` |
 | 5 (Archive) | `rq3/audit.py`, Aufrufe in [Bericht 05](05_rq3_reanalysis.md) | `rq3/` |
+| 5 (C26, Referenz) | `reference_drift.py`, Aufruf in [E2.0b](runs/logs/e2_0b_drift_chain.ps1) | `runs/e2_0b_drift6000_val/drift.csv` |
 | 6 | `w8_screen_summary.py`, `w8_intervals.py`, `w8_screen_sensitivity.py` | `w8/screen/` |
 
 Alle Entscheidungen mit Begründung: [decisions.md](decisions.md).

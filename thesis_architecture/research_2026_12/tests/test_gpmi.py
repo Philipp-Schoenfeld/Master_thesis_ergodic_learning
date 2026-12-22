@@ -112,3 +112,38 @@ def test_analysis_recovers_known_differences():
     assert [r['median_diff'] for r in look] == pytest.approx([-2, -2]) and all('p_holm' not in r for r in look)
     with pytest.raises(ValueError, match='incomplete'):
         an.fac.validate_panel(ms[1:], hz, an.NEW + an.REFS, {r['shape'] for r in ms})
+
+
+def test_short_window_and_duplicate_weight():
+    an, ms, hz = _panel()
+    m = ms[0]
+    assert m['method'] == 'gpmi1' and m['shape'] == 'A'
+    m.update(last_observed=59, admin_censored=True, rec75=False, rec90=False)
+    hz[60]['hellinger'] = np.nan
+    an.fac.validate_panel(ms, hz, an.NEW + an.REFS, {r['shape'] for r in ms})
+    tables = an.analyse(ms, hz, an.base.DEFAULT_DUPLICATES, 100)
+    for row in tables['e18_primary']:
+        if row['kernel'] == m['kernel'] and row['endpoint'] == 'H_mean':
+            assert row['short_window_missions'] == 1
+            assert row['p_observed'] < .05 and row['p'] == row['p_holm'] == 1
+        else:
+            assert row['reject_holm']
+    cell = next(c for c in tables['e18_cells'] if (c['kernel'], c['method']) == (m['kernel'], 'gpmi1'))
+    assert cell['share_rec90'] == pytest.approx(1 - 1 / (3 * 2 * 24))
+    assert cell['mission_share_rec90'] == pytest.approx(74 / 75)
+
+
+def test_registered_protocol():
+    from research_2026_12 import analyze_e1_gpmi as an
+    args = rbm.build_parser().parse_args(['--exp_id', 'test', '--device', 'cpu'])
+    def manifest(config):
+        return dict(identity=dict(config=config, code={}, checkpoints={}), fingerprint='test')
+    a, b = manifest(rbm.protocol_config(args)), manifest(g.protocol_config(args))
+    cfg = dict(version=1, d_max=60, step=1, ak_rule='causal', gp_noise=.05, lengthscale=.08,
+               href_sha='sha', fingerprint='test')
+    an.check_protocol(a, b, cfg, cfg)
+    with pytest.raises(ValueError, match='H_ref'):
+        an.check_protocol(a, b, cfg, dict(cfg, href_sha='other'))
+    b['identity']['config']['extension']['headings'] = 16
+    with pytest.raises(ValueError, match='E1.8'):
+        an.check_protocol(a, b, cfg, cfg)

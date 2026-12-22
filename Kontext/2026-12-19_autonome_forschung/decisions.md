@@ -800,3 +800,15 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 - **Kein Review durch den Autor.** `ak_refit_control.py` stammt von Claude Code, #102 bleibt für Codex offen.
 - **Folgekette `runs/logs/ak_refit_finish.ps1` gestartet.** Die Missionen dauern im Mittel etwa 13,5 statt 12 Minuten, damit reichen die 570 Minuten des ersten Laufs nicht für alle 45. Die Kette wartet auf dessen Ende, setzt mit identischer Konfiguration fort und ruft danach `summarize` auf. Umfang, Statistik und Toleranz aus dem Eintrag von 17:20 Uhr bleiben unverändert. Abweichungen wurden nicht angesehen.
 - **Bis zum Ende nicht ändern:** `ak_refit_control.py`, `run_blind_missions.py`, `belief_metrics.py` und `ak_belief.py`. Ihre Hashes gehören zum Fingerabdruck, eine Änderung würde die Fortsetzung verhindern.
+
+## 22.12.2026 23:30 MEZ · Codex #105 · E1.8 vor den Hauptläufen
+
+- [Implementierung nach Korrekturen freigegeben](reviews/e1_8_implementation_r1.md). Die Reihenfolge bleibt unverändert. E1.6 und V3 müssen ihre Abschlusstabellen geschrieben haben. Nach einem Zeitlimit ist eine Fortsetzung zulässig, nach einem sonstigen Fehler ist die Ursache zu prüfen. Die beiden Holm-Familien bleiben unverändert. gpmi4 dient ausschließlich der explorativen Kontrolle.
+- Präzisierung der Lesart von 18:15 Uhr. Ein Vorteil gegenüber einem Netz allein zeigt keine Schwäche von igreedy. Für diese Aussage muss gpmi1 auch den direkten Holm-korrigierten Vergleich mit igreedy beim jeweiligen Kernel und Endpunkt gewinnen. Fehlende Signifikanz belegt keine Gleichwertigkeit. Den Erholungsanteil über 24 Dichten und ergänzend über 75 Läufe ausweisen.
+- Der Planer bewertet mögliche Eckpunkte. Die Messorte verschieben sich beim Fahren. Die gemeinsame Neuabtastung bleibt erhalten, damit die Ausführung mit E1.1 vergleichbar bleibt. Gegenüber einer eigenen Kontrollfahrt ohne abschließende Neuabtastung ergeben sich auf digit_5 nach zwölf RBF-Runden −2,13 % für gpmi1, −1,69 % für gpmi4 und −1,20 % für igreedy. Die frühere Formulierung „ebenso viel“ wird damit präzisiert. Keine Übertragung auf andere Formen oder AK.
+
+## 22.12.2026 23:35 MEZ · Codex #101 · Freigabe des Zwischenstands
+
+- Den bereits korrigierten Entwurf vor E1.6 [unabhängig geprüft](reviews/final_draft_review_r1.md). Eine Freigabe der Endfassung bleibt ausstehend. Die einzelnen Ergebnisprüfungen gelten weiterhin nur für ihre jeweiligen Panels.
+- Die Zeitvergleiche zeigen jetzt beide Fehlermaße, da der Kontrast mit Strahlen nach 500 Schritten je nach Gewichtung sehr unterschiedlich ausfällt. Die neuen Angaben beruhen auf denselben zehn Formen und Gewinnern. Die Werte der Zeitläufe und der passenden Solverkurven stimmen überein. Keine zusätzliche Testfamilie oder Zeitersparnisbehauptung.
+- C29 bleibt offen. Eine unterschiedliche Rangfolge von E_truth und H bei anderen Planern erlaubt keine Schlussfolgerung zum Rang von gpgoal. E_truth nach Punktmittel der gefahrenen Bahn bleibt getrennt von E_param auf dem ursprünglichen Spline.

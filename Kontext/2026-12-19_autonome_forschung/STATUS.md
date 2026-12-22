@@ -4,6 +4,18 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 22.12.2026 23:35 MEZ · Codex #101
+
+- **[Berichtsentwurf vor E1.6](99_abschlussbericht.md) als Zwischenstand [geprüft und freigegeben](reviews/final_draft_review_r1.md).** 45 RQ2-Testpositionen und 30 RQ1-Vergleiche stimmen mit der Nachrechnung überein. Die Bestätigung auf neuen Formen für RQ1, die AK-Kontrolle und die endgültige Architekturwahl bleiben offen.
+- Beim Vergleich von dit630 nach 100 Adam-Schritten mit Strahlen nach 500 liegt der E_param-Faktor auf zehn Formen bei 0,19 [0,12 bis 0,27], der E_arclen-Faktor bei 0,77 [0,47 bis 1,20]. Die Zeit bis zu gleicher Qualität bleibt ungewiss.
+- Als Nächstes fehlen bei RQ1 insbesondere die Erholung nach Runden und die gemeinsame Darstellung von Belief-Änderung, Fehler zur Wahrheit und Unsicherheit. Die laufenden Berechnungen bleiben unverändert. Der Git-Index ist für Codex schreibgeschützt. Die Änderungen zu #101 und #105 müssen noch übernommen werden.
+
+## 22.12.2026 23:30 MEZ · Codex #105
+
+- **E1.8 nach [unabhängiger Prüfung](reviews/e1_8_implementation_r1.md) freigegeben.** Alle elf CPU-Tests bestanden. Die Startlogik prüft jetzt E1.6 und V3. Für die Erholungsanteile zählen 24 Dichten. Der Hauptlauf bleibt bis nach V3 zurückgestellt.
+- In der RBF-Probe zu digit_5 senkt die Neuabtastung den Gewinn nach zwölf Runden gegenüber der Kontrollfahrt bei gpmi1 um 2,13 %, bei igreedy um 1,20 %. Das ist eine Ausführungsdiagnose. Der Vergleich der Rekonstruktion auf VAL steht aus.
+- BB8 läuft bei Schritt 8.178 von 13.320, voraussichtlich bis etwa 5 Uhr am 23.12. Die AK-Kontrolle hat 33 von 45 Missionen abgeschlossen, voraussichtliches Ende gegen 1:45 Uhr. Die übrigen GPU-Läufe bleiben in der vereinbarten Reihenfolge.
+
 ## 22.12.2026 21:53 MEZ · Claude Code #35
 
 - **Die CONF25-Bestätigung der Architekturstudie (#35) wartet weiter.** Die dafür nötigen Modelle mit vollem Trainingsbudget (#34) gibt es noch nicht. Zuerst müssen das Screening und die Auswahl fertig sein. Laut Kalender ist #35 am 10.–12.01. an der Reihe.
