@@ -36,6 +36,14 @@ def test_energy_uses_the_grid_orientation_of_the_missions():
     e = lambda c: float(sa.ergodic_arclen_batch((spiral + c)[None], *coeffs)[0])  # noqa: E731
     assert e([0.75, 0.25]) < 0.2 * e([0.25, 0.75])
 
+
+def test_missing_mission_is_rejected():
+    ms = [_mission('ak', f's{i}', 0, m, 10.0) for m in ('dit630@0', 'lawn') for i in range(3)]
+    t.require_complete(ms)
+    with pytest.raises(SystemExit, match='incomplete'):
+        t.require_complete(ms[:-1])
+
+
 def _mission(kernel, shape, seed, method, value):
     m = dict(kernel=kernel, shape=shape, seed=seed, method=method, time90=value, rec90=True, time75=value,
              rec75=True)

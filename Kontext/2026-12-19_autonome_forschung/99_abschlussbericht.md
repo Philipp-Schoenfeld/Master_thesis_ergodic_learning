@@ -13,7 +13,7 @@ Die [unabhängige Planprüfung](reviews/plan_review_r2.md) erfolgte nach E1.1 un
 - **Wann ist die Wahrheit rekonstruiert?** Mit dem Attentive Kernel (AK) braucht das beste Verfahren, die gierige Varianzminimierung `igreedy`, im Mittel 31 Längeneinheiten, also etwa sechs Runden. Es schafft das in allen 75 Läufen. Mit dem RBF-Kernel brauchen die besten Verfahren rund 50 Einheiten oder zehn Runden, und nur 57–73 % ihrer Läufe schaffen es bis zur Grenze von 60. (geprüft, nur VAL)
 - **Der vorab gewählte gelernte Planer überzeugt nicht.** dit630 mit 25 Verfeinerungsschritten ist langsamer als `igreedy`. Gegen gerade Linien mit Adam und gegen den Lawnmower ist kein Unterschied nachweisbar. (geprüft, nur VAL)
 - **Die unverfeinerten Netzpfade sind besser.** Sie schlagen den Lawnmower immer und Linien mit Adam in den meisten Vergleichen. Gegen `igreedy` ist mit RBF kein Unterschied nachweisbar, mit AK liegen sie dahinter. Dieser Befund entstand erst beim Blick auf die Daten. (ungeprüft, Bestätigung eingereiht)
-- **Ergodik und Rekonstruktion sind verschiedene Ziele.** `igreedy` rekonstruiert am besten, sein ergodischer Fehler ist aber zwei- bis viermal so groß wie der der rohen Netze. (ungeprüft)
+- **Ergodik und Rekonstruktion sind verschiedene Ziele.** `igreedy` rekonstruiert mit AK am besten und mit RBF bis D = 60 so gut wie die rohen Netze (kein Unterschied nachweisbar). Sein ergodischer Fehler ist dabei zwei- bis viermal so groß. (ungeprüft)
 
 **RQ2 · Wert des gelernten Priors.** Er lohnt sich bei wenigen Optimierungsschritten.
 - **Roh:** Eine einzelne Netzbahn hat 7–18 % des Fehlers einer geraden Linie. Gegen `tsp_fill`, eine kurze Rundreise durch die Maxima der bekannten Dichte, ist kein Rohvorteil nachgewiesen. (ungeprüft)
@@ -117,7 +117,7 @@ Median von E_truth nach Bogenlänge bei D = 60. E_param weicht in den Medianen u
 | `igreedy` | 23,2 | 11,9 |
 | Lawnmower | 14,1 | 14,1 |
 
-Über die Verfahren hinweg hängen Ergodik und Rekonstruktion nur schwach zusammen (Rangkorrelation 0,32 bei RBF, 0,16 bei AK). Wer Messungen nach Bedeutung verteilen will, fährt mit ergodischen Planern besser. Wer nur rekonstruieren will, nimmt `igreedy`. Diese Unterscheidung sollte die Thesis ausdrücklich treffen.
+Über die Verfahren hinweg hängen Ergodik und Rekonstruktion nur schwach zusammen (Rangkorrelation 0,32 bei RBF, 0,16 bei AK). Unter den ergodischen Planern allein sind es 0,52 und 0,40, ohne das in beidem schwache selfsup noch 0,24 und 0,27. Wer Messungen nach Bedeutung verteilen will, fährt mit ergodischen Planern besser. Wer nur rekonstruieren will, nimmt mit AK `igreedy`. Mit RBF liegt `igreedy` bei mittleren Strecken vorn, bei D = 60 ist kein Unterschied zu den rohen Netzen nachweisbar. Diese Unterscheidung sollte die Thesis ausdrücklich treffen.
 
 ### 3.7 Wie sicher ist das?
 
@@ -269,7 +269,7 @@ Archivanalysen in [05_rq3_reanalysis.md](05_rq3_reanalysis.md) (geprüft, explor
 | CONF25 | geprüft |
 | E1.1 (registrierte Vergleiche, Kontrollen) und fünf Seeds | geprüft für VAL |
 | E1.1d (erste Runde) | **offen** |
-| E1.1e (rohe Netze gegen Baselines, E_truth) | **offen**, neu vom 22.12. |
+| E1.1e (rohe Netze gegen Baselines, E_truth) | **offen**. Zahlen nachgerechnet ([Vorprüfung](reviews/e1_1e_precheck_94.md)), Urteil eines Nichtautors fehlt |
 | E2.1, E2.2, E2.2T, E2.4, E2.5 | **offen**. Der Autor hat die Tabellen reproduziert ([Vorprüfung](reviews/e2_main_precheck_75.md)), das Urteil eines Nichtautors fehlt |
 | E2.7 mit Spitzentest und TSVEC-Diagnose | geprüft |
 | RQ3-Archivanalysen | geprüft |

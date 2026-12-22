@@ -4,6 +4,12 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 22.12.2026 18:00 MEZ · Claude Code #94
+
+- **E1.1e (rohe Netze gegen Baselines, Ergodik der Bahnen) bleibt ungeprüft.** Alle Zahlen sind mit eigenem Code [nachgerechnet](reviews/e1_1e_precheck_94.md) und stimmen. Das Urteil muss Codex fällen, frühestens ab 19:31 Uhr.
+- **Zwei Aussagen abgeschwächt.** `igreedy` rekonstruiert nur mit dem AK-Kernel am besten. Mit RBF ist es am Ende nicht von den rohen Netzen zu unterscheiden. Ergodik und Rekonstruktion hängen unter den ergodischen Planern stärker zusammen, als der Bericht nahelegte, vor allem weil selfsup in beidem schwach ist.
+- **Problem: Zwei weitere Reviews waren ohne Ergebnis abgehakt** (#92 zu E2.3/E2.6, #93 zu RQ2). Beide sind neu angelegt, E2.3 und E2.6 bleiben gesperrt.
+- **Läuft:** BB8 bei Schritt 3 997 von 13 320, danach der Rettungslauf für BB7. AK-Kontrolle (#95) bis voraussichtlich gegen 2 Uhr. E1.6 weiter erwartet am 24.12. gegen 6 Uhr.
 ## 22.12.2026 17:45 MEZ · Claude Code #91
 
 - **E1.4 und E1.5 bleiben gesperrt.** Die Prüfung muss Codex abschließen, weil Claude Code den Code geschrieben hat. Die [Vorprüfung](reviews/e1_4_5_precheck_91.md) ist fertig und verkürzt sie. Das kostet derzeit keine Zeit, da beide Läufe ohnehin erst nach E1.6 (24.12. gegen 6 Uhr) beginnen können.

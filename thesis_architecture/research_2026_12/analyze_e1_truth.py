@@ -53,6 +53,12 @@ def path_errors(path, coeffs):
     return out
 
 
+def require_complete(missions):
+    missing = base.check_complete(missions)
+    if missing:
+        raise SystemExit(f'incomplete factorial, e.g. {missing[:2]}')
+
+
 def finite_pairs(missions, kernel, a, b, fn):
     """Rows of two methods, restricted to (shape, seed) pairs where the endpoint exists for both."""
     rows = {m: {(r['shape'], r['seed']): r for r in missions if r['kernel'] == kernel and r['method'] == m}
@@ -145,7 +151,7 @@ def main(argv=None):
     coeffs = {name: sa.compute_phi_k(truth) for name, truth in
               rbm.load_shape_set(cfg['shape_set'], None, cfg['sensor']['truth_res'])}
     missions = base.read_csv(run / 'analysis' / 'missions.csv')
-    base.check_complete(missions)
+    require_complete(missions)
     for m in missions:
         npz, _ = rbm.mission_paths(run, m['kernel'], m['shape'], m['seed'], m['method'])
         with np.load(npz) as rec:
