@@ -4,6 +4,12 @@ Letzter Tagesbericht: [21.12.2026](tagesberichte/2026-12-21.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-22, 05:00 MEZ (Claude Code, #33)
+
+- **GPU:** S5-Eskalation (#46) bei 63/100 AK-Missionen (04:52), danach S5-Auswertung und die Peak-Läufe (#63), Ende voraussichtlich ~07:00. Das W8-Screening ist nach dem BB3-Training pausiert (Vorrangprotokoll) und setzt danach mit der BB3-Auswertung fort; Reihenfolge BB0, BB4, BB6, BB7, BB8, BB5, BB1, Rest ~15 h.
+- **W8-Screening-Auswertung bereit:** `research_2026_12/w8_screen_summary.py` (Tabelle, Lernkurven, vorab registrierte Auswahlregeln für R und die Vollbudgets, 1 Test bestanden). Zwischenstand unter [w8/screen/](w8/screen/): bisher nur BB2 vollständig, Q = 0,1046 (Reproduzierbarkeitsprüfung gegen P1-200 bestanden, 0,6 % Abweichung). R bleibt vorläufig, bis alle neun Backbones ausgewertet sind.
+- Speicher: 76,8 GB frei; jeder Screening-Lauf belegt ~1 GB.
+
 ## Stand 2026-12-22, 03:25 MEZ (Claude Code, #46 und #63)
 
 - **Offene Codex-Arbeit committet** (`3ff07ff1`): Reviews #61 (TSVEC-Diagnose), #62 (Peak-Zusatzversuch) und #64 (TSVEC-Optionen), alle freigegeben; 31 Tests bestanden.
