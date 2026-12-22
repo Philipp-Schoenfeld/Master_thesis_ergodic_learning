@@ -4,6 +4,10 @@ Letzter Tagesbericht: [21.12.2026](tagesberichte/2026-12-21.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-22, 05:15 MEZ (Claude Code, #35 vorgezogen)
+
+- **W8.3c (#35):** Die eigentliche CONF25-Bestätigung wartet auf die Vollbudget-Modelle (ab ~10.01.). Vorgezogen: (1) die 75 eingefrorenen Vergleichszeilen dit630/old500/selfsup auf CONF25 sind gekettet (`runs/logs/w8_frozen_conf25_chain.ps1`), sie laufen direkt nach der S5/Peak-Kette (~07:00) für ~30–60 min per Vorrangprotokoll, danach setzt das W8-Screening fort; (2) neuer Adapter `research_2026_12/w8_planner.py`, der einen W8-Checkpoint als Planer in die RQ1/RQ2-Runner einsteckt (3 Tests bestanden, CPU-Smoke mit BB2 erfolgreich). Die Runner werden erst bei #35 verdrahtet, damit laufende Fingerprints unverändert bleiben.
+
 ## Stand 2026-12-22, 05:00 MEZ (Claude Code, #33)
 
 - **GPU:** S5-Eskalation (#46) bei 63/100 AK-Missionen (04:52), danach S5-Auswertung und die Peak-Läufe (#63), Ende voraussichtlich ~07:00. Das W8-Screening ist nach dem BB3-Training pausiert (Vorrangprotokoll) und setzt danach mit der BB3-Auswertung fort; Reihenfolge BB0, BB4, BB6, BB7, BB8, BB5, BB1, Rest ~15 h.
