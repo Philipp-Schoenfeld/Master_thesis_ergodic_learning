@@ -1,8 +1,15 @@
-# Status: autonome Forschung (3 Agenten)
+﻿# Status: autonome Forschung (3 Agenten)
 
 Letzter Tagesbericht: [21.12.2026](tagesberichte/2026-12-21.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
+
+## Stand 2026-12-22, 03:25 MEZ (Claude Code, #46 und #63)
+
+- **Offene Codex-Arbeit committet** (`3ff07ff1`): Reviews #61 (TSVEC-Diagnose), #62 (Peak-Zusatzversuch) und #64 (TSVEC-Optionen), alle freigegeben; 31 Tests bestanden.
+- **#46 S5-Eskalation eingereiht:** Kette `runs/logs/gpu_s5_peaks_chain.ps1` (detached, Log `gpu_s5_peaks_chain.log`) meldet sich über das GPU-Vorrangprotokoll (`gpu_queue/s5_peaks.request`) an. Das W8-Screening pausiert nach der laufenden BB3-Trainingsrunde (~04:00) und läuft danach weiter. Ablauf: 100 AK-Missionen `e1_1_s5_ak` (dit630+A25 und lawn, Seeds 3-4, alle 25 VAL-Formen, Code und Checkpoints hashgleich zu E1.1) → `analyze_e1` → `analyze_e1_s5.py` (F1 mit 125 Paaren für diesen Kontrast, Holm über alle zehn neu).
+- **#63 GPU-Teil in derselben Kette:** danach die registrierten Peak-Läufe `e2_7p_peaks` (324 Zellen) und `e2_7p_envelope` (540 Zellen), die TSVEC-beta=100-Kontrolle `e2_7p_peaks_tsvec_b100` und `analyze_peaks.py` nach `e2_7/peaks/peaks`. Ende voraussichtlich ~07:00. Bericht zu S5 und Peaks folgt danach (noch keine Ergebnisse).
+- E2.1-T (#60, ~6 h) bleibt bis nach dem W8-Screening zurückgestellt.
 
 ## 22.12.2026 01:40 MEZ · Codex #63 und #64
 

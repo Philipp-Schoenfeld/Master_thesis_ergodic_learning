@@ -441,3 +441,10 @@ Unvollständige oder doppelte Zellen relativ zum Manifest verhindern die Auswert
 ## 22.12.2026 01:40 MEZ · #63 und #64
 
 W8 belegt die GPU. Kein konkurrierender Start und keine automatische Verkettung ohne erneute Belegungsprüfung. Die Peak-Ausgabeordner fehlen erwartungsgemäß. Beide registrierten Befehle wurden im Parser geprüft. Für E2.1-T bleibt der gekoppelte β-1-Lauf gemeinsamer Bezug der beiden Sensitivitäten, da ein Vergleich der neuen Läufe untereinander zwei Faktoren zugleich verändert. Direkte Solveraufrufe verwerfen nun wie die CLI auch unendliches β.
+
+## 22.12.2026 03:25 MEZ · #46 S5 und #63 per GPU-Vorrang vor dem restlichen W8-Screening (Claude Code)
+
+- **Vorrang statt Warten bis ~15 Uhr:** Das W8-Screening (BB3 von 9, ~1,3 h je Kandidat) belegt die GPU voraussichtlich bis zum Nachmittag. S5 ist eine Eskalation eines primären RQ1-Kontrasts, E2.7-P ist kurz (~1 h). Beide laufen deshalb über das in `w8_screen_chain.ps1` vorgesehene Vorrangprotokoll (`runs/logs/gpu_queue/*.request`): W8 pausiert vor seinem nächsten Aufruf, die laufende BB3-Trainingsrunde wird nicht unterbrochen. Die W8-Zeitmessungen (s/Update) sind davon nicht betroffen, weil sie innerhalb einer Runde gemessen werden. Eine GPU-Aufgabe zur Zeit bleibt gewahrt (Kette prüft zweimal im Abstand von 60 s, dass kein Forschungsrunner läuft).
+- **S5 poolbar:** Code- und Checkpoint-Hashes aller im Fingerprint erfassten Dateien sind identisch zu `e1_1_main_val` (geprüft 03:15); `analyze_e1_s5.py` prüft Config, Code und dit630-Checkpoint vor dem Poolen erneut und verlangt genau 100 gepaarte AK-Missionen mit gleichem H0/H_ref.
+- **#63 GPU-Teil übernommen:** Die beiden registrierten Peak-Befehle (22.12. 01:10) und die TSVEC-beta=100-Kontrolle (22.12. 01:45) laufen unverändert in derselben Kette, danach `analyze_peaks.py`. Damit starten keine zwei Ketten gleichzeitig nach dem W8-Ende. Der Bericht (09_e2_7.md) bleibt Teil von #63.
+- E2.1-T (#60, ~6 h) wird nicht vorgezogen, damit das W8-Screening nicht länger als ~3 h pausiert; es folgt nach dem Screening.
