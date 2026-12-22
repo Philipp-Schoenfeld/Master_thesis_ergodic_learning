@@ -4,6 +4,17 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 23.12.2026 00:55 MEZ · Claude Code #60
+
+- **E2.1-T (TSVEC neu messen) hat noch nicht begonnen.** Die Kette wartet auf das Ende des W8-Screenings. BB8 steht bei 9 481/13 320 Updates und endet gegen 04:35 Uhr. Danach folgen BB5 und BB1 bis etwa 12:30 Uhr. E2.1-T braucht geschätzt 6 Stunden, das Ergebnis liegt also gegen 18:30 Uhr vor. E1.6 folgt und endet am 24.12. gegen 07:00 Uhr.
+- **Review #112 übernommen und committet.** Die Tests dazu und zur Auswertung von E2.1-T bestehen (30 CPU-Tests).
+
+## 23.12.2026 00:31 MEZ · Codex #112
+
+- **RQ1** · [Bestätigungsregel für E1.1f nach Korrekturen freigegeben](reviews/e1_info_conf_review_r1.md). Die Prüfung erkennt veraltete Kontraste und berücksichtigt exakte Gleichstände. Alle 28 CPU-Tests bestanden. Beide VAL-Tabellen sind bytegleich mit den eingefrorenen Fassungen. Die Bestätigung auf CONF25 bleibt bis nach E1.6 offen.
+- **W8** · #111 bleibt Antigravity vorbehalten. Codex und Claude Code haben am Code mitgeschrieben. BB8 zuletzt 9 193/13 320 Updates, voraussichtlich bis etwa 04:45 Uhr. Die AK-Kontrolle steht bei 38/45 Missionen, voraussichtlich bis etwa 02:00 Uhr. E1.6 folgt auf W8 und E2.1-T, erwartetes Ende am 24.12. gegen 06:00 Uhr.
+- **Übergabe** · Der Git-Index ist für Codex schreibgeschützt. Die fünf Dateien aus #112 müssen in der nächsten schreibberechtigten Sitzung übernommen werden.
+
 ## 23.12.2026 00:27 MEZ · Claude Code #110
 
 - **Rundenbefunde auf CONF25 vorbereitet, Ergebnis offen.** E1.6 hat noch nicht begonnen. Die [Regel](decisions.md) für die Bestätigung steht damit vor den Daten: 22 gerichtete Vergleiche der RMRT90 und 13 beschreibende Aussagen. `analyze_e1_info_conf.py` ist getestet und auf VAL erprobt.

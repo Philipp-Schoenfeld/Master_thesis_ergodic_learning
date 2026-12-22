@@ -6,6 +6,7 @@ Rule fixed before the E1.6 run started (decisions.md 23.12.2026, #110). Secondar
               direction (p = 1). Status labels as in analyze_e1_truth_conf.status.
   Statements  descriptive orderings of RMRT90 and signs of the rank correlations, checked on both panels over the
               same eight methods. They carry no p-value; 'holds' refers to the point estimates or to the interval.
+              For belief change the criterion is a lower CI limit <= 0, not evidence of no association.
 
     python research_2026_12/analyze_e1_info.py --run e1_6_conf --duplicates=
     python research_2026_12/analyze_e1_info_conf.py --out <new dir>
@@ -61,7 +62,8 @@ def statements(missions, dup, n_boot):
     ms = [m for m in missions if m['method'] in e1conf.METHODS]
     rec = {(r['kernel'], r['method']): r for r in info.recovery_rows(ms, dup, n_boot) if r['threshold'] == 0.90}
     rho = [r for r in info.agreement_rows(ms, dup, n_boot) if r['subset'] == 'all']
-    val = lambda k, col: {m: rec[k, m][col] for m in e1conf.METHODS}                       # noqa: E731
+    # Means of integer counts can tie exactly even when their last floating-point bits differ.
+    val = lambda k, col: {m: round(rec[k, m][col], 12) for m in sorted(e1conf.METHODS)}     # noqa: E731
     text = lambda d: '; '.join(f'{m} {v:.2f}' for m, v in sorted(d.items(), key=lambda x: x[1]))  # noqa: E731
     out = []
 
@@ -92,10 +94,30 @@ def statements(missions, dup, n_boot):
 def read_tables(tables, analysis, duplicates):
     """Two-sided contrast table of analyze_e1_info.py; stale or differently configured exports are refused."""
     cfg = json.loads((tables / 'stats_info_config.json').read_text(encoding='utf-8'))
-    if (cfg['version'] != info.VERSION or cfg['k_max'] != info.K_MAX or cfg['duplicates'] != duplicates
+    panel = 'VAL' if duplicates else 'CONF25'
+    manifest = json.loads((analysis.parent / 'manifest.json').read_text(encoding='utf-8'))
+    if (manifest['identity']['config']['shape_set'] != panel
+            or cfg['version'] != info.VERSION or cfg['k_max'] != info.K_MAX or cfg['duplicates'] != duplicates
+            or cfg['script_sha'] != base._sha(pathlib.Path(info.__file__))
+            or cfg['n_boot'] != 10_000 or cfg['n_missions'] != (2100 if duplicates else 1200)
             or any(cfg['inputs'][f] != base._sha(analysis / f) for f in ('missions.csv', 'rounds_info.csv'))):
         raise ValueError(f'incompatible or stale tables in {tables}')
     return base.read_csv(tables / 'contrasts_rmrt90.csv')
+
+
+def verify_contrasts(table, missions, duplicates):
+    """Rebuild the original two-sided families before restricting the comparison to shared arms."""
+    keys = ('family', *COLS)
+    stored = ad.index(table, keys)
+    expected = ad.index(info.contrast_rows(missions, duplicates, 10_000), keys)
+    # The reviewed VAL R2 Holm correction includes six unet630@0 positions absent on CONF25.
+    if stored.keys() != expected.keys() or len(stored) != (28 if duplicates else 22):
+        raise ValueError('incomplete or unexpected RMRT90 families')
+    fields = ('n_units', 'n_pairs', 'family_size', 'median_diff', 'ci_lo', 'ci_hi', 'p', 'p_holm')
+    for key, row in stored.items():
+        if row['endpoint'] != 'RMRT90' or any(
+                not np.isclose(row[f], expected[key][f], atol=1e-12, rtol=0) for f in fields):
+            raise ValueError(f'stale RMRT90 contrast: {key}')
 
 
 def main(argv=None):
@@ -114,15 +136,16 @@ def main(argv=None):
         raise SystemExit(f'{a.out} exists')
     val_dir, conf_dir = base.RUNS_ROOT / a.val_run, base.RUNS_ROOT / a.conf_run
     val_table = read_tables(a.val_tables, val_dir / 'analysis', base.DEFAULT_DUPLICATES)
-    panels, rows = [('VAL', val_dir, base.DEFAULT_DUPLICATES)], []
+    panels, rows = [('VAL', val_dir, base.DEFAULT_DUPLICATES, val_table)], []
     if not a.val_only:
         conf_table = read_tables(a.conf_tables or conf_dir / 'analysis' / 'stats_info', conf_dir / 'analysis', {})
-        panels.append(('CONF25', conf_dir, {}))
+        panels.append(('CONF25', conf_dir, {}, conf_table))
     said, rhos = [], []
-    for panel, run, dup in panels:
+    for panel, run, dup, table in panels:
         ms = info.load_missions(run)
+        verify_contrasts(table, ms, dup)
         if panel == 'CONF25':
-            rows = confirm(val_table, conf_table, ms)
+            rows = confirm(val_table, table, ms)
         s, r = statements(ms, dup, a.n_boot)
         said += [dict(panel=panel, **x) for x in s]
         rhos += [dict(panel=panel, **x) for x in r]

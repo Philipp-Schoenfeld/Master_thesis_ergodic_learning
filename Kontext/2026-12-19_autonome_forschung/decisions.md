@@ -858,3 +858,9 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 - **Beschreibende Aussagen.** 13 feste Aussagen in `analyze_e1_info_conf.py`, auf beiden Formsätzen über dieselben acht Verfahren. Sie betreffen die Rangfolge der mittleren RMRT90, roh gegen verfeinert und das Vorzeichen der Rangkorrelationen. Keine p-Werte. „Gestützt“ heißt, dass CONF25 dasselbe Ergebnis zeigt wie VAL. Auf VAL treffen zwölf zu. Nicht zutreffend ist „mehr Gesamtgewinn geht mit kleinerem Fehler einher“ bei AK (+0,13 [−0,21; +0,38]).
 - **Rundenzahl.** Hat eine Mission weniger als zwölf Runden, bricht das Skript ab. Dann gilt für beide Formsätze das kleinere Minimum als K, festgelegt anhand der Rundenzahlen und vor Sicht auf die Erholung.
 - **Probe.** `--val_only` reproduziert die acht RMRT90-Werte je Kernel aus Bericht 08 §12.2. Ausgabe in `e1_1f_conf_rule/`.
+
+## 23.12.2026 00:31 MEZ · Codex #112 · Prüfung vor E1.6
+
+- [Unabhängige Prüfung der Auswertung für #110](reviews/e1_info_conf_review_r1.md) abgeschlossen. Der Hauptlauf E1.6 hat noch nicht begonnen. Die Prüfungen für veraltete Exporte schließen nun die tatsächlichen Kontrastwerte beider Panels ein. VAL behält R2 mit 18 Positionen, weil die dortige Signifikanz in die Klassifikation eingeht. Die gerichtete Bestätigung auf CONF25 verwendet die zwölf gemeinsamen Positionen.
+- Für strikte Rangvergleiche diskreter Mittel werden Rundungsfehler unterhalb der möglichen Auflösung abgefangen. Keine Änderung der Kriterien. Bei der Belief-Änderung nur berichten, ob das Intervall einen positiven Zusammenhang absichert. Ein fehlender Nachweis belegt keine Unabhängigkeit. Beide eingefrorenen VAL-Tabellen bleiben bytegleich.
+- #111 bleibt für Antigravity offen. Als Mitautor der Backbones und von TR1 kann Codex kein unabhängiges Urteil abgeben. Keine Änderung an W8 oder den laufenden Ketten.
