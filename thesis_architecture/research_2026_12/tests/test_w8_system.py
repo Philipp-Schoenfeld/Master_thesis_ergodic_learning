@@ -21,9 +21,10 @@ def test_head_order():
 
     with pytest.raises(ValueError, match='shared start'):
         formulations.sample('wta', model, cloud)
-    # Compare identical hypotheses by index, even before training (all heads may be zero).
+    # Identify hypotheses by index: zero the head weights and give head k the constant bias k.
     with torch.no_grad():
-        model.heads.bias.copy_(torch.arange(16).repeat_interleave(50))
+        variants.wta_head(model).linear.weight.zero_()
+        variants.wta_head(model).linear.bias.copy_(torch.arange(16).repeat_interleave(50))
     pool = draw(16, 5)
     assert sorted(pool[:, 1, 0].tolist()) == list(range(16))
     torch.testing.assert_close(draw(1, 5), pool[:1])

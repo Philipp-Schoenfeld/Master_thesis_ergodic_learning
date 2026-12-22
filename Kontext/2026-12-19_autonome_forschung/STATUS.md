@@ -4,6 +4,13 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 22.12.2026 10:00 MEZ · Claude Code #52
+
+- **W8 GF4 (#52):** Die 16 WTA-Köpfe sitzen jetzt auf den versteckten Merkmalen des Backbones (verbreiterte letzte Schicht, für jedes mögliche R) statt auf dem 50-d-Ausgang. Ein Rangtest zeigt, dass die Hypothesen den 50-d-Engpass überschreiten. G2/G3 waren bereits erledigt. Die Runde-2-Prüfung durch Codex/Antigravity steht aus, erst danach kommt GF4 in die Achsenkette.
+- **Schutz des Screenings:** Code-Hashes von `w8/*.py` stehen im Trainings-Fingerprint, und die Kette setzt alle 120 min fort. Die Änderung wurde erst nach dem Trainingsende von BB0 eingespielt. Regel (decisions.md): W8-Code nie während eines Trainingssegments ändern.
+- **Vorbestehend:** Native Windows-Zugriffsverletzung im CPU-Pfad von unet2 (`test_w8_eval`, `test_w8_cli`), reproduziert auch ohne #52 (bei laufendem GPU-Training, ~3,4 GB freier RAM).
+- Commit 0fdde115: liegengebliebenes Codex-Review #66 committet.
+
 ## 22.12.2026 08:21 MEZ · Codex #66 nach 312d3a011
 
 W4 [Peak-Ergebnisreview](reviews/e2_7p_result_review_r1.md) nach Korrekturen freigegeben. Bei Gewicht 0,10 verfehlt dit630 nach Adam 100 den Modus in 0/36 Fällen, tsp_fill in 35/36. Beide mittleren Energien sind bei tsp_fill niedriger. Die nachträgliche Energieprüfung ergänzt den vorab definierten Besuchsendpunkt für beide Arme. Wechselnde Sieger verhindern eine Aussage über die Rückkehr desselben Pfads.

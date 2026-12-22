@@ -105,6 +105,76 @@ class Conditional(nn.Module):
             return self.base(x, t, particles, cond_drop_mask=cond_drop_mask, start=start)
 
 
+N_HYPOTHESES = 16
+HEAD_INIT_STD = 0.02
+
+
+class WTAHead(nn.Module):
+    """GF4 multi-hypothesis output layer on the hidden features of the backbone (#52, review #48 G1).
+
+    Replaces the backbone's last ``nn.Linear`` by a 16x wider one. ``layout='token'``: the replaced
+    layer maps every control-point token (..., L, F) to ``nd`` values; ``'flat'``: it maps one
+    vector (B, F) to ``nxi * nd`` values (BB7). Head k owns output columns [k*out, (k+1)*out).
+    The forward pass returns head 0 in the original shape, so the backbone code is unchanged; all
+    16 hypotheses of the last call are kept in ``self.hypotheses`` as (B, 16, nxi, nd)."""
+
+    def __init__(self, base: nn.Linear, layout: str, nxi: int, nd: int):
+        super().__init__()
+        if layout not in ('token', 'flat'):
+            raise ValueError(f'unknown head layout {layout!r}')
+        self.layout, self.nxi, self.nd = layout, nxi, nd
+        self.out = base.out_features
+        expected = nd if layout == 'token' else nxi * nd
+        if self.out != expected:
+            raise ValueError(f'output layer has {self.out} features, expected {expected}')
+        self.linear = nn.Linear(base.in_features, N_HYPOTHESES * self.out)
+        # Distinct heads from the start: with a zero-initialized layer all heads are equal and the
+        # argmin always picks head 0 (G1). The single pass needs no zero init for ODE stability.
+        nn.init.normal_(self.linear.weight, std=HEAD_INIT_STD)
+        nn.init.zeros_(self.linear.bias)
+        self.hypotheses = None
+
+    def forward(self, h):
+        y = self.linear(h).unflatten(-1, (N_HYPOTHESES, self.out))
+        if self.layout == 'token':
+            self.hypotheses = y.movedim(-2, 1)                    # (B, 16, L, nd)
+        else:
+            self.hypotheses = y.view(len(y), N_HYPOTHESES, self.nxi, self.nd)
+        return y[..., 0, :]
+
+
+def _output_slot(model, nxi, nd):
+    """(parent module, attribute, layout) of the backbone's final linear layer."""
+    final = getattr(model, 'final_layer', None)
+    if final is not None and isinstance(getattr(final, 'linear', None), nn.Linear):
+        return final, 'linear', 'token'                         # DiT, U-ViT, MM-DiT, Perceiver, SSM
+    head = getattr(model, 'flow_head', None)
+    if head is not None and isinstance(head.net[-1], nn.Linear):
+        return head.net, str(len(head.net) - 1), 'token'        # old 1D U-Net
+    if isinstance(getattr(model, 'head', None), nn.Linear):
+        return model, 'head', 'token'                           # unet2
+    proj = getattr(model, 'out_proj', None)
+    if isinstance(proj, nn.Linear) and proj.out_features == nxi * nd:
+        return model, 'out_proj', 'flat'                        # residual MLP
+    raise ValueError(f'no known output layer on {type(model).__name__}')
+
+
+def wta_head(model) -> WTAHead:
+    for module in model.modules():
+        if isinstance(module, WTAHead):
+            return module
+    raise ValueError('model has no WTA head')
+
+
+def wta_hypotheses(model):
+    """All hypotheses of the last forward call, (B, 16, nxi, nd); clears the cache."""
+    head = wta_head(model)
+    out, head.hypotheses = head.hypotheses, None
+    if out is None:
+        raise RuntimeError('call the model before reading its hypotheses')
+    return out
+
+
 def adapt(model, spec, d, nxi, nd):
     encoder = spec['encoder']
     form = spec['formulation']
@@ -127,8 +197,8 @@ def adapt(model, spec, d, nxi, nd):
     elif encoder == 'hybrid' or form == 'shortcut':
         model = Conditional(model, d, encoder == 'hybrid')
     if form == 'wta':
-        model.heads = nn.Linear(nxi*nd, 16*nxi*nd)
-        nn.init.zeros_(model.heads.bias)
+        parent, name, layout = _output_slot(model, nxi, nd)
+        setattr(parent, name, WTAHead(getattr(parent, name), layout, nxi, nd))
     model.formulation = form
     model.w8_encoder = encoder
     return model

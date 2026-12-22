@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import math
 import torch
-from .variants import DENSE, unpack
+from .variants import DENSE, unpack, wta_hypotheses
 
 __all__ = ['cfm_draws', 'cfm_loss', 'cfm_sample', 'draws', 'loss', 'sample', 'FORMULATIONS']
 
@@ -122,7 +122,8 @@ def cfm_sample(model, particles, *, n=1, nxi=25, nd=2, steps=16, cfg=2.0, start=
                 raise ValueError('WTA requires a shared start')
             if not same or not torch.equal(start_b, start_b[:1].expand_as(start_b)):
                 raise ValueError('WTA expects one shared condition')
-            z, _ = model(x[:1], x.new_zeros(1), particles[:1], start=start_b[:1])
+            model(x[:1], x.new_zeros(1), particles[:1], start=start_b[:1])
+            hypotheses = wta_hypotheses(model)[0]
             # Evaluation scores the first member as N=1 even when it requests all 16.
             if generator is None and x0 is not None and nxi * nd >= 16:
                 # Rank 16 iid Gaussian coordinates from the paired Stage A source.
@@ -130,7 +131,7 @@ def cfm_sample(model, particles, *, n=1, nxi=25, nd=2, steps=16, cfg=2.0, start=
             else:
                 rng_device = generator.device if generator is not None else device
                 order = torch.randperm(16, generator=generator, device=rng_device)
-            x = model.heads(z.flatten(1)).reshape(16, nxi, nd)[order[:n].to(device)]
+            x = hypotheses[order[:n].to(device)].clone()
         elif (form == 'regression' and start_b is not None
               and torch.equal(particles, particles[:1].expand_as(particles))
               and torch.equal(start_b, start_b[:1].expand_as(start_b))):
@@ -218,7 +219,7 @@ def variant_loss(model, x1, particles, *, draws=None, ergodic=None, streams=None
         endpoint = pred
         t = torch.ones_like(t)
     if form == 'wta':
-        heads = model.heads(pred.flatten(1)).view(len(x1), 16, *x1.shape[1:])
+        heads = wta_hypotheses(model)
         errors = (heads[:, :, 1:] - x1[:, None, 1:]).square().mean((-1, -2))
         best, index = errors.min(-1)
         endpoint = heads[torch.arange(len(x1), device=x1.device), index]
