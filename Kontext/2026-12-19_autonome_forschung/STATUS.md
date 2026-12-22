@@ -4,6 +4,11 @@ Letzter Tagesbericht: [21.12.2026](tagesberichte/2026-12-21.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## Stand 2026-12-22, 01:45 MEZ (Claude Code, #60)
+
+- **E2.1-T vorbereitet:** Der RQ2-Runner kann TSVEC jetzt mit eigenem beta (`--tsvec_beta`) und ungekoppelt (`--tsvec_coupling none`) laufen lassen. Mit den Standardwerten bleibt alles wie bisher; ein Test spielt eine gespeicherte E2.1-Zelle nach (20 Tests bestanden). Im CPU-Smoke auf 4 Zellen verschwindet der Fehleranstieg 100 → 1000 bei beta = 100 in 3 von 4 Fällen. TSVEC bleibt aber weit über R*. Das ist nur ein Smoke-Ergebnis.
+- Der GPU-Lauf (ca. 6 h, VAL + CONF25, gekoppelt beta = 100 und ungekoppelt) wartet auf ein Nichtautor-Implementierungsreview und auf die freie GPU (W8-Screening bis ca. 13 Uhr, danach E2.7-P). Die Befehle stehen in decisions.md (22.12. 01:45). Der Codex-Review #59 ist committet.
+
 ## Stand 2026-12-22, 01:15 MEZ (Codex, #59)
 
 - **E2.7 CONF25 unabhängig freigegeben** nach [Review #59](reviews/e2_7_result_review_r2.md). F2d zeigt keinen gesicherten Rettungsvorteil. Bei Adam nach 25 und 100 Schritten liegt der explorative E_param-Faktor bei 0,73 und 0,70. Beide Wilcoxon-Tests für E_arclen bleiben über 0,05.

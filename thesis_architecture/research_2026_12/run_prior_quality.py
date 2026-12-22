@@ -145,8 +145,14 @@ def repair(cp, obstacle, device):
 
 
 def solve(name, cp, phi, fk, start, budgets, device, arc=True, obstacle=None,
-          record=True, independent=False):
-    """Yield rendered positive budgets. No time interpolation, no cross-init batching."""
+          record=True, independent=False, tsvec_beta=1., tsvec_coupling="fixed"):
+    """Yield rendered positive budgets. No time interpolation, no cross-init batching.
+
+    ``independent`` uncouples every SVGD solver; ``tsvec_coupling='none'`` uncouples only TSVEC
+    (E2.1-T, decisions.md 22.12. 01:00). The defaults reproduce the E2.1/E2.5/E2.7 runs.
+    """
+    if tsvec_coupling not in ("fixed", "none") or not tsvec_beta > 0:
+        raise ValueError("Invalid TSVEC options")
     if not budgets:
         return
     k = budgets[-1]
@@ -168,7 +174,8 @@ def solve(name, cp, phi, fk, start, budgets, device, arc=True, obstacle=None,
     kw = dict(B=B, K=10, device=device, obstacles=obstacle,
               w_obstacle=1000. if obstacle is not None else 0., arclen_weights=arc)
     solver = (AdamSvgd(**kw, beta=100., use_kernel=coupled) if name == "adam" else
-              TsvecSvgd(**kw, beta=1., kernel="fixed" if coupled else "none"))
+              TsvecSvgd(**kw, beta=tsvec_beta,
+                        kernel="fixed" if coupled and tsvec_coupling == "fixed" else "none"))
     out = solver.run(cp.copy(), fk.copy(), k, record=record, start=start.copy())
     for i in budgets if record else [k]:
         state = out["log"][i] if record else out["final"]
@@ -266,8 +273,22 @@ def curves(a, method, n, steps, phi, start, streams, obstacle, walls):
         yield row("S2", "none", 0, base, projected, cp)
     for name in a.solvers:
         budgets = checkpoints(name, a.budgets)
-        for k, x in solve(name, cp, phi, coeffs[0], start, budgets, a.device, obstacle=obstacle):
+        for k, x in solve(name, cp, phi, coeffs[0], start, budgets, a.device, obstacle=obstacle,
+                          **tsvec_kwargs(a)):
             yield row("S3", name, k, x, base)
+
+
+def tsvec_kwargs(a):
+    return dict(tsvec_beta=getattr(a, "tsvec_beta", 1.), tsvec_coupling=getattr(a, "tsvec_coupling", "fixed"))
+
+
+def tsvec_overrides(a):
+    """Non-default TSVEC options for config and cell meta; empty for the defaults, so the
+    fingerprints and cell file names of all earlier runs stay unchanged."""
+    kw = tsvec_kwargs(a)
+    if kw == dict(tsvec_beta=1., tsvec_coupling="fixed"):
+        return {}
+    return kw
 
 
 def checkpoints(name, budgets):
@@ -362,8 +383,9 @@ def read_reference(a, config):
     cfg = src["identity"]["config"]
     if config["mode"] == "reference" and (not a.stability or cfg["stability"]):
         raise ValueError("Compare the stability run to the original eight restarts")
-    if cfg["mode"] != "reference" or any(cfg[k] != config[k] for k in
-            ("smoke", "shape_set", "obstacles", "grid", "beta")):
+    # R* is an Adam-only reference, so only the Adam beta has to match (TSVEC beta may differ).
+    if cfg["mode"] != "reference" or cfg["beta"]["adam"] != config["beta"]["adam"] or any(
+            cfg[k] != config[k] for k in ("smoke", "shape_set", "obstacles", "grid")):
         raise ValueError("Incompatible reference protocol")
     config["reference_fingerprint"] = src["fingerprint"]
     config["reference_csv"] = fingerprint.file_sha256(folder/"best_known.csv")
@@ -429,6 +451,11 @@ def parse(mode):
         p.add_argument("--fixed_start_seed", type=int, default=None,
                        help="E2.7 isolated init sensitivity: take the start and its reference from "
                             "this seed; --seeds then only vary the planner and solver streams")
+        p.add_argument("--tsvec_beta", type=float, default=1.,
+                       help="TSVEC energy weight beta (default 1 = E2.1/E2.5/E2.7 setting)")
+        p.add_argument("--tsvec_coupling", choices=["fixed", "none"], default="fixed",
+                       help="TSVEC pool kernel: 'fixed' couples the pool (default), 'none' runs "
+                            "every candidate independently (Adam stays coupled)")
         if mode == "timing":
             p.add_argument("--repeats", type=int, default=3)
     a = p.parse_args()
@@ -458,6 +485,10 @@ def parse(mode):
         a.budgets = sorted(set(map(int, (a.budgets or ("0,2" if a.smoke else default)).split(","))))
         if a.budgets[0] != 0 or min(a.steps+a.pools) < 1 or getattr(a, "repeats", 1) < 1:
             p.error("Include zero and use positive pool sizes, steps and repeats")
+        if not (np.isfinite(a.tsvec_beta) and a.tsvec_beta > 0):
+            p.error("--tsvec_beta must be positive and finite")
+        if tsvec_overrides(a) and "tsvec" not in a.solvers:
+            p.error("TSVEC options need --solvers to include tsvec")
     if any(len(set(values)) != len(values) for values in
            (a.seeds, a.methods, a.solvers, a.pools, a.steps)):
         p.error("Duplicate cell parameters")
@@ -489,7 +520,9 @@ def run(mode="curves", evaluate=curves):
         shapes = {names[i]: shapes[names[i]] for i in np.linspace(0, len(names)-1, count, dtype=int)}
     obstacle, walls = layout(a.obstacles)
     out = blind.DEFAULT_OUT_ROOT / a.exp_id
-    config = {k: v for k, v in vars(a).items() if k not in ("resume", "max_minutes")}
+    overrides = tsvec_overrides(a)
+    config = {k: v for k, v in vars(a).items()
+              if k not in ("resume", "max_minutes", "tsvec_beta", "tsvec_coupling")}
     config.update(mode=mode, targets={s: hashlib.sha256(x.tobytes()).hexdigest() for s, x in shapes.items()},
                   observation="known density", start_family="RQ2", obstacle_weight=1000.,
                   jitter_sigma=.01, solver_weighting="arc except Sun and param reference",
@@ -498,6 +531,9 @@ def run(mode="curves", evaluate=curves):
                   gpu=torch.cuda.get_device_name() if a.device == "cuda" else None)
     if a.shape_set == "PEAK36":
         config["start_family"] = "PEAK36 main centre"
+    if overrides:
+        config["beta"] = dict(adam=100, tsvec=overrides["tsvec_beta"])
+        config["tsvec_coupling"] = overrides["tsvec_coupling"]
     refs = read_reference(a, config) if a.reference_id else {}
     files = blind.code_files()
     for name in ("run_prior_quality", "peak_shapes", "build_reference", "time_end_to_end", "bench_cells",
@@ -538,6 +574,7 @@ def run(mode="curves", evaluate=curves):
         if getattr(a, "fixed_start_seed", None) is not None:
             # Only added when set, so regular cell file names stay unchanged.
             meta["start_seed"] = a.fixed_start_seed
+        meta.update(overrides)  # empty for the default TSVEC settings
         file = cells/(hashlib.sha256(fingerprint.canonical_json(meta).encode()).hexdigest()[:24]+".json")
         if not file.exists():
             if time.monotonic() - started >= a.max_minutes*60:

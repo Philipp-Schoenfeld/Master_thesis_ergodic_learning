@@ -10,7 +10,7 @@ def timing(a, method, n, steps, phi, start, streams, obstacle, walls):
                 _, _, cp, _, _ = rq.initial(a, method, n, steps, phi, start, streams, obstacle)
                 if k:
                     _, x = next(rq.solve(name, cp, phi, coeffs[0], start, [k], a.device,
-                                         obstacle=obstacle, record=False))
+                                         obstacle=obstacle, record=False, **rq.tsvec_kwargs(a)))
                 else:
                     x = rq.sa.render_control_points(cp, rq.B)
                 j, _, _ = rq.choose(x, coeffs, obstacle, walls)

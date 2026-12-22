@@ -37,6 +37,74 @@ def test_independent_batch_and_logged_endpoint(case, name):
     np.testing.assert_array_equal(cp, before)
 
 
+def test_tsvec_options(case):
+    """E2.1-T: coupling 'none' equals independent=True for TSVEC and leaves Adam coupled;
+    the defaults equal the explicit E2.1 setting; beta reaches the solver."""
+    start, phi, cp, coeffs = case
+
+    def last(name, **kw):
+        return list(rq.solve(name, cp, phi, coeffs[0], start, [1, 2], "cpu", **kw))[-1][1]
+    np.testing.assert_array_equal(last("tsvec", tsvec_coupling="none"), last("tsvec", independent=True))
+    np.testing.assert_array_equal(last("tsvec"), last("tsvec", tsvec_beta=1., tsvec_coupling="fixed"))
+    assert not np.array_equal(last("tsvec"), last("tsvec", tsvec_coupling="none"))
+    assert not np.array_equal(last("tsvec"), last("tsvec", tsvec_beta=100.))
+    np.testing.assert_array_equal(last("adam", tsvec_coupling="none", tsvec_beta=100.), last("adam"))
+    with pytest.raises(ValueError):
+        last("tsvec", tsvec_beta=0.)
+
+
+def test_tsvec_defaults_reproduce_stored_cell():
+    """Defaults reproduce the stored E2.1 TSVEC curve of one ray pool (CUDA run, CPU replay:
+    agreement to ~7 digits over the first iterations, see 09_e2_7.md TSVEC diagnosis)."""
+    run = rq.blind.DEFAULT_OUT_ROOT / "e2_1_curves_val"
+    if not (run / "cells").is_dir():
+        pytest.skip("E2.1 run data not present")
+    import tsvec_probe
+    rows = tsvec_probe.find_cell(run, "A", 0, "ray")
+    s1 = next(r for r in rows if r["stage"] == "S1")
+    stored = {r["iterations"]: r for r in rows if r["stage"] == "S3" and r["solver"] == "tsvec"}
+    cp = np.asarray(s1["candidates_cp"], np.float32)
+    start = np.array([s1["start_x"], s1["start_y"]], np.float32)
+    phi = dict(rq.targets("VAL"))["A"]
+    coeffs = rq.sa.compute_phi_k(phi)
+    for k, x in rq.solve("tsvec", cp, phi, coeffs[0], start, [5, 10], "cpu"):
+        m = rq.describe(x, coeffs, start, None, [])
+        assert m["winner"] == stored[k]["winner"]
+        for metric in ("E_arclen", "E_param", "length"):
+            assert m[metric] == pytest.approx(stored[k][metric], rel=1e-4)
+
+
+def test_tsvec_options_in_config_and_cells(monkeypatch, tmp_path, case):
+    _, phi, _, _ = case
+    monkeypatch.setattr(rq.blind, "DEFAULT_OUT_ROOT", tmp_path)
+    monkeypatch.setattr(rq, "targets", lambda _: [("fake", phi)])
+    monkeypatch.setattr(rq, "teacher_matches", lambda *_: [])
+    base = ["run_prior_quality.py", "--methods", "rw", "--pools", "2", "--seeds", "0",
+            "--device", "cpu", "--smoke", "--solvers", "tsvec"]
+    configs, rows = {}, {}
+    for exp, extra in (("default", []), ("b100", ["--tsvec_beta", "100"]),
+                       ("none", ["--tsvec_coupling", "none"])):
+        monkeypatch.setattr(sys, "argv", base + ["--exp_id", exp] + extra)
+        folder, rows[exp] = rq.run()
+        configs[exp] = rq.json.loads((folder/"manifest.json").read_text())["identity"]["config"]
+        names = sorted(p.name for p in (folder/"cells").glob("*.json"))
+        configs[exp]["_cells"] = names
+    # Defaults: no new keys, beta dict and cell names as in all earlier runs.
+    assert "tsvec_coupling" not in configs["default"] and "tsvec_beta" not in configs["default"]
+    assert configs["default"]["beta"] == {"adam": 100, "tsvec": 1}
+    assert "tsvec_beta" not in rows["default"][0]
+    assert configs["b100"]["beta"]["tsvec"] == 100 and configs["b100"]["tsvec_coupling"] == "fixed"
+    assert configs["none"]["tsvec_coupling"] == "none"
+    assert all(r["tsvec_beta"] == 100 for r in rows["b100"])
+    assert len({tuple(c["_cells"]) for c in configs.values()}) == 3
+    s0 = [[r["E_arclen"] for r in rows[e] if r["stage"] == "S1"] for e in rows]
+    assert s0[0] == s0[1] == s0[2]  # identical inits across settings
+    monkeypatch.setattr(sys, "argv", base[:-2] + ["--solvers", "adam", "--exp_id", "x",
+                                                  "--tsvec_beta", "100"])
+    with pytest.raises(SystemExit):
+        rq.parse("curves")
+
+
 def test_metrics_and_projection(case):
     start, _, _, coeffs = case
     x = np.zeros((1, 128, 2), dtype=np.float64)
