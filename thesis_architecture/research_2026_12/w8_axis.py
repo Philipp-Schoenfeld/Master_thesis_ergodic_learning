@@ -15,7 +15,8 @@ a different frozen reference. A rescue run replaces the original in the ranking 
 recipe and therefore runs with seed 43 as the seed replication of R (review #48); it is never a candidate.
 TR1 is locked until its independent verification and needs ``--include_tr1``.
 
-``compare`` writes the paired ratio of every finished axis variant to R and the components of SYS1: variants whose
+`check` verifies the training manifests, screening panels and six few-step panels after the chain.
+`compare` writes the paired ratio of every finished axis variant to R and the components of SYS1: variants whose
 bootstrap CI upper bound on Q lies below 1, at most one per axis (smallest paired ratio, decisions.md 23.12.2026).
 
 This module lives outside the ``w8`` package because ``train_w8.code_files()`` hashes every file in there.
@@ -40,6 +41,7 @@ RUNS = KONTEXT / 'runs' / 'w8'
 RESCUE_RUNS = KONTEXT / 'runs' / 'w8_rescue'
 REFERENCE_FILE = KONTEXT / 'w8' / 'axis_reference.json'
 UPDATES = 13320
+SCREEN_STEPS = (1998, 3996, 6660, *summ.eval_w8.LATE_SNAPSHOTS)
 RESCUE_SNAPSHOT, RESCUE_FACTOR, RESCUE_COL = 3996, 1.5, 'q_e_arc_it25'
 # TR3a first: it gives the noise floor against which every one-seed difference is read.
 ORDER = ('TR3a', 'CE1', 'CE5', 'CE3', 'CE2', 'CE4', 'GF4', 'GF3', 'GF1', 'GF2', 'GF5', 'TR3b', 'TR2')
@@ -69,31 +71,40 @@ def load_rescues(rescue_dir: pathlib.Path) -> dict:
             rows = summ.read_rows(path)
             if summ.complete(rows):
                 name = d.name.split('-s42')[0]
-                _check_rows(rows, name, d.name)
-                out[name] = dict(dir=d, full=rows, reduced=[], train=summ.train_info(d))
+                red = d / 'eval' / 'VAL_reduced_raw' / 'rows.csv'
+                if red.is_file():
+                    out[name] = dict(dir=d, full=rows, reduced=summ.read_rows(red), train=summ.train_info(d))
     return out
 
 
-def _check_rows(rows, candidate, run_name):
-    steps = '1' if candidate in ('GF3', 'GF4', 'GF5') else '16'
+def _check_rows(rows, candidate, run_name, steps=None):
+    steps = str(steps or (1 if candidate in ('GF3', 'GF4', 'GF5') else 16))
     if any((r['candidate'], r['run'], r['shape_set'], r['weights'], r.get('sample_steps')) !=
            (candidate, run_name, 'VAL', 'raw', steps) for r in rows):
         raise AxisError(f'wrong screening run, protocol or step count for {run_name}')
 
 
-def _check_screen(run, candidate, shapes):
-    """A partial snapshot must never trigger or suppress a rescue."""
-    name = f'{candidate}-s{SEEDS.get(candidate, 42)}'
+def _check_screen(run, candidate, shapes, *, rescue=False):
+    """Validate training identity and the complete learning curve before ranking a run."""
+    seed = SEEDS.get(candidate, 42)
+    name = f'{candidate}-s{seed}' + ('-lr3e-5' if rescue else '')
+    actual, recipe = summ.eval_w8.run_candidate(run['dir'])
+    ref = recipe.get('extra', {}).get('reference')
+    if (actual != candidate or recipe['seed'] != seed or recipe['lr'] != (3e-5 if rescue else 1e-4)
+            or any((r.get('reference') or None) != ref for r in run['full'] + run['reduced'])):
+        raise AxisError(f'inconsistent training manifest for {name}')
     _check_rows(run['full'], candidate, name)
-    if {r['shape'] for r in run['full']} != shapes:
+    if not summ.complete(run['full']) or {r['shape'] for r in run['full']} != shapes:
         raise AxisError(f'unpaired VAL panel for {candidate}')
-    rows = [r for r in run['reduced'] if int(r['snapshot']) == RESCUE_SNAPSHOT]
-    _check_rows(rows, candidate, name)
-    if (len(rows) != 25 or {r['shape'] for r in rows} != shapes
-            or any(not r.get(RESCUE_COL) or not math.isfinite(float(r[RESCUE_COL]))
-                   or float(r[RESCUE_COL]) <= 0 or r['early_iters'] != '25' or r['final_iters'] != '25'
-                   for r in rows)):
-        raise AxisError(f'incomplete or invalid rescue snapshot for {candidate}')
+    for step in SCREEN_STEPS:
+        rows = [r for r in run['reduced'] if int(r['snapshot']) == step]
+        _check_rows(rows, candidate, name)
+        if (len(rows) != 25 or {r['shape'] for r in rows} != shapes
+                or any(r['early_iters'] != '25' or r['final_iters'] != '25'
+                       or any(not r.get(k) or not 0 < float(r[k]) < math.inf for k in summ.CURVE_COLS)
+                       for r in rows)):
+            label = 'rescue snapshot' if step == RESCUE_SNAPSHOT else 'curve snapshot'
+            raise AxisError(f'incomplete or invalid {label} {step} for {candidate}')
 
 
 def choose_reference(runs: dict, rescues: dict, expected=summ.BACKBONES, n_boot: int = 10_000) -> dict:
@@ -118,18 +129,24 @@ def choose_reference(runs: dict, rescues: dict, expected=summ.BACKBONES, n_boot:
     if missing := sorted(set(triggered) - set(rescues)):
         raise AxisError(f'registered rescue run (lr 3e-5) missing for {missing}: {triggered}')
     merged, replaced = dict(runs), []
-    for c in triggered:
-        if ({r['shape'] for r in rescues[c]['full']} != shapes
-                or not 0 < float(rescues[c]['train'].get('infer_ms_median', 0)) < math.inf):
-            raise AxisError(f'incomplete rescue for {c}')
-        if rank({**runs, c: rescues[c]})[1][c] < q_original[c]:
-            merged[c] = rescues[c]
-            replaced.append(c)
-    ref, q = rank(merged)
-    if ref in replaced:
-        raise AxisError(f'R = {ref} comes from a rescue run; the axis runs would need lr 3e-5 (not implemented)')
-    if ref != provisional and (late := sorted(set(rescue_triggers(curve_rows, ref)) - set(rescues))):
-        raise AxisError(f'registered rescue run (lr 3e-5) missing for {late} against R = {ref}')
+    # A better rescue may narrow the 5% tie set and change R. Check newly triggered runs too.
+    checked = set()
+    ref, q = provisional, q_original
+    while pending := sorted(triggered.keys() - checked):
+        for c in pending:
+            if c not in rescues:
+                raise AxisError(f'registered rescue run (lr 3e-5) missing for {c} against R = {ref}')
+            _check_screen(rescues[c], c, shapes, rescue=True)
+            if not 0 < float(rescues[c]['train'].get('infer_ms_median', 0)) < math.inf:
+                raise AxisError(f'incomplete rescue for {c}')
+            if summ.table({c: rescues[c]}, n_boot)[0][summ.Q_COL] < q_original[c]:
+                merged[c] = rescues[c]
+                replaced.append(c)
+            checked.add(c)
+        ref, q = rank(merged)
+        if ref in replaced:
+            raise AxisError(f'R = {ref} comes from a rescue run; the axis runs would need lr 3e-5 (not implemented)')
+        triggered.update(rescue_triggers(curve_rows, ref))
     return dict(reference=ref, q=q, rescue_triggers=triggered, rescue_replaced=replaced)
 
 
@@ -207,6 +224,34 @@ def jobs(reference: str, include_tr1: bool = False, out_root=RUNS) -> list:
     return out
 
 
+def check_outputs(root, reference, include_tr1=False):
+    """An evaluator can exit successfully with missing snapshots. Require all planned outputs."""
+    runs = summ.load_runs(root, 42)
+    runs.update({k: v for k, v in summ.load_runs(root, 43).items() if k in SEEDS})
+    shapes = {name for name, _ in summ.eval_w8.load_shapes('VAL', 25)}
+    for c in (reference, *ORDER, *(LOCKED if include_tr1 else ())):
+        if c not in runs:
+            raise AxisError(f'missing run: {c}')
+        run = runs[c]
+        _check_screen(run, c, shapes)
+        if c != reference and any(r['reference'] != reference for r in run['full']):
+            raise AxisError(f'{c} was not trained on {reference}')
+        if c not in (reference, 'GF2'):
+            continue
+        last = {r['shape']: r['snapshot_sha16'] for r in run['full'] if int(r['snapshot']) == UPDATES}
+        for steps in FEW_STEPS:
+            path = run['dir'] / 'eval' / f'VAL_full_raw_steps{steps}' / 'rows.csv'
+            rows = summ.read_rows(path) if path.is_file() else []
+            _check_rows(rows, c, run['dir'].name, steps)
+            if (len(rows) != 25 or {r['shape'] for r in rows} != shapes
+                    or any(int(r['snapshot']) != UPDATES or r['snapshot_sha16'] != last[r['shape']]
+                           or r['reference'] != run['full'][0]['reference']
+                           or (r['early_iters'], r['final_iters']) != ('25', '200')
+                           or any(not r.get(k) or not 0 < float(r[k]) < math.inf for k in summ.Q_COLS)
+                           for r in rows)):
+                raise AxisError(f'missing or incompatible few-step panel: {path}')
+
+
 def compare(runs: dict, seed_replication: dict | None, reference: str, n_boot: int = 10_000,
             *, include_tr1=False, rescues=None) -> dict:
     """Paired per-unit ratios to R (Q and Q_param) and the SYS1 components."""
@@ -229,6 +274,7 @@ def compare(runs: dict, seed_replication: dict | None, reference: str, n_boot: i
     replaced = []
     for c in triggered.keys() & rescues.keys():
         retry = rescues[c]
+        _check_screen(retry, c, shapes, rescue=True)
         if {r.get('reference') for r in retry['full']} != {reference}:
             raise AxisError(f'unpaired rescue for {c}')
         if summ.table({c: retry}, n_boot)[0][summ.Q_COL] < summ.table({c: pool[c]}, n_boot)[0][summ.Q_COL]:
@@ -277,7 +323,7 @@ def main(argv=None) -> int:
     if argv and argv[0] == 'eval_w8_reference':
         return eval_w8_reference(argv[1:])
     ap = argparse.ArgumentParser(description='W8 axis screening: freeze R, job list, comparison with R.')
-    ap.add_argument('command', choices=['freeze', 'plan', 'compare'])
+    ap.add_argument('command', choices=['freeze', 'plan', 'check', 'compare'])
     ap.add_argument('--runs_dir', type=pathlib.Path, default=RUNS)
     ap.add_argument('--rescue_dir', type=pathlib.Path, default=RESCUE_RUNS)
     ap.add_argument('--reference_file', type=pathlib.Path, default=REFERENCE_FILE)
@@ -298,6 +344,9 @@ def main(argv=None) -> int:
         reference = load_reference(args.reference_file)
         if args.command == 'plan':
             print(json.dumps(jobs(reference, args.include_tr1, args.runs_dir)))
+            return 0
+        if args.command == 'check':
+            check_outputs(args.runs_dir, reference, args.include_tr1)
             return 0
         if args.out_dir is None:
             ap.error('compare needs --out_dir')

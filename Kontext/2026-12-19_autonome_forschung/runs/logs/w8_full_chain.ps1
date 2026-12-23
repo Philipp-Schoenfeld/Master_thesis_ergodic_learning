@@ -17,7 +17,7 @@ $py = '../.venv/Scripts/python.exe'
 $k = '../Kontext/2026-12-19_autonome_forschung'
 $logs = "$k/runs/logs"
 $queue = "$logs/gpu_queue"
-$pattern = 'run_prior_quality|time_end_to_end|build_reference|reference_drift|run_blind_missions|analyze_e1|eval_w8|w8[\\/.]train'
+$pattern = 'run_prior_quality|time_end_to_end|build_reference|reference_drift|run_blind|run_w6|as_reference|w8_frozen_panel|w8_rescue|w8_confirm|eval_w8|w8[\\/.]train'
 $status = "$k/w8/full_status.jsonl"
 $maxInvocations = 40   # BB1 (43 h/seed) needs ~22 invocations of 120 min
 $failed = $false
@@ -27,17 +27,23 @@ function Write-Status($obj) {
   $obj['time'] = (Get-Date -Format o)
   if (-not $DryRun) { ($obj | ConvertTo-Json -Compress) | Add-Content -Encoding utf8 $status }
 }
+function Test-GpuBusy {
+  try {
+    if (@(Get-ChildItem $queue -Filter '*.request' -ErrorAction Stop).Count -gt 0) { return $true }
+    return @(Get-CimInstance Win32_Process -Filter "Name like 'python%'" -ErrorAction Stop |
+             Where-Object { $_.CommandLine -match $pattern -and $_.CommandLine -notmatch 'relay_detach' }).Count -gt 0
+  } catch { return $true }   # a failed query counts as busy
+}
 function Wait-Gpu {
   if ($DryRun) { return }
   do {
-    $req = @(Get-ChildItem $queue -Filter '*.request' -ErrorAction SilentlyContinue)
-    $busy = @(Get-CimInstance Win32_Process -Filter "Name like 'python%'" |
-              Where-Object { $_.CommandLine -match $pattern })
-    if ($req.Count -gt 0 -or $busy.Count -gt 0) {
-      Write-Output "[w8full] yield: $($req.Count) request(s), $($busy.Count) runner(s) at $(Get-Date -Format o)"
+    while (Test-GpuBusy) {
+      Write-Output "[w8full] yield to a request or another runner at $(Get-Date -Format o)"
       Start-Sleep -Seconds 300
     }
-  } while ($req.Count -gt 0 -or $busy.Count -gt 0)
+    Start-Sleep -Seconds 45
+    # A priority request or another chain can start during the sleep.
+  } while (Test-GpuBusy)
 }
 function Invoke-Py([string[]]$a) {
   Write-Output "[w8full] python $($a -join ' ')" | Out-Host
@@ -81,7 +87,8 @@ foreach ($j in $jobs) {
     Assert-CodeUnchanged "$($j.run_name) train invocation $i"
     # Disk guard (review #49 F3): 14 snapshots + checkpoint per run, up to ~7 GB for BB1.
     if (-not $DryRun) {
-      $freeGb = [math]::Round((Get-PSDrive -Name (Split-Path -Qualifier (Resolve-Path $k).Path).TrimEnd(':')).Free / 1GB, 1)
+      # DriveInfo instead of Get-PSDrive, whose Free can be empty (review #113)
+      $freeGb = [System.IO.DriveInfo]::new('C').AvailableFreeSpace / 1GB
       if ($freeGb -lt 20) {
         Write-Status @{stage = 'disk_guard'; run = $j.run_name; result = 'stopped'; free_gb = $freeGb}
         Write-Output "[w8full] only $freeGb GB free (< 20 GB): stop before $($j.run_name) (exit 5)"

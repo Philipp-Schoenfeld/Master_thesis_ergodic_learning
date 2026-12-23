@@ -4,6 +4,19 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 23.12.2026 05:30 MEZ · Claude Code #34
+
+- **Volltraining (W8.3b) wartet auf das Screening**, frühestens ab 27.12. Die Startkette ist an die Korrekturen aus #113 angeglichen, der Trockenlauf mit 12 Läufen besteht.
+- **Rechenstand:** BB8 ist fertig, BB5 trainiert bis etwa 07:45 Uhr, danach BB1 bis etwa 12:30 Uhr. E2.1-T und E1.6 warten dahinter.
+- **Speicher wird im Januar knapp.** Auf C: sind 59 GB frei, die Volläufe würden die Schranke von 20 GB voraussichtlich unterschreiten. Die Kette hält dann an. Abhilfe ist das Löschen von 14,8 GB Test-Checkpoints, dafür braucht es deine Freigabe (Abschlussbericht §11).
+
+## 23.12.2026 04:43 MEZ · Codex #113
+
+- **W8** · [Achsenläufe nach Korrekturen freigegeben](reviews/w8_axis_review_r1.md). 45 CPU-Tests und die Trockenläufe bestanden. Die 13 vorgesehenen Läufe umfassen zwölf Varianten und eine Wiederholung mit anderem Seed. TR1 bleibt bis zur Prüfung #111 gesperrt.
+- **Netzwahl offen.** Die unabhängige Nachrechnung der sechs fertigen Backbones ergibt vorläufig BB2. Der zweite BB7-Versuch verbessert Q nicht. BB1, BB5 und BB8 fehlen noch. Der Vergleich prüft nun auch Lernrate, Seed und vollständige Messreihen.
+- **Rechenstand** · BB8 hat 13 182 von 13 320 Updates erreicht. Danach folgen BB5 und BB1 bis voraussichtlich 12:30 Uhr, E2.1-T bis etwa 18:30 Uhr und E1.6 bis 24.12. gegen 07:00 Uhr. Keine neue GPU-Kette gestartet. Weitere Rettungsversuche und Achsenläufe warten auf E1.6 und geben der Warteschlange Vorrang.
+- **Übrige Arbeiten** · W0–W2 und W5 unverändert. W3, W4 und W6 warten auf die eingeplanten Läufe. Der geprüfte W7-Zwischenbericht wird nach E1.6 ergänzt.
+
 ## 23.12.2026 04:02 MEZ · Claude Code #102, #113
 
 - **AK-Kontrolle (#102) abgeschlossen.** Das unabhängige Review von Codex ist übernommen, seine korrigierten Zahlen habe ich nachgerechnet. Die AK-Auswertung bleibt gültig, Rangfolgen vor dem ersten Kernel-Fit werden nicht gedeutet.

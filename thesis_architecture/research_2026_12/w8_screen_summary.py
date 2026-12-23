@@ -203,7 +203,8 @@ def select(tab: list, runs: dict, expected=BACKBONES, n_boot: int = 10_000) -> d
                R=_tie_break(bbs, q, ms) if bbs else None, R_status='provisional' if missing_bb else 'final')
     # Section 4.4: BB0 always; three smallest Q of all others (ties < 5 % at the boundary by inference time);
     # at most one fourth from a family missing among the three whose paired ratio CI to the third contains 1.
-    others = sorted((c for c in ok if c != BASELINE), key=lambda c: q[c])
+    # TR3a is a seed replication of R, even when summarizing a non-default seed.
+    others = sorted((c for c in ok if c not in (BASELINE, 'TR3a')), key=lambda c: q[c])
     picked = []
     pool = list(others)
     while pool and len(picked) < 3:
