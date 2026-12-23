@@ -1,0 +1,61 @@
+# #117 · Unabhängiges Nichtautor-Review der GPU-Stufenfolge (`gpu_sequence.ps1`)
+
+**Prüfer:** Antigravity (**echter Nichtautor**; `runs/logs/gpu_sequence.ps1` und `runs/logs/test_gpu_sequence.ps1` wurden von Claude Code in Commit `2ef76372a` erstellt).  
+**Modus:** ausschließlich CPU, keine laufende oder wartende Kette gestartet, gestoppt oder bearbeitet.
+
+> **Zweiteiliger Status:**  
+> - **Teil 1 (Skript- und Selbsttestprüfung vor Stufenstart, 23.12.2026 11:58 MEZ): Freigegeben ohne Eingriff in die laufende Instanz (PID 14692).** Kein blockierender Fehler gefunden.  
+> - **Teil 2 (Ausführungs-, Reihenfolge- und Überlappungsprüfung anhand der realen Stufenprotokolle): offen** bis zum Abschluss aller Stufen (erwartet ~26.12.2026 17:00 Uhr). Aufgabe `#117` bleibt bis zum Abschluss von Teil 2 offen.
+
+---
+
+## Teil 1 · Skript- und Selbsttestprüfung (23.12.2026)
+
+Geprüfte Dateien:
+- `Kontext/2026-12-19_autonome_forschung/runs/logs/gpu_sequence.ps1` (126 Zeilen)
+- `Kontext/2026-12-19_autonome_forschung/runs/logs/test_gpu_sequence.ps1` (38 Zeilen)
+- Referenz: `decisions.md` (22.12.2026 14:17 / 18:15, 23.12.2026 10:10), `relay_detach.py` sowie alle vier gesteuerten Stufenketten (`w6_chain.ps1`, `e2_3_6_chain.ps1`, `e1_4_5_chain.ps1`, `e1_8_chain.ps1`) und `w8_axis_chain.ps1`.
+
+### 1.1 Prüfergebnisse je Anforderung
+
+| Prüfpunkt | Befund | Status |
+|---|---|---|
+| **Registrierte Reihenfolge** | `w6_v2 → probe (N=64, 100 Schritte) → e2_6_steps → e2_3_ood → e2_3_obs → e1_4 → e1_5 → w6_v3 → e1_8`. Stimmt exakt mit `decisions.md` (22.12. 14:17 / 18:15, 23.12. 10:10) überein; `-DryRun` gibt genau diese 9 Einträge aus. Alle Skriptpfade und `-Stage`-Parameter passen zu den Zielskripten. | **OK** |
+| **CLI der N=64-Probe** | Alle 11 Flags in `Invoke-Probe` (`--exp_id`, `--shape_set`, `--shapes`, `--methods`, `--solvers`, `--budgets`, `--reference_id`, `--steps`, `--pools`, `--seeds`, `--max_minutes`, optional `--resume`) gegen `run_prior_quality.py --help` verifiziert; `--device` steht standardmäßig auf `cuda`. | **OK** |
+| **Exit-Codes 0 / 2 / 3 / 4 & E1.6-Tor** | E1.6-Tor akzeptiert nur `0` oder `4` (sonst Exit `2`). Jede Stufe mit `0` oder `4` führt zur nächsten Stufe; fehlt einer Folgestufe (`e2_3_6`, `e1_4_5`, `e1_8`) eine CPU-Auswertungstabelle nach Exit `4`, bricht diese selbst mit Exit `2` ab und `gpu_sequence.ps1` stoppt sauber mit Exit `3`. Jeder andere Stufen-Exitcode stoppt ebenfalls mit Exit `3`. | **OK** |
+| **Überspringen fertiger Stufen** | Vor jedem Start prüft `Get-ExitCode $log`; bei `0` oder `4` wird die Stufe übersprungen. Bei `probe` wird über `runs/e2_6_probe_n64/status.json` (`total_cells > 0` und `total_cells == complete_cells`) übersprungen. | **OK** (s. `m1`) |
+| **Warten auf manuell gestartete Stufen** | `relay_detach.py` liefert Exit `0` (neu gestartet, `.pid` vor Rückkehr atomar geschrieben) oder Exit `3` (lebender Prozess besitzt das Log). Beide führen zu `Wait-Stage $log`. | **OK** (s. `m3`) |
+| **`gpu_queue` & Überlappung mit `w8_axis_chain.ps1`** | Nach Anlage von `gpu_queue/e2_6_probe.request` prüft `Invoke-Probe` zweimal im Abstand von 60 s auf laufende GPU-Python-Prozesse (insgesamt 120 s Wartezeit). `w8_axis_chain.ps1` prüft `Test-GpuBusy`, schläft 45 s, berechnet `Get-AxisHash` (~2 s) und prüft `Test-GpuBusy` erneut. Da `120 s > 47 s`, reichen zwei Freiprüfungen im 60-s-Abstand aus, um eine Überlappung zwischen Probe und einem neu startenden W8-Achsenlauf auszuschließen. `finally` entfernt `e2_6_probe.request` zuverlässig. | **OK** (s. `m2`) |
+| **Speicher-Guard & Lock** | Exklusives OS-Dateihandle auf `gpu_queue/sequence.lock` (kein verwaistes Lock nach Prozessende; aktuell aktiv durch PID 14692). Vor jeder Stufe (inkl. `probe`) wird `AvailableFreeSpace / 1GB < 20` auf Laufwerk `C:` geprüft (Exit `5`; Stand 11:55 Uhr: 49,36 GiB frei). | **OK** |
+| **Selbsttest** | `test_gpu_sequence.ps1` unabhängig ausgeführt: **7/7 Fälle PASS**, Exit `0`, Dauer 39 s, temporäres Testverzeichnis sauber wieder entfernt. | **OK** |
+
+### 1.2 Kategorisierte Befunde (Teil 1)
+
+#### Blockierend / Wesentlich
+Keine. Die laufende Instanz (`gpu_sequence.ps1`, PID 14692) darf unverändert weiterlaufen.
+
+#### Geringfügig / Hinweise (für Teil 2 und künftige Wartung)
+- **m1 (`Invoke-Probe` prüft Vollständigkeit nach Timeout nicht):** `run_prior_quality.py` beendet sich beim Erreichen von `--max_minutes 30` regulär mit Exit `0` und `complete_cells < total_cells` (Zeile 581–612). `Invoke-Probe` liefert in Zeile 89 aber allein `$p.ExitCode -eq 0` zurück, ohne danach `status.json` zu prüfen. Praktisch geringes Risiko (3 Zellen auf GPU sollten deutlich unter 30 min liegen), in Teil 2 aber explizit anhand von `runs/e2_6_probe_n64/status.json` bestätigen (`complete_cells == 3`).
+- **m2 (`Invoke-Probe` Queue- und WMI-Robustheit):**
+  1. Anders als die vier Stufenskripte führt `Invoke-Probe` (Zeile 69–70) nach `New-Item $req` keinen 10-s-Konflikttest gegen parallele `.request`-Dateien durch (ungefährlich, solange keine Stufe manuell parallel gestartet wird).
+  2. Die Prozesssuche in Zeile 74 schließt `relay_detach` nicht explizit aus (`-notmatch 'relay_detach'`). Da `relay_detach.py --child` das `$pattern` nicht in der Kommandozeile trägt und der Launcher nach Sekunden endet, ist kein Deadlock möglich (höchstens 120 s zusätzliche Wartezeit).
+  3. Ein transienter WMI-Fehler in `Get-CimInstance` (Zeile 74) würde unter `$ErrorActionPreference = 'Stop'` die Folge beenden (kein Daten- oder Lock-Schaden, da `finally` `e2_6_probe.request` entfernt und Windows `sequence.lock` freigibt).
+- **m3 (`relay_detach.py` Unlink-Randfall, aus Vorprüfung #1 bestätigt):** `relay_detach.py:191` ignoriert `OSError` beim Löschen alter `.exitcode`/`.pid`-Dateien stillschweigend. Falls eine `.exitcode`-Datei beim Neustart nach einer Reparatur gesperrt wäre, könnte `Wait-Stage` einen veralteten Code lesen. In Teil 2 über Start-/End-Zeitstempel in den Logs gegenprüfen.
+- **m4 (Timing-Prüfpunkt für Teil 2):** Direkt nach E1.6 beginnt `w6_v2` mit dem gemessenen Laufzeitlauf `e6_2_time_val`, danach folgt am Ende von `e2_6_steps` der Lauf `e2_6_time_val`. In Teil 2 gezielt die Zeitfenster dieser beiden Läufe gegen `w8_axis_chain.log` (falls gestartet) und gegen alle anderen Logs auf Überlappungsfreiheit prüfen.
+- **n1 (`Write-Host` in `Invoke-Probe`, Zeile 88):** Bewusst richtig eingesetzt — `Write-Output` würde die Textzeile mit `$true/$false` zu einem stets wahren Array kombinieren. In Teil 2 in `gpu_sequence.log` prüfen, dass die Peak-Speicher-Zeile tatsächlich in die Logdatei geschrieben wurde.
+
+### 1.3 Unabhängig ausgeführte Prüfungen (Teil 1)
+- `powershell -NoProfile -ExecutionPolicy Bypass -File Kontext/2026-12-19_autonome_forschung/runs/logs/gpu_sequence.ps1 -DryRun` → Exit `0`, 9 Einträge in registrierter Reihenfolge.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File Kontext/2026-12-19_autonome_forschung/runs/logs/test_gpu_sequence.ps1` → Exit `0`, **7/7 PASS** (39 s).
+- `.venv/Scripts/python.exe thesis_architecture/research_2026_12/run_prior_quality.py --help` → Exit `0`, alle Probe-Flags bestätigt.
+- Aktive Prozesse und Lock geprüft: `w8_screen_chain.ps1` (PID 28888), `e2_1t_chain.ps1` (PID 9528), `e1_6_conf_chain.ps1` (PID 34860), `gpu_sequence.ps1` (PID 14692), `gpu_queue/sequence.lock` aktiv.
+
+---
+
+## Teil 2 · Ausführungs-, Reihenfolge- und Überlappungsprüfung (offen)
+
+Noch ausstehend bis `gpu_sequence.log` alle Stufen abgeschlossen hat (erwartet ~26.12.2026 17:00 Uhr):
+1. Start- und Endzeiten aus `gpu_sequence.log` mit allen Stufenlogs (`w6_v2_chain.log`, `e2_6_steps_chain.log`, `e2_3_ood_chain.log`, `e2_3_obs_chain.log`, `e1_4_chain.log`, `e1_5_chain.log`, `w6_v3_chain.log`, `e1_8_chain.log`) und `w8_axis_chain.log` abgleichen.
+2. Überlappungsfreiheit der GPU-Läufe und insbesondere von `e6_2_time_val` und `e2_6_time_val` bewerten (`m4`).
+3. Für `e2_6_probe_n64`: Peak-VRAM-Zeile in `gpu_sequence.log` (`n1`), `complete_cells == 3` in `status.json` (`m1`) und Entfernung von `e2_6_probe.request` prüfen.
+4. Abschließendes Urteil für `#117` eintragen.
