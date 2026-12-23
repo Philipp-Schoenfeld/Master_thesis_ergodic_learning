@@ -4,6 +4,12 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 23.12.2026 06:50 MEZ · Claude Code #99
+
+- **E1.4 und E1.5 warten.** Beide sind unabhängig freigegeben. Die Trockenläufe der Missionsbefehle bestehen mit 1 650 und 1 200 geplanten Missionen. Der Start folgt in der registrierten Reihenfolge nach E1.6, W6 V2, E2.6 und E2.3.
+- **Zeitplan (Schätzung)** · E1.4 ab 24.12. gegen 22:30 Uhr für rund 18 h, danach E1.5 für rund 14 h bis 26.12. gegen 6:30 Uhr. Das gilt nur, wenn jede Stufe ohne Pause auf die vorige folgt.
+- **Rechenstand** · BB5 trainiert weiter, danach BB1. E2.1-T und E1.6 warten in ihren Ketten. Keine neue Kette gestartet, übrige Arbeiten unverändert.
+
 ## 23.12.2026 06:32 MEZ · Claude Code #98
 
 - **E2.6 und E2.3 warten.** Beide sind unabhängig freigegeben, die Trockenläufe der drei Stufen bestehen. Der Start setzt den Abschluss von E1.6 und W6 V2 voraus, voraussichtlich am 24.12. gegen 10 Uhr. Vorher fehlt noch der Speichertest mit N = 64 und 100 Schritten auf der freien GPU.
