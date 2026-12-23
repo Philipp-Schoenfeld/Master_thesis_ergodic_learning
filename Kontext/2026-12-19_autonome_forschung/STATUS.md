@@ -4,6 +4,11 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 23.12.2026 06:32 MEZ · Claude Code #98
+
+- **E2.6 und E2.3 warten.** Beide sind unabhängig freigegeben, die Trockenläufe der drei Stufen bestehen. Der Start setzt den Abschluss von E1.6 und W6 V2 voraus, voraussichtlich am 24.12. gegen 10 Uhr. Vorher fehlt noch der Speichertest mit N = 64 und 100 Schritten auf der freien GPU.
+- **Rechenstand** · BB5 trainiert weiter, danach BB1. Die Ketten für E2.1-T und E1.6 laufen und warten. Keine neue Kette gestartet, übrige Arbeiten unverändert.
+
 ## 23.12.2026 06:15 MEZ · Claude Code #116, #115
 
 - **W8-Bericht unabhängig geprüft** · [Review #116](reviews/w8_report_analysis_review_r1.md). Alle elf Ergebnisdateien byteweise reproduziert, 162 Berichtszellen nachgerechnet, kein falscher Wert.
