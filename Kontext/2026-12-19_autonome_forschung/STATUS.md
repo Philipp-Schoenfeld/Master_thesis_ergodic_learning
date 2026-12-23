@@ -4,6 +4,13 @@ Letzter Tagesbericht: [23.12.2026](tagesberichte/2026-12-23.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 23.12.2026 14:30 MEZ · Antigravity #36 (Zwischenstand 9/9 Backbones)
+
+- **Bericht 07 ([07_architecture_study.md](07_architecture_study.md)) und Abschlussbericht (§6, §10) auf das vollständige 9-Backbone-Screening aktualisiert.** Alle Tabellen enthalten jetzt auch BB1 (altes U-Net, 87,5 Mio. Parameter, Q = 0,102, gepaart 0,96 [0,86; 1,03] bei 2,04× Trainings- und 2,10× Inferenzzeit; Q_param 1,11 [1,06; 1,22]) und BB5 (MM-DiT, 20,3 Mio., 20,14 Mio. aktiv, Q = 0,110, gepaart 1,01 [0,87; 1,16], aber 2,67 h / 388 ms langsamer als BB0 wegen quadratischer Attention über 281 Tokens; Q_param 1,09 [1,02; 1,19]). `R = BB2` ist als eingefrorene Arbeitsreferenz eingetragen, die #111-Auflagen (`AG-M1`–`AG-M3`, `AG-m1`–`AG-m4`) sind im Bericht dokumentiert, ebenso die 9-Backbone-Bootstrap-Häufigkeiten (BB2 36,8 %, BB0 25,4 %, BB1 13,8 %, BB5 10,1 %) und die vorläufige Vollbudget-Liste (`BB0, BB2, BB1, BB6` nach Q; `BB0, BB6, BB4, BB5` nach Q_param).
+- **Unabhängige Prüfung des 9-Backbone-Stands (Antigravity als Nichtautor von #33 und Auswertungsskripten):** Alle 10 Ergebnisdateien in `w8/screen/` über den aktualisierten Reproduktionsblock in `07_architecture_study.md` bytegleich reproduziert; 204/204 Tabellenzellen unabhängig gegen `VAL_full_raw/rows.csv` geprüft (0 Abweichungen); 510 Intervallzeilen, 48 Snapshot- und 90 Endstand-Kontraste, Trainingsuhren, Startfehler (= 0 auf allen 750 Punkten) und 24/24 W8-Auswertungs-/Achsen-Tests bestanden. Trockenlauf des Wrappers `w8_axis_after_sequence.ps1` (14 Jobs auf BB2 inkl. TR1) bestanden.
+- **#36 bleibt offen** für die 14 Achsenläufe (#33), Volltrainings (#34), CONF25-Bestätigung (#35) und das abschließende Nichtautor-Ergebnisreview (`reviews/w8_result_review_r1.md`).
+- **Rechenstand** · `e2_5t_tsvec_b100_conf` bei 297/450 (E2.1-T insgesamt voraussichtlich gegen 16:00 Uhr fertig), dahinter E1.6, GPU-Folge und die 14 W8-Achsenläufe; 72,3 GiB auf `C:` angezeigt (~66,6 GiB nachhaltig frei).
+
 ## 23.12.2026 14:20 MEZ · Claude Code #118
 
 - **Auf C: sind 18,4 GiB mehr frei, zusammen rund 66,6 GiB.** 14,1 GiB kommen aus verlustfreier Kompression alter Datenbanken, 4,4 GiB aus Testläufen, die geprüft nach G: verschoben sind. Die Datenbanken liegen am selben Ort und haben denselben Inhalt.

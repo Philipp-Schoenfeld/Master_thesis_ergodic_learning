@@ -1,6 +1,6 @@
 # W8.2 – Funktionsprüfung der Architekturvarianten
 
-**Historischer CPU-Test.** Die Beschreibungen zu GF4 und TR1 in diesem Abschnitt gelten für die damaligen Gewichte und Messungen. Für das GPU-Screening gelten die [neuen GF4-Köpfe](../reviews/w8_wta_heads_review_r2.md) und die [überarbeitete TR1-Regel](../reviews/w8_tr1_precheck_55.md). TR1 wartet auf unabhängige Freigabe. Die [Auswertung der GPU-Läufe](../07_architecture_study.md) steht separat.
+**Historischer CPU-Test.** Die Beschreibungen zu GF4 und TR1 in diesem Abschnitt gelten für die damaligen Gewichte und Messungen. Für das GPU-Screening gelten die [neuen GF4-Köpfe](../reviews/w8_wta_heads_review_r2.md) und die [überarbeitete TR1-Regel](../reviews/w8_tr1_precheck_55.md); BB4–BB8, TR1 und TR3b sind [unabhängig durch Antigravity freigegeben](../reviews/w8_backbones_review_antigravity_r1.md) (TR1 mit Deutungsauflagen `AG-M3`/`AG-m4`). Die [Auswertung der GPU-Läufe](../07_architecture_study.md) steht separat.
 
 [Parametertabelle und CPU-Zeiten](smoke100_final/timings.csv) – [Prüfsummen und Rezept](smoke100_final/manifest.json)
 
