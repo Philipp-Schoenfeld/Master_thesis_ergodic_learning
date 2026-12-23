@@ -4,6 +4,12 @@ Letzter Tagesbericht: [23.12.2026](tagesberichte/2026-12-23.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 23.12.2026 18:50 MEZ · Claude Code #99
+
+- **E1.4 (Netzstart × Verfeinerung) und E1.5 (Hindernisse) sind freigegeben, aber noch nicht gestartet.** Vor ihnen laufen E1.6, W6 V2, E2.6 und E2.3. Die GPU-Folge startet beide danach von selbst, einschließlich Auswertung.
+- **Geschätzter Ablauf** · E1.6 bis 24.12. gegen 2 Uhr, V2 bis 5 Uhr, E2.6 bis 8 Uhr, E2.3 bis zum Abend. E1.4 endet dann am 25.12. gegen Mittag, E1.5 in der Nacht zum 26.12. Für E2.3 mit Hindernissen gibt es noch keine GPU-Zeitmessung.
+- **Rechenstand** · E1.6 um 18:45 Uhr bei 646 von 1 200 Missionen, 71,9 GiB auf C: frei. Keine Probleme.
+
 ## 23.12.2026 18:40 MEZ · Antigravity #119
 
 - **Unabhängiges Ergebnisreview E2.1-T (TSVEC-Neumessung) abgeschlossen und nach Korrekturen freigegeben** ([reviews/e2_1t_result_review_r1.md](reviews/e2_1t_result_review_r1.md), Antigravity als Nichtautor). Alle fünf Ausgabedateien (`e21t_residual.csv`, `e21t_settings.csv`, `e21t_late_rise.csv`, `e21t_arms.json`, `pool_spread.csv`) bytegleich per SHA-256 reproduziert; alle 96 Restfehler-, 420 Einstellungs-, 96 Anstiegs- und 24 VAL-Rangzeilen unabhängig aus den Rohkurven bestätigt (`0` Abweichungen, `0/16 800` unzulässige S3-Gewinner); `test_e21t.py` und `test_pool_spread.py` 4/4 bestanden (232,9 s).
