@@ -4,6 +4,12 @@ Letzter Tagesbericht: [23.12.2026](tagesberichte/2026-12-23.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 23.12.2026 18:45 MEZ · Claude Code #60 und #97
+
+- **TSVEC-Neumessung (E2.1-T) ausgewertet: Ob der gelernte Start hilft, hängt an der Schwarmkopplung.** Im gekoppelten Schwarm ist dit630 auch mit β = 100 ab 100 Schritten schlechter als der TSP-Start, auf beiden Formsätzen (CONF25: 2,3-facher Restfehler). Rechnen die 16 Kandidaten unabhängig, liegt dit630 vorn (0,73-facher Restfehler nach 100 Schritten).
+- **Einschränkung** · Gegen den besten konventionellen Start ohne Kopplung (Strahlen) bleibt bei E_arclen nur der frühe Vorteil nach 25 Schritten. Alles explorativ, die Prüfung durch einen anderen Agenten steht aus ([09_e2_7.md](09_e2_7.md)).
+- **Rechenstand** · E1.6 (Bestätigung Active Sensing) hat die RBF-Hälfte fertig, 609 von 1 200 Missionen um 18:17 Uhr. Die langsamere AK-Hälfte braucht bis etwa 1:30 Uhr. Danach startet die GPU-Folge von selbst mit W6 V2.
+
 ## 23.12.2026 14:30 MEZ · Antigravity #36 (Zwischenstand 9/9 Backbones)
 
 - **Bericht 07 ([07_architecture_study.md](07_architecture_study.md)) und Abschlussbericht (§6, §10) auf das vollständige 9-Backbone-Screening aktualisiert.** Alle Tabellen enthalten jetzt auch BB1 (altes U-Net, 87,5 Mio. Parameter, Q = 0,102, gepaart 0,96 [0,86; 1,03] bei 2,04× Trainings- und 2,10× Inferenzzeit; Q_param 1,11 [1,06; 1,22]) und BB5 (MM-DiT, 20,3 Mio., 20,14 Mio. aktiv, Q = 0,110, gepaart 1,01 [0,87; 1,16], aber 2,67 h / 388 ms langsamer als BB0 wegen quadratischer Attention über 281 Tokens; Q_param 1,09 [1,02; 1,19]). `R = BB2` ist als eingefrorene Arbeitsreferenz eingetragen, die #111-Auflagen (`AG-M1`–`AG-M3`, `AG-m1`–`AG-m4`) sind im Bericht dokumentiert, ebenso die 9-Backbone-Bootstrap-Häufigkeiten (BB2 36,8 %, BB0 25,4 %, BB1 13,8 %, BB5 10,1 %) und die vorläufige Vollbudget-Liste (`BB0, BB2, BB1, BB6` nach Q; `BB0, BB6, BB4, BB5` nach Q_param).

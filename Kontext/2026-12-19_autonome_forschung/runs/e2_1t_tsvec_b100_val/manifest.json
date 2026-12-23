@@ -1,0 +1,152 @@
+{
+  "created": "2026-12-23T13:29:29",
+  "extra": {},
+  "fingerprint": "4e54cf7275a9800221066280f655735317102919963feccd6bb9531148a4f515",
+  "git": {
+    "commit": "2e2966713868f3de96979767d45740d90fac47b9",
+    "dirty": true
+  },
+  "identity": {
+    "checkpoints": {
+      "dit630": "f4fee97a7021448b63338e546fdd8fecddac487987a6321dd266174138b63b15",
+      "old500": "318cb7d69084d77d8c759f826ab90fb498a97d77fe42b668fc01a84ae1c28be9",
+      "selfsup": "5b8c97c67f1e4f4888cca305822b0b145a75d6f0a6a1c354aad1f51012e59cdb",
+      "unet630": "ffc2c96a6c481a1548e0247bb2fd6c26240e20f97434f7aacc2d18068548c993"
+    },
+    "code": {
+      "acquisition.py": "c572d0667d79771d63670f00d06092af01078225be12f869117e21d214116188",
+      "adam_svgd.py": "5e354ab4ca9463194c07f806d9f341d9a28a3d7f1bfab6c42d18ae44756bab28",
+      "ak_belief.py": "8a3f8184f8abba690f359ca9d5f7ba9b7eb33d7fade4817411a8ce124ff9d195",
+      "apply_cfm_belief.py": "f846aaf53a543539f92470fb5a11fc4179b2ea5d3040870426f2b537f48f6a44",
+      "belief.py": "986a27b27fc492f6515695d0adb5bccbbb220ec98fe9f2c28ca8a08a0b1053ab",
+      "belief_metrics.py": "c394f24ac7ececfd72290418792523a92bed0721e533d15946cf493fcbaf98a6",
+      "bench_cells.py": "315130d3e6d69ca74c8d774ec318b2d6cffc63622454e683dcc823572f8ac627",
+      "build_reference.py": "b4c422a4392eef78e1604802ada459275baa3099dcbdf09b60ad4d7d75d70541",
+      "common_metrics.py": "d0ab9ead395fb1f47ab74b37f249e600141a6a6df835139ee816d128575f9ad1",
+      "ergodic_energy_torch.py": "14e9f52d3ea01991bbe75c2c2979218283cdf2a648aba1214ab36b54159a21c4",
+      "ergodic_solver.py": "6b20fa78552d74594bab815634f1574d0f04749acae7ea1673c6e713121e8cce",
+      "exploration_optimierung_mission.py": "257e59527aed34d17e3f974813f674d2416eee83cc7d59fb45cbeb4ad35b9c58",
+      "fingerprint.py": "6d6cc908eda0ca74635b7f0fedaa4220f88320a34d63ea3024983cc61e4a4221",
+      "flow_matching_cond_particles_dit.py": "5859734050eb72b5e5365ee7cbeab18ee3a8fc819faad5a7bb07cff4a127bb21",
+      "flow_matching_cond_particles_start.py": "c78db61d7e1abe21b767be08f8388f4968d411eae7360d31153dd1275baeec3d",
+      "horizons.py": "57727e273d28646cce9b69c1707f5cf324160adff8c69b10f623d4ec2466d190",
+      "init_baselines.py": "3dd9fbbd9086ff3f6bb9d10d3bf0dd6bd4e038e491f6492d9e0f017592cae33b",
+      "metrics_explore_exploit.py": "39d34a2ff604f7da4bc8893fd63ec8a6d38029e421851a27efdd5d9e6e8df219",
+      "mission_baselines.py": "dbb24e8988ef27ce2e44dd5c298536ae7aee0ad03d0f7364db4b454dd0ebbdec",
+      "model_registry.py": "a9ae7615b3bb2035fa7120d65ea9bdbde50bdf520c75de48765978b01dfcc81b",
+      "observation.py": "1428b991dc068cddf1f5caffc1aa568d16e932a73085dd2b122b11f5dd6c7979",
+      "obstacles.py": "07589d9acf080325b4d3b947bf676098dcf3bf956814d923000ada4f226f5151",
+      "peak_shapes.py": "ef4d358599611bd406ec4ce512b8fd78e49d335725e0236f6fd4b7cced19bcdb",
+      "replay_belief_metrics.py": "6b66275d69957c010588c1539685d6a12a4be87e122736837b8634458ec5164d",
+      "rng_streams.py": "76861167e2700a8699a6d66978fcf83967fa1396426f8447281b97f6152df76f",
+      "run_blind_missions.py": "73578dfee7cd5136a311cf9c129ce793be218ae26ed4d9ed02a659a477b34499",
+      "run_phase1_init_sensitivity.py": "aff0f868614227fe1944efeaa4ba197f261fa52ff74d30e1a3903f7825fc01ef",
+      "run_phase2_pilot.py": "dedb69f3a2e25d47a95e06f61b9ffca5b02e86b6fd67d9ad40b282a2c4ac63b7",
+      "run_prior_quality.py": "de15519641d07a7fa5c26b9a68b9073a726819253ce4058f58433fae749d7ade",
+      "run_svgd_convergence.py": "6e39d1f2e10dda50afba632f745485f7c7a99bd2f6ee674a9e06a07048406e28",
+      "sample_annealed_mission.py": "69dd0868a7f39a5c42d2dc0255096590f59fe67cc615a2bee63c28e7d964a6ad",
+      "sample_annealed_mission_overview.py": "2154abc200be40a919fd786877fd513bb1a010374bf18facb57dbba27b714ebb",
+      "selfsup_planner.py": "7e2c5021efa2d0416cfc5b5b7395ebb92136c0bc56dba2707105bf37f7eb7cf5",
+      "solver_adapters.py": "b77f43b7d7acc0efa3c91e39d2785e4ce25fb3c63ea928ef04a36ec4f5a87b66",
+      "sun_refine.py": "f7d8a98ffd2d92916abc1ec0cf82704291ea09d879b17ca870cf7fd19d793340",
+      "time_end_to_end.py": "3e14ddde6b15f1af118008ff5267a9e6b2f75a044998ad98a426fa753fdff2ca",
+      "tsp_tour.py": "3b2c7974ad9697588a4d209f89efb4b653e07f49e1edca2d8a257ea546eba397",
+      "tsvec_svgd.py": "ccefb1a15d94bd51ba5670fc271bb71779ef2a7822d7015c29effe6f11c15342",
+      "variant_runner.py": "5da119ff610c73ec4e511c884b9453f6533a15e3f064326cef095ad1daee403d",
+      "workspace_obstacles.py": "55af38d5e4f7216f89db5c00835b250d712d3bf330e61deacb56a47e7de556b4"
+    },
+    "config": {
+      "beta": {
+        "adam": 100,
+        "tsvec": 100.0
+      },
+      "budgets": [
+        0,
+        5,
+        10,
+        25,
+        50,
+        100,
+        200,
+        500,
+        1000
+      ],
+      "cfg": 2.0,
+      "device": "cuda",
+      "exp_id": "e2_1t_tsvec_b100_val",
+      "fixed_start_seed": null,
+      "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+      "grid": 64,
+      "jitter_sigma": 0.01,
+      "length": 6.1,
+      "methods": [
+        "old500",
+        "dit630",
+        "unet630",
+        "selfsup",
+        "ray",
+        "rw",
+        "tsp_fill",
+        "lawn"
+      ],
+      "mode": "curves",
+      "numpy_version": "2.4.4",
+      "observation": "known density",
+      "obstacle_weight": 1000.0,
+      "obstacles": "none",
+      "particles": 256,
+      "pools": [
+        16
+      ],
+      "reference_csv": "26f43a90facd6340300a50566dfde0b22990c7569c3b62249c5cadf780adb6b6",
+      "reference_fingerprint": "f594f1a206c6c202e55ca886bfeaf1dba3fb7b4466864928a7fafe75f96e9ef9",
+      "reference_id": "e2_0_ref3000_val",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "shape_set": "VAL",
+      "shapes": null,
+      "smoke": false,
+      "solver_weighting": "arc except Sun and param reference",
+      "solvers": [
+        "tsvec"
+      ],
+      "start_family": "RQ2",
+      "steps": [
+        16
+      ],
+      "targets": {
+        "A": "d8b762148c13ecd79b7b1e34d1b5275c0b22b810ea573d07a962f79083b39978",
+        "a_lc": "b65b92fd26b665963ff554e108d16a47ba6699743edae7259b3dc5c292d0ca46",
+        "cjk_0": "cf276961e281e16eab423e90265282a50f251aa1b87a52bf61d7d63b7ad6f745",
+        "cjk_10": "d82b55b4b01548be700de2922014cd70ce58a4a820a2954987bce037b912be5d",
+        "cjk_20": "f7af34ee31e8f478fa5804c3c1a4b351e35974ffbf9965e36cc46692db6d4924",
+        "digit_5": "872ca3dda1b0024be7e80b62be9c21d2e742a4ae5cda7b18b00d5dac6a889ded",
+        "greek_upper_0": "d8b762148c13ecd79b7b1e34d1b5275c0b22b810ea573d07a962f79083b39978",
+        "korean_5": "5cdb0a1f52dafa45a5cfa69bea32298e645ed9cf9dc699a0057b093eee6fd78c",
+        "organic_0": "6004a081fa763957a592bea087371a084fc96d099274d561971cf7c9fdab556b",
+        "organic_10": "a271dbe1ce1e4c2db68c70df2073e7aa681c42ef72239a014db22f8da673d9be",
+        "organic_20": "21ea7fd0c10a0a36fec62c8209dba66f2353584e29f6cfd99976aa8821681c49",
+        "organic_30": "c903538ca65d53a4bf1023e6b98edecb432d8b90c7da534083565a9f851f4388",
+        "rand_ana_poly_10": "cc48eadeca1e1f657d5b08956cbf0a81a1bafaa09d91d88a7d8f03e47f8318f9",
+        "rand_ana_poly_20": "724df48fdfc5277192a82d23b68aaca42716310b48005e32a0e86a03b4f77089",
+        "rand_ana_poly_30": "837ed88ed7d337d27461c7a73c819af741c7807b7cb0358329b8e9beb83ad396",
+        "rand_ana_poly_complex_0": "b31046928654a7f29e5a30e70fbffe4ea0c309be82273c137f2b5b211976dabe",
+        "rand_ana_poly_complex_10": "bbbdeea994de27583224cc8a5f3022ca6aab257f77eab3d9d3404fb3173545c4",
+        "rand_ana_poly_complex_20": "3a0fd140e054d624e724925e613db2e51d5dfe4fe18f3c28aece791e494ca99f",
+        "rand_ana_poly_complex_30": "c8d617db5f481d87165fe6d43fc86c8e2daceff85f71ffd2571de88a458b959b",
+        "rand_gmm_10": "5d66ebc0ba238d410677e5c130dc2c355e63dd95e67d58baf3cdb927a6647002",
+        "rand_gmm_20": "701af4a4576d2484b97813e4dddffdcde7636063ab26e30ffb8b4c6d4a226c16",
+        "rand_gmm_complex_0": "6e5c35688b652363255159acfff1ea0553b9e9f3987cbca6e022825fa4d821ec",
+        "rand_gmm_complex_10": "e6753cb10d4c8947183df750e91ceb56d5adbe0ee5fe37904bbe994a23dec61b",
+        "rand_gmm_complex_20": "6e5d91e3c4f45848745867638aa9e535bb690e6a17112e1d30a0240de26f10bd",
+        "rand_gmm_complex_30": "62e1940a3c5a50ae4da61393b2429a96ffaa5a55ebf4bf0ea69365c17be12f71"
+      },
+      "torch_version": "2.5.1+cu121",
+      "tsvec_coupling": "fixed"
+    }
+  },
+  "resumes": []
+}
