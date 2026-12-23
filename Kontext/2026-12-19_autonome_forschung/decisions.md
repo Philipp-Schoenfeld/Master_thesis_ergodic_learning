@@ -977,7 +977,7 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 - **Folge.** Mit BB1 reicht der Platz nicht, ohne BB1 nur ohne jeden Puffer. Die Ausgaben der übrigen GPU-Stufen und weitere Rettungsläufe sind nicht enthalten. Die Achsenläufe selbst passen.
 - **Nächster Schritt, falls die Auswahl feststeht und der Platz fehlt.** Zuerst G: prüfen. Sonst in dieser Reihenfolge freigeben: lesbare `runs/pytest_tmp*` (mind. 3,5 GiB), Checkpoints und Snapshots im Rest von `runs/w8_smoke` (10,4 GiB), dann in `runs/w8_gpusmoke` (5,8 GiB, erst nach der Achsenkette). Manifeste und Protokolle bleiben. Zusammen rund 19,7 GiB, das deckt die Lücke mit BB1 knapp. Auftragsregel 3 verbietet das Löschen von Checkpoints, die spätere Nutzerregel [U-1] vom 19.12. erlaubt Löschen im Projekt. Jetzt ist es nicht nötig, deshalb ist nichts gelöscht, was nicht vorher geprüft kopiert wurde.
 
-## 23.12.2026 18:45 MEZ · #60 E2.1-T ausgewertet (Claude Code)
+## 23.12.2026 18:30 MEZ · #60 E2.1-T ausgewertet (Claude Code)
 
 - Die am 22.12. 12:42 festgelegte Lesart wurde unverändert angewendet. Eingefrorenes Paar bei β = 100: replizierter **Nachteil** von dit630 bei 100 und 1 000 Schritten (beide Metriken), bei 25 Schritten nur für E_param. Ungekoppelt: replizierter Vorteil für E_arclen bei 25, 100 und 1 000 Schritten, für E_param nur bei 25. Das neu gewählte ungekoppelte Paar (ray/old500) behält bei E_arclen nur den Vorteil nach 25 Schritten.
 - TSVEC bleibt außerhalb der allgemeinen Rangfolge in 09_e2_7.md, weil das Vorzeichen von der Einstellung abhängt. Berichtet werden alle drei Einstellungen, auch die ungünstigen.

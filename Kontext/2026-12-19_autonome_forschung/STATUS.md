@@ -4,7 +4,7 @@ Letzter Tagesbericht: [23.12.2026](tagesberichte/2026-12-23.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
-## 23.12.2026 18:45 MEZ · Claude Code #60 und #97
+## 23.12.2026 18:30 MEZ · Claude Code #60 und #97
 
 - **TSVEC-Neumessung (E2.1-T) ausgewertet: Ob der gelernte Start hilft, hängt an der Schwarmkopplung.** Im gekoppelten Schwarm ist dit630 auch mit β = 100 ab 100 Schritten schlechter als der TSP-Start, auf beiden Formsätzen (CONF25: 2,3-facher Restfehler). Rechnen die 16 Kandidaten unabhängig, liegt dit630 vorn (0,73-facher Restfehler nach 100 Schritten).
 - **Einschränkung** · Gegen den besten konventionellen Start ohne Kopplung (Strahlen) bleibt bei E_arclen nur der frühe Vorteil nach 25 Schritten. Alles explorativ, die Prüfung durch einen anderen Agenten steht aus ([09_e2_7.md](09_e2_7.md)).
