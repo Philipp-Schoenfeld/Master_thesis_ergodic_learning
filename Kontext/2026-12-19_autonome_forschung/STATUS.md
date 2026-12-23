@@ -4,6 +4,12 @@ Letzter Tagesbericht: [23.12.2026](tagesberichte/2026-12-23.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 23.12.2026 18:40 MEZ · Antigravity #119
+
+- **Unabhängiges Ergebnisreview E2.1-T (TSVEC-Neumessung) abgeschlossen und nach Korrekturen freigegeben** ([reviews/e2_1t_result_review_r1.md](reviews/e2_1t_result_review_r1.md), Antigravity als Nichtautor). Alle fünf Ausgabedateien (`e21t_residual.csv`, `e21t_settings.csv`, `e21t_late_rise.csv`, `e21t_arms.json`, `pool_spread.csv`) bytegleich per SHA-256 reproduziert; alle 96 Restfehler-, 420 Einstellungs-, 96 Anstiegs- und 24 VAL-Rangzeilen unabhängig aus den Rohkurven bestätigt (`0` Abweichungen, `0/16 800` unzulässige S3-Gewinner); `test_e21t.py` und `test_pool_spread.py` 4/4 bestanden (232,9 s).
+- **Korrekturen in den Berichten** · In [09_e2_7.md](09_e2_7.md) wurden die fehlende Metrikeinschränkung `E_arclen` im Adam-Vergleich (bei `E_param` liegt ungekoppeltes TSVEC nach 100 Schritten hinter Adam: VAL 1,14, CONF25 1,07), die Skalenbeschreibung des TSVEC-Kerns (`KERNEL_LENGTH = 0,05` ist der Nenner des quadrierten Abstands gerenderter Bahnpunkte, Längenskala √0,05 ≈ 0,22; Off-Diagonal-k_ij der überwachten Netze 0,42–0,54), die Sensitivitätswerte der Streuungskorrelation (24 Dichten: +0,93 / −0,81; CONF25 6 Arme: +0,94 / −0,60), die Arm-Heterogenität beim späten Anstieg bei β = 100 sowie der β-Hinweis für den ungekoppelten Lauf ergänzt. In [10_rq2_prior.md](10_rq2_prior.md) und der Rangfolge-Tabelle von `09_e2_7.md` wurde der `ray`-Vorbehalt für den ungekoppelten Lauf nachgetragen; [99_abschlussbericht.md](99_abschlussbericht.md) (§4.2, §10, §12) aktualisiert.
+- **Rechenstand** · E1.6 (`e1_6_conf`) um 18:37 Uhr bei 635 von 1 200 Missionen; danach laufen GPU-Folge (W6 V2, E2.6, E2.3, E1.4, E1.5, V3, E1.8) und W8-Achsenläufe automatisch weiter. Keine laufenden Läufe oder fingerprinteten Dateien berührt.
+
 ## 23.12.2026 18:30 MEZ · Claude Code #60 und #97
 
 - **TSVEC-Neumessung (E2.1-T) ausgewertet: Ob der gelernte Start hilft, hängt an der Schwarmkopplung.** Im gekoppelten Schwarm ist dit630 auch mit β = 100 ab 100 Schritten schlechter als der TSP-Start, auf beiden Formsätzen (CONF25: 2,3-facher Restfehler). Rechnen die 16 Kandidaten unabhängig, liegt dit630 vorn (0,73-facher Restfehler nach 100 Schritten).

@@ -185,7 +185,7 @@ Die Tabelle zeigt Fehlerfaktoren für E_arclen. Unter 1 ist das Netz besser. Der
 | 100 | 0,73 [0,62 bis 0,87] | 0,76 [0,65 bis 1,01], p = 0,063 | 0,70 [0,56 bis 0,90], p = 0,001 |
 | 1 000 | 0,86 [0,68 bis 0,96] | 1,02 [0,88 bis 1,13], p = 0,79 | 0,86 [0,66 bis 1,13], p = 0,15 |
 
-- **TSVEC** wurde bei N = 16 als gekoppelter Schwarm mit β = 1 im späten Verlauf schlechter. Die Neumessung E2.1-T (explorativ, Prüfung offen) zeigt: Ob der Prior hier hilft, hängt an der Kopplung. Gekoppelt mit β = 100 ist dit630 nach 100 Schritten schlechter als tsp_fill (CONF25, E_arclen: Faktor 2,31 [1,80 bis 2,54]), mit 16 unabhängigen Kandidaten besser (0,73 [0,63 bis 0,87]). Gegen den ungekoppelt stärksten konventionellen Start (Strahlen, Netz old500) bleibt bei E_arclen nur der Vorteil nach 25 Schritten (0,45 [0,37 bis 0,49]), nach 100 Schritten ist keiner mehr gesichert (Skript und Befehl in 09_e2_7.md).
+- **TSVEC** wurde bei N = 16 als gekoppelter Schwarm mit β = 1 im späten Verlauf schlechter. Die Neumessung E2.1-T (explorativ, [geprüft #119](reviews/e2_1t_result_review_r1.md)) zeigt: Ob der Prior hier hilft, hängt an der Kopplung. Gekoppelt mit β = 100 ist dit630 nach 100 Schritten schlechter als tsp_fill (CONF25, E_arclen: Faktor 2,31 [1,80 bis 2,54]), mit 16 unabhängigen Kandidaten (β = 1) besser (0,73 [0,63 bis 0,87]). Gegen den ungekoppelt stärksten konventionellen Start (Strahlen, Netz old500) bleibt bei E_arclen nur der Vorteil nach 25 Schritten (0,45 [0,37 bis 0,49]), nach 100 Schritten ist keiner mehr gesichert (bei E_param bleibt dort 0,59 repliziert; Skript und Befehl in 09_e2_7.md).
 - **Verhindert der Prior Fehlschläge?** Nicht nachgewiesen. Die registrierte Rettungsquote wurde auf CONF25 nicht bestätigt (p_Holm = 1). (geprüft)
 
 ### 4.3 Rechenzeit (zehn VAL-Formen, je ein Start, beschreibend, geprüft)
@@ -305,7 +305,7 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 | E1.1f, Erholung nach Runden und Informationsmaße | [#109 geprüft](reviews/e1_1f_result_review_r1.md), explorativ auf VAL. CONF25 offen (#110) |
 | E2.1, E2.2, E2.2T, E2.4, E2.5 und gerichtete Tests | [#104 geprüft](reviews/e2_main_result_review_r1.md), gerichtete Auswertung nachträglich präzisiert |
 | E2.7 mit Spitzentest und TSVEC-Diagnose | geprüft |
-| E2.1-T (TSVEC mit β = 100 und ohne Kopplung) | explorativ, Prüfung durch Nichtautor offen |
+| E2.1-T (TSVEC mit β = 100 und ohne Kopplung) | explorativ, [#119 unabhängig geprüft](reviews/e2_1t_result_review_r1.md) |
 | RQ3-Archivanalysen | [W5a geprüft](reviews/w5a_review_r1.md), Reichweite je Aussage in Abschnitt 5 |
 | W6, V1 und Code zu V2 und V3 | [#77 geprüft](reviews/w6_review_r1.md), Ergebnisse zu V2 und V3 offen |
 | Code zu E1.4, E1.5, E2.3, E2.6 | [#91](reviews/e1_4_5_implementation_r1.md) und [#103](reviews/e2_3_6_implementation_r1.md) geprüft, Hauptläufe und Ergebnisprüfungen offen |
@@ -338,6 +338,7 @@ Die Skripte liegen unter `thesis_architecture/research_2026_12/`. Die Aufrufe un
 | 3.1 (nach Runden), 3.3 (gleiches Rundenlimit), 3.5 (Vergleich der Maße) | `analyze_e1_info.py --run e1_1_main_val --out <neu>` | `e1_1f_reviewed/` |
 | 4.1–4.4 (F2a–c, Zeiten, Glattheit) | `analyze_e2.py` und `analyze_directional.py --family F2`, Aufrufe in [Bericht 10](10_rq2_prior.md) | `e2_main/{val,conf,directional}/` |
 | 4.2 (fester Aufwand, Rettungsquote) | `e27_residual.py`, `analyze_e27.py`, Aufrufe in [09_e2_7.md](09_e2_7.md) | `e2_7/` |
+| 4.2 (TSVEC E2.1-T) | `analyze_e21t.py`, `pool_spread.py`, Aufrufe in [09_e2_7.md](09_e2_7.md) | `e2_7/e21t/` |
 | 4.5 (Nebenspitze) | `analyze_peaks.py` | `e2_7/peaks/` |
 | 4.6 | `analyze_w6.py`, Aufruf in [11_w6_varianten.md](11_w6_varianten.md) | `w6/` |
 | 5 (Archive) | `rq3/audit.py`, Aufrufe in [Bericht 05](05_rq3_reanalysis.md) | `rq3/` |

@@ -1,0 +1,38 @@
+# E2.1-T (TSVEC-Neumessung) · unabhängiges Ergebnisreview #119
+
+Antigravity (Nichtautor; Autor von #60, dem E2.1-T-Abschnitt in `09_e2_7.md` und `pool_spread.py` ist Claude Code), 23.12.2026. **Urteil: Nach kleinen Korrekturen freigegeben** als explorative Auswertung (außerhalb der Holm-Familien). Kein blockierender Befund.
+
+## 1. Reproduktion und unabhängige Nachrechnung
+
+Aus `thesis_architecture` auf der CPU mit `CUDA_VISIBLE_DEVICES=-1`, `PYTORCH_NVML_BASED_CUDA_CHECK=1`, `OMP_NUM_THREADS=1`, nur lesend auf den sechs Rohläufen (`e2_1_curves_val`, `e2_1t_tsvec_b100_val`, `e2_1t_tsvec_free_val`, `e2_5_curves_conf`, `e2_5t_tsvec_b100_conf`, `e2_5t_tsvec_free_conf`) in ein frisches temporäres Ausgabeverzeichnis ausgeführt:
+
+- **Bytegleiche Reproduktion aller fünf Dateien** (SHA-256 identisch mit `Kontext/2026-12-19_autonome_forschung/e2_7/e21t/`):
+  - `e21t_residual.csv`: `1ED7D7E9660136BE7099583806BC5906F2A4130410D82AE0DE82C1ACFE4A38FB`
+  - `e21t_settings.csv`: `202EA4B07D415CA3F809A5CAFF6EBB3DC0C1363C2273F2402E72AB8EFCD82F18`
+  - `e21t_late_rise.csv`: `B450EBBA69138EDA801DAD2F2C439EE1A726F2E59ADF816FA7DE7151F19A5FCE`
+  - `e21t_arms.json`: `83B2113069C319EFAA336877FDA02D2E3F32888D7DBD63F797021540BEF023B0`
+  - `pool_spread.csv`: `302E7FF3885B44531047058B5F0526920CC783C1C83D75C147C3FC3784F023E1`
+- **Unabhängige Nachrechnung direkt aus `curves.csv`** (eigenes Skript ohne `analyze_e21t.py`/`e27_residual.py`):
+  - Alle **96/96** Zeilen von `e21t_residual.csv` (Faktoren, Basis-/Netzmediane, `net_better_units`, Wilcoxon-p): `0` Abweichungen (`max |Δ| = 0,00e+00`).
+  - Alle **420/420** Zeilen von `e21t_settings.csv`: `0` Abweichungen (`max |Δ| = 0,00e+00`).
+  - Alle **96/96** Zeilen von `e21t_late_rise.csv`: `0` Abweichungen.
+  - Alle **24/24** VAL-Rangeinträge in `e21t_arms.json` (inkl. Zusammenfassung `A`/`greek_upper_0` zu 24 Dichten): `0` Abweichungen.
+  - **Zulässigkeit:** In allen `16 800` S3-Zeilen der vier neuen E2.1-T-Läufe (`4 800 + 4 800 + 3 600 + 3 600`) trat kein einziger unzulässiger Gewinner auf (`0` Ausfälle durch Grenzverletzung/Startfehler).
+  - **Start-Pool-Paarung & Manifeste:** `s1_max_abs_cp_delta = 0,0` und `s1_max_relative_deviation = 0,0` über alle 16 geordneten Kandidaten in beiden Panels bestätigt; Manifeste (`beta.tsvec`, `tsvec_coupling`, Ziel-, Checkpoint- und Referenzhashes) konsistent mit `e2_1_curves_val` bzw. `e2_5_curves_conf`; `e2_1t_chain.log` endet mit Exit `0`.
+- **Tabellenprüfung im Text:** Alle 24 Tabellenzellen (72 Zahlenwerte) der Haupttabelle in `09_e2_7.md`, alle Angaben zu den neu gewählten Paaren sowie alle übernommenen Werte in `10_rq2_prior.md` und `99_abschlussbericht.md` (§4.2) stimmen auf die gerundeten Stellen mit `e21t_residual.csv`, `e21t_settings.csv` und `e21t_late_rise.csv` überein.
+- **Unit-Tests:** `pytest` für `test_e21t.py` und `test_pool_spread.py` (CPU, `CUDA_VISIBLE_DEVICES=-1`, `PYTORCH_NVML_BASED_CUDA_CHECK=1`, `OMP_NUM_THREADS=1`, frisches `--basetemp`): **4/4 bestanden** in `232,91 s` (Exit `0`).
+
+## 2. Prüfung gegen die Vorab-Festlegungen (`decisions.md` 22.12. 12:42 und 12:49, Reviews #64 und #68)
+
+- **Replikationsregel (eingefrorenes Paar `dit630` gegen `tsp_fill`):** Korrekt je Metrik und Budget angewendet (Vorteil nur bei beiden KIs `< 1`, Nachteil nur bei beiden KIs `> 1`, sonst nicht repliziert). S1 (0 Schritte) bleibt zu Recht außerhalb der Löseraussagen.
+- **Neu gewählte Paare:** Regelkonform allein auf VAL ermittelt (`b100`: `tsp_fill`/`selfsup`; `free`: `ray`/`old500`; `best_baseline_all_four` identisch) und unverändert auf CONF25 übertragen. Der entscheidende Befund, dass der E_arclen-Vorteil ohne Kopplung gegenüber `ray` bereits nach 100 Schritten verschwindet, ist klar herausgearbeitet.
+- **Adam-Vergleich bei gleicher Schrittzahl:** Der Text grenzt korrekt gegen einen Zeitvergleich ab und nennt die fehlende ungekoppelte Adam-Messung.
+
+## 3. Befunde und vorgenommene Korrekturen
+
+- **Mittel (M1, behoben) · Fehlende Metrikeinschränkung im Adam-Vergleich und bei den CONF25-Medianen (`09_e2_7.md`):** Im dritten Punkt unter „Einfluss der Einstellung auf TSVEC selbst“ fehlte bei den Faktoren `0,66` und `0,65` (100 Schritte) sowie `1,07` und `1,08` (1 000 Schritte) der Zusatz „bei E_arclen“. Bei **E_param** hat ungekoppeltes TSVEC mit `dit630` nach 100 Schritten gerade keinen geringeren Restfehler als Adam, sondern einen höheren (VAL `1,14 [1,05–1,46]`, p = 0,049; CONF25 `1,07 [0,99–1,22]`, p = 0,28). Auch im vorigen Punkt (`37,5 / 9,8 / 1,8 × R*`) fehlte nach einem E_param-Satz die Metrikangabe `E_arclen`. Beides in `09_e2_7.md` präzisiert.
+- **Mittel (M2, behoben) · Einheiten-/Skalenfehler in der Kernbeschreibung der Streuungserklärung (`09_e2_7.md`):** Der Text stellte „eine feste Bandbreite von 0,05“ direkt neben RMS-Kontrollpunktabstände (`0,02`, `0,28–0,34`, `0,62`). In `exploration/common/tsvec_svgd.py:169,244` steht `KERNEL_LENGTH = 0,05` jedoch im Nenner des **quadrierten** Abstands gerenderter Bahnpunkte (`exp(−‖X_i(t) − X_j(t)‖² / 0,05)`), was einer euklidischen Längenskala von `√0,05 ≈ 0,224` entspricht (`max |∇k|` bei `√0,025 ≈ 0,158`). Die unabhängige Berechnung der tatsächlichen mittleren Off-Diagonal-Kernwerte auf gerenderten VAL-S1-Bahnen liefert: `tsp_fill`/`lawn` `k_ij = 0,997` (gerenderter RMS `0,012`), `selfsup` `0,939` (`0,054`), `old500`/`dit630`/`unet630` `0,545 / 0,533 / 0,419` (`0,219–0,289`, also mitten im aktiven Kopplungsbereich), `ray`/`rw` `0,160 / 0,173` (`0,509 / 0,503`). Formulierung in `09_e2_7.md` korrigiert.
+- **Klein (m1, behoben) · Sensitivität und Vollständigkeit der post-hoc-Streuungsanalyse (`pool_spread.py`, `09_e2_7.md`):** Die vorsichtige Kausalabgrenzung des Autors („nach Sicht auf die Ergebnisse geprüft, beschreibend“, „Belegt ist die Ursache nicht“) ist angemessen. Zwei Sensitivitäten wurden ergänzt: (a) `pool_spread.py` bildet den Median über 75 VAL-Zellen ohne Zusammenfassung von `A`/`greek_upper_0`; zusammengefasst über 24 Dichten ändern sich die Rangkorrelationen leicht bei gleichem Vorzeichen (`b100`: `+0,93` statt `+0,98`; `free`: `−0,81` statt `−0,83`; `b1`: `+0,69` statt `+0,79`). (b) Auf CONF25 (6 Arme, ohne `lawn` und `rw`) bestätigt sich der positive Zusammenhang bei `β = 100` (`+0,94`, p = 0,0048), während der negative Zusammenhang ohne Kopplung schwächer und nicht signifikant ausfällt (`−0,60`, p = 0,21; `b1`: `+0,71`, p = 0,11).
+- **Klein (m2, behoben) · Abgleich in `10_rq2_prior.md` und der Rangfolge-Tabelle von `09_e2_7.md`:** Beide Stellen erwähnten für den ungekoppelten Lauf nur den Vorteil gegen `tsp_fill`, ohne den Befund zum neu gewählten Paar (`ray`/`old500`: E_arclen-Vorteil nur nach 25 Schritten). Beide Stellen wurden entsprechend präzisiert und sind nun mit `99_abschlussbericht.md` §4.2 konsistent.
+- **Klein (m3, behoben) · Arm-Heterogenität beim späten Anstieg und β-Hinweis (`09_e2_7.md`):** Der gepoolte Anteil bei `β = 100` (`27 %` VAL / `31 %` CONF25; `A` und `greek_upper_0` getrennt gezählt wie in #61) verdeckt, dass `dit630` (`52 % / 49 %`) und `unet630` (`60 % / 55 %`) weiterhin etwa in der Hälfte der Zellen zwischen Schritt 100 und 1 000 steigen, während `tsp_fill` fast immer fällt (`4 % / 8 %`). Außerdem wurde beim Vorzeichenwechsel explizit ergänzt, dass der ungekoppelte Sensitivitätslauf bei `β = 1` lief (`β` kürzt sich ohne Kopplung bis auf `10⁻⁸` heraus; `β = 100` ungekoppelt wurde nicht separat gerechnet, vgl. Review #64).
+- **Klein (m4, behoben) · Reproduktionstabelle und Prüfstatus:** In `99_abschlussbericht.md` §12 fehlte der Eintrag für `analyze_e21t.py` und `pool_spread.py`; ergänzt und Prüfstatus in `09_e2_7.md`, `10_rq2_prior.md`, `99_abschlussbericht.md` (§4.2, §10) und `STATUS.md` aktualisiert.
