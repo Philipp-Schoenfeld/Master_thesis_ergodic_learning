@@ -4,6 +4,11 @@ Letzter Tagesbericht: [23.12.2026](tagesberichte/2026-12-23.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 23.12.2026 10:15 MEZ · Claude Code #117
+
+- **Das unabhängige Review der automatischen GPU-Folge steht noch aus.** Claude Code hat das Skript geschrieben und gibt es deshalb nicht selbst frei. Codex ist ab 27.12. gegen 2:45 Uhr wieder verfügbar. Bis dahin sollten auch die Protokolle aller Stufen vorliegen, an denen Reihenfolge und Überschneidungen geprüft werden.
+- **Zwischenstand** · Die Folge läuft und wartet wie vorgesehen auf E1.6. Im Code geprüft: Ein Neustart nach einem Fehler übernimmt keinen veralteten Exit-Code. BB1 trainiert weiter, neue Ergebnisse gibt es nicht.
+
 ## 23.12.2026 10:10 MEZ · Claude Code #106
 
 - **Die freigegebenen GPU-Läufe starten jetzt ohne Pause nacheinander.** Nach E1.6 folgen automatisch V2, E2.6, E2.3, E1.4, E1.5, V3 und E1.8. Bisher musste jede Stufe von einer eigenen Sitzung gestartet werden. Bei einem Fehler hält die Folge an. Selbsttest mit sieben Fällen bestanden, kein unabhängiges Review.
