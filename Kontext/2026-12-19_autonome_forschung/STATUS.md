@@ -4,6 +4,11 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 23.12.2026 06:52 MEZ · Claude Code #100
+
+- **RQ1-Bestätigung auf CONF25 wartet auf E1.6.** Noch keine Ergebnisse. Regel (22.12., 18:18 Uhr) und geprüfte Auswertung bleiben unverändert, die 12 zugehrigen CPU-Tests bestehen. E1.6 endet voraussichtlich am 24.12. gegen 7 Uhr.
+- **Rechenstand** · BB5 um 06:47 Uhr bei 8 073 von 13 320 Updates, danach BB1. Die Ketten für E2.1-T und E1.6 laufen und warten. Keine neue Kette gestartet, übrige Arbeiten unverändert.
+
 ## 23.12.2026 06:50 MEZ · Claude Code #99
 
 - **E1.4 und E1.5 warten.** Beide sind unabhängig freigegeben. Die Trockenläufe der Missionsbefehle bestehen mit 1 650 und 1 200 geplanten Missionen. Der Start folgt in der registrierten Reihenfolge nach E1.6, W6 V2, E2.6 und E2.3.
