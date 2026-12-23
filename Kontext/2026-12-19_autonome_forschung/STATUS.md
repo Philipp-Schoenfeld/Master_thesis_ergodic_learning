@@ -4,6 +4,12 @@ Letzter Tagesbericht: [23.12.2026](tagesberichte/2026-12-23.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 23.12.2026 10:10 MEZ · Claude Code #106
+
+- **Die freigegebenen GPU-Läufe starten jetzt ohne Pause nacheinander.** Nach E1.6 folgen automatisch V2, E2.6, E2.3, E1.4, E1.5, V3 und E1.8. Bisher musste jede Stufe von einer eigenen Sitzung gestartet werden. Bei einem Fehler hält die Folge an. Selbsttest mit sieben Fällen bestanden, kein unabhängiges Review.
+- **E1.8 (informationsbasierte Vergleichsmethode) wartet als letzte Stufe.** Trockenlauf mit 300 Missionen besteht. Noch keine Ergebnisse.
+- **Zeitplan (Schätzung)** · E1.6 endet am 24.12. gegen 8 Uhr, V2 gegen 11 Uhr, E2.6 gegen 14 Uhr, E2.3 gegen 23:30 Uhr. E1.4 folgt bis 25.12. gegen 17:30 Uhr, E1.5 bis 26.12. gegen 7:30 Uhr, V3 bis etwa 14:30 Uhr, E1.8 bis etwa 17 Uhr.
+- **Rechenstand** · BB1 um 10:05 Uhr bei 5 045 von 13 320 Updates. Übrige Arbeiten unverändert.
 ## 23.12.2026 09:55 MEZ · Claude Code #35
 
 - **Die CONF25-Bestätigung der Architekturstudie (#35) wartet weiter auf die Volltrainings (#34).** Diese haben noch nicht begonnen, das Volltraining setzt Screening und Netzauswahl voraus. Laut Kalender ist #35 vom 10. bis 12.01. an der Reihe. Die vorgezogenen Teile (Vergleichszeilen der bisherigen Netze auf CONF25, Adapter für den Einsatz in RQ1/RQ2) sind fertig.
