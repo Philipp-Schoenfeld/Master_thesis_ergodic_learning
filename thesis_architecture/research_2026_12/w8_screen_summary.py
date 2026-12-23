@@ -22,6 +22,7 @@ import csv
 import json
 import math
 import pathlib
+import re
 import statistics
 import sys
 
@@ -46,7 +47,8 @@ VAL_UNITS = 24
 
 
 def family(candidate: str) -> str:
-    return ''.join(ch for ch in candidate if ch.isalpha())
+    """Letters before the first digit: TR3b belongs to TR, not to a family of its own."""
+    return re.match(r'[A-Za-z]+', candidate).group()
 
 
 def read_rows(path: pathlib.Path) -> list:

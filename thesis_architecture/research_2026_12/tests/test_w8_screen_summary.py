@@ -72,3 +72,7 @@ def test_summary_and_selection(tmp_path):
                    '--expected', 'BB0,BB2,BB3']) == 0
     sel2 = json.loads((out / 'selection.json').read_text())
     assert sel2['R_status'] == 'final' and (out / 'learning_curves.png').exists()
+
+
+def test_family_ignores_variant_suffix():
+    assert [s.family(c) for c in ('BB0', 'CE1', 'TR2', 'TR3b')] == ['BB', 'CE', 'TR', 'TR']

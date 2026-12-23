@@ -4,6 +4,12 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 23.12.2026 03:50 MEZ · Claude Code #33
+
+- **Das Architektur-Screening läuft noch.** BB8 trainiert bis etwa 04:45 Uhr. BB5 und BB1 folgen bis etwa 12:30 Uhr. Eine Netzauswahl gibt es deshalb noch nicht.
+- **Der nächste Schritt ist vorbereitet.** Nach dem Screening wird das beste Netz festgelegt und darauf werden 13 Varianten verglichen (Eingabekodierung, Lernverfahren, Training). Skripte und Kette sind getestet, die Kette ist nicht gestartet. Sie beginnt frühestens nach E1.6. Grobe Schätzung: 21 GPU-Stunden Training plus Auswertung.
+- **Fehler gefunden und behoben:** Eine Trainingsvariante zählte in der Auswahlregel als eigene Familie und hätte dadurch zu Unrecht ins Volltraining kommen können. Bisherige Ergebnisse sind nicht betroffen.
+- Ein unabhängiges Review der neuen Skripte ist angefordert.
 ## 23.12.2026 01:50 MEZ · Claude Code #95, #69
 
 - **AK-Kontrolle bestanden (#95).** Die Auswertung mit dem Attentive Kernel nutzt zwischen zwei Rundenenden eine Näherung. Gegen eine echte Neuanpassung weicht sie im Median um 0,6 % ab, erlaubt waren 5 %. Die bisherigen AK-Kurven bleiben gültig.
