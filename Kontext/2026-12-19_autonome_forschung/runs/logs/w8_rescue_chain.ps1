@@ -1,4 +1,4 @@
-param([string]$Candidate = 'BB7')
+param([string]$Candidate = 'BB7', [string]$Reference = '')   # -Reference: frozen R, needed for axis variants
 Set-Location 'C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture'
 # Registered W8 rescue run (06_w8_plan.md section 8, decisions.md 20.12.2026 item 7 and 22.12.2026 #36):
 # one screening run with lr 3e-5, then the same VAL evaluation as the screening.
@@ -29,6 +29,7 @@ try {
     Wait-Free
     $a = @('-m', 'research_2026_12.w8_rescue', '--candidate', $Candidate, '--seed', '42', '--max_updates', '13320',
            '--max_minutes', '120', '--device', 'cuda')
+    if ($Reference) { $a += @('--reference', $Reference) }
     if (Test-Path "$runDir/checkpoint_last.pt") { $a += '--resume' }
     Write-Output "[rescue] train invocation $i start $(Get-Date -Format o)"
     & $py @a | Out-Host

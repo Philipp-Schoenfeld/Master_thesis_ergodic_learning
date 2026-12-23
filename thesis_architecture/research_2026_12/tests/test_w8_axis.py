@@ -17,6 +17,8 @@ def _write(d, cand, scale, ms, reference=None, early=1.0):
         rows = _rows(cand, scale, protocol)
         for r in rows:
             r['reference'] = reference or ''
+            r['run'] = d.name
+            r['sample_steps'] = '1' if cand in ('GF3', 'GF4', 'GF5') else '16'
             if protocol == 'reduced' and int(r['snapshot']) == ax.RESCUE_SNAPSHOT:
                 r[ax.RESCUE_COL] *= early
         with open(p / 'rows.csv', 'w', newline='', encoding='utf-8') as fh:
@@ -98,3 +100,48 @@ def test_eval_flags_exist():
     text = open(eval_w8.__file__, encoding='utf-8').read()
     for flag in ('--run_dir', '--shape_set', '--snapshots', '--protocol', '--steps', '--device'):
         assert f"'{flag}'" in text
+
+
+def test_refuse_partial_rescue_trigger(screen):
+    runs = s.load_runs(screen / 'w8', 42)
+    rows = runs['BB7']['reduced']
+    rows.remove(next(r for r in rows if int(r['snapshot']) == 3996))
+    with pytest.raises(ax.AxisError, match='rescue snapshot'):
+        ax.choose_reference(runs, {}, n_boot=50)
+
+
+def test_compare_applies_exclusions_and_rescue(tmp_path):
+    root = tmp_path / 'w8'
+    _write(root / 'BB2-s42', 'BB2', 1, 100)
+    for cand, scale in [('GF2', .65), ('CE3', .70), ('TR2', .80), ('TR1', .4)]:
+        _write(root / f'{cand}-s42', cand, scale, 100, 'BB2', early=3 if cand == 'CE3' else 1)
+    runs = s.load_runs(root, 42)
+    summary = ax.compare(runs, None, 'BB2', n_boot=50)['summary']
+    assert summary['sys1_components'] == ['GF2'] and summary['sys1_excluded'] == ['CE3', 'TR2']
+    assert summary['rescue_missing'] == ['CE3'] and summary['locked_missing'] == ['TR1']
+    _write(tmp_path / 'rescue' / 'CE3-s42-lr3e-5', 'CE3', .50, 100, 'BB2')
+    result = ax.compare(runs, None, 'BB2', n_boot=50, rescues=ax.load_rescues(tmp_path / 'rescue'))
+    assert result['summary']['rescue_replaced'] == ['CE3']
+    assert result['summary']['sys1_components'] == ['CE3', 'TR2']
+    runs['GF2']['full'][0]['sample_steps'] = '2'
+    with pytest.raises(ax.AxisError, match='step count'):
+        ax.compare(runs, None, 'BB2', n_boot=50)
+
+
+@pytest.mark.parametrize('steps', ax.FEW_STEPS)
+def test_backbone_few_step_dispatch(tmp_path, steps, monkeypatch):
+    # Reach the real evaluator's budget check and verify its live configuration before model I/O.
+    d = tmp_path / 'BB2-s42'
+    monkeypatch.setattr(eval_w8, 'load_shapes', lambda *_: [])
+    d.mkdir()
+    cfg = dict(candidate='BB2', recipe=dict(seed=42))
+    (d / 'manifest.json').write_text(json.dumps(dict(identity=dict(config=cfg), fingerprint='test')))
+    cmd = ax.few_step_evals(d, True)[ax.FEW_STEPS.index(steps)]
+    assert cmd[:3] == ['-m', 'research_2026_12.w8_axis', 'eval_w8_reference']
+    with pytest.raises(SystemExit, match='no snapshots'):
+        ax.main(cmd[2:] + ['--device', 'cpu'])
+    assert eval_w8.STEPS == 16 and not (d / 'eval/VAL_full_raw').exists()
+    man = json.loads((d / f'eval/VAL_full_raw_steps{steps}/manifest.json').read_text())
+    assert man['identity']['config']['steps'] == steps
+    assert man['identity']['config']['candidate'] == 'BB2'
+    assert 'w8_axis.py' in man['identity']['code']

@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import pathlib
 import sys
 import time
@@ -67,8 +68,32 @@ def load_rescues(rescue_dir: pathlib.Path) -> dict:
         if path.is_file():
             rows = summ.read_rows(path)
             if summ.complete(rows):
-                out[d.name.split('-s42')[0]] = dict(dir=d, full=rows, reduced=[], train=summ.train_info(d))
+                name = d.name.split('-s42')[0]
+                _check_rows(rows, name, d.name)
+                out[name] = dict(dir=d, full=rows, reduced=[], train=summ.train_info(d))
     return out
+
+
+def _check_rows(rows, candidate, run_name):
+    steps = '1' if candidate in ('GF3', 'GF4', 'GF5') else '16'
+    if any((r['candidate'], r['run'], r['shape_set'], r['weights'], r.get('sample_steps')) !=
+           (candidate, run_name, 'VAL', 'raw', steps) for r in rows):
+        raise AxisError(f'wrong screening run, protocol or step count for {run_name}')
+
+
+def _check_screen(run, candidate, shapes):
+    """A partial snapshot must never trigger or suppress a rescue."""
+    name = f'{candidate}-s{SEEDS.get(candidate, 42)}'
+    _check_rows(run['full'], candidate, name)
+    if {r['shape'] for r in run['full']} != shapes:
+        raise AxisError(f'unpaired VAL panel for {candidate}')
+    rows = [r for r in run['reduced'] if int(r['snapshot']) == RESCUE_SNAPSHOT]
+    _check_rows(rows, candidate, name)
+    if (len(rows) != 25 or {r['shape'] for r in rows} != shapes
+            or any(not r.get(RESCUE_COL) or not math.isfinite(float(r[RESCUE_COL]))
+                   or float(r[RESCUE_COL]) <= 0 or r['early_iters'] != '25' or r['final_iters'] != '25'
+                   for r in rows)):
+        raise AxisError(f'incomplete or invalid rescue snapshot for {candidate}')
 
 
 def choose_reference(runs: dict, rescues: dict, expected=summ.BACKBONES, n_boot: int = 10_000) -> dict:
@@ -77,6 +102,11 @@ def choose_reference(runs: dict, rescues: dict, expected=summ.BACKBONES, n_boot:
                or not any(int(r['snapshot']) == RESCUE_SNAPSHOT for r in runs[c]['reduced'])]
     if missing:
         raise AxisError(f'backbone screening incomplete: {missing}')
+    shapes = {r['shape'] for r in runs[expected[0]]['full']}
+    for c, run in runs.items():
+        _check_screen(run, c, shapes)
+        if not 0 < float(run['train'].get('infer_ms_median', 0)) < math.inf:
+            raise AxisError(f'missing warm inference time for {c}')
     curve_rows = summ.curves(runs)
 
     def rank(pool):
@@ -89,6 +119,9 @@ def choose_reference(runs: dict, rescues: dict, expected=summ.BACKBONES, n_boot:
         raise AxisError(f'registered rescue run (lr 3e-5) missing for {missing}: {triggered}')
     merged, replaced = dict(runs), []
     for c in triggered:
+        if ({r['shape'] for r in rescues[c]['full']} != shapes
+                or not 0 < float(rescues[c]['train'].get('infer_ms_median', 0)) < math.inf):
+            raise AxisError(f'incomplete rescue for {c}')
         if rank({**runs, c: rescues[c]})[1][c] < q_original[c]:
             merged[c] = rescues[c]
             replaced.append(c)
@@ -126,9 +159,35 @@ def _eval(run_dir, *extra) -> list:
     return ['-m', 'research_2026_12.w8.eval_w8', '--run_dir', str(run_dir), '--shape_set', 'VAL', *extra]
 
 
-def few_step_evals(run_dir) -> list:
+def few_step_evals(run_dir, reference=False) -> list:
     """Extra evaluations of the last snapshot with 1, 2 and 4 steps (never used for selection)."""
-    return [_eval(run_dir, '--snapshots', str(UPDATES), '--protocol', 'full', '--steps', str(s)) for s in FEW_STEPS]
+    prefix = ['-m', 'research_2026_12.w8_axis', 'eval_w8_reference'] if reference else _eval(run_dir)[:2]
+    return [prefix + ['--run_dir', str(run_dir), '--shape_set', 'VAL', '--snapshots', str(UPDATES),
+                      '--protocol', 'full', '--steps', str(s)] for s in FEW_STEPS]
+
+
+def eval_w8_reference(argv):
+    """Run the unchanged evaluator with a process-local default step budget for the CFM control."""
+    from research_2026_12.w8 import eval_w8
+
+    args = eval_w8.parse_args(argv)
+    candidate, recipe = eval_w8.run_candidate(args.run_dir)
+    if (candidate not in summ.BACKBONES or recipe['seed'] != 42 or args.steps not in FEW_STEPS
+            or args.snapshots != str(UPDATES) or args.weights != 'raw' or args.shape_set != 'VAL'
+            or args.protocol != 'full' or args.out_dir is not None or args.smoke
+            or args.refine_iters != 200 or args.n_shapes != 25):
+        raise AxisError('expected the seed-42 backbone at 13320, full VAL, 1/2/4 steps')
+    args.out_dir = args.run_dir / 'eval' / f'VAL_full_raw_steps{args.steps}'
+    # eval_w8 only accepts non-default budgets for GF2. Keep the actual backbone identity,
+    # include this adapter in the fingerprint, and never write to VAL_full_raw.
+    steps, files = eval_w8.STEPS, eval_w8.code_files
+    try:
+        eval_w8.STEPS = args.steps
+        eval_w8.code_files = lambda: {**files(), 'w8_axis.py': pathlib.Path(__file__)}
+        print(eval_w8.evaluate(args))
+    finally:
+        eval_w8.STEPS, eval_w8.code_files = steps, files
+    return 0
 
 
 def jobs(reference: str, include_tr1: bool = False, out_root=RUNS) -> list:
@@ -140,7 +199,7 @@ def jobs(reference: str, include_tr1: bool = False, out_root=RUNS) -> list:
         evals = [_eval(run_dir, '--snapshots', 'late', '--protocol', 'full'),
                  _eval(run_dir, '--snapshots', 'all', '--protocol', 'reduced')]
         if cand == 'GF2':   # few-step family: the same step counts for R make the comparison fair
-            evals += few_step_evals(run_dir) + few_step_evals(pathlib.Path(out_root) / f'{reference}-s42')
+            evals += few_step_evals(run_dir) + few_step_evals(pathlib.Path(out_root) / f'{reference}-s42', True)
         out.append(dict(candidate=cand, reference=reference, seed=seed, run_name=name, run_dir=str(run_dir),
                         train_args=['-m', 'research_2026_12.w8.train_w8', '--candidate', cand, '--reference',
                                     reference, '--seed', str(seed)],
@@ -148,13 +207,33 @@ def jobs(reference: str, include_tr1: bool = False, out_root=RUNS) -> list:
     return out
 
 
-def compare(runs: dict, seed_replication: dict | None, reference: str, n_boot: int = 10_000) -> dict:
+def compare(runs: dict, seed_replication: dict | None, reference: str, n_boot: int = 10_000,
+            *, include_tr1=False, rescues=None) -> dict:
     """Paired per-unit ratios to R (Q and Q_param) and the SYS1 components."""
     if reference not in runs or not summ.complete(runs[reference]['full']):
         raise AxisError(f'incomplete panel of the reference {reference}')
-    pool = {c: r for c, r in runs.items() if c in ORDER + LOCKED and c not in SEEDS}
+    eligible = ORDER + (LOCKED if include_tr1 else ())
+    pool = {c: r for c, r in runs.items() if c in eligible and c not in SEEDS}
     if seed_replication is not None:
         pool['TR3a'] = seed_replication
+    shapes = {r['shape'] for r in runs[reference]['full']}
+    _check_screen(runs[reference], reference, shapes)
+    for cand, run in pool.items():
+        if summ.complete(run['full']):
+            _check_screen(run, cand, shapes)
+            if {r.get('reference') for r in run['reduced'] + run['full']} != {reference}:
+                raise AxisError(f'{cand} was trained on a different reference than {reference}')
+    screened = {c: r for c, r in pool.items() if c not in SEEDS and summ.complete(r['full'])}
+    triggered = rescue_triggers(summ.curves({reference: runs[reference], **screened}), reference)
+    rescues = rescues or {}
+    replaced = []
+    for c in triggered.keys() & rescues.keys():
+        retry = rescues[c]
+        if {r.get('reference') for r in retry['full']} != {reference}:
+            raise AxisError(f'unpaired rescue for {c}')
+        if summ.table({c: retry}, n_boot)[0][summ.Q_COL] < summ.table({c: pool[c]}, n_boot)[0][summ.Q_COL]:
+            pool[c] = retry
+            replaced.append(c)
     base = {c: summ.unit_values(runs[reference]['full'], c) for c in summ.Q_COLS[:2]}
     rows, incomplete = [], []
     for cand, run in sorted(pool.items()):
@@ -175,21 +254,35 @@ def compare(runs: dict, seed_replication: dict | None, reference: str, n_boot: i
     for r in sorted(rows, key=lambda r: r['q_ratio']):
         if r['role'] == 'candidate' and r['q_hi'] < 1:
             winners.setdefault(r['axis'], r['candidate'])
-    expected = [c for c in ORDER if c not in pool or c in incomplete]
+    # Apply the exclusions in variants.adapt and data.make_batch in increasing ratio order.
+    kept, excluded = [], []
+    for c in winners.values():
+        combo = set(kept + [c])
+        dense = bool(combo & {'CE2', 'CE3', 'CE4'})
+        conflict = (('GF2' in combo and any(x.startswith('CE') for x in combo))
+                    or (any(x.startswith('GF') for x in combo) and (dense or 'TR2' in combo))
+                    or (dense and 'TR1' in combo))
+        (excluded if conflict else kept).append(c)
+    expected = [c for c in eligible if c not in pool or c in incomplete]
+    pending = sorted(triggered.keys() - rescues.keys())
     return dict(rows=rows, summary=dict(
-        reference=reference, sys1_components=sorted(winners.values()), sys1_needed=len(winners) > 1,
-        missing=expected, locked_missing=[c for c in LOCKED if c not in pool or c in incomplete],
-        status='provisional' if expected else 'complete'))
+        reference=reference, sys1_components=sorted(kept), sys1_needed=len(kept) > 1,
+        sys1_excluded=excluded, rescue_triggers=triggered, rescue_missing=pending, rescue_replaced=sorted(replaced),
+        missing=expected, locked_missing=[] if include_tr1 else list(LOCKED),
+        status='provisional' if expected or pending else 'complete'))
 
 
 def main(argv=None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == 'eval_w8_reference':
+        return eval_w8_reference(argv[1:])
     ap = argparse.ArgumentParser(description='W8 axis screening: freeze R, job list, comparison with R.')
     ap.add_argument('command', choices=['freeze', 'plan', 'compare'])
     ap.add_argument('--runs_dir', type=pathlib.Path, default=RUNS)
     ap.add_argument('--rescue_dir', type=pathlib.Path, default=RESCUE_RUNS)
     ap.add_argument('--reference_file', type=pathlib.Path, default=REFERENCE_FILE)
     ap.add_argument('--decision', default='', help='freeze: pointer to the decisions.md entry (required)')
-    ap.add_argument('--include_tr1', action='store_true', help='plan: TR1 was released by an independent review')
+    ap.add_argument('--include_tr1', action='store_true', help='plan/compare: TR1 was released by an independent review')
     ap.add_argument('--out_dir', type=pathlib.Path, help='compare: folder for axis_vs_R.csv and axis_summary.json')
     ap.add_argument('--n_boot', type=int, default=10_000)
     args = ap.parse_args(argv)
@@ -209,7 +302,7 @@ def main(argv=None) -> int:
         if args.out_dir is None:
             ap.error('compare needs --out_dir')
         res = compare(summ.load_runs(args.runs_dir, 42), summ.load_runs(args.runs_dir, 43).get('TR3a'), reference,
-                      args.n_boot)
+                      args.n_boot, include_tr1=args.include_tr1, rescues=load_rescues(args.rescue_dir))
     except AxisError as err:
         print(json.dumps(dict(error=str(err))))
         return 3
