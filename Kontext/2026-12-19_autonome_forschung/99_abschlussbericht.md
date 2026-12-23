@@ -308,7 +308,7 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 | RQ3-Archivanalysen | [W5a geprüft](reviews/w5a_review_r1.md), Reichweite je Aussage in Abschnitt 5 |
 | W6, V1 und Code zu V2 und V3 | [#77 geprüft](reviews/w6_review_r1.md), Ergebnisse zu V2 und V3 offen |
 | Code zu E1.4, E1.5, E2.3, E2.6 | [#91](reviews/e1_4_5_implementation_r1.md) und [#103](reviews/e2_3_6_implementation_r1.md) geprüft, Hauptläufe und Ergebnisprüfungen offen |
-| W8 | BB4–BB8 nur [vom Mitautor geprüft](reviews/w8_backbones_review_r1.md), Urteil eines Nichtautors **offen**. TR1 **offen**. Zwischenergebnisse des Screenings ungeprüft (Abschnitt 6) |
+| W8 | BB4–BB8, TR1 und TR3b [#111 unabhängig durch Antigravity geprüft und freigegeben](reviews/w8_backbones_review_antigravity_r1.md) (mit Nutzungs-/Deutungsauflagen für BB5, BB7, BB8 und TR1). Rechenweg des Zwischenstands [#116 geprüft](reviews/w8_report_analysis_review_r1.md); Screening-Ergebnis und Architekturentscheidung offen (Abschnitt 6) |
 | E1.8 | [Implementierung #105 geprüft](reviews/e1_8_implementation_r1.md), Lauf und Ergebnisprüfung offen |
 | dieser Bericht | [Entwurf vor E1.6 geprüft](reviews/final_draft_review_r1.md). Endfassung mit neuen Daten offen |
 

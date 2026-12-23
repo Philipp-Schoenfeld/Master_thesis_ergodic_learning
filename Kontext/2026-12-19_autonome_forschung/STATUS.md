@@ -4,6 +4,14 @@ Letzter Tagesbericht: [23.12.2026](tagesberichte/2026-12-23.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 23.12.2026 11:55 MEZ · Antigravity #111
+
+- **W8 · BB4–BB8, TR1 und TR3b unabhängig geprüft und freigegeben** ([Review #111](reviews/w8_backbones_review_antigravity_r1.md), Antigravity als echter Nichtautor). Alle 144 W8-CPU-Tests (11 Suiten, `test_w8_backbones` unmaskiert 29/29) bestanden. Kein blockierender Fehler, kein Backbone muss neu gerechnet werden; der Vorbehalt für das Einfrieren von `R` entfällt.
+- **TR1 entsperrt (mit Deutungsauflage `AG-M3`):** Technisch sauber (0/7 680 Rückfälle, 0/6 816 unzulässige Trainingsbahnen, 0,03 % leichte Partikel geklemmt) und darf per `-IncludeTR1` / `--include_tr1` im Achsen-Screening laufen. Unsere Sonde auf den echten LM-Daten zeigt aber: **39,9 %** aller Beispiele (und **51–52 %** bei `flat`, `gmm`, `gmm_complex`) landen im geschrumpften 7. Versuch (`scale ∈ [0,75; 0,80]`, `rot ∈ ±5°`), wodurch die mediane Bahnskala über alle Familien von ~1,00 auf 0,80–0,86 sinkt. TR1 prüft damit das geänderte Gesamtrezept, keine isolierte Clamping-Ablation; Anteil `tries >= 7` je Familie aus `train_log.jsonl` mitberichten.
+- **Neue Nebenbefunde BB5 / BB8 / TR3b:** In BB5 haben die 384 verworfenen Query-Zeilen im letzten Kontextblock (`blocks.3.c_stream.qkv[:384]`, 147 840 Parameter) dauerhaft Gradient 0 (unkritisch, 20,14 Mio. aktive Parameter), und QK-Norm fehlt (in FP32 stabil). Bei BB8 ist die gemessene Laufzeit (`3,57 s/Update`) als reiner PyTorch-Schleifen-Overhead abzugrenzen. `ArcLoss` (TR3b) bleibt auch auf Null-Längen-Segmenten gradientenstabil (0 NaNs).
+- **Rechenstand** · BB1 um 11:47 Uhr bei 9 415 von 13 320 Updates (`1,295 s/Update`, Trainingsende gegen 13:12 Uhr, Screening gegen 13:30 Uhr). Freier Speicher auf C: 49,4 GiB. Keine Kette geändert oder gestartet, keine fingerprintete Datei bearbeitet.
+- **Nächste Schritte** · Nach BB1 `R` einfrieren (#33), während E2.1-T, E1.6 und die automatische GPU-Folge (`V2 → E2.6 → E2.3 → E1.4 → E1.5 → V3 → E1.8`) laufen. #117 (Review der GPU-Folge) wartet auf die abgeschlossenen Stufenprotokolle.
+
 ## 23.12.2026 10:15 MEZ · Claude Code #117
 
 - **Das unabhängige Review der automatischen GPU-Folge steht noch aus.** Claude Code hat das Skript geschrieben und gibt es deshalb nicht selbst frei. Codex ist ab 27.12. gegen 2:45 Uhr wieder verfügbar. Bis dahin sollten auch die Protokolle aller Stufen vorliegen, an denen Reihenfolge und Überschneidungen geprüft werden.
