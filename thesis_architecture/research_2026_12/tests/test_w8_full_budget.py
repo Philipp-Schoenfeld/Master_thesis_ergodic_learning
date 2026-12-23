@@ -1,6 +1,7 @@
 """Tests for the W8.3b full-budget planner, the cluster task table and the sbatch dry run."""
 from __future__ import annotations
 
+import csv
 import json
 import os
 import pathlib
@@ -192,10 +193,11 @@ def test_code_hash_tracks_every_fingerprinted_source(tmp_path, monkeypatch, caps
     monkeypatch.setattr(eval_w8, 'code_files', lambda: {'b.py': b})
     h0 = fb.code_hash()
     assert h0 == fb.code_hash() and len(h0) == 64
-    b.write_text('y = 2\n', encoding='utf-8')
+    # Different lengths: file_sha256 caches per (path, size, mtime) and two writes can share a clock tick.
+    b.write_text('y = 22\n', encoding='utf-8')
     h1 = fb.code_hash()
     assert h1 != h0
-    a.write_text('x = 2\n', encoding='utf-8')
+    a.write_text('x = 22\n', encoding='utf-8')
     assert fb.code_hash() not in (h0, h1)
     # the CLI needs no frozen selection for this command
     assert fb.main(['codehash', '--selection', str(tmp_path / 'none.json')]) == 0
@@ -255,7 +257,8 @@ def test_sbatch_script_syntax():
 def test_validate_final_panel():
     job = fb.jobs(sel())[2]
     row = dict(candidate='CE1', reference='BB2', run='CE1-s42', weights='raw', shape_set='VAL',
-               snapshot='119880', early_iters='25', final_iters='200', q_e_arc_it200='0.1', qp_e_par_it200='0.2',
+               snapshot='119880', sample_steps='16', early_iters='25', final_iters='200',
+               q_e_arc_it200='0.1', qp_e_par_it200='0.2',
                q_e_arc_it25='0.3', qp_e_par_it25='0.4')
     panel = [dict(row, shape=str(i)) for i in range(25)]
     names = {r['shape'] for r in panel}
@@ -263,6 +266,186 @@ def test_validate_final_panel():
     for invalid in [panel[:-1], panel + panel[:1]] + [
             panel[:-1] + [dict(panel[-1], **change)] for change in
             [dict(reference='BB1'), dict(snapshot=13320), dict(final_iters='10'), dict(q_e_arc_it200='nan'),
+             dict(sample_steps='4'),
              dict(run='CE1-s44'), dict(weights='ema0.999')]]:
         with pytest.raises(ValueError):
             fb.validate_panel(invalid, job, 'raw', names)
+
+    for candidate in ('GF2', 'GF3', 'GF4', 'GF5'):
+        steps = '16' if candidate == 'GF2' else '1'
+        variant = dict(job, candidate=candidate, run_name=candidate + '-s42')
+        rows = [dict(r, candidate=candidate, run=variant['run_name'], sample_steps=steps) for r in panel]
+        fb.validate_panel(rows, variant, 'raw', names)
+        with pytest.raises(ValueError):
+            fb.validate_panel([dict(r, sample_steps='4') for r in rows], variant, 'raw', names)
+
+
+def test_frozen_selection_must_match_both_screening_decisions():
+    selection = sel()
+    selection['candidates'][0]['reference'] = None
+    ref = dict(frozen=True, reference='BB2', rescue_replaced=['BB3'])
+    comparison = dict(reference='BB2', status='complete', missing=[], rescue_missing=[],
+                      locked_missing=['TR1'], rescue_replaced=['CE1'])
+    for entry in selection['candidates'][2:]:
+        with pytest.raises(fb.SelectionError, match='learning rate'):
+            fb.verify_screen(selection, ref, comparison)
+        entry['lr'] = 3e-5
+    fb.verify_screen(selection, ref, comparison)
+    for change in (dict(status='provisional'), dict(rescue_missing=['GF1']),
+                   dict(locked_missing=['CE1']), dict(reference='BB3'), dict(rescue_replaced=[])):
+        with pytest.raises(fb.SelectionError):
+            fb.verify_screen(selection, ref, dict(comparison, **change))
+    with pytest.raises(fb.SelectionError, match='SYS1'):
+        fb.verify_screen(selection, ref, dict(comparison, sys1_needed=True))
+    fb.verify_screen(dict(selection, sys1_decision='decisions.md, x'), ref,
+                     dict(comparison, sys1_needed=True))
+    for change in (dict(lr=0.01), dict(lr='3e-5'), dict(candidate='TR3a')):
+        selection['candidates'][2] = dict(dict(candidate='CE1', reference='BB2'), **change)
+        with pytest.raises(fb.SelectionError):
+            fb.validate_selection(selection)
+
+
+def test_rescue_winner_keeps_rate_and_directory_across_seeds(tmp_path, monkeypatch):
+    from fingerprint import fingerprint_of
+    from research_2026_12 import w8_rescue
+    monkeypatch.setattr(train_w8, 'w8data_db_sha', lambda db: 'mock-db')
+    selection = sel()
+    entry = selection['candidates'][2]
+    entry['lr'] = 3e-5
+    root = tmp_path / 'w8'
+    retry = tmp_path / 'w8_rescue'
+    name = 'CE1-s42-lr3e-5'
+    ident = fb.expected_identity(entry, 42, name, retry)
+    assert ident['config']['recipe']['lr'] == 3e-5
+    _fake_manifest(retry, name, fingerprint_of(ident), ident)
+    jobs = fb.jobs(selection, root, resolve=True)
+    assert jobs[2]['mode'] == 'continue_screening'
+    fb.check_existing(jobs[2])
+    for job in jobs[2::4]:
+        assert job['train_args'][1] == 'research_2026_12.w8_rescue'
+        args = train_w8.parse_args(job['train_args'][2:])
+        assert w8_rescue.make_recipe(args).lr == job['lr'] == 3e-5
+        assert pathlib.Path(job['run_dir']) == retry / f'CE1-s{job["seed"]}-lr3e-5'
+        assert all(job['run_dir'] in ea for ea in job['eval_args'])
+    assert train_w8.make_recipe(args).lr == 1e-4
+    path = retry / name / 'manifest.json'
+    original = path.read_text(encoding='utf-8')
+    stale = json.loads(original)
+    stale['identity']['config']['recipe']['lr'] = 1e-4
+    path.write_text(json.dumps(stale), encoding='utf-8')
+    with pytest.raises(fb.SelectionError, match='incompatible'):
+        fb.check_existing(jobs[2])
+    path.write_text(original, encoding='utf-8')
+    monkeypatch.setattr(train_w8, 'w8data_db_sha', lambda db: 'different-db')
+    with pytest.raises(fb.SelectionError, match='incompatible'):
+        fb.check_existing(jobs[2])
+    new = fb.jobs(selection, root, resolve=True)[2]
+    assert new['run_name'] == name + '-full'
+
+
+@pytest.mark.skipif(BASH is None, reason='no bash available')
+def test_rescue_table_dry_run(tmp_path):
+    selection = sel()
+    selection['candidates'][2]['lr'] = 3e-5
+    table = tmp_path / 'retry.tsv'
+    fb.write_table(fb.jobs(selection, tmp_path / 'w8'), table)
+    result = subprocess.run([BASH, SBATCH.as_posix(), table.as_posix()],
+                            env=dict(os.environ, DRY_RUN='1', SLURM_ARRAY_TASK_ID='6'),
+                            capture_output=True, text=True, timeout=60, check=True)
+    assert 'research_2026_12.w8_rescue --candidate CE1 --reference BB2 --seed 43' in result.stdout
+    assert 'runs/w8_rescue/CE1-s43-lr3e-5/eval/' in result.stdout
+    assert 'srun' not in result.stdout
+
+
+def test_full_chain_requires_all_final_panels_and_learning_curve(tmp_path):
+    job = fb.jobs(sel(), tmp_path)[0]
+    root = pathlib.Path(job['run_dir'])
+    (root / 'snapshots').mkdir(parents=True)
+    shapes = {str(i) for i in range(25)}
+    row = dict(candidate='BB0', run=job['run_name'], shape_set='VAL', snapshot=119880, sample_steps=16,
+               early_iters=25, final_iters=200, q_e_arc_it200=0.1, qp_e_par_it200=0.2,
+               q_e_arc_it25=0.3, qp_e_par_it25=0.4)
+
+    def write(folder, rows):
+        path = root / 'eval' / folder / 'rows.csv'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open('w', newline='', encoding='utf-8') as f:
+            writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+
+    for weight in fb.EVAL_WEIGHTS:
+        write(f'VAL_full_{weight}_final', [dict(row, weights=weight, shape=s) for s in shapes])
+    reduced = []
+    for step in train_w8.Recipe().milestones:
+        (root / 'snapshots' / f'u{step:06d}.pt').touch()
+        reduced.extend(dict(row, weights='raw', shape=s, snapshot=step, final_iters=25) for s in shapes)
+    write('VAL_reduced_raw', reduced)
+    fb.check_outputs(job, shapes)
+    write('VAL_reduced_raw', reduced[25:])
+    with pytest.raises(ValueError, match='incomplete'):
+        fb.check_outputs(job, shapes)
+
+
+@pytest.mark.skipif(os.name != 'nt', reason='Windows GPU queue')
+def test_full_chain_guards_without_launching_jobs(tmp_path):
+    """Load only the guard definitions. Simulate a request arriving during the hash check."""
+    chain = fb.KONTEXT / 'runs/logs/w8_full_chain.ps1'
+    script = r"""
+$ErrorActionPreference = 'Stop'
+$queue = $env:W8_TEST_DIR
+$errors = $null
+$ast = [Management.Automation.Language.Parser]::ParseFile($env:W8_CHAIN, [ref]$null, [ref]$errors)
+if ($errors) { throw $errors }
+$guards = $ast.FindAll({param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and
+                         $n.Name -in 'Test-GpuBusy','Assert-Safe','Test-TrainingComplete'}, $true)
+foreach ($f in $guards) { . ([scriptblock]::Create($f.Extent.Text)) }
+$pattern = $ast.Find({param($n) $n -is [Management.Automation.Language.AssignmentStatementAst] -and
+                      $n.Left.VariablePath.UserPath -eq 'pattern'}, $true).Right.Expression.Value
+function Get-CimInstance {
+  if ($script:process -eq 'fail') { throw 'simulated query error' }
+  [pscustomobject]@{CommandLine = $script:process}
+}
+foreach ($case in 'fail','run_blind_gpmi','run_blind_extensions','w8_rescue','w8.train_w8','eval_w8',
+                  'run_w6','w8_confirm','time_end_to_end','eval_w8_reference') {
+  $script:process = $case
+  if (-not (Test-GpuBusy)) { throw "missed $case" }
+}
+$script:process = 'relay_detach.py -- run_w6'
+if (Test-GpuBusy) { throw 'detacher must not count as a runner' }
+$job = [pscustomobject]@{run_dir=$queue; candidate='BB3'; seed=42}
+New-Item -ItemType Directory "$queue/snapshots" | Out-Null
+[IO.File]::WriteAllText("$queue/snapshots/u119880.pt", 'stub')
+if (Test-TrainingComplete $job) { throw 'snapshot only' }
+foreach ($reason in 'time_budget','signal','done') {
+  $s = @{step=119880; stop_at=119880; reason=$reason; seed=42; candidate='BB3'}
+  $s | ConvertTo-Json -Compress | Add-Content "$queue/summaries.jsonl"
+  if ((Test-TrainingComplete $job) -ne ($reason -eq 'done')) { throw 'wrong completion state' }
+}
+$job.seed = 44
+if (Test-TrainingComplete $job) { throw 'wrong seed' }
+$codeHash0 = 'hash'
+$script:hashes = 0
+$script:sleeps = @()
+function Get-FreeGiB { return 50 }
+function Get-FullHash {
+  $script:hashes++
+  if ($script:hashes -eq 1) { [IO.File]::WriteAllText("$queue/urgent.request", 'test') }
+  return $codeHash0
+}
+function Start-Sleep {
+  param($Seconds)
+  $script:sleeps += $Seconds
+  if ($script:sleeps.Count -gt 3) { throw 'unexpected extra wait' }
+  if ($Seconds -eq 300) { Remove-Item -LiteralPath "$queue/urgent.request" }
+}
+Assert-Safe 'simulation'
+if (($script:sleeps -join ',') -ne '45,300,45' -or $script:hashes -ne 2) { throw 'missing recheck' }
+function Get-FreeGiB { return 19.99 }
+function Write-Status($obj) { if ($obj.stage -ne 'disk_guard') { throw 'wrong guard' } }
+$script:sleeps = @()
+Assert-Safe 'low space'
+"""
+    cmd = ['powershell.exe', '-NoProfile', '-NonInteractive', '-Command', script]
+    env = dict(os.environ, W8_TEST_DIR=str(tmp_path), W8_CHAIN=str(chain))
+    assert subprocess.run(cmd, env=env, timeout=30).returncode == 5

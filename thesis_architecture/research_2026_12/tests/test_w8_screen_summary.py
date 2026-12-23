@@ -76,3 +76,20 @@ def test_summary_and_selection(tmp_path):
 
 def test_family_ignores_variant_suffix():
     assert [s.family(c) for c in ('BB0', 'CE1', 'TR2', 'TR3b')] == ['BB', 'CE', 'TR', 'TR']
+
+
+def test_training_clock_keeps_checkpoint_overhead_but_excludes_idle_gaps(tmp_path):
+    segments = [dict(step=2, wall_seconds_invocation=5), dict(step=4, wall_seconds_invocation=7)]
+    elapsed = {1: 1., 2: 3., 3: 2., 4: 6.}
+    assert s.training_clock(segments, elapsed) == {1: 1., 2: 3., 3: 7., 4: 11.}
+    assert not s.training_clock(segments, {**elapsed, 4: 1.})
+    assert not s.training_clock(segments, {**elapsed, 4: 8.})
+    assert not s.training_clock(segments[:1], elapsed)
+    assert not s.training_clock(segments, {1: 1., 3: 2., 4: 6.})
+    (tmp_path / 'summaries.jsonl').write_text(''.join(json.dumps(x) + '\n' for x in segments))
+    log = tmp_path / 'train_log.jsonl'
+    log.write_text(''.join(json.dumps(dict(step=k, seconds=v, seconds_update=1.)) + '\n'
+                           for k, v in elapsed.items()))
+    assert s.train_info(tmp_path)['wall_seconds'][4] == 11.
+    log.write_text(log.read_text() + log.read_text().splitlines()[-1])
+    assert not s.train_info(tmp_path)['wall_seconds']

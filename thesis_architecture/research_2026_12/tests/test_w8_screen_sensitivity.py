@@ -5,6 +5,28 @@ import pytest
 from research_2026_12 import w8_rescue
 from research_2026_12 import w8_screen_sensitivity as sens
 from research_2026_12.w8 import train_w8
+from research_2026_12.tests.test_w8_screen_summary import _rows
+
+
+def test_snapshot_comparison_keeps_density_merge_and_step_order():
+    runs = {c: dict(full=_rows(c, 1, 'full')) for c in ('BB0', 'BB2')}
+    for row in runs['BB2']['full']:
+        if row['shape'] == 'A':
+            row[sens.screen.Q_COL] *= 4
+        elif row['shape'] == 'greek_upper_0':
+            row[sens.screen.Q_COL] *= 0.125
+        elif int(row['snapshot']) == 13320:
+            row[sens.screen.Q_COL] *= 2
+    result = sens.paired_snapshots(runs, 50)
+    assert [r['snapshot'] for r in result] == [9990, 11655, 13320] * 2
+    assert [r['wins'] for r in result] == [1, 1, 1, 0, 0, 0]
+    assert all(r['n'] == 24 for r in result)
+    assert [r['ratio'] for r in result] == pytest.approx([1, 1, 2, 1, 1, 1])
+    for row in runs['BB2']['full']:
+        if row['shape'] == 'shape1':
+            row['shape'] = 'another'
+    with pytest.raises(ValueError, match='Unpaired'):
+        sens.paired_snapshots(runs, 10)
 
 
 def test_metric_choice_and_tie_rule():

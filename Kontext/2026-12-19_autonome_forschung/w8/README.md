@@ -1,5 +1,7 @@
 # W8.2 – Funktionsprüfung der Architekturvarianten
 
+**Historischer CPU-Test.** Die Beschreibungen zu GF4 und TR1 in diesem Abschnitt gelten für die damaligen Gewichte und Messungen. Für das GPU-Screening gelten die [neuen GF4-Köpfe](../reviews/w8_wta_heads_review_r2.md) und die [überarbeitete TR1-Regel](../reviews/w8_tr1_precheck_55.md). TR1 wartet auf unabhängige Freigabe. Die [Auswertung der GPU-Läufe](../07_architecture_study.md) steht separat.
+
 [Parametertabelle und CPU-Zeiten](smoke100_final/timings.csv) – [Prüfsummen und Rezept](smoke100_final/manifest.json)
 
 23 von 23 Kandidaten haben 100 Updates und einen endlichen Pool mit eingehaltenem Start geliefert. BB7 und TR3a ergeben in dieser Kontrolle denselben letzten Verlust (7,38555145). Für die Interpretation der Zeilen ist wichtig, dass die Varianten mit BB7 nur die technische Funktion prüfen. Die wissenschaftlichen Vergleiche folgen nach Auswahl von R.
@@ -58,9 +60,20 @@ Zusätzliche Integrationskontrolle mit frisch initialisierten BB7-Testgewichten,
 Ab thesis_architecture. Erst nach #33 und den Reviews die Auswahl aus decisions.md in
 `../Kontext/2026-12-19_autonome_forschung/w8/full_budget_selection.json` eintragen
 (Schema im Modulkopf von w8_full_budget.py). Die Beispieldaten sind keine Auswahl.
+Die Achsenkette mit dem Lognamen `runs/logs/w8_axis_chain.log` ausführen. Für den
+Echtlauf werden Exit 0, `w8/axis_reference.json` und `w8/axis_summary.json` mit
+`status=complete` vorausgesetzt. Den Vergleich nach allen ausgelösten Rettungen mit
+`../.venv/Scripts/python.exe -m research_2026_12.w8_axis compare --out_dir ../Kontext/2026-12-19_autonome_forschung/w8`
+erstellen. Nur falls TR1 freigegeben und vollständig gemessen ist, zusätzlich `--include_tr1` verwenden.
+Steht ein ausgewählter Kandidat in einer der beiden Listen `rescue_replaced`, muss sein
+Eintrag `"lr": 3e-5` enthalten. Dann trainieren alle drei Seeds über `w8_rescue` unter
+`runs/w8_rescue` mit dem Zusatz `-lr3e-5`. Für alle anderen gilt 1e-4. TR3a ist ausgeschlossen.
+Die Auswahl nach Q und die Prüfung eines möglichen SYS1 bleiben Aufgaben von #33. Steht in
+`axis_summary.json` `sys1_needed: true`, verlangt der Planer in der Auswahl den Eintrag
+`"sys1_decision"` mit dem Verweis auf das protokollierte SYS1-Ergebnis.
 
 ```powershell
-../.venv/Scripts/python.exe -m research_2026_12.w8_full_budget plan --resolve
+../.venv/Scripts/python.exe -m research_2026_12.w8_full_budget plan --resolve --verify_screen
 ../Kontext/2026-12-19_autonome_forschung/runs/logs/w8_full_chain.ps1 -DryRun
 ../.venv/Scripts/python.exe -m research_2026_12.w8_full_budget status
 ../.venv/Scripts/python.exe -m research_2026_12.w8_full_budget aggregate --out ../Kontext/2026-12-19_autonome_forschung/w8/val_final_units.csv
@@ -68,13 +81,15 @@ Ab thesis_architecture. Erst nach #33 und den Reviews die Auswahl aus decisions.
 
 Echtlauf ausschließlich lokal über relay_detach.py mit der PowerShell-Kette ohne -DryRun, nach Prüfung
 der GPU, Prozesse, Speicher und Screening-Abschlussdateien. Pro Trainingsaufruf 120 Minuten.
-Die Kette schreibt w8/full_status.jsonl. Der Status listet vorhandene CSVs, erst aggregate prüft die
-Vollständigkeit der jeweiligen Gewichte. Zusätzlich mit --weights raw und --weights ema0.999 und eigenen
+Die Kette schreibt w8/full_status.jsonl. Der Status listet vorhandene CSVs. Am Kettenende prüft
+`w8_full_budget check` alle 14 Lernkurvenpunkte und die drei Endauswertungen je Lauf.
+Den Aufruf von `aggregate` zusätzlich mit --weights raw und --weights ema0.999 und eigenen
 CSV-Namen auswerten.
 
 ### Option für den Nutzer, nur lokal geprüft
 
-Für eine spätere separate Clusterkopie werden der Code, die Auswahl, die Trainings-DB
+Für eine spätere separate Clusterkopie werden der Code, die Auswahl einschließlich
+`axis_reference.json` und `axis_summary.json` im selben Ordner, die Trainings-DB
 transfer/ergodic_dataset_lm_nxi25.db und thesis_architecture/ergodic_dataset_generator/ergodic_dataset_775.db
 benötigt. Trainierte lokale Läufe nicht doppelt starten. Bei Unterbrechung nur den betroffenen Index
 erneut einreichen. Aus dem Projektverzeichnis auf dem Cluster wären die Befehle
@@ -83,7 +98,7 @@ erneut einreichen. Aus dem Projektverzeichnis auf dem Cluster wären die Befehle
 cd ~/Master_thesis/thesis_architecture
 source ~/miniconda3/etc/profile.d/conda.sh && conda activate thesis
 table=research_2026_12/w8_full_table.tsv
-python -m research_2026_12.w8_full_budget table --out "$table" &&
+python -m research_2026_12.w8_full_budget table --verify_screen --out "$table" &&
 DRY_RUN=1 SLURM_ARRAY_TASK_ID=0 bash research_2026_12/sbatch_w8_full.bash "$table" &&
 sbatch --array="0-$(($(wc -l < "$table")-2))%3" research_2026_12/sbatch_w8_full.bash "$table"
 ```

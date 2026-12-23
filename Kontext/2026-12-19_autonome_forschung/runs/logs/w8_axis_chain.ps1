@@ -91,6 +91,9 @@ if (-not $DryRun) {
   Write-Output "[w8axis] waiting for E1.6 since $(Get-Date -Format o)"
   while (-not (Test-Path "$logs/e1_6_conf_chain.log.exitcode")) { Start-Sleep -Seconds 120 }
   New-Item -ItemType Directory -Force $queue | Out-Null
+  # This exclusive handle lives for the entire PowerShell -File process, even between GPU calls.
+  try { $chainLock = [IO.File]::Open("$PSScriptRoot/gpu_queue/w8.lock", 'OpenOrCreate', 'ReadWrite', 'None') }
+  catch { Write-Output '[w8] cannot acquire the axis/full chain lock'; exit 3 }
 }
 Write-Output "[w8axis] $($jobs.Count) jobs on R = $($jobs[0].reference), code hash $codeHash0"
 

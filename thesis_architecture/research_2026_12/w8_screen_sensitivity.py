@@ -8,6 +8,7 @@ Companion of ``w8_screen_summary.py``. It never changes the registered selection
 * ``rescue_check``: the registered rescue rule (section 8, decisions.md 20.12.2026 item 7): more than 50 % behind R
   after 3 996 updates. The rule names no metric; E_arclen after 25 Adam steps is the closest stored relative of Q;
 * ``families.csv``: Q and the paired ratio to BB0 per shape family (descriptive, 2 to 7 densities each).
+* ``paired_snapshots.csv``: the paired ratios at each late snapshot, using the same duplicate merge as Q.
 
 Run from ``thesis_architecture/``:
     python -m research_2026_12.w8_screen_sensitivity --runs_dir <runs/w8> --out_dir <w8/screen>
@@ -76,6 +77,24 @@ def family_rows(units: dict) -> list:
     return out
 
 
+def paired_snapshots(runs: dict, n_boot: int = 10_000) -> list:
+    """Keep the Q protocol fixed while varying only the training checkpoint."""
+    out = []
+    for metric in (screen.Q_COL, QP_COL):
+        for step in screen.eval_w8.LATE_SNAPSHOTS:
+            baseline = runs[screen.BASELINE]['full']
+            ref = screen.unit_values(baseline, metric, (step,))
+            for name, run in sorted(runs.items()):
+                if name == screen.BASELINE or name not in screen.BACKBONES or not screen.complete(run['full']):
+                    continue
+                if {r['shape'] for r in run['full']} != {r['shape'] for r in baseline}:
+                    raise ValueError(f'Unpaired snapshot panel for {name}')
+                values = screen.unit_values(run['full'], metric, (step,))
+                out.append(dict(candidate=name, baseline=screen.BASELINE, metric=metric, snapshot=step,
+                                **screen.paired_ratio(values, ref, n_boot)))
+    return out
+
+
 def analyse(runs: dict, n_boot: int = 10_000) -> tuple[dict, list]:
     runs = {c: r for c, r in runs.items() if c in screen.BACKBONES and screen.complete(r['full'])}
     if screen.BASELINE not in runs:
@@ -97,10 +116,13 @@ def main(argv=None) -> int:
     ap.add_argument('--seed', type=int, default=42)
     ap.add_argument('--n_boot', type=int, default=10_000)
     args = ap.parse_args(argv)
-    res, fam = analyse(screen.load_runs(args.runs_dir, args.seed), args.n_boot)
+    runs = screen.load_runs(args.runs_dir, args.seed)
+    res, fam = analyse(runs, args.n_boot)
+    paired = paired_snapshots(runs, args.n_boot)
     args.out_dir.mkdir(parents=True, exist_ok=True)
     (args.out_dir / 'sensitivity.json').write_text(json.dumps(res, indent=1), encoding='utf-8')
     screen.write_csv(args.out_dir / 'families.csv', fam)
+    screen.write_csv(args.out_dir / 'paired_snapshots.csv', paired)
     print(json.dumps(res, indent=1))
     return 0
 

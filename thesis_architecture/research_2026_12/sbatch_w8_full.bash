@@ -1,7 +1,7 @@
 #!/bin/bash
 # W8.3b full-budget runs as a SLURM array (cluster OPTION for the user; agents never submit it).
 # One array task = one (candidate, seed) line of the task table written by
-#   python -m research_2026_12.w8_full_budget table --out research_2026_12/w8_full_table.tsv
+#   python -m research_2026_12.w8_full_budget table --verify_screen --out research_2026_12/w8_full_table.tsv
 # Each task trains 119 880 updates (resumable; seed 42 continues a synced, fingerprint-compatible
 # screening run) and then evaluates the final snapshot on VAL (ema0.9999, raw, ema0.999; full
 # protocol) plus the reduced learning curve over all raw snapshots.
@@ -43,7 +43,13 @@ LINE=$(awk -F'\t' -v t="$TASK" 'NR > 1 && $1 == t' "$TABLE")
 IFS=$'\t' read -r IDX CAND REF SEED RUN <<< "$LINE"
 
 KONTEXT=../Kontext/2026-12-19_autonome_forschung
-RUN_DIR="$KONTEXT/runs/w8/$RUN"
+# The planner encodes a winning rescue in the run name for every seed, including fresh restarts.
+case "$RUN" in
+  "$CAND-s$SEED-lr3e-5"|"$CAND-s$SEED-lr3e-5-full") MODULE=w8_rescue; ROOT=w8_rescue ;;
+  "$CAND-s$SEED"|"$CAND-s$SEED-full") MODULE=w8.train_w8; ROOT=w8 ;;
+  *) echo "unexpected run name $RUN"; exit 2 ;;
+esac
+RUN_DIR="$KONTEXT/runs/$ROOT/$RUN"
 DB=../transfer/ergodic_dataset_lm_nxi25.db
 if [ "$DRY" != "1" ] && [ ! -f "$DB" ]; then
   echo "training DB $DB missing: rsync transfer/ergodic_dataset_lm_nxi25.db to the cluster first"; exit 2
@@ -53,7 +59,7 @@ if [ "$DRY" != "1" ] && [ ! -f ergodic_dataset_generator/ergodic_dataset_775.db 
   echo "VAL database missing"; exit 2
 fi
 
-TRAIN=(-m research_2026_12.w8.train_w8 --candidate "$CAND")
+TRAIN=(-m "research_2026_12.$MODULE" --candidate "$CAND")
 [ "$REF" != "-" ] && TRAIN+=(--reference "$REF")
 TRAIN+=(--seed "$SEED" --max_updates 119880 --run_name "$RUN" --max_minutes "$MAX_MINUTES" --device cuda)
 [ -f "$RUN_DIR/checkpoint_last.pt" ] && TRAIN+=(--resume)

@@ -1,4 +1,5 @@
 ﻿param([switch]$DryRun, [string]$Selection = '')
+$ErrorActionPreference = 'Stop'
 Set-Location 'C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture'
 # W8.3b (#34) full-budget runs (plan 06_w8_plan.md section 4.5), one GPU job at a time.
 # Start only after the full-budget set is frozen in decisions.md AND written to
@@ -12,7 +13,7 @@ Set-Location 'C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic
 # learning curve over all raw snapshots.
 # Optional argument: -DryRun prints the job list and the commands without running anything.
 # Exit codes: 0 all done, 1 a job failed, 3 no frozen selection / codehash failed,
-# 4 fingerprinted W8 code changed during the chain, 5 less than 20 GB free disk.
+# 4 fingerprinted W8 code or selection changed, 5 less than 20 GiB free disk.
 $py = '../.venv/Scripts/python.exe'
 $k = '../Kontext/2026-12-19_autonome_forschung'
 $logs = "$k/runs/logs"
@@ -21,7 +22,6 @@ $pattern = 'run_prior_quality|time_end_to_end|build_reference|reference_drift|ru
 $status = "$k/w8/full_status.jsonl"
 $maxInvocations = 40   # BB1 (43 h/seed) needs ~22 invocations of 120 min
 $failed = $false
-if (-not $DryRun) { New-Item -ItemType Directory -Force $queue | Out-Null }
 
 function Write-Status($obj) {
   $obj['time'] = (Get-Date -Format o)
@@ -34,16 +34,22 @@ function Test-GpuBusy {
              Where-Object { $_.CommandLine -match $pattern -and $_.CommandLine -notmatch 'relay_detach' }).Count -gt 0
   } catch { return $true }   # a failed query counts as busy
 }
-function Wait-Gpu {
-  if ($DryRun) { return }
-  do {
-    while (Test-GpuBusy) {
-      Write-Output "[w8full] yield to a request or another runner at $(Get-Date -Format o)"
-      Start-Sleep -Seconds 300
-    }
-    Start-Sleep -Seconds 45
-    # A priority request or another chain can start during the sleep.
-  } while (Test-GpuBusy)
+function Get-FullHash {
+  $h = (& $py -m research_2026_12.w8_full_budget codehash | Select-Object -Last 1)
+  if ($LASTEXITCODE -ne 0 -or $h -notmatch '^[0-9a-f]{64}$') { return '' }
+  $files = @('research_2026_12/w8_full_budget.py', 'research_2026_12/w8_rescue.py')
+  if (-not $DryRun) { $files += "$k/w8/full_budget_selection.json" }
+  return "$h/" + ((Get-FileHash -LiteralPath $files).Hash -join '/')
+}
+function Test-TrainingComplete($job) {
+  $file = Join-Path $job.run_dir 'summaries.jsonl'
+  if (-not (Test-Path -LiteralPath $file -PathType Leaf) -or
+      -not (Test-Path -LiteralPath (Join-Path $job.run_dir 'snapshots/u119880.pt') -PathType Leaf)) {
+    return $false
+  }
+  $last = Get-Content -LiteralPath $file -Tail 1 | ConvertFrom-Json
+  return $last.step -eq 119880 -and $last.stop_at -eq 119880 -and $last.reason -eq 'done' -and
+         $last.candidate -ceq $job.candidate -and $last.seed -eq $job.seed
 }
 function Invoke-Py([string[]]$a) {
   Write-Output "[w8full] python $($a -join ' ')" | Out-Host
@@ -54,59 +60,73 @@ function Invoke-Py([string[]]$a) {
   return $c
 }
 
+function Get-FreeGiB {
+  return [System.IO.DriveInfo]::new('C').AvailableFreeSpace / 1GB
+}
+function Assert-Safe([string]$where) {
+  if ($DryRun) { return }
+  do {
+    while (Test-GpuBusy) { Start-Sleep -Seconds 300 }
+    Start-Sleep -Seconds 45
+    $h = Get-FullHash
+    # A priority request can arrive during the sleep or hash calculation.
+    $freeGb = Get-FreeGiB
+  } while (Test-GpuBusy)
+  if ($h -ne $codeHash0) {
+    Write-Status @{stage = 'code_guard'; where = $where; result = 'stopped'; old = $codeHash0; new = "$h"}
+    Write-Host "[w8full] fingerprinted W8 code changed before ${where}: stop"
+    exit 4
+  }
+  if ($freeGb -lt 20) {
+    Write-Status @{stage = 'disk_guard'; where = $where; result = 'stopped'; free_gb = $freeGb}
+    Write-Host "[w8full] only $freeGb GiB free: stop before $where"
+    exit 5
+  }
+}
+
+if ($Selection -and -not $DryRun) { Write-Output '[w8full] alternate selections are dry-run only'; exit 3 }
+if (-not $DryRun) {
+  $axis = "$logs/w8_axis_chain.log.exitcode"
+  if (-not (Test-Path $axis) -or "$(Get-Content $axis)".Trim() -ne '0' -or
+      -not (Test-Path "$k/w8/full_budget_selection.json")) {
+    Write-Output '[w8full] need a successful axis chain and a frozen selection'; exit 3
+  }
+  New-Item -ItemType Directory -Force $queue | Out-Null
+  # This exclusive handle lives for the entire PowerShell -File process, even between GPU calls.
+  try { $chainLock = [IO.File]::Open("$PSScriptRoot/gpu_queue/w8.lock", 'OpenOrCreate', 'ReadWrite', 'None') }
+  catch { Write-Output '[w8] cannot acquire the axis/full chain lock'; exit 3 }
+}
+$codeHash0 = Get-FullHash
+if (-not $codeHash0) { Write-Output '[w8full] codehash failed'; exit 3 }
 $planArgs = @('-m', 'research_2026_12.w8_full_budget', 'plan', '--resolve')
+if (-not $DryRun) { $planArgs += '--verify_screen' }
 if ($Selection) { $planArgs += @('--selection', $Selection) }
 $planText = & $py @planArgs
 if ($LASTEXITCODE -ne 0) { Write-Output "[w8full] no frozen selection: $planText"; exit 3 }
 $jobs = $planText | ConvertFrom-Json
-# Code freeze guard (review #49 F1): every edit to a fingerprinted W8 source makes unfinished runs
-# unresumable and would mix code versions across the seeds of one candidate. The hash is taken
-# once here; before every training/evaluation call the chain stops with exit 4 if it changed.
-$codeHash0 = (& $py -m research_2026_12.w8_full_budget codehash | Select-Object -Last 1)
-if ($LASTEXITCODE -ne 0 -or -not $codeHash0) { Write-Output "[w8full] codehash failed"; exit 3 }
+if ($jobs.Count -notin 12,15) { Write-Output '[w8full] incomplete job list'; exit 3 }
 Write-Output "[w8full] code hash $codeHash0"
-function Assert-CodeUnchanged([string]$where) {
-  if ($DryRun) { return }
-  $h = (& $py -m research_2026_12.w8_full_budget codehash | Select-Object -Last 1)
-  if ($h -ne $codeHash0) {
-    Write-Status @{stage = 'code_guard'; where = $where; result = 'stopped'; old = $codeHash0; new = "$h"}
-    Write-Output "[w8full] fingerprinted W8 code changed before $where ($codeHash0 -> $h): stop (exit 4)"
-    exit 4
-  }
-}
 Write-Output "[w8full] $($jobs.Count) jobs at $(Get-Date -Format o)"
 foreach ($j in $jobs) { Write-Output "  $($j.run_name) mode=$($j.mode) $($j.note)" }
 
 foreach ($j in $jobs) {
   $runDir = $j.run_dir
-  $final = Join-Path $runDir 'snapshots/u119880.pt'
-  $done = Test-Path $final
+  $done = Test-TrainingComplete $j
   foreach ($i in 1..$maxInvocations) {
     if ($done) { break }
-    Wait-Gpu
-    Assert-CodeUnchanged "$($j.run_name) train invocation $i"
-    # Disk guard (review #49 F3): 14 snapshots + checkpoint per run, up to ~7 GB for BB1.
-    if (-not $DryRun) {
-      # DriveInfo instead of Get-PSDrive, whose Free can be empty (review #113)
-      $freeGb = [System.IO.DriveInfo]::new('C').AvailableFreeSpace / 1GB
-      if ($freeGb -lt 20) {
-        Write-Status @{stage = 'disk_guard'; run = $j.run_name; result = 'stopped'; free_gb = $freeGb}
-        Write-Output "[w8full] only $freeGb GB free (< 20 GB): stop before $($j.run_name) (exit 5)"
-        exit 5
-      }
-    }
+    Assert-Safe "$($j.run_name) train invocation $i"
     $a = @($j.train_args) + @('--max_minutes', '120', '--device', 'cuda')
     if (Test-Path (Join-Path $runDir 'checkpoint_last.pt')) { $a += '--resume' }
     Write-Output "[w8full] $($j.run_name) train invocation $i start $(Get-Date -Format o)"
     $code = Invoke-Py $a
     Write-Output "[w8full] $($j.run_name) train invocation $i exit $code at $(Get-Date -Format o)"
     if ($code -eq 0) {
-      # exit 0 means step >= stop_at; stop_at < 119 880 (other horizon) must not pass as finished
-      if ($DryRun -or (Test-Path $final)) { $done = $true }
-      else { Write-Output "[w8full] $($j.run_name) exit 0 but $final missing (horizon != 119880?)" }
+      $done = $DryRun -or (Test-TrainingComplete $j)
+      if (-not $done) { Write-Output "[w8full] $($j.run_name) exit 0 without a completed 119880-step run" }
       break
     }
-    if ($DryRun) { break }
+    if ($code -gt 0 -and $code -notin 75,130) { break } # Python errors need diagnosis
+    if (-not (Test-Path (Join-Path $runDir 'checkpoint_last.pt'))) { break }
     if ($code -ne 75 -and $code -ne 130) { Start-Sleep -Seconds 30 }   # crash: resume from checkpoint
   }
   if (-not $done) { $failed = $true; Write-Status @{run = $j.run_name; stage = 'train'; result = 'failed'}; continue }
@@ -117,16 +137,17 @@ foreach ($j in $jobs) {
     $n += 1
     $ok = $false
     foreach ($i in 1..3) {
-      Wait-Gpu
-      Assert-CodeUnchanged "$($j.run_name) eval_$n"
+      Assert-Safe "$($j.run_name) eval_$n"
       $code = Invoke-Py (@($ea) + @('--device', 'cuda'))
       if ($code -eq 0) { $ok = $true; break }
+      if ($code -gt 0 -and $code -notin 75,130) { break }
     }
     if (-not $ok) { $failed = $true }
     Write-Status @{run = $j.run_name; stage = "eval_$n"; args = ($ea -join ' '); result = $(if ($ok) { 'ok' } else { 'failed' })}
   }
 }
-Write-Output "[w8full] full-budget chain finished at $(Get-Date -Format o)"
 if ($failed) { exit 1 }
+$planArgs[2] = 'check'
+if ((Invoke-Py $planArgs) -ne 0) { Write-Output '[w8full] incomplete evaluation panels'; exit 1 }
+Write-Output "[w8full] full-budget chain finished at $(Get-Date -Format o)"
 exit 0
-

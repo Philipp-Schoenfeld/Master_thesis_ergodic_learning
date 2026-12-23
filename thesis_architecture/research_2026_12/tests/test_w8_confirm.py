@@ -47,7 +47,7 @@ def test_panel(tmp_path):
     for path, config in [(root, train), (folder, cfg)]:
         (path / 'manifest.json').write_text(json.dumps(dict(identity=dict(config=config), fingerprint='abc')))
     rows = [dict(shape=t, candidate='BB0', run=root.name, weights=c.WEIGHT, shape_set='CONF25',
-                 early_iters=25, final_iters=200, snapshot=119880, **dict.fromkeys(c.METRICS, 1),
+                 sample_steps=16, early_iters=25, final_iters=200, snapshot=119880, **dict.fromkeys(c.METRICS, 1),
                  snapshot_sha16=hashlib.sha256(b'weights').hexdigest()[:16]) for t in grids]
     with (folder / 'rows.csv').open('w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))

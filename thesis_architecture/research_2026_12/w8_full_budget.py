@@ -9,6 +9,10 @@ selection file (default ``Kontext/.../w8/full_budget_selection.json``)::
      "candidates": [{"candidate": "BB0"}, {"candidate": "BB2"},
                     {"candidate": "CE1", "reference": "BB2"}, {"candidate": "BB3"}]}
 
+Set "lr": 3e-5 only on winners of the registered rescue. All three seeds then use
+the rescue wrapper and its separate output tree. The default is 1e-4.
+If ``axis_summary.json`` says ``sys1_needed``, add "sys1_decision": "<decisions.md entry>".
+
 This module lives outside the ``w8`` package on purpose: ``train_w8.code_files()`` hashes every
 ``w8/*.py`` into the run fingerprint, so a new file there would make every screening run
 unresumable and the seed-42 full runs could no longer continue them.
@@ -22,7 +26,7 @@ Commands (run from ``thesis_architecture/``)::
 
     python -m research_2026_12.w8_full_budget plan     [--selection F] [--resolve]
     python -m research_2026_12.w8_full_budget status   [--selection F]
-    python -m research_2026_12.w8_full_budget table    [--selection F] --out w8_full_table.tsv
+    python -m research_2026_12.w8_full_budget table    [--selection F] --verify_screen --out w8_full_table.tsv
     python -m research_2026_12.w8_full_budget codehash   (hash of all fingerprinted W8 sources)
 
 ``plan`` prints the ordered job list as JSON (used by ``runs/logs/w8_full_chain.ps1``); with
@@ -58,6 +62,8 @@ DEFAULT_OUT_ROOT = KONTEXT / 'runs' / 'w8'
 # Pre-registered (decisions.md, W8.3b entry): primary weights of the full runs first.
 EVAL_WEIGHTS = ('ema0.9999', 'raw', 'ema0.999')
 MAX_CANDIDATES = 5   # BB0 + three by Q + at most one family-completing fourth (plan 4.4)
+DEFAULT_LR = 1e-4
+RESCUE_LR = 3e-5
 
 
 class SelectionError(ValueError):
@@ -90,10 +96,32 @@ def validate_selection(sel: dict) -> None:
     if len({e["reference"] for e in entries if e.get("reference")}) > 1:
         raise SelectionError("axis variants must share the frozen reference")
     for e in entries:
+        if e['candidate'] == 'TR3a':
+            raise SelectionError('TR3a is a seed replication, not a candidate')
+        if e.get('lr', DEFAULT_LR) not in (DEFAULT_LR, RESCUE_LR):
+            raise SelectionError(f'invalid learning rate in {e}')
         try:
             cands.resolve(e['candidate'], e.get('reference'))
         except (KeyError, ValueError) as err:
             raise SelectionError(f'invalid candidate entry {e}: {err}') from err
+
+
+def verify_screen(sel, reference, summary):
+    """Reconcile the frozen selection with both parts of the screening before launch."""
+    ref = reference.get('reference')
+    if (reference.get('frozen') is not True or ref not in cands.CANDIDATES
+            or summary.get('reference') != ref or summary.get('status') != 'complete'
+            or summary.get('missing') != [] or summary.get('rescue_missing') != []):
+        raise SelectionError('missing or inconsistent screening results')
+    if summary.get('sys1_needed') and not sel.get('sys1_decision'):
+        raise SelectionError('SYS1 is due (plan section 1d): record its result as "sys1_decision" in the selection')
+    replaced = set(reference['rescue_replaced']) | set(summary['rescue_replaced'])
+    for entry in sel['candidates']:
+        name = entry['candidate']
+        if (entry.get('reference') or ref) != ref or name in summary['locked_missing']:
+            raise SelectionError(f'wrong reference or locked candidate: {name}')
+        if (entry.get('lr', DEFAULT_LR) == RESCUE_LR) != (name in replaced):
+            raise SelectionError(f'selection learning rate disagrees with screening: {name}')
 
 
 def run_label(entry: dict) -> str:
@@ -101,8 +129,13 @@ def run_label(entry: dict) -> str:
     return entry['candidate']
 
 
+def _name(entry, seed):
+    return f'{run_label(entry)}-s{seed}' + ('-lr3e-5' if entry.get('lr') == RESCUE_LR else '')
+
+
 def train_args(entry: dict, seed: int, run_name: str) -> list[str]:
-    a = ['-m', 'research_2026_12.w8.train_w8', '--candidate', entry['candidate']]
+    module = 'w8_rescue' if entry.get('lr') == RESCUE_LR else 'w8.train_w8'
+    a = ['-m', 'research_2026_12.' + module, '--candidate', entry['candidate']]
     if entry.get('reference'):
         a += ['--reference', entry['reference']]
     return a + ['--seed', str(seed), '--max_updates', str(FULL_UPDATES), '--run_name', run_name]
@@ -129,7 +162,13 @@ def expected_identity(entry: dict, seed: int, run_name: str, out_root, extra=())
     from research_2026_12.w8 import train_w8
     args = train_w8.parse_args(train_args(entry, seed, run_name)[2:] + ['--out_root', str(out_root)]
                                + list(extra))
-    recipe = train_w8.make_recipe(args)
+    if entry.get('lr') == RESCUE_LR:
+        from research_2026_12 import w8_rescue
+        recipe = w8_rescue.make_recipe(args)
+    else:
+        recipe = train_w8.make_recipe(args)
+    if recipe.lr != entry.get('lr', DEFAULT_LR):
+        raise SelectionError('training recipe differs from the frozen learning rate')
     sources = train_w8.code_files()
     if args.candidate == 'TR1':
         sources['family'] = w8data._RESEARCH / 'analyze_e27.py'
@@ -140,7 +179,7 @@ def resolve_seed42(entry: dict, out_root, identity_fn=expected_identity) -> dict
     """Decide where the seed-42 full run lives: continue the screening run if compatible."""
     from fingerprint import diff_identity, fingerprint_of
     out_root = pathlib.Path(out_root)
-    screen = f'{run_label(entry)}-s{SCREEN_SEED}'
+    screen = _name(entry, SCREEN_SEED)
     man = out_root / screen / 'manifest.json'
     if not man.is_file():
         return dict(run_name=screen, mode='fresh', note='no screening run found')
@@ -164,13 +203,15 @@ def jobs(sel: dict, out_root=DEFAULT_OUT_ROOT, resolve: bool = False,
     out = []
     for seed in seeds:
         for e in sel['candidates']:
+            root = out_root.with_name(out_root.name + '_rescue') if e.get('lr') == RESCUE_LR else out_root
             if seed == SCREEN_SEED:
-                info = (resolve_seed42(e, out_root, identity_fn) if resolve else
-                        dict(run_name=f'{run_label(e)}-s{seed}', mode='unresolved', note=''))
+                info = (resolve_seed42(e, root, identity_fn) if resolve else
+                        dict(run_name=_name(e, seed), mode='unresolved', note=''))
             else:
-                info = dict(run_name=f'{run_label(e)}-s{seed}', mode='fresh', note='')
-            run_dir = out_root / info['run_name']
+                info = dict(run_name=_name(e, seed), mode='fresh', note='')
+            run_dir = root / info['run_name']
             out.append(dict(candidate=e['candidate'], reference=e.get('reference'), seed=seed,
+                            lr=e.get('lr', DEFAULT_LR),
                             run_name=info['run_name'], run_dir=str(run_dir), mode=info['mode'],
                             note=info['note'], train_args=train_args(e, seed, info['run_name']),
                             eval_args=eval_args(str(run_dir))))
@@ -228,20 +269,52 @@ def aggregate_seeds(rows, column='q_e_arc_it200', snapshot=FULL_UPDATES, seeds=S
     return summary, unit_rows
 
 
-def validate_panel(panel, job, weights, expected, shape_set='VAL'):
+def validate_panel(panel, job, weights, expected, shape_set='VAL', *, step=FULL_UPDATES, reduced=False):
     """Reject missing targets, smoke results and foreign runs before pooling seeds."""
     if len(panel) != len(expected) or {r['shape'] for r in panel} != expected:
         raise ValueError(f"incomplete {shape_set} panel for {job['run_name']}")
+    # Direct predictors use one pass. GF2's shorter sensitivity runs cannot replace the main panel.
+    sample_steps = '1' if job['candidate'] in ('GF3', 'GF4', 'GF5') else '16'
     for r in panel:
         if (r['candidate'] != job['candidate'] or r['run'] != job['run_name']
                 or r['weights'] != weights or r['shape_set'] != shape_set
-                or int(r['snapshot']) != FULL_UPDATES
-                or (r.get('early_iters'), r.get('final_iters')) != ('25', '200')
+                or int(r['snapshot']) != step or r.get('sample_steps') != sample_steps
+                or (r.get('early_iters'), r.get('final_iters')) != ('25', '25' if reduced else '200')
                 or (r.get('reference') or None) != job['reference']):
             raise ValueError(f"unexpected evaluation row for {job['run_name']}")
-        for col in ('q_e_arc_it200', 'qp_e_par_it200', 'q_e_arc_it25', 'qp_e_par_it25'):
+        cols = ('q_e_arc_it25', 'qp_e_par_it25')
+        for col in (cols if reduced else cols + ('q_e_arc_it200', 'qp_e_par_it200')):
             if not r.get(col) or not math.isfinite(float(r[col])) or float(r[col]) <= 0:
                 raise ValueError(f"missing or invalid {col} for {job['run_name']}")
+
+
+def check_outputs(job, expected):
+    """An evaluator can succeed with a missing intermediate snapshot. Require all 17 panels."""
+    from research_2026_12.w8.trainer import Recipe
+    root = pathlib.Path(job['run_dir'])
+    for weights in EVAL_WEIGHTS:
+        path = root / 'eval' / f'VAL_full_{weights}_final' / 'rows.csv'
+        with path.open(encoding='utf-8', newline='') as f:
+            validate_panel(list(csv.DictReader(f)), job, weights, expected)
+    with (root / 'eval' / 'VAL_reduced_raw' / 'rows.csv').open(encoding='utf-8', newline='') as f:
+        rows = list(csv.DictReader(f))
+    for step in Recipe().milestones:
+        if not (root / 'snapshots' / f'u{step:06d}.pt').is_file():
+            raise ValueError(f'missing snapshot {step} for {root}')
+        panel = [r for r in rows if int(r['snapshot']) == step]
+        validate_panel(panel, job, 'raw', expected, step=step, reduced=True)
+
+
+def check_existing(job):
+    """Do not skip an already finished run from another recipe or code revision."""
+    from fingerprint import fingerprint_of
+    root = pathlib.Path(job['run_dir'])
+    if not root.exists():
+        return
+    manifest = json.loads((root / 'manifest.json').read_text(encoding='utf-8'))
+    identity = expected_identity(job, job['seed'], job['run_name'], root.parent)
+    if manifest.get('identity') != identity or manifest.get('fingerprint') != fingerprint_of(identity):
+        raise SelectionError(f'incompatible full-budget run: {root}')
 
 
 def code_hash() -> str:
@@ -263,7 +336,7 @@ def code_hash() -> str:
 
 def write_table(job_list: list[dict], path) -> None:
     """Tab-separated task table for the SLURM array (one line per job, index = array task id).
-    Columns: index, candidate, reference ('-' if none), seed, run_name."""
+    Columns: index, candidate, reference ('-' if none), seed, run_name (includes rescue suffix)."""
     lines = ['\t'.join(['index', 'candidate', 'reference', 'seed', 'run_name'])]
     for i, j in enumerate(job_list):
         lines.append('\t'.join([str(i), j['candidate'], j['reference'] or '-', str(j['seed']),
@@ -273,7 +346,8 @@ def write_table(job_list: list[dict], path) -> None:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description='W8.3b full-budget job list, status and cluster table.')
-    ap.add_argument('command', choices=['plan', 'status', 'table', 'aggregate', 'codehash'])
+    ap.add_argument('command', choices=['plan', 'status', 'table', 'aggregate', 'check', 'codehash'])
+    ap.add_argument('--verify_screen', action='store_true', help='require completed screening and matching rates')
     ap.add_argument('--selection', type=pathlib.Path, default=DEFAULT_SELECTION)
     ap.add_argument('--out_root', type=pathlib.Path, default=DEFAULT_OUT_ROOT)
     ap.add_argument('--resolve', action='store_true',
@@ -287,22 +361,37 @@ def main(argv=None) -> int:
         return 0
     try:
         sel = load_selection(args.selection)
-    except SelectionError as err:
+        if args.verify_screen:
+            def read(name):
+                return json.loads((args.selection.parent / name).read_text(encoding='utf-8'))
+            verify_screen(sel, read('axis_reference.json'), read('axis_summary.json'))
+    except (SelectionError, OSError, KeyError) as err:
         print(json.dumps(dict(error=str(err))))
         return 3
     if args.command == 'plan':
-        print(json.dumps(jobs(sel, args.out_root, resolve=args.resolve)))
+        planned = jobs(sel, args.out_root, resolve=args.resolve)
+        if args.verify_screen:
+            try:
+                for job in planned:
+                    check_existing(job)
+            except (SelectionError, OSError, KeyError) as err:
+                print(json.dumps(dict(error=str(err))))
+                return 3
+        print(json.dumps(planned))
     elif args.command == 'status':
         rows = [dict(run_name=j['run_name'], seed=j['seed'], **run_progress(j['run_dir']))
                 for j in jobs(sel, args.out_root, resolve=True)]
         print(json.dumps(rows, indent=1))
-    elif args.command == 'aggregate':
+    elif args.command in ('aggregate', 'check'):
         from research_2026_12.w8.eval_w8 import load_shapes
         expected = {name for name, _ in load_shapes('VAL', 25)}
         if len(expected) != 25:
             raise ValueError('VAL must contain 25 distinct shape names')
         rows = []
         for j in jobs(sel, args.out_root, resolve=True):
+            if args.command == 'check':
+                check_outputs(j, expected)
+                continue
             p = pathlib.Path(j['run_dir']) / 'eval' / f'VAL_full_{args.weights}_final' / 'rows.csv'
             if not p.is_file():
                 ap.error(f'missing final evaluation: {p}')
@@ -310,6 +399,8 @@ def main(argv=None) -> int:
                 panel = list(csv.DictReader(fh))
             validate_panel(panel, j, args.weights, expected)
             rows.extend(panel)
+        if args.command == 'check':
+            return 0
         seeds = tuple(sorted(int(s) for s in sel.get('seeds', SEEDS)))
         out, unit_rows = {}, []
         for col in ('q_e_arc_it200', 'qp_e_par_it200', 'q_e_arc_it25', 'qp_e_par_it25'):

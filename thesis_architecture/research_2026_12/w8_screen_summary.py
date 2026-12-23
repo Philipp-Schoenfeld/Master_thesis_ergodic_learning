@@ -7,7 +7,7 @@ Reads the screening runs written by ``w8/train_w8.py`` + ``w8/eval_w8.py`` (one 
   warm inference ms, and the paired per-unit ratio to BB0 (median with bootstrap CI, Wilcoxon on log ratios;
   exploratory, no Holm: screening uses one seed).
 * ``learning_curves.csv`` + ``learning_curves.png``: reduced protocol (raw + 25 refinement iterations) per snapshot,
-  against updates and against summed measured update time.
+  against updates and against measured training time (also store summed update time).
 * ``selection.json``: reference backbone R (section 4.2: smallest Q among BB0-BB8, ties within 5 % decided by warm
   inference time) and the full-budget proposal (section 4.4). Both are marked ``provisional`` until every expected
   candidate has a complete panel; freezing happens by hand in decisions.md.
@@ -75,23 +75,54 @@ def unit_values(rows, column=Q_COL, snapshots=eval_w8.LATE_SNAPSHOTS) -> dict:
     return {u: eval_w8._gmean(v) for u, v in units.items()}
 
 
+def training_clock(segments, elapsed):
+    """Join local elapsed times across completed training invocations, excluding idle gaps.
+
+    An unlogged restart or overlapping steps makes this clock ambiguous. Keep the
+    separate update clock available, but never silently substitute it for wall time.
+    """
+    offset, previous, clock = 0.0, 0, {}
+    for segment in segments:
+        if 'wall_seconds_invocation' not in segment or 'step' not in segment:
+            return {}
+        end = int(segment['step'])
+        duration = float(segment['wall_seconds_invocation'])
+        if end <= previous or not 0 < duration < math.inf:
+            return {}
+        local = 0.0
+        for step in range(previous + 1, end + 1):
+            value = elapsed.get(step, 0.0)
+            if not local < value <= duration:
+                return {}
+            clock[step] = offset + value
+            local = value
+        offset += duration
+        previous = end
+    return clock if len(clock) == len(elapsed) else {}
+
+
 def train_info(run_dir: pathlib.Path) -> dict:
     """Last summary line plus the summed measured update time (last record per step wins after a resume)."""
-    info = {}
+    info, lines = {}, []
     summ = run_dir / 'summaries.jsonl'
     if summ.exists():
         lines = [json.loads(x) for x in summ.read_text(encoding='utf-8').splitlines() if x.strip()]
         done = [x for x in lines if x.get('reason') == 'done'] or lines
         if done:
             info = dict(done[-1])
-    sec = {}
+    sec, elapsed, overlap = {}, {}, False
     log = run_dir / 'train_log.jsonl'
     if log.exists():
         with open(log, encoding='utf-8') as fh:
             for line in fh:
                 if line.strip():
                     rec = json.loads(line)
-                    sec[int(rec['step'])] = float(rec['seconds_update'])
+                    step = int(rec['step'])
+                    overlap |= step in sec
+                    sec[step] = float(rec['seconds_update'])
+                    if 'seconds' in rec:
+                        elapsed[step] = float(rec['seconds'])
+    info['wall_seconds'] = {} if overlap else training_clock(lines, elapsed)
     steps = sorted(sec)
     cum = np.cumsum([sec[s] for s in steps]) if steps else np.zeros(0)
     info['cum_seconds'] = dict(zip(steps, cum.tolist()))
@@ -234,7 +265,9 @@ def curves(runs: dict) -> list:
         snaps = sorted({int(r['snapshot']) for r in run['reduced']})
         for s in snaps:
             sub = [r for r in run['reduced'] if int(r['snapshot']) == s]
-            row = dict(candidate=cand, snapshot=s, n_shapes=len(sub), train_hours=cum.get(s, float('nan')) / 3600)
+            wall = run['train'].get('wall_seconds', {})
+            row = dict(candidate=cand, snapshot=s, n_shapes=len(sub), train_hours=cum.get(s, float('nan')) / 3600,
+                       wall_hours=wall[s] / 3600 if s in wall else '')
             for c in CURVE_COLS:
                 per_unit = {}
                 for r in sub:
@@ -259,11 +292,15 @@ def plot(curve_rows: list, path: pathlib.Path) -> None:
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
+    from matplotlib.ticker import FixedLocator, FuncFormatter, NullFormatter
     cands = sorted({r['candidate'] for r in curve_rows})
     cmap = plt.get_cmap('tab10' if len(cands) <= 10 else 'tab20')
     fig, axes = plt.subplots(1, 3, figsize=(15, 4.2), facecolor='white')
+    wall = all(r.get('wall_hours', '') != '' for r in curve_rows)
+    clock = 'wall_hours' if wall else 'train_hours'
+    label = 'training wall time [h]' if wall else 'measured update time [h]'
     panels = ((0, 'snapshot', 'q_e_arc_it25', 'updates', 'E_arclen after Adam 25 (median over units)'),
-              (1, 'train_hours', 'q_e_arc_it25', 'measured update time [h]', 'E_arclen after Adam 25'),
+              (1, clock, 'q_e_arc_it25', label, 'E_arclen after Adam 25'),
               (2, 'snapshot', 'raw_e_arc_sel', 'updates', 'raw E_arclen, best-of-16 by E_arclen'))
     for i, x, y, xl, yl in panels:
         ax = axes[i]
@@ -274,6 +311,15 @@ def plot(curve_rows: list, path: pathlib.Path) -> None:
                 ax.plot(xs, ys, marker='o', ms=3, lw=1.6 if c != BASELINE else 2.4,
                         color='#1A1A2E' if c == BASELINE else cmap(k % cmap.N), label=c)
         ax.set_yscale('log')
+        if i == 1:
+            times = [r[clock] for r in curve_rows if math.isfinite(r[clock])]
+            if times and min(times) > 0 and max(times) > 10 * min(times):
+                ax.set_xscale('log')
+                ticks = [2.0**p for p in range(-8, 12) if min(times) <= 2.0**p <= max(times)]
+                ax.xaxis.set_major_locator(FixedLocator(ticks))
+                ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f'{x:g}'))
+                ax.xaxis.set_minor_formatter(NullFormatter())
+                xl += ' (log scale)'
         ax.set_xlabel(xl, color='#555')
         ax.set_ylabel(yl, color='#555')
         ax.grid(alpha=0.2)

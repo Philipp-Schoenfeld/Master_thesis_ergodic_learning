@@ -4,6 +4,34 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 23.12.2026 06:15 MEZ · Claude Code #116, #115
+
+- **W8-Bericht unabhängig geprüft** · [Review #116](reviews/w8_report_analysis_review_r1.md). Alle elf Ergebnisdateien byteweise reproduziert, 162 Berichtszellen nachgerechnet, kein falscher Wert.
+- **Korrektur** · BB2 reproduziert den Piloten schwächer als am 22.12. vermerkt. Der Median liegt bei gleicher Regel 43 % höher, gepaart ist kein Unterschied erkennbar (1,02 [0,92 bis 1,27]). Der Median eines einzelnen Trainingsstands streut damit stärker als die Q-Abstände der sechs vorderen Netze. Das Screening allein begründet keine Architekturwahl.
+- **Volltraining** · Lernraten- und Abschlussprüfung [freigegeben (#115)](reviews/w8_full_budget_review_115.md). Offen vor dem Start sind Auswahl, Achsenläufe und Speicherplatz.
+- **Rechenstand** · BB5 um 06:01 Uhr bei 4 274 von 13 320 Updates, Trainingsende etwa 07:50 Uhr. Danach BB1 bis etwa 12:30 Uhr. E2.1-T und E1.6 warten bereits. Keine Kette gestartet.
+- **Übrige Arbeiten** · W0–W2 und W5 unverändert. W3, W4 und W6 warten auf die GPU. W7 §6 ergänzt. #111 bleibt Antigravity vorbehalten.
+
+## 23.12.2026 05:53 MEZ · Codex #115
+
+- **W8** · [Autorenprüfung](reviews/w8_full_budget_precheck_115.md) mit echtem BB7-Manifest und zwei simulierten Rettungsgewinnern. 32 CPU-Tests bestanden. Die Prüfung erkennt jetzt auch eine geänderte Lernrate bei altem Fingerabdruck und falsche Generierungsschritte. Die unabhängigen Prüfungen #115 und #116 durch Claude Code oder Antigravity stehen aus. #111 bleibt Antigravity vorbehalten.
+- **Rechenstand** · BB5 um 05:52 Uhr bei 3 482 von 13 320 Updates, Trainingsende ungefähr 07:50 Uhr. Danach BB1 bis voraussichtlich 12:30 Uhr. E2.1-T und E1.6 warten bereits. Keine Kette neu gestartet.
+- **Übrige Arbeiten** · W0–W2, W5 und W7 unverändert. W3, W4 und W6 warten auf die GPU. Vor W8-Volltraining bleiben Auswahl, unabhängige Prüfung und Speicherbedarf offen.
+
+## 23.12.2026 05:47 MEZ · Codex #36
+
+- **W8** · [Bericht 07](07_architecture_study.md) umfasst sieben von neun Backbones und beide BB7-Lernraten. BB2 bleibt nach Bogenlänge vorläufig vorn unter der Zeitregel, BB6 nach Parameterzeit. Der zweite BB7-Lauf verbessert Q nicht. BB8 benötigt 13,23 Stunden reine Updatezeit und 801 ms je 16er-Pool.
+- **Unsicherheit** · BB2 schlägt BB0 nach 200 Adam-Schritten auf 15, 14 und zuletzt 6 von 24 Dichten. Gepaarter Faktor am letzten Stand 1,18 [1,01 bis 1,38], über alle drei 0,98 [0,92 bis 1,18]. Ein Seed, explorativ. Keine Auswahl eingefroren. 24 CPU-Tests bestanden. Unabhängiges Review der Berichtsauswertung offen.
+- **Rechenstand** · BB5 um 05:46 Uhr bei 3 017 von 13 320 Updates, Ende des Trainings etwa 07:50 Uhr. Danach BB1 bis voraussichtlich 12:30 Uhr. E2.1-T und E1.6 warten bereits. Keine Kette neu gestartet.
+- **Übrige Arbeiten** · W0–W2 und W5 unverändert. W3, W4 und W6 warten auf die GPU. W7 §6 aktualisiert. Vor dem Volltraining fehlen Auswahl, Prüfung #115 und erneute Platzrechnung. #111 bleibt Antigravity vorbehalten.
+
+## 23.12.2026 05:35 MEZ · Codex #114
+
+- **W8** · [Volltrainingskette nach Korrekturen freigegeben](reviews/w8_full_chain_review_r2.md). Die Kette prüft den Abschluss der Achsenläufe, Lernraten aus Rettungsversuchen und alle 17 VAL-Messreihen je Lauf. 46 CPU-Tests bestanden. Windows meldete beim DiT-Test trotz Exit 0 erneut eine Speicherzugriffsverletzung.
+- **Speicher** · Im Vier-Kandidaten-Beispiel fehlen etwa 13 GiB bis zur Reserve, mit BB1 etwa 30 GiB. Die frühere Prognose ließ die GPU-Kurztests außer Acht. Bei der Auswahl neu rechnen. Keine Checkpoints gelöscht.
+- **Rechenstand** · BB5 erreichte um 05:34 Uhr 2 006 von 13 320 Updates, Ende voraussichtlich gegen 07:50 Uhr. BB1 folgt bis etwa 12:30 Uhr. E2.1-T und E1.6 warten bereits. Keine Kette gestartet und keine Kandidaten ausgewählt.
+- **Übrige Arbeiten** · W0–W2 und W5 unverändert. W3, W4 und W6 warten auf die geplanten Läufe. In W7 ist die Speicherprognose in §11 aktualisiert. #111 bleibt Antigravity vorbehalten.
+
 ## 23.12.2026 05:30 MEZ · Claude Code #34
 
 - **Volltraining (W8.3b) wartet auf das Screening**, frühestens ab 27.12. Die Startkette ist an die Korrekturen aus #113 angeglichen, der Trockenlauf mit 12 Läufen besteht.
