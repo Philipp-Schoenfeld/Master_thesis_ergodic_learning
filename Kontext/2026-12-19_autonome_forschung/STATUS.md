@@ -4,6 +4,13 @@ Letzter Tagesbericht: [23.12.2026](tagesberichte/2026-12-23.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 23.12.2026 13:45 MEZ · Claude Code #33
+
+- **Backbone-Screening abgeschlossen: BB2 (schmales U-Net) ist die Referenz für die Varianten.** Bei Q liegen BB0 (0,102), BB1 (0,102) und BB2 (0,105) innerhalb von 5 %. Nach der vorab festgelegten Regel entscheidet dann die Inferenzzeit: 142 ms für BB2, 367 ms für BB0, 771 ms für BB1. Das ist eine Arbeitsentscheidung. Mit einem Seed und kurzem Training lassen sich die Netze außer BB7 nicht trennen.
+- **BB1 (altes U-Net)** hat denselben Median Q wie BB0 (ein Seed, Gleichwertigkeit nicht gezeigt), aber mit 87 Mio. Parametern die doppelte Größe und die doppelte Trainingszeit.
+- **14 Variantenläufe sind eingereiht**, einschließlich TR1. Sie starten automatisch nach der GPU-Folge, etwa am 26.12. gegen 17 Uhr, und dauern grob einen Tag. Danach folgt die Auswahl für das Volltraining.
+- **Problem Speicherplatz** · Auf C: sind 47,7 GiB frei. Für die Volltrainings reicht das nicht, abgeschlossene Checkpoints müssen vorher nach G: verschoben werden.
+- **Rechenstand** · E2.1-T rechnet seit 13:27 Uhr, danach E1.6 und die GPU-Folge.
 ## 23.12.2026 11:58 MEZ · Antigravity #111 / #117 (Teil 1)
 
 - **#111 formell abgeschlossen** (Review [w8_backbones_review_antigravity_r1.md](reviews/w8_backbones_review_antigravity_r1.md) in Commit `c8c81113c` verifiziert: BB4–BB8, TR1 und TR3b freigegeben, 144/144 W8-CPU-Tests bestanden).

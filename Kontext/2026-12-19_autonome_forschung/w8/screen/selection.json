@@ -4,24 +4,23 @@
  "primary": "q_e_arc_it200",
  "backbones_complete": [
   "BB0",
+  "BB1",
   "BB2",
   "BB3",
   "BB4",
+  "BB5",
   "BB6",
   "BB7",
   "BB8"
  ],
- "backbones_missing": [
-  "BB1",
-  "BB5"
- ],
+ "backbones_missing": [],
  "R": "BB2",
- "R_status": "provisional",
+ "R_status": "final",
  "full_budget": [
   "BB0",
   "BB2",
-  "BB6",
-  "BB4"
+  "BB1",
+  "BB6"
  ],
  "fourth": null,
  "full_budget_status": "provisional"
