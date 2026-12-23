@@ -960,3 +960,19 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 - **Start erst nach der GPU-Folge.** Die Achsenkette allein würde schon nach E1.6 loslaufen. Dann könnte ein Trainingsabschnitt von bis zu 120 min vor V2 oder zwischen zwei Stufen beginnen, die registrierte Reihenfolge verzögern und an Zeitmessungen angrenzen. `runs/logs/w8_axis_after_sequence.ps1` wartet deshalb auf den Exit-Code von `gpu_sequence.ps1` und ruft danach die geprüfte Kette unverändert auf. Das gilt bei jedem Exit-Code: Stoppt die Folge mit einem Fehler, nutzt W8 die freie GPU und weicht reparierten Stufen über `gpu_queue`. Damit wartet eine zweite zusätzliche Kette, anders als am 23.12. um 10:10 Uhr festgelegt. Beide laufen aber nacheinander. Der Wrapper hat kein unabhängiges Review. Er enthält nur Warten und Aufruf, der Trockenlauf mit 14 Aufträgen besteht.
 - **Folge für den Zeitplan (Schätzung).** Die GPU-Folge endet etwa am 26.12. gegen 17 Uhr. Die 14 Läufe brauchen danach grob einen Tag. Die Auswahl für das Volltraining ist damit frühestens am 27.12. abends möglich.
 - **Speicher.** Frei sind 47,7 GiB. Die 14 Läufe brauchen rund 14 GiB plus etwa 6 GiB für Kurztests. Zusammen mit den übrigen Stufen kommt die Schranke von 20 GiB in Reichweite, für die Volltrainings reicht der Platz nicht. Vorher müssen abgeschlossene Checkpoints geprüft nach G: verschoben werden (eigene Aufgabe).
+
+## 23.12.2026 14:20 MEZ · Claude Code #118 · Speicher: Archive komprimiert, Bedarf der Volltrainings neu berechnet
+
+- **Kompression statt Löschen.** Auf G: passten bis zur 10-GB-Reserve nur noch rund 4,5 GiB. Fertige SQLite-Archive sind deshalb am Ort mit NTFS-LZX komprimiert (14,06 GiB Gewinn, 353 Dateien). Der Inhalt ist bitgleich, SHA-256 vor und nach jeder Datei stimmt. Damit bleibt die Regel gewahrt, dass Archive nicht verändert werden. Verschoben sind drei Testordner aus `runs/w8_smoke` (4,39 GiB). Einzelheiten in [speicher_kandidaten.md](speicher_kandidaten.md).
+- **Bedarf je Volltraining.** 23 Gewichtssätze je Seed (14 Snapshots, 4 EMAs, 5 im Checkpoint). Ein Satz: BB0 0,149 GiB, BB1 0,326, BB2 0,074, BB6 0,072. Gerechnet mit drei frischen Seeds, weil geänderte Quellen eine Fortsetzung von Seed 42 verhindern können.
+
+| Rechnung ab 66,6 GiB | vorläufige Auswahl BB0, BB2, BB1, BB6 | BB0 und drei Netze mit rund 20 Mio. Parametern |
+|---|---:|---:|
+| 14 Achsenläufe mit Kurztests | −20 | −20 |
+| Volltrainings (3 Seeds) | −42,8 | −25,8 |
+| zweite Datei beim Checkpointwechsel | −1,6 | −0,7 |
+| Rest | 2,2 | 20,1 |
+| Abstand zur 20-GiB-Schranke | **−17,8** | **+0,1** |
+
+- **Folge.** Mit BB1 reicht der Platz nicht, ohne BB1 nur ohne jeden Puffer. Die Ausgaben der übrigen GPU-Stufen und weitere Rettungsläufe sind nicht enthalten. Die Achsenläufe selbst passen.
+- **Nächster Schritt, falls die Auswahl feststeht und der Platz fehlt.** Zuerst G: prüfen. Sonst in dieser Reihenfolge freigeben: lesbare `runs/pytest_tmp*` (mind. 3,5 GiB), Checkpoints und Snapshots im Rest von `runs/w8_smoke` (10,4 GiB), dann in `runs/w8_gpusmoke` (5,8 GiB, erst nach der Achsenkette). Manifeste und Protokolle bleiben. Zusammen rund 19,7 GiB, das deckt die Lücke mit BB1 knapp. Auftragsregel 3 verbietet das Löschen von Checkpoints, die spätere Nutzerregel [U-1] vom 19.12. erlaubt Löschen im Projekt. Jetzt ist es nicht nötig, deshalb ist nichts gelöscht, was nicht vorher geprüft kopiert wurde.

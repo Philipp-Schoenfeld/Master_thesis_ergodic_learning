@@ -42,3 +42,28 @@ Mit dem laufenden Schritt werden etwa 60 GB frei (C: dann ≈ 92–96 GB frei). 
 den drei kleineren Glätte-Ordnern (3,9 GB); G: hätte danach noch ≈ 6 GB über der Reserve, deshalb erst nach
 Rücksprache mit dem Nutzer oder einer weiteren Platte. `unpacked/` (40,8 GB) ist der größte verbleibende Posten,
 passt aber nicht mehr auf G:.
+
+## Nachtrag 23.12.2026 (#118): Platz für die W8-Volltrainings
+
+G: ist an der 10-GB-Reserve (vorher 13,8 GiB frei). Verschieben allein reicht deshalb nicht. Der größere Teil kommt
+aus verlustfreier NTFS-Kompression (LZX) fertiger SQLite-Archive. Die Dateien bleiben an ihrem Ort und werden von
+allen Programmen unverändert gelesen.
+
+| Maßnahme | Größe vorher | Gewinn auf C: | Warum möglich | Verschoben |
+|---|---:|---:|---|---|
+| `runs/w8_smoke/{BB0,BB1,BB2}-smoke-b` | 4,39 GiB | 4,39 GiB | Testläufe mit 6 Updates vom 20.12., kein Skript liest sie | ja, SHA-256 geprüft, `MOVED_TO_G.txt` je Ordner |
+| 353 Datenbanken ab 5 MB unter `transfer/`, `3D_ergodic_learning/`, `evaluation_full_matrix/results/`, `exploration/` | 65,5 GiB | 14,06 GiB | seit mindestens 3 Tagen unverändert | nein, am Ort komprimiert, SHA-256 vor und nach dem Schritt gleich |
+| `runs/w8_smoke` (Rest) | 10,4 GiB | – | nur Testläufe, höchstens 50 Updates | nein, G: voll |
+| `runs/w8_gpusmoke` | 5,8 GiB | – | nur Testläufe. Spitzenspeicher und s/Update stehen in den Protokollen (behalten) | nein, G: voll |
+| `runs/pytest_tmp*` | mind. 3,5 GiB | – | temporäre Testausgaben, ein Teil der Ordner ist nicht lesbar | nein |
+| `runs/w8/*/snapshots` | 7,8 GiB | – | Screening-Stände für Lernkurven und Review #36, BB2-s42 braucht die Achsenkette | nein, behalten |
+
+- **Ausgelassen:** Datenbanken mit nicht leerer `-wal`-Datei. Bei `exploration_comparison_showcase25_L40_with_isvgd.db`
+  (0,3 GiB) lehnte Windows die Kompression ab, die Datei ist unverändert.
+- **Freier Platz C::** 48,2 GiB vor #118, danach rechnerisch 66,6 GiB. Angezeigt wurden um 14:10 Uhr 72,4 GiB. Gleichzeitig
+  hat Windows Auslagerungsdateien verkleinert (Zeitstempel auf G: 14:09, Ende eines E2.1-T-Laufs). Dieser Teil kann bei
+  den nächsten Läufen wieder verschwinden und zählt hier nicht. Dasselbe gilt für G: (angezeigt 12,9 GiB, nach dem
+  Verschieben 9,4 GiB).
+- **Werkzeug:** `research_2026_12/compress_archives.py`, Protokoll `runs/logs/compress_118_report.jsonl` mit SHA-256 je Datei.
+  Rückgängig für eine Datei: `compact /u /exe:lzx <Datei>`. Verschieben wie bei #38 mit `archive_to_g.py`,
+  Protokoll `runs/logs/archive_118_report.jsonl`.

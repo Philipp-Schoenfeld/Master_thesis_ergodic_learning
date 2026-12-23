@@ -4,6 +4,13 @@ Letzter Tagesbericht: [23.12.2026](tagesberichte/2026-12-23.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 23.12.2026 14:20 MEZ · Claude Code #118
+
+- **Auf C: sind 18,4 GiB mehr frei, zusammen rund 66,6 GiB.** 14,1 GiB kommen aus verlustfreier Kompression alter Datenbanken, 4,4 GiB aus Testläufen, die geprüft nach G: verschoben sind. Die Datenbanken liegen am selben Ort und haben denselben Inhalt.
+- **Problem** · Die Achsenläufe passen. Für die Volltrainings fehlen mit der vorläufigen Auswahl (BB0, BB2, BB1, BB6) rund 18 GiB, vor allem wegen BB1. Ohne BB1 reicht es gerade so. G: ist voll.
+- **Reserve** · Weitere 19,7 GiB sind reine Testausgaben. Gelöscht wird davon erst etwas, wenn die Auswahl feststeht und der Platz wirklich fehlt ([Liste](speicher_kandidaten.md)).
+- **Rechenstand** · Der erste von vier Läufen in E2.1-T (TSVEC mit beta = 100 auf VAL) ist seit 14:09 Uhr durchgerechnet. Die übrigen folgen automatisch.
+
 ## 23.12.2026 13:45 MEZ · Claude Code #33
 
 - **Backbone-Screening abgeschlossen: BB2 (schmales U-Net) ist die Referenz für die Varianten.** Bei Q liegen BB0 (0,102), BB1 (0,102) und BB2 (0,105) innerhalb von 5 %. Nach der vorab festgelegten Regel entscheidet dann die Inferenzzeit: 142 ms für BB2, 367 ms für BB0, 771 ms für BB1. Das ist eine Arbeitsentscheidung. Mit einem Seed und kurzem Training lassen sich die Netze außer BB7 nicht trennen.
