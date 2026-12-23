@@ -4,6 +4,13 @@ Letzter Tagesbericht: [23.12.2026](tagesberichte/2026-12-23.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 23.12.2026 09:55 MEZ · Claude Code #35
+
+- **Die CONF25-Bestätigung der Architekturstudie (#35) wartet weiter auf die Volltrainings (#34).** Diese haben noch nicht begonnen, das Volltraining setzt Screening und Netzauswahl voraus. Laut Kalender ist #35 vom 10. bis 12.01. an der Reihe. Die vorgezogenen Teile (Vergleichszeilen der bisherigen Netze auf CONF25, Adapter für den Einsatz in RQ1/RQ2) sind fertig.
+- **Rechenstand** · BB5 ist trainiert und ausgewertet, die Deutung folgt in #33. BB1 trainiert als letztes Netz, um 09:52 Uhr bei 4 442 von 13 320 Updates.
+- **Zeitplan (Schätzung)** · Das Screening endet gegen 13:20 Uhr statt 12:30 Uhr. E2.1-T und E1.6 verschieben sich entsprechend auf heute gegen 19:20 Uhr und den 24.12. gegen 8 Uhr.
+- Freier Speicher auf C: 52,9 GiB. Keine neue Kette gestartet.
+
 ## 23.12.2026 06:52 MEZ · Claude Code #100
 
 - **RQ1-Bestätigung auf CONF25 wartet auf E1.6.** Noch keine Ergebnisse. Regel (22.12., 18:18 Uhr) und geprüfte Auswertung bleiben unverändert, die 12 zugehörigen CPU-Tests bestehen. E1.6 endet voraussichtlich am 24.12. gegen 7 Uhr.
