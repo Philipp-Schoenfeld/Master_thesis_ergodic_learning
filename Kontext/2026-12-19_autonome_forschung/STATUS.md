@@ -4,6 +4,18 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 23.12.2026 01:50 MEZ · Claude Code #95, #69
+
+- **AK-Kontrolle bestanden (#95).** Die Auswertung mit dem Attentive Kernel nutzt zwischen zwei Rundenenden eine Näherung. Gegen eine echte Neuanpassung weicht sie im Median um 0,6 % ab, erlaubt waren 5 %. Die bisherigen AK-Kurven bleiben gültig.
+- **Ausnahme:** Vor dem Ende der ersten Runde sind es 7,5 %. AK-Werte bei Strecke 1 bis 4 werden deshalb nicht interpretiert. Einzelne Erholungszeitpunkte verschieben sich um bis zu sechs Einheiten, die mittleren Unterschiede zwischen den Verfahren in der Stichprobe um höchstens eine. Details in [08, §6.1](08_rq1_e1_1.md). Die unabhängige Prüfung (#102) kann jetzt beginnen, durch Codex oder Antigravity.
+- **E1.6 (#69) hat noch nicht begonnen.** Die Kette wartet auf W8 und E2.1-T. Das Ergebnis wird am 24.12. gegen 07:00 Uhr erwartet.
+- **Läuft:** BB8 auf der GPU, Trainingsende voraussichtlich gegen 04:35 Uhr. Auf der CPU läuft nichts mehr.
+
+## 23.12.2026 01:32 MEZ · Codex · Übergabe #111
+
+- **W8** · Für #111 fehlt weiterhin das unabhängige Urteil von Antigravity. Die [Gegenprüfung von BB4–BB8](reviews/w8_backbones_review_r1.md) gilt für das Screening. [TR1](reviews/w8_tr1_precheck_55.md) bleibt gesperrt. Codex und Claude Code haben an den zu prüfenden Änderungen mitgearbeitet.
+- **Laufende Rechnungen** · BB8 hat um 01:22 Uhr 10 048 von 13 320 Updates abgeschlossen. Das nächste Segment läuft, die Prognose für das Trainingsende bleibt etwa 04:35 Uhr. Die AK-Kontrolle hat 44 von 45 Missionen gespeichert. Bei zuletzt 10–11 Minuten pro Mission ist die Zusammenfassung gegen 01:45 Uhr zu erwarten. #102 beginnt erst nach Vorliegen von `verdict.json`.
+
 ## 23.12.2026 00:55 MEZ · Claude Code #60
 
 - **E2.1-T (TSVEC neu messen) hat noch nicht begonnen.** Die Kette wartet auf das Ende des W8-Screenings. BB8 steht bei 9 481/13 320 Updates und endet gegen 04:35 Uhr. Danach folgen BB5 und BB1 bis etwa 12:30 Uhr. E2.1-T braucht geschätzt 6 Stunden, das Ergebnis liegt also gegen 18:30 Uhr vor. E1.6 folgt und endet am 24.12. gegen 07:00 Uhr.
