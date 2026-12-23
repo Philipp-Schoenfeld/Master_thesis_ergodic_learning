@@ -94,7 +94,7 @@ Methoden hinweg identisches Rauschen; ein Test belegt das (Teilaufgabe W3-0).
     keine früheren Horizonte. Zwischen Rundenenden ist das eine Näherung an einen neuen Fit bei D.
     Ein Kontrollvergleich mit Neuanpassung läuft an 3 Formen. **[R1-m1]** Er besteht, wenn der Median von
     |ΔH| ≤ 5 % von (H_0 − H_ref) ist. Sonst nutzt AK nur Horizonte an Rundenenden (dort exakt), und die AK-Kurven
-    werden stufig. **[#95, 23.12.]** Bestanden mit 0,6 %, siehe `08_rq1_e1_1.md` §6.1. Prüfung #102 offen.
+    werden stufig. **[#95, 23.12.]** Bestanden mit 0,6 %, siehe `08_rq1_e1_1.md` §6.1 und [Prüfung #102](reviews/ak_refit_control_review_r1.md).
 - Horizontgitter: alle 1,0 Einheiten bis D_max für Überlebenskurven. Tabellen bei D ∈ {10, 20, 30, 45, 60}.
 - Rundenbasierte Kurven sind sekundär und stehen immer mit realisierter Länge pro Runde daneben.
 

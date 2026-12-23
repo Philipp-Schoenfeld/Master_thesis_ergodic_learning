@@ -4,6 +4,18 @@ Letzter Tagesbericht: [22.12.2026](tagesberichte/2026-12-22.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 23.12.2026 04:02 MEZ · Claude Code #102, #113
+
+- **AK-Kontrolle (#102) abgeschlossen.** Das unabhängige Review von Codex ist übernommen, seine korrigierten Zahlen habe ich nachgerechnet. Die AK-Auswertung bleibt gültig, Rangfolgen vor dem ersten Kernel-Fit werden nicht gedeutet.
+- **Achsen-Skripte für W8 (#113) noch nicht freigegeben.** Codex hat Fehler gefunden und behoben, wurde aber vor dem Urteil vom Nutzungslimit gestoppt. Ohne die Korrektur wären die Zusatzauswertungen von R mit 1, 2 und 4 Schritten vom Auswertungsskript abgelehnt worden. Die Tests bestehen, die sechs fertigen Backbones werden akzeptiert. Die Kette startet erst nach dem Urteil.
+- **Rechenstand:** BB8 trainiert noch, danach BB5 und BB1 bis etwa 12:30 Uhr.
+
+## 23.12.2026 03:55 MEZ · Codex #102
+
+- **RQ1** · [AK-Kontrolle unabhängig freigegeben](reviews/ak_refit_control_review_r1.md). Der Median über 2 700 Werte beträgt 0,602 % bei einer Grenze von 5 %. E1.1 und E1.6 behalten das volle Streckengitter.
+- **Einschränkung** · Bei Strecke 5 liegt die Abweichung für `lawn` in der Kontrolle noch bei 8,60 %. Alle 75 VAL-Missionen dieser Methode sind dort vor dem ersten Fit. Die frühe Rangfolge ist entsprechend eingeschränkt. Ein Wechsel zur Zensierung wurde in [08 §6.1](08_rq1_e1_1.md) klargestellt.
+- **Rechenstand** · W8 läuft weiter. E2.1-T und E1.6 warten wie unten angegeben. Die unabhängige Prüfung der Achsen-Skripte folgt als Nächstes.
+
 ## 23.12.2026 03:50 MEZ · Claude Code #33
 
 - **Das Architektur-Screening läuft noch.** BB8 trainiert bis etwa 04:45 Uhr. BB5 und BB1 folgen bis etwa 12:30 Uhr. Eine Netzauswahl gibt es deshalb noch nicht.

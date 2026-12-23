@@ -5,7 +5,7 @@
 - **geprüft:** Ein anderer Agent hat Zahlen und Deutung freigegeben.
 - **ungeprüft:** ausgewertet, aber noch nicht unabhängig freigegeben. Nicht als gesichert zitieren.
 
-Die [unabhängige Planprüfung](reviews/plan_review_r2.md) erfolgte nach E1.1 und E2.5. Die Kontrolle des AK-Replays durch Neuanpassung ist bestanden (Median 0,6 %, Grenze 5 %), die unabhängige Prüfung steht aus. Die gerichteten Holm-Tests für RQ2 sind [geprüft](reviews/e2_main_result_review_r1.md). Die Behandlung richtungsloser VAL-Vergleiche wurde nach Sichtung von CONF25 präzisiert. Bei einzelnen startprojizierten Bahnen schneiden old500 und unet630 auf CONF25 schlechter ab als `tsp_fill`. Nur bei old500 war der Unterschied schon auf VAL signifikant. Für dit630 dreht das Vorzeichen. Der Anstieg des Rucks nach langer Verfeinerung bestätigt sich bei dit630 mit allen drei Lösern. Für RQ1 folgt der Test nach E1.6.
+Die [unabhängige Planprüfung](reviews/plan_review_r2.md) erfolgte nach E1.1 und E2.5. Die Kontrolle des AK-Replays durch Neuanpassung ist [unabhängig geprüft](reviews/ak_refit_control_review_r1.md) und bestanden (Median 0,6 %, Grenze 5 %). Die gerichteten Holm-Tests für RQ2 sind [geprüft](reviews/e2_main_result_review_r1.md). Die Behandlung richtungsloser VAL-Vergleiche wurde nach Sichtung von CONF25 präzisiert. Bei einzelnen startprojizierten Bahnen schneiden old500 und unet630 auf CONF25 schlechter ab als `tsp_fill`. Nur bei old500 war der Unterschied schon auf VAL signifikant. Für dit630 dreht das Vorzeichen. Der Anstieg des Rucks nach langer Verfeinerung bestätigt sich bei dit630 mit allen drei Lösern. Für RQ1 folgt der Test nach E1.6.
 
 ## 1 Die Antworten in Kürze
 
@@ -158,7 +158,7 @@ Je Dichte wurde die Rangkorrelation zwischen E_truth und H bei D = 60 über 14 V
 | rohe Netze besser als Lawnmower und häufig besser als lin+Adam | niedrig bis mittel | geprüft, nachträglich gewählt. Der geprüfte Vergleich nach Runden stützt das Muster auf VAL. Bestätigung auf CONF25 offen |
 | Ergodik und Rekonstruktion fallen auseinander | mittel | geprüft, explorativ, ein Formsatz |
 
-**Offen** bleiben die unabhängige Prüfung der AK-Kontrolle (#102), E1.6 (CONF25, eingereiht), E1.4 (Prior und Verfeinerung), E1.5 (Hindernisse), E1.7 (Stressformen), E1.8 (GP-Informationsplanung) und die Sensitivitäten S1–S4 und S6–S8. Die [Implementierung von E1.8](reviews/e1_8_implementation_r1.md) ist freigegeben. Der Lauf folgt nach V3.
+**Offen** bleiben E1.6 (CONF25, eingereiht), E1.4 (Prior und Verfeinerung), E1.5 (Hindernisse), E1.7 (Stressformen), E1.8 (GP-Informationsplanung) und die Sensitivitäten S1–S4 und S6–S8. Die [Implementierung von E1.8](reviews/e1_8_implementation_r1.md) ist freigegeben. Der Lauf folgt nach V3.
 
 ## 4 RQ2 · Wert des gelernten Priors
 
@@ -269,7 +269,7 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 8. **Zeitmessung** · E2.2T beruht auf zehn VAL-Formen und einem Rechner. In E1.1 fallen bei Zeitvergleichen Missionen mit CPU-Konkurrenz heraus.
 9. **Einzelne Checkpoints** · old500, dit630 und unet630 stehen für einzelne Trainingsläufe. Aussagen über die Architekturfamilien bleiben offen.
 10. **Geltungsbereich** · 2D, Punktsensor, keine Dynamik. Pfadproben nach Bogenlänge approximieren eine Fahrt mit konstanter Geschwindigkeit. Grenzverletzungen bleiben in den RQ2-Energien ohne Hindernisse enthalten.
-11. **AK-Replay** · Zwischen Rundenenden gelten die Parameter des letzten abgeschlossenen Fits. In der Kontrolle durch kausale Neuanpassung (45 Missionen, 2 700 Werte) weicht der Fehler im Median um 0,6 % von H_0 − H_ref ab, erlaubt waren 5 % (`08` §6.1, unabhängige Prüfung offen). Vor dem Ende der ersten Runde sind es 7,5 %. AK-Werte bei D = 1 bis 4 werden deshalb nicht interpretiert. Einzelne Erholungszeitpunkte verschieben sich um bis zu sechs Einheiten.
+11. **AK-Replay** · Zwischen Rundenenden gelten die Parameter des letzten abgeschlossenen Fits. In der Kontrolle durch kausale Neuanpassung (45 Missionen, 2 700 Werte) weicht der Fehler im Median um 0,6 % von H_0 − H_ref ab, erlaubt waren 5 % (`08` §6.1, geprüft). Vor dem ersten Fit sind es 7,5 %. Dort verzichten wir auf eine Ranginterpretation. Bei `lawn` betrifft das auch D = 5. In 17 Missionen verschiebt sich die Erholung um bis zu fünf Einheiten, in einer weiteren wird aus D = 54 eine Zensierung bei 60.
 
 ## 9 Robustheits-Checkliste (Auftrag §7a)
 

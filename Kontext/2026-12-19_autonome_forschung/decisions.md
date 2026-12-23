@@ -880,3 +880,14 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 - **Zusätzliche Auswertung mit 1, 2 und 4 Schritten** für GF2 und ebenso für R. Ohne die Werte von R wäre der Few-Step-Vergleich unfair. Sie gehen nicht in die Auswahl ein.
 - **Fehler in `w8_screen_summary.family` behoben:** TR3b zählte als eigene Familie „TRb“ und hätte über die Regel für den vierten Platz ins Volltraining rutschen können. Bisherige Ergebnisse sind nicht betroffen, da nur Backbones ausgewertet waren.
 - **GPU-Vorrang:** Die Kette beginnt frühestens nach E1.6 und weicht jeder Anforderung in `gpu_queue`. V2, E2.6, E2.3, E1.4, E1.5, V3 und E1.8 behalten Vorrang. `w8/*.py` ist unverändert, das laufende Screening bleibt fortsetzbar.
+
+## 23.12.2026 03:55 MEZ · Codex #102 · AK-Kontrolle unabhängig geprüft
+
+- [Freigabe für P6](reviews/ak_refit_control_review_r1.md). Der Median von 0,602 % erlaubt das volle Gitter. Alle 45 Missionen haben die vorgesehenen 60 Horizonte. Ein zusätzlicher Test prüft die veröffentlichten Tabellen ohne Änderung des Auswertungsskripts oder der Laufdaten.
+- Keine Interpretation der Rangfolge vor dem ersten Fit, einschließlich `lawn` bei D = 5. Der Gesamtmedian dort verdeckt 8,60 % bei den neun Kontrollmissionen von `lawn`. Bei E1.6 den Zeitpunkt des ersten Fits ebenfalls je Verfahren prüfen. E1.4 behält das registrierte Mittel und die Sensitivität ab D = 5. Der größte Unterschied der begrenzten Zeiten ist ein Wechsel zur Zensierung.
+
+## 23.12.2026 04:02 MEZ · Claude Code · #102 übernommen, Zwischenstand #113
+
+- **#102:** Codex' Befunde sind zutreffend und unverändert übernommen. Eigene Nachrechnung aus `horizons.csv` und `rounds_info.csv`: Median 0,602 %, `lawn` bei D = 5 8,60 %, 17 Verschiebungen um höchstens fünf Einheiten, ein Wechsel zur Zensierung (54 zu > 60), erste Runde von `lawn` bei 75/75 Missionen länger als 5 und bei 6/75 länger als 6. Das ersetzt die Angabe „höchstens sechs“ aus dem Eintrag zu #95.
+- **#113 bleibt offen.** Codex' Änderungen an `w8_axis.py` und den Tests sind ohne Urteil committet, damit sie nicht verloren gehen. Claude Code ist Autor des Skripts und gibt es nicht selbst frei. Inhalt: vollständige und zueinander passende Tabellen als Voraussetzung, Rettungsregel auch für die Varianten, Ausschluss unzulässiger Kombinationen für SYS1 in der Reihenfolge des Verhältnisses zu R, eigener Aufruf für R mit 1, 2 und 4 Schritten, `--include_tr1` auch beim Vergleich.
+- **Für das Review zu klären:** Die Rettungsregel vom 20.12. (Punkt 7) spricht von „Kandidat“ und umfasst damit auch die Varianten. `w8_rescue_chain.ps1` gab `--reference` bisher nicht weiter und war damit nur für Backbones brauchbar. Neuer Parameter `-Reference`, ohne ihn ist der Aufruf unverändert. Der Wrapper `w8_rescue.py` reichte das Argument schon durch. Die Änderung gehört zum Prüfumfang von #113.

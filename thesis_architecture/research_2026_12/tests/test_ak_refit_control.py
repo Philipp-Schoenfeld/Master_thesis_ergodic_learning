@@ -1,5 +1,8 @@
 """AK horizon replay vs. causal refit: the refit must equal a mission whose round ended at D."""
+import csv
+import itertools
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -88,3 +91,46 @@ def test_summarize_requires_complete_panel(tmp_path):
     v = json.loads((tmp_path / 'x' / 'verdict.json').read_text())
     assert v['passed'] is False and v['n_rec90_causal'] == 1 and v['n_rec90_refit'] == 0
     assert v['rmdt90_refit'] == 60.0
+
+
+def test_published_control_panel():
+    """Audit the frozen P6 tables independently of the untracked mission files and cell JSONs."""
+    root = Path(__file__).resolve().parents[3] / 'Kontext/2026-12-19_autonome_forschung/runs'
+    panel = root / 'ak_refit_control'
+    ref = json.loads((root / 'e1_0_href_val/h_ref.json').read_text(encoding='utf-8'))['ak']
+    verdict = json.loads((panel / 'verdict.json').read_text(encoding='utf-8'))
+    methods = ('dit630+A25', 'dit630@0', 'lin+A100', 'lawn', 'igreedy')
+    pairs = list(itertools.product(('digit_5', 'rand_ana_poly_complex_30', 'rand_gmm_complex_30'), range(3)))
+    cells = {(s, i, m): [] for s, i in pairs for m in methods}
+    with (panel / 'horizons.csv').open(encoding='utf-8') as f:
+        for r in csv.DictReader(f):
+            cells[r['shape'], int(r['seed']), r['method']].append(r)
+    times, errors = {}, []
+    for key, rows in cells.items():
+        assert [float(x['D']) for x in rows] == list(range(1, 61))
+        h0, hr = (ref[key[0]][name] for name in ('H0', 'H_ref'))
+        assert h0 > hr
+        h = np.array([[float(x['H_causal']), float(x['H_refit'])] for x in rows])
+        assert np.isfinite(h).all()
+        errors.append(np.abs(h[:, 0] - h[:, 1]) / (h0 - hr))
+        below = (h0 - h) / (h0 - hr) < 0.90
+        times[key] = 1 + np.max(np.where(below, np.arange(1, 61)[:, None], 0), axis=0)
+    assert verdict['n_missions'] == len(cells) and verdict['n'] == np.size(errors)
+    assert verdict['median_rel'] == pytest.approx(np.median(errors))
+    assert verdict['passed'] == (np.median(errors) <= 0.05)
+    print('Distance, median relative error, p90')
+    for d, e in enumerate(np.transpose(errors), 1):
+        print(d, np.median(e), np.quantile(e, .9))
+    with (panel / 'recovery.csv').open(encoding='utf-8') as f:
+        remaining = set(cells)
+        for r in csv.DictReader(f):
+            key = r['shape'], int(r['seed']), r['method']
+            remaining.remove(key)
+            for name, t in zip(('causal', 'refit'), times[key]):
+                assert r[f'rec90_{name}'] == str(t <= 60)
+                assert float(r[f'time90_{name}']) == min(t, 60)
+        assert not remaining
+    print('Pair, mean restricted time difference under causal replay and refit')
+    for a, b in itertools.combinations(methods, 2):
+        delta = [np.minimum(times[s, i, a], 60) - np.minimum(times[s, i, b], 60) for s, i in pairs]
+        print(a, b, np.mean(delta, axis=0))
