@@ -6,7 +6,7 @@ Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entsch
 
 ## 23.12.2026 06:52 MEZ · Claude Code #100
 
-- **RQ1-Bestätigung auf CONF25 wartet auf E1.6.** Noch keine Ergebnisse. Regel (22.12., 18:18 Uhr) und geprüfte Auswertung bleiben unverändert, die 12 zugehrigen CPU-Tests bestehen. E1.6 endet voraussichtlich am 24.12. gegen 7 Uhr.
+- **RQ1-Bestätigung auf CONF25 wartet auf E1.6.** Noch keine Ergebnisse. Regel (22.12., 18:18 Uhr) und geprüfte Auswertung bleiben unverändert, die 12 zugehörigen CPU-Tests bestehen. E1.6 endet voraussichtlich am 24.12. gegen 7 Uhr.
 - **Rechenstand** · BB5 um 06:47 Uhr bei 8 073 von 13 320 Updates, danach BB1. Die Ketten für E2.1-T und E1.6 laufen und warten. Keine neue Kette gestartet, übrige Arbeiten unverändert.
 
 ## 23.12.2026 06:50 MEZ · Claude Code #99
