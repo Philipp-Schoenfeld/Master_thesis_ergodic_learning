@@ -4,6 +4,14 @@ Letzter Tagesbericht: [24.12.2026](tagesberichte/2026-12-24.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 24.12.2026 16:40 MEZ · Antigravity #33 (wartet auf GPU-Folge) & E2.6 (ODE-Schritte / Poolgröße) ausgewertet
+
+- **#33 (`W8.3a` Achsen-Screening) wartet planmäßig** auf `w8_axis_after_sequence.ps1` (PID 32168), das hinter `gpu_sequence.ps1` (PID 14692) steht. `e2_6_steps_chain` endete um `16:04:35` mit **Exit `0`** (`e2_6_time_val` lief `12:47:13–16:04:25` mit **0 s CPU-/GPU-Überlappung**, in [reviews/gpu_sequence_review_r1.md](reviews/gpu_sequence_review_r1.md) nachgetragen); seit `16:05:13` läuft planmäßig `e2_3_ood_chain` (`build_reference.py --exp_id e2_3_ref_stress`, PID 42048).
+- **E2.6 (ODE-Schritte `4/8/16/32/100` & Poolgröße `N = 1/4/16/64` auf VAL, `e2_main/steps_val/`) in [10_rq2_prior.md](10_rq2_prior.md) dokumentiert (Status: ungeprüft):**
+  - **Präregistrierte Familie `F-STEP` (`16` vs. `100` Schritte, `N = 16`, Adam `K = 25`, Grenze `1,10`, Holm über 3):** `unet630` **bestätigt** (`1,031× [1,001; 1,091]`, `p_Holm = 0,00722`, `0,96 s` vs. `5,58 s` = **5,8×** schneller), `dit630` knapp verfehlt (`1,080× [1,019; 1,114]`, `p_Holm = 0,101`, `1,80 s` vs. `8,21 s`), `old500` klar verfehlt (`1,155× [1,049; 1,209]`, `p_Holm = 0,911`, `6,30 s` vs. `83,78 s`).
+  - **4 und 8 Schritte brechen ein** (`2,32–3,47×` bzw. `1,51–1,76×` gegen `100` Schritte); **32 Schritte schließen die Lücke vollständig** (`0,980–1,019×` bei `K = 25`).
+  - **Pool-Sättigungsregel:** `no saturation below 64` sowohl roh (`K = 0`) als auch bei `K = 25` (`N = 16` liegt bei `E_arclen, K = 25` noch `1,074–1,190×` über `N = 64`; bei `E_param` nur noch `1,024–1,029×` für `unet630`/`dit630`).
+
 ## 24.12.2026 10:55 MEZ · Antigravity #98 (wartet auf GPU-Folge) & zwei unabhängige Nichtautor-Reviews (`w8_planner.py`/`frozen_conf25` und E2.0b R*-Drift)
 
 - **#98 (E2.6 & E2.3) läuft planmäßig automatisch in `gpu_sequence.ps1` (PID 14692):** `e2_6_steps_val` (`1 125/1 125`, Exit `0`) ist fertig, `e2_6_pools_val` steht um 10:53 Uhr bei `730/1 125` (~100 min Restzeit, Ende ~12:33 MEZ), gefolgt von `e2_6_time_val` (~45 min, Abschluss `e2_6_steps_chain` ~13:20 MEZ) sowie automatisch `e2_3_6_chain.ps1 -Stage ood` (~5 h) und `-Stage obs` (~5 h, Abschluss ~23:30 MEZ). Keine zweite Kette gestartet, keine CPU-Konkurrenz während Zeitmessungen erzeugt.
