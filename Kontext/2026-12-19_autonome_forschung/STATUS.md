@@ -1,8 +1,18 @@
 # Status: autonome Forschung (3 Agenten)
 
-Letzter Tagesbericht: [23.12.2026](tagesberichte/2026-12-23.md)
+Letzter Tagesbericht: [24.12.2026](tagesberichte/2026-12-24.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
+
+## 24.12.2026 07:22 MEZ · Antigravity #99 (geparkt auf GPU-Folge; Tagesbericht 24.12. & offene RQ3-Archivprüfungen C2/C11–C13/C29)
+
+- **#99 (E1.4/E1.5) wartet planmäßig in `gpu_sequence.ps1` (PID 14692):** E1.4 (1 650 Missionen) und E1.5 (`dice6`, 1 200 Missionen) starten automatisch nach E2.6 und E2.3 (Start E1.4 voraussichtlich heute Abend ~21:00, Ende E1.5 voraussichtlich 26.12. früh). Aktuell läuft E2.6 (`e2_6_steps_val` bei ~935/1 125; `e2_6_time_val` erst gegen ~09:40 MEZ). Keine zweite Kette gestartet.
+- **Tagesbericht Tag 6 ([24.12.2026](tagesberichte/2026-12-24.md)) erstellt** (deckt 23.12. 07:00 bis 24.12. 07:15 MEZ ab, inkl. Hinweis auf Codex-Limit bis 27.12. 02:43 und Claude-Code-OAuth-Fehler um 07:10 Uhr).
+- **Alle bislang offenen RQ3-Aussagen (C2, C11–C13, C29 + C25-Stress) read-only auf der CPU nachgeprüft** (`thesis_architecture/research_2026_12/rq3/audit_open_claims.py`, 6/6 Tests in `tests/test_rq3_open_claims.py` bestanden; 7 CSVs + `diagnostics.json` unter `rq3_open_claims/`; dokumentiert in [05_rq3_reanalysis.md](05_rq3_reanalysis.md) und [99_abschlussbericht.md](99_abschlussbericht.md) §5/§10/§12). **Status: ungeprüft** (Nichtautor-Review folgt).
+  - **C2 abgeschwächt (126 Stressformen, `stress_L40_with_isvgd.db`):** `unet630` schlägt `dit630` und `lintsvec_full` über alle 7 Stressfamilien (auch gleichlang gekürzt, `p_Holm ≤ 3,2·10⁻¹⁰`), ist aber gegen `smc` weder final (`Δ = +0,014`, 61/126 Formen, 3/7 Familien, `p = 0,56`) noch gleichlang gekürzt (`p = 0,073`) nachweislich besser; gegen `linadam_full` überlappt das 7-Familien-KI null (`p_Holm = 0,081`). `isvgd` (C25) bringt auch auf 126 Stressformen keinen Gewinn (`p ≥ 0,79`).
+  - **C29 bestätigt mit Präzisierung (7 560 Läufe, `stress_active.db`, inkl. decodiertem 64×64-Hellinger `max |ΔRMSE| = 1,44·10⁻⁵`):** `gpgoal` erreicht Rang 1/15 bei `E_truth` auf beiden Kerneln, fällt aber bei `belief_rmse` auf Rang 15/15 (RBF) bzw. 14/15 (AK, nur vor `rw`) und im Hellinger-Abstand auf Rang 13/15 (signifikant schlechter als alle 8 adaptiven Gegner, `p_Holm ≤ 0,011`).
+  - **C11–C13 (`phase2_pilot.csv`, 24 gemergte VAL-Dichten, Holm über 6 Zellen):** In Phase 2 selbst schlägt `dit630` `linear` in 6/6 Zellen bei `swept06` (`p_Holm ≤ 0,0047`) und 2/2 Sun-Zellen bei `E_truth` (unter Protokollmängeln); `old500` ist in 3 Zellen schlechter, aber bei `ak/sun` signifikant besser (`−1,04`, `p_Holm = 0,0023`); `selfsup` führt bei `E_truth` nur in 4/6 Zellen (0/6 Holm-sig. vs `linear`) und verliert bei `belief_rmse` in 6/6 Zellen signifikant gegen `dit630` (`p_Holm ≤ 0,0039`).
+- **Speicher & Integrität:** Keine Archiv-DB verändert (`git status` auf `transfer/` sauber), keine gesperrten oder fingerprinteten Dateien berührt.
 
 ## 24.12.2026 07:10 MEZ · Antigravity #121 (Formfamilien-Auswertung & RQ1-Fehlerfallanalyse, CPU)
 

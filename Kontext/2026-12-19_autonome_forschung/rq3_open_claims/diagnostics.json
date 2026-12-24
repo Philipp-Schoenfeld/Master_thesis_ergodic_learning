@@ -1,0 +1,19 @@
+{
+  "stress_l40_db": "transfer\\15_12_26\\unpacked\\2026-12-15_intermediate_dbs\\evaluation_full_matrix\\plots\\exploration_comparison_stress_L40_with_isvgd\\exploration_comparison_stress_L40_with_isvgd.db",
+  "stress_active_db": "transfer\\15_12_26\\unpacked\\2026-12-15_intermediate_dbs\\evaluation_full_matrix\\plots\\exploration_comparison_stress_active\\exploration_comparison_stress_active.db",
+  "phase2_csv": "thesis_architecture\\evaluation_full_matrix\\phase01_multisolver\\results\\phase2_pilot_local_gpu\\phase2_pilot.csv",
+  "n_boot": 10000,
+  "c2_max_recomputed_E_truth_diff": 0.00012558698654174805,
+  "c2_prefix_pairs_checked": 1260,
+  "c2_n_shapes": 126,
+  "c2_n_families": 7,
+  "c29_max_recomputed_rmse_diff": 1.4429216316003135e-05,
+  "c29_final_rounds_decoded": 7560,
+  "c29_kernels": [
+    "ak",
+    "rbf"
+  ],
+  "phase2_rows": 650,
+  "phase2_shapes": 25,
+  "phase2_merged_a_greek": true
+}

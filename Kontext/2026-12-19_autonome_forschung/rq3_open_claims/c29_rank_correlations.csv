@@ -1,0 +1,17 @@
+kernel,subset,n_methods,agg,metric_y,spearman_rho,p_value
+ak,all_methods,15,mean,belief_rmse,0.4107142857142856,0.1283286460157489
+ak,all_methods,15,mean,hellinger,0.3,0.2773167803683841
+ak,all_methods,15,median,belief_rmse,0.2928571428571428,0.28947166721240103
+ak,all_methods,15,median,hellinger,0.3142857142857143,0.25394001632367147
+ak,without_gpgoal,14,mean,belief_rmse,0.6747252747252748,0.008117706397553255
+ak,without_gpgoal,14,mean,hellinger,0.4813186813186813,0.08141829504280486
+ak,without_gpgoal,14,median,belief_rmse,0.5296703296703297,0.051416598137870716
+ak,without_gpgoal,14,median,hellinger,0.5120879120879122,0.0611984861564584
+rbf,all_methods,15,mean,belief_rmse,-0.0964285714285714,0.732452863386731
+rbf,all_methods,15,mean,hellinger,0.09285714285714285,0.7420450099073672
+rbf,all_methods,15,median,belief_rmse,-0.13214285714285715,0.6387442188840664
+rbf,all_methods,15,median,hellinger,-0.010714285714285713,0.9697698761545686
+rbf,without_gpgoal,14,mean,belief_rmse,0.11208791208791209,0.7028331631967695
+rbf,without_gpgoal,14,mean,hellinger,0.24395604395604395,0.400624803916119
+rbf,without_gpgoal,14,median,belief_rmse,0.06813186813186813,0.8169838797817922
+rbf,without_gpgoal,14,median,hellinger,0.12087912087912088,0.6806070200628929

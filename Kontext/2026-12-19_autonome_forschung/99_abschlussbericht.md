@@ -226,7 +226,7 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 | Nr. | Aussage | Urteil | Begründung |
 |---|---|---|---|
 | C1 | unet630 und dit630 mit 25 Schritten schlagen lintsvec mit 500 auf 30 % kürzeren Bahnen | **abgeschwächt** | Im Archiv sind die Bahnen 30,5 % bzw. 21,0 % kürzer. Nach Kürzung auf gemeinsame Strecke bleibt der Vorteil für unet630, für dit630 ist er unsicher. Keine Neuplanung. |
-| C2 | unet630 ist bestes Verfahren auf 126 Stressformen | **offen** | E2.3 prüft Robustheit, enthält aber weder `smc` noch das vollständige ursprüngliche Protokoll. Die Rangfolge erfordert eine eigene Archivprüfung. |
+| C2 | unet630 ist bestes Verfahren auf 126 Stressformen | **abgeschwächt** (Nachtrag ungeprüft) | Im GT-Archiv `stress_L40_with_isvgd` stimmt das Mittel (2,096) und `unet630` schlägt `dit630`/`lintsvec_full` über alle 7 Familien (auch gleichlang gekürzt). Gepaart ist aber kein Vorteil gegen `smc` belegt (`Δ = +0,014`, 61/126 Formen, 3/7 Fam.; gleichlang `p = 0,073`), und gegen `linadam_full` kreuzt das 7-Fam.-KI null (`p_Holm = 0,081`). |
 | C3 | Ohne Optimierung 15-mal besser | **abgeschwächt** | Faktor 15 im Fünf-Runden-Archiv gegenüber unoptimierten Strahlen. Dort schlägt unet630 auch `tsp_fill`. Bei einer einzelnen S1-Bahn in F2a ist kein Netzvorteil gegen `tsp_fill` nachgewiesen. |
 | C4, C5 | lintsvec-Vorsprung ist ein Budget-Artefakt | **abgeschwächt** | Die Fahrstrecke beeinflusst das Ergebnis. Bei L = 5 widersprechen sich s14 und budget5, die Ursache ist nicht isoliert. |
 | C6 | Netze schlagen bei L = 4 alle Baselines in allen drei Maßen | **widerlegt** als pauschale Aussage | hält im gepaarten Vergleich nicht |
@@ -234,9 +234,9 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 | C8 | old500 ist das beste U-Net | **nicht prüfbar** | Die ursprüngliche Modellauswahl ließ sich laut E3.5 nicht nachprüfen. old500 bleibt die gesetzte Referenz. |
 | C9 | 16 ODE-Schritte reichen | **bestätigt als Kostenkompromiss für dit630** | 9,3 % mehr mittlerer Fehler als bei 100 Schritten, 338 gegenüber 2 094 ms für die Erzeugung. Kein allgemeines Plateau. E2.6 folgt. |
 | C10 | selfsup ist am schnellsten, hat die beste Rohenergie und ignoriert den Start | **teilweise gestützt** | Die Phase-0-Zeit und der Rohvergleich gelten im damaligen Protokoll. In E2.1 und E2.5 verfehlen alle 75 S0-Einzelbahnen je Panel die Zulässigkeit. Die Startprojektion verändert den Vergleich. |
-| C11 | Nur dit630 verbessert die Flächenabdeckung durchgehend | **offen** | E1.1 prüft primär Rekonstruktion. Das reproduziert weder swept06 noch den Vergleich aller drei Löser. Weitere Vergleiche folgen in E1.4. |
-| C12 | old500 hat schlechteres E_truth als Strahlen | **teilweise gestützt** | Bei D = 60 liegt E_truth von old500+A25 gegenüber lin+A100 mit RBF um 17 % höher, bei AK ist kein Unterschied nachweisbar. Beide Tests sind unkorrigiert. Unverfeinert ist der Fehler mit AK um 41 % geringer. Andere Budgets als in Phase 2, explorativ. |
-| C13 | selfsup hat das beste mittlere E_truth und schlechtere Beliefs | **abgeschwächt** | Bei D = 60 ist selfsup in E1.1 nach medianem E_truth nicht führend. Die geringe Erholungsrate ist ein anderer Endpunkt als der ursprüngliche RMSE. |
+| C11 | Nur dit630 verbessert die Flächenabdeckung durchgehend | **im Phase-2-Archiv bestätigt, allgemein abgeschwächt** (Nachtrag ungeprüft) | Auf 24 gemergten VAL-Dichten in `phase2_pilot.csv` schlägt `dit630` `linear` bei `swept06` in 6/6 Zellen (`p_Holm ≤ 0,0047`) und bei `E_truth` in 2/2 Sun-Zellen (`p_Holm ≤ 0,0055`). Protokollmängel (wahrheitsbedingter Start, ungepaartes Rauschen, `n = 1`); im sauberen blinden E1.1/E1.6 kein Rekonstruktionsvorteil. E1.4 prüft alle drei Löser sauber. |
+| C12 | old500 hat schlechteres E_truth als Strahlen | **teilweise gestützt** (Nachtrag ungeprüft) | In Phase 2 auf `ak/tsvec`, `rbf/tsvec` und `rbf/adam` bestätigt (`p_Holm ≤ 0,0025`), kehrt sich aber bei `ak/sun` um (`old500` besser, `−1,04`, `p_Holm = 0,0023`). In E1.1 bei D = 60 ist `old500+A25` auf RBF +17 % höher, unverfeinert auf AK −41 % niedriger. |
+| C13 | selfsup hat das beste mittlere E_truth und schlechtere Beliefs | **abgeschwächt** (Nachtrag ungeprüft) | Auch in Phase 2 nur in 4/6 Zellen (nicht Sun) niedrigstes `E_truth`-Mittel und 0/6 Holm-sig. gegen `linear`; bei `belief_rmse` in 6/6 Zellen signifikant hinter `dit630` (`p_Holm ≤ 0,0039`). In E1.1 (D = 60) auch bei `E_truth` nicht führend. |
 | C14 | E_param und E_arclen ordnen Bahnen verschieden | **bestätigt** mit Einschränkung | Rangkorrelation je Form für dit630 im Median 0,25. Die Zahl hängt vom Lauf ab |
 | C15, C16 | Faktor sechs bei Adam, Gewichtungseffekt bei TSVEC | **bestätigt im jeweiligen Archivlauf** | Bei Adam β = 100 nach 300 Schritten Faktor 5,76 für dit630 gegenüber Random Walk. TSVEC β = 1 nach 150 Schritten zeigt die Gewichtungsabhängigkeit. |
 | C17 | unet2 holt dit630 früh im Training ein | **abgeschwächt** | im gepaarten Vergleich bleibt ein kleiner Nachteil, nur ein Trainingslauf |
@@ -245,8 +245,8 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 | C23, C24 | Sun profitiert von CFM, Verfeinerung kostet Glattheit | **teilweise gestützt** | Der Ruck steigt bei dit630 auf beiden Panels nach Bogenlängen-Resampling. Die ursprünglichen Sun- und GN-Zahlen sowie das Glattheitsranking wurden nicht direkt reproduziert. |
 | C26 | TSVEC driftet, Adam bei 1 000 Schritten ist eine hinreichende Referenz | **abgeschwächt** | Die späte Verschlechterung betrifft hier den gekoppelten TSVEC-Schwarm mit β = 1. Auf fünf Formen findet 8 × 6 000 gegenüber 16 × 3 000 Adam-Schritten im Median 5,6 % bzw. 16,1 % niedrigere Werte für E_param bzw. E_arclen. |
 | C28 | lintsvec liegt in allen Szenarien vorn | **abgeschwächt** | Die Archivkontraste hängen von Strecke und Szenario ab. Eine globale Rangfolge ist nicht gesichert. |
-| C29 | gpgoal erreicht das niedrigste E_truth und den höchsten Rekonstruktionsfehler | **offen** | E1.1e zeigt unterschiedliche Rangfolgen der beiden Maße. gpgoal fehlt dort. Daraus folgt keine Aussage über dessen Rang oder einen Ausbeutungsmechanismus. |
-| C21, C22, C25, C27, C30 | Solverempfindlichkeit, Iterationszahl, iSVGD, Hindernisse und 3D | **nicht unabhängig nachgeprüft** | Quellen und Bedingungen je Aussage in der Evidenzkarte, Zeilen C21 bis C30. Hindernisse werden in E2.3 zusätzlich untersucht. |
+| C29 | gpgoal erreicht das niedrigste E_truth und den höchsten Rekonstruktionsfehler | **bestätigt mit Präzisierung** (Nachtrag ungeprüft) | In `stress_active.db` (7 560 Läufe, beide Kernel) erreicht `gpgoal` Rang 1/15 bei `E_truth` (p_Holm ≤ 0,0026 gegen alle 9 Gegner), fällt aber bei `belief_rmse` auf Rang 15/15 (RBF) bzw. 14/15 (AK, nur vor `rw`) und im decodierten 64×64-Hellinger-Abstand auf Rang 13/15 (beide Kernel, sig. schlechter als alle 8 adaptiven Gegner). |
+| C21, C22, C25, C27, C30 | Solverempfindlichkeit, Iterationszahl, iSVGD, Hindernisse und 3D | **Archivbelege (C25 zusätzlich geprüft)** | Quellen und Bedingungen in der Evidenzkarte, C21–C30. C25 (iSVGD bringt nichts) im Nachtrag zusätzlich auf 126 Stressformen bestätigt (`p ≥ 0,79`, ungeprüft); Hindernisse (C27) werden in E2.3 neu gemessen. |
 | C31 | λ₀-Warmstart bringt nichts | **außerhalb des Auftrags** | nicht geprüft |
 
 ## 6 Architekturstudie (W8) · Backbone-Screening fertig, Achsen- und Volltrainings offen
@@ -310,7 +310,7 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 | E2.1, E2.2, E2.2T, E2.4, E2.5 und gerichtete Tests | [#104 geprüft](reviews/e2_main_result_review_r1.md), gerichtete Auswertung nachträglich präzisiert |
 | E2.7 mit Spitzentest und TSVEC-Diagnose | geprüft |
 | E2.1-T (TSVEC mit β = 100 und ohne Kopplung) | explorativ, [#119 unabhängig geprüft](reviews/e2_1t_result_review_r1.md) |
-| RQ3-Archivanalysen | [W5a geprüft](reviews/w5a_review_r1.md), Reichweite je Aussage in Abschnitt 5 |
+| RQ3-Archivanalysen | [W5a geprüft](reviews/w5a_review_r1.md), Reichweite je Aussage in Abschnitt 5; Nachtrag C2/C11–C13/C29/C25 ([05_rq3_reanalysis.md](05_rq3_reanalysis.md), `rq3_open_claims/`) **ungeprüft** |
 | W6, V1–V3 | V1 und Code zu V2/V3 [#77 geprüft](reviews/w6_review_r1.md); V2 + V1_c1 ausgewertet ([11_w6_varianten.md](11_w6_varianten.md)), Ergebnisprüfung **offen** (ungeprüft); V3 wartet in GPU-Folge |
 | Code zu E1.4, E1.5, E2.3, E2.6 | [#91](reviews/e1_4_5_implementation_r1.md) und [#103](reviews/e2_3_6_implementation_r1.md) geprüft, Hauptläufe und Ergebnisprüfungen offen |
 | W8 | BB4–BB8, TR1 und TR3b [#111 unabhängig durch Antigravity geprüft und freigegeben](reviews/w8_backbones_review_antigravity_r1.md) (mit Nutzungs-/Deutungsauflagen für BB5, BB7, BB8 und TR1). Rechenweg des Zwischenstands [#116 geprüft](reviews/w8_report_analysis_review_r1.md), 9-Backbone-Tabellen und Einfrieren von R = BB2 durch Antigravity gegen Rohläufe verifiziert; Achsenläufe, Volltrainings, CONF25 und abschließendes Ergebnisreview offen (Abschnitt 6) |
@@ -347,7 +347,7 @@ Die Skripte liegen unter `thesis_architecture/research_2026_12/`. Die Aufrufe un
 | 4.2 (TSVEC E2.1-T) | `analyze_e21t.py`, `pool_spread.py`, Aufrufe in [09_e2_7.md](09_e2_7.md) | `e2_7/e21t/` |
 | 4.5 (Nebenspitze) | `analyze_peaks.py` | `e2_7/peaks/` |
 | 4.6 | `analyze_w6.py`, Aufrufe in [11_w6_varianten.md](11_w6_varianten.md) | `w6/{v1_val,v1_conf,v2_plan,v2_val,v2_conf,v1_conf_c1}/` |
-| 5 (Archive) | `rq3/audit.py`, Aufrufe in [Bericht 05](05_rq3_reanalysis.md) | `rq3/` |
+| 5 (Archive) | `rq3/audit.py` und `rq3/audit_open_claims.py`, Aufrufe in [Bericht 05](05_rq3_reanalysis.md) | `rq3/`, `rq3_open_claims/` |
 | 5 (C26, Referenz) | `reference_drift.py`, Aufruf in [E2.0b](runs/logs/e2_0b_drift_chain.ps1) | `runs/e2_0b_drift6000_val/drift.csv` |
 | 6 | `w8_screen_summary.py`, `w8_intervals.py`, `w8_screen_sensitivity.py` | `w8/screen/` |
 | 9 (Formfamilien & RQ1-Fehlerfälle) | `analyze_families_and_failures.py all` (Aufrufe in [08 §13](08_rq1_e1_1.md) und [10](10_rq2_prior.md)) | `section7a_families_failures/` |
