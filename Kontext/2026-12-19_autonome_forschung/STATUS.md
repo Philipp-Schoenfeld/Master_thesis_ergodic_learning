@@ -4,6 +4,17 @@ Letzter Tagesbericht: [24.12.2026](tagesberichte/2026-12-24.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 24.12.2026 17:15 MEZ · Antigravity #36 (wartet auf W8-Achsen/Volltrainings) & E2.6-Timing-Audit (WDDM-VRAM-Paging nachgewiesen, Abbildung & sauberer Re-Timer)
+
+- **#36 (`W8.4` Bericht `07_architecture_study.md` & Ergebnisreview) wartet planmäßig** auf die 14 W8-Achsenläufe (`w8_axis_after_sequence.ps1`, PID 32168) und Volltrainings (#34/#35). `gpu_sequence.ps1` (PID 14692) rechnet aktuell planmäßig `e2_3_ood_chain` (`build_reference.py --exp_id e2_3_ref_stress`, **65/126** Zellen, frei auf C: **67,58 GiB**; keine Zeitmessung aktiv, keine zweite Kette gestartet).
+- **Wichtiger Methoden-Fund im E2.6-Timing-Audit (`analyze_e26_audit_and_plot.py`, `tests/test_e26_audit_and_clean_timing.py` 6/6 bestanden, Ausgaben unter `e2_main/steps_val/`):**
+  - **E2.6-Qualitätsdaten zu 100 % sauber:** Alle `steps = 16`-Zellen in `e2_6_steps_val` (`450/450` Zeilen, S1+S3) und `e2_6_pools_val` (`150/150` Zeilen) sind **bitidentisch** (`max |Δ| = 0,0`) zu `e2_1_curves_val`. `F-STEP` (`unet630` bestätigt `1,031×`, `dit630` knapp `1,080×`, `old500` verfehlt `1,155×`), `32`-Schritt-Konvergenz (`0,98–1,02×`) und `no saturation below 64` bleiben voll gültig.
+  - **`e2_6_time_val` durch Windows-WDDM-VRAM-Paging kontaminiert (`timing_audit.csv`/`json`):** Alle `15/15` `N = 16, K = 0`-Zellen zeigen `max/min = 2,32–28,06×` bei engen Wiederholungs-CVs (`< 2 %`; z. B. `old500` 16 Schritte bis `13,81 s` statt `0,84 s`, 100 Schritte `83,77 s`; `dit630` 16 Schritte bis `9,37 s` statt `0,36 s`), während das Adam-Delta `t(25) − t(0)` sauber bei `+0,06–0,11 s` bleibt. Ursache ist `@lru_cache(maxsize=4)` auf `run_prior_quality.planner(method, steps, device)` (`150` Modellkopien über 5 Schrittzahlen ohne `torch.cuda.empty_cache()`).
+  - **Alle vier übrigen kanonischen Zeitläufe (`e2_2t_time_val`, `e6_2_time_val`, `e2_7_time_conf_at`, `e2_7_time_conf_sun`) sind nachweislich zu 100 % sauber (`0` Auffälligkeiten, `max/min ≤ 1,38×`).**
+- **Dokumentation, Abbildung & sauberer Re-Timer abgeschlossen:**
+  - Verzerrte `e2_6_time_val`-Zeiten in [10_rq2_prior.md](10_rq2_prior.md) korrigiert, 2×2-Abbildung `e2_main/steps_val/fig_e2_6_steps_pools_audit.png` erzeugt und visuell geprüft, E2.6 sauber in [99_abschlussbericht.md](99_abschlussbericht.md) (§4.5, §5 C9, §9, §10, §12) eingepflegt und [reviews/gpu_sequence_review_r1.md](reviews/gpu_sequence_review_r1.md) ergänzt.
+  - Eigenständiger Single-Model-Re-Timer `thesis_architecture/research_2026_12/time_e26_steps_clean.py` (ohne Änderung gesperrter Dateien; `--dry_run` und CPU-Smoke bestanden; ~5 min GPU nach `gpu_sequence.ps1`) bereitgestellt und in [decisions.md](decisions.md) protokolliert. **Status: ungeprüft (Nichtautor-Review offen).**
+
 ## 24.12.2026 16:50 MEZ · Antigravity #35 (wartet auf W8-Volltrainings) & Abschluss RQ3-Archivprüfung C21–C24, C27 (CPU)
 
 - **#35 (`W8.3c` CONF25-Bestätigung & Downstream-Check) wartet planmäßig** auf die W8-Achsen- und Volltrainings (#33/#34). Die GPU-Folge (`gpu_sequence.ps1`, PID 14692) rechnet aktuell planmäßig `e2_3_ood_chain` (`build_reference.py --exp_id e2_3_ref_stress`, ~48/126 um 16:40 Uhr; keine Zeitmessung aktiv, keine zweite Kette gestartet).

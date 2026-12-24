@@ -1,0 +1,79 @@
+{
+  "curve_identity_vs_e2_1": {
+    "e2_6_pools_val": {
+      "bit_identical": true,
+      "matched_rows": 150,
+      "max_abs_diff_E_arclen": 0.0,
+      "max_abs_diff_E_param": 0.0
+    },
+    "e2_6_steps_val": {
+      "bit_identical": true,
+      "matched_rows": 450,
+      "max_abs_diff_E_arclen": 0.0,
+      "max_abs_diff_E_param": 0.0
+    }
+  },
+  "e2_6_first_shape": "A",
+  "e2_6_first_shape_n16_it0_seconds": {
+    "dit630": {
+      "100": 2.029,
+      "16": 0.3347,
+      "32": 0.6695,
+      "4": 0.0951,
+      "8": 0.174
+    },
+    "old500": {
+      "100": 83.6792,
+      "16": 13.5737,
+      "32": 26.9065,
+      "4": 1.4392,
+      "8": 6.8006
+    },
+    "unet630": {
+      "100": 4.8476,
+      "16": 0.7715,
+      "32": 1.5198,
+      "4": 0.211,
+      "8": 0.3914
+    }
+  },
+  "e2_6_time_val_flagged_cells": 30,
+  "root_cause": "run_prior_quality.planner(method, steps, device) uses @lru_cache(maxsize=4) keyed on steps, causing 150 model loads across 5 step counts with up to 4 full 87.5M-param U-Nets resident simultaneously without torch.cuda.empty_cache(), triggering Windows WDDM Shared GPU Memory paging over PCIe on 8 GB VRAM.",
+  "timing_runs_summary": {
+    "e2_2t_time_val": {
+      "clean": true,
+      "max_ratio_net_n16_it0": 1.3821271020303172,
+      "net_n16_it0_cells": 3,
+      "net_n16_it0_flagged": 0,
+      "total_rows": 5760
+    },
+    "e2_6_time_val": {
+      "clean": false,
+      "max_ratio_net_n16_it0": 28.062123680327176,
+      "net_n16_it0_cells": 15,
+      "net_n16_it0_flagged": 15,
+      "total_rows": 1800
+    },
+    "e2_7_time_conf_at": {
+      "clean": true,
+      "max_ratio_net_n16_it0": 1.196432578386251,
+      "net_n16_it0_cells": 1,
+      "net_n16_it0_flagged": 0,
+      "total_rows": 3600
+    },
+    "e2_7_time_conf_sun": {
+      "clean": true,
+      "max_ratio_net_n16_it0": 1.0835134552814438,
+      "net_n16_it0_cells": 1,
+      "net_n16_it0_flagged": 0,
+      "total_rows": 1800
+    },
+    "e6_2_time_val": {
+      "clean": true,
+      "max_ratio_net_n16_it0": 1.110143823999129,
+      "net_n16_it0_cells": 3,
+      "net_n16_it0_flagged": 0,
+      "total_rows": 2160
+    }
+  }
+}

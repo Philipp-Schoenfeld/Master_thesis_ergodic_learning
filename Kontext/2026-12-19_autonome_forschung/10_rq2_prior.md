@@ -257,23 +257,30 @@ Gepaarte Fehlerfaktoren **`dit630` relativ zur Vergleichsmethode** (< 1 = `dit63
 
 ## E2.6 Sensitivität zu ODE-Schritten und Poolgröße (VAL, ungeprüft)
 
-*Präregistrierung: `decisions.md` 22.12.2026 14:17; Code-Review freigegeben in `reviews/e2_3_6_implementation_r1.md`; Daten: `runs/e2_6_steps_val`, `runs/e2_6_pools_val`, `runs/e2_6_time_val` (Exit `0`, `e2_6_time_val` ohne CPU-Konkurrenz `12:47–16:04 MEZ`); Auswertung: `e2_main/steps_val/{primary,pool_rule,arms,exploratory,timing}.csv`. **Status: Ergebnisreview offen.***
+*Präregistrierung: `decisions.md` 22.12.2026 14:17; Code-Review freigegeben in `reviews/e2_3_6_implementation_r1.md`; Daten: `runs/e2_6_steps_val`, `runs/e2_6_pools_val` (Exit `0`; bitidentische Gegenprüfung gegen `e2_1_curves_val` bei `steps = 16`: `450/450` bzw. `150/150` Zeilen mit `max |ΔE_arclen| = 0,0` und `max |ΔE_param| = 0,0`), `runs/e2_6_time_val` (**durch WDDM-VRAM-Paging kontaminiert**, siehe Audit unten); Auswertung: `e2_main/steps_val/{primary,pool_rule,arms,exploratory,timing,timing_audit}.csv`, `timing_audit.json`. **Status: Ergebnisreview offen.***
 
 1. **Präregistrierte Primärfamilie `F-STEP` (16 vs. 100 ODE-Schritte, `N = 16`, Adam `K = 25`, Äquivalenzgrenze `1,10`, einseitiger Wilcoxon über 24 gemergte VAL-Dichten / 75 Paare, Holm über 3):**
 
-| Modell | Median-Faktor `E_arclen(16) / E_arclen(100)` | 95-%-Cluster-KI | `n_lower / n_higher` | `p_raw` | `p_Holm` | Urteil (`≤ 1,10`) | End-to-End-Zeit `16` vs. `100` Schritte (`n = 10`) |
+| Modell | Median-Faktor `E_arclen(16) / E_arclen(100)` | 95-%-Cluster-KI | `n_lower / n_higher` | `p_raw` | `p_Holm` | Urteil (`≤ 1,10`) | Ungepagte Referenzzeit `16` vs. `100` Schritte (`N = 16, K = 0`) |
 |---|---:|---:|---:|---:|---:|---|---:|
-| `unet630` | **1,031** | `[1,001; 1,091]` | 7 / 17 | 0,00241 | **0,00722** | **bestätigt** | `0,96 s` vs. `5,58 s` (**5,8×** schneller) |
-| `dit630` | **1,080** | `[1,019; 1,114]` | 4 / 20 | 0,0505 | 0,101 | nicht bestätigt (knapp) | `1,80 s` vs. `8,21 s` (**4,6×** schneller) |
-| `old500` | **1,155** | `[1,049; 1,209]` | 3 / 21 | 0,911 | 0,911 | **klar verfehlt** | `6,30 s` vs. `83,78 s` (**13,3×** schneller) |
+| `unet630` | **1,031** | `[1,001; 1,091]` | 7 / 17 | 0,00241 | **0,00722** | **bestätigt** | `0,77 s` vs. `4,85 s` (**6,3×** schneller; Form `A`, E2.2T `0,83 s`) |
+| `dit630` | **1,080** | `[1,019; 1,114]` | 4 / 20 | 0,0505 | 0,101 | nicht bestätigt (knapp) | `0,33 s` vs. `2,03 s` (**6,1×** schneller; Form `A`, E2.2T `0,36 s`) |
+| `old500` | **1,155** | `[1,049; 1,209]` | 3 / 21 | 0,911 | 0,911 | **klar verfehlt** | *in `e2_6_time_val` gepagt (E2.2T `16` Schritte: `0,84 s`; saubere Neumessung vorbereitet)* |
 
 2. **Explorative ODE-Schritt-Kurve (`steps ∈ {4, 8, 16, 32, 100}`, `N = 16`, Faktor gegen `100` Schritte):**
    - **4 und 8 Schritte brechen bei allen drei Netzen stark ein:** Bei 4 Schritten steigt `E_arclen` um **`2,32–3,47×`** (`dit630` `3,12×` roh / `3,47×` bei `K = 25`; `unet630` `2,44 / 2,52×`; `old500` `2,32 / 2,41×`), bei 8 Schritten noch um **`1,51–1,76×`** (gleiches Bild bei `E_param`: `2,40–3,45×` bzw. `1,47–1,76×`).
-   - **32 Schritte schließen die Lücke zu 100 Schritten vollständig:** Bei `K = 25` liegen alle drei Netze bei **`0,980–1,019×`** (`dit630` `0,980 [0,965; 0,997]` in `3,18 s`, `unet630` `0,992 [0,968; 1,005]` in `1,83 s`, `old500` `1,019 [0,996; 1,041]` in `22,01 s`). Damit ist **16 Schritte** der klare Sweet-Spot für `unet630` (und pragmatisch für `dit630`), während `old500` erst bei 32 Schritten konvergiert.
+   - **32 Schritte schließen die Lücke zu 100 Schritten vollständig:** Bei `K = 25` liegen alle drei Netze bei **`0,980–1,019×`** (`dit630` `0,980 [0,965; 0,997]`, `unet630` `0,992 [0,968; 1,005]`, `old500` `1,019 [0,996; 1,041]`; ungepagte Form-`A`-Zeiten für `32` Schritte: `dit630 0,67 s`, `unet630 1,52 s`). Damit ist **16 Schritte** der klare Sweet-Spot für `unet630` (und pragmatisch für `dit630`), während `old500` erst bei 32 Schritten konvergiert.
 
 3. **Poolgröße (`N ∈ {1, 4, 16, 64}`, 16 ODE-Schritte, Faktor gegen `N = 64`):**
    - **Präregistrierte Pool-Sättigungsregel (`pool_rule.csv`):** Weder roh (`K = 0`) noch nach 25 Adam-Schritten (`K = 25`) tritt unterhalb von `N = 64` eine Sättigung ein (`no saturation below 64`).
    - Bei `E_arclen` (`K = 25`, 16 Schritte) verliert `N = 1` gegen `N = 64` um **`1,67–1,72×`** (`dit630` `1,684`, `unet630` `1,724`, `old500` `1,671`), `N = 4` um **`1,23–1,41×`** (`1,225 / 1,289 / 1,410`), und `N = 16` liegt noch **`1,07–1,19×`** über `N = 64` (`unet630` `1,074 [0,973; 1,131]`, `dit630` `1,142 [1,064; 1,293]`, `old500` `1,190 [1,057; 1,400]`). Bei `E_param` ist der Restabstand von `N = 16` zu `N = 64` bei den beiden modernen Netzen bereits klein (`dit630` `1,029`, `unet630` `1,024`; `old500` `1,149`).
+
+4. **Timing-Audit zu `e2_6_time_val` (`timing_audit.csv`, `timing_audit.json`, `fig_e2_6_steps_pools_audit.png`):**
+   - **Befund:** Alle `15/15` `N = 16, K = 0`-Zellen von `e2_6_time_val` sind durch **Windows-WDDM-VRAM-Paging** in den System-RAM über PCIe massiv verzerrt (`max/min = 2,32–28,06×` bei engen Wiederholungs-CVs `< 2 %`: z. B. `old500` 16 Schritte `1,14–13,81 s` statt `0,84 s` in E2.2T, `100` Schritte Median `83,77 s`; `dit630` 16 Schritte `0,33–9,37 s` statt `0,36 s`). Die Medianzeiten aus `e2_main/steps_val/timing.csv` dürfen deshalb **nicht** als wahre Inferenzzeiten zitiert werden.
+   - **Ursache & Abgrenzung:** `run_prior_quality.planner(method, steps, device)` (`@lru_cache(maxsize=4)`) schließt `steps` in den Cache-Schlüssel ein und lud in `e2_6_time_val` `150` Modellkopien (bis zu 4 volle `87,5`-Mio.-U-Nets gleichzeitig im 8-GB-VRAM ohne `torch.cuda.empty_cache()`). Das Adam-Delta `t(K=25) − t(K=0)` bleibt überall sauber bei `+0,06–0,11 s`. Alle vier übrigen kanonischen Zeitläufe des Projekts (`e2_2t_time_val`, `e6_2_time_val`, `e2_7_time_conf_at`, `e2_7_time_conf_sun`, feste `steps = 16`) sind **zu 100 % frei von Paging** (`0` Auffälligkeiten, `max/min ≤ 1,38×`).
+   - **Saubere Neumessung vorbereitet:** `thesis_architecture/research_2026_12/time_e26_steps_clean.py` (6/6 CPU-Tests, ohne Änderung der gesperrten `run_prior_quality.py`) hält höchstens 1 Modell gleichzeitig im VRAM, aktualisiert `model.steps` in-place, räumt VRAM zwischen Modellen explizit auf und prüft nach dem Lauf `max/min ≤ 2,0` (erwartete Laufzeit ~5 min GPU nach `gpu_sequence.ps1`).
+
+![E2.6 ODE-Schritt- und Poolgrößen-Sensitivität sowie VRAM-Paging-Audit](e2_main/steps_val/fig_e2_6_steps_pools_audit.png)
 
 ## Reproduktion
 
@@ -283,6 +290,10 @@ $k = 'Kontext/2026-12-19_autonome_forschung'
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_e2.py --run e2_1_curves_val --time_run e2_2t_time_val --out $k/e2_main/<new>  # incl. timing_error.csv
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_e2.py --run e2_5_curves_conf --out $k/e2_main/<new>
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_e2_ext.py steps --steps_run e2_6_steps_val --pools_run e2_6_pools_val --time_run e2_6_time_val --out $k/e2_main/<new>
+.venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_e26_audit_and_plot.py --out $k/e2_main/steps_val
+.venv/Scripts/python.exe -m pytest -q thesis_architecture/research_2026_12/tests/test_e26_audit_and_clean_timing.py
+# Prepared clean E2.6 step-timing re-measurement (~5 min GPU after gpu_sequence.ps1, do not run during active GPU jobs):
+# .venv/Scripts/python.exe thesis_architecture/research_2026_12/time_e26_steps_clean.py --exp_id e2_6_time_clean_val --device cuda
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_directional.py --family F2 --out $k/e2_main/<new>
 .venv/Scripts/python.exe "$k/reviews/check_101.py"  # independent checks, including S0 and S1 feasibility
 # Section 7a family stratification (VAL + CONF25)
