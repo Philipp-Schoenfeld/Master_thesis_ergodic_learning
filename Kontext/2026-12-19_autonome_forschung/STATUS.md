@@ -4,6 +4,15 @@ Letzter Tagesbericht: [23.12.2026](tagesberichte/2026-12-23.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 24.12.2026 05:38 MEZ · Antigravity #97 (W6 V2 ausgewertet, V3 offen)
+
+- **W6 V2 (billigere Inferenz: CFG 1 + einmal berechnete Konditionierung) auf VAL und CONF25 ausgewertet und dokumentiert** ([11_w6_varianten.md](11_w6_varianten.md), [99_abschlussbericht.md](99_abschlussbericht.md) §4.6). `w6_chain.ps1 -Stage v2` lief um 05:21 Uhr planmäßig mit Exit 0 durch (`e6_2_time_val` ohne CPU-Konkurrenz, `e6_2_cfg_val`, `e6_2_cfg_conf` mit 10 Starts, `e6_2_pool_conf`). **Status: ungeprüft** (unabhängiges Nichtautor-Ergebnisreview folgt gemeinsam mit V3).
+- **Kernbefunde V2 (vorläufig bis Prüfung):**
+  - **Registrierte Annahme (`accept_v2 = True` für alle drei Netze auf CONF25 und VAL):** Rohzeit bei N = 16 auf 0,291× (`old500`, `unet630`: 0,229 vs. 0,786–0,787 s) und 0,562× (`dit630`: 0,189 vs. 0,337 s) gesenkt (alle ≤ 0,60). Fließt die gesparte Zeit abgerundet in Adam-Schritte (K = 200 bzw. 75 statt 25, damit 4,6–12,8 % kürzer als Original), sinkt E_arclen auf **25/25** CONF25-Dichten auf **0,187** (`old500_c1`), **0,582** (`dit630_c1`) und **0,325** (`unet630_c1`, alle p_Holm = 8,9·10⁻⁸; auch gegen gecachtes CFG 2 auf 25/25 Dichten 0,297–0,582).
+  - **V2a (Äquivalenz bei K = 25) nicht belegt** (weder ±5 % noch ±10 % auf CONF25): Bei `old500` ist CFG 1 durchgehend besser als CFG 2 (0,836), während CFG 2 bei multimodalen GMMs (n = 6) allen drei Netzen hilft (`dit630` 1,700, `unet630` 1,397, `old500` 1,239; unter V2b auf allen 6 GMMs überkompensiert, max. 0,738). **Metrikvorbehalt:** Bei E_param verschlechtert sich `unet630_c1` durch die 200 E_arclen-Adam-Schritte (CONF25 1,147, VAL 1,261).
+  - **V1 mit schnellem Sampler (`w6/v1_conf_c1`, explorativ):** V1a bleibt erfüllt (0,512–0,535), V1b scheitert weiter für alle drei Netze (p_Holm = 1; U-Nets 1,48–1,68× bei nur 2,6–4,8 % Aufrundung; `dit630_c1` 1,12 bei K = 50 gegen 0,68 bei K = 25 für K′ = 34,4, exakt zeitgleich offen).
+- **Laufender Betrieb & Speicher:** `gpu_sequence.ps1` (PID 14692) hat den N = 64 / 100-Schritte-VRAM-Test bestanden (Exit 0, Peak 3 124 MiB) und rechnet seit 05:25 Uhr **E2.6** (`e2_6_steps_val`, aktuell ~59/1 125). Dahinter folgen automatisch E2.3 (ood, obs), E1.4, E1.5, **W6 V3**, E1.8 und `w8_axis_after_sequence.ps1`. Frei auf C: **70,1 GiB**. #97 bleibt bis zum Abschluss von V3 offen.
+
 ## 24.12.2026 04:20 MEZ · Antigravity #69, #100, #110
 
 - **E1.6 (RQ1-Bestätigung auf 25 neuen CONF25-Dichten) vollständig ausgewertet und dokumentiert** ([08_rq1_e1_1.md](08_rq1_e1_1.md) §9, §4 Punkte 5–6, §12.7; [99_abschlussbericht.md](99_abschlussbericht.md)). Alle 1 200 Missionen ohne CPU-Konkurrenz vollständig (`0` Ausfälle; drei vorzeitige Enden bei `ak old500@0` auf `conf_ana_poly_complex_900011` am 20-Runden-Limit bei D = 55,9–58,8). **Status: ungeprüft (unabhängige Ergebnisprüfung durch Nichtautor folgt).**

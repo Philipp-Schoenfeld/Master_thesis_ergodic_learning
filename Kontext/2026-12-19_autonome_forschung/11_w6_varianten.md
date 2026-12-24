@@ -1,14 +1,14 @@
 # W6 · Neue Varianten V1–V3
 
-Stand 22.12.2026 · Autor Claude Code (#71) · [Unabhängige Prüfung durch Codex](reviews/w6_review_r1.md). **V1 ist geprüft. Die Implementierung von V2 und V3 ist freigegeben.** Beide Läufe stehen noch aus.
+Stand 24.12.2026 · V1 und Code: Claude Code (#71), [unabhängig geprüft durch Codex](reviews/w6_review_r1.md); V2-Auswertung und Bericht: Antigravity (#97, **ungeprüft**, unabhängiges Ergebnisreview durch Nichtautor folgt nach V3). V3 wartet in der GPU-Folge.
 
 ## Kurzantwort
 
 | Variante | Frage | Stand |
 |---|---|---|
-| **V1** Bester von 16 Kandidaten | Lohnt sich die Auswahl? | **Roh ja. Der registrierte Zeitvergleich scheitert bei allen drei Netzen.** Ein einzelner Kandidat mit mehr Adam-Schritten hat am aufgerundeten Messpunkt das kleinere E_arclen. Der Vorteil bleibt für beide U-Nets auch beim Abrunden bestehen. Die Qualität bei exakt gleicher Zeit bleibt für dit630 offen. |
-| **V2** Billigere Inferenz (CFG 1, Konditionierung nur einmal berechnet) | Gleiche Qualität in weniger Zeit? | Gespeicherte Daten reichen nicht. Lauf vorbereitet, geschätzt 3 h GPU. |
-| **V3** Belief-Guidance beim Sampling | Weniger Strecke bis zur Rekonstruktion? | Runner und Auswertung getestet, geschätzt 6–8 h GPU. |
+| **V1** Bester von 16 Kandidaten | Lohnt sich die Auswahl? | **Roh ja. Der registrierte Zeitvergleich scheitert bei allen drei Netzen** (geprüft; auch mit dem schnellen V2-Sampler `v1_conf_c1`, ungeprüft). Ein einzelner Kandidat mit mehr Adam-Schritten hat am aufgerundeten Messpunkt das kleinere E_arclen. Der Vorteil bleibt für beide U-Nets beim Abrunden (Original) bzw. nahe Gleichstand (`_c1`) erhalten. Bei exakter Zeitgleichheit bleibt dit630 offen. |
+| **V2** Billigere Inferenz (CFG 1, Konditionierung nur einmal berechnet) | Gleiche Qualität in weniger Zeit? | **Angenommen für alle drei Netze auf CONF25 und VAL (`accept_v2 = True`, ungeprüft).** Rohzeit bei N = 16 auf 29,1 % (U-Nets) bzw. 56,2 % (dit630) gesenkt (≤ 60 %); bei gleicher gemessener Zeit (abgerundet, 4,6–12,8 % kürzer als Original) sinkt E_arclen auf 25/25 CONF25-Dichten auf Faktor 0,187–0,582 (alle p_Holm = 8,9·10⁻⁸). V2a (±5 % Äquivalenz bei K = 25) ist nicht belegt: old500_c1 ist konsistent besser als CFG 2, während CFG 2 bei multimodalen GMMs hilft. Bei E_param verschlechtert sich unet630_c1 durch die 200 E_arclen-Adam-Schritte. |
+| **V3** Belief-Guidance beim Sampling | Weniger Strecke bis zur Rekonstruktion? | Runner und Auswertung geprüft und freigegeben; wartet planmäßig in `gpu_sequence.ps1` nach E2.6, E2.3, E1.4 und E1.5 (geschätzt 6–8 h GPU). |
 
 ## V1 · Bester von N Kandidaten
 
@@ -47,6 +47,61 @@ Daten: E2.1 (VAL, 24 Dichten), E2.5 (CONF25, 25 Dichten), je drei Starts, Zeiten
 
 **Kontrolle (explorativ, `V2b_cached`).** CFG 1 wird zusätzlich mit CFG 2 mit Cache verglichen. Die Originalimplementierung bündelt beide CFG-Zweige in einem Batch, der Cache-Pfad wertet sie nacheinander aus. Ein unterschiedliches Testergebnis allein kann den Zeitgewinn daher keiner einzelnen Ursache zuordnen.
 
+### Ergebnisse V2 (24.12.2026, ungeprüft)
+
+Alle vier Läufe von `w6_chain.ps1 -Stage v2` endeten planmäßig mit Exit 0 (`e6_2_time_val` 03:38–04:11 Uhr ohne CPU-Konkurrenz, 180/180 Zellen; `e6_2_cfg_val` 450/450 Zellen, 3 Starts × 25 Formen; `e6_2_cfg_conf` 1 500/1 500 Zellen, 10 Starts × 25 Formen; `e6_2_pool_conf` 450/450 Zellen, 3 Starts × 25 Formen). Sämtliche S3-Gewinner (K ≥ 10) in allen drei Kurvenläufen sind zu 100 % zulässig (0 Randverletzungen). In S1 (K = 0, CONF25, 250 Paare) ist `_c1` mindestens so zulässig wie CFG 2 (`dit630_c1` 250/250 vs. 249/250, `unet630_c1` 248/250 vs. 245/250, `old500_c1` 245/250 vs. 241/250).
+
+**Gemessene Laufzeiten (`e6_2_time_val`, `w6/v2_conf/v2_time.csv`, zehn VAL-Formen, je 3 Wiederholungen):**
+
+| Netz | N = 16, K = 0: Orig / `_c2` / `_c1` | Rohzeitfaktor `_c1` (≤ 0,60?) | N = 16, K = 25: Orig / `_c2` / `_c1` | N = 1, K = 0: Orig / `_c2` / `_c1` |
+|---|---|---|---|---|
+| old500 | 0,786 / 0,439 / **0,229 s** | **0,291** (ja) | 0,853 / 0,505 / 0,295 s (0,346×) | 0,121 / 0,164 / 0,086 s (0,713×) |
+| dit630 | 0,337 / 0,343 / **0,189 s** | **0,562** (ja) | 0,404 / 0,419 / 0,255 s (0,632×) | 0,206 / 0,335 / 0,183 s (0,891×) |
+| unet630 | 0,787 / 0,440 / **0,229 s** | **0,291** (ja) | 0,853 / 0,507 / 0,297 s (0,348×) | 0,120 / 0,169 / 0,088 s (0,731×) |
+
+- **Ursachentrennung (`_c2` vs. `_c1`, explorativ):** Bei beiden U-Nets halbiert bereits das einmalige Berechnen der Konditionierung (`_c2`) die N = 16-Rohzeit (0,558–0,559×), und der Wegfall des unkonditionierten CFG-Zweigs (`_c1`) halbiert sie ein zweites Mal (0,291×). Bei `dit630` ist `_c2` bei N = 16 minimal langsamer (1,018×), weil der Cache-Pfad beide CFG-Zweige nacheinander statt in einem gemeinsamen Batch auswertet; bei N = 1 verlangsamt `_c2` alle drei Netze (1,36–1,63×), während `_c1` auch bei N = 1 schneller bleibt (0,71–0,89×).
+
+**V2b · Registrierter Haupttest bei gleicher gemessener Zeit (N = 16, abgerundet gegen V2, E_arclen, `w6/v2_conf/v2_primary.csv` & `v2_val/v2_primary.csv`):**
+
+| Netz | Zielzeit Orig K = 25 | K′ (Messpunkt abger., Zeitdelta) | VAL: Faktor [95-%-KI] (n< / 24) | CONF25: Faktor [95-%-KI] (n< / 25) | p_Holm (CONF25) | `accept_v2` | CONF25 E_param (expl.) |
+|---|---:|---|---|---|---|---|---|
+| old500_c1 | 0,853 s | 242,3 (**K = 200**, −12,8 %) | 0,222 [0,175; 0,249] (24/24) | **0,187 [0,159; 0,215]** (25/25) | 8,9·10⁻⁸ | **ja** | 0,796 [0,642; 0,941] |
+| dit630_c1 | 0,404 s | 82,2 (**K = 75**, −4,6 %) | 0,527 [0,499; 0,609] (24/24) | **0,582 [0,508; 0,627]** (25/25) | 8,9·10⁻⁸ | **ja** | 0,954 [0,931; 1,121] |
+| unet630_c1 | 0,853 s | 238,8 (**K = 200**, −12,1 %) | 0,301 [0,285; 0,352] (24/24) | **0,325 [0,266; 0,335]** (25/25) | 8,9·10⁻⁸ | **ja** | **1,147 [1,053; 1,339]** |
+
+- **Urteil V2:** Alle drei Netze erfüllen auf CONF25 (und VAL) sowohl das Zeitkriterium (≤ 0,60) als auch V2b (25/25 Dichten besser, obwohl der abgerundete Messpunkt 4,6–12,8 % weniger Zeit nutzt als das Original bei K = 25). **V2 ist damit nach der vorab festgelegten Regel für alle drei Netze angenommen (ungeprüft).**
+- **Cache-Kontrolle (`V2b_cached`, explorativ):** Auch gegen gecachtes CFG 2 (`_c2`, K = 25) senkt `_c1` mit den gesparten Schritten (K = 100 bei K′ = 107,5 / 108,5 für die U-Nets; K = 75 bei K′ = 87,9 für `dit630`) E_arclen auf 25/25 CONF25-Dichten auf Faktor 0,297 [0,247; 0,354] (`old500_c1`), 0,582 [0,508; 0,627] (`dit630_c1`) und 0,459 [0,405; 0,506] (`unet630_c1`, je einseitiges p = 3,0·10⁻⁸; VAL: 0,318 / 0,527 / 0,426). Der Zeitvorteil stammt also nicht allein vom Cache (mit dem #77-Vorbehalt der sequentiellen `_c2`-Auswertung).
+- **Metrikvorbehalt (E_param, explorativ, ohne Holm):** Adam optimiert E_arclen. Derselbe nach E_arclen gewählte Gewinner zeigt unter E_param bei `old500_c1` (200 vs. 25) auf CONF25 ebenfalls eine Verbesserung (0,796, p = 0,0088; VAL 1,006), bei `dit630_c1` (75 vs. 25) keinen klaren Unterschied (0,954; VAL 0,976), bei `unet630_c1` (200 vs. 25) aber eine **Verschlechterung** (CONF25 1,147 [1,053; 1,339], 18/25 höher, p = 0,055; VAL 1,261 [1,161; 1,465], 19/24 höher, p = 0,0020). Bei 100 Schritten (`V2b_cached`) bleibt `unet630_c1` unter E_param neutral (CONF25 0,975, VAL 1,003). Für eine Thesis mit primärem E_param gilt der V2b-Gewinn daher nicht unverändert.
+
+**V2a · Äquivalenz bei gleicher Schrittzahl K = 25 (N = 16, E_arclen, `v2_primary.csv` & `v2_exploratory.csv`):**
+
+| Netz | Panel | Median-Faktor [95-%-KI] | Mittel-Faktor [90-%-KI] | p_Holm (±5 %) | p_Holm (±10 %, sek.) |
+|---|---|---|---:|---:|---:|
+| old500_c1 | VAL (24 / 75) | **0,807 [0,730; 0,892]** (20/24 < 1) | 0,773 [0,685; 0,872] | 0,997 | 0,985 |
+| dit630_c1 | VAL (24 / 75) | 0,921 [0,881; 1,031] (16/24 < 1) | 0,983 [0,928; 1,042] | 0,356 | **0,030** |
+| unet630_c1 | VAL (24 / 75) | 1,002 [0,923; 1,082] (11/24 < 1) | 0,998 [0,939; 1,060] | 0,303 | **0,022** |
+| old500_c1 | CONF25 (25 / 250) | **0,836 [0,693; 0,948]** (20/25 < 1) | 0,792 [0,699; 0,897] | 1,000 | 0,965 |
+| dit630_c1 | CONF25 (25 / 250) | 0,979 [0,958; 1,101] (16/25 < 1) | 1,088 [0,995; 1,189] | 1,000 | 0,836 |
+| unet630_c1 | CONF25 (25 / 250) | 0,974 [0,938; 1,027] (17/25 < 1) | 1,030 [0,954; 1,113] | 1,000 | 0,237 |
+
+- **V2a ist auf CONF25 weder bei ±5 % noch bei ±10 % belegt** (auf VAL nur ±10 % für `dit630_c1` und `unet630_c1`). Gemäß der Regel darf bei fester Schrittzahl K = 25 daher **nicht** von „gleicher Qualität“ gesprochen werden.
+- **Zwei entgegengesetzte Ursachen (explorativ nach Formfamilie, CONF25 K = 25):**
+  1. Bei **`old500`** scheitert der Äquivalenztest, weil CFG 1 **konsistent besser** ist als CFG 2 — nicht nur nach 25 Schritten (0,836, p = 0,0031), sondern bereits roh (K = 0: 0,663 [0,493; 0,911], p = 0,00038) und bei K = 100 (0,892 [0,772; 0,937], p = 0,00049) sowie unter E_param (K = 25: 0,791).
+  2. Bei **multimodalen GMMs (n = 6)** hilft CFG 2 allen drei Netzen bei K = 25: Der Median-Faktor `_c1 / Orig` beträgt auf CONF25-GMMs **1,700** (max. 2,102) für `dit630`, **1,397** (max. 1,846) für `unet630` und **1,239** (max. 1,714) für `old500` (auf VAL-GMMs ebenso: 1,218 / 1,158 / 0,957). Auf Polygonen (`ana_poly`, n = 7), Glyphen (n = 8) und organischen Formen (n = 4) liegt CFG 1 dagegen bei oder unter 1 (CONF25-Mediane: `dit630` 0,958 / 0,999 / 0,965; `unet630` 0,964 / 0,917 / 0,970; `old500` 0,742 / 0,761 / 0,509). Diese Familien-Heterogenität erklärt, warum `dit630_c1` auf CONF25 trotz Median 0,979 (16/25 < 1) einen Mittelwert-Faktor von 1,088 aufweist.
+  3. **Unter V2b (gleiche Zeit) überkompensieren die zusätzlichen Adam-Schritte diesen GMM-Nachteil vollständig:** Selbst auf den sechs CONF25-GMMs liegen alle Faktoren klar unter 1 (`old500_c1` Median 0,204, max. 0,302; `unet630_c1` 0,284, max. 0,380; `dit630_c1` 0,536, max. 0,738).
+
+**Wiederholung von V1 mit dem schnellen Sampler (`w6/v1_conf_c1`, explorativ, CONF25, 3 Starts, 75 Paare):**
+- **V1a (roh S1, N = 16 vs. N = 1, E_arclen)** bleibt klar erfüllt: `old500_c1` 0,535 [0,434; 0,595], `dit630_c1` 0,529 [0,411; 0,608], `unet630_c1` 0,512 [0,426; 0,643] (je 25/25 < 1, p_Holm ≤ 4,2·10⁻⁷; zulässige S1-Gewinner: `dit630_c1` 75/75 beide Pools, `unet630_c1` 75/75 bzw. 74/75, `old500_c1` 74/75 bzw. 73/75).
+- **V1b (gleiche Zeit, N = 16 + 25 vs. N = 1 + K′)** scheitert trotz der stark verkürzten U-Net-Inferenz weiterhin bei allen drei Netzen (`p_Holm = 1`):
+
+| Netz (`_c1`) | Zeit N = 16 + 25 | K′ (Messpunkt ≥ K′, Zeitdelta) | E_arclen (≥ K′) | E_arclen (≤ K′) | E_param (≥ K′, expl.) |
+|---|---:|---|---|---|---|
+| dit630_c1 | 0,255 s | 34,4 (K = 50, +12,5 %) | 1,117 [0,827; 1,312] | 0,680 [0,572; 0,756] (K = 25) | 0,805 [0,684; 1,050] |
+| unet630_c1 | 0,297 s | 96,2 (K = 100, +2,6 %) | **1,476 [1,295; 1,903]** | 1,017 [0,830; 1,148] (K = 50) | 0,859 [0,667; 1,057] |
+| old500_c1 | 0,295 s | 93,4 (K = 100, +4,8 %) | **1,683 [1,520; 2,075]** | 1,014 [0,974; 1,163] (K = 50) | 0,799 [0,672; 0,964] |
+
+- Bei den U-Nets schrumpft K′ von 350–356 auf 93–96; der Aufrundungszuschlag bei K = 100 beträgt nur noch 2,6–4,8 %, dennoch liegt N = 1 bei E_arclen klar vorn (1,48–1,68×), und selbst beim starken Abrunden auf K = 50 bleibt N = 16 bei 1,01–1,02. Bei `dit630_c1` liegt K′ = 34,4 zwischen K = 25 (0,680) und K = 50 (1,117, +12,5 % Zeit); exakte Zeitgleichheit bleibt dort offen. Bei größerem Budget (N = 16 + 100 gegen N = 1 + 200; K′ = 128–186) nähern sich alle drei Netze dem Gleichstand (1,001–1,076). Unter E_param spricht V1b explorativ wieder für N = 16 (0,80–0,86).
+
 ## V3 · Belief-Guidance
 
 Das Netz wird während der Integration auf das Planungsziel und auf die erwartete Verringerung der Unsicherheit gelenkt (`belief_guidance.py`). Zwei Fassungen, mit Informationsterm (β = 1) und ohne (β = 0), je roh und mit 25 Adam-Schritten. Starts, Rauschen und Planer-Seeds sind mit E1.1 gepaart. Codehashes, Checkpoints und Protokoll stimmen mit E1.1 überein.
@@ -62,6 +117,9 @@ Das Netz wird während der Integration auf das Planungsziel und auf die erwartet
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_w6.py v1 --run e2_1_curves_val  --time_run e2_2t_time_val --out <neu>
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_w6.py v1 --run e2_5_curves_conf --time_run e2_2t_time_val --out <neu>
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_w6.py plan_v2 --out <neu>
+.venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_w6.py v2 --run e6_2_cfg_val   --time_run e6_2_time_val --out <neu>
+.venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_w6.py v2 --run e6_2_cfg_conf  --time_run e6_2_time_val --out <neu>
+.venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_w6.py v1 --run e6_2_pool_conf --time_run e6_2_time_val --suffix _c1 --out <neu>
 ```
 
-Tabellen: `w6/v1_val`, `w6/v1_conf`, `w6/v2_plan`. V2 und V3 laufen über `runs/logs/w6_chain.ps1 -Stage v2` und `-Stage v3`. Der Code ist freigegeben, beide Stufen starten in der registrierten Reihenfolge nach E1.6.
+Tabellen: `w6/v1_val`, `w6/v1_conf`, `w6/v2_plan` (geprüft) sowie `w6/v2_val`, `w6/v2_conf`, `w6/v1_conf_c1` (ungeprüft). Die V2-Stufe lief über `runs/logs/w6_chain.ps1 -Stage v2` (Exit 0); V3 wartet in `gpu_sequence.ps1` auf seinen Platz nach E1.5 (`w6_chain.ps1 -Stage v3`).

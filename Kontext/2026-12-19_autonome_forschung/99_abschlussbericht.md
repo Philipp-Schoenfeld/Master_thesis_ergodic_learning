@@ -215,8 +215,9 @@ Die Tabelle zeigt Fehlerfaktoren für E_arclen. Unter 1 ist das Netz besser. Der
 
 ### 4.6 Neue Varianten (W6, [Bericht](11_w6_varianten.md), [Review](reviews/w6_review_r1.md))
 
-- **V1, bester von 16 Kandidaten**, senkt E_arclen nach Startprojektion auf CONF25 auf das 0,49- bis 0,56-Fache. Die registrierte Nichtunterlegenheit bei zeitbasiertem Schrittbudget scheitert für alle drei Netze. Der Einzelkandidat bekommt durch Aufrunden 3,5–36 % mehr Zeit. Bei beiden U-Nets gewinnt er auch am niedrigeren Messpunkt, bei dit630 bleibt der Vergleich dann offen. E_param spricht bei dit630 und unet630 explorativ für 16 Kandidaten. V1 ist nach der vorab festgelegten Regel nicht angenommen.
-- **V2, billigere Inferenz,** und **V3, Lenkung durch den Belief:** **offen**, vorbereitet, nicht gelaufen.
+- **V1, bester von 16 Kandidaten**, senkt E_arclen nach Startprojektion auf CONF25 auf das 0,49- bis 0,56-Fache. Die registrierte Nichtunterlegenheit bei zeitbasiertem Schrittbudget scheitert für alle drei Netze (auch mit dem schnelleren V2-Sampler `v1_conf_c1`, ungeprüft: 1,48–1,68× bei den U-Nets trotz nur 2,6–4,8 % Aufrundung; `dit630_c1` 1,12 bei K = 50 gegen 0,68 bei K = 25 für K′ = 34,4). E_param spricht explorativ für 16 Kandidaten. V1 ist nach der vorab festgelegten Regel nicht angenommen.
+- **V2, billigere Inferenz (CFG 1 + gecachte Konditionierung, ungeprüft):** **Für alle drei Netze auf CONF25 und VAL angenommen (`accept_v2 = True`).** Bei N = 16 sinkt die Rohzeit auf 0,291× (`old500`, `unet630`: 0,229 vs. 0,786–0,787 s) bzw. 0,562× (`dit630`: 0,189 vs. 0,337 s; alle ≤ 0,60). Fließt die gesparte Zeit abgerundet in zusätzliche Adam-Schritte (K = 200 bzw. 75 statt 25; 4,6–12,8 % kürzer als Original), fällt E_arclen auf **25/25** CONF25-Dichten auf Faktor **0,187 [0,159; 0,215]** (`old500_c1`), **0,582 [0,508; 0,627]** (`dit630_c1`) und **0,325 [0,266; 0,335]** (`unet630_c1`, alle p_Holm = 8,9·10⁻⁸; auch gegen gecachtes CFG 2 auf 25/25 Dichten 0,297–0,582). Äquivalenz bei festem K = 25 (V2a, ±5 % / ±10 %) ist auf CONF25 nicht belegt: `old500_c1` ist konsistent besser als CFG 2 (0,836), während CFG 2 bei multimodalen GMMs hilft (`dit630` 1,700, `unet630` 1,397; unter V2b auf allen 6 GMMs überkompensiert, max. 0,738). **Metrikvorbehalt:** Bei E_param verschlechtert sich `unet630_c1` durch 200 E_arclen-Adam-Schritte (CONF25 1,147 [1,053; 1,339], VAL 1,261).
+- **V3, Lenkung durch den Belief:** **offen**, freigegeben, wartet in `gpu_sequence.ps1` nach E1.5.
 
 ## 5 RQ3 · Frühere Aussagen im Test
 
@@ -310,7 +311,7 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 | E2.7 mit Spitzentest und TSVEC-Diagnose | geprüft |
 | E2.1-T (TSVEC mit β = 100 und ohne Kopplung) | explorativ, [#119 unabhängig geprüft](reviews/e2_1t_result_review_r1.md) |
 | RQ3-Archivanalysen | [W5a geprüft](reviews/w5a_review_r1.md), Reichweite je Aussage in Abschnitt 5 |
-| W6, V1 und Code zu V2 und V3 | [#77 geprüft](reviews/w6_review_r1.md), Ergebnisse zu V2 und V3 offen |
+| W6, V1–V3 | V1 und Code zu V2/V3 [#77 geprüft](reviews/w6_review_r1.md); V2 + V1_c1 ausgewertet ([11_w6_varianten.md](11_w6_varianten.md)), Ergebnisprüfung **offen** (ungeprüft); V3 wartet in GPU-Folge |
 | Code zu E1.4, E1.5, E2.3, E2.6 | [#91](reviews/e1_4_5_implementation_r1.md) und [#103](reviews/e2_3_6_implementation_r1.md) geprüft, Hauptläufe und Ergebnisprüfungen offen |
 | W8 | BB4–BB8, TR1 und TR3b [#111 unabhängig durch Antigravity geprüft und freigegeben](reviews/w8_backbones_review_antigravity_r1.md) (mit Nutzungs-/Deutungsauflagen für BB5, BB7, BB8 und TR1). Rechenweg des Zwischenstands [#116 geprüft](reviews/w8_report_analysis_review_r1.md), 9-Backbone-Tabellen und Einfrieren von R = BB2 durch Antigravity gegen Rohläufe verifiziert; Achsenläufe, Volltrainings, CONF25 und abschließendes Ergebnisreview offen (Abschnitt 6) |
 | E1.8 | [Implementierung #105 geprüft](reviews/e1_8_implementation_r1.md), Lauf und Ergebnisprüfung offen |
@@ -344,7 +345,7 @@ Die Skripte liegen unter `thesis_architecture/research_2026_12/`. Die Aufrufe un
 | 4.2 (fester Aufwand, Rettungsquote) | `e27_residual.py`, `analyze_e27.py`, Aufrufe in [09_e2_7.md](09_e2_7.md) | `e2_7/` |
 | 4.2 (TSVEC E2.1-T) | `analyze_e21t.py`, `pool_spread.py`, Aufrufe in [09_e2_7.md](09_e2_7.md) | `e2_7/e21t/` |
 | 4.5 (Nebenspitze) | `analyze_peaks.py` | `e2_7/peaks/` |
-| 4.6 | `analyze_w6.py`, Aufruf in [11_w6_varianten.md](11_w6_varianten.md) | `w6/` |
+| 4.6 | `analyze_w6.py`, Aufrufe in [11_w6_varianten.md](11_w6_varianten.md) | `w6/{v1_val,v1_conf,v2_plan,v2_val,v2_conf,v1_conf_c1}/` |
 | 5 (Archive) | `rq3/audit.py`, Aufrufe in [Bericht 05](05_rq3_reanalysis.md) | `rq3/` |
 | 5 (C26, Referenz) | `reference_drift.py`, Aufruf in [E2.0b](runs/logs/e2_0b_drift_chain.ps1) | `runs/e2_0b_drift6000_val/drift.csv` |
 | 6 | `w8_screen_summary.py`, `w8_intervals.py`, `w8_screen_sensitivity.py` | `w8/screen/` |
