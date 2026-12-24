@@ -1,0 +1,30 @@
+{
+  "max_abs_q_diff_vs_eval_w8": 2.7755575615628914e-17,
+  "median_mean_se_reduction_Q": 0.04698981628091792,
+  "median_within_factor_1snap_Q": 1.364938724571676,
+  "median_within_factor_3snap_Q": 1.196761519686898,
+  "n_runs": 10,
+  "q_diffs": {
+    "BB0": 0.0,
+    "BB1": 2.7755575615628914e-17,
+    "BB2": 0.0,
+    "BB3": 0.0,
+    "BB4": 0.0,
+    "BB5": 0.0,
+    "BB6": 0.0,
+    "BB7": 0.0,
+    "BB8": 0.0
+  },
+  "runs": [
+    "BB0",
+    "BB1",
+    "BB2",
+    "BB3",
+    "BB4",
+    "BB5",
+    "BB6",
+    "BB7",
+    "BB8",
+    "BB7_lr3e-5"
+  ]
+}

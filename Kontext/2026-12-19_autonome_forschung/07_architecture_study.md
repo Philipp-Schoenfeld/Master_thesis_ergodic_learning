@@ -244,6 +244,58 @@ Die Zuordnung folgt dem [Literaturbericht](03_related_work.md) und den Kriterien
 | Ergodic Generative Flows (ICML 2025) | Nutzt „ergodisch“ im Sinne dynamischer Systeme für universelle Diffeomorphismen/Imitationslernen, nicht für räumliche Roboter-Coverage ([03 §6.7](03_related_work.md)). |
 | OT-CFM und alternative Kopplungen | Eine minibatchweise Zuordnung muss Ziel und Start erhalten. Eine freie Umordnung der Bahnen verletzt die Konditionierung. |
 
+## Vertiefte Diagnose des Backbone-Screenings (Trainingsdynamik, Volatilität, Metrikasymmetrie und Pareto-Front · explorativ, ungeprüft)
+
+**Stand 24.12.2026 · Autor: Antigravity · Status: explorativ, unabhängiges Nichtautor-Ergebnisreview offen (ungeprüft).** Zur Klärung der im Zwischenstand offenen Mechanismen (U-Net-Nachteil bei `Q_param`, `BB2`-Sprung bei `u13320`, `BB7`-Versagen, Dämpfungsgrad von 3-Snapshot-`Q`, Surrogatwert der Trainingsverluste und physikalische P12-Glattheit) wurden sämtliche `133 200` Trainingsupdates (`train_log.jsonl`) und `1 500` VAL-Evaluationszeilen der zehn Screening-Läufe (`BB0–BB8` + `BB7 3e-5`) rein read-only auf der CPU ausgewertet (`thesis_architecture/research_2026_12/analyze_w8_diagnostics.py`, `7/7` Unit-Tests in `tests/test_w8_diagnostics.py`, exakte `Q`-Reproduktion gegen `eval_w8.q_value` auf `max |Δ| = 2,78·10⁻¹⁷`; Ausgaben unter [w8_diagnostics/](w8_diagnostics/)).
+
+![W8 Backbone-Diagnose: Trainingsverlauf, Q/Q_param-Asymmetrie, Snapshot-Volatilität und Pareto-Front](w8_diagnostics/fig_w8_backbone_diagnostics.png)
+
+### 1. Trainingsdynamik & Optimierung (`w8_train_dynamics.csv`, `13 320` Updates je Lauf)
+
+| Lauf | `cfm` spät (Med.) | `erg` spät (Med.) | `grad_norm` spät (Med. / p95 / Max) | Späte Spikes `> 10` / `> 25` | `clipped`-Anteil | `raw E_par / BB0` | `Q_param / BB0` |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| BB0 (DiT-12) | **0,366** | **0,000661** | 5,20 / 11,08 / 19,38 | 278 / 0 | 100 % | 1,00 | 1,00 |
+| BB1 (Altes U-Net) | 0,378 | **0,000738** | 5,39 / 11,90 / 27,65 | 329 / 2 | 100 % | **1,29** (p=7,4·10⁻⁴) | **1,11** (p=7,4·10⁻⁴) |
+| BB2 (unet2, R) | 0,370 | **0,000738** | **8,05 / 17,94 / 36,59** | **1 155 / 31** | 100 % | **1,57** (p=2,3·10⁻⁶) | **1,16** (p=2,4·10⁻⁴) |
+| BB3 (DiT-6) | 0,367 | 0,000681 | 4,37 / 7,54 / 14,16 | 24 / 0 | 100 % | 0,95 (p=0,53) | 1,12 (p=0,039) |
+| BB4 (U-ViT) | 0,377 | 0,000682 | 5,69 / 12,62 / 22,95 | 382 / 0 | 100 % | 1,21 (p=0,0043) | 1,02 (p=0,44) |
+| BB5 (MM-DiT) | 0,383 | 0,000711 | 4,11 / 6,69 / 11,67 | 7 / 0 | 100 % | 0,95 (p=0,94) | 1,09 (p=0,084) |
+| BB6 (Perceiver) | 0,387 | 0,000707 | 5,23 / 8,95 / 22,69 | 83 / 0 | 100 % | 1,09 (p=0,17) | 1,11 (p=0,11) |
+| BB8 (SelScan SSM) | 0,369 | 0,000715 | 4,39 / 8,35 / 18,28 | 66 / 0 | 100 % | 1,20 (p=0,053) | 1,04 (p=0,39) |
+| BB7 (MLP) | **0,422** | **0,000867** | **2,13 / 2,83 / 4,17** | **0 / 0** | 100 % | **2,34** (p=2,4·10⁻⁷) | **1,35** (p=1,0·10⁻⁵) |
+| BB7 (lr 3e-5) | **0,490** | **0,001002** | 6,24 / 8,74 / 13,87 | 50 / 0 | 100 % | **3,66** (p=1,2·10⁻⁷) | **1,81** (p=8,3·10⁻⁷) |
+
+- **Ursache des `Q_param`-Nachteils beider 1D-U-Nets (`BB1`, `BB2`):** Die Hypothese einer ungleichmäßigeren Parameterzeit-Geschwindigkeit wird widerlegt (`speed_nonunif_jerk = raw_jerk_param / raw_jerk_constant` liegt bei `1,017×` bzw. `0,970×` gegen `BB0`, `p ≥ 0,36`). Stattdessen erreichen beide U-Nets im Training den höchsten späten Hilfsverlust **`erg` (`0,000738` vs. `0,000661–0,000715` bei allen Aufmerksamkeits- und SSM-Netzen)** — und `erg` wird in Parameterzeit optimiert. **`BB2` zeigt zudem die mit Abstand stärkste späte Gradientenunruhe aller Backbones** (`grad_norm` Median `8,05`, `p99 = 24,72`, `max = 36,59`, `1 155` späte Spikes `> 10` und `31 > 25` gegenüber `0` bei allen Transformern), was zu einem stark erhöhten rohen `E_param` (`1,57× BB0`, `2/24` Siege) und extremer Snapshot-Streuung von `BB2` bei `raw_e_par_sel` (`within_share = 95,4 %`, 1-Snapshot-SD `×1,69`, Sprung `u11655 → u13320` `+25,2 %`) führt. Warum bleiben `BB1` und `BB2` trotzdem bei **`Q` (`E_arclen`)** mit `BB0` gleichauf (`0,96×` / `0,98×`)? Beide U-Nets erzeugen **signifikant diversere Pools** (`diversity 1,095×` / `1,071× BB0`, `p ≤ 5,1·10⁻⁶`) und etwas längere, physikalisch glattere Rohbahnen (`raw_len 1,04–1,05×`, `BB1 raw_jerk_phys 0,828×`, `p = 2,4·10⁻⁴`), sodass 200 bogenlängengewichtete Adam-Schritte ihren Fehler `16–20 %` stärker absenken als bei `BB0` (`refine_gain_arc 0,800×` / `0,837×`, `p ≤ 0,023`).
+- **Ursache des `BB7`-Versagens (Kapazitäts-/Architektur-Unteranpassung statt Instabilität):** `BB7` (`lr = 1e-4`) weist die **niedrigste, ruhigste Gradientennorm aller 9 Backbones** auf (`Median 2,13`, `Max 4,17`, `0` Spikes `> 10`). Der Rückstand beruht ausschließlich auf dem hohen Verlustboden (`cfm 0,422`, `erg 0,000867`) und kollabierender Pool-Diversität (`0,160`, `0,712× BB0`, `23/24` kleiner). Das Senken der Lernrate auf `3e-5` verlangsamte den Abstieg zusätzlich (`cfm 0,490`, `erg 0,001002`).
+- **100 % Gradienten-Clipping über alle 10 Läufe:** In allen `133 200` Updates überschreitet die ungeschnittene Gradientennorm die Clipping-Grenze (`clipped_rate = 1,000`); die effektive Schrittweite ist damit durchgängig richtungsnormiert.
+
+### 2. Surrogatgültigkeit der Trainingsverluste (`w8_loss_val_correlation.csv`)
+
+- **Der Hilfsverlust `erg` ordnet rohe Qualität und `Q_param` zuverlässig, versagt aber bei `Q` (`E_arclen` nach Adam 200):** Über die 9 Standard-Backbones (späte 3 Stände) korreliert Trainings-`erg` hoch mit `raw_e_par_sel` (`ρ = +0,900`, `p = 9,4·10⁻⁴`; ohne `BB7`: `+0,857`, `p = 0,0065`), `raw_e_arc_sel` (`+0,850`, `p = 0,0037`; ohne `BB7`: `+0,786`, `p = 0,021`) und `Q_param` (`+0,817`, `p = 0,0072`; ohne `BB7`: `+0,738`, `p = 0,037`).
+- **Kein Trainingsverlust prognostiziert `Q` unter den acht Spitzennetzen:** Für `Q` (`q_e_arc_it200`) fallen sowohl `cfm` (`ρ = +0,367`; ohne `BB7`: `+0,095`, `p = 0,82`) als auch `erg` (`+0,300`; ohne `BB7`: **`0,000`**, `p = 1,00`) vollständig ab. Eine Architektur- oder Checkpoint-Auswahl allein nach Trainingsverlust ist für verfeinertes `E_arclen` ungeeignet; die nachgelagerte Solver-Auswertung (`eval_w8`) bleibt zwingend erforderlich.
+
+### 3. Snapshot-Volatilität, exakte Dämpfung durch 3-Snapshot-`Q` & Rangstabilität (`w8_snapshot_volatility.csv`, `w8_rank_stability.csv`)
+
+Schließt den offenen Hinweis aus „Wie gut reproduziert W8 den Piloten?“ (*„Q dämpft die Streuung durch drei Stände, wie stark, ist nicht gemessen“*):
+- **Exakte Zwei-Wege-Varianzzerlegung auf `log(q_e_arc_it200)` (`24` Dichten × `3` späte Stände `9 990 / 11 655 / 13 320`):** Ein einzelner Trainingsstand streut innerhalb derselben Dichte um eine multiplikative Standardabweichung von **`×1,26` (`BB5`) bis `×1,44` (`BB1`)** (Median über die 9 Backbones **`×1,365`**; mediane Max/Min-Spanne je Dichte über die 3 Stände **`1,35–1,57×`**, 90. Perzentil **`1,95–3,34×`**).
+- **Dämpfung durch `Q`:** Die geometrische Mittelung über drei späte Stände senkt die Intra-Dichte-Snapshot-SD exakt um **`1 − 1/√3 = 42,3 %`** (Varianzreduktion **`66,7 %`**, Median-SD sinkt von **`×1,365` auf `×1,197`**) und reduziert den Standardfehler des 24-Dichten-Mittels um **`2,3–10,4 %`** (Median **`4,7 %`**, da die Formvarianz mit `ICC_unit = 0,844–0,932` dominiert).
+- **Schwache Rangstabilität von `Q` vs. stabile Rangfolge von `Q_param`:** Über die drei späten Stände erreicht die 9-Backbone-Rangfolge bei `q_e_arc_it200` nur **Kendall `W = 0,341`** (Einzelstand-Spearman gegen `Q` nur `0,42–0,60`, alle `p ≥ 0,088`; Rang 1 wechselt in jedem Stand: `u9990 → BB5`, `u11655 → BB2`, `u13320 → BB1`). Bei `qp_e_par_it200` liegt die Konkordanz mehr als doppelt so hoch (**Kendall `W = 0,781`**, `ρ = 0,78–0,95`, alle `p ≤ 0,013`). Dies quantifiziert präzise, warum das 1-Seed-Screening die acht vorderen Netze bei `Q` nicht trennt und `TR3a` (Seed 43) sowie drei Vollbudget-Seeds (#34) erforderlich sind.
+
+### 4. Physikalische P12-Glattheit, Metrik-Konflikt, frühe vs. späte Auswahl & Pareto-Front (`w8_inductive_bias.csv`, `w8_family_profiles.csv`)
+
+- **Physikalische Glattheit (`v = 1`, Plan P12):** Der oben tabellierte Anstieg von `jerk_constant` (`+3 667` bis `+4 828`) entsteht bei allen neun Backbones praktisch vollständig durch die Pfadverlängerung (`L = 1,06–1,09×`, also `L³ ≈ 1,20–1,30×`). Bei konstanter physikalischer Geschwindigkeit (`jerk_phys = jerk_constant / L³`, `acc_phys = acc_constant / L²`) bleiben 200 Adam-Schritte über alle neun Backbones **physikalisch glattheitsneutral** (`jerk_phys_ratio = 0,901` bei `BB0` und `0,928–1,065` bei `BB1–BB8`; `acc_phys_ratio = 0,978–1,053`).
+- **Universeller Metrik-Konflikt nach Verfeinerung:** Bogenlängen-Adam (`200` Schritte) treibt `E_param` bei allen neun Backbones auf das **`13,0–17,8`-Fache** von `Q_param`, während Parameterzeit-Adam `E_arclen` auf das **`7,5–11,1`-Fache** von `Q` anhebt.
+- **Frühe vs. späte Pool-Auswahl (`bom16_e_arc_it200 / q_e_arc_it200`):** Gemeinsame Verfeinerung aller 16 Kandidaten senkt den Medianfehler gegenüber der rohen Vorauswahl (`q`) nur noch um **`1–10 %`** (`0,898×` bei `BB0`, `0,915×` `BB6`, `0,926×` `BB2`, `0,989×` `BB1`, `1,006×` `BB8`) — die billige Roh-Vorauswahl schöpft bereits ~90–100 % des Pool-Gewinns aus.
+- **Kosten-Qualitäts-Pareto-Front (`Panel D`):** Auf `(warme Inferenzzeit ms, Q)` sind genau drei Backbones Pareto-optimal: **`BB7` (`45 ms`, `Q = 0,127`) → `BB2` (`142 ms`, `0,105`) → `BB0` (`367 ms`, `0,102`)**. **`BB1` (`771 ms`, `87,5 Mio.`, `4,79 h`) wird von `BB0` streng dominiert** (identisches `Q = 0,1017`, aber doppelte Laufzeit, doppelter Speicher und schlechteres `Q_param`). Bei `Q_param` liegt `BB6` (`171 ms`, `0,0527`) auf der Pareto-Front zwischen `BB7` und `BB0`.
+
+Reproduktion der Diagnose (CPU-only, aus dem Projektstamm):
+~~~powershell
+$env:CUDA_VISIBLE_DEVICES = '-1'; $env:PYTORCH_NVML_BASED_CUDA_CHECK = '1'
+.venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_w8_diagnostics.py `
+  --out Kontext/2026-12-19_autonome_forschung/w8_diagnostics_replay
+.venv/Scripts/python.exe -m pytest -q thesis_architecture/research_2026_12/tests/test_w8_diagnostics.py
+~~~
+
 ## Reproduktion des Screenings
 
 Die [Screening-Tabelle](w8/screen/screen_table.csv) und [Intervalle mit Mittelwert und Maximum](w8/screen/intervals.csv) beruhen auf den vollständigen VAL-Panels. In der Intervalltabelle kennzeichnet `run` den Lernratenversuch eindeutig. `late` bezeichnet den geometrisch aggregierten Vergleich, `13320` den letzten Stand. [sensitivity.json](w8/screen/sensitivity.json) enthält Metrikvergleich, Stabilität von R und Rettungsregel. BB0, BB2 und BB3 liefen vor der Umstellung der GF4-Köpfe (Commit 1ea405f2), die übrigen danach. Geändert wurden nur GF4-Zweige. BB0 wurde mit beiden Ständen ausgewertet und ergab auf allen 75 gemeinsamen Punkten denselben Wert nach 25 Adam-Schritten. Die [Kurztestanleitung](w8/README.md) nennt die Befehle für die historische CPU-Tabelle.
