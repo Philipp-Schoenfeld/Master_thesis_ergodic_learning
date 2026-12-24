@@ -4,6 +4,16 @@ Letzter Tagesbericht: [23.12.2026](tagesberichte/2026-12-23.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 24.12.2026 04:20 MEZ · Antigravity #69, #100, #110
+
+- **E1.6 (RQ1-Bestätigung auf 25 neuen CONF25-Dichten) vollständig ausgewertet und dokumentiert** ([08_rq1_e1_1.md](08_rq1_e1_1.md) §9, §4 Punkte 5–6, §12.7; [99_abschlussbericht.md](99_abschlussbericht.md)). Alle 1 200 Missionen ohne CPU-Konkurrenz vollständig (`0` Ausfälle; drei vorzeitige Enden bei `ak old500@0` auf `conf_ana_poly_complex_900011` am 20-Runden-Limit bei D = 55,9–58,8). **Status: ungeprüft (unabhängige Ergebnisprüfung durch Nichtautor folgt).**
+- **Kernbefunde auf CONF25 (vorläufig bis Prüfung):**
+  - **F1 gerichtet:** `igreedy` schlägt `dit630+A25` auf beiden Kerneln bestätigt (RBF +3,67, p_Holm 0,00021; AK +10,33, p_Holm 0,00013). `ak lin+A100 vs lawn` (−6,33) und `ak dit630+A25 vs lawn` (−4,67) sind nur auf CONF25 signifikant (VAL n. s.). Zwischen `dit630+A25` und `lin+A100` bleibt kein Unterschied nachweisbar.
+  - **F1-raw & K1/K2:** Alle 4 vorab registrierten Tests „roh schneller als +A25“ bestätigt (`dit630@0`, `old500@0` auf RBF und AK: −3,33 bis −10,67, alle p_Holm ≤ 0,00035); alle 4 Planungsfrequenz-Kontrollen K1@12 und K2 a(45) liegen klar unter null (p_Holm ≤ 0,0020).
+  - **Rohe Netze gegen Baselines & E_truth (#100):** Bei `E1e_RMDT90` (25/25 Dichten) sind **9/12** Kontraste bestätigt (beide Netze besser als `lawn` auf beiden Kerneln und als `lin+A100` auf RBF; `dit630@0` besser als `lin+A100` auf AK; `igreedy` bei AK vor beiden Netzen), 1 `conf_only`, 2 `not_confirmed`, 0 Widersprüche. Bei `E1e_logE60` lösten die drei vorzeitigen Enden von `ak old500@0` (24/25 Dichten) die strenge Standard-Stoppregel aus; mit der dokumentierten konservativen Opt-in-Option `--incomplete_unit_policy p1` (16 Tests bestanden) sind alle 7 vollständigen VAL-signifikanten Kontraste bestätigt (p_Holm ≤ 1,3·10⁻⁶), 2 `conf_only` und die 3 unvollständigen `ak old500@0`-Zellen formal `not_confirmed` (Worst-Rank-Sensitivität p_Holm = 0,000135). Die 8-Verfahren-Rangkorrelation `E_truth(60)` vs `H(60)` bleibt schwach (0,14 auf beiden Kerneln).
+  - **Runden & Informationsmaße (#110):** Bei K = 12 bestätigt `E1f_R1` beide `igreedy`-Kontraste (2/10), `E1f_R2` bestätigt 9/12 (+1 `conf_only`, 0 Widersprüche). Alle 12 VAL-zutreffenden beschreibenden Aussagen treffen auch auf CONF25 zu; zusätzlich korreliert bei AK der Gesamt-Informationsgewinn auf CONF25 positiv mit geringerem Endfehler (+0,36 [+0,12; +0,57]).
+- **Laufender Betrieb & Speicher:** `gpu_sequence.ps1` (PID 14692) rechnet planmäßig W6 V2 (`e6_2_time_val` um 04:10 Uhr ohne CPU-Konkurrenz mit Exit 0 beendet; `e6_2_cfg_val` aktuell bei ~167/450); danach folgen automatisch E2.6, E2.3, E1.4, E1.5, V3, E1.8 und `w8_axis_after_sequence.ps1`. Frei auf C: **70,3 GiB**. Keine laufenden Ketten oder gesperrten Dateien berührt.
+
 ## 24.12.2026 02:25 MEZ · Claude Code #69
 
 - **E1.6 (Bestätigung Active Sensing auf 25 neuen Formen) ist durchgerechnet.** Alle 1 200 Missionen liegen seit 1:53 Uhr vollständig vor. Ergebnisse gibt es noch keine, zuerst läuft die Auswertung auf der CPU.

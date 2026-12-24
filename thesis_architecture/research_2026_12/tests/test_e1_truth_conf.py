@@ -115,3 +115,27 @@ def test_full_confirmation_with_synthetic_conf25(tmp_path, monkeypatch):
     assert len(results) == 24 and {r['n_pairs'] for r in results} == {74, 75}
     ranks = base.read_csv(out / 'rank_agreement_shared.csv')
     assert len(ranks) == 4 and all(r['n_methods'] == 8 for r in ranks)
+
+
+def test_missing_shape_stops_by_default_and_uses_p1_when_opted_in():
+    conf = _missions(31)
+    for m in conf:
+        if m['kernel'] == 'ak' and m['method'] == 'old500@0' and m['shape'] == 's0':
+            m.update(rec90=False, time90=57.0, Earc_60=np.nan)
+    table = t.all_contrasts(conf, 60.0, {}, 50)
+    with pytest.raises(ValueError, match='stale or incomplete'):
+        c.verify_panel(conf, table, False)
+    c.verify_panel(conf, table, False, incomplete_unit_policy='p1')
+    val = t.all_contrasts(_missions(32), 60.0, {}, 50)
+    rows = c.evaluate(val, table, conf, {}, incomplete_unit_policy='p1', expected_units=25)
+    rmdt = [r for r in rows if r['family'] == 'E1e_RMDT90']
+    loge = [r for r in rows if r['family'] == 'E1e_logE60']
+    assert all(r['timing'] == 'preregistered' and not r['incomplete_units'] and r['n_units'] == 25 for r in rmdt)
+    assert all(r['timing'] == 'post hoc (p1)' for r in loge)
+    inc = [r for r in loge if r['incomplete_units']]
+    assert len(inc) == 3
+    for r in inc:
+        assert r['n_units'] == 24 and not r['testable']
+        assert r['p_one_sided'] == 1.0 and r['p_holm'] == 1.0
+        assert r['status'] == 'not_confirmed' and not r['confirmed'] and not r['conf_reject']
+        assert r['p_worst_rank'] >= r['p_one_sided_observed'] and r['p_holm_worst_rank'] < 0.05

@@ -59,11 +59,43 @@ def status(row):
     return 'contradicted' if opposite and row['p_two_sided'] < 0.05 else 'not_confirmed'
 
 
-def evaluate(val_contrasts, conf_contrasts, conf_missions, dup):
+def evaluate(val_contrasts, conf_contrasts, conf_missions, dup, incomplete_unit_policy='stop', expected_units=25):
     rows = []
     for family, (endpoint, fn) in ENDPOINTS.items():
+        diffs = unit_diffs(conf_missions, fn, dup)
         fam = ad.directional_family(family, select(val_contrasts, endpoint), select(conf_contrasts, endpoint),
-                                    unit_diffs(conf_missions, fn, dup), 'preregistered')
+                                    diffs, 'preregistered')
+        incomplete = [r['n_units'] < expected_units for r in fam]
+        if incomplete_unit_policy == 'p1' and any(incomplete):
+            p_obs = [r['p_one_sided'] for r in fam]
+            p_worst = []
+            for r in fam:
+                key = tuple(r['position'].split(' | '))
+                miss = expected_units - r['n_units']
+                if miss > 0 and r['testable']:
+                    sign = -1 if r['val_direction'] == 'lower' else 1
+                    d = diffs[key]
+                    base_val = float(np.max(np.abs(d))) if d.size else 1.0
+                    extra = np.array([-sign * (base_val + 1.0 + i) for i in range(miss)], float)
+                    p_worst.append(ad.one_sided(np.concatenate([d, extra]), sign))
+                else:
+                    p_worst.append(r['p_one_sided'])
+            for r, inc in zip(fam, incomplete):
+                r['timing'] = 'post hoc (p1)'
+                r['incomplete_units'] = inc
+                if inc:
+                    r['testable'] = False
+                    r['p_one_sided'] = 1.0
+            h_p1 = base.stats.holm([r['p_one_sided'] for r in fam])
+            h_worst = base.stats.holm(p_worst)
+            for r, po, p_adj, rej, pw, pw_adj in zip(
+                    fam, p_obs, h_p1['p_adj'], h_p1['reject'], p_worst, h_worst['p_adj']):
+                r.update(p_holm=float(p_adj), confirmed=bool(rej), p_one_sided_observed=float(po),
+                         p_worst_rank=float(pw), p_holm_worst_rank=float(pw_adj))
+        elif incomplete_unit_policy == 'p1':
+            for r in fam:
+                r.update(incomplete_units=False, p_one_sided_observed=float(r['p_one_sided']),
+                         p_worst_rank=float(r['p_one_sided']), p_holm_worst_rank=float(r['p_holm']))
         for r in fam:
             label = status(r)
             rows.append(dict(r, endpoint=endpoint, status=label, conf_reject=r['confirmed'],
@@ -91,11 +123,13 @@ def load(run, tables):
     return joined
 
 
-def verify_panel(missions, table, val):
+def verify_panel(missions, table, val, incomplete_unit_policy='stop'):
     """Reconstruct screening directions, family membership and paired denominators before confirmation."""
     nets, bases = (truth.RAW, truth.BASELINES) if val else (NETS, BASELINES)
     dup = base.DEFAULT_DUPLICATES if val else {}
+    expected = 24 if val else 25
     for endpoint, fn in ENDPOINTS.values():
+        allow_short = (incomplete_unit_policy == 'p1' and not val and endpoint != 'RMDT90')
         for kernel in base.KERNELS:
             group = [r for r in table if r['family'] == 'raw_vs_baseline' and r['kernel'] == kernel
                      and r['endpoint'] == endpoint]
@@ -108,7 +142,8 @@ def verify_panel(missions, table, val):
                 x, y = (base.mission_values(ms, kernel, m, fn) for m in (a, b))
                 d = base.paired_unit_diffs(x, y, dup)[1]
                 p = base.stats.wilcoxon_units(d)['p']
-                if (len(d) != (24 if val else 25) or row['n_pairs'] != len(x)
+                unit_ok = (1 <= len(d) <= expected) if allow_short else (len(d) == expected)
+                if (not unit_ok or row['n_pairs'] != len(x)
                         or row['n_units'] != len(d) or row['family_size'] != len(group)
                         or not math.isclose(np.median(d), row['median_diff'], abs_tol=ad.TOL)
                         or not math.isclose(p, row['p'], abs_tol=ad.TOL)):
@@ -125,6 +160,9 @@ def main(argv=None):
     p.add_argument('--conf_run', default='e1_6_conf')
     p.add_argument('--tables', default='stats_truth', help='analyze_e1_truth.py output below <run>/analysis')
     p.add_argument('--n_boot', type=int, default=10_000)
+    p.add_argument('--incomplete_unit_policy', choices=('stop', 'p1'), default='stop',
+                   help='Handling of CONF25 log_E_60 contrasts missing an entire shape: stop (preregistered default) '
+                        'or p1 (conservative p=1 for incomplete units plus worst-rank sensitivity bound).')
     p.add_argument('--out', required=True, type=pathlib.Path, help='new output directory')
     a = p.parse_args(argv)
     val_run, conf_run = base.RUNS_ROOT / a.val_run, base.RUNS_ROOT / a.conf_run
@@ -139,8 +177,8 @@ def main(argv=None):
         raise ValueError('incomplete VAL panel')
     contrasts = [base.read_csv(r / 'analysis' / a.tables / 'contrasts.csv') for r in (val_run, conf_run)]
     verify_panel(val, contrasts[0], True)
-    verify_panel(conf, contrasts[1], False)
-    rows = evaluate(*contrasts, conf, {})
+    verify_panel(conf, contrasts[1], False, incomplete_unit_policy=a.incomplete_unit_policy)
+    rows = evaluate(*contrasts, conf, {}, incomplete_unit_policy=a.incomplete_unit_policy, expected_units=25)
     for row in rows:
         key = tuple(row['position'].split(' | '))
         row['n_pairs'] = int(select(contrasts[1], row['endpoint'])[key]['n_pairs'])
