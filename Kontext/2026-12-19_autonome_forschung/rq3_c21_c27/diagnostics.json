@@ -1,0 +1,43 @@
+{
+  "c21_c22": {
+    "n_w1_rows": 7920,
+    "n_w3_runs": 7920,
+    "max_eta2_diff_vs_ref": 1.1102230246251565e-16,
+    "max_fail_diff_vs_ref": 1.3877787807814457e-17,
+    "max_grp_fail_diff_vs_ref": 0.0,
+    "max_w3_succ_median_diff_vs_ref": 0.0,
+    "trace_checked_runs": 7920,
+    "trace_mismatches": 0,
+    "targets": [
+      "A",
+      "blobs_75_25",
+      "gmm6",
+      "korean_5",
+      "organic_30",
+      "quad4",
+      "ring",
+      "sun_gmm3"
+    ]
+  },
+  "c23_c24": {
+    "r1_n_variants": 5,
+    "v6_n_variants": 11,
+    "v6cont2_n_variants": 11,
+    "w5_n_settings": 44,
+    "max_w5_hel_diff_vs_ref": 0.038449999999999984,
+    "max_w5_jerk_diff_vs_ref": 4665.0
+  },
+  "c27_hard_obstacles": {
+    "arclen_rows": 36,
+    "v2_rows": 30
+  },
+  "c27_dice6": {
+    "n_decoded_final_rounds": 4550,
+    "n_missing_mu": 0,
+    "max_rmse_diff_vs_db": 1.5960537073034242e-05,
+    "max_obs_pen_any_round": 0.0,
+    "max_obs_in_frac_any_round": 0.0,
+    "max_seg_obs_pen_any_round": 0.0,
+    "max_seg_obs_in_frac_any_round": 0.0
+  }
+}

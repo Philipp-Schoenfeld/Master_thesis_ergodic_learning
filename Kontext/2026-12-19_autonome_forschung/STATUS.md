@@ -4,6 +4,16 @@ Letzter Tagesbericht: [24.12.2026](tagesberichte/2026-12-24.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 24.12.2026 16:50 MEZ · Antigravity #35 (wartet auf W8-Volltrainings) & Abschluss RQ3-Archivprüfung C21–C24, C27 (CPU)
+
+- **#35 (`W8.3c` CONF25-Bestätigung & Downstream-Check) wartet planmäßig** auf die W8-Achsen- und Volltrainings (#33/#34). Die GPU-Folge (`gpu_sequence.ps1`, PID 14692) rechnet aktuell planmäßig `e2_3_ood_chain` (`build_reference.py --exp_id e2_3_ref_stress`, ~48/126 um 16:40 Uhr; keine Zeitmessung aktiv, keine zweite Kette gestartet).
+- **Direkte RQ3-Archivprüfung der letzten fünf offenen Aussagen C21, C22, C23, C24 und C27 verifiziert, dokumentiert und committet** (`thesis_architecture/research_2026_12/rq3/audit_c21_c27.py`, `tests/test_rq3_c21_c27.py` **4/4 bestanden**, 10 CSVs + `diagnostics.json` + visuell geprüfte 2×2-Abbildung unter `rq3_c21_c27/`; dokumentiert in [05_rq3_reanalysis.md](05_rq3_reanalysis.md) und [99_abschlussbericht.md](99_abschlussbericht.md) §5/§10/§12; **Status: explorativ, ungeprüft**). Damit sind nun **alle 30 prüfbaren RQ3-Aussagen (C1–C30)** direkt nachgerechnet (nur C31 `λ₀` liegt außerhalb des Auftrags).
+  - **C21 bestätigt (`n = 8`-Vorbehalt, `7 920` Läufe, `max |Δ| ≤ 1,1·10⁻¹⁶`):** `mmd` (`η² = 0,954`), `kernel_erg` (`0,941`), `fourier_gd` (`0,904`), `svgd` (`0,832`), `sun_stein` (`0,804`) stark init-abhängig; `fourier_gn` (`0,472`), `tsvec` (`0,599`), `sun_sinkhorn` (`0,376`) stabiler (`0–0,11 %` Ausfall).
+  - **C22 abgeschwächt (Zensierungsbias):** Historische Erfolgs-Mediane schönten `extreme`-Starts um `150–700` Schritte; korrekt rechtszensiert (`RMIT1000`) beschleunigen informierte Starts alle 9 Löser (`6–8/8` Ziele besser, `p_raw ≤ 0,031` für 8/9 Löser; Holm-Minimum bei `n = 8` über 9 Löser `0,0703`).
+  - **C23/C24 präzisiert:** Unter `Sun 600` (`r1`, 24 Dichten) senkt `cfm_svgd` die Ergodizität auf `0,44×` (`p_Holm = 7,2·10⁻⁷`), der rohe Glattheitsanstieg (`1,67×`) verschwindet aber nach `L⁴`-Normierung (`0,97×`, `p_Holm = 0,58`); unter `Adam B-Spline` (`v6cont2`) ist `cfm_adam` auch roh glatter (`0,87×`). Der `W5`-Sweep basiert nur auf `n = 3` Zielen.
+  - **C27 präzisiert (Regime-Trennung):** Auf geschlossenen Barrieren erreichen `dit630`/`old500` unter Adam `95–100 %` Zulässigkeit (`narrow_gate`, `diagonal_barrier`; `6–50×` besseres `E_arclen` als `linear_L35`), scheitern aber auf **`u_trap` zu `100 %`** (`0/20`). Im `obstacles_dice6`-Active-Sensing-Archiv (`4 550` Läufe, `0` Kollisionen) schlägt kein Netz `lintsvec`/`linadam` nach Holm im Hellinger-Abstand.
+- **Integrität:** Keine Archiv-DBs verändert (`ro_connect`), keine gesperrten/fingerprinteten Dateien berührt.
+
 ## 24.12.2026 16:40 MEZ · Antigravity #33 (wartet auf GPU-Folge) & E2.6 (ODE-Schritte / Poolgröße) ausgewertet
 
 - **#33 (`W8.3a` Achsen-Screening) wartet planmäßig** auf `w8_axis_after_sequence.ps1` (PID 32168), das hinter `gpu_sequence.ps1` (PID 14692) steht. `e2_6_steps_chain` endete um `16:04:35` mit **Exit `0`** (`e2_6_time_val` lief `12:47:13–16:04:25` mit **0 s CPU-/GPU-Überlappung**, in [reviews/gpu_sequence_review_r1.md](reviews/gpu_sequence_review_r1.md) nachgetragen); seit `16:05:13` läuft planmäßig `e2_3_ood_chain` (`build_reference.py --exp_id e2_3_ref_stress`, PID 42048).
