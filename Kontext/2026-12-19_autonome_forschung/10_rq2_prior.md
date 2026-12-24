@@ -282,6 +282,46 @@ Gepaarte Fehlerfaktoren **`dit630` relativ zur Vergleichsmethode** (< 1 = `dit63
 
 ![E2.6 ODE-Schritt- und Poolgrößen-Sensitivität sowie VRAM-Paging-Audit](e2_main/steps_val/fig_e2_6_steps_pools_audit.png)
 
+## E2.3 Fremde Formen (OOD-Stress-Set: 126 Formen, 7 Familien, ungeprüft)
+
+*Präregistrierung: `decisions.md` 22.12.2026 14:17; Code-Review freigegeben in `reviews/e2_3_6_implementation_r1.md`; Daten: `runs/e2_3_stress` (`1 512/1 512` Zellen, `27 216` Kurvenzeilen, Exit `0`), `runs/e2_3_ref_stress` (`126/126` Referenzen `8 × 1 000`, Exit `0`); Auswertung: `analyze_e2_ext.py ood` → `e2_main/ood_stress/{primary,exploratory,arms}.csv` sowie vertiefte Diagnose und Abbildungen `analyze_e23_ood_report.py` (`5/5` Tests in `tests/test_e23_ood_report.py`, exakte Reproduktion von `F-OOD` mit `max |Δ| = 0,0`) → `e2_main/ood_stress/{ood_overall_arms,ood_family_summary,ood_level_degradation,ood_id_vs_ood_comparison,ood_failure_and_win_cases}.csv`, `ood_diagnostics.json`, `fig_e2_3_ood_{overview,failure_cases}.png`. **Status: Ergebnisreview offen (ungeprüft).***
+
+1. **Präregistrierte Primärfamilie `F-OOD` (`6` zweiseitige Wilcoxon-Tests gegen `tsp_fill` auf `E_arclen`, `42` unabhängige `Familie × Instanz`-Einheiten über `126` Stressformen, Holm über 6):**
+
+| Netz vs. `tsp_fill` | Setting | `n_units` (`lo/hi`) | Median-Faktor `E_arclen` | 95-%-Instanz-KI | 95-%-Familien-KI (7 Cluster) | `p_raw` | `p_Holm` | Urteil (Holm) |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| `dit630` | `N = 1, S1 (K = 0)` | 42 (22/20) | `0,950` | `[0,757; 1,205]` | `[0,679; 1,676]` | 0,795 | 1,000 | nicht belegt |
+| `unet630` | `N = 1, S1 (K = 0)` | 42 (18/24) | `1,050` | `[0,871; 1,191]` | `[0,677; 1,492]` | 0,647 | 1,000 | nicht belegt |
+| `old500` | `N = 1, S1 (K = 0)` | 42 (16/26) | `1,414` | `[0,960; 1,702]` | `[0,696; 2,311]` | 0,0407 | 0,203 | nicht belegt |
+| **`dit630`** | **`N = 16, Adam@100`** | **42 (31/11)** | **`0,887`** | **`[0,752; 0,967]`** | `[0,737; 1,017]` | **0,00555** | **0,0333** | **bestätigt (`dit630` besser)** |
+| `unet630` | `N = 16, Adam@100` | 42 (23/19) | `0,982` | `[0,802; 1,049]` | `[0,755; 1,111]` | 0,552 | 1,000 | nicht belegt |
+| `old500` | `N = 16, Adam@100` | 42 (16/26) | `1,149` | `[0,963; 1,311]` | `[0,768; 1,318]` | 0,285 | 1,000 | nicht belegt |
+
+   - **Kernergebnis:** Der gelernte `dit630`-Prior generalisiert auf 126 geometrisch fremde Stresstests und schlägt selbst die stärkste netzfreie Referenz `tsp_fill` bei `N = 16, Adam@100` nach Holm signifikant (**`0,887×`**, `31/42` Einheiten besser, `p_Holm = 0,0333`). Das konservative 7-Familien-Cluster-KI (`[0,737; 1,017]`) überdeckt knapp `1,0`, weil eine einzige Ausreißer-Familie (`rings`, s. u.) stark gegen `dit630` ausschlägt. Bei `N = 1` roh liegen `dit630` (`0,950×`) und `unet630` (`1,050×`) auf Augenhöhe mit `tsp_fill`, während `old500` (`1,414×`) und explorativ `selfsup` (`1,509×`, `p = 2,3·10⁻⁴`) abfallen.
+   - **Gegen Strahlen (`ray`, explorativ, `42` Einheiten):** `dit630` schlägt `ray` auf **`42/42` Einheiten über alle 7 Familien** sowohl roh (`N = 1: 0,169× [0,132; 0,198]`, `N = 16: 0,203×`, `p = 4,6·10⁻¹³`) als auch bei `N = 16, Adam@25/100` (`0,107×` / `0,129×`, `42/42`) und noch bei `Adam@1000` (`0,588×`, `39/42`, `p = 1,5·10⁻¹¹`).
+   - **Pool-Selektion, `E_param` und OOD-Replikation von E2.1-T (`TSVEC β = 100`):** Wie im In-Distribution-Vergleich verstärkt `N = 16` den Vorsprung gegen `tsp_fill` schon roh (`dit630` `0,641× [0,483; 0,819]`, `32/42`, `p = 0,00103`; `unet630` `0,675×`, `33/42`; `dit630+A25` `0,687×`; `dit630+A1000` `0,935×`, `28/42`, `p = 0,023`). Unter **`E_param`** ist der Vorteil von `dit630` gegen `tsp_fill` auf OOD noch stärker (`N = 16`: roh `0,548×`, `A25 0,526×`, `A100 0,624× [0,512; 0,750]`, `35/42`, `p = 6,25·10⁻⁷`; `A1000 0,790×`, `30/42`). **Unabhängige OOD-Replikation von E2.1-T:** Unter gekoppeltem `TSVEC β = 100` (`N = 16, K = 1 000`) verliert jedes Netz deutlich gegen `tsp_fill` (`dit630 2,206×`, `unet630 2,913×`, `old500 3,062×`, `selfsup 2,000×`; `0–7/42` Siege, `p ≤ 2,1·10⁻⁸`) bei verdreifachter Krümmung (`curv95 = 127–131` vs. Adam `76–81`), schlägt aber `ray` (`0,21–0,44×`).
+
+2. **Familien- und Schwierigkeitszerlegung sowie geometrische Fehlerfall-Mechanik (`ood_family_summary.csv`, `ood_level_degradation.csv`, `ood_failure_and_win_cases.csv`):**
+
+| Stress-Familie (`6` Inst. × `3` Stufen) | `dit630 / tsp_fill` `N=1 S1` [KI] | `dit630 / tsp_fill` `N=16 A100` [KI] | Schwierigkeits-Trend (`N=16 A100`, leicht → schwer) | Mechanik (`dit630` vs. `tsp_fill` bei `S1`) |
+|---|---:|---:|---|---|
+| **`far`** (ferner Patch) | **`0,264` `[0,188; 0,543]`** (6/0) | **`0,586` `[0,535; 0,821]`** (6/0) | `0,68 → 0,46 → 0,61` | `tsp_fill` verliert `70,7 %` seiner kurzen Bahn (`L = 0,54`) im leeren Transit (`dwell 28,5 %`); `dit630` schlägt kompakte Schleifen im Ziel (`L = 0,97`, `dwell 53,1 %`, `cov_r05 95,8 %` vs. `82,9 %`). |
+| **`imbalance`** (kleine Satelliten) | **`0,740` `[0,550; 0,940]`** (6/0) | **`0,732` `[0,714; 0,796]`** (6/0) | `0,85 → 0,81 → 0,62` | Stärkster Gewinn bei extremem Masseverhältnis `ρ = 0,03` (`0,45×` roh, `0,62×` A100, `6/0`): `dit630` steuert abgelegene Satelliten direkt an. |
+| **`islands`** (`k = 2/4/8` Inseln) | **`0,679` `[0,594; 0,778]`** (6/0) | **`0,859` `[0,749; 0,976]`** (6/0) | `0,83 → 0,82 → 1,06` | Klarer Vorteil bei `k = 2/4` (`dwell 46,9 %` vs. `37,1 %`, `cov_r05 87,9 %` vs. `77,4 %`); bei `k = 8` ausgeglichen (`1,06×`). |
+| **`thin`** (dünner Streckenzug) | `1,090 [0,711; 1,396]` (2/4) | `0,647 [0,533; 1,224]` (4/2) | `0,64 → 0,88 → 0,67` | Roh neutral (`dwell 81 %` bei beiden), nach 100 Adam-Schritten Vorteil für `dit630` (bester Einzelsieg `thin/sigma0.012_s5`: `0,18×`). |
+| **`multiscale`** (Blob + dünne Schleife) | `1,293 [0,850; 2,020]` (2/4) | `0,953 [0,811; 1,088]` (5/1) | `0,72 → 0,93 → 1,14` | Roh verliert `dit630` bei hohem Linienanteil `f = 0,5` (`1,87×`, `dwell 52,0 %` vs. `77,0 %`), holt per Adam@100 auf (`0,95×` gesamt). |
+| **`strokes`** (`n = 3/6/10` Striche) | `1,181 [1,072; 1,676]` (0/6) | `0,964 [0,868; 1,085]` (4/2) | `0,82 → 1,01 → 1,22` | Monotone Verschlechterung mit der Stückzahl; bei `n = 10` (`1,95×` roh, `1,22×` A100) ist eine TSP-Tour über 10 Fragmente topologisch direkter. |
+| **`rings`** (hohler Ring, leerer Kern) | **`3,918` `[2,559; 6,246]`** (0/6) | **`1,363` `[1,160; 2,512]`** (0/6) | **`0,57 → 1,15 → 7,59`** | **Zentraler OOD-Fehlerfall:** Während `r = 0,15` noch klar gewonnen wird (`0,56×` roh / `0,57×` A100), bricht `dit630` auf großen hohlen Ringen **`r = 0,40`** katastrophal ein (**`14,04×` roh**, **`7,59×` selbst nach `N = 16, Adam@100`**, `0/6` Siege; `unet630` bis `42×` auf `r0.4_s5`). Ursache: `tsp_fill` bildet auf Ringpunkten bereits roh eine fast perfekte Ringbahn (`E_arclen = 0,22–0,58`, `dwell 96,1 %`), während die auf gefüllten Formen trainierten Flow-Netze quer durch das leere Zentrum schneiden (`low_dens 9,0 %` vs. `3,1 %`, `L = 2,37` vs. `1,61`) und Adam@100 die über das Loch gespannte Kurve oft nicht vollständig entwirrt (z. B. `rings/r0.4_s4`: `13,51×`). |
+
+3. **Zulässigkeit, S0→S1-Strafe, Verteilungsverschiebung (VAL / CONF25 / OOD) & Grenzen (`ood_overall_arms.csv`, `ood_id_vs_ood_comparison.csv`):**
+   - **Zulässigkeit & Glattheit:** `dit630`, `unet630`, `selfsup`, `tsp_fill` und `ray` sind auf allen `126/126` (`100 %`) Stressformen schon roh auf S1 zulässig (`old500` `96,8 %` S1 → `100 %` nach Adam/TSVEC). Die S0→S1-Startprojektion kostet bei `dit630`/`unet630`/`old500` `+12–17 %` `E_arclen`, bei `selfsup` `+30 %` (`raw_start_error = 0,384`). Bei konstanter physikalischer Geschwindigkeit (`v = 1`) sinkt `jerk_phys` von `dit630` sogar leicht von `705` (S1) auf `652` (Adam@100) bzw. `532` (Adam@1000) und bleibt klar glatter als `tsp_fill` (`896` bei A100, `646` bei A1000).
+   - **Vergleich ID vs. OOD (`dit630 / tsp_fill`, `E_arclen`, `N = 16`):** Der Vorteil von `dit630` bleibt vom In-Distribution-Panel VAL (`S1 0,505×`, `A25 0,678×`, `A100 0,728×`, `A1000 0,861×`) über CONF25 (`0,802 / 0,713 / 0,761 / 1,020×`) bis auf das 126-Formen-Stress-Set (**`0,641 / 0,687 / 0,887 / 0,935×`**) qualitativ erhalten — die OOD-Verwundbarkeit ist **kein breiter Kollaps**, sondern scharf auf große topologische Hohlräume (`rings/r0.4`) und hochfragmentierte Ziele (`strokes/n10`) lokalisiert.
+   - **Einschränkungen:** Ein Start je Stressform (`seed = 0`); die günstigere `8 × 1 000`-Referenz wird bei `Adam@1000` in `19–28 %` der Zellen unterboten (kürzt sich aber aus allen registrierten und explorativen Paarvergleichen exakt heraus); die Hindernis-Stufe von E2.3 (`e2_3_obs_chain`) rechnet noch.
+
+![E2.3 OOD-Stress-Benchmark: F-OOD-Familien, Schwierigkeits-Heatmap, Anytime-Kurven und ID-vs.-OOD-Verschiebung](e2_main/ood_stress/fig_e2_3_ood_overview.png)
+
+![E2.3 OOD-Trajektorienvergleich: Hohlring- und Multistrich-Fehlerfälle gegenüber Fern- und Imbalance-Siegen](e2_main/ood_stress/fig_e2_3_ood_failure_cases.png)
+
 ## Plan-P9-Referenzhülle (`R_extended`) und Sensitivität der Schwellen-Endpunkte (VAL + CONF25, ungeprüft)
 
 *Umsetzung der Plan-P9-[R2]-Vorgabe (`02_research_plan.md` §0 P9): Zusammenführung der Best-known-Hülle über alle vergleichbaren Läufe ohne Hindernisse bei exakter Startpunkt-Paarung (`≤ 10⁻¹⁰`, `0` unzulässige Unterbietungen, `0` Diskrepanzen bei der Neuberechnung aller `thresholds.csv`-Einträge; Skript: `research_2026_12/analyze_reference_hull.py`, 4/4 Tests in `tests/test_reference_hull.py`, Ausgaben unter `e2_reference_hull/`). **Status: explorativ, Ergebnisreview offen.***
@@ -351,6 +391,10 @@ $k = 'Kontext/2026-12-19_autonome_forschung'
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_e2_ext.py steps --steps_run e2_6_steps_val --pools_run e2_6_pools_val --time_run e2_6_time_val --out $k/e2_main/<new>
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_e26_audit_and_plot.py --out $k/e2_main/steps_val
 .venv/Scripts/python.exe -m pytest -q thesis_architecture/research_2026_12/tests/test_e26_audit_and_clean_timing.py
+# E2.3 OOD stress benchmark (126 shapes, 42 units) synthesis, failure diagnostics & figures
+.venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_e2_ext.py ood --runs e2_3_stress --out $k/e2_main/<new_ood>
+.venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_e23_ood_report.py --out $k/e2_main/ood_stress
+.venv/Scripts/python.exe -m pytest -q thesis_architecture/research_2026_12/tests/test_e23_ood_report.py
 # Prepared clean E2.6 step-timing re-measurement (~5 min GPU after gpu_sequence.ps1, do not run during active GPU jobs):
 # .venv/Scripts/python.exe thesis_architecture/research_2026_12/time_e26_steps_clean.py --exp_id e2_6_time_clean_val --device cuda
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_directional.py --family F2 --out $k/e2_main/<new>
