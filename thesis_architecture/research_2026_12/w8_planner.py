@@ -40,10 +40,11 @@ import time
 import torch
 
 from .w8 import eval_w8 as ev
-from .w8 import formulations
+from .w8 import formulations, variants
 
 #: Registry method-name prefix for W8 arms in the downstream runners (e.g. ``w8:BB4-s42``).
 ARM_PREFIX = 'w8:'
+DIRECT_FORMULATIONS = ('regression', 'wta', 'selfsup')
 
 
 def snapshot_identity(snapshot: pathlib.Path, weights: str) -> dict:
@@ -76,8 +77,11 @@ class W8Planner:
                                                 self.device)
         self.candidate, self.weights = candidate, weights
         self.formulation = getattr(self.model, 'formulation', 'cfm')
+        self.encoder = getattr(self.model, 'w8_encoder', 'particle_tokens')
+        self.wants_density = self.encoder in variants.DENSE
         self.nxi = int(recipe['nxi'])
-        self.steps, self.cfg_weight = int(steps), float(cfg_weight)
+        self.steps = 1 if self.formulation in DIRECT_FORMULATIONS else int(steps)
+        self.cfg_weight = float(cfg_weight)
         # Every W8 candidate is start-conditioned (06_w8_plan.md 2); inpainting is per candidate.
         self.start_cond = True
         self.start_inpaint = bool(getattr(self.model, 'start_inpaint', False))
@@ -89,9 +93,12 @@ class W8Planner:
 
     @torch.no_grad()
     def plan(self, particles, n_candidates=1, start=None, obstacle=None, generator=None, x0=None,
-             **unused):
+             phi=None, **unused):
         """Untouched sampler output (n_candidates, nxi, 2). Source noise from ``x0`` if given,
-        else from ``generator``, else from the global torch RNG (like ``CfmPlanner``)."""
+        else from ``generator``, else from the global torch RNG (like ``CfmPlanner``).
+
+        Dense condition encoders (``CE2``/``CE3``/``CE4``) require the 64x64 density grid passed
+        via ``phi`` (unless ``particles`` was already packed with ``variants.pack``)."""
         if obstacle is not None:
             raise NotImplementedError('W8 candidates have no obstacle guidance; run the '
                                       'downstream cells without obstacles')
@@ -100,10 +107,19 @@ class W8Planner:
         unknown = {k for k, v in unused.items() if v not in (None, 0, 0.0, False)}
         if unknown - {'obstacle_weight', 'obstacle_t_start', 'length_cfg_weight'}:
             raise TypeError(f'unsupported planner options: {sorted(unknown)}')
+        parts = particles.to(self.device)
+        if self.wants_density:
+            if phi is not None:
+                parts = variants.pack(parts, phi)
+            elif parts.shape[-2] <= 4096:
+                raise ValueError(
+                    f'W8 candidate {self.candidate!r} (encoder={self.encoder!r}) requires a '
+                    f'64x64 density grid via phi=...'
+                )
         if self.device.type == 'cuda':
             torch.cuda.synchronize()
         t0 = time.perf_counter()
-        cps = formulations.sample(self.formulation, self.model, particles.to(self.device),
+        cps = formulations.sample(self.formulation, self.model, parts,
                                   n=int(n_candidates), nxi=self.nxi, steps=self.steps,
                                   cfg=self.cfg_weight, start=torch.as_tensor(start).float(),
                                   generator=generator, x0=x0)
@@ -128,9 +144,10 @@ def main(argv=None) -> int:
     # natively in a JAX thread on Windows (0xC0000005); hence the early import above.
     target = ev.prepare_targets(ev.load_shapes('CONF25', 1), args.device)[0]
     planner = W8Planner(args.snapshot, weights=args.weights, device=args.device)
-    name, parts, start = target[0], target[5], torch.as_tensor(target[6])
-    planner.plan(parts, n_candidates=args.n, start=start)            # warm-up
-    curves = planner.render(planner.plan(parts, n_candidates=args.n, start=start))
+    name, phi, parts, start = target[0], target[1], target[5], torch.as_tensor(target[6])
+    phi_kw = dict(phi=phi) if planner.wants_density else {}
+    planner.plan(parts, n_candidates=args.n, start=start, **phi_kw)  # warm-up
+    curves = planner.render(planner.plan(parts, n_candidates=args.n, start=start, **phi_kw))
     ident = snapshot_identity(args.snapshot, args.weights)
     print(json.dumps(dict(ident, step=planner.step, formulation=planner.formulation,
                           start_inpaint=planner.start_inpaint, shape=name,

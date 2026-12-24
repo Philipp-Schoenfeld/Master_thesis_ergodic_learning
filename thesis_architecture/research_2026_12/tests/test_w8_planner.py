@@ -10,18 +10,24 @@ import torch
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 
 from research_2026_12.w8 import candidates as cands  # noqa: E402
-from research_2026_12.w8 import eval_w8, formulations  # noqa: E402
+from research_2026_12.w8 import eval_w8, formulations, variants  # noqa: E402
 from research_2026_12.w8.trainer import Recipe  # noqa: E402
 from research_2026_12 import w8_planner  # noqa: E402
 
 
-def _fake_run(tmp_path: pathlib.Path) -> pathlib.Path:
-    run = tmp_path / 'BB2-fake'
+def _fake_run(tmp_path: pathlib.Path, candidate: str = 'BB2', reference: str | None = None) -> pathlib.Path:
+    run = tmp_path / f'{candidate}-fake'
     (run / 'snapshots').mkdir(parents=True)
-    recipe = Recipe(seed=3).to_json()
+    extra = {}
+    if reference is not None:
+        extra['reference'] = reference
+    spec = cands.resolve(candidate, reference)
+    if 'encoder' in spec:
+        extra['encoder'] = spec['encoder']
+    recipe = Recipe(seed=3, extra=extra).to_json()
     (run / 'manifest.json').write_text(json.dumps(dict(
-        fingerprint='f' * 64, identity=dict(config=dict(candidate='BB2', recipe=recipe)))), 'utf-8')
-    model = cands.build_model('BB2', 'cpu', seed=3)
+        fingerprint='f' * 64, identity=dict(config=dict(candidate=candidate, recipe=recipe)))), 'utf-8')
+    model = cands.build_model(candidate, 'cpu', seed=3, reference=reference)
     with torch.no_grad():                     # non-trivial output layers (zero-init would give 0)
         for p in model.parameters():
             p.add_(0.01 * torch.randn_like(p))
@@ -83,3 +89,38 @@ def test_guards_and_mission_probe(tmp_path):
     ident = w8_planner.snapshot_identity(snap, 'raw')
     assert ident['candidate'] == 'BB2' and ident['run_fingerprint'] == 'f' * 64
     assert len(ident['snapshot_sha256']) == 64
+
+
+@pytest.mark.parametrize('cand', ['CE2', 'CE3', 'CE4'])
+def test_dense_encoders_require_and_pack_phi(tmp_path, cand):
+    snap = _fake_run(tmp_path, candidate=cand, reference='BB2')
+    planner = w8_planner.W8Planner(snap, weights='raw')
+    assert planner.wants_density
+    parts = torch.rand(256, 3)
+    phi = np.ones((64, 64), dtype=np.float32)
+    start = torch.tensor([0.3, 0.6])
+    x0 = torch.randn(2, 25, 2)
+    with pytest.raises(ValueError, match='density grid'):
+        planner.plan(parts, n_candidates=2, start=start, x0=x0)
+    cps = planner.plan(parts, n_candidates=2, start=start, x0=x0.clone(), phi=phi)
+    packed = variants.pack(parts, phi)
+    ref = formulations.sample(planner.formulation, planner.model, packed, n=2, steps=eval_w8.STEPS,
+                              cfg=eval_w8.CFG, start=start, x0=x0.clone())
+    assert torch.equal(cps, ref)
+    # Pre-packed inputs (e.g. from eval_w8) also pass without phi.
+    cps_pre = planner.plan(packed, n_candidates=2, start=start, x0=x0.clone())
+    assert torch.equal(cps_pre, ref)
+
+
+@pytest.mark.parametrize('cand', ['GF3', 'GF4', 'GF5'])
+def test_direct_formulations_report_one_step(tmp_path, cand):
+    snap = _fake_run(tmp_path, candidate=cand, reference='BB2')
+    planner = w8_planner.W8Planner(snap, weights='raw')
+    assert planner.steps == 1 and not planner.wants_density
+    parts = torch.rand(64, 3)
+    start = torch.tensor([0.4, 0.5])
+    x0 = torch.randn(3, 25, 2)
+    cps = planner.plan(parts, n_candidates=3, start=start, x0=x0.clone())
+    ref = formulations.sample(planner.formulation, planner.model, parts, n=3, steps=1,
+                              cfg=eval_w8.CFG, start=start, x0=x0.clone())
+    assert torch.equal(cps, ref)
