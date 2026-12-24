@@ -105,6 +105,39 @@ Alle vier Läufe von `w6_chain.ps1 -Stage v2` endeten planmäßig mit Exit 0 (`e
 
 ![W6 Übersicht: E6.2T Zeitgewinn durch CFG=1 + Caching (V2) und gepaarte CONF25-Urteile (V1/V2)](section7a_seed_rq2_figures/fig_w6_v1_v2_summary.png)
 
+### Mechanismus-, Glattheits- und 10-Seed-Diagnose zu V2 (explorativ, ungeprüft)
+
+Zur Erklärung der V2a-Familienheterogenität, der Glattheitskosten von V2b und der statistischen Power von `e6_2_cfg_conf` (`10` Starts × `25` Formen) wurden sämtliche `1 950` gespeicherten Zell-JSONs (`e6_2_cfg_val`, `e6_2_cfg_conf`, inkl. aller `16` Rohkandidaten `candidates_cp` je Zelle) sowie `e6_2_time_val` read-only ausgewertet (`analyze_w6_v2_mechanism.py all`, `5/5` Unit-Tests bestanden, exakte Reproduktion aller `12/12` primären V2-Zellen aus `v2_primary.csv` mit `max |Δ| = 0,0`; Ausgaben unter `w6/v2_mechanism/`).
+
+1. **Mechanismus des GMM-vs.-Nicht-GMM-Gegensatzes (kein Modusverlust, sondern Diversitäts-Support-Zielkonflikt):**
+   - **Pool-Diversität & Geometrie (CONF25, 25 Dichten × 10 Starts):** Der Verzicht auf CFG (`_c1`) erhöht bei allen drei Netzen die paarweise Kandidaten-Streuung im `N = 16`-Pool signifikant (`pool_pair_rms`: `old500` **`+23,1 %`**, `dit630` **`+19,0 %`**, `unet630` **`+10,0 %`**, alle `p = 5,96·10⁻⁸`) sowie den effektiven Pool-Rang (`+4,6–10,2 %`, `p ≤ 0,039`) und die Rohbahnlänge (`+6,0–11,5 %`, `p ≤ 1,2·10⁻⁷`). Bei `old500` (ohne Start-Inpainting) sinkt zudem der rohe Startfehler um **40 %** (`0,051` vs. `0,086`, `p = 5,96·10⁻⁸`), die zulässige Pool-Quote steigt (`97,5 %` vs. `93,1 %`, `p = 2,7·10⁻⁴`) und S1-Randkontakte halbieren sich (`0,136` vs. `0,300`, `p = 0,0039`).
+   - **Auf Nicht-GMM-Strukturen (`n = 19` CONF25: Glyphen, Polygone, organische Formen)** überwiegt die höhere Pool-Diversität sofort: Schon roh (`K = 0`, S1) schlägt `_c1` CFG 2 bei allen drei Netzen deutlich (`old500` `0,558×`, `unet630` `0,825×`, `dit630` `0,850×`, alle `p ≤ 2,7·10⁻⁴`) und bleibt bei `K = 25` besser oder neutral (`0,706× / 0,956× / 0,966×`).
+   - **Auf multimodalen GMMs (`n = 6` CONF25, `n = 6` VAL) verliert CFG 1 *nicht* durch Modusverlust:** Über alle `K = 0..300` verfehlt `_c1` (Mahalanobis `> 2` zu allen GMM-Komponenten) im Mittel *weniger* Wahrscheinlichkeitsmasse als CFG 2 (CONF25 roh `19,9–21,5 %` vs. `20,4–24,8 %`, `old500` `p = 0,016`; bei `V2b` sinkt die verfehlte GMM-Masse um **`−3,3` bis `−7,1 Pp.`**, alle `p = 0,0078`). Ursache des `K = 25`-Energienachteils (`1,24–1,70×`) ist stattdessen ein **Überspreizen in die dünnen Gauß-Ausläufer**: Der Support-Anteil auf der Zieldichte (`pdf ≥ 0,1·max`) fällt roh auf 6/6 CONF25-GMMs um **`−8,2` bis `−10,3 Pp.`** (`dit630` `64,7 %` vs. `75,0 %`, `unet630` `66,9 %` vs. `75,1 %`, `old500` `65,9 %` vs. `74,4 %`, alle `p = 0,0312`; mittlere Dichte längs der Bahn `0,86–0,94×`). Bei zeitgleichem `V2b` zieht Adam-SVGD die Bahn wieder vollständig auf die Kerne (`fg_support` **`+1,8` bis `+4,4 Pp.`** *über* Orig@25, `p ≤ 0,020`, `E_arclen` `0,204–0,535×`). Über die gesamte Wanduhrzeit (`0,19–1,58 s`, `v2_anytime_pareto.csv`) bildet `dit630_c1` die strikte Pareto-Front aller sechs Verfahren.
+
+2. **P12-Glattheits-Zielkonflikt (`v = 1`, `v2_smoothness_tradeoff.csv`, CONF25 25 Dichten × 10 Starts):**
+
+| Netz | Vergleich (`_c1 / Orig`) | `jerk_phys` (`v = 1`) | `acc_phys` (`v = 1`) | `curvature_p95` | `jerk_constant` (`T = 1`) | Länge `L` |
+|---|---|---:|---:|---:|---:|---:|
+| old500 | `K = 0` (S1) | **0,606 [0,553; 0,699]** | **0,830 [0,790; 0,863]** | **0,750 [0,665; 0,793]** | 0,850 | 1,115 |
+| dit630 | `K = 0` (S1) | **0,733 [0,696; 0,808]** | **0,864 [0,846; 0,915]** | **0,822 [0,808; 0,898]** | 0,935 | 1,071 |
+| unet630 | `K = 0` (S1) | **0,697 [0,639; 0,745]** | **0,851 [0,838; 0,882]** | **0,819 [0,780; 0,845]** | 0,826 | 1,060 |
+| old500 | `K = 25` (gleiche Schritte) | **0,731 [0,704; 0,752]** | **0,892 [0,865; 0,913]** | **0,816 [0,767; 0,856]** | 0,852 | 1,051 |
+| dit630 | `K = 25` (gleiche Schritte) | **0,889 [0,820; 0,913]** | **0,941 [0,908; 0,963]** | **0,903 [0,847; 0,955]** | 0,929 | 1,028 |
+| unet630 | `K = 25` (gleiche Schritte) | **0,817 [0,767; 0,849]** | **0,925 [0,897; 0,946]** | **0,891 [0,860; 0,964]** | 0,937 | 1,049 |
+| old500 | `V2b` (`K = 200` vs. `25`) | **0,897 [0,808; 0,960]** | 0,980 [0,942; 1,002] | 1,202 [1,074; 1,327] | 1,368 | 1,138 |
+| dit630 | `V2b` (`K = 75` vs. `25`) | **0,996 [0,950; 1,074]** | 1,008 [0,963; 1,039] | 1,124 [1,093; 1,186] | 1,181 | 1,066 |
+| unet630 | `V2b` (`K = 200` vs. `25`) | **1,071 [0,924; 1,172]** | 1,046 [0,965; 1,073] | 1,372 [1,262; 1,430] | 1,591 | 1,139 |
+
+- Bei gleicher Schrittzahl (`K = 0` und `K = 25`) ist CFG 1 über alle drei Netze hinweg **strikt glatter** (alle `p ≤ 2,2·10⁻⁴` auf CONF25; VAL repliziert dieselben Richtungen). Dieser Glattheitsvorsprung puffert die zusätzlichen Adam-Schritte in `V2b` (`75–200` vs. `25`): Der physikalische Ruck `jerk_phys` bleibt bei `old500` sogar glatter (`0,897×`, `p = 0,00056`) und bei `dit630`/`unet630` statistisch neutral (`0,996× / 1,071×`, `p ≥ 0,81`; VAL `0,860 / 1,040 / 1,009×`). Einzig `curvature_p95` steigt moderat (`1,12–1,37×`), während der Anstieg von `jerk_constant` (`1,18–1,59×`) vorwiegend aus der Pfadverlängerung (`L³`) folgt.
+
+3. **10-Seed-Varianzzerlegung (ICC), asymptotische TOST-Power und 3-Seed-Validierung (`v2_ten_seed_icc_tost.csv`, CONF25):**
+   - **Warum V2a scheitert (keine Seed-Knappheit, sondern irreduzible Familienheterogenität):** Über alle 25 CONF25-Formen beträgt die Zwischen-Form-Streuung bei `K = 25` `sd_b = 0,202–0,348` (`ICC = 0,291–0,511`), sodass der maximale SE-Gewinn selbst bei unendlich vielen Seeds nur `4,5–10,3 %` beträgt und die asymptotische `±5-%`-TOST-Power exakt **`0,00`** bleibt. Trennt man die `19` Nicht-GMM-Formen ab, bricht `sd_b` bei `dit630` (`0,246 → 0,043`, `ICC 0,457 → 0,024`) und `unet630` (`0,202 → 0,040`, `ICC 0,291 → 0,014`) um Faktor 5 zusammen, die asymptotische `±5-%`-TOST-Power springt auf **`1,00`**, und `dit630` besteht auf `non_gmm` bereits bei `K = 25` den `±10-%`-TOST (`p = 0,006`; bei `K = 100` über alle 25 Formen besteht `unet630` `±5 %`, `p = 0,044`, und `dit630` `±10 %`, `p = 0,006`).
+   - **Gegenprobe 3 Seeds vs. 10 Seeds:** Über alle 12 `(Netz, Kontrast)`-Zellen reproduzieren die ersten drei Seeds (`0..2`) die 10-Seed-Mediane auf **`−9,3 %` bis `+8,0 %`** genau (Median der absoluten Abweichung **`2,4 %`**, KI-Breitenverhältnis `1,03–1,93×`), was die Robustheit der 3-Seed-RQ2-Hauptpanels direkt absichert.
+
+![W6 V2 Mechanismus: Wanduhrzeit-Pareto, Familienheterogenität, GMM-Modusverluste & P12-Glattheit (CONF25)](w6/v2_mechanism/fig_w6_v2_mechanism_pareto.png)
+
+![W6 V2 Fallbeispiele (CONF25): GMM-Support-Überspreizen (dit630) vs. old500-CFG1-Vorteil auf organic](w6/v2_mechanism/fig_w6_v2_gmm_vs_old500_cases.png)
+
 ## V3 · Belief-Guidance
 
 Das Netz wird während der Integration auf das Planungsziel und auf die erwartete Verringerung der Unsicherheit gelenkt (`belief_guidance.py`). Zwei Fassungen, mit Informationsterm (β = 1) und ohne (β = 0), je roh und mit 25 Adam-Schritten. Starts, Rauschen und Planer-Seeds sind mit E1.1 gepaart. Codehashes, Checkpoints und Protokoll stimmen mit E1.1 überein.
@@ -123,6 +156,7 @@ Das Netz wird während der Integration auf das Planungsziel und auf die erwartet
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_w6.py v2 --run e6_2_cfg_val   --time_run e6_2_time_val --out <neu>
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_w6.py v2 --run e6_2_cfg_conf  --time_run e6_2_time_val --out <neu>
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_w6.py v1 --run e6_2_pool_conf --time_run e6_2_time_val --suffix _c1 --out <neu>
+.venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_w6_v2_mechanism.py all --out <neu>
 ```
 
-Tabellen: `w6/v1_val`, `w6/v1_conf`, `w6/v2_plan` (geprüft) sowie `w6/v2_val`, `w6/v2_conf`, `w6/v1_conf_c1` (ungeprüft). Die V2-Stufe lief über `runs/logs/w6_chain.ps1 -Stage v2` (Exit 0); V3 wartet in `gpu_sequence.ps1` auf seinen Platz nach E1.5 (`w6_chain.ps1 -Stage v3`).
+Tabellen: `w6/v1_val`, `w6/v1_conf`, `w6/v2_plan` (geprüft) sowie `w6/v2_val`, `w6/v2_conf`, `w6/v1_conf_c1`, `w6/v2_mechanism/` (ungeprüft). Die V2-Stufe lief über `runs/logs/w6_chain.ps1 -Stage v2` (Exit 0); V3 wartet in `gpu_sequence.ps1` auf seinen Platz nach E1.5 (`w6_chain.ps1 -Stage v3`).

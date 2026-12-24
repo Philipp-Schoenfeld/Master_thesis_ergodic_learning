@@ -1,0 +1,58 @@
+{
+  "val_dir": "C:\\Users\\Philipp\\Documents\\Uni\\Master_Thesis\\Master_thesis_ergodic_learning\\Kontext\\2026-12-19_autonome_forschung\\runs\\e6_2_cfg_val",
+  "conf_dir": "C:\\Users\\Philipp\\Documents\\Uni\\Master_Thesis\\Master_thesis_ergodic_learning\\Kontext\\2026-12-19_autonome_forschung\\runs\\e6_2_cfg_conf",
+  "time_dir": "C:\\Users\\Philipp\\Documents\\Uni\\Master_Thesis\\Master_thesis_ergodic_learning\\Kontext\\2026-12-19_autonome_forschung\\runs\\e6_2_time_val",
+  "n_boot": 5000,
+  "v2b_budgets": {
+    "old500": {
+      "target_seconds": 0.8529439000412822,
+      "k_equal_time": 242.26721543853782,
+      "k_v2b": 200,
+      "v2b_seconds": 0.7437569625326432,
+      "v2b_time_kind": "interpolated",
+      "raw_time_factor": 0.29148855079811464
+    },
+    "dit630": {
+      "target_seconds": 0.403977400099393,
+      "k_equal_time": 82.21529787007987,
+      "k_v2b": 75,
+      "v2b_seconds": 0.3852354666645018,
+      "v2b_time_kind": "interpolated",
+      "raw_time_factor": 0.5620585669409353
+    },
+    "unet630": {
+      "target_seconds": 0.8526564000057988,
+      "k_equal_time": 238.75154926497711,
+      "k_v2b": 200,
+      "v2b_seconds": 0.7496818500221707,
+      "v2b_time_kind": "interpolated",
+      "raw_time_factor": 0.29107587851228905
+    }
+  },
+  "reproduction_check": {
+    "checked_primary_cells": 12,
+    "max_abs_factor_diff": 0.0
+  },
+  "selected_cases": {
+    "gmm_case": {
+      "net": "dit630",
+      "shape": "conf_gmm_900000",
+      "seed": 3,
+      "k25_ratio": 3.2276701047492886
+    },
+    "old500_case": {
+      "net": "old500",
+      "shape": "conf_organic_900013",
+      "seed": 4,
+      "k0_ratio": 0.09808965391742147
+    }
+  },
+  "row_counts": {
+    "anytime": 360,
+    "families": 432,
+    "pool_geometry": 252,
+    "gmm_modes": 432,
+    "smoothness": 240,
+    "ten_seed_icc_tost": 36
+  }
+}
