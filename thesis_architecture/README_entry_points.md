@@ -82,6 +82,7 @@ never modify archived databases under `transfer/`.
 | Area | Script / module | Verified invocation |
 |---|---|---|
 | RQ1 Active sensing (blind equal-distance) | `research_2026_12/run_blind_missions.py`, `as_reference.py`, `analyze_e1.py`, `analyze_e1_stats.py` | from `thesis_architecture/research_2026_12/`: `../../.venv/Scripts/python.exe run_blind_missions.py --help` (likewise `as_reference.py`, `analyze_e1.py`, `analyze_e1_stats.py`) |
+| RQ1 Stress OOD & sensitivities (E1.7, S1–S4, S6–S8) | `research_2026_12/run_blind_sensitivities.py`, `analyze_e1_sensitivities.py` | from repo root: `.venv/Scripts/python.exe thesis_architecture/research_2026_12/run_blind_sensitivities.py --help` (and `analyze_e1_sensitivities.py --help`) |
 | RQ2 Prior quality & measured timing | `research_2026_12/build_reference.py`, `run_prior_quality.py`, `time_end_to_end.py`, `analyze_e2.py` | from `thesis_architecture/research_2026_12/`: `../../.venv/Scripts/python.exe run_prior_quality.py --help` (likewise `build_reference.py`, `time_end_to_end.py`, `analyze_e2.py`) |
 | RQ3 Read-only archive audits | `research_2026_12/rq3/audit.py`, `audit_open_claims.py` | from repo root: `.venv/Scripts/python.exe -m thesis_architecture.research_2026_12.rq3.audit --help` (and `...rq3.audit_open_claims --help`) |
 | W6 New variants (V1–V3) | `research_2026_12/run_w6.py`, `analyze_w6.py` | from `thesis_architecture/research_2026_12/`: `../../.venv/Scripts/python.exe run_w6.py --help` (and `analyze_w6.py --help`) |
