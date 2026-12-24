@@ -4,6 +4,18 @@ Letzter Tagesbericht: [24.12.2026](tagesberichte/2026-12-24.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 24.12.2026 07:30 MEZ · Antigravity #122 (geparkt für Nichtautor; unabhängiger W1-Literatur-Gegencheck & W2-Cleanup-Review abgeschlossen)
+
+- **#122 (`#121r` Ergebnisreview Formfamilien/RQ1-Fehlerfälle) nicht selbst geprüft und geparkt:** Antigravity ist Autor von Commit `21ef25eed`; das Nichtautor-Review (ebenso #120 und #123) bleibt offen für Codex (ab 27.12. 02:43) oder Claude Code (nach OAuth-Erneuerung).
+- **W1d · Unabhängiger Literatur-Gegencheck (`03_related_work.md`) abgeschlossen und freigegeben** ([reviews/related_work_crosscheck_r1.md](reviews/related_work_crosscheck_r1.md), Antigravity als Nichtautor von W1a–W1c):
+  - Keine erfundenen Quellen; die Neuheitslücke (amortisierter B-Spline-Flow-Prior für ergodische Abdeckung + Stein-Verfeinerung + belief-getriebene Neuplanung) bleibt auch im unabhängigen 2025/2026-Web-Gegencheck bestehen.
+  - **5 verifizierte 2025/2026-Arbeiten ergänzt (§6.7):** `SearchDiffusion` (arXiv:2611.24375, nächster Nachbar zu V3-Belief-Guidance), `SafeFlowMatcher` (ICLR 2026, arXiv:2509.24243) und `AegisFlow` (arXiv:2610.39825, nicht-kurzsichtige Sicherheits-Guidance für Flow Matching), `WarmPrior` (arXiv:2605.13959, zeitliche Flow-Priors über Runden) sowie `Ergodic Generative Flows` (ICML 2025, arXiv:2505.03561, begriffliche Abgrenzung).
+  - **10/11 `?`-Zellen** in der Positionierungstabelle (§6.4) gegen Primärquellen geklärt; Abgleich auf den Projektstand 24.12. und Hinweis auf die noch offene sample-basierte Nicht-Fourier-Metrikprüfung (§1.2) ergänzt; [99_abschlussbericht.md](99_abschlussbericht.md) §7/§10 aktualisiert.
+- **W2r · Unabhängiges Review der Aufräum- und Test-Diffs (`b9e61336e`, `5f5e20ef5`) abgeschlossen und freigegeben** ([reviews/w2_cleanup_review_r1.md](reviews/w2_cleanup_review_r1.md), Antigravity als Nichtautor von W2a/W2b):
+  - Keine Solver-/Modellnumerik berührt; alle 17 Archiv-Umzüge per `git mv` mit erhaltener Historie und 0 aktiven Referenzen; Lock-Datei aus dem Index ohne lokale Löschung; `ergodic_dataset_775.db` im Rollback-Journal-Modus (`mode=ro` ohne WAL-Beifang).
+  - Alle 13 historischen + 15 neuen `research_2026_12/`-Einstiegspunkte gegen `--help` geprüft (`thesis_architecture/README_entry_points.md` um den Stand 24.12. ergänzt); `test_run_all_tests.py` (7/7), `test_svgd_convergence.py` (1/1, Verzeichnisse in `results/` unverändert 170), `test_policy.py` (11/11) und `test_solver_unroll.py` (12/12) bestanden.
+- **Laufender Betrieb:** `gpu_sequence.ps1` (PID 14692) rechnet planmäßig E2.6 (`e2_6_steps_val` > 1 000/1 125; `e2_6_time_val` erst ab ~09:30 MEZ — keine CPU-Konkurrenz während Zeitmessungen erzeugt). Keine gesperrten oder fingerprinteten Dateien berührt.
+
 ## 24.12.2026 07:22 MEZ · Antigravity #99 (geparkt auf GPU-Folge; Tagesbericht 24.12. & offene RQ3-Archivprüfungen C2/C11–C13/C29)
 
 - **#99 (E1.4/E1.5) wartet planmäßig in `gpu_sequence.ps1` (PID 14692):** E1.4 (1 650 Missionen) und E1.5 (`dice6`, 1 200 Missionen) starten automatisch nach E2.6 und E2.3 (Start E1.4 voraussichtlich heute Abend ~21:00, Ende E1.5 voraussichtlich 26.12. früh). Aktuell läuft E2.6 (`e2_6_steps_val` bei ~935/1 125; `e2_6_time_val` erst gegen ~09:40 MEZ). Keine zweite Kette gestartet.

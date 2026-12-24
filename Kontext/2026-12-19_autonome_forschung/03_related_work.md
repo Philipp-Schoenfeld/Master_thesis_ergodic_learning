@@ -641,18 +641,18 @@ Die Zellen für fremde Arbeiten stammen aus Abstract/Titelseite (wo [W]) bzw. au
 |---|---|---|---|---|---|---|---|
 | Mathew & Mezić 2011 (SMC-Feedback) | ergodisch (Fourier) | ○ | – (kein Lernen nötig) | ◐ (Ziel austauschbar) | ◐ Dynamik | ○ | ● |
 | Miller u. a. 2016 / Mavrommati u. a. 2018 (ergodische TO, receding horizon) | ergodisch, Info-Dichte | ○ | ○ | ● | ● Dynamik | ◐ Steuerkosten | ◐ |
-| Lee u. a. 2024 (SVES) / Sirigiri u. a. 2025 | ergodisch | ○ | ○ | ? | ◐ | ○ | ◐ (GPU-parallel) |
-| Sun, Pinosky & Murphey 2025 (FM-Ergodik) | ergodisch (Stein/Sinkhorn-Fluss) | ○ | ○ | ? | ● LQ-Dynamik | ◐ Steuerkosten | ◐ |
-| Li u. a. 2026 (TSVEC) | ergodisch auf Flächen (LBO) | ○ | ○ | ○ | ● SE(3) | ? | ○ |
-| Aghazadeh u. a. 2026 (Pushforward-CFM) | ergodisch | ● | ○ (je Dichte) | ○ | ? | ? | ● nach Training |
+| Lee u. a. 2024 (SVES) / Sirigiri u. a. 2025 | ergodisch | ○ | ○ | ● (MPC / aktive Wahrnehmung) | ◐ | ○ | ◐ (GPU-parallel) |
+| Sun, Pinosky & Murphey 2025 (FM-Ergodik) | ergodisch (Stein/Sinkhorn-Fluss) | ○ | ○ | ◐ (LQR-Kern online-fähig, Fokus statisch) | ● LQ-Dynamik | ◐ Steuerkosten | ◐ |
+| Li u. a. 2026 (TSVEC) | ergodisch auf Flächen (LBO) | ○ | ○ | ○ | ● SE(3) | ◐ Glättungsterm | ○ |
+| Aghazadeh u. a. 2026 (Pushforward-CFM) | ergodisch | ● | ○ (je Dichte) | ○ | ◐ weiche Strafen (No-Fly) | ◐ Beschleunigungsstrafe | ● nach Training |
 | Carvalho u. a. 2023/2025 (MPD) | Ziel erreichen, Kollisionen | ● Diffusion | ● | ○ | ● Hindernisse (Guidance) | ● B-Spline (T-RO) | ◐ |
 | Nguyen u. a. 2025 (FlowMP) | Ziel erreichen | ● CFM | ● | ○ | ◐ | ● 2. Ordnung | ◐ |
 | Huang u. a. 2024 (DiffusionSeeder) | Ziel erreichen | ● Diffusion | ● | ○ | ● über Optimierer | ◐ über Optimierer | ● |
-| Idoko u. a. 2026 (Flow-Opt) | Multi-Roboter-Reaching | ● FM | ● | ○ | ● Safety-Filter | ? | ● |
+| Idoko u. a. 2026 (Flow-Opt) | Multi-Roboter-Reaching | ● FM | ● | ○ | ● Safety-Filter | ◐ Optimierer/Filter | ● |
 | Yang u. a. 2026 (ABPolicy) | Imitation (Manipulation) | ● FM | ● | ○ | ○ | ● B-Spline | ● |
 | Chen, Khardon & Liu 2022 (AK + IPP) | Information (GP) | ○ | – | ● | ◐ Budget | ○ | ◐ |
 | Cao u. a. 2022 (CAtNIPP) / Rückin u. a. 2022 | Information | ● RL-Policy | ● | ● | ◐ Budget | ○ | ● |
-| DIFF-IPPO / AID / CDAS (2025/26) | Information / Suche | ● Diffusion | ● | ● | ? | ? | ? |
+| DIFF-IPPO / AID / CDAS / SearchDiffusion (2025/26) | Information / Suche | ● Diffusion | ● | ● | ◐ Budget/Hindernisse (Maske/Guidance) | ○ (Wegpunkte) | ◐ (iteratives Denoising, z. B. 20 Schritte) |
 | **Diese Arbeit** | **ergodisch (E_param und E_arclen)** | **● CFM/DiT, selbstüberwacht** | **● über Dichten und Beliefs** | **● je Runde neu** | **◐ Start fest, Hindernisse über Guidance/Reparatur** | **● B-Spline (geht bei Sun-Verfeinerung verloren, C23)** | **● 16 Euler-Schritte, 0,17–0,77 s für 1–16 Kandidaten** |
 
 **Lesart:** Keine geprüfte Arbeit hat zugleich ein ergodisches Ziel, einen über Zielinstanzen amortisierten
@@ -690,5 +690,23 @@ Endpunkt, Akzeptanz und Kosten. Ablauf jeweils: Screening auf VAL, Konfiguration
 **Entscheidung (protokolliert in `decisions.md`):** W6 führt V1, V2 und V3 in dieser Reihenfolge aus. V1 und V2 hängen
 nur am RQ2-Runner (W4-0), V3 am blinden Missionsrunner (W3-1) und an dessen Review. Die Abbruchregel (Rang 4) wird
 ohne eigene Läufe in E2.2 ausgewertet.
+
+---
+
+### 6.7 Nachtrag W1d: Unabhängiger Literatur-Gegencheck und Stand-Abgleich (Antigravity, 24.12.2026)
+
+Vollständiges Review: [reviews/related_work_crosscheck_r1.md](reviews/related_work_crosscheck_r1.md) (Urteil: `approve`).
+
+**Fünf ergänzende verifizierte 2025/2026-Quellen (Web-Prüfung 24.12.2026):**
+- **Informationsgeführte Diffusion für Active Search (§3.6 / §6.3):** Karaf, Plotnikov, Kotcov & Tsetserukou, „SearchDiffusion: Information-Guided Diffusion Planning for Object Search“, arXiv:2611.24375, Nov. 2026 [W] https://arxiv.org/abs/2611.24375. Nächster Nachbar zu V3 (Belief-Guidance): konditioniert Diffusion auf gelernte räumliche Utility-Karten mit Informations- und Geometrie-Guidance (inkl. Quadruped-Versuchen), bleibt aber Objektsuche statt ergodischer Verteilungsabdeckung, ohne B-Spline-Garantie und ohne Stein-Warmstart.
+- **Sicherheits-/Hindernis-Guidance für Flow Matching (§6.1):** Yang, Jang & Han, „SafeFlowMatcher: Safe and Fast Planning using Flow Matching with Control Barrier Functions“, ICLR 2026 (arXiv:2509.24243) [W] https://arxiv.org/abs/2509.24243, sowie Liu, Zhang & You, „AegisFlow: Training-Free Non-Myopic Path-Safe Guided Flow Matching“, arXiv:2610.39825, Okt. 2026 [W] https://arxiv.org/abs/2610.39825. Adressieren exakt die Schwäche kurzsichtiger Hindernis-Guidance auf verrauschtem `x_t` (C27 / `u_trap`) ohne Neutraining; zentrale Ausblicksreferenzen für E1.5/E2.3.
+- **Zeitliches Warm-Starting des Flow-Priors über Planungsrunden (§4.5 / §5.2):** Kang, Kim, Wang, Zhao & Lee, „WarmPrior: Straightening Flow-Matching Policies with Temporal Priors“, arXiv:2605.13959, Mai 2026 [W] https://arxiv.org/abs/2605.13959. Ersetzt $\mathcal{N}(0, I)$ im Flow Matching durch einen zeitlichen Prior aus vorherigen Aktionssequenzen — komplementär zu unserem Ansatz (wir warm-starten den Stein-Solver aus dem FM-Modell; WarmPrior warm-startet den FM-Quellprior über Runden).
+- **Begriffliche Abgrenzung (§2.3 / §5.1):** Brunswic, Clemente, Yang, Sigal, Rasouli & Li, „Ergodic Generative Flows“, ICML 2025, PMLR 267, S. 5649–5668 (arXiv:2505.03561) [W] https://arxiv.org/abs/2505.03561. Nutzt „ergodisch“ im Sinne dynamischer Systeme für universelle Diffeomorphismen/Imitationslernen, **nicht** für räumliche Roboter-Coverage (in der Thesis analog zu „VITA“ in §4.4 kurz abgrenzen).
+
+**Abgleich mit dem Projektstand vom 24.12.2026:**
+- **§3.8 Baselines:** `gpmi1`/`gpmi4` (GP-konsistentes gieriges MI, E1.8) sowie TSVEC und Sun im Active Sensing (E1.4) sind implementiert, unabhängig geprüft (#91, #105) und in `gpu_sequence.ps1` eingereiht.
+- **§6.5 ML-Gutachter-Checkliste:** Das Fehlen von EMA und die ungleiche Trainingsbasis gelten nur für die Bestandscheckpoints (`old500`, `dit630`, `unet630`). Die neue Architekturstudie W8 (`07_architecture_study.md`) trainiert alle 9 Backbones und 14 Variantenachsen im gemeinsamen Harness mit EMA.
+- **§6.6 W6-Varianten:** V1 wurde auf gespeicherten Daten ausgewertet und nach der vorab registrierten Zeitgleichheitsregel verworfen (geprüft #77); V2 ist auf VAL und CONF25 ausgewertet und vorläufig angenommen (ungeprüft, `11_w6_varianten.md`); V3 wartet in `gpu_sequence.ps1`.
+- **§1.2 Nicht-Fourier-Metrik:** Der empfohlene explorative Gegencheck der RQ2-Rangfolge mit einer sample-basierten Metrik (Sinkhorn/MMD via `geomloss`/`ErgLoss`) steht noch aus und bleibt als CPU-Robustheitsprüfung vorgesehen.
 
 ---

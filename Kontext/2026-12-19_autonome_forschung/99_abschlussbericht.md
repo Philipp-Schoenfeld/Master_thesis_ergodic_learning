@@ -255,9 +255,9 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 
 ## 7 Einordnung in die Forschung
 
-[Literaturbericht](03_related_work.md).
-- **Kein Anspruch auf „erstmals“.** Die Suche war nicht erschöpfend.
-- **Nahe Arbeiten** · [Aghazadeh et al. (2026)](https://arxiv.org/abs/2605.13063) trainieren eine Abbildung je Zieldichte. [DIFF-IPPO](https://arxiv.org/abs/2606.16780) ist für gelernte Informationsplanung relevant. Die Quellenprüfung ist in Bericht 03 dokumentiert.
+[Literaturbericht](03_related_work.md) (unabhängig gegengeprüft durch Antigravity am 24.12.2026, [reviews/related_work_crosscheck_r1.md](reviews/related_work_crosscheck_r1.md): `approve`).
+- **Kein Anspruch auf „erstmals“.** Die Suche war nicht erschöpfend; auch der unabhängige 2025/2026-Gegencheck findet aber keine Arbeit, die gleichzeitig ein ergodisches Ziel, einen über Dichten amortisierten B-Spline-Flow-Prior, Stein-Verfeinerung und belief-getriebene Neuplanung verbindet.
+- **Nahe Arbeiten** · [Aghazadeh et al. (2026)](https://arxiv.org/abs/2605.13063) trainieren eine Abbildung je Zieldichte (weiche Strafterme für No-Fly-Zonen/Beschleunigung). [DIFF-IPPO](https://arxiv.org/abs/2606.16780) und [SearchDiffusion](https://arxiv.org/abs/2611.24375) (neu ergänzt) adressieren gelernte bzw. informationsgeführte Diffusionsplanung für Objektsuche ohne Ergodik und ohne B-Spline-Garantie. Für Flow-Matching-Hindernisguidance ohne Neutraining sind [SafeFlowMatcher (ICLR 2026)](https://arxiv.org/abs/2509.24243) und [AegisFlow](https://arxiv.org/abs/2610.39825) relevant, für zeitliche Priors über Planungsrunden [WarmPrior](https://arxiv.org/abs/2605.13959); [Ergodic Generative Flows (ICML 2025)](https://arxiv.org/abs/2505.03561) nutzt „ergodisch“ rein im Sinne dynamischer Systeme und ist begrifflich abzugrenzen. Die Quellenprüfung ist in Bericht 03 (§6.4, §6.7) dokumentiert.
 - **Fehlende Vergleiche:** GP-konsistente gierige Informationsmaximierung, `smc`, TSVEC und Sun im Active Sensing (die beiden letzten folgen in E1.4), RIG-tree/MCTS und gelernte Informationsplaner. Die gierige Variante wurde vorab empfohlen, falls `igreedy` unter die besten drei kommt. Das ist eingetreten. Sie ist als `gpmi1` umgesetzt und registriert (E1.8), der Lauf steht aus.
 
 ## 8 Gefahren für die Gültigkeit
@@ -301,6 +301,8 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 | Ergebnis | Status |
 |---|---|
 | Forschungsplan | [#79 unabhängig geprüft](reviews/plan_review_r2.md), P6 offen. Gerichtete Tests für RQ2 geprüft, für RQ1 synthetisch getestet |
+| Literaturbericht (W1) | [W1c Quellenregister](related_work_check/W1c_verification.md) + [unabhängiger Gegencheck durch Antigravity](reviews/related_work_crosscheck_r1.md) (`approve`, 5 verifizierte 2025/2026-Quellen und 10/11 `?`-Zellen ergänzt) |
+| Aufräum- und Test-Diff (W2) | [unabhängig durch Antigravity geprüft](reviews/w2_cleanup_review_r1.md) (`approve`, 0 Numerikänderungen, 13/13 historische + neue Einstiegspunkte geprüft) |
 | CONF25 | geprüft |
 | E1.1 (registrierte Vergleiche, Kontrollen) und fünf Seeds | geprüft für VAL |
 | E1.1d (erste Runde) | [#91 geprüft](reviews/e1_4_5_implementation_r1.md), explorativ bei potenziell unterschiedlicher Strecke |

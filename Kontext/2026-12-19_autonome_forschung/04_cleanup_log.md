@@ -216,3 +216,10 @@ Nach den Verschiebungen wurden die Gruppe `fast` (25 Dateien) und `test_mission_
 unverändert grün bzw. bekannt. Die Gruppe `slow` (Adam/Sun/TSVEC, smoothness_v2, workspace_obstacles, test_smoke,
 test_exploration) lief nur im Basislauf vor den Verschiebungen. Keine dieser Dateien importiert eine verschobene
 Datei (`grep`). Damit sind gegenüber W2a keine neuen Fehler aufgetreten.
+
+## 7. Unabhängiges Review (W2r, 2026-12-24, Antigravity)
+
+- **Urteil:** `approve` ([reviews/w2_cleanup_review_r1.md](reviews/w2_cleanup_review_r1.md), Nichtautor von W2a/W2b).
+- **Geprüft:** Keine Solver-/Modellnumerik in `b9e61336e`/`5f5e20ef5` geändert; alle 17 Archiv-Umzüge per `git mv` mit erhaltener Historie und 0 aktiven Referenzen; Lock-Datei aus dem Index ohne lokale Löschung; `ergodic_dataset_775.db` liegt im Rollback-Journal-Modus (`bytes[18:20] = (1, 1)`), sodass `mode=ro` in `test_sinkhorn_metric.py` keinen WAL-Beifang erzeugt; alle 13 Skripte in `thesis_architecture/README_entry_points.md` bestehen `--help` mit sämtlichen Beispiel-Flags; `test_run_all_tests.py` (7/7), `test_svgd_convergence.py` (1/1, Verzeichniszahl unter `evaluation_full_matrix/results/` unverändert 170), `test_policy.py` (11/11) und `test_solver_unroll.py` (12/12) bestehen.
+- **Reproduktionshinweis (m3):** `test_policy.py` und `test_solver_unroll.py` arbeiten rein auf `device='cpu'`, lösen aber unter Windows-PyTorch bei gesetztem `CUDA_VISIBLE_DEVICES=-1` im CPU-Backward eine native Zugriffsverletzung (`0xC0000005`) aus; ohne Maskierung der GPU-Variable laufen beide Suiten sauber durch.
+- **Nachtrag (m2):** `thesis_architecture/README_entry_points.md` wurde um die gegen `--help` geprüften neuen `research_2026_12/`-Einstiegspunkte ergänzt; das Manifest in `run_all_tests.py` (m1, Stand W2b/W3-0 mit 7 frühen `research_2026_12`-Tests) bleibt bis zum Ende der laufenden GPU-Ketten unverändert.

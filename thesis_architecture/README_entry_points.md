@@ -72,3 +72,19 @@ Do not call pytest on a whole directory: script-style tests, the package `evalua
 the 2D/3D `obstacles` modules collide in one process (see
 `Kontext/2026-12-19_autonome_forschung/04_cleanup_log.md`, F4/F5). Archived one-off and debug scripts
 live in `archive/` (see `archive/README.md`).
+
+## Autonomous-research entry points (`research_2026_12/`, addendum 2026-12-24)
+
+All commands below were verified with `--help` on 2026-12-24 (during W2r review). New experiment
+runners write to fingerprinted directories under `Kontext/2026-12-19_autonome_forschung/runs/` and
+never modify archived databases under `transfer/`.
+
+| Area | Script / module | Verified invocation |
+|---|---|---|
+| RQ1 Active sensing (blind equal-distance) | `research_2026_12/run_blind_missions.py`, `as_reference.py`, `analyze_e1.py`, `analyze_e1_stats.py` | from `thesis_architecture/research_2026_12/`: `../../.venv/Scripts/python.exe run_blind_missions.py --help` (likewise `as_reference.py`, `analyze_e1.py`, `analyze_e1_stats.py`) |
+| RQ2 Prior quality & measured timing | `research_2026_12/build_reference.py`, `run_prior_quality.py`, `time_end_to_end.py`, `analyze_e2.py` | from `thesis_architecture/research_2026_12/`: `../../.venv/Scripts/python.exe run_prior_quality.py --help` (likewise `build_reference.py`, `time_end_to_end.py`, `analyze_e2.py`) |
+| RQ3 Read-only archive audits | `research_2026_12/rq3/audit.py`, `audit_open_claims.py` | from repo root: `.venv/Scripts/python.exe -m thesis_architecture.research_2026_12.rq3.audit --help` (and `...rq3.audit_open_claims --help`) |
+| W6 New variants (V1–V3) | `research_2026_12/run_w6.py`, `analyze_w6.py` | from `thesis_architecture/research_2026_12/`: `../../.venv/Scripts/python.exe run_w6.py --help` (and `analyze_w6.py --help`) |
+| W8 Architecture study | `research_2026_12/w8/train_w8.py`, `eval_w8.py` | from `thesis_architecture/research_2026_12/`: `../../.venv/Scripts/python.exe -m w8.train_w8 --help` (and `-m w8.eval_w8 --help`) |
+| Section 7a family stratification & RQ1 failures | `research_2026_12/analyze_families_and_failures.py` | from `thesis_architecture/research_2026_12/`: `../../.venv/Scripts/python.exe analyze_families_and_failures.py --help` |
+| New research test suite (60 files) | `research_2026_12/tests/test_*.py` | from repo root: `.venv/Scripts/python.exe -m pytest -p no:cacheprovider -p no:dash thesis_architecture/research_2026_12/tests/<file>.py` |
