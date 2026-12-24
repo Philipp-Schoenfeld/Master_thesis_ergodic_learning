@@ -4,6 +4,15 @@ Letzter Tagesbericht: [24.12.2026](tagesberichte/2026-12-24.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 24.12.2026 08:22 MEZ · Antigravity #126 (geparkt für Nichtautor) & Plan E1.2: Read-only Archiv-Replay der Belief-Metriken (127 550 Runden, CPU)
+
+- **#126 (Nichtautor-Review Alternative Erklärungen, Commit `cccdf427b`) nicht selbst geprüft und geparkt:** Antigravity ist Autor von `cccdf427b`; das Review (ebenso #120, #122, #123, #125 und neu E1.2) bleibt offen für Codex (ab 27.12. 02:43) oder Claude Code (nach OAuth-Erneuerung).
+- **Plan E1.2 · Read-only Archiv-Replay der Belief-Metriken abgeschlossen** (`thesis_architecture/research_2026_12/replay_archive_beliefs.py`, `4/4` Unit-Tests in `tests/test_replay_archive_beliefs.py` bestanden; 7 CSVs + `e1_2_summary.json` + 2 Abbildungen unter `e1_2_archive_replay/`, dokumentiert in [08_rq1_e1_1.md](08_rq1_e1_1.md) §14 und [99_abschlussbericht.md](99_abschlussbericht.md) §3.5/§9/§10/§12). **Status: ungeprüft.**
+  - **Umfang & Integrität:** Alle **9 kanonischen Active-Sensing-Archivdatenbanken** (`25 510` Läufe, **`127 550` Runden**: `val2d_L61`, `val2d_budget5`, `screen_s13/s14/s15`, `stress_active` mit 126 OOD-Formen/7 Familien, `obstacles_dice6`, `flat3d`, `flat3d_dice6`) streng read-only über `ro_db.ro_connect` decodiert (`0` fehlende Blobs, `max |ΔRMSE| = 1,91·10⁻⁵` gegen gespeichertes `belief_rmse`, Archive unverändert).
+  - **Qualitativer Abgleich über alle 11 Datensätze (E1.1, E1.6 + 9 Archive):** `uncertainty_proxy` korreliert überall positiv mit Hellinger (`ρ = +0,20` bis `+0,92`), `KL(p_t ‖ p_{t−1})` nirgends positiv (`ρ = −0,67` bis `0,00`), und `E_truth` bleibt von `H` entkoppelt (`ρ = −0,11` bis `+0,53`; `gpgoal` am Ende der Hellinger-Rangfolge in 2D, Hindernissen und 3D).
+  - **Erklärung der quantitativen Archiv-Abweichungen bei `D = 20`:** Die im `L = 6,1`-Archiv höheren Hellinger-Werte (`+0,018` bis `+0,076` vs. E1.1) beruhen auf dem Runden-Nachlauf der Regel „letzte abgeschlossene Runde ≤ D“ (`lag_D ≈ 2–5`) und der `thin(64)`-Messdichte-Verzerrung (`8,4–10,8 obs/m` bei `L = 6,1` vs. `16,1–16,3` bei `L = 4,0` und `30,5` bei `tsp` in `stress_active` gegenüber exakt `12,80 obs/m` unter P5).
+- **Laufender Betrieb:** `gpu_sequence.ps1` (PID 14692) rechnet planmäßig `e2_6_pools_val` (~190/1 125; `e2_6_time_val` startet erst gegen ~11:15 MEZ — keine CPU-Konkurrenz während Zeitmessungen erzeugt). Keine gesperrten oder fingerprinteten Dateien berührt.
+
 ## 24.12.2026 08:08 MEZ · Antigravity #125 (geparkt für Nichtautor) & Abschnitt 7a: Prüfung alternativer Erklärungen abgeschlossen (CPU)
 
 - **#125 (`#124r` Nichtautor-Review Nicht-Fourier-Metrikprüfung & 25-Formen-Panels, Commit `10745e57f`) nicht selbst geprüft und geparkt:** Antigravity ist Autor von `10745e57f`; das Review (ebenso #120, #122, #123 und neu das Review dieser Audit-Auswertung) bleibt offen für Codex (ab 27.12. 02:43) oder Claude Code (nach OAuth-Erneuerung).

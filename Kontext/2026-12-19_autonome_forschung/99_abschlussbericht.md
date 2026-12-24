@@ -134,6 +134,8 @@ Kein Netz auf Rang 1 hat an diesen Horizonten ein Abstandsintervall, das null au
 - **Hellinger-Rückgang pro Sekunde Planung** · Unter den adaptiven Verfahren ohne selfsup führt `igreedy`, insgesamt der Lawnmower. Mit AK liegen die Raten bei rund 0,008–0,012 je Sekunde, wenn auch Pfadaufbereitung, simulierte Messung und Belief-Update einschließlich Kernel-Fit zählen. Die Zeitstichprobe deckt bei AK alle 24 Dichten ab, bei RBF je Verfahren nur 14–15. Der Vergleich ist deskriptiv.
 - **CONF25 (E1.6, ungeprüft, 8 gemeinsame Verfahren, 0 konkurrierende Missionen, alle 25 Dichten):** Alle 12 auf VAL zutreffenden beschreibenden Aussagen aus `statements.csv` treffen auch auf CONF25 zu; zusätzlich ist bei AK die Korrelation des Gesamt-Informationsgewinns mit geringerem Endfehler auf CONF25 positiv (`+0,36 [+0,12; +0,57]` vs VAL `+0,13 [−0,21; +0,38]`). Varianz (`rbf +0,81`, `ak +0,60`) und RBF-Gesamtgewinn (`+0,86`) replizieren sich eng; bei der Belief-Änderung schließt die untere KI-Grenze weiter keinen positiven Zusammenhang ab (`rbf +0,02 [−0,17; +0,17]`, `ak −0,05 [−0,17; +0,12]`, kein Unabhängigkeitsbeweis). Der Hellinger-Rückgang je Planungssekunde (ohne Konkurrenz auf allen 25 Dichten) bestätigt die Reihenfolge (`lawn` 1,79 / 1,21, `igreedy` 0,142 / 0,153, `lin+A100` 0,095 / 0,107, `dit630@0` 0,086 / 0,097, U-Nets 0,035–0,044); mit AK-Update liegen wieder alle acht Verfahren eng zusammen (0,0108–0,0140 je Sekunde).
 
+- **Archiv-Replay E1.2 (`127 550` Runden über 9 kanonische Archiv-DBs, deskriptiv, ungeprüft, [Bericht 08 §14](08_rq1_e1_1.md)):** Alle drei qualitativen Befunde gelten durchgängig über alle 11 Datensätze (E1.1, E1.6, 2D-Budgets `L = 4/5/6,1`, `stress_active` mit 126 OOD-Formen, 2D-`dice6`-Hindernisse sowie 3D-Ebene mit/ohne `dice6`; `max |ΔRMSE| = 1,91·10⁻⁵`): summierte Varianz korreliert überall positiv mit Hellinger (`+0,20` bis `+0,92`), `KL(p_t ‖ p_{t−1})` nirgends positiv (`−0,67` bis `0,00`), und `E_truth` entkoppelt von `H` (`−0,11` bis `+0,53`). Die quantitativen Abweichungen zum blinden E1.1 bei `D = 20` (`+0,018` bis `+0,076` bei `L = 6,1`) erklären sich aus dem Runden-Nachlauf (`lag_D ≈ 2–5`) und der `thin(64)`-Messdichte-Verzerrung (`8,4` bis `30,5 obs/m` im Archiv vs. exakt `12,80 obs/m` unter P5).
+
 ### 3.6 Wie ergodisch sind die gefahrenen Bahnen? (VAL geprüft, explorativ; CONF25 ungeprüft)
 
 Median von E_truth nach Bogenlänge bei D = 60 über 24 VAL- bzw. 25 CONF25-Dichten (AK `old500@0` auf CONF25: 24 Dichten wegen drei vorzeitiger Enden). Punktmittel weichen in den Medianen um höchstens 2 % ab.
@@ -280,7 +282,7 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 |---|---|
 | mindestens drei Seeds | je drei in E1.1 und den RQ2-Hauptpanels, fünf für einen AK-Vergleich. Zeitmessung und geplante Stresstests mit je einem Start, W8 bisher ein Trainingsseed |
 | Zahl der Runden, Strecke | auf VAL geprüft für Streckenhorizonte, H und Erholung nach Runden, Rundenlimit 6, 8, 10 und 12 sowie spätere Rundenenden (#109). CONF25 (E1.6, #69/#100/#110) ausgewertet, Ergebnisprüfung **offen** |
-| Budget je Runde | **offen**, nur Archivdaten |
+| Budget je Runde | **offen** für sauberen P5-Neulauf (S1); deskriptives Archiv-Replay `L ∈ {4,0; 5,0; 6,1}` unter E1.2 ausgewertet ([08 §14.2](08_rq1_e1_1.md), `thin(64)`-Messdichte-Konfundierung `16,1` vs. `12,8` vs. `10,5 obs/m` quantifiziert, ungeprüft) |
 | Kernel | erledigt für RBF und AK. Längenskala **offen** |
 | Kandidaten und Partikel | RQ2 mit 1 und 16 Kandidaten, weitere in E2.6. RQ1-Kandidatenzahl und Partikelzahl **offen** |
 | Verfeinerungsschritte | erledigt für RQ2. RQ1 **offen** (E1.4) |
@@ -294,7 +296,7 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 | erwartete Baselines | **offen**, siehe Abschnitt 7 |
 | Effektgrößen, Mehrfachtests | für vorliegende Hauptfamilien ausgewiesen. Explorative Einzeltests ohne globale Korrektur |
 | Reproduzierbarkeit | Abschnitt 12 und Einzelberichte; vollständige 5×5-Übersichtspanels über alle 25 VAL- und 25 CONF25-Formen sowie Mean/Median/Max-CSVs für RQ1 und RQ2 ergänzt (`section7a_nonfourier_panels/`, [08 §13.3](08_rq1_e1_1.md), [10](10_rq2_prior.md)), Ergebnisprüfung **offen** |
-| 3D (optional) | nicht gelaufen |
+| 3D (optional) | kein neuer GPU-Lauf; deskriptives E1.2-Archiv-Replay der beiden 3D-Ebenen-DBs (`flat3d`, `flat3d_dice6`, `42 000` Runden) ausgewertet ([08 §14](08_rq1_e1_1.md), ungeprüft) |
 
 ## 10 Prüfstatus
 
@@ -320,6 +322,7 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 | Abschnitt 7a: Formfamilien (RQ1/RQ2) & RQ1-Fehlerfallanalyse | #121 ausgewertet ([08 §13](08_rq1_e1_1.md), [10](10_rq2_prior.md), `section7a_families_failures/`), unabhängige Ergebnisprüfung durch Nichtautor **offen** (ungeprüft) |
 | Abschnitt 7a: Nicht-Fourier-Metrikprüfung (Sinkhorn/MMD) & 25-Formen-Panels | #124 ausgewertet ([10](10_rq2_prior.md), [08 §13.3](08_rq1_e1_1.md), `section7a_nonfourier_panels/`), unabhängige Ergebnisprüfung durch Nichtautor **offen** (ungeprüft) |
 | Abschnitt 7a: Alternative Erklärungen (Pool-Selektion, Länge, Startposition, Wiederbesuch) | ausgewertet ([10](10_rq2_prior.md), [08 §13.4](08_rq1_e1_1.md), `section7a_alt_explanations/`), unabhängige Ergebnisprüfung durch Nichtautor **offen** (ungeprüft) |
+| E1.2 Read-only Archiv-Replay der Belief-Metriken (`127 550` Runden, 9 DBs) | ausgewertet ([08 §14](08_rq1_e1_1.md), `e1_2_archive_replay/`), unabhängige Ergebnisprüfung durch Nichtautor **offen** (ungeprüft) |
 | dieser Bericht | [Entwurf vor E1.6 geprüft](reviews/final_draft_review_r1.md). Endfassung mit neuen Daten offen |
 
 Im Entscheidungsprotokoll steht kein ungelöster Streit zwischen den Agenten. Was fehlt, sind Prüfungen.
@@ -357,5 +360,6 @@ Die Skripte liegen unter `thesis_architecture/research_2026_12/`. Die Aufrufe un
 | 9 (Formfamilien & RQ1-Fehlerfälle) | `analyze_families_and_failures.py all` (Aufrufe in [08 §13](08_rq1_e1_1.md) und [10](10_rq2_prior.md)) | `section7a_families_failures/` |
 | 9 (Nicht-Fourier-Metrikprüfung & 25-Formen-Panels) | `analyze_nonfourier_and_panels.py all` (Aufrufe in [10](10_rq2_prior.md)) | `section7a_nonfourier_panels/` |
 | 9 (Alternative Erklärungen: Pool, Länge, Start, Wiederbesuch) | `analyze_alternative_explanations.py all` (Aufrufe in [10](10_rq2_prior.md) und [08 §13.4](08_rq1_e1_1.md)) | `section7a_alt_explanations/` |
+| 3.5, 9 (E1.2 Archiv-Replay, 9 DBs / 127 550 Runden) | `replay_archive_beliefs.py` (Aufruf in [08 §14](08_rq1_e1_1.md)) | `e1_2_archive_replay/` |
 
 Alle Entscheidungen mit Begründung: [decisions.md](decisions.md).
