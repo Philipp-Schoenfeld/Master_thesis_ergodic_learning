@@ -1,0 +1,26 @@
+{
+  "p10_timing": {
+    "n_summary_rows": 264,
+    "n_interp_rows": 330,
+    "e2_linear_pass_median_15pct": 89,
+    "e2_linear_total": 96,
+    "e2_prop_pass_median_15pct": 30,
+    "e2_prop_total": 144
+  },
+  "rq2_equiv_and_smoothness": {
+    "n_equiv_rows": 1680,
+    "n_smoothness_abs_rows": 588,
+    "n_smoothness_ratio_rows": 5852
+  },
+  "e311_round_targets": {
+    "n_missions_processed": 3300,
+    "n_rounds_processed": 43589,
+    "n_round_rows": 528,
+    "n_perf_rows": 308,
+    "n_contrast_rows": 280
+  },
+  "figures": [
+    "Kontext\\2026-12-19_autonome_forschung\\plan_gaps_audit\\fig_rq2_plan_gaps.png",
+    "Kontext\\2026-12-19_autonome_forschung\\plan_gaps_audit\\fig_e311_round_targets_and_negmass.png"
+  ]
+}

@@ -239,7 +239,9 @@ Die Zuordnung folgt dem [Literaturbericht](03_related_work.md) und den Kriterien
 | E(2)-äquivariante Netze und Graphencoder | Beliebige Translationen erhalten die Quadratgrenzen nicht. Die Partikel besitzen keine vorgegebene Nachbarschaft. CE1 modelliert Beziehungen ohne festgelegten Graphen. |
 | Riemannsches Flow Matching, LBO auf Oberflächen | Das ebene Quadrat enthält weder Oberflächengeometrie noch SE(3)-Orientierungen. |
 | Top-k-Lehrer und Hindernisreparatur im Training | Pro Bedingung liegt eine Lehrerbahn vor. Passende Trainingspaare mit Hindernissen fehlen. |
-| Kosten- und Belief-Guidance, Best-of-N, alternative Integratoren | Diese Eingriffe verändern die Inferenz und lassen sich mit eingefrorenen Gewichten in W6 isolieren. |
+| Kosten- und Belief-Guidance, SafeFlowMatcher, AegisFlow, SearchDiffusion, Best-of-N, alternative Integratoren | Diese Eingriffe verändern die Inferenz ohne Neutraining (oder verlangen wie SearchDiffusion gelernte Objektsuch-Utility-Karten) und lassen sich mit eingefrorenen Gewichten in W6 bzw. als Hindernis-Ausblick isolieren ([03 §6.7](03_related_work.md)). |
+| WarmPrior (zeitliche Flow-Quellpriors über Planungsrunden) | Ersetzt den gaußschen Quellprior im Flow Matching durch Vorrunden-Sequenzen; setzt Mehrrunden-Trainingspaare voraus, die im Einzelrunden-Datensatz von W8 nicht vorliegen ([03 §6.7](03_related_work.md)). |
+| Ergodic Generative Flows (ICML 2025) | Nutzt „ergodisch“ im Sinne dynamischer Systeme für universelle Diffeomorphismen/Imitationslernen, nicht für räumliche Roboter-Coverage ([03 §6.7](03_related_work.md)). |
 | OT-CFM und alternative Kopplungen | Eine minibatchweise Zuordnung muss Ziel und Start erhalten. Eine freie Umordnung der Bahnen verletzt die Konditionierung. |
 
 ## Reproduktion des Screenings
