@@ -312,6 +312,31 @@ Gepaarte Fehlerfaktoren **`dit630` relativ zur Vergleichsmethode** (< 1 = `dit63
 
 ![Plan P9 Referenzhülle, Gewinnerzusammensetzung und Sensitivität der F2b-Schwellen](e2_reference_hull/fig_reference_hull_sensitivity.png)
 
+## W6-Reserve #4: Offline-Prüfung adaptiver Abbruchregeln (VAL + CONF25, ungeprüft)
+
+**Stand 24.12.2026 · Autor: Antigravity · Status: explorativ, unabhängige Ergebnisprüfung durch Nichtautor offen (ungeprüft).** Gemäß `03_related_work.md` §6.6 Rang 4 (*„Adam stoppt, wenn `E_arclen` über 5 Iterationen um < 1 % fällt; Ziel: ±5 % Endqualität bei ≤ 60 % der Iterationen gegen feste 100 — rein offline in E2.2 ausgewertet“*) wertet `thesis_architecture/research_2026_12/analyze_early_stopping.py` (`4/4` Unit-Tests in `tests/test_early_stopping.py`, Ausgaben unter [e2_early_stopping/](e2_early_stopping/)) alle gespeicherten Kurven aus `e2_1_curves_val`, `e2_5_curves_conf`, `e2_1t_tsvec_{b100,free}_val` und `e2_5t_tsvec_{b100,free}_conf` zusammen mit gemessenen E2.2T-Laufzeiten sowie einer 5-Formen-CPU-Verifikation mit exakter 5-Schritt-Protokollierung (`0, 5, …, 100`) aus.
+
+1. **Hypothese für Adam-SVGD widerlegt (`0/14` Zellen bei `K_cap = 100`, `0/14` bei `K_cap = 500`, `0/20` im Schwellen-Sweep `τ ∈ {0,5 %, 1 %, 2 %, 5 %}` angenommen; `early_stop_primary.csv`, `early_stop_sweep.csv`):**
+
+| Panel | Budget `K_cap` | Verfahren (`N = 16`, `τ = 1 % / 5 It.`) | Ausgelöst | Mittel `K_stop / K_cap` | Geschätzte Zeit `t_stop / t_cap` (E2.2T) | Median `E(K_stop) / E(K_cap)` [95-%-KI] | `p_TOST` (±5 %) | Angenommen? |
+|---|---:|---|---:|---:|---:|---|---:|---|
+| CONF25 | 100 | `dit630` | 17 % | `0,866` | `0,934` | `1,000 [1,000; 1,372]` | `0,769` | **nein** |
+| CONF25 | 100 | `unet630` | 27 % | `0,763` | `0,944` | `1,000 [1,000; 1,785]` | `0,975` | **nein** |
+| CONF25 | 100 | `old500` | 16 % | `0,849` | `0,966` | `1,000 [1,000; 1,693]` | `0,880` | **nein** |
+| CONF25 | 100 | `tsp_fill` | 36 % | `0,671` | `0,800` | `1,735 [1,000; 2,897]` | `0,996` | **nein** |
+| CONF25 | 100 | `ray` | 21 % | `0,809` | `0,820` | `1,000 [1,000; 1,755]` | `0,943` | **nein** |
+| CONF25 | 500 | `dit630` | 89 % | `0,667` | `0,748` | `1,197 [1,170; 1,866]` | `1,000` | **nein** |
+| CONF25 | 500 | `unet630` | 88 % | `0,651` | `0,789` | `1,870 [1,131; 2,640]` | `1,000` | **nein** |
+| CONF25 | 500 | `tsp_fill` | 87 % | `0,606` | `0,678` | `2,208 [1,000; 4,852]` | `0,998` | **nein** |
+
+   - **Zwei klare Ursachen (bestätigt durch exakte 5-Schritt-CPU-Verifikation, `early_stop_dense5_check.csv`):** (a) Adam-SVGD (`β = 100`) flacht innerhalb der ersten `100` Schritte kaum unter `1 % / 5 It.` ab — in **`9/10`** Fällen stimmen exakte 5-Schritt-Regel und Checkpoint-Raster (`0, 5, 10, 25, 50, 100`) bitidentisch überein (`ΔK = 0`; `4/5` `dit630`-Läufe laufen bis `100` durch, nur `organic_30` stoppt bei `80` mit `1,058×` Fehler); (b) kurzzeitige Aufwärm-Plateaus bei `K = 5` (v. a. `ray` und `tsp_fill`) lösen vorzeitige Fehlabbrüche mit **`3,3–3,9×`** Fehlerstrafe aus. Wegen der festen Netz-Inferenzzeit schrumpft die Wanduhr-Ersparnis zusätzlich (`0,93–0,97` bei `K = 100`).
+   - **Gelernte Priors stoppen nicht früher als naive Starts (`early_stop_prior_vs_naive.csv`):** Bei `K_cap = 100` stoppen `dit630`/`old500` auf VAL sogar später als `ray` (`91,5–91,7` vs. `66,7`, `p_Holm = 0,0046`), weil `ray` häufiger an frühen Plateaus fehlauslöst; auf CONF25 gibt es bei `K_cap = 100` keinen Unterschied (`p_Holm ≥ 0,056`).
+2. **Starker positiver Kontrast — kostenlose Monotonie-Wache rettet gekoppeltes `TSVEC β = 1` vor Spätdrift (`early_stop_tsvec_rescue.csv`, `K_cap = 1 000`):**
+   - Stoppt man `TSVEC β = 1` (`N = 16`) beim ersten Anstieg von `E_arclen` und behält den besten bis dahin gesehenen Stand, sinkt der Endfehler bei nur `7–11 %` der Iterationen massiv: auf **CONF25** auf **`0,293× [0,201; 0,348]`** für `dit630` (`97,3 %` der Zellen besser, `K_med = 67`, `p = 1,2·10⁻⁷`), **`0,298×`** für `unet630` (`96,0 %`, `K_med = 70`), **`0,378×`** für `old500` (`94,7 %`, `K_med = 103`), **`0,301×`** für `selfsup` (`96,0 %`), **`0,177×`** für `tsp_fill` (`92,0 %`, `K_med = 83`) und `0,872×` für `ray` (`60,0 %`, `p = 0,096`); VAL zeigt dasselbe Bild (`dit630 0,254×`, `100 %` verbessert; `unet630 0,361×`, `100 %`; `tsp_fill 0,190×`, `94,7 %`).
+   - **Praxisregel:** Für Adam-SVGD sind feste Budgets + schneller V2-Sampler einer Steigungs-Abbruchregel klar überlegen; für gekoppelte SVGD-Löser mit niedrigem `β` ist eine Best-so-far-/Monotonie-Wache zwingend.
+
+![W6-Reserve #4: Offline-Prüfung adaptiver Abbruchregeln und TSVEC-Monotoniewache](e2_early_stopping/fig_early_stopping_audit.png)
+
 ## E2.8 Sensitivität zur Partikelzahl und Varianzzerlegung (Abschnitt 7a, vorbereitet)
 
 Für den letzten bislang unvorbereiteten Parameter der Robustheits-Checkliste (§7a, Anzahl der Konditionierungspartikel `M ∈ {32, 64, 128, 256, 512, 1024}`) liegt der eigenständige Single-Model-Runner `thesis_architecture/research_2026_12/run_particle_sensitivity.py` vor (Präregistrierung in `decisions.md` 24.12.2026; 4/4 CPU-Tests in `tests/test_particle_sensitivity.py` inkl. bitidentischer Gleichheit zu `run_prior_quality.generate` bei `M = 256` auf realem `dit630`, `--dry_run` für alle drei Modi `sweep`, `variance` und `timing` bestanden). Er prüft ohne Eingriff in gesperrte Dateien sowohl die Partikelzahl-Sensitivität (`S0/S1/Adam 25` + saubere Einzelmodell-Laufzeitmessung) als auch die Zerlegung der Pool-Vielfalt in Flow-Rauschen vs. Monte-Carlo-Partikelziehung (~12 min GPU nach Abschluss von `gpu_sequence.ps1`, noch nicht gestartet).
@@ -351,6 +376,9 @@ $env:CUDA_VISIBLE_DEVICES = '-1'; $env:PYTORCH_NVML_BASED_CUDA_CHECK = '1'
 # Plan P9 R_extended global reference hull & RQ2 threshold sensitivity (VAL + CONF25)
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_reference_hull.py --out $k/e2_reference_hull
 .venv/Scripts/python.exe -m pytest -q thesis_architecture/research_2026_12/tests/test_reference_hull.py
+# W6 Reserve #4: offline early-stopping refinement audit & TSVEC monotone guard (VAL + CONF25 + 5-shape CPU dense check)
+.venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_early_stopping.py all --out $k/e2_early_stopping
+.venv/Scripts/python.exe -m pytest -q thesis_architecture/research_2026_12/tests/test_early_stopping.py
 # Prepared Section 7a conditioning particle-count sensitivity & variance decomposition (E2.8; ~12 min GPU after gpu_sequence.ps1)
 .venv/Scripts/python.exe -m pytest -q thesis_architecture/research_2026_12/tests/test_particle_sensitivity.py
 # .venv/Scripts/python.exe thesis_architecture/research_2026_12/run_particle_sensitivity.py sweep --exp_id e2_8_particles_val --device cuda

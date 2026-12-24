@@ -1,0 +1,209 @@
+{
+  "n_missions_loaded": 2550,
+  "n_method_phase_rows": 136,
+  "n_paired_rows": 440,
+  "n_round_curve_rows": 408,
+  "n_acq_rows": 192,
+  "headlines": {
+    "VAL_rbf_dit630_raw_vs_a25": {
+      "E_ref_best": {
+        "a_med": 2.43346,
+        "b_med": 1.13913,
+        "diff": 1.18817,
+        "p": 0.0
+      },
+      "within_self_overlap_r04": {
+        "a_med": 0.01682,
+        "b_med": 0.01698,
+        "diff": 0.00231,
+        "p": 0.033985
+      },
+      "cross_revisit_r04": {
+        "a_med": 0.73587,
+        "b_med": 0.76882,
+        "diff": -0.03265,
+        "p": 0.0
+      },
+      "new_cov_r05_per_m": {
+        "a_med": 0.01651,
+        "b_med": 0.01578,
+        "diff": 0.00074,
+        "p": 0.0
+      },
+      "sd_rel": {
+        "a_med": 0.89223,
+        "b_med": 0.66818,
+        "diff": 0.22421,
+        "p": 0.0
+      },
+      "turning_per_m": {
+        "a_med": 4.08575,
+        "b_med": 3.97578,
+        "diff": 0.12917,
+        "p": 4.4e-05
+      },
+      "info_gain_per_m": {
+        "a_med": 10.04231,
+        "b_med": 9.24293,
+        "diff": 0.76103,
+        "p": 0.0
+      },
+      "hellinger_drop_per_m": {
+        "a_med": 0.00689,
+        "b_med": 0.00628,
+        "diff": 0.00045,
+        "p": 0.0
+      }
+    },
+    "VAL_ak_dit630_raw_vs_a25": {
+      "E_ref_best": {
+        "a_med": 1.89042,
+        "b_med": 0.81007,
+        "diff": 1.12037,
+        "p": 0.0
+      },
+      "within_self_overlap_r04": {
+        "a_med": 0.02439,
+        "b_med": 0.02325,
+        "diff": 0.00064,
+        "p": 0.877407
+      },
+      "cross_revisit_r04": {
+        "a_med": 0.75099,
+        "b_med": 0.7744,
+        "diff": -0.02419,
+        "p": 0.0
+      },
+      "new_cov_r05_per_m": {
+        "a_med": 0.01607,
+        "b_med": 0.01517,
+        "diff": 0.00086,
+        "p": 0.0
+      },
+      "sd_rel": {
+        "a_med": 1.10137,
+        "b_med": 0.97721,
+        "diff": 0.16274,
+        "p": 0.0
+      },
+      "turning_per_m": {
+        "a_med": 4.40352,
+        "b_med": 4.4048,
+        "diff": 0.06262,
+        "p": 0.005898
+      },
+      "info_gain_per_m": {
+        "a_med": 9.01644,
+        "b_med": 8.74368,
+        "diff": 0.39899,
+        "p": 0.0
+      },
+      "hellinger_drop_per_m": {
+        "a_med": 0.00774,
+        "b_med": 0.00754,
+        "diff": 0.00025,
+        "p": 0.000322
+      }
+    },
+    "CONF25_rbf_dit630_raw_vs_a25": {
+      "E_ref_best": {
+        "a_med": 2.37568,
+        "b_med": 1.20046,
+        "diff": 1.22055,
+        "p": 0.0
+      },
+      "within_self_overlap_r04": {
+        "a_med": 0.01659,
+        "b_med": 0.01439,
+        "diff": 0.00211,
+        "p": 0.006726
+      },
+      "cross_revisit_r04": {
+        "a_med": 0.73892,
+        "b_med": 0.76586,
+        "diff": -0.02961,
+        "p": 0.0
+      },
+      "new_cov_r05_per_m": {
+        "a_med": 0.01651,
+        "b_med": 0.01587,
+        "diff": 0.00064,
+        "p": 0.0
+      },
+      "sd_rel": {
+        "a_med": 0.88635,
+        "b_med": 0.67867,
+        "diff": 0.2134,
+        "p": 0.0
+      },
+      "turning_per_m": {
+        "a_med": 4.10234,
+        "b_med": 4.01342,
+        "diff": 0.09602,
+        "p": 1.8e-05
+      },
+      "info_gain_per_m": {
+        "a_med": 10.00883,
+        "b_med": 9.29325,
+        "diff": 0.68328,
+        "p": 0.0
+      },
+      "hellinger_drop_per_m": {
+        "a_med": 0.00652,
+        "b_med": 0.00621,
+        "diff": 0.00045,
+        "p": 0.0
+      }
+    },
+    "CONF25_ak_dit630_raw_vs_a25": {
+      "E_ref_best": {
+        "a_med": 2.04457,
+        "b_med": 0.86412,
+        "diff": 1.19526,
+        "p": 0.0
+      },
+      "within_self_overlap_r04": {
+        "a_med": 0.02607,
+        "b_med": 0.02172,
+        "diff": 0.0064,
+        "p": 0.001453
+      },
+      "cross_revisit_r04": {
+        "a_med": 0.75031,
+        "b_med": 0.77175,
+        "diff": -0.0187,
+        "p": 0.0
+      },
+      "new_cov_r05_per_m": {
+        "a_med": 0.01607,
+        "b_med": 0.0153,
+        "diff": 0.0008,
+        "p": 0.0
+      },
+      "sd_rel": {
+        "a_med": 1.07076,
+        "b_med": 0.94595,
+        "diff": 0.14641,
+        "p": 0.0
+      },
+      "turning_per_m": {
+        "a_med": 4.35565,
+        "b_med": 4.34178,
+        "diff": 0.09513,
+        "p": 0.000217
+      },
+      "info_gain_per_m": {
+        "a_med": 8.57828,
+        "b_med": 7.70767,
+        "diff": 0.25278,
+        "p": 0.0
+      },
+      "hellinger_drop_per_m": {
+        "a_med": 0.00748,
+        "b_med": 0.00742,
+        "diff": 0.00021,
+        "p": 5e-06
+      }
+    }
+  }
+}
