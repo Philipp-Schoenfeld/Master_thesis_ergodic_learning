@@ -5,7 +5,8 @@
 
 > **Zweiteiliger Status:**  
 > - **Teil 1 (Skript- und Selbsttestprüfung vor Stufenstart, 23.12.2026 11:58 MEZ): Freigegeben ohne Eingriff in die laufende Instanz (PID 14692).** Kein blockierender Fehler gefunden.  
-> - **Teil 2 (Ausführungs-, Reihenfolge- und Überlappungsprüfung anhand der realen Stufenprotokolle): offen** bis zum Abschluss aller Stufen (erwartet ~26.12.2026 17:00 Uhr). Aufgabe `#117` bleibt bis zum Abschluss von Teil 2 offen.
+> - **Teil 2a (Zwischenprüfung der abgeschlossenen Stufen `w6_v2`, `probe` und Start `e2_6_steps`, 24.12.2026 10:35 MEZ): Ohne Befund bestanden** (`m1`, `n1`, `m2`, `m4` für `e6_2_time_val` vollständig verifiziert, 0 s Überlappung).  
+> - **Teil 2b (Abschlussprüfung der verbleibenden Stufen `e2_6_steps` Ende bis `e1_8`): offen** bis zum Abschluss aller Stufen (erwartet ~26.12.2026 17:00 Uhr). Aufgabe `#117` bleibt bis zum Abschluss von Teil 2b offen.
 
 ---
 
@@ -52,10 +53,23 @@ Keine. Die laufende Instanz (`gpu_sequence.ps1`, PID 14692) darf unverändert we
 
 ---
 
-## Teil 2 · Ausführungs-, Reihenfolge- und Überlappungsprüfung (offen)
+## Teil 2a · Zwischenprüfung abgeschlossener Stufen (24.12.2026 10:35 MEZ)
+
+Geprüft wurden `gpu_sequence.log`, `e1_6_conf_chain.log`, `e1_6_followup.log`, `w6_v2_chain.log`, `e2_6_steps_chain.log`, `w8_axis_chain.log`, `runs/e2_6_probe_n64/{status.json,manifest.json,curves.csv}` sowie `runs/logs/gpu_queue/`:
+
+| Stufe / Prüfpunkt | Protokollierter Zeitraum (MEZ) | Befund | Status |
+|---|---|---|---|
+| **E1.6-Tor** | `e1_6_conf_chain.log` Ende `03:32:30` (Exit `0`); `gpu_sequence.log` Tor offen `03:33:46` | Registrierte Vorbedingung eingehalten; `e1_6_followup.log` lief rein auf CPU bis `03:35:05` (Exit `4`, `report_e16.py` + Followups) | **OK** |
+| **Stufe 1: `w6_v2`** | `03:33:46` → `05:21:40` (Exit `0`; Sequencer `05:21:50`) | Gemessener Zeitlauf `e6_2_time_val` lief `03:37:58` → `04:10:40` (**180/180** Zellen, 2 min 53 s *nach* Ende von `e1_6_followup` → **0 s CPU-/GPU-Überlappung**, `m4` bestätigt); anschließend `e6_2_cfg_val` (`04:12:41`–`04:23:13`), `e6_2_cfg_conf` (`04:25:13`–`04:58:59`), `e6_2_pool_conf` (`05:01:00`–`05:21:34`), alle Exit `0` | **OK** |
+| **Stufe 2: `probe` (N = 64, 100 Schritte)** | `05:24:06` (`manifest.json`) → `05:24:57` (Exit `0`) | **m1 bestätigt:** `runs/e2_6_probe_n64/status.json` zeigt `total_cells = 3, complete_cells = 3`, alle 9 Zeilen in `curves.csv` vorhanden; **n1 bestätigt:** Peak-VRAM-Zeile (`3124 MiB (whole card)`) steht im `gpu_sequence.log`; **m2 bestätigt:** `e2_6_probe.request` sauber aus `gpu_queue/` entfernt | **OK** |
+| **Stufe 3: `e2_6_steps` (laufend)** | Start `05:24:57`, Tor offen `05:25:08` | `e2_6_steps_val` lief `05:27:08` → `07:41:29` (Exit `0`); `e2_6_pools_val` läuft seit `07:43:32` (Stand `10:32`: ~673/1 125); `e2_6_time_val` folgt danach | **läuft planmäßig** |
+| **`w8_axis_after_sequence.ps1` & Lock** | Wartet seit `23.12. 13:39:58` | Wartet unverändert auf `gpu_sequence.log.exitcode`; in `gpu_queue/` liegen ausschließlich `sequence.lock` und `e2_steps.request`. Keine zwei GPU-Jobs überlappten | **OK** |
+
+---
+
+## Teil 2b · Abschlussprüfung der verbleibenden Stufen (offen)
 
 Noch ausstehend bis `gpu_sequence.log` alle Stufen abgeschlossen hat (erwartet ~26.12.2026 17:00 Uhr):
-1. Start- und Endzeiten aus `gpu_sequence.log` mit allen Stufenlogs (`w6_v2_chain.log`, `e2_6_steps_chain.log`, `e2_3_ood_chain.log`, `e2_3_obs_chain.log`, `e1_4_chain.log`, `e1_5_chain.log`, `w6_v3_chain.log`, `e1_8_chain.log`) und `w8_axis_chain.log` abgleichen.
-2. Überlappungsfreiheit der GPU-Läufe und insbesondere von `e6_2_time_val` und `e2_6_time_val` bewerten (`m4`).
-3. Für `e2_6_probe_n64`: Peak-VRAM-Zeile in `gpu_sequence.log` (`n1`), `complete_cells == 3` in `status.json` (`m1`) und Entfernung von `e2_6_probe.request` prüfen.
-4. Abschließendes Urteil für `#117` eintragen.
+1. Start- und Endzeiten aus `gpu_sequence.log` mit allen verbleibenden Stufenlogs (`e2_6_steps_chain.log` Ende inkl. `e2_6_time_val`, `e2_3_ood_chain.log`, `e2_3_obs_chain.log`, `e1_4_chain.log`, `e1_5_chain.log`, `w6_v3_chain.log`, `e1_8_chain.log`) und `w8_axis_chain.log` abgleichen.
+2. Überlappungsfreiheit aller GPU-Läufe und insbesondere von `e2_6_time_val` bewerten (`m4`).
+3. Abschließendes Urteil für `#117` eintragen.

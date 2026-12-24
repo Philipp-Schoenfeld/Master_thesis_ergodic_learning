@@ -233,6 +233,28 @@ Gepaarte Fehlerfaktoren **`dit630` relativ zur Vergleichsmethode** (< 1 = `dit63
 
 ![Plan-Nachprüfungen RQ2: P10-Zeitinterpolation, RQ2.3-Äquivalenzanteile, P12-physikalische Glattheit und Randkontakte](plan_gaps_audit/fig_rq2_plan_gaps.png)
 
+## Trainingsdaten-, Lehrer- und `organic`-Ursachenprüfung (explorativ, ungeprüft)
+
+**Stand 24.12.2026 · Autor: Antigravity · Status: ausgewertet, unabhängige Ergebnisprüfung durch Nichtautor offen (ungeprüft).** Zur Klärung des Lehrer-Benchmarks (Auftrag §3a.7 / RQ2.1) und der im Formfamilien-Audit gefundenen `organic`-Schwäche von `dit630` gegen `tsp_fill` wurden beide Trainingsdatenbanken (`transfer/ergodic_dataset_lm_nxi25.db`, 7 032 Zeilen, davon 3 480 Wahrheits-Lehrerbahnen vollständig ausgewertet; `transfer/ergodic_dataset_775.db`, alle 775 Sun-FM-Stein-Lehrerbahnen) strikt read-only mit identischen RQ2-Metriken ausgewertet (`analyze_teachers_c18_c30.py`, `7/7` Unit-Tests inkl. reiner NumPy-Äquivalenz `< 10⁻⁵` gegen `confirm_shapes.grid`, Ausgaben unter [teachers_c18_c30/](teachers_c18_c30/)).
+
+1. **Ursache der `organic`-Schwäche von `dit630` (`organic_rootcause_table.csv`, `teacher_dataset_composition.csv`):**
+   - **Massive Unterrepräsentation im Training (4,05 % statt 16 %):** In `ergodic_dataset_lm_nxi25.db` (`train`, 3 408 Wahrheitszeilen, Trainingsbasis für `dit630`, `unet630` und W8) entfallen **`51,32 %` (1 749)** auf `glyph`, **`22,36 %` (762)** auf `gmm`, **`22,27 %` (759)** auf `ana_poly` — aber nur **`4,05 %` (138)** auf `organic` (**12,7× weniger als `glyph`**, **4,1× unterrepräsentiert** gegenüber dem 16-%-Anteil in VAL und CONF25; ähnlich in `ergodic_775`: nur `46/750 = 6,13 %`).
+   - **Gegenhypothesen widerlegt:** Weder sind die `organic`-Lehrerbahnen qualitativ schlechter (LM-Train-Median `E_arclen = 0,901`, `100 %` zulässig, `jerk_phys = 211,8`, `L = 3,50` — auf Augenhöhe mit `glyph` `0,868` und `ana_poly` `0,894`, besser als `gmm` `1,244`), noch liegen CONF25-`organic`-Formen weiter vom Training entfernt (`nearest_train H = 0,311`, näher als `glyph` `0,414` und `ana_poly` `0,469`). Die systematische Umkehr von `dit630 / tsp_fill` auf `organic` (CONF25 `2,46–3,30×` vs. `0,54–0,88×` auf `glyph`/`ana_poly`) ist damit ein klares **Trainingsdaten-Ungleichgewicht** (sofortiger datenzentrischer Hebel für künftige Läufe).
+
+| Familie | LM-Train (`n` / %) | 775-Train (`n` / %) | Nächster Train-H (VAL / CONF25) | LM-Lehrer `E_arclen` / `L` | `dit630 / tsp_fill` S1 N=16 (VAL / CONF25) | `dit630 / tsp_fill` A100 N=16 (VAL / CONF25) |
+|---|---:|---:|---:|---:|---:|---:|
+| `glyph` | 1 749 (51,3 %) | 197 (26,3 %) | 0,297 / 0,414 | 0,868 / 5,00 | **0,45 / 0,54** | **0,74 / 0,76** |
+| `gmm` | 762 (22,4 %) | 254 (33,9 %) | 0,172 / 0,184 | 1,244 / 4,47 | 0,80 / 1,29 | **0,73 / 0,71** |
+| `ana_poly` | 759 (22,3 %) | 253 (33,7 %) | 0,496 / 0,469 | 0,894 / 2,51 | **0,36 / 0,57** | **0,63 / 0,65** |
+| `organic` | **138 (4,05 %)** | **46 (6,13 %)** | 0,406 / 0,311 | 0,901 / 3,50 | **1,10 / 2,46** | **1,16 / 3,07** |
+
+2. **Lehrer-Benchmark vs. `R*` und RQ2-Arme (`teacher_vs_rq2_val.csv`, `teacher_quality_val_and_train.csv` — Startpunkte nicht gepaart, §3a.7):**
+   - **0/72 exakte Startpunkt-Übereinstimmungen** mit den RQ2-VAL-Starts (Startverteilung `ergodic_775`: stark in `[0,05; 0,25]²` unten links konzentriert, `55–60 %` in `[0,1; 0,9]²`; `lm_nxi25`: über `[0,1]²` verteilt, `67–79 %` in `[0,1; 0,9]²`). Der Vergleich dient daher strikt als ungepaarter Verteilungs-Benchmark auf denselben 24 VAL-Dichten.
+   - **Metrik-Decke der LM-Lehrer erklärt die Roh-`E_arclen`-Grenze der Netze:** Die `lm_teacher`-Bahnen (optimiert auf `E_param`, `K = 16`, `100 %` zulässig, glatt `jerk_param = 3 897`, `jerk_phys = 192`) erreichen im Median **`E_param = 0,050`** (`2,18 × R*_param`, 12–20× besser als rohes `dit630`), aber bei **`E_arclen` nur `0,723`** (`val`, 1 Start) bzw. **`0,759`** (`val + val_start`, 3 Starts; `13,3–14,7 × R*_arclen`). Rohes **`dit630 S1 (N = 16)` erreicht mit `0,686` bereits das `E_arclen`-Niveau seines eigenen Lehrers**, während `dit630+A25` (`0,247`) und `dit630+A100` (`0,138`) den Lehrer in `E_arclen` um den Faktor **3–5× übertreffen**.
+   - **Sun-775-Lehrer (`old500`-Trainingsbasis) deutlich rauer und oft unzulässig:** `ergodic_775` (Sun FM-Stein, `val`, 24 Dichten) hat `E_arclen = 1,091` (`25,9 × R*`), `E_param = 0,517` (`12,1 × R*`), siebenmal höheren Parameterzeit-Ruck (`jerk_param = 27 426`), mehr als doppelte Krümmung (`curv95 = 52,3` vs. `19,8`) und nur **`83,3 %` (`train`, `gmm` nur `53,9 %`) bzw. `87,5 %` (`val`)** Zulässigkeit — was sowohl den Roh-Rückstand als auch die niedrigere S1-Zulässigkeit von `old500` gegenüber `dit630`/`unet630` direkt aus den Trainingsdaten erklärt.
+
+![Trainingsdaten-Zusammensetzung, organic-Ursache, Lehrer-Benchmark und Startpunktverteilungen](teachers_c18_c30/fig_teacher_and_organic_rootcause.png)
+
 ## Reproduktion
 
 ```powershell
@@ -257,4 +279,7 @@ $env:CUDA_VISIBLE_DEVICES = '-1'; $env:PYTORCH_NVML_BASED_CUDA_CHECK = '1'
 # Plan gaps audit: P10 timing validation, RQ2.3 equivalence, P12 physical smoothness/boundary, E3.11 round targets
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_plan_gaps.py all --out $k/plan_gaps_audit
 .venv/Scripts/python.exe -m pytest -q thesis_architecture/research_2026_12/tests/test_plan_gaps.py
+# Teacher dataset audit (lm_nxi25, 775), organic root-cause, and RQ3 C18/C30 direct archive audits
+.venv/Scripts/python.exe -m thesis_architecture.research_2026_12.analyze_teachers_c18_c30 all --out $k/teachers_c18_c30
+.venv/Scripts/python.exe -m pytest -q thesis_architecture/research_2026_12/tests/test_teachers_c18_c30.py
 ```

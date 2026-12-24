@@ -1,0 +1,18 @@
+{
+  "teachers": {
+    "lm_total_rows": 7032,
+    "lm_evaluated_truth_rows": 3480,
+    "s775_total_rows": 775,
+    "s775_evaluated_rows": 775
+  },
+  "c18": {
+    "sweep_runs": 3600,
+    "sweep_methods": 48,
+    "max_abs_rmse_err_sweep": 7.435091176719033e-06,
+    "max_abs_e_recomp_err_sweep": 3.626197576522827e-05
+  },
+  "c30": {
+    "c30_total_runs": 8400,
+    "max_abs_rmse_err_3d": 1.1762354710675993e-05
+  }
+}
