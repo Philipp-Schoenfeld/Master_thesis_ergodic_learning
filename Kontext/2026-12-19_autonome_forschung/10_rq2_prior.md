@@ -282,6 +282,40 @@ Gepaarte Fehlerfaktoren **`dit630` relativ zur Vergleichsmethode** (< 1 = `dit63
 
 ![E2.6 ODE-Schritt- und Poolgrößen-Sensitivität sowie VRAM-Paging-Audit](e2_main/steps_val/fig_e2_6_steps_pools_audit.png)
 
+## Plan-P9-Referenzhülle (`R_extended`) und Sensitivität der Schwellen-Endpunkte (VAL + CONF25, ungeprüft)
+
+*Umsetzung der Plan-P9-[R2]-Vorgabe (`02_research_plan.md` §0 P9): Zusammenführung der Best-known-Hülle über alle vergleichbaren Läufe ohne Hindernisse bei exakter Startpunkt-Paarung (`≤ 10⁻¹⁰`, `0` unzulässige Unterbietungen, `0` Diskrepanzen bei der Neuberechnung aller `thresholds.csv`-Einträge; Skript: `research_2026_12/analyze_reference_hull.py`, 4/4 Tests in `tests/test_reference_hull.py`, Ausgaben unter `e2_reference_hull/`). **Status: explorativ, Ergebnisreview offen.***
+
+1. **Zusammensetzung von `R_frozen` (16 Neustarts × 3 000 Adam-Schritte: 4 `dit630` = 25 %, 8 `ray` = 50 %, 4 `rw` = 25 %) — der gelernte Prior dominiert selbst bei 3 000 Schritten (`ref_winner_composition.csv`):**
+   - Bei `E_arclen` gewinnt `dit630` **`61,3 %` (46/75)** der VAL-Zellen und **`60,0 %` (45/75)** der CONF25-Zellen (**2,4×** seines 25-%-Neustartanteils), während `ray` (50 % Budget) nur `22,7–24,0 %` und `rw` `16,0 %` gewinnen.
+   - Bei `E_param` ist die Dominanz noch stärker: `dit630` gewinnt **`85,3 %` (64/75)** auf VAL und **`74,7 %` (56/75)** auf CONF25 (**3,0–3,4×** seines Anteils; `ray` `8,0–14,7 %`, `rw` `6,7–10,7 %`).
+
+2. **Globale Best-known-Hülle `R_hull` vs. `R_frozen` (`hull_summary.csv`, `beating_by_arm.csv`, `hull_per_cell.csv`):**
+   - **`E_param` bei `≤ 1 000` Schritten vollständig dicht:** In keinem einzigen der vergleichbaren Standardläufe (`0/75` auf VAL, `0/75` auf CONF25 über ~85 000 Zeilen) unterbietet eine zulässige Bahn `R_frozen`. Nur die 6 000-Schritt-Driftprobe (`e2_0b_drift6000_val`, 5 Stabilitätsformen) drückt `R_frozen` in `13/15` Zellen (Median `0,906`, max. `−17,2 %`).
+   - **`E_arclen` wird in `16/75` (`21,3 %`) Zellen auf VAL und `16/75` (`21,3 %`) auf CONF25 schon bei `≤ 1 000` Schritten unterboten** (Median unter den Unterbietungen `0,856` VAL / `0,864` CONF25; geometrisches Gesamtmittel `0,950` / `0,939`; tiefste Abfälle `−48,6 %` VAL, `−74,5 %` CONF25).
+   - **Ursache verbindet P9 direkt mit dem `organic`-Befund:** **6 der 7 steilsten `R_frozen`-Unterbietungen** liegen auf `organic`-Formen (`conf_organic_900013` `0,255×`, `conf_organic_900016` `0,395×`/`0,589×`, `organic_10` `0,514×`, `organic_0` `0,570×`/`0,581×`), gewonnen durch `tsp_fill` (nicht im `R_frozen`-Neustartsatz enthalten) oder `old500` bzw. ungekoppeltes TSVEC (`6/75` VAL, `7/75` CONF25). Da `dit630` im Training nur `4,05 %` `organic`-Anteil sah, hatte `R_frozen` genau auf dieser Familie Lücken.
+
+3. **Sensitivität von F2b, Ausfallquoten und `E/R*`-Abständen (`threshold_sensitivity.csv`, `gap_sensitivity.csv`):**
+   - **Gepaarte Kreuzverhältnisse zweier Verfahren (`log(E_a/R*) − log(E_b/R*)`) sind mathematisch und numerisch strikt invariant gegen `R*` (`max |Δ| = 1,78·10⁻¹⁵`).**
+   - **Sättigung von F2b (`1,5 × R*`, Adam `N = 16`, `dit630` vs. `ray`) erklärt sich quantitativ aus dem P9-Stabilitätsupgrade:**
+
+| Panel | Referenzvariante | `n` | `1,5×R*` Treffer `dit630` / `tsp_fill` / `ray` | `1,5×R*` `ΔIt` (`dit630−ray`, `p_Holm`) | `2,0×R*` Ausfall `dit630` / `tsp_fill` / `ray` | `2,0×R*` `ΔIt` (`dit630−ray`, `p_Holm`) | `dit630` `E/R*` (`K=0 / 25 / 100 / 1000`) |
+|---|---|---:|---:|---|---:|---|---:|
+| VAL | `R_1000` (`8×1000`) | 24 | `90,7 % / 61,3 % / 36,0 %` | **`−333,3` (`0,00050`)** | `2,7 % / 14,7 % / 37,3 %` | **`−483,3` (`0,00024`)** | `16,3 / 5,53 / 2,63 / 1,12` |
+| VAL | `R_frozen` (`16×3000`) | 24 | `40,0 % / 29,3 % / 2,7 %` | `0,0` (`0,25`, gesättigt) | `24,0 % / 44,0 % / 74,7 %` | **`−333,3` (`0,00162`)** | `26,5 / 9,19 / 3,84 / 1,70` |
+| VAL | `R_hull_standard` | 24 | `32,0 % / 24,0 % / 1,3 %` | `0,0` (`0,50`, gesättigt) | `26,7 % / 48,0 % / 76,0 %` | **`−208,3` (`0,00232`)** | `29,0 / 10,09 / 4,55 / 1,79` |
+| VAL5 | `R_6000` (`8×6000`) | 5 | `26,7 % / 13,3 % / 0,0 %` | `0,0` (`1,0`, `n=5`) | `40,0 % / 53,3 % / 93,3 %` | `−166,7` (`1,0`, `n=5`) | `35,7 / 14,20 / 7,36 / 2,40` |
+| CONF25 | `R_frozen` (`16×3000`) | 25 | `40,0 % / 41,3 % / 0,0 %` | `0,0` (`0,14`, gesättigt) | `17,3 % / 26,7 % / 80,0 %` | **`−266,7` (`0,00220`)** | `21,9 / 8,95 / 3,84 / 1,56` |
+| CONF25 | `R_hull_standard` | 25 | `32,0 % / 40,0 % / 0,0 %` | `0,0` (`0,28`, gesättigt) | `22,7 % / 26,7 % / 82,7 %` | **`−166,7` (`0,00355`)** | `21,9 / 9,25 / 3,84 / 1,61` |
+
+   - **Fazit:** Unter dem ursprünglichen `8×1000`-Budget wäre F2b (`1,5×R*`) klar signifikant gewesen (`−333,3` Schritte, `p_Holm = 0,00050`); das strengere `16×3000`-Upgrade sättigt `1,5×R*`, während der `2,0×R*`-Vorsprung von `dit630` gegen `ray` unter **jeder** Referenzdefinition (`R_1000`, `R_frozen`, `R_hull_standard`, `R_hull_all`) auf VAL und CONF25 stabil hochsignifikant bleibt (`p_Holm ≤ 0,0043`).
+
+![Plan P9 Referenzhülle, Gewinnerzusammensetzung und Sensitivität der F2b-Schwellen](e2_reference_hull/fig_reference_hull_sensitivity.png)
+
+## E2.8 Sensitivität zur Partikelzahl und Varianzzerlegung (Abschnitt 7a, vorbereitet)
+
+Für den letzten bislang unvorbereiteten Parameter der Robustheits-Checkliste (§7a, Anzahl der Konditionierungspartikel `M ∈ {32, 64, 128, 256, 512, 1024}`) liegt der eigenständige Single-Model-Runner `thesis_architecture/research_2026_12/run_particle_sensitivity.py` vor (Präregistrierung in `decisions.md` 24.12.2026; 4/4 CPU-Tests in `tests/test_particle_sensitivity.py` inkl. bitidentischer Gleichheit zu `run_prior_quality.generate` bei `M = 256` auf realem `dit630`, `--dry_run` für alle drei Modi `sweep`, `variance` und `timing` bestanden). Er prüft ohne Eingriff in gesperrte Dateien sowohl die Partikelzahl-Sensitivität (`S0/S1/Adam 25` + saubere Einzelmodell-Laufzeitmessung) als auch die Zerlegung der Pool-Vielfalt in Flow-Rauschen vs. Monte-Carlo-Partikelziehung (~12 min GPU nach Abschluss von `gpu_sequence.ps1`, noch nicht gestartet).
+
 ## Reproduktion
 
 ```powershell
@@ -314,4 +348,12 @@ $env:CUDA_VISIBLE_DEVICES = '-1'; $env:PYTORCH_NVML_BASED_CUDA_CHECK = '1'
 # Teacher dataset audit (lm_nxi25, 775), organic root-cause, and RQ3 C18/C30 direct archive audits
 .venv/Scripts/python.exe -m thesis_architecture.research_2026_12.analyze_teachers_c18_c30 all --out $k/teachers_c18_c30
 .venv/Scripts/python.exe -m pytest -q thesis_architecture/research_2026_12/tests/test_teachers_c18_c30.py
+# Plan P9 R_extended global reference hull & RQ2 threshold sensitivity (VAL + CONF25)
+.venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_reference_hull.py --out $k/e2_reference_hull
+.venv/Scripts/python.exe -m pytest -q thesis_architecture/research_2026_12/tests/test_reference_hull.py
+# Prepared Section 7a conditioning particle-count sensitivity & variance decomposition (E2.8; ~12 min GPU after gpu_sequence.ps1)
+.venv/Scripts/python.exe -m pytest -q thesis_architecture/research_2026_12/tests/test_particle_sensitivity.py
+# .venv/Scripts/python.exe thesis_architecture/research_2026_12/run_particle_sensitivity.py sweep --exp_id e2_8_particles_val --device cuda
+# .venv/Scripts/python.exe thesis_architecture/research_2026_12/run_particle_sensitivity.py variance --exp_id e2_8_variance_val --device cuda
+# .venv/Scripts/python.exe thesis_architecture/research_2026_12/run_particle_sensitivity.py timing --exp_id e2_8_timing_val --device cuda
 ```
