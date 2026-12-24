@@ -1,0 +1,27 @@
+{
+  "fg_rel_thresh": 0.01,
+  "alpha": 0.001,
+  "K": 10,
+  "panels": {
+    "VAL": {
+      "run_id": "e1_1_main_val",
+      "n_missions": 2100,
+      "n_decomp_rows": 8400,
+      "n_ak_rows": 5250,
+      "max_h2_additivity_err": 5.551115123125783e-17,
+      "max_spectral_additivity_err": 1.4210854715202004e-14,
+      "fg_mass_frac_min": 0.9972988856381086,
+      "fg_area_frac_med": 0.4287109375
+    },
+    "CONF25": {
+      "run_id": "e1_6_conf",
+      "n_missions": 1200,
+      "n_decomp_rows": 4800,
+      "n_ak_rows": 3000,
+      "max_h2_additivity_err": 1.1102230246251565e-16,
+      "max_spectral_additivity_err": 3.552713678800501e-15,
+      "fg_mass_frac_min": 0.9896793617644246,
+      "fg_area_frac_med": 0.4658203125
+    }
+  }
+}
