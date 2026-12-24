@@ -983,3 +983,10 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 - TSVEC bleibt außerhalb der allgemeinen Rangfolge in 09_e2_7.md, weil das Vorzeichen von der Einstellung abhängt. Berichtet werden alle drei Einstellungen, auch die ungünstigen.
 - Nachträglich ergänzt: `pool_spread.py` (Streuung der Startkandidaten je Arm). Rein beschreibend, erst nach Sicht auf die Kontraste entstanden und so gekennzeichnet.
 - E2.3 rechnet TSVEC wie registriert gekoppelt mit β = 100. Die Registrierung bleibt unverändert. Ein dort gefundener Nachteil des Netzstarts ist nach diesem Ergebnis an die Kopplung gebunden zu lesen, nicht als Aussage über TSVEC allgemein.
+
+## 24.12.2026 02:25 MEZ · Claude Code #69 · Auswertung von E1.6 beschleunigt und Folgetests eingereiht
+
+- **Kenntnisstand.** Noch keine Tabelle und kein Kontrast aus E1.6 gesehen, nur Protokollzeilen und eine einzelne Mission (dit630@0, AK, Seed 0) bei der technischen Prüfung unten.
+- **Zweiter Rechenprozess.** `analyze_e1.py` braucht rund 7,5 s je Mission, zusammen etwa 2,5 h, und die GPU-Folge wartet so lange. `prefill_e1_cache.py` füllt den vorhandenen Zwischenspeicher vom anderen Ende her mit derselben Funktion und denselben Einstellungen. Es schreibt keine Tabellen und ersetzt keine Einträge. Ein nachgerechneter Eintrag stimmt bis auf 3·10⁻¹³ überein. Auswertung und Regeln bleiben gleich.
+- **Folgekette `runs/logs/e1_6_followup.ps1`.** Rechnet die registrierten Tests vom 21.12. 08:57, 22.12. 18:18 und 23.12. 00:27 (F1 gerichtet, rohe Netze gegen Baselines, E_truth, Rundenbefunde) und zuletzt `report_e16.py`. Die Kriterien standen vor dem Lauf fest.
+- **GPU-Folge kurz angehalten.** W6 V2 beginnt mit der Zeitmessung `e6_2_time_val`. Die Folgekette belegt deshalb die `gpu_queue`, bis sie fertig ist, sonst würde ihre CPU-Last die Messung verfälschen. Bricht sie hart ab, bleibt `gpu_queue/e1_6_followup.request` liegen und muss von Hand entfernt werden.

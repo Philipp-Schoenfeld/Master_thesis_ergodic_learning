@@ -4,6 +4,13 @@ Letzter Tagesbericht: [23.12.2026](tagesberichte/2026-12-23.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 24.12.2026 02:25 MEZ · Claude Code #69
+
+- **E1.6 (Bestätigung Active Sensing auf 25 neuen Formen) ist durchgerechnet.** Alle 1 200 Missionen liegen seit 1:53 Uhr vollständig vor. Ergebnisse gibt es noch keine, zuerst läuft die Auswertung auf der CPU.
+- **Die Auswertung dauert länger als geplant**, rund 2,5 Stunden statt 35 Minuten. Solange wartet die GPU. Ein zweiter Prozess rechnet deshalb von hinten mit, das verkürzt es auf etwa 3:30 Uhr.
+- **Danach** folgen die vorab festgelegten Bestätigungstests automatisch, bis etwa 4 Uhr. W6 V2 startet erst dann, damit dessen Zeitmessung nicht gestört wird. Alle späteren Stufen rücken um etwa zwei Stunden nach hinten.
+- **Keine Probleme.** Der Bericht in 08 §9 folgt in der nächsten Sitzung zu #69.
+
 ## 23.12.2026 18:50 MEZ · Claude Code #99
 
 - **E1.4 (Netzstart × Verfeinerung) und E1.5 (Hindernisse) sind freigegeben, aber noch nicht gestartet.** Vor ihnen laufen E1.6, W6 V2, E2.6 und E2.3. Die GPU-Folge startet beide danach von selbst, einschließlich Auswertung.
