@@ -102,6 +102,8 @@ Alle vier Läufe von `w6_chain.ps1 -Stage v2` endeten planmäßig mit Exit 0 (`e
 
 - Bei den U-Nets schrumpft K′ von 350–356 auf 93–96; der Aufrundungszuschlag bei K = 100 beträgt nur noch 2,6–4,8 %, dennoch liegt N = 1 bei E_arclen klar vorn (1,48–1,68×), und selbst beim starken Abrunden auf K = 50 bleibt N = 16 bei 1,01–1,02. Bei `dit630_c1` liegt K′ = 34,4 zwischen K = 25 (0,680) und K = 50 (1,117, +12,5 % Zeit); exakte Zeitgleichheit bleibt dort offen. Bei größerem Budget (N = 16 + 100 gegen N = 1 + 200; K′ = 128–186) nähern sich alle drei Netze dem Gleichstand (1,001–1,076). Unter E_param spricht V1b explorativ wieder für N = 16 (0,80–0,86).
 
+![W6 Übersicht: E6.2T Zeitgewinn durch CFG=1 + Caching (V2) und gepaarte CONF25-Urteile (V1/V2)](section7a_seed_rq2_figures/fig_w6_v1_v2_summary.png)
+
 ## V3 · Belief-Guidance
 
 Das Netz wird während der Integration auf das Planungsziel und auf die erwartete Verringerung der Unsicherheit gelenkt (`belief_guidance.py`). Zwei Fassungen, mit Informationsterm (β = 1) und ohne (β = 0), je roh und mit 25 Adam-Schritten. Starts, Rauschen und Planer-Seeds sind mit E1.1 gepaart. Codehashes, Checkpoints und Protokoll stimmen mit E1.1 überein.

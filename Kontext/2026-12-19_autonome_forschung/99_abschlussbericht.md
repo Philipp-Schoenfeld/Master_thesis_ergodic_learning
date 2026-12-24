@@ -192,6 +192,8 @@ Die Tabelle zeigt Fehlerfaktoren für E_arclen. Unter 1 ist das Netz besser. Der
 - **TSVEC** wurde bei N = 16 als gekoppelter Schwarm mit β = 1 im späten Verlauf schlechter. Die Neumessung E2.1-T (explorativ, [geprüft #119](reviews/e2_1t_result_review_r1.md)) zeigt: Ob der Prior hier hilft, hängt an der Kopplung. Gekoppelt mit β = 100 ist dit630 nach 100 Schritten schlechter als tsp_fill (CONF25, E_arclen: Faktor 2,31 [1,80 bis 2,54]), mit 16 unabhängigen Kandidaten (β = 1) besser (0,73 [0,63 bis 0,87]). Gegen den ungekoppelt stärksten konventionellen Start (Strahlen, Netz old500) bleibt bei E_arclen nur der Vorteil nach 25 Schritten (0,45 [0,37 bis 0,49]), nach 100 Schritten ist keiner mehr gesichert (bei E_param bleibt dort 0,59 repliziert; Skript und Befehl in 09_e2_7.md).
 - **Verhindert der Prior Fehlschläge?** Nicht nachgewiesen. Die registrierte Rettungsquote wurde auf CONF25 nicht bestätigt (p_Holm = 1). (geprüft)
 
+![RQ2 Anytime-Konvergenz, Metrikkonflikt und gemessene Laufzeit](section7a_seed_rq2_figures/fig_rq2_anytime_and_time.png)
+
 ### 4.3 Rechenzeit (zehn VAL-Formen, je ein Start, beschreibend, geprüft)
 
 - Für 16 Bahnen ohne Verfeinerung braucht dit630 im Median 0,36 s, die U-Nets 0,83–0,84 s. Die Messung nach Aufwärmen enthält Zielaufbereitung, Projektion und Auswahl.
@@ -280,7 +282,7 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 
 | Punkt | Stand |
 |---|---|
-| mindestens drei Seeds | je drei in E1.1 und den RQ2-Hauptpanels, fünf für einen AK-Vergleich. Zeitmessung und geplante Stresstests mit je einem Start, W8 bisher ein Trainingsseed |
+| mindestens drei Seeds | je drei in E1.1, E1.6 und den RQ2-Hauptpanels, fünf für E1.1-S5. Zusätzlich explorative Seed-/Start-Stabilität und unbalancierte Varianzzerlegung (ICC) ausgewertet ([08 §13.5](08_rq1_e1_1.md), [10](10_rq2_prior.md), `section7a_seed_rq2_figures/`, ungeprüft): `H(60)` (`ICC = 0,90–0,92`, SE-Gewinn `3 → ∞` Seeds nur `1,4–1,8 %`) und gepaarte RQ2-Kontraste (`ICC = 0,57–0,79`, SE-Gewinn `4,2–10,6 %`) sind stark formspezifisch und startstabil (`3/3` Einzelstart- & LOSO-Übereinstimmung); bei gepaartem `ΔRMDT90` dominiert Seed-Varianz (S5 `ICC = 0,132`, zehn `3-aus-5`-Teilmengen spannen `−3,33` bis `+0,33`), während alle bestätigten starken RQ1-Effekte `3/3` einzel-seed-stabil bleiben (`RMDT90`-Rangkorrelation `ρ = 0,94–0,95` auf AK). Zeitmessung und geplante Stresstests mit je einem Start, W8 bisher ein Trainingsseed |
 | Zahl der Runden, Strecke | auf VAL geprüft für Streckenhorizonte, H und Erholung nach Runden, Rundenlimit 6, 8, 10 und 12 sowie spätere Rundenenden (#109). CONF25 (E1.6, #69/#100/#110) ausgewertet, Ergebnisprüfung **offen** |
 | Budget je Runde | **offen** für sauberen P5-Neulauf (S1); deskriptives Archiv-Replay `L ∈ {4,0; 5,0; 6,1}` unter E1.2 ausgewertet ([08 §14.2](08_rq1_e1_1.md), `thin(64)`-Messdichte-Konfundierung `16,1` vs. `12,8` vs. `10,5 obs/m` quantifiziert, ungeprüft) |
 | Kernel | erledigt für RBF und AK. Längenskala **offen** |
@@ -323,6 +325,7 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 | Abschnitt 7a: Nicht-Fourier-Metrikprüfung (Sinkhorn/MMD) & 25-Formen-Panels | #124 ausgewertet ([10](10_rq2_prior.md), [08 §13.3](08_rq1_e1_1.md), `section7a_nonfourier_panels/`), unabhängige Ergebnisprüfung durch Nichtautor **offen** (ungeprüft) |
 | Abschnitt 7a: Alternative Erklärungen (Pool-Selektion, Länge, Startposition, Wiederbesuch) | ausgewertet ([10](10_rq2_prior.md), [08 §13.4](08_rq1_e1_1.md), `section7a_alt_explanations/`), unabhängige Ergebnisprüfung durch Nichtautor **offen** (ungeprüft) |
 | E1.2 Read-only Archiv-Replay der Belief-Metriken (`127 550` Runden, 9 DBs) | ausgewertet ([08 §14](08_rq1_e1_1.md), `e1_2_archive_replay/`), unabhängige Ergebnisprüfung durch Nichtautor **offen** (ungeprüft) |
+| Abschnitt 7a: Seed-Stabilität, Varianzzerlegung (ICC) & RQ2/W6-Kurven-/Pareto-Abbildungen | ausgewertet ([08 §13.5](08_rq1_e1_1.md), [10](10_rq2_prior.md), [11](11_w6_varianten.md), `section7a_seed_rq2_figures/`), unabhängige Ergebnisprüfung durch Nichtautor **offen** (ungeprüft) |
 | dieser Bericht | [Entwurf vor E1.6 geprüft](reviews/final_draft_review_r1.md). Endfassung mit neuen Daten offen |
 
 Im Entscheidungsprotokoll steht kein ungelöster Streit zwischen den Agenten. Was fehlt, sind Prüfungen.
@@ -361,5 +364,6 @@ Die Skripte liegen unter `thesis_architecture/research_2026_12/`. Die Aufrufe un
 | 9 (Nicht-Fourier-Metrikprüfung & 25-Formen-Panels) | `analyze_nonfourier_and_panels.py all` (Aufrufe in [10](10_rq2_prior.md)) | `section7a_nonfourier_panels/` |
 | 9 (Alternative Erklärungen: Pool, Länge, Start, Wiederbesuch) | `analyze_alternative_explanations.py all` (Aufrufe in [10](10_rq2_prior.md) und [08 §13.4](08_rq1_e1_1.md)) | `section7a_alt_explanations/` |
 | 3.5, 9 (E1.2 Archiv-Replay, 9 DBs / 127 550 Runden) | `replay_archive_beliefs.py` (Aufruf in [08 §14](08_rq1_e1_1.md)) | `e1_2_archive_replay/` |
+| 4.2, 4.4, 4.6, 9 (Seed-Stabilität/ICC & RQ2/W6-Kurven-/Pareto-Abbildungen) | `analyze_seed_stability_and_rq2_figures.py all` (Aufruf in [10](10_rq2_prior.md) und [08 §13.5](08_rq1_e1_1.md)) | `section7a_seed_rq2_figures/` |
 
 Alle Entscheidungen mit Begründung: [decisions.md](decisions.md).

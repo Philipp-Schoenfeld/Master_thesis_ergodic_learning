@@ -78,6 +78,8 @@ Aussagekräftiger ist der Fehler bei festem Budget (Median E_arclen/R*, Adam, `a
 - **TSVEC** lief bei N = 16 als gekoppelter Schwarm mit β = 1. Die späte Verschlechterung begrenzt Aussagen über den Nutzen des Priors (#57). Die Neumessung E2.1-T ([09_e2_7.md](09_e2_7.md), explorativ, [geprüft #119](reviews/e2_1t_result_review_r1.md)) zeigt gegen tsp_fill auch bei β = 100 einen replizierten Nachteil von dit630 ab 100 Schritten, ohne Kopplung (β = 1) dagegen einen Vorteil bei E_arclen; gegen den ungekoppelt stärksten konventionellen Start (`ray`, Netz `old500`) bleibt dieser E_arclen-Vorteil nur nach 25 Schritten. Das betrifft den Einzelkandidaten in F2c nicht.
 - **Metrikkonflikt:** Adam optimiert E_arclen. E_param von dit630 steigt dabei zwischen 25 und 1 000 Schritten von 19 auf 39 × R* (VAL) und von 22 auf 33 × R* (CONF25). Lange Verfeinerung hilft nur in der optimierten Metrik. Die offene Wahl zwischen E_param und E_arclen ändert also das Ergebnis.
 
+![RQ2 Anytime-Konvergenz, Metrikkonflikt und gemessene End-to-End-Laufzeit](section7a_seed_rq2_figures/fig_rq2_anytime_and_time.png)
+
 ## RQ2.3 · Lohnt es sich nach Rechenzeit?
 
 Gemessene Gesamtzeit mit Adam und N = 16, Median über zehn VAL-Formen mit einem Start je Form, zuvor Median über drei Wiederholungen. Gemessen wurde nach dem Aufwärmen einschließlich Zielaufbereitung, Initialisierung, Projektion, Optimierung und Auswahl, ohne Modellladen (`e2_main/val/timing.csv`).
@@ -108,6 +110,8 @@ Ruck bei konstanter Geschwindigkeit nach geteilt durch vor der Verfeinerung, der
 - **Zeitbasis** · In Parameterzeit liegt der Faktor nach 1 000 Adam-Schritten bei 0,86 (VAL, p = 0,16) bzw. 0,96 (CONF25, p = 0,46), jeweils unbereinigt. Der Ruck wird über dritte Differenzen auf einer normierten Zeitachse berechnet. Beim Resampling nach Bogenlänge ist die Geschwindigkeit je Bahn konstant, variiert aber mit der Bahnlänge. Die Messung belegt weder eine Änderung der Differenzierbarkeitsklasse noch einen physischen Ruck bei identischer Fahrgeschwindigkeit.
 - Das 95. Perzentil der Krümmung steigt unter Adam bis Schritt 1 000 auf das 1,6- bis 1,9-Fache, die Länge um 14–18 %.
 - Der geschätzte Ruckfaktor der Strahlen liegt unter 1 (0,85–0,92), `tsp_fill` steigt um 20–26 %. Bei N = 16 hat dit630 nach 1 000 Schritten trotzdem den niedrigsten medianen Ruck aller Starts (2,0–2,1 · 10⁴ gegen 2,3–2,5 · 10⁴ bei `tsp_fill` und Strahlen). Bei N = 16 können vor und nach der Verfeinerung verschiedene Kandidaten gewinnen.
+
+![RQ2.4 Pareto-Verläufe: Ergodizität gegen Ruck bei konstanter Geschwindigkeit](section7a_seed_rq2_figures/fig_rq2_smoothness_pareto.png)
 
 ## Wie sicher ist das?
 
@@ -194,6 +198,14 @@ Gepaarte Fehlerfaktoren **`dit630` relativ zur Vergleichsmethode** (< 1 = `dit63
 4. **Startpositions-Sensitivität (`rq2_start_sensitivity.csv`, nächster vs. fernster Start je Form):**
    - `dit630` schlägt `ray` bei nahen wie fernen Starts auf `24/24` VAL- und `25/25` CONF25-Dichten (`near/far = 0,81–0,99`, `p ≥ 0,19`). Gegen `tsp_fill` bei `A25/A100 N=16` auf CONF25 schneidet `dit630` bei fernen Starts sogar etwas besser ab (`0,70 / 0,85` fern vs. `0,75 / 0,81` nah, gepaartes `near/far = 1,19 / 1,26`, `p = 0,034 / 0,037`). Nur bei `selfsup` wächst der S0→S1-Projektionsverlust erwartungsgemäß stark mit der Startdistanz zum Träger (`near 1,47×` vs. `far 1,94–2,27×`, `p = 0,009 / 0,027`, `ρ = +0,37 / +0,48`).
 
+## Start-Stabilität und Varianzzerlegung (Abschnitt 7a, explorativ, ungeprüft)
+
+**Stand 24.12.2026 · Autor: Antigravity · Status: ausgewertet, unabhängige Ergebnisprüfung durch Nichtautor offen (ungeprüft).** Über alle 3 Starts je Form auf VAL (`e2_1_curves_val`, 24 unabhängige Dichten) und CONF25 (`e2_5_curves_conf`, 25 Dichten) wurde per unbalancierter Einweg-Zufallseffekt-ANOVA (`variance_decomposition.csv`) die Varianz von `log(E_arclen/R*)` und `log(jerk_constant)` in Form- (`σ_b²`) und Startvarianz (`σ_w²`) zerlegt sowie die Einzelstart- und Leave-One-Start-Out-(LOSO-)Stabilität aller Kernkontraste geprüft (`seed_contrast_stability.csv`, `seed_rank_stability.csv`, [fig_seed_stability_variance.png](section7a_seed_rq2_figures/fig_seed_stability_variance.png)):
+
+- **Formvarianz dominiert (`ICC` Median `0,511` VAL / `0,571` CONF25 für `log(E_arclen/R*)`):** Drei Starts je Dichte erfassen bereits **`87–89 %`** der erreichbaren Genauigkeit; selbst unendlich viele Starts je Form würden den Standardfehler des Gesamtmittels im Median nur um **`12,9 %` (VAL) / `10,6 %` (CONF25)** senken.
+- **Gepaarte Hauptkontraste sind stark formspezifisch und startinvariant:** Bei `dit630 / tsp_fill` (`Adam 25/100, N = 16`) auf CONF25 beträgt **`ICC = 0,79`** (maximaler SE-Gewinn `3 → ∞` Starts nur **`4,2 %`**), bei `dit630 / ray` **`ICC = 0,57–0,64`** (`8,2–10,6 %`) und bei `F2a old500 / tsp_fill` **`ICC = 0,63–0,64`** (`8,4–8,6 %`). Die statistische Trennschärfe wird damit durch die Zahl unabhängiger Dichten (`24/25`) begrenzt, nicht durch `n_starts = 3`.
+- **Einzelstart- und LOSO-Stabilität:** Alle signifikanten RQ2-Kernaussagen (`old500 / tsp_fill` F2a, `dit630 / ray` bei Adam 25/100/1 000, alle drei `F2c`-Ruckanstiege bei Adam/TSVEC/Sun) zeigen auf beiden Panels **`3/3` Einzelstart- und `3/3` LOSO-Übereinstimmung** in Vorzeichen und `p < 0,05` (z. B. CONF25 `dit630 / ray` bei Adam 100: Einzelstarts `0,17 / 0,13 / 0,19`, `F2c` Adam: `2,19 / 2,13 / 1,91`). Die Einzelstart-Rangfolge der Verfahren korreliert in `S1`, `A25` und `A100` sehr hoch (`ρ̄ = 0,87–0,97`) und flacht erst bei `A1000` auf CONF25 ab (`ρ̄ = 0,58`), wo fünf Verfahren zwischen `1,6` und `1,7 × R*` eng beisammenliegen.
+
 ## Reproduktion
 
 ```powershell
@@ -212,4 +224,7 @@ $env:CUDA_VISIBLE_DEVICES = '-1'; $env:PYTORCH_NVML_BASED_CUDA_CHECK = '1'
 # Section 7a alternative explanations audit (VAL + CONF25)
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_alternative_explanations.py all --out $k/section7a_alt_explanations
 .venv/Scripts/python.exe -m pytest -q thesis_architecture/research_2026_12/tests/test_alternative_explanations.py
+# Section 7a seed/start stability, variance decomposition, and RQ2/W6 anytime/Pareto figures
+.venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_seed_stability_and_rq2_figures.py all --out $k/section7a_seed_rq2_figures
+.venv/Scripts/python.exe -m pytest -q thesis_architecture/research_2026_12/tests/test_seed_stability_and_rq2_figures.py
 ```
