@@ -170,6 +170,30 @@ Gepaarte Fehlerfaktoren **`dit630` relativ zur Vergleichsmethode** (< 1 = `dit63
 3. **Vollständige 25-Formen-Panels und Mean/Median/Max-Übersichten (Auftrag §2):**
    - RQ2-Panels (alle 25 Formen, Saat 0, `dit630@0` vs. `dit630+A100`): [fig_panel25_rq2_val.png](section7a_nonfourier_panels/fig_panel25_rq2_val.png) und [fig_panel25_rq2_conf25.png](section7a_nonfourier_panels/fig_panel25_rq2_conf25.png); vollständige Mean/Median/Max-Tabelle über alle 25 Formen: [table_panel25_rq2_stats.csv](section7a_nonfourier_panels/table_panel25_rq2_stats.csv).
 
+## Systematische Prüfung alternativer Erklärungen (Abschnitt 7a, explorativ, ungeprüft)
+
+**Stand 24.12.2026 · Autor: Antigravity · Status: ausgewertet, unabhängige Ergebnisprüfung durch Nichtautor offen (ungeprüft).** Zur Prüfung alternativer Erklärungen (Auftrag §7a: Kandidatenauswahl/Vielfalt, Pfadlänge, Startposition, Projektionsstufe S0→S1) wurden sämtliche gespeicherten `N = 16`-S1-Kandidatenpools (`600` VAL- und `450` CONF25-Zellen = `16 800` Einzelbahnen, Reproduktionsabweichung gegen `curves.csv` exakt `max_rel_err = 0,0` auf beiden Panels) sowie alle `N = 1`- und `N = 16`-Kurven read-only auf der CPU ausgewertet. Ausgaben: [section7a_alt_explanations/](section7a_alt_explanations/) und Übersichtsgrafik [fig_alternative_explanations.png](section7a_alt_explanations/fig_alternative_explanations.png).
+
+1. **Kandidaten-Vielfalt und Best-of-16-Selektionsbeitrag (klärt den offenen Punkt aus RQ2.1):**
+   - **15-fache Pool-Vielfalt gegenüber `tsp_fill`** ([rq2_pool_diversity_summary.csv](section7a_alt_explanations/rq2_pool_diversity_summary.csv)): Die überwachten Netze erzeugen stark streuende Pools (`pool_spread` Median VAL/CONF25: `dit630` `0,305 / 0,308`, `unet630` `0,354 / 0,363`, `old500` `0,280 / 0,285`), während die leicht verrauschten `tsp_fill`-Kopien eng beisammen liegen (`0,019 / 0,020`; `selfsup` `0,091 / 0,093`, 16-Winkel-Strahl `ray` `0,619 / 0,619`). Entsprechend senkt Best-of-16 den Fehler relativ zum Pool-Median (`E_min / E_median`) bei `dit630` auf **`0,543 / 0,556×`** (`unet630` `0,511 / 0,499×`, `old500` `0,522 / 0,504×`), bei `tsp_fill` dagegen nur auf **`0,861 / 0,839×`** (`ray` `0,412 / 0,455×`).
+   - **Gegen `tsp_fill` entsteht der `N = 16`-Vorteil von `dit630` aus Pool-Vielfalt + Best-of-16-Selektion** ([rq2_pool_decomposition_contrasts.csv](section7a_alt_explanations/rq2_pool_decomposition_contrasts.csv), `E_arclen`, gepaarter Faktor `dit630 / Baseline` [< 1 = `dit630` besser]):
+
+| Vergleich (`E_arclen`) | Panel | `S1 N=1` (Einzelzug) | `S1 N=16` Pool-Median | `S1 N=16` Best-of-16 | Selektions-Delta (`best/med`) | `A25 N=1` vs. `A25 N=16` | `A100 N=1` vs. `A100 N=16` |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `dit630 / tsp_fill` | VAL | 0,781 (p=0,39) | 0,725 (p=0,36) | **0,505** (p=0,002) | **0,672** (24/24, p=1,2·10⁻⁷) | 0,859 (p=0,24) vs. **0,678** | 0,925 (p=0,55) vs. **0,728** |
+| `dit630 / tsp_fill` | CONF25 | 1,217 (p=0,25) | 1,063 (p=0,22) | 0,802 (p=0,16) | **0,681** (25/25, p=6,0·10⁻⁸) | 0,976 (p=0,96) vs. **0,713** | 1,003 (p=0,92) vs. **0,761** |
+| `dit630 / ray` | VAL | **0,077** (24/24) | **0,089** (24/24) | **0,112** (24/24) | 1,218 (p=4,3·10⁻⁴) | **0,043** vs. **0,080** | **0,114** vs. **0,174** |
+| `dit630 / ray` | CONF25 | **0,072** (25/25) | **0,102** (25/25) | **0,118** (25/25) | 1,152 (p=1,2·10⁻⁴) | **0,037** vs. **0,118** | **0,079** vs. **0,137** |
+
+   - **Deutung:** Bei `N = 1` (ohne Pool-Auswahl und ohne Stein-Kopplung) sind `dit630` und `tsp_fill` auf CONF25 bei Adam 25, 100 und 1 000 praktisch gleichauf (`0,976`, `1,003`, `1,017`, alle `p ≥ 0,41`). Der `N = 16`-Vorsprung von `dit630` gegen `tsp_fill` beruht somit auf der **generativen Mehr-Hypothesen-Vielfalt** (16 verschiedene Bahnvorschläge vs. 16 geringfügig verrauschte Kopien einer deterministischen TSP-Tour). Das ist eine echte Eigenschaft des generativen Priors, muss in der Arbeit aber offen gegen ein nicht diversifiziertes `tsp_fill`-Ensemble abgegrenzt werden. **Gegen `ray` wirkt Best-of-16 dagegen zugunsten von `ray`** (`Selektions-Delta 1,15–1,22`); `dit630` schlägt `ray` bereits bei `N = 1` auf `24/24` VAL- und `25/25` CONF25-Dichten bis Adam 1 000 (`0,488 / 0,515×`, `p ≤ 1,2·10⁻⁷`).
+2. **Pfadlängen-Prüfung (`rq2_length_confound.csv`):**
+   - Gegen `ray` sind `dit630`-Bahnen in jedem Regime **15–40 % kürzer** (`len_ratio` CONF25: `0,605` bei `S1 N=16`, `0,760` bei `A25`, `0,807` bei `A100`, `0,848` bei `A1000`) — ein Längenvorteil ist ausgeschlossen.
+   - Gegen `tsp_fill` ist `dit630` bei `A25–A100` geringfügig länger (`len_ratio` `1,05–1,13`, z. B. CONF25 `A100`: `3,60` vs. `3,54`), mit nur schwacher Korrelation über Dichten (`ρ = −0,22` bis `−0,29`). Auf **`organic`** (`n = 4`) ist `dit630` ebenfalls länger als `tsp_fill` (`1,07–1,11×`), verliert dort aber `2,46–3,30×` in `E_arclen` — die `organic`-Schwäche ist also kein Pfadlängen-Defizit. Pool-intern korreliert Länge kaum mit `E_arclen` (`|ρ| ≤ 0,10` bei den Netzen).
+3. **Stufen-Prüfung S0→S1 (`rq2_stage_s0_s1.csv`):**
+   - Trotz `raw_start_error = 0,000` (`feasible = 1,00 → 1,00`) erhöht der S1-Spline-Refit + Konstantgeschwindigkeits-Resampling `E_arclen` bei `dit630` um **`+10–17 %`** (`1,167×` VAL, `1,098×` CONF25; `E_param` `+59–96 %`) und bei `unet630` um **`+12–13 %`**. Bei `old500` (`raw_start_error = 0,062–0,079`, `feasible 0,00 → 0,92`) beträgt `S1/S0` `1,13–1,15×`, bei `selfsup` (`0,418–0,457`, `0,00 → 1,00`) dagegen **`1,65–1,95×`** (`E_param` `2,07–2,24×`).
+4. **Startpositions-Sensitivität (`rq2_start_sensitivity.csv`, nächster vs. fernster Start je Form):**
+   - `dit630` schlägt `ray` bei nahen wie fernen Starts auf `24/24` VAL- und `25/25` CONF25-Dichten (`near/far = 0,81–0,99`, `p ≥ 0,19`). Gegen `tsp_fill` bei `A25/A100 N=16` auf CONF25 schneidet `dit630` bei fernen Starts sogar etwas besser ab (`0,70 / 0,85` fern vs. `0,75 / 0,81` nah, gepaartes `near/far = 1,19 / 1,26`, `p = 0,034 / 0,037`). Nur bei `selfsup` wächst der S0→S1-Projektionsverlust erwartungsgemäß stark mit der Startdistanz zum Träger (`near 1,47×` vs. `far 1,94–2,27×`, `p = 0,009 / 0,027`, `ρ = +0,37 / +0,48`).
+
 ## Reproduktion
 
 ```powershell
@@ -185,4 +209,7 @@ $env:CUDA_VISIBLE_DEVICES = '-1'; $env:PYTORCH_NVML_BASED_CUDA_CHECK = '1'
 # Section 7a non-Fourier metric check (Sinkhorn/MMD) & 25-shape panels (VAL + CONF25)
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_nonfourier_and_panels.py all --out $k/section7a_nonfourier_panels
 .venv/Scripts/python.exe -m pytest -q thesis_architecture/research_2026_12/tests/test_nonfourier_and_panels.py
+# Section 7a alternative explanations audit (VAL + CONF25)
+.venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_alternative_explanations.py all --out $k/section7a_alt_explanations
+.venv/Scripts/python.exe -m pytest -q thesis_architecture/research_2026_12/tests/test_alternative_explanations.py
 ```

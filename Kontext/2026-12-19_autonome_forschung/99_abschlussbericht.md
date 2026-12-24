@@ -290,7 +290,7 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 | Hindernisse | **offen** (E1.5, E2.3) |
 | fremde Formen | **offen** (E1.7, E2.3) |
 | Fehlerfälle gezeigt und erklärt | RQ2 (E2.7, Spitzentest, geprüft) und RQ1 (3 300 Missionen VAL/CONF25, 4 Mechanismen + Panel-Abbildung, [08 §13.2](08_rq1_e1_1.md), explorativ, Ergebnisprüfung **offen**) |
-| alternative Erklärungen | gemeinsame Starts und kumulierte Strecke in RQ1, Neuplanung teilweise. RQ2-Längen und Vielfalt der Kandidaten variieren. Zeitgleichheit nur näherungsweise untersucht |
+| alternative Erklärungen | systematisch geprüft (explorativ, [Bericht 10](10_rq2_prior.md), [08 §13.4](08_rq1_e1_1.md), `section7a_alt_explanations/`, Ergebnisprüfung **offen**): (1) **RQ2-Pool-Selektion (`16 800` S1-Kandidaten, `max_rel_err = 0,0`):** gegen `tsp_fill` entsteht der `N = 16`-Vorsprung von `dit630` aus 15× höherer Pool-Vielfalt + Best-of-16 (`Delta 0,67–0,68`, `p ≤ 1,2·10⁻⁷`; bei `N = 1` auf CONF25 `0,98–1,02`), gegen `ray` siegt `dit630` dagegen schon bei `N = 1` auf `49/49` Dichten (`0,04–0,52×`); (2) **Pfadlänge:** gegen `ray` 15–40 % kürzer, `organic`-Schwäche trotz längerer Bahn (`1,07–1,11×`); (3) **Startposition:** nahe vs. ferne Starts unverändert (RQ1 `0/24` `p < 0,05`; RQ2 `dit630/ray` 100 % in beiden Gruppen; nur `selfsup` S1/S0-Strafe steigt fern auf `1,94–2,27×`); (4) **RQ1-Sensor & Wiederbesuch:** exakt `12,80` Messungen/m überall, `raw > +A25` gilt auch bei gleicher Rundenlänge (RBF `ΔL̄ ≈ 0`, AK längengematchte Hälfte `−6,3 bis −8,7`) mit `2,1–5,3` Pp. weniger `r = 0,04`-Wiederbesuchen. Zeitgleichheit bleibt nur auf 10 Formen gemessen. |
 | erwartete Baselines | **offen**, siehe Abschnitt 7 |
 | Effektgrößen, Mehrfachtests | für vorliegende Hauptfamilien ausgewiesen. Explorative Einzeltests ohne globale Korrektur |
 | Reproduzierbarkeit | Abschnitt 12 und Einzelberichte; vollständige 5×5-Übersichtspanels über alle 25 VAL- und 25 CONF25-Formen sowie Mean/Median/Max-CSVs für RQ1 und RQ2 ergänzt (`section7a_nonfourier_panels/`, [08 §13.3](08_rq1_e1_1.md), [10](10_rq2_prior.md)), Ergebnisprüfung **offen** |
@@ -319,6 +319,7 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 | E1.8 | [Implementierung #105 geprüft](reviews/e1_8_implementation_r1.md), Lauf und Ergebnisprüfung offen |
 | Abschnitt 7a: Formfamilien (RQ1/RQ2) & RQ1-Fehlerfallanalyse | #121 ausgewertet ([08 §13](08_rq1_e1_1.md), [10](10_rq2_prior.md), `section7a_families_failures/`), unabhängige Ergebnisprüfung durch Nichtautor **offen** (ungeprüft) |
 | Abschnitt 7a: Nicht-Fourier-Metrikprüfung (Sinkhorn/MMD) & 25-Formen-Panels | #124 ausgewertet ([10](10_rq2_prior.md), [08 §13.3](08_rq1_e1_1.md), `section7a_nonfourier_panels/`), unabhängige Ergebnisprüfung durch Nichtautor **offen** (ungeprüft) |
+| Abschnitt 7a: Alternative Erklärungen (Pool-Selektion, Länge, Startposition, Wiederbesuch) | ausgewertet ([10](10_rq2_prior.md), [08 §13.4](08_rq1_e1_1.md), `section7a_alt_explanations/`), unabhängige Ergebnisprüfung durch Nichtautor **offen** (ungeprüft) |
 | dieser Bericht | [Entwurf vor E1.6 geprüft](reviews/final_draft_review_r1.md). Endfassung mit neuen Daten offen |
 
 Im Entscheidungsprotokoll steht kein ungelöster Streit zwischen den Agenten. Was fehlt, sind Prüfungen.
@@ -355,5 +356,6 @@ Die Skripte liegen unter `thesis_architecture/research_2026_12/`. Die Aufrufe un
 | 6 | `w8_screen_summary.py`, `w8_intervals.py`, `w8_screen_sensitivity.py` | `w8/screen/` |
 | 9 (Formfamilien & RQ1-Fehlerfälle) | `analyze_families_and_failures.py all` (Aufrufe in [08 §13](08_rq1_e1_1.md) und [10](10_rq2_prior.md)) | `section7a_families_failures/` |
 | 9 (Nicht-Fourier-Metrikprüfung & 25-Formen-Panels) | `analyze_nonfourier_and_panels.py all` (Aufrufe in [10](10_rq2_prior.md)) | `section7a_nonfourier_panels/` |
+| 9 (Alternative Erklärungen: Pool, Länge, Start, Wiederbesuch) | `analyze_alternative_explanations.py all` (Aufrufe in [10](10_rq2_prior.md) und [08 §13.4](08_rq1_e1_1.md)) | `section7a_alt_explanations/` |
 
 Alle Entscheidungen mit Begründung: [decisions.md](decisions.md).
