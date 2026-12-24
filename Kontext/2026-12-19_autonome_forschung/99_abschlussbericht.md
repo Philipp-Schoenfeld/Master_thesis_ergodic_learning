@@ -285,11 +285,11 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 | Kandidaten und Partikel | RQ2 mit 1 und 16 Kandidaten, weitere in E2.6. RQ1-Kandidatenzahl und Partikelzahl **offen** |
 | Verfeinerungsschritte | erledigt für RQ2. RQ1 **offen** (E1.4) |
 | ODE-Schritte | Archivdaten. Neumessung **offen** (E2.6) |
-| Rauschen und übrige Sensitivitäten | Startverteilung und κ-Zeitplan **offen**, Messrauschen optional. Auswertung nach Formfamilien für Hauptvergleiche **offen** |
+| Rauschen und übrige Sensitivitäten | Startverteilung und κ-Zeitplan **offen**, Messrauschen optional. Formfamilien-Auswertung für RQ1 und RQ2 (VAL & CONF25, explorativ, `n = 4–8`) ausgewertet ([08 §13.1](08_rq1_e1_1.md), [10](10_rq2_prior.md)), Ergebnisprüfung **offen** |
 | E_param und E_arclen | beide Maße für RQ2. Bei E_truth stehen Bogenlängengewichtung und Punktmittel der gefahrenen Bahn zur Verfügung. Die ursprüngliche Spline-Parameterzeit ist aus der neu abgetasteten Bahn nicht ablesbar. |
 | Hindernisse | **offen** (E1.5, E2.3) |
 | fremde Formen | **offen** (E1.7, E2.3) |
-| Fehlerfälle gezeigt und erklärt | teilweise (E2.7, Spitzentest). RQ1 **offen** |
+| Fehlerfälle gezeigt und erklärt | RQ2 (E2.7, Spitzentest, geprüft) und RQ1 (3 300 Missionen VAL/CONF25, 4 Mechanismen + Panel-Abbildung, [08 §13.2](08_rq1_e1_1.md), explorativ, Ergebnisprüfung **offen**) |
 | alternative Erklärungen | gemeinsame Starts und kumulierte Strecke in RQ1, Neuplanung teilweise. RQ2-Längen und Vielfalt der Kandidaten variieren. Zeitgleichheit nur näherungsweise untersucht |
 | erwartete Baselines | **offen**, siehe Abschnitt 7 |
 | Effektgrößen, Mehrfachtests | für vorliegende Hauptfamilien ausgewiesen. Explorative Einzeltests ohne globale Korrektur |
@@ -315,6 +315,7 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 | Code zu E1.4, E1.5, E2.3, E2.6 | [#91](reviews/e1_4_5_implementation_r1.md) und [#103](reviews/e2_3_6_implementation_r1.md) geprüft, Hauptläufe und Ergebnisprüfungen offen |
 | W8 | BB4–BB8, TR1 und TR3b [#111 unabhängig durch Antigravity geprüft und freigegeben](reviews/w8_backbones_review_antigravity_r1.md) (mit Nutzungs-/Deutungsauflagen für BB5, BB7, BB8 und TR1). Rechenweg des Zwischenstands [#116 geprüft](reviews/w8_report_analysis_review_r1.md), 9-Backbone-Tabellen und Einfrieren von R = BB2 durch Antigravity gegen Rohläufe verifiziert; Achsenläufe, Volltrainings, CONF25 und abschließendes Ergebnisreview offen (Abschnitt 6) |
 | E1.8 | [Implementierung #105 geprüft](reviews/e1_8_implementation_r1.md), Lauf und Ergebnisprüfung offen |
+| Abschnitt 7a: Formfamilien (RQ1/RQ2) & RQ1-Fehlerfallanalyse | #121 ausgewertet ([08 §13](08_rq1_e1_1.md), [10](10_rq2_prior.md), `section7a_families_failures/`), unabhängige Ergebnisprüfung durch Nichtautor **offen** (ungeprüft) |
 | dieser Bericht | [Entwurf vor E1.6 geprüft](reviews/final_draft_review_r1.md). Endfassung mit neuen Daten offen |
 
 Im Entscheidungsprotokoll steht kein ungelöster Streit zwischen den Agenten. Was fehlt, sind Prüfungen.
@@ -349,5 +350,6 @@ Die Skripte liegen unter `thesis_architecture/research_2026_12/`. Die Aufrufe un
 | 5 (Archive) | `rq3/audit.py`, Aufrufe in [Bericht 05](05_rq3_reanalysis.md) | `rq3/` |
 | 5 (C26, Referenz) | `reference_drift.py`, Aufruf in [E2.0b](runs/logs/e2_0b_drift_chain.ps1) | `runs/e2_0b_drift6000_val/drift.csv` |
 | 6 | `w8_screen_summary.py`, `w8_intervals.py`, `w8_screen_sensitivity.py` | `w8/screen/` |
+| 9 (Formfamilien & RQ1-Fehlerfälle) | `analyze_families_and_failures.py all` (Aufrufe in [08 §13](08_rq1_e1_1.md) und [10](10_rq2_prior.md)) | `section7a_families_failures/` |
 
 Alle Entscheidungen mit Begründung: [decisions.md](decisions.md).

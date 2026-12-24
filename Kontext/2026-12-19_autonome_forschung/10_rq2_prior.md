@@ -124,6 +124,27 @@ Ruck bei konstanter Geschwindigkeit nach geteilt durch vor der Verfeinerung, der
 - `tsp_fill` und die Netze kennen beide das Ziel. Beim Active Sensing ist das Ziel nur geschätzt, dort gilt RQ1.
 - Nicht abgedeckt sind Hindernisse und stark abweichende Formen (E2.3) sowie der Einfluss von ODE-Schritten und Poolgröße (E2.6).
 
+## Stratifizierung nach Formfamilie (Auftrag §7a, explorativ, ungeprüft)
+
+**Stand 24.12.2026 · Autor: Antigravity (#121) · Status: ausgewertet, unabhängige Ergebnisprüfung durch Nichtautor offen (ungeprüft).** Read-only-CPU-Auswertung über `e2_1_curves_val` (24 unabhängige Dichten: `glyph n=7` mit zusammengelegtem Paar `A`/`greek_upper_0`, `gmm n=6`, `ana_poly n=7`, `organic n=4`) und `e2_5_curves_conf` (25 Dichten: `8/6/7/4`). Alle Gruppen sind klein (`small_n = True`, keine neuen Haupt-Holm-Familien). Quellen: `section7a_families_failures/rq2_family_{summary,contrasts}.csv`, [family_stratification_summary.png](section7a_families_failures/family_stratification_summary.png).
+
+Gepaarte Fehlerfaktoren **`dit630` relativ zur Vergleichsmethode** (< 1 = `dit630` besser; Median mit 95-%-Dichte-Bootstrap-KI) sowie Glattheitsfaktor (Ruck nach/vor Verfeinerung, `N = 1`, konstant-geschwindigkeitsskaliert):
+
+| Panel | Familie (n) | Roh S1 (N=1) `E_arclen` vs `tsp_fill` | Adam 100 (N=16) `E_arclen` vs `tsp_fill` | Adam 100 (N=16) `E_param` vs `tsp_fill` | Adam 100 (N=16) `E_arclen` vs `ray` | Glattheit `dit630` N=1 Adam 1 000 / S1 |
+|---|---|---|---|---|---|---|
+| VAL | Glyphs (7) | 0,76 [0,62; 0,82] (6/7) | 0,74 [0,70; 0,87] (7/7) | 0,65 [0,54; 0,84] (7/7) | 0,18 [0,16; 0,29] (7/7) | 2,35 [2,17; 3,02] (7/7 schlechter) |
+| VAL | GMM (6) | 1,17 [0,62; 1,89] (2/6) | 0,73 [0,56; 0,97] (5/6) | 0,50 [0,42; 1,32] (4/6) | 0,30 [0,27; 0,35] (6/6) | 2,07 [1,73; 2,41] (6/6 schlechter) |
+| VAL | Ana. Polygone (7) | 0,48 [0,46; 1,33] (4/7) | 0,63 [0,54; 1,29] (5/7) | 0,49 [0,42; 0,75] (7/7) | 0,13 [0,05; 0,20] (7/7) | 2,15 [1,68; 2,49] (7/7 schlechter) |
+| VAL | Organic (4) | 1,29 [0,58; 4,50] (2/4) | **1,16** [0,58; 2,86] (2/4) | 0,68 [0,32; 2,19] (2/4) | 0,12 [0,04; 0,15] (4/4) | 2,05 [1,42; 2,58] (4/4 schlechter) |
+| CONF25 | Glyphs (8) | 0,88 [0,51; 1,49] (6/8) | 0,76 [0,44; 1,02] (5/8) | 0,74 [0,56; 1,15] (6/8) | 0,13 [0,12; 0,25] (8/8) | 2,01 [1,81; 2,18] (8/8 schlechter) |
+| CONF25 | GMM (6) | 1,70 [0,87; 2,63] (1/6) | 0,71 [0,58; 1,07] (5/6) | 0,57 [0,35; 0,77] (6/6) | 0,30 [0,19; 0,44] (6/6) | 1,91 [1,60; 2,18] (6/6 schlechter) |
+| CONF25 | Ana. Polygone (7) | 0,80 [0,51; 1,98] (4/7) | 0,65 [0,59; 0,88] (6/7) | 0,56 [0,47; 0,95] (6/7) | 0,08 [0,06; 0,13] (7/7) | 2,24 [1,98; 2,99] (7/7 schlechter) |
+| CONF25 | Organic (4) | **3,30** [0,51; 4,69] (1/4) | **3,07** [0,75; 9,80] (1/4) | 0,94 [0,70; 2,84] (2/4) | 0,14 [0,09; 0,26] (4/4) | 2,08 [1,50; 2,76] (4/4 schlechter) |
+
+- **Gegen reflektierte Strahlen (`ray`) gewinnt `dit630` nach 100 Adam-Schritten in jeder Formfamilie auf allen Dichten** (`24/24` VAL und `25/25` CONF25 bei `E_arclen`, Faktor `0,08–0,30`; auch bei `E_param` `0,12–0,32`).
+- **Der Gesamtvorteil gegenüber `tsp_fill` bei Adam 25–100 wird von `organic` (`n = 4`) gebremst.** In `glyph`, `gmm` und `ana_poly` liegt `dit630` nach 25 und 100 Adam-Schritten auf beiden Panels konsistent vor `tsp_fill` (`E_arclen` `0,53–0,84`, `17/20` VAL und `16/21` CONF25 besser bei Adam 100; `E_param` `0,49–0,74`, `18/20` VAL und `18/21` CONF25). Bei **`organic`** ist `tsp_fill` dagegen bei `E_arclen` schon roh überlegen (CONF25 Median `14,3 × R*` gegen `36,9 × R*` bei `dit630`) und bleibt auch nach 100 bzw. 1 000 Adam-Schritten vorn (`3,07×` bzw. `1,65×` auf CONF25; `1,16×` bzw. `1,05×` auf VAL). Das erklärt mit, warum der ungepoolte CONF25-Gesamttest bei Adam 100 knapp über `0,05` blieb (`p = 0,063`). Bei `N = 1` roh (S1) liegt `tsp_fill` zudem auf beiden Panels auch bei `gmm` vor `dit630` (`1,17×` VAL, `1,70×` CONF25), was 100 Adam-Schritte zugunsten von `dit630` umkehren (`0,73×` / `0,71×`).
+- **Glattheitsverlust durch Verfeinerung gilt familieneinheitlich.** Nach 1 000 Adam-Schritten (und 600 Sun-Schritten: Faktor `1,43–2,49×`) steigt der konstant-geschwindigkeitsskalierte Ruck von `dit630` in jeder einzelnen der `24` VAL- und `25` CONF25-Dichten (`1,91–2,35×`).
+
 ## Reproduktion
 
 ```powershell
@@ -133,4 +154,7 @@ $k = 'Kontext/2026-12-19_autonome_forschung'
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_e2.py --run e2_5_curves_conf --out $k/e2_main/<new>
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_directional.py --family F2 --out $k/e2_main/<new>
 .venv/Scripts/python.exe "$k/reviews/check_101.py"  # independent checks, including S0 and S1 feasibility
+# Section 7a family stratification (VAL + CONF25)
+$env:CUDA_VISIBLE_DEVICES = '-1'; $env:PYTORCH_NVML_BASED_CUDA_CHECK = '1'
+.venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_families_and_failures.py all --out $k/section7a_families_failures
 ```
