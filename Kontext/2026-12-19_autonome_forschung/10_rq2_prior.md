@@ -145,6 +145,31 @@ Gepaarte Fehlerfaktoren **`dit630` relativ zur Vergleichsmethode** (< 1 = `dit63
 - **Der Gesamtvorteil gegenüber `tsp_fill` bei Adam 25–100 wird von `organic` (`n = 4`) gebremst.** In `glyph`, `gmm` und `ana_poly` liegt `dit630` nach 25 und 100 Adam-Schritten auf beiden Panels konsistent vor `tsp_fill` (`E_arclen` `0,53–0,84`, `17/20` VAL und `16/21` CONF25 besser bei Adam 100; `E_param` `0,49–0,74`, `18/20` VAL und `18/21` CONF25). Bei **`organic`** ist `tsp_fill` dagegen bei `E_arclen` schon roh überlegen (CONF25 Median `14,3 × R*` gegen `36,9 × R*` bei `dit630`) und bleibt auch nach 100 bzw. 1 000 Adam-Schritten vorn (`3,07×` bzw. `1,65×` auf CONF25; `1,16×` bzw. `1,05×` auf VAL). Das erklärt mit, warum der ungepoolte CONF25-Gesamttest bei Adam 100 knapp über `0,05` blieb (`p = 0,063`). Bei `N = 1` roh (S1) liegt `tsp_fill` zudem auf beiden Panels auch bei `gmm` vor `dit630` (`1,17×` VAL, `1,70×` CONF25), was 100 Adam-Schritte zugunsten von `dit630` umkehren (`0,73×` / `0,71×`).
 - **Glattheitsverlust durch Verfeinerung gilt familieneinheitlich.** Nach 1 000 Adam-Schritten (und 600 Sun-Schritten: Faktor `1,43–2,49×`) steigt der konstant-geschwindigkeitsskalierte Ruck von `dit630` in jeder einzelnen der `24` VAL- und `25` CONF25-Dichten (`1,91–2,35×`).
 
+## Nicht-Fourier-Metrikprüfung (Sinkhorn W2² & RBF-MMD) und 25-Formen-Panels (Abschnitt 7a)
+
+**Explorativ, ungeprüft (24.12.2026, Antigravity #124).** Zur Prüfung, ob die RQ2-Ergebnisse an der Fourier-Metrik hängen (vgl. [03_related_work.md](03_related_work.md) §1.2), wurden alle gespeicherten Gewinnerbahnen (`winner_xy`, `3 000` Bahnen auf VAL über 8 Verfahren und `2 250` auf CONF25 über 6 Verfahren; fünf Regime `N1_S1`, `N16_S1`, `N16_A25`, `N16_A100`, `N16_A1000`) bogenlängen-äquidistant auf `M = 128` Punkte neu abgetastet und mit zwei sample-basierten Nicht-Fourier-Abständen gegen die Zieldichte bewertet: (1) entropische debiased Wasserstein-2-Sinkhorn-Divergenz (`geomloss`, `p = 2`, `blur = 0,05`, `scaling = 0,8`) gegen die exakt 2×2-blockintegrierte 32×32-Zieldichte (`sinkhorn_32`) sowie (2) mehrskalige isotrope RBF-MMD (`σ ∈ {0,03; 0,06; 0,12; 0,24}`) gegen das exakte 64×64-Zielgitter (`mmd_64`). Ausgaben: [section7a_nonfourier_panels/](section7a_nonfourier_panels/).
+
+1. **Sehr hohe Übereinstimmung mit `E_arclen`, starker Abfall von `E_param` nach Verfeinerung** ([rq2_nonfourier_correlations.csv](section7a_nonfourier_panels/rq2_nonfourier_correlations.csv), Median der form-internen Spearman-Korrelation [95-%-KI] über `24` gemergte VAL- bzw. `25` CONF25-Dichten):
+
+| Panel | Regime | `Sinkhorn` vs. `E_arclen` | `MMD` vs. `E_arclen` | `Sinkhorn` vs. `E_param` | `MMD` vs. `E_param` |
+|---|---|---:|---:|---:|---:|
+| VAL | Alle 5 Regime (`3 000`) | **0,983** [0,979; 0,986] | **0,979** [0,977; 0,981] | 0,703 [0,657; 0,780] | 0,688 [0,634; 0,773] |
+| VAL | `N1_S1` / `N16_A25` / `N16_A100` | 0,974 / 0,962 / 0,939 | 0,942 / 0,957 / 0,947 | 0,948 / 0,905 / 0,775 | 0,906 / 0,905 / 0,787 |
+| VAL | `N16_A1000` (konvergiert) | **0,832** [0,743; 0,926] | **0,851** [0,550; 0,890] | **0,277** [0,070; 0,377] | **0,221** [−0,004; 0,329] |
+| CONF25 | Alle 5 Regime (`2 250`) | **0,979** [0,972; 0,983] | **0,973** [0,972; 0,977] | 0,652 [0,520; 0,701] | 0,614 [0,506; 0,674] |
+| CONF25 | `N1_S1` / `N16_A25` / `N16_A100` | 0,959 / 0,955 / 0,940 | 0,926 / 0,944 / 0,936 | 0,903 / 0,872 / 0,657 | 0,856 / 0,864 / 0,635 |
+| CONF25 | `N16_A1000` (konvergiert) | **0,856** [0,794; 0,940] | **0,787** [0,674; 0,870] | **0,232** [0,146; 0,304] | **0,220** [0,079; 0,401] |
+
+   - **Befund für die offene Metrikwahl:** Beide unabhängigen Nicht-Fourier-Maße (Optimal Transport und Kern-MMD bei konstanter Geschwindigkeit) folgen `E_arclen` über alle Regime hinweg eng (`ρ = 0,79–0,98`), während `E_param` nach 1 000 Adam-Schritten weitgehend entkoppelt (`ρ = 0,22–0,28`).
+
+2. **Alle RQ2-Prior-Schlussfolgerungen bleiben unter Sinkhorn und RBF-MMD erhalten (kein Fourier-Artefakt)** ([rq2_nonfourier_contrasts.csv](section7a_nonfourier_panels/rq2_nonfourier_contrasts.csv), [fig_rq2_nonfourier_comparison.png](section7a_nonfourier_panels/fig_rq2_nonfourier_comparison.png)):
+   - Über alle 80 gepaarten Kontraste (`4` Netze × `2` Baselines × `5` Regime × `2` Panels) stimmen `sinkhorn_32` in **75/80** und `mmd_64` in **74/80** Fällen in der Richtung mit `E_arclen` überein; bei allen Kontrasten mit `E_arclen` `p_raw < 0,05` beträgt die Richtungsübereinstimmung **59/59 (100 %)** für beide Nicht-Fourier-Metriken.
+   - Gepaartes Median-Verhältnis `dit630 / Baseline` (`< 1` besser für `dit630`, `[95-%-KI]`):
+     - **`dit630 / ray`:** auf **24/24** VAL- und **25/25** CONF25-Dichten besser unter Sinkhorn (`N1_S1` `0,091 / 0,090`, `N16_A25` `0,169 / 0,194`, `N16_A100` `0,347 / 0,287`, `N16_A1000` `0,834 / 0,717`) und MMD (`0,447 / 0,417` bis `0,937 / 0,898`, alle `p_raw ≤ 0,0087`).
+     - **`dit630 / tsp_fill` (CONF25):** roh `N1_S1` kein Vorteil (`1,240` Sinkhorn, `1,001` MMD, `1,217` `E_arclen`), nach 25 und 100 Adam-Schritten (`N = 16`) konsistent vor `tsp_fill` (`A100`: `0,807` [0,730; 0,972] Sinkhorn `18/25`, `0,947` [0,866; 0,986] MMD `17/25`, `0,761` `E_arclen` `17/25`), bei `A1000` Angleichung (`0,974` / `0,971` / `1,020`). Auf VAL bei `A25` und `A100` jeweils `p_raw ≤ 0,014` (`19–20/24` besser unter allen vier Maßen).
+3. **Vollständige 25-Formen-Panels und Mean/Median/Max-Übersichten (Auftrag §2):**
+   - RQ2-Panels (alle 25 Formen, Saat 0, `dit630@0` vs. `dit630+A100`): [fig_panel25_rq2_val.png](section7a_nonfourier_panels/fig_panel25_rq2_val.png) und [fig_panel25_rq2_conf25.png](section7a_nonfourier_panels/fig_panel25_rq2_conf25.png); vollständige Mean/Median/Max-Tabelle über alle 25 Formen: [table_panel25_rq2_stats.csv](section7a_nonfourier_panels/table_panel25_rq2_stats.csv).
+
 ## Reproduktion
 
 ```powershell
@@ -157,4 +182,7 @@ $k = 'Kontext/2026-12-19_autonome_forschung'
 # Section 7a family stratification (VAL + CONF25)
 $env:CUDA_VISIBLE_DEVICES = '-1'; $env:PYTORCH_NVML_BASED_CUDA_CHECK = '1'
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_families_and_failures.py all --out $k/section7a_families_failures
+# Section 7a non-Fourier metric check (Sinkhorn/MMD) & 25-shape panels (VAL + CONF25)
+.venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_nonfourier_and_panels.py all --out $k/section7a_nonfourier_panels
+.venv/Scripts/python.exe -m pytest -q thesis_architecture/research_2026_12/tests/test_nonfourier_and_panels.py
 ```

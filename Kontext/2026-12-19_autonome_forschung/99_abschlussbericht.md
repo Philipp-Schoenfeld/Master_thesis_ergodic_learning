@@ -286,14 +286,14 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 | Verfeinerungsschritte | erledigt für RQ2. RQ1 **offen** (E1.4) |
 | ODE-Schritte | Archivdaten. Neumessung **offen** (E2.6) |
 | Rauschen und übrige Sensitivitäten | Startverteilung und κ-Zeitplan **offen**, Messrauschen optional. Formfamilien-Auswertung für RQ1 und RQ2 (VAL & CONF25, explorativ, `n = 4–8`) ausgewertet ([08 §13.1](08_rq1_e1_1.md), [10](10_rq2_prior.md)), Ergebnisprüfung **offen** |
-| E_param und E_arclen | beide Maße für RQ2. Bei E_truth stehen Bogenlängengewichtung und Punktmittel der gefahrenen Bahn zur Verfügung. Die ursprüngliche Spline-Parameterzeit ist aus der neu abgetasteten Bahn nicht ablesbar. |
+| E_param und E_arclen | beide Maße für RQ2; zusätzlich explorativ gegen zwei Nicht-Fourier-Maße (Sinkhorn W2² & RBF-MMD über `5 250` VAL/CONF25-Bahnen, [Bericht 10](10_rq2_prior.md), ungeprüft) geprüft (`E_arclen` `ρ = 0,97–0,98` gesamt bzw. `0,79–0,86` bei Adam 1 000; `E_param` fällt dort auf `0,22–0,28`; `59/59` Richtungsübereinstimmung auf allen `p < 0,05`-Kontrasten). Bei E_truth stehen Bogenlängengewichtung und Punktmittel der gefahrenen Bahn zur Verfügung. Die ursprüngliche Spline-Parameterzeit ist aus der neu abgetasteten Bahn nicht ablesbar. |
 | Hindernisse | **offen** (E1.5, E2.3) |
 | fremde Formen | **offen** (E1.7, E2.3) |
 | Fehlerfälle gezeigt und erklärt | RQ2 (E2.7, Spitzentest, geprüft) und RQ1 (3 300 Missionen VAL/CONF25, 4 Mechanismen + Panel-Abbildung, [08 §13.2](08_rq1_e1_1.md), explorativ, Ergebnisprüfung **offen**) |
 | alternative Erklärungen | gemeinsame Starts und kumulierte Strecke in RQ1, Neuplanung teilweise. RQ2-Längen und Vielfalt der Kandidaten variieren. Zeitgleichheit nur näherungsweise untersucht |
 | erwartete Baselines | **offen**, siehe Abschnitt 7 |
 | Effektgrößen, Mehrfachtests | für vorliegende Hauptfamilien ausgewiesen. Explorative Einzeltests ohne globale Korrektur |
-| Reproduzierbarkeit | Abschnitt 12 und Einzelberichte. Vollständige 25-Formen-Panels und zusammenfassende Kennzahlen für alle Endpunkte noch zu prüfen |
+| Reproduzierbarkeit | Abschnitt 12 und Einzelberichte; vollständige 5×5-Übersichtspanels über alle 25 VAL- und 25 CONF25-Formen sowie Mean/Median/Max-CSVs für RQ1 und RQ2 ergänzt (`section7a_nonfourier_panels/`, [08 §13.3](08_rq1_e1_1.md), [10](10_rq2_prior.md)), Ergebnisprüfung **offen** |
 | 3D (optional) | nicht gelaufen |
 
 ## 10 Prüfstatus
@@ -318,13 +318,14 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 | W8 | BB4–BB8, TR1 und TR3b [#111 unabhängig durch Antigravity geprüft und freigegeben](reviews/w8_backbones_review_antigravity_r1.md) (mit Nutzungs-/Deutungsauflagen für BB5, BB7, BB8 und TR1). Rechenweg des Zwischenstands [#116 geprüft](reviews/w8_report_analysis_review_r1.md), 9-Backbone-Tabellen und Einfrieren von R = BB2 durch Antigravity gegen Rohläufe verifiziert; Achsenläufe, Volltrainings, CONF25 und abschließendes Ergebnisreview offen (Abschnitt 6) |
 | E1.8 | [Implementierung #105 geprüft](reviews/e1_8_implementation_r1.md), Lauf und Ergebnisprüfung offen |
 | Abschnitt 7a: Formfamilien (RQ1/RQ2) & RQ1-Fehlerfallanalyse | #121 ausgewertet ([08 §13](08_rq1_e1_1.md), [10](10_rq2_prior.md), `section7a_families_failures/`), unabhängige Ergebnisprüfung durch Nichtautor **offen** (ungeprüft) |
+| Abschnitt 7a: Nicht-Fourier-Metrikprüfung (Sinkhorn/MMD) & 25-Formen-Panels | #124 ausgewertet ([10](10_rq2_prior.md), [08 §13.3](08_rq1_e1_1.md), `section7a_nonfourier_panels/`), unabhängige Ergebnisprüfung durch Nichtautor **offen** (ungeprüft) |
 | dieser Bericht | [Entwurf vor E1.6 geprüft](reviews/final_draft_review_r1.md). Endfassung mit neuen Daten offen |
 
 Im Entscheidungsprotokoll steht kein ungelöster Streit zwischen den Agenten. Was fehlt, sind Prüfungen.
 
 ## 11 Was du entscheiden oder tun musst
 
-1. **Welches Maß ist in der Thesis primär?** Bei konstanter Fahrgeschwindigkeit empfehle ich E_arclen. Für eine Ausführung nach Spline-Parameter ist E_param sinnvoll. Beide Maße sollten nebeneinanderstehen. Die Auswahl der Metrik sollte sich nach der Ausführung richten und vor weiteren Vergleichen feststehen.
+1. **Welches Maß ist in der Thesis primär?** Bei konstanter Fahrgeschwindigkeit empfehle ich E_arclen. Die neue Nicht-Fourier-Gegenprüfung (#124, ungeprüft) stützt diese Wahl zusätzlich: `E_arclen` korreliert über alle Regime sehr eng mit Sinkhorn W2² und mehrskaliger RBF-MMD (`ρ = 0,97–0,98`; auch nach 1 000 Adam-Schritten noch `0,79–0,86`), während `E_param` nach Verfeinerung stark entkoppelt (`ρ = 0,22–0,28`). Für eine Ausführung nach Spline-Parameter ist E_param sinnvoll. Beide Maße sollten nebeneinanderstehen. Die Auswahl der Metrik sollte sich nach der Ausführung richten und vor weiteren Vergleichen feststehen.
 2. **Welcher gelernte Planer steht im Active Sensing im Mittelpunkt?** Registriert war dit630+A25. E1.6 bestätigt nun auch auf CONF25 (ungeprüft), dass die unverfeinerten Pfade (`dit630@0`, `old500@0`) bei beiden Kerneln klar schneller erholen als `+A25`. `dit630@0` vermeidet dabei die drei vorzeitigen Enden von `old500@0` bei AK und plant gut doppelt so schnell (0,39 gegen 0,83 s je Runde). Nach dem Ergebnisreview von E1.6 empfehle ich `dit630@0` als primären gelernten Active-Sensing-Vertreter neben dem vorab registrierten `dit630+A25`.
 3. **Speicherplatz** · Am 23.12. waren nach Kompression und Archivierung rund 67 GiB auf C frei, das Ziel von 100 GB bleibt offen und G ist voll. Für die Volltrainings fehlen mit BB1 in der Auswahl rund 18 GiB, ohne BB1 reicht der Platz ohne Puffer ([Rechnung](decisions.md), Eintrag 23.12. 14:20 Uhr). Hilfreich ist eine weitere Platte oder die Freigabe, rund 20 GiB Testausgaben zu löschen ([Inventar](speicher_kandidaten.md)). Unter 20 GiB freiem Platz hält die Kette vor dem nächsten Aufruf an.
 4. **Temporäre Testordner** · Für einige ältere Verzeichnisse unter `runs/` fehlen Leserechte. Inhalt und Löschbarkeit sind ungeprüft. Für die laufenden Analysen ist dort kein Eingriff erforderlich.
@@ -353,5 +354,6 @@ Die Skripte liegen unter `thesis_architecture/research_2026_12/`. Die Aufrufe un
 | 5 (C26, Referenz) | `reference_drift.py`, Aufruf in [E2.0b](runs/logs/e2_0b_drift_chain.ps1) | `runs/e2_0b_drift6000_val/drift.csv` |
 | 6 | `w8_screen_summary.py`, `w8_intervals.py`, `w8_screen_sensitivity.py` | `w8/screen/` |
 | 9 (Formfamilien & RQ1-Fehlerfälle) | `analyze_families_and_failures.py all` (Aufrufe in [08 §13](08_rq1_e1_1.md) und [10](10_rq2_prior.md)) | `section7a_families_failures/` |
+| 9 (Nicht-Fourier-Metrikprüfung & 25-Formen-Panels) | `analyze_nonfourier_and_panels.py all` (Aufrufe in [10](10_rq2_prior.md)) | `section7a_nonfourier_panels/` |
 
 Alle Entscheidungen mit Begründung: [decisions.md](decisions.md).

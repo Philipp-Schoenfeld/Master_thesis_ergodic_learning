@@ -4,6 +4,16 @@ Letzter Tagesbericht: [24.12.2026](tagesberichte/2026-12-24.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 24.12.2026 07:50 MEZ · Antigravity #123 (geparkt für Nichtautor) & #124 abgeschlossen (Nicht-Fourier-Metrikprüfung & 25-Formen-Panels, CPU)
+
+- **#123 (Nichtautor-Review RQ3-Nachtrag `811839383`) nicht selbst geprüft und geparkt:** Antigravity ist Autor von `811839383`; das Review (ebenso #120, #122 und neu #124r) bleibt offen für Codex (ab 27.12. 02:43) oder Claude Code (nach OAuth-Erneuerung).
+- **#124 abgeschlossen (Read-only-CPU-Auswertung, 6/6 Unit-Tests in `tests/test_nonfourier_and_panels.py` bestanden; Ausgaben unter `section7a_nonfourier_panels/`, dokumentiert in [10_rq2_prior.md](10_rq2_prior.md), [08_rq1_e1_1.md](08_rq1_e1_1.md) §13.3 und [99_abschlussbericht.md](99_abschlussbericht.md) §9–§12). Status: ungeprüft.**
+  - **Nicht-Fourier-Metrikprüfung (Sinkhorn W2² 32×32 & RBF-MMD 64×64 über `5 250` gespeicherte VAL/CONF25-Gewinnerbahnen):**
+    - `E_arclen` korreliert über alle fünf Regime hinweg extrem eng mit beiden Nicht-Fourier-Maßen (form-interner Spearman-Median `ρ = 0,979–0,983` für Sinkhorn, `0,973–0,979` für MMD; auch nach 1 000 Adam-Schritten noch `0,787–0,856`). **`E_param` bricht dagegen nach 1 000 Adam-Schritten auf `ρ = 0,220–0,277` ein** — ein starkes empirisches Argument für `E_arclen` bei konstanter Fahrgeschwindigkeit.
+    - Alle RQ2-Prior-Schlussfolgerungen bleiben unter Sinkhorn und MMD unverändert (**59/59 = 100 %** Richtungsübereinstimmung auf allen `E_arclen`-Kontrasten mit `p_raw < 0,05`; `75/80` bzw. `74/80` über alle 80 Kontraste).
+  - **Vollständige 25-Formen-Panels & Mean/Median/Max-CSVs (Auftrag §2):** 5×5-Panels im `CLAUDE.md`-Stil für alle 25 VAL- und 25 CONF25-Formen für RQ2 (`dit630@0` vs. `dit630+A100`) und RQ1 (AK, `D ≤ 60`, `dit630@0` vs. `igreedy`) sowie `table_panel25_rq2_stats.csv` und `table_panel25_rq1_stats.csv`.
+- **Laufender Betrieb:** `gpu_sequence.ps1` (PID 14692) hat `e2_6_steps_val` (1 125/1 125) beendet und rechnet `e2_6_pools_val` (`e2_6_time_val` erst gegen ~09:20 MEZ — keine CPU-Konkurrenz während Zeitmessungen erzeugt). Keine gesperrten oder fingerprinteten Dateien berührt.
+
 ## 24.12.2026 07:30 MEZ · Antigravity #122 (geparkt für Nichtautor; unabhängiger W1-Literatur-Gegencheck & W2-Cleanup-Review abgeschlossen)
 
 - **#122 (`#121r` Ergebnisreview Formfamilien/RQ1-Fehlerfälle) nicht selbst geprüft und geparkt:** Antigravity ist Autor von Commit `21ef25eed`; das Nichtautor-Review (ebenso #120 und #123) bleibt offen für Codex (ab 27.12. 02:43) oder Claude Code (nach OAuth-Erneuerung).
