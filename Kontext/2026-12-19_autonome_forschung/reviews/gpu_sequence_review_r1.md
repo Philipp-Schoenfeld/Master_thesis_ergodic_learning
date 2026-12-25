@@ -5,8 +5,8 @@
 
 > **Zweiteiliger Status:**  
 > - **Teil 1 (Skript- und Selbsttestprüfung vor Stufenstart, 23.12.2026 11:58 MEZ): Freigegeben ohne Eingriff in die laufende Instanz (PID 14692).** Kein blockierender Fehler gefunden.  
-> - **Teil 2a (Zwischenprüfung der abgeschlossenen Stufen `w6_v2`, `probe`, `e2_6_steps`, `e2_3_ood`, `e2_3_obs`, `e1_4` und Start `e1_5`, Stand 25.12.2026 17:15 MEZ): Ohne Befund bestanden** (`m1`, `n1`, `m2`, `m4` vollständig verifiziert, 0 s Überlappung zwischen allen GPU-Stufen).  
-> - **Teil 2b (Abschlussprüfung der verbleibenden Stufen `e1_5` Ende bis `e1_8`): offen** bis zum Abschluss aller Stufen (erwartet ~26.12.2026 17:00 Uhr). Aufgabe `#117` bleibt bis zum Abschluss von Teil 2b offen.
+> - **Teil 2a (Zwischenprüfung der abgeschlossenen Stufen `w6_v2`, `probe`, `e2_6_steps`, `e2_3_ood`, `e2_3_obs`, `e1_4` sowie `e1_5`-Stopp/W8-Übergabe, Stand 25.12.2026 23:55 MEZ): Ohne Befund bestanden** (`m1`, `n1`, `m2`, `m4` vollständig verifiziert, 0 s Überlappung zwischen allen GPU-Stufen inkl. Übergang zu `w8_axis_chain.ps1`).  
+> - **Teil 2b (Abschlussprüfung der verbleibenden Stufen `e1_5` nach Neustart, `w6_v3`, `e1_8` und `w8_axis_chain.log`): offen** bis zum Abschluss aller Stufen (erwartet ~26.12.2026 spät / 27.12. früh). Aufgabe `#117` bleibt bis zum Abschluss von Teil 2b offen.
 
 ---
 
@@ -66,8 +66,8 @@ Geprüft wurden `gpu_sequence.log`, `e1_6_conf_chain.log`, `e1_6_followup.log`, 
 | **Stufe 4: `e2_3_ood`** | `16:05:13` → `19:59:24` (Exit `0`; Sequencer `20:01:19`) | `e2_3_ref_stress` (`16:07:13`–`17:31:02`, Exit `0`, `126/126`), `Wait-Free` (`120 s`), `e2_3_stress` (`17:33:03`–`19:58:59`, Exit `0`, `1 512/1 512`), `analyze_e2_ext.py ood` bis `19:59:24` (Exit `0`). Keine Überlappung mit `e2_6_steps` (`16:04:35`, 38 s Abstand) oder `e2_3_obs` | **OK** |
 | **Stufe 5: `e2_3_obs`** | `20:01:19` → `00:44:48` (Exit `0`; Sequencer `00:45:26`) | Alle vier Layouts inkl. `8×1000`-Referenzen (`100/100`) und Kurven (`1 200/1 200` Zellen) mit `120 s` `Wait-Free`-Abstand: `narrow_gate` (`20:03:31–21:13:53`), `diagonal_barrier` (`21:15:54–22:22:58`), `u_trap` (`22:24:58–23:42:07`), `dice6` (`23:44:07–00:44:29`) sowie `analyze_e2_ext.py obs` (`00:44:29–00:44:48`, Exit `0`). Keine Überlappung mit `e2_3_ood` oder `e1_4` | **OK** |
 | **Stufe 6: `e1_4`** | `00:45:26` → `16:53:50` (Exit `0`; Sequencer `16:55:43`) | `120 s` `Wait-Free`-Abstand vor `e1_4_factorial_val` (`00:47:37`–`14:34:00`, Exit `0`, `1 650/1 650` Missionen, 0 konkurrierende Runden); `analyze_e1.py` (`8 108 s`) + `analyze_e1_factorial.py` bis `16:53:48` (Exit `0`). Keine Überlappung mit `e2_3_obs` oder `e1_5` | **OK** |
-| **Stufe 7: `e1_5` (laufend)** | Start `16:55:43` (`e1_0_href_val_dice6`) | Sauberer Stufenwechsel nach Ende von `e1_4` (`16:53:50`); keine zweite Kette aktiv | **läuft planmäßig** |
-| **`w8_axis_after_sequence.ps1` & Lock** | Wartet seit `23.12. 13:39:58` | Wartet unverändert auf `gpu_sequence.log.exitcode`; keine zwei GPU-Jobs überlappten | **OK** |
+| **Stufe 7: `e1_5` (Versuch 1: `H_ref` fertig, Stopp Exit `2`)** | `16:55:43` → `18:09:11` (Exit `2`; Sequencer `18:09:47` Exit `3`) | `e1_0_href_val_dice6` lief vollständig (`300/300`, `71,0 min`, `all_below_prior = true`, `n_spread_ok = 49/50`: nur `rbf:rand_gmm_complex_0` `0,137 > 0,10` durch kleinstes `H0` + reines Messrauschen, siehe `decisions.md` 25.12. 23:55). Der Qualitäts-Guard griff exakt wie vorgesehen, entfernte `e15.request` im `finally` und stoppte `gpu_sequence.ps1` sauber mit Exit `3`. | **OK (Guard gegriffen)** |
+| **`w8_axis_after_sequence.ps1` & `w8_axis_chain.ps1`** | Tor offen `18:10:12` (25 s *nach* Sequencer-Ende `18:09:47`); `TR3a-s43`, `CE1-s42`, `CE5-s42` fertig, `CE3-s42` ab `23:25:30` | Genau wie im Skriptkommentar vorgesehen übernahm `w8_axis_chain.ps1 -IncludeTR1` die freie GPU ohne jede Überlappung (`0 s`). Nach Dokumentation der 1/50-Streuungsausnahme wird `gpu_sequence.ps1` neu gestartet und nutzt `gpu_queue`, sodass `w8_axis_chain.ps1` nach `CE3-s42` sauber pausiert. | **OK** |
 
 ---
 

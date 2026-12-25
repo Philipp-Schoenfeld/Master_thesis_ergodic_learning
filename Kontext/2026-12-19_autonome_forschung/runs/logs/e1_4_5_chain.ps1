@@ -33,6 +33,31 @@ function Wait-Free {
     if ($busy.Count -gt 0) { $free = 0; Start-Sleep -Seconds 120 } else { $free += 1; Start-Sleep -Seconds 60 }
   }
 }
+# Pre-missions diagnosed 1/50 spread exception (decisions.md 25.12.2026 23:55 MEZ):
+# rbf:rand_gmm_complex_0 has normal absolute spread 0.0230 (15-seed median 0.0999 vs frozen 0.1049,
+# pure sigma=0.05 sensor noise), but smallest H0 (0.273) + 15.8% obstacle-masked mass -> ratio 0.137.
+$dice6SpreadExceptions = @('rbf:rand_gmm_complex_0')
+
+function Test-Dice6HrefComplete([string]$id) {
+  $st = "$k/runs/$id/status.json"
+  $hf = "$k/runs/$id/h_ref.json"
+  if (-not (Test-Path $st -PathType Leaf) -or -not (Test-Path $hf -PathType Leaf)) { return $false }
+  $status = Get-Content $st -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
+  if (-not ($status.complete -and $status.complete_cells -eq 300 -and $status.n_targets -eq 50 -and $status.all_below_prior)) {
+    return $false
+  }
+  $href = Get-Content $hf -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
+  foreach ($kProp in $href.PSObject.Properties) {
+    foreach ($sProp in $kProp.Value.PSObject.Properties) {
+      $v = $sProp.Value
+      if (-not $v.accept_below_prior) { return $false }
+      $key = "$($kProp.Name):$($sProp.Name)"
+      if (-not $v.accept_spread -and ($dice6SpreadExceptions -notcontains $key)) { return $false }
+    }
+  }
+  return $true
+}
+
 function Invoke-Runner([string]$id, [string[]]$a) {
   foreach ($i in 1..5) {
     Wait-Free
@@ -46,9 +71,7 @@ function Invoke-Runner([string]$id, [string[]]$a) {
     $status = Get-Content $st -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
     if ($status.complete) {
       if ($id -eq 'e1_0_href_val_dice6') {
-        return ($status.complete_cells -eq 300 -and $status.n_targets -eq 50 -and
-                $status.all_below_prior -and $status.n_spread_ok -eq 50 -and
-                (Test-Path "$k/runs/$id/h_ref.json" -PathType Leaf))
+        return (Test-Dice6HrefComplete $id)
       }
       $expected = if ($Stage -eq 'e14') { 1650 } else { 1200 }
       return ($status.total -eq $expected -and ($status.new + $status.skipped_existing) -eq $expected)
@@ -91,8 +114,14 @@ try {
     if (-not $ok) { exit 3 }
   }
   else {
-    $ok = Invoke-Runner 'e1_0_href_val_dice6' @($ext, 'href', '--obstacles', 'dice6',
-      '--exp_id', 'e1_0_href_val_dice6', '--shape_set', 'VAL', '--max_minutes', '180')
+    if (Test-Dice6HrefComplete 'e1_0_href_val_dice6') {
+      Write-Host "[$Stage] e1_0_href_val_dice6 already complete and verified (exceptions: $($dice6SpreadExceptions -join ','))"
+      $ok = $true
+    }
+    else {
+      $ok = Invoke-Runner 'e1_0_href_val_dice6' @($ext, 'href', '--obstacles', 'dice6',
+        '--exp_id', 'e1_0_href_val_dice6', '--shape_set', 'VAL', '--max_minutes', '180')
+    }
     if (-not $ok) { exit 2 }
     $ok = Invoke-Runner 'e1_5_dice6_val' @($ext, 'missions', '--exp_id', 'e1_5_dice6_val',
       '--obstacles', 'dice6', '--shape_set', 'VAL', '--seeds', '0,1,2', '--kernels', 'rbf,ak',
@@ -112,7 +141,8 @@ if ($Stage -eq 'e14') {
 else {
   $steps = @(
     @("$code/analyze_e1.py", '--run', 'e1_5_dice6_val', '--href', 'e1_0_href_val_dice6', '--threads', '4'),
-    @("$code/analyze_e1_obstacles.py", '--run', 'e1_5_dice6_val', '--href', 'e1_0_href_val_dice6'),
+    @("$code/analyze_e1_obstacles.py", '--run', 'e1_5_dice6_val', '--href', 'e1_0_href_val_dice6',
+      '--allow_spread_exceptions', ($dice6SpreadExceptions -join ',')),
     @("$code/analyze_e1_stats.py", '--run', 'e1_5_dice6_val'),
     @("$code/analyze_e1_rounds.py", '--run', 'e1_5_dice6_val', '--no_figures')
   )

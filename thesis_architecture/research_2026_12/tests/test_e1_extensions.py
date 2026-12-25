@@ -233,6 +233,40 @@ def test_survey_requires_both_spacings_shared_starts_and_fresh_reference():
         obs.check_survey(rows, ext.asr.freeze(rows), ['A'])
 
 
+def test_survey_spread_exception_is_opt_in_and_strict():
+    rows = [dict(kernel=k, shape=s, seed=j, spacing=h, H0=0.6, H=0.1 + h,
+                 start_x=0.1 + j / 10, start_y=0.5)
+            for k in fac.base.KERNELS for s in ('A', 'B') for h in ext.asr.SPACINGS for j in range(3)]
+    # Induce a spread failure only on rbf:A (spacing_used=0.025) while keeping H_ref < H0.
+    for r in rows:
+        if r['kernel'] == 'rbf' and r['shape'] == 'A' and r['spacing'] == 0.025 and r['seed'] == 2:
+            r['H'] = 0.25
+    ref = ext.asr.freeze(rows)
+    assert not ref['rbf']['A']['accept_spread'] and ref['rbf']['A']['accept_below_prior']
+    assert ref['ak']['A']['accept_spread'] and ref['rbf']['B']['accept_spread']
+    # Default rejects any spread failure.
+    with pytest.raises(ValueError, match='criteria'):
+        obs.check_survey(rows, ref, ['A', 'B'])
+    # Explicit allowlist permits only rbf:A.
+    allow = obs.parse_spread_exceptions('rbf:A')
+    assert allow == {('rbf', 'A')}
+    assert obs.check_survey(rows, ref, ['A', 'B'], allow_spread_exceptions=allow)['A', 1] == (0.2, 0.5)
+    # Wrong or unknown target still fails.
+    with pytest.raises(ValueError, match='criteria'):
+        obs.check_survey(rows, ref, ['A', 'B'], allow_spread_exceptions={('rbf', 'B')})
+    with pytest.raises(ValueError, match='unknown spread exception'):
+        obs.check_survey(rows, ref, ['A', 'B'], allow_spread_exceptions={('rbf', 'Z')})
+    with pytest.raises(ValueError, match='kernel:shape'):
+        obs.parse_spread_exceptions('bad_token')
+    # Even an allowed target still fails if accept_below_prior is violated.
+    bad_prior = copy.deepcopy(rows)
+    for r in bad_prior:
+        if r['kernel'] == 'rbf' and r['shape'] == 'A':
+            r['H'] = 0.65
+    with pytest.raises(ValueError, match='criteria'):
+        obs.check_survey(bad_prior, ext.asr.freeze(bad_prior), ['A', 'B'], allow_spread_exceptions=allow)
+
+
 def test_dice6_survey_geometry_for_all_val_starts(ctx_obst):
     obst = ctx_obst.obst
     survey = ext.detour_boustrophedon(obst)

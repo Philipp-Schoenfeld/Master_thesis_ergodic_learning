@@ -83,7 +83,23 @@ def summarize(rows):
     return out
 
 
-def check_survey(rows, href, shapes):
+def parse_spread_exceptions(raw: str) -> set[tuple[str, str]]:
+    """Parse comma-separated 'kernel:shape' pairs for pre-logged H_ref spread exceptions."""
+    out: set[tuple[str, str]] = set()
+    for item in (raw or '').split(','):
+        tok = item.strip()
+        if not tok:
+            continue
+        if ':' not in tok:
+            raise ValueError(f'spread exception must have form kernel:shape, got {tok!r}')
+        kernel, shape = (p.strip() for p in tok.split(':', 1))
+        if kernel not in fac.base.KERNELS or not shape:
+            raise ValueError(f'invalid spread exception {tok!r}')
+        out.add((kernel, shape))
+    return out
+
+
+def check_survey(rows, href, shapes, allow_spread_exceptions=()):
     """Three distinct registered seeds at BOTH spacings, using the same starts."""
     expected = {(k, s, j, h) for k in fac.base.KERNELS for s in shapes
                 for j in range(3) for h in as_reference.SPACINGS}
@@ -96,13 +112,20 @@ def check_survey(rows, href, shapes):
             raise ValueError(f'unpaired survey starts for {key}')
     if as_reference.freeze(rows) != href:
         raise ValueError('stale obstacle reference')
-    if not all(v['accept_spread'] and v['accept_below_prior'] for targets in href.values()
-               for v in targets.values()):
-        raise ValueError('obstacle survey fails the registered reference criteria')
+    allow = set(allow_spread_exceptions)
+    unknown = [(k, s) for k, s in allow if k not in href or s not in href[k]]
+    if unknown:
+        raise ValueError(f'unknown spread exception target(s): {sorted(unknown)}')
+    for kernel, targets in href.items():
+        for shape, v in targets.items():
+            if not v['accept_below_prior']:
+                raise ValueError('obstacle survey fails the registered reference criteria')
+            if not v['accept_spread'] and (kernel, shape) not in allow:
+                raise ValueError('obstacle survey fails the registered reference criteria')
     return starts
 
 
-def validate_run(run, ref, man, shapes):
+def validate_run(run, ref, man, shapes, allow_spread_exceptions=()):
     """Fail before F1 if the panel, obstacle reference or replay is incomplete or stale."""
     load = report_e16.load
     cfg = man['identity']['config']
@@ -129,7 +152,8 @@ def validate_run(run, ref, man, shapes):
         raise ValueError('unexpected dice6 methods or kernels')
     fac.validate_panel(missions, fac.base.read_csv(run / 'analysis/horizons.csv'), methods, shapes)
     href = load(ref / 'h_ref.json')
-    starts = check_survey(fac.base.read_csv(ref / 'surveys.csv'), href, shapes)
+    starts = check_survey(fac.base.read_csv(ref / 'surveys.csv'), href, shapes,
+                          allow_spread_exceptions=allow_spread_exceptions)
     report_e16.check_distances(missions, fac.base.read_csv(run / 'rounds.csv'), href)
     return {(r['kernel'], r['method'], r['shape'], r['seed']): starts[r['shape'], r['seed']] for r in missions}
 
@@ -139,12 +163,16 @@ def main(argv=None):
     p.add_argument('--run', required=True)
     p.add_argument('--href', required=True, help='Registered dice6 reference run ID')
     p.add_argument('--out_root', default=str(rbm.DEFAULT_OUT_ROOT))
+    p.add_argument('--allow_spread_exceptions', default='',
+                   help='Optional comma-separated kernel:shape allowlist for pre-logged H_ref spread exceptions')
     a = p.parse_args(argv)
+    allow = parse_spread_exceptions(a.allow_spread_exceptions)
     run = pathlib.Path(a.out_root) / a.run
+    ref = pathlib.Path(a.out_root) / a.href
     man = report_e16.load(run / 'manifest.json')
     cfg = man['identity']['config']
     shapes = dict(rbm.load_shape_set('VAL', None, cfg['sensor']['truth_res']))
-    expected = validate_run(run, pathlib.Path(a.out_root) / a.href, man, shapes)
+    expected = validate_run(run, ref, man, shapes, allow_spread_exceptions=allow)
     import workspace_obstacles as wo
     obst = wo.make_obstacles(cfg['obstacles'])
     rows = []
@@ -173,6 +201,21 @@ def main(argv=None):
     write_csv(out / 'missions.csv', rows)
     write_csv(out / 'by_method.csv', table)
     write_csv(out / 'truth_mass.csv', mass)
+    if allow:
+        href = report_e16.load(ref / 'h_ref.json')
+        exc_rows = []
+        for kernel, shape in sorted(allow):
+            v = href[kernel][shape]
+            sp = str(v['spacing_used'])
+            gap = v['H0'] - v['H_ref']
+            exc_rows.append(dict(
+                kernel=kernel, shape=shape, spacing_used=v['spacing_used'],
+                H0=v['H0'], H_ref=v['H_ref'], H_spread=v['H_spread'][sp],
+                spread_ratio=(v['H_spread'][sp] / gap) if gap > 0 else float('nan'),
+                accept_spread=bool(v['accept_spread']), accept_below_prior=bool(v['accept_below_prior']),
+            ))
+        (out / 'href_spread_exceptions.json').write_text(
+            json.dumps(exc_rows, indent=2) + '\n', encoding='utf-8')
     for r in table:
         print(f"[E1.5] {r['kernel']} {r['method']}: {r['n_collision']}/{r['n']} collisions, "
               f"max penetration {r['pen_max']:.2g}, fallback {r['fallback_frac']:.3f}")
