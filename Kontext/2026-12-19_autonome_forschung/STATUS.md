@@ -4,6 +4,16 @@ Letzter Tagesbericht: [25.12.2026](tagesberichte/2026-12-25.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 25.12.2026 17:45 MEZ · Antigravity · E1.6-Sun (CONF25-Bestätigung Sun FM-Stein & S20-Budgetablation) präregistriert, implementiert & auf CPU getestet (vor Start von E1.5-Missionen)
+
+- **Offene Nichtautor-Reviews weiterhin sauber geparkt:** Alle offenen Reviews von Antigravity-Commits (u. a. `#120`, `#122`, `#123`, `#125`–`#130`, E2.6/E2.3/W6-V2/E1.4 sowie die neuen Vorbereitungspakete) warten weiter auf Codex (ab `27.12. 02:43`) oder Claude Code. Kein Selbst-Review durchgeführt.
+- **Laufende GPU-Folge (`gpu_sequence.ps1`, PID 14692) planmäßig und ohne Zeitmessungs-Überlappung:** `e1_0_href_val_dice6` steht um `17:42 MEZ` bei **`243/300`** (`H_ref`-Referenzvermessung ohne Planungszeitmessung, Abschluss ca. **`18:08 MEZ`**; unmittelbar danach starten erst die `1 200` `dice6`-Missionen `e1_5_dice6_val` bis ca. **`26.12. 05:30–07:30 MEZ`**, gefolgt von `w6_v3`, `e1_8` und `w8_axis_after_sequence.ps1`, PID 32168). Frei auf `C:` **`64,48 GiB`**; keine zweite GPU-Kette gestartet.
+- **E1.6-Sun (CONF25-Bestätigung des E1.4-Sun-FM-Stein-Durchbruchs + `dit630+S20`-Budgetablation) vollständig präregistriert, implementiert & getestet (ohne Änderung gesperrter/fingerprinteter Module; Status: vorbereitet, ungeprüft):**
+  - Nutzt das bereits in `#91` freigegebene `run_blind_extensions.py` unverändert (`dit630+S60`, `lin+S60`, `dit630+S20` auf allen 25 CONF25-Formen × 2 Kernel × 3 Seeds = `450` Missionen, ~`5,7 h` GPU, ~`0,5 GiB`, 1-zu-1 gepaart mit `e1_6_conf` und `e1_0_href_conf/h_ref.json`).
+  - **Präregistrierung ([decisions.md](decisions.md) 25.12. 17:44 MEZ) vor Erhebung jeglicher CONF25-Sun-Daten:** 3 Holm-Familien (`F-E16-SUN-RMDT` 7 einseitige Tests, `F-E16-SUN-ETRUTH` 4 Tests mit konservativer `p1`-Kurzfenster-Wache, `F-E16-SUN-S20` 4 Tests) plus deterministische Annahmeregeln (`confirm_sun_breakthrough`, `confirm_s20_fast_preset` mit `≥ 40 %` Zeitreduktion).
+  - **Code & Tests:** `thesis_architecture/research_2026_12/analyze_e16_sun.py`, `tests/test_e16_sun.py` (**5/5 bestanden** auf CPU inkl. bitidentischem `|Δ| = 0,0` `E_truth(60)`-Abgleich direkt aus gespeicherten `e1_6_conf`-NPZs gegen `stats_truth/e_truth.csv`) und `runs/logs/e1_6_sun_chain.ps1` (`-DryRun` bestanden; Gate auf `gpu_sequence.log.exitcode`, `gpu_queue`, 20-GiB-Guard; **nicht gestartet** vor Nichtautor-Implementierungsreview).
+- **Nächster Schritt:** Ab jetzt strikt **keine CPU-Last mehr** während der bevorstehenden `1 200` `e1_5_dice6_val`-Missionen (`wait_minutes: 720`, bis ca. **`26.12. 05:45–07:30 MEZ`**), dann sofortige E1.5-Auswertung mit `analyze_e14_e15_report.py e15`.
+
 ## 25.12.2026 17:34 MEZ · Antigravity · E1.4-Mechanismus-Audit (`3 000` Missionen, CPU vor E1.5-Missionen): Sun FM-Stein bricht Goodhart-Falle & `RMDT90`-vs.-`E_truth`-Pareto-Front; #130 für Nichtautor geparkt
 
 - **#130 (Nichtautor-Review Plan-Nachprüfungen `593787e92`) weiterhin nicht selbst geprüft und geparkt:** Antigravity ist Autor von `593787e92`; alle offenen Nichtautor-Reviews von Antigravity-Commits warten weiter auf Codex (ab `27.12. 02:43`) oder Claude Code.
