@@ -1,6 +1,6 @@
 # Abschlussbericht: Active Sensing und gelernter ergodischer Prior
 
-**Entwurf vom 24.12.2026 nach E1.6 (CONF25) · [Zwischenstand vor E1.6 nach unabhängiger Prüfung #101 freigegeben](reviews/final_draft_review_r1.md); Ergänzungen aus E1.6 (#69, #100, #110) sind ungeprüft.** Der Prüfstatus der einzelnen Ergebnisse steht in Abschnitt 10. Offene Versuche und ungeprüfte Befunde bleiben als solche gekennzeichnet. Die Endfassung benötigt nach den Ergänzungen eine eigene Prüfung. Die ergänzende VAL-Auswertung nach Runden und der Vergleich der Informationsmaße sind [separat geprüft](reviews/e1_1f_result_review_r1.md).
+**Entwurf vom 25.12.2026 nach E1.6 (CONF25), W6 V2, E2.6 und E2.3 (OOD & Hindernisse) · [Zwischenstand vor E1.6 nach unabhängiger Prüfung #101 freigegeben](reviews/final_draft_review_r1.md); Ergänzungen ab E1.6 sind ungeprüft.** Der Prüfstatus der einzelnen Ergebnisse steht in Abschnitt 10. Offene Versuche und ungeprüfte Befunde bleiben als solche gekennzeichnet. Die Endfassung benötigt nach den Ergänzungen eine eigene Prüfung. Die ergänzende VAL-Auswertung nach Runden und der Vergleich der Informationsmaße sind [separat geprüft](reviews/e1_1f_result_review_r1.md).
 
 - **geprüft:** Ein anderer Agent hat Zahlen und Deutung freigegeben.
 - **ungeprüft:** ausgewertet, aber noch nicht unabhängig freigegeben. Nicht als gesichert zitieren.
@@ -20,6 +20,8 @@ Die [unabhängige Planprüfung](reviews/plan_review_r2.md) erfolgte nach E1.1 un
 - **Ohne Verfeinerung** liegt der Fehler einer einzelnen startprojizierten Bahn bei 7–18 % des Strahlfehlers. Gegen `tsp_fill`, eine offene Tour durch Punkte hoher Zieldichte, ist kein Vorteil nachgewiesen. (geprüft)
 - **Nach 25–100 Adam-Schritten** liegt der geschätzte Fehler von dit630 bei Auswahl aus 16 Kandidaten rund ein Viertel unter dem von `tsp_fill`. Auf neuen Formen sind nur die unbereinigten Tests für E_param signifikant. Nach 1 000 Schritten ist dort kein Vorteil nachweisbar. (geprüft, explorativ)
 - **Glattheit** · Bei einem dit630-Kandidaten steigt der Ruck nach Bogenlängen-Resampling um rund 7 % nach 25 Adam-Schritten. Nach 1 000 Schritten liegt er etwa doppelt so hoch. (geprüft, Zwischenwert explorativ)
+- **Fremde Formen (OOD) & Hindernisse (E2.3, ungeprüft)** · Auf 126 fremden Stressformen bestätigt sich `dit630` bei `N = 16, Adam@100` gegen `tsp_fill` (`0,887×`, `p_Holm = 0,0333`) und gewinnt gegen `ray` auf `42/42` Einheiten; einziger schwerer Ausfall sind große hohle Ringe (`rings/r0.4`, `7,59×`). Mit Hindernissen (4 Layouts) sind rohe Netzpfade ohne Guidance `98–100 %` unzulässig, doch nach `S2`-Politur + `N = 16, Adam@100` schlagen `unet630` (`96 %` zulässig, `p_Holm = 0,0166`) und `dit630` (`90 %`, `p_Holm = 0,0212`) selbst `tsp_fill` (`79 %`) dank Homotopie-Diversität der Flow-Pools; gekoppeltes `TSVEC β = 100` drückt die Zulässigkeit dagegen auf `50–63 %`.
+- **Schnellere Inferenz (W6 V2, ungeprüft)** · `CFG = 1` mit gecachter Konditionierung senkt die Erzeugungszeit (`N = 16`) auf `0,29–0,56×` und senkt zeitgleiches `E_arclen` (`V2b`) auf `25/25` CONF25-Formen (`0,187–0,582×`, alle `p_Holm = 8,9·10⁻⁸`) bei neutralem oder geringerem physikalischem Ruck.
 
 **RQ3 · Frühere Aussagen.** Der Faktor 15 gilt im ursprünglichen Fünf-Runden-Vergleich gegen unoptimierte Strahlen. Die Fahrstrecke beeinflusst den Vergleich mit lintsvec. Selbst bei ähnlicher Strecke ergeben zwei Archive unterschiedliche Resultate. Wie viel davon das Budget erklärt, bleibt offen (Abschnitt 5).
 
@@ -320,7 +322,7 @@ Die [Evidenzkarte](01_evidence_map.md) enthält Quellen und Einschränkungen zu 
 
 | Ergebnis | Status |
 |---|---|
-| Forschungsplan | [#79 unabhängig geprüft](reviews/plan_review_r2.md), P6 offen. Gerichtete Tests für RQ2 geprüft, für RQ1 synthetisch getestet |
+| Forschungsplan | [#79 unabhängig geprüft](reviews/plan_review_r2.md), [#102 P6-AK-Kontrolle geprüft und bestanden](reviews/ak_refit_control_review_r1.md). Gerichtete Tests für RQ2 geprüft, für RQ1 auf E1.6 gerechnet (Ergebnisprüfung offen) |
 | Literaturbericht (W1) | [W1c Quellenregister](related_work_check/W1c_verification.md) + [unabhängiger Gegencheck durch Antigravity](reviews/related_work_crosscheck_r1.md) (`approve`, 5 verifizierte 2025/2026-Quellen und 10/11 `?`-Zellen ergänzt) |
 | Aufräum- und Test-Diff (W2) | [unabhängig durch Antigravity geprüft](reviews/w2_cleanup_review_r1.md) (`approve`, 0 Numerikänderungen, 13/13 historische + neue Einstiegspunkte geprüft) |
 | CONF25 | geprüft |
@@ -381,8 +383,8 @@ Die Skripte liegen unter `thesis_architecture/research_2026_12/`. Die Aufrufe un
 | 4.2 (TSVEC E2.1-T) | `analyze_e21t.py`, `pool_spread.py`, Aufrufe in [09_e2_7.md](09_e2_7.md) | `e2_7/e21t/` |
 | 4.5 (Nebenspitze) | `analyze_peaks.py` | `e2_7/peaks/` |
 | 4.5, 5 (C9), 9 (E2.6 ODE-Schritte, Pools & VRAM-Paging-Audit) | `analyze_e2_ext.py steps`, `analyze_e26_audit_and_plot.py` (Aufrufe in [Bericht 10](10_rq2_prior.md)) | `e2_main/steps_val/{primary,pool_rule,arms,exploratory,timing_audit}.csv`, `timing_audit.json`, `fig_e2_6_steps_pools_audit.png` |
-| 4.5, 9 (E2.3 OOD 126 Stressformen, F-OOD & Fehlerfälle) | `analyze_e2_ext.py ood`, `analyze_e23_ood_report.py` (Aufrufe in [Bericht 10](10_rq2_prior.md)) | `e2_main/ood_stress/{primary,exploratory,arms,ood_*}.csv`, `ood_diagnostics.json`, `fig_e2_3_ood_{overview,failure_cases}.png` |
-| 4.5, 5 (C27), 9 (E2.3 Hindernisse: 4 Layouts, F-OBS, Zerlegung, Übergänge & Fehlerfälle) | `analyze_e2_ext.py obs`, `analyze_e23_obs_report.py` (Aufrufe in [Bericht 10](10_rq2_prior.md)) | `e2_main/obstacles_val/{primary,exploratory,arms,obs_*}.csv`, `obs_diagnostics.json`, `fig_e2_3_obs_{overview,failure_cases}.png` |
+| 4.5, 9 (E2.3 OOD 126 Stressformen, F-OOD & Fehlerfälle) | `analyze_e2_ext.py ood`, `analyze_e23_ood_report.py`, `plot_e23_cases.py ood` (Aufrufe in [Bericht 10](10_rq2_prior.md)) | `e2_main/ood_stress/{primary,exploratory,arms,ood_*}.csv`, `ood_diagnostics.json`, `fig_e2_3_ood_{overview,failure_cases}.png`, `cases/extremes.{csv,png}` |
+| 4.5, 5 (C27), 9 (E2.3 Hindernisse: 4 Layouts, F-OBS, Zerlegung, Übergänge & Fehlerfälle) | `analyze_e2_ext.py obs`, `analyze_e23_obs_report.py`, `plot_e23_cases.py obs` (Aufrufe in [Bericht 10](10_rq2_prior.md)) | `e2_main/obstacles_val/{primary,exploratory,arms,obs_*}.csv`, `obs_diagnostics.json`, `fig_e2_3_obs_{overview,failure_cases}.png`, `cases/{extremes.{csv,png},*_dit630.png,*_tsp_fill.png}` |
 | 4.6 | `analyze_w6.py`, `analyze_w6_v2_mechanism.py all`, Aufrufe in [11_w6_varianten.md](11_w6_varianten.md) | `w6/{v1_val,v1_conf,v2_plan,v2_val,v2_conf,v1_conf_c1,v2_mechanism}/` |
 | 5 (Archive) | `rq3/audit.py`, `rq3/audit_open_claims.py` und `rq3/audit_c21_c27.py`, Aufrufe in [Bericht 05](05_rq3_reanalysis.md) | `rq3/`, `rq3_open_claims/`, `rq3_c21_c27/` |
 | 5 (C26, Referenz) | `reference_drift.py`, Aufruf in [E2.0b](runs/logs/e2_0b_drift_chain.ps1) | `runs/e2_0b_drift6000_val/drift.csv` |

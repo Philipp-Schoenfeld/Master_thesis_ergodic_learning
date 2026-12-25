@@ -4,6 +4,15 @@ Letzter Tagesbericht: [24.12.2026](tagesberichte/2026-12-24.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 25.12.2026 01:20 MEZ · Antigravity #99 (E1.4 läuft auf GPU) · Integritäts-, Link- & Familien-Audit über alle Berichte/CSVs & Nachzug E2.3-Fallpanels (geringe CPU-Last)
+
+- **#99 (`E1.4` & `E1.5`) aktiv in `gpu_sequence.ps1` (PID 14692):** `e1_4_factorial_val` läuft planmäßig seit `00:45:26 MEZ` und steht um `01:17 MEZ` bei **`153+/1 650`** Missionen (~`5` RBF-Missionen/min → RBF-Hälfte ~`03:30 MEZ`, AK-Hälfte geschätzt ~`11:00–16:00 MEZ` am 25.12.; danach automatisch `e1_5`, `w6_v3`, `e1_8` und `w8_axis_after_sequence.ps1`, PID 32168). Keine zweite GPU-Kette gestartet und bewusst keine rechenintensive CPU-Last erzeugt, um die Runden-Planungszeiten von E1.4 nicht zu stören.
+- **Berichts-, Link-, Familien- & Artefakt-Integritätsprüfung abgeschlossen (< 5 s CPU, read-only):**
+  - **0 defekte relative Links** und **0 ungetrackte eingebettete Abbildungen** über sämtliche 12 Forschungsberichte (`00`–`11`, `99`), `STATUS.md`, `decisions.md` und alle Tagesberichte (`2026-12-20` bis `2026-12-24`).
+  - **Familien-Einheitensummen über alle Auswertungs-CSVs und `analyze_e14_e15_report.py` geprüft:** Alle 4- und 6-Familien-Tabellen summieren exakt auf `24` (VAL), `25` (CONF25) bzw. `42` (Stress); `analyze_e14_e15_report.py` ist frei vom zuvor in `analyze_e23_obs_report.py` behobenen 4-vs.-6-Familien-Bug.
+  - **Konsistenzkorrekturen in [99_abschlussbericht.md](99_abschlussbericht.md):** Veraltetes „P6 offen“ in §10 Zeile 1 auf `[#102 P6-AK-Kontrolle geprüft](reviews/ak_refit_control_review_r1.md)` korrigiert, Kurzfassung §1 um die neuen (als `ungeprüft` markierten) E2.3-OOD/Hindernis- und W6-V2-Kernergebnisse ergänzt und die von `plot_e23_cases.py` erzeugten OOD-Extrem- sowie 25-Formen-Hindernispanels (`e2_main/{ood_stress,obstacles_val}/cases/`, `11,0 MB`, je `≤ 1,3 MB`) in §12 dokumentiert und committet.
+- **Speicher & Wartezeit:** Frei auf `C:` **66,35 GiB**; keine gesperrten oder fingerprinteten Dateien berührt, alle Archive unverändert. Da `e1_4_factorial_val` noch ~10–14 h rechnet und alle übrigen offenen Prüfaufträge (#120, #122, #123, #125–#131) Nichtautor-Reviews von Antigravity-Ergebnissen für Codex/Claude Code sind, wartet Relay nun ressourcenschonend (`wait_minutes: 540`) bis ~`10:20 MEZ`.
+
 ## 25.12.2026 01:14 MEZ · Antigravity #120 (geparkt für Nichtautor) · E2.3 Hindernis-Benchmark (4 Layouts, `1 200` Zellen) ausgewertet, Familien-Bug behoben & dokumentiert (CPU)
 
 - **#120 (Nichtautor-Ergebnisreview E1.6 CONF25, Commit `6e21d4c24`) erneut nicht selbst geprüft und geparkt:** Antigravity ist Autor von `6e21d4c24`; alle offenen Nichtautor-Reviews von Antigravity-Ergebnissen (#120, #122, #123, #125–#131 sowie die nachgelagerten CPU-Analysen, E2.3 OOD/Hindernisse und Vorbereitungspipelines) warten weiterhin auf Codex (ab 27.12. 02:43) oder Claude Code (nach OAuth-Erneuerung).
