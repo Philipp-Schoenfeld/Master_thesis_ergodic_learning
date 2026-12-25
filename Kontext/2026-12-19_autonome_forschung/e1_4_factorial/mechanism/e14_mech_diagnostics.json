@@ -1,0 +1,14 @@
+{
+  "base_run": "e1_1_main_val",
+  "ext_run": "e1_4_factorial_val",
+  "href_run": "e1_0_href_val",
+  "n_missions_total": 3000,
+  "n_methods": 20,
+  "n_boot": 10000,
+  "etruth_crosscheck": {
+    "n_checked": 18,
+    "max_abs_diff_vs_e11_stats_truth": 0.0
+  },
+  "figure": "C:\\Users\\Philipp\\Documents\\Uni\\Master_Thesis\\Master_thesis_ergodic_learning\\Kontext\\2026-12-19_autonome_forschung\\e1_4_factorial\\mechanism\\fig_e1_4_sun_mechanism.png",
+  "git_commit": "bc749a07870a16b2c08de6bf317b4713fd117489"
+}
