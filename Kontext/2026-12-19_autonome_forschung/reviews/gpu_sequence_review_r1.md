@@ -5,8 +5,8 @@
 
 > **Zweiteiliger Status:**  
 > - **Teil 1 (Skript- und Selbsttestprüfung vor Stufenstart, 23.12.2026 11:58 MEZ): Freigegeben ohne Eingriff in die laufende Instanz (PID 14692).** Kein blockierender Fehler gefunden.  
-> - **Teil 2a (Zwischenprüfung der abgeschlossenen Stufen `w6_v2`, `probe` und Start `e2_6_steps`, 24.12.2026 10:35 MEZ): Ohne Befund bestanden** (`m1`, `n1`, `m2`, `m4` für `e6_2_time_val` vollständig verifiziert, 0 s Überlappung).  
-> - **Teil 2b (Abschlussprüfung der verbleibenden Stufen `e2_6_steps` Ende bis `e1_8`): offen** bis zum Abschluss aller Stufen (erwartet ~26.12.2026 17:00 Uhr). Aufgabe `#117` bleibt bis zum Abschluss von Teil 2b offen.
+> - **Teil 2a (Zwischenprüfung der abgeschlossenen Stufen `w6_v2`, `probe`, `e2_6_steps`, `e2_3_ood`, `e2_3_obs` und Start `e1_4`, Stand 25.12.2026 01:05 MEZ): Ohne Befund bestanden** (`m1`, `n1`, `m2`, `m4` vollständig verifiziert, 0 s Überlappung zwischen allen GPU-Stufen).  
+> - **Teil 2b (Abschlussprüfung der verbleibenden Stufen `e1_4` Ende bis `e1_8`): offen** bis zum Abschluss aller Stufen (erwartet ~26.12.2026 17:00 Uhr). Aufgabe `#117` bleibt bis zum Abschluss von Teil 2b offen.
 
 ---
 
@@ -64,7 +64,8 @@ Geprüft wurden `gpu_sequence.log`, `e1_6_conf_chain.log`, `e1_6_followup.log`, 
 | **Stufe 2: `probe` (N = 64, 100 Schritte)** | `05:24:06` (`manifest.json`) → `05:24:57` (Exit `0`) | **m1 bestätigt:** `runs/e2_6_probe_n64/status.json` zeigt `total_cells = 3, complete_cells = 3`, alle 9 Zeilen in `curves.csv` vorhanden; **n1 bestätigt:** Peak-VRAM-Zeile (`3124 MiB (whole card)`) steht im `gpu_sequence.log`; **m2 bestätigt:** `e2_6_probe.request` sauber aus `gpu_queue/` entfernt | **OK** |
 | **Stufe 3: `e2_6_steps`** | `05:24:57` → `16:04:35` (Exit `0`; Sequencer `16:05:13`) | `e2_6_steps_val` (`05:27:08`–`07:41:29`, Exit `0`), `e2_6_pools_val` (2 Aufrufe `07:43:32`–`12:45:13`, Exit `0`), gemessener Zeitlauf `e2_6_time_val` (`12:47:13`–`16:04:25`, Exit `0`, **0 s externe CPU-/GPU-Überlappung**, `m4` bestätigt; **Nachtrag 17:15 MEZ:** die ungewöhnlich lange Dauer von 3 h 17 min beruht auf internem Windows-WDDM-VRAM-Paging im 4-Slot-Cache von `run_prior_quality.planner`, siehe `e2_main/steps_val/timing_audit.json`, nicht auf einer Sequencer-Überlappung) | **OK (Sequencer)** |
 | **Stufe 4: `e2_3_ood`** | `16:05:13` → `19:59:24` (Exit `0`; Sequencer `20:01:19`) | `e2_3_ref_stress` (`16:07:13`–`17:31:02`, Exit `0`, `126/126`), `Wait-Free` (`120 s`), `e2_3_stress` (`17:33:03`–`19:58:59`, Exit `0`, `1 512/1 512`), `analyze_e2_ext.py ood` bis `19:59:24` (Exit `0`). Keine Überlappung mit `e2_6_steps` (`16:04:35`, 38 s Abstand) oder `e2_3_obs` | **OK** |
-| **Stufe 5: `e2_3_obs` (laufend)** | Start `20:01:19`; `narrow_gate` (`20:03–21:13`), `diagonal_barrier` (`21:15–22:22`), `u_trap` (`22:24–23:42`) & `ref_dice6` (`23:44–00:06`) alle Exit `0`; `e2_3_dice6` läuft (`00:08–...`) | Sauberer Stufenwechsel nach `e2_3_ood` (`20:01:19`); alle Referenzen und Kurvenläufe mit `120 s` `Wait-Free`-Abstand; keine zweite Kette aktiv | **läuft planmäßig** |
+| **Stufe 5: `e2_3_obs`** | `20:01:19` → `00:44:48` (Exit `0`; Sequencer `00:45:26`) | Alle vier Layouts inkl. `8×1000`-Referenzen (`100/100`) und Kurven (`1 200/1 200` Zellen) mit `120 s` `Wait-Free`-Abstand: `narrow_gate` (`20:03:31–21:13:53`), `diagonal_barrier` (`21:15:54–22:22:58`), `u_trap` (`22:24:58–23:42:07`), `dice6` (`23:44:07–00:44:29`) sowie `analyze_e2_ext.py obs` (`00:44:29–00:44:48`, Exit `0`). Keine Überlappung mit `e2_3_ood` oder `e1_4` | **OK** |
+| **Stufe 6: `e1_4` (laufend)** | Start `00:45:26` (`run_blind_extensions.py` `00:47:37`) | Sauberer Stufenwechsel `38 s` nach Ende von `e2_3_obs` (`00:44:48`), `120 s` `Wait-Free`-Abstand vor `e1_4_factorial_val` (`1 650` Missionen); keine zweite Kette aktiv | **läuft planmäßig** |
 | **`w8_axis_after_sequence.ps1` & Lock** | Wartet seit `23.12. 13:39:58` | Wartet unverändert auf `gpu_sequence.log.exitcode`; keine zwei GPU-Jobs überlappten | **OK** |
 
 ---

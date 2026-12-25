@@ -1,0 +1,17 @@
+layout,slot,shape,arm_a,arm_b,feas_a,feas_b,E_a,E_b
+narrow_gate,best_win,rand_gmm_complex_20,dit630,tsp_fill,OK,COL,0.7461404796571323,2.7783369972279606
+narrow_gate,worst_loss,rand_gmm_20,dit630,tsp_fill,COL,OK,1.723614308125594,1.4556359900878753
+narrow_gate,polish_rescue,rand_gmm_complex_20,unet630_S2,unet630_A100,OK,OK,1.8840831541908658,0.658020230086674
+narrow_gate,tsvec_regress,rand_gmm_complex_0,dit630_A100,dit630_T1000,OK,COL,1.3308973449060515,1.467809690617113
+diagonal_barrier,best_win,rand_gmm_complex_0,dit630,tsp_fill,OK,COL,0.7498029494151676,3.1550420203260066
+diagonal_barrier,worst_loss,rand_gmm_20,dit630,tsp_fill,OK,OK,2.361917641853001,0.4147194557263264
+diagonal_barrier,polish_rescue,A,unet630_S2,unet630_A100,OK,OK,2.8751342599019454,1.0665007731610525
+diagonal_barrier,tsvec_regress,cjk_10,dit630_A100,dit630_T1000,OK,COL,0.23654707256685056,0.8253500973847424
+u_trap,best_win,rand_gmm_complex_10,dit630,tsp_fill,OK,COL,1.3455416666442177,2.9544087319252914
+u_trap,worst_loss,rand_ana_poly_30,dit630,tsp_fill,COL,OK,0.7533007228259002,0.4956949383564016
+u_trap,polish_rescue,rand_gmm_20,dit630_S2,dit630_A100,COL,OK,2.7245061470412364,1.1597341826780923
+u_trap,tsvec_regress,rand_gmm_complex_20,dit630_A100,dit630_T1000,OK,COL,0.3685607820842143,0.8429531293194872
+dice6,best_win,rand_ana_poly_complex_20,dit630,tsp_fill,OK,OK,0.1612144575918923,0.4335341213040877
+dice6,worst_loss,organic_10,dit630,tsp_fill,OK,OK,0.20693153059812566,0.11273008608735044
+dice6,polish_rescue,cjk_0,unet630_S2,unet630_A100,OK,OK,1.1095321703118424,0.2421637681562898
+dice6,tsvec_regress,rand_gmm_10,dit630_A100,dit630_T1000,OK,COL,0.43774779040245043,0.9575163039227127

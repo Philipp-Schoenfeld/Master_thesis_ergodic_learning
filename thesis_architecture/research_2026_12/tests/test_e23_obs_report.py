@@ -179,12 +179,19 @@ def test_by_family_merges_duplicate_glyph():
         _row("A", "dice6", "tsp_fill", 16, "S3", "adam", 100, True, 0.2),
         _row("greek_upper_0", "dice6", "dit630", 16, "S3", "adam", 100, True, 0.1),
         _row("greek_upper_0", "dice6", "tsp_fill", 16, "S3", "adam", 100, True, 0.2),
+        _row("rand_gmm_complex_0", "dice6", "dit630", 16, "S3", "adam", 100, True, 0.15),
+        _row("rand_gmm_complex_0", "dice6", "tsp_fill", 16, "S3", "adam", 100, True, 0.30),
+        _row("rand_ana_poly_complex_0", "dice6", "dit630", 16, "S3", "adam", 100, True, 0.12),
+        _row("rand_ana_poly_complex_0", "dice6", "tsp_fill", 16, "S3", "adam", 100, True, 0.24),
         _row("organic_0", "dice6", "dit630", 16, "S3", "adam", 100, True, 0.3),
         _row("organic_0", "dice6", "tsp_fill", 16, "S3", "adam", 100, True, 0.1),
     ]
     fam = {r["shape_family"]: r for r in obs.compute_by_family(rows, layouts=("dice6",), n_boot=100)}
+    assert set(fam) == {"glyph", "gmm", "ana_poly", "organic"}
     assert fam["glyph"]["n_cells"] == 2
     assert fam["glyph"]["n_units"] == 1  # A and greek_upper_0 merged
+    assert fam["gmm"]["n_units"] == 1  # complex GMM included in gmm
+    assert fam["ana_poly"]["n_units"] == 1  # complex polygon included in ana_poly
     assert fam["glyph"]["small_n"] is True
     assert math.isclose(fam["glyph"]["mean_win_score"], 1.0)
     assert math.isclose(fam["organic"]["mean_win_score"], -1.0)
@@ -213,3 +220,6 @@ def test_readonly_integration_on_real_u_trap(tmp_path: pathlib.Path):
     assert (out_dir / "fig_e2_3_obs_overview.png").stat().st_size > 20_000
     assert (out_dir / "fig_e2_3_obs_failure_cases.png").stat().st_size > 20_000
     assert len(diag["panel_cases"]) == 4
+    with (out_dir / "obs_by_family.csv").open("r", encoding="utf-8", newline="") as f:
+        frows = [r for r in csv.DictReader(f) if r["a"] == "dit630" and int(r["pool"]) == 16]
+    assert sum(int(r["n_units"]) for r in frows) == 24

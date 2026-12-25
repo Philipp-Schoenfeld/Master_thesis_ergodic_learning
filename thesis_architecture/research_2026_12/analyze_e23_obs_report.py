@@ -33,7 +33,8 @@ if str(_THESIS / "evaluation_full_matrix") not in sys.path:
     sys.path.insert(0, str(_THESIS / "evaluation_full_matrix"))
 
 from research_2026_12 import analyze_e2_ext  # noqa: E402
-from research_2026_12.analyze_e27 import density, family as shape_family  # noqa: E402
+from research_2026_12.analyze_e27 import density  # noqa: E402
+from research_2026_12.analyze_families_and_failures import shape_family  # noqa: E402
 from research_2026_12.fingerprint import canonical_json  # noqa: E402
 from research_2026_12.stats import cluster_bootstrap_ci, paired_unit_differences, wilcoxon_units  # noqa: E402
 
@@ -802,7 +803,7 @@ def plot_obs_overview(
     ax.set_ylabel("Median E_arclen on feasible cells (log)", fontsize=9.5, color="#1A1A2E")
     ax.set_title("(c) Feasibility vs. ergodicity trade-off (N = 16, Adam@100)",
                  fontsize=10.5, color="#1A1A2E", fontweight="bold")
-    ax.legend(handles=lay_handles, frameon=False, fontsize=7.8, loc="upper right")
+    ax.legend(handles=lay_handles, frameon=True, facecolor="white", framealpha=0.90, edgecolor="#dddddd", fontsize=7.8, loc="lower left")
 
     # Panel (d): Solver feasibility progression S0 -> S2 -> Adam 100 -> TSVEC 1000 (pooled, N=16)
     ax = axes[1, 1]
