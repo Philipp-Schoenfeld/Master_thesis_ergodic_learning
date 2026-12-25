@@ -119,6 +119,7 @@ def _mission_aux_stats(
 
     plan_by_km: dict[tuple[str, str], list[float]] = defaultdict(list)
     len_by_km: dict[tuple[str, str], list[float]] = defaultdict(list)
+    ig_by_km: dict[tuple[str, str], list[float]] = defaultdict(list)
     if rounds_rows:
         contended_keys = {
             (m["kernel"], m["method"], m["shape"], int(m["seed"]))
@@ -130,9 +131,13 @@ def _mission_aux_stats(
             rl = float(r.get("realized_len", "nan"))
             if math.isfinite(rl):
                 len_by_km[k].append(rl)
+            ig = float(r.get("info_gain_per_m", "nan"))
+            if math.isfinite(ig):
+                ig_by_km[k].append(ig)
             mk = (r["kernel"], r["method"], r["shape"], int(r["seed"]))
-            if mk not in contended_keys:
-                pt = float(r.get("plan_seconds", r.get("plan_sec", "nan")))
+            r_cont = str(r.get("contended", "False")) == "True"
+            if mk not in contended_keys and not r_cont:
+                pt = float(r.get("t_plan", r.get("plan_seconds", r.get("plan_sec", "nan"))))
                 if math.isfinite(pt) and pt >= 0.0:
                     plan_by_km[k].append(pt)
 
@@ -144,18 +149,20 @@ def _mission_aux_stats(
         lens = len_by_km.get(km, [])
         if not lens:
             lens = [
-                float(m["total_dist"]) / max(float(m["n_rounds"]), 1.0)
+                float(m.get("final_cum_dist", m.get("total_dist", float("nan")))) / max(float(m["n_rounds"]), 1.0)
                 for m in ms
-                if math.isfinite(float(m.get("total_dist", float("nan"))))
+                if math.isfinite(float(m.get("final_cum_dist", m.get("total_dist", float("nan")))))
                 and float(m.get("n_rounds", 0)) > 0
             ]
         pts = plan_by_km.get(km, [])
+        igs = ig_by_km.get(km, [])
         out[km] = {
             "n_missions": len(ms),
             "rec90_rate": float(np.mean(rec90)) if rec90 else float("nan"),
             "mean_n_rounds": float(np.mean(n_rounds)) if n_rounds else float("nan"),
             "mean_round_len": float(np.mean(lens)) if lens else float("nan"),
             "plan_sec_med": float(np.median(pts)) if pts else float("nan"),
+            "info_gain_per_m_med": float(np.median(igs)) if igs else float("nan"),
             "n_clean_rounds": len(pts),
         }
     return out
@@ -194,6 +201,8 @@ def verify_e14_primary(
                 "p": float(r["p"]),
                 "p_holm": float(r["p_holm"]),
                 "reject_holm": bool(r["reject_holm"]),
+                "short_window_missions": int(r["short_window_missions"]) if r.get("short_window_missions") not in (None, "") else 0,
+                "p_observed": float(r["p_observed"]) if r.get("p_observed") not in (None, "") else float(r["p"]),
             }
             for r in recomputed
         ],
@@ -257,6 +266,7 @@ def compute_e14_matrix(
                         "mean_round_len": ax_info.get("mean_round_len", float("nan")),
                         "mean_n_rounds": ax_info.get("mean_n_rounds", float("nan")),
                         "plan_sec_med": ax_info.get("plan_sec_med", float("nan")),
+                        "info_gain_per_m_med": ax_info.get("info_gain_per_m_med", float("nan")),
                     })
 
     solver_specs = [
@@ -304,16 +314,70 @@ def compute_e14_matrix(
                     "prior_diff_lo": float(eff["ci_lo"]),
                     "prior_diff_hi": float(eff["ci_hi"]),
                     "prior_p": float(eff["p"]),
+                    "prior_short_window": int(eff["short_window_missions"]) if eff.get("short_window_missions") not in (None, "") else 0,
+                    "prior_p_observed": float(eff["p_observed"]) if eff.get("p_observed") not in (None, "") else float(eff["p"]),
                     "vs_dit630_raw_median": float(vs_raw["median_diff"]) if vs_raw else 0.0,
                     "vs_dit630_raw_lo": float(vs_raw["ci_lo"]) if vs_raw else 0.0,
                     "vs_dit630_raw_hi": float(vs_raw["ci_hi"]) if vs_raw else 0.0,
                     "vs_dit630_raw_p": float(vs_raw["p"]) if vs_raw else 1.0,
+                    "vs_dit630_raw_short_window": int(vs_raw["short_window_missions"]) if (vs_raw and vs_raw.get("short_window_missions") not in (None, "")) else 0,
+                    "vs_dit630_raw_p_observed": float(vs_raw["p_observed"]) if (vs_raw and vs_raw.get("p_observed") not in (None, "")) else (float(vs_raw["p"]) if vs_raw else 1.0),
                     "net_rec90_rate": ax_net.get("rec90_rate", float("nan")),
                     "lin_rec90_rate": ax_lin.get("rec90_rate", float("nan")),
                     "net_plan_sec_med": ax_net.get("plan_sec_med", float("nan")),
                     "lin_plan_sec_med": ax_lin.get("plan_sec_med", float("nan")),
+                    "net_ig_per_m_med": ax_net.get("info_gain_per_m_med", float("nan")),
+                    "lin_ig_per_m_med": ax_lin.get("info_gain_per_m_med", float("nan")),
                 })
     return matrix_rows, solver_rows
+
+
+def compute_e14_vs_baselines(
+    missions: list[dict],
+    horizons: list[dict],
+    duplicates: dict[str, str],
+    n_boot: int = 5000,
+) -> tuple[list[dict], dict[tuple[str, str], float]]:
+    """Exploratory paired comparison of E1.4 multi-solver arms against E1.1 baselines (igreedy, lawn)."""
+    values = fac.endpoint_values(missions, horizons)
+    for r in missions:
+        values[r["kernel"], r["method"]].setdefault("last_observed", {})[r["shape"], r["seed"]] = r["last_observed"]
+    candidates = ("dit630@0", "dit630+A100", "dit630+T40", "dit630+U40", "dit630+S60", "lin+S60")
+    baselines = ("igreedy", "lawn")
+    ref_medians: dict[tuple[str, str], float] = {}
+    for k in e1s.KERNELS:
+        for b in baselines:
+            if (k, b) in values:
+                _, u_b, _ = e1s.two_step_unit_means(values[k, b]["RMDT90"], duplicates)
+                ref_medians[(k, b)] = float(np.median(u_b))
+    rows: list[dict] = []
+    for k in e1s.KERNELS:
+        for m in candidates:
+            if (k, m) not in values:
+                continue
+            for b in baselines:
+                if (k, b) not in values:
+                    continue
+                for ep in ("RMDT90", "H_mean"):
+                    eff = fac.effect_row(values, k, f"{m}_vs_{b}", [(1, m), (-1, b)], ep, duplicates, n_boot)
+                    _, u_m, _ = e1s.two_step_unit_means(values[k, m][ep], duplicates)
+                    _, u_b, _ = e1s.two_step_unit_means(values[k, b][ep], duplicates)
+                    rows.append({
+                        "kernel": k,
+                        "method": m,
+                        "baseline": b,
+                        "endpoint": ep,
+                        "n_units": eff["n_units"],
+                        "method_median": float(np.median(u_m)),
+                        "baseline_median": float(np.median(u_b)),
+                        "diff_median": float(eff["median_diff"]),
+                        "ci_lo": float(eff["ci_lo"]),
+                        "ci_hi": float(eff["ci_hi"]),
+                        "p": float(eff["p"]),
+                        "short_window_missions": int(eff["short_window_missions"]) if eff.get("short_window_missions") not in (None, "") else 0,
+                        "p_observed": float(eff["p_observed"]) if eff.get("p_observed") not in (None, "") else float(eff["p"]),
+                    })
+    return rows, ref_medians
 
 
 def plot_e14_factorial(
@@ -321,6 +385,7 @@ def plot_e14_factorial(
     solver_rows: list[dict],
     primary_rows: list[dict],
     out_path: pathlib.Path,
+    ref_medians: dict[tuple[str, str], float] | None = None,
 ) -> None:
     """Render 2x2 publication figure for E1.4 prior x refinement factorial and multi-solver comparison."""
     fig, axes = plt.subplots(2, 2, figsize=(13.6, 9.5), facecolor="white")
@@ -371,11 +436,15 @@ def plot_e14_factorial(
         w = 0.36
         ax.bar(sx - w / 2, [r["net_median"] for r in s_ak], width=w, color="#00C853", label="dit630 init")
         ax.bar(sx + w / 2, [r["lin_median"] for r in s_ak], width=w, color="#E65100", label="Linear rays init")
+        if ref_medians and ("ak", "igreedy") in ref_medians:
+            ig_med = ref_medians[("ak", "igreedy")]
+            ax.axhline(ig_med, color="#D32F2F", linestyle="--", lw=1.5, label=f"igreedy ref ({ig_med:.1f})")
         ax.set_xticks(sx)
         ax.set_xticklabels([r["solver_setting"].replace("_", "\n") for r in s_ak], fontsize=7.8, color="#1A1A2E")
+        ax.set_ylim(0.0, 68.0)
         ax.set_ylabel("Median RMDT90 (AK)", fontsize=9.2, color="#1A1A2E")
         ax.set_title("(c) Multi-solver active sensing on AK: dit630 vs. lin", fontsize=10.3, color="#1A1A2E", fontweight="bold")
-        ax.legend(frameon=False, fontsize=8.0, loc="upper left")
+        ax.legend(frameon=True, facecolor="white", framealpha=0.92, edgecolor="#dddddd", fontsize=7.6, ncol=2, loc="upper right")
     else:
         ax.text(0.5, 0.5, "No solver rows", ha="center", va="center", transform=ax.transAxes)
 
@@ -393,12 +462,17 @@ def plot_e14_factorial(
                 xerr=[[r["median_diff"] - r["ci_lo"]], [r["ci_hi"] - r["median_diff"]]],
                 fmt="o", color=col, capsize=3.5, lw=1.8, markersize=5.5,
             )
-            ax.text(r["ci_hi"] + 0.002, i, f"p_H={r['p_holm']:.3g}", va="center", fontsize=7.5, color="#1A1A2E")
+            sw = int(r.get("short_window_missions", 0))
+            if sw > 0:
+                lbl = f"p_H=1 ({sw} short; p_obs={r.get('p_observed', float('nan')):.2g})"
+            else:
+                lbl = f"p_H={r['p_holm']:.3g}"
+            ax.text(r["ci_hi"] + 0.0018, i, lbl, va="center", fontsize=7.3, color="#1A1A2E")
         ax.set_yticks(py)
         ax.set_yticklabels([f"{r['kernel'].upper()} {r['net']}" for r in p_hm], fontsize=8.5, color="#1A1A2E")
         lo_x, hi_x = ax.get_xlim()
         span = max(hi_x - lo_x, 1e-3)
-        ax.set_xlim(lo_x - 0.04 * span, hi_x + 0.28 * span)
+        ax.set_xlim(lo_x - 0.04 * span, hi_x + 0.36 * span)
         ax.set_xlabel("DiD = (net+A100 - lin+A100) - (net@0 - lin@0)  [>0: prior shrinks]", fontsize=8.6, color="#1A1A2E")
         ax.set_title("(d) Registered interaction F-E14-H_mean (95% CI, Holm)", fontsize=10.3, color="#1A1A2E", fontweight="bold")
     else:
@@ -434,19 +508,24 @@ def run_e14_report(
 
     rounds_rows: list[dict[str, str]] = []
     for rname in (base_run, ext_run):
+        rip = runs_dir / rname / "analysis/rounds_info.csv"
         rp = runs_dir / rname / "rounds.csv"
-        if rp.exists():
-            rounds_rows.extend(_read_raw_csv(rp))
+        src = rip if rip.exists() else rp
+        if src.exists():
+            rounds_rows.extend(_read_raw_csv(src))
 
     existing_prim = runs_dir / ext_run / "analysis/factorial/e14_primary.csv"
     pv = verify_e14_primary(missions, horizons, existing_prim if existing_prim.exists() else None, e1s.DEFAULT_DUPLICATES, n_boot)
     matrix_rows, solver_rows = compute_e14_matrix(missions, horizons, rounds_rows, e1s.DEFAULT_DUPLICATES, n_boot)
+    vs_base_rows, ref_medians = compute_e14_vs_baselines(missions, horizons, e1s.DEFAULT_DUPLICATES, n_boot)
 
     out_dir.mkdir(parents=True, exist_ok=True)
     _write_csv(out_dir / "e14_prior_vs_refine_matrix.csv", matrix_rows)
     _write_csv(out_dir / "e14_solver_comparison.csv", solver_rows)
+    if vs_base_rows:
+        _write_csv(out_dir / "e14_solvers_vs_baselines.csv", vs_base_rows)
     if not no_figures:
-        plot_e14_factorial(matrix_rows, solver_rows, pv["recomputed"], out_dir / "fig_e1_4_factorial.png")
+        plot_e14_factorial(matrix_rows, solver_rows, pv["recomputed"], out_dir / "fig_e1_4_factorial.png", ref_medians=ref_medians)
 
     diag = {
         "base_run": base_run,
@@ -454,6 +533,7 @@ def run_e14_report(
         "primary_verification": pv,
         "n_matrix_rows": len(matrix_rows),
         "n_solver_rows": len(solver_rows),
+        "n_vs_baseline_rows": len(vs_base_rows),
     }
     (out_dir / "e14_diagnostics.json").write_text(json.dumps(diag, indent=2), encoding="utf-8")
     return diag

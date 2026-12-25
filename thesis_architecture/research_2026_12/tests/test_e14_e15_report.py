@@ -62,14 +62,16 @@ def _make_synthetic_panel(methods: tuple[str, ...], shapes: tuple[str, ...], h_f
                         "shape": sh,
                         "seed": str(seed),
                         "realized_len": "5.0",
-                        "plan_seconds": str(pt),
+                        "t_plan": str(pt),
+                        "info_gain_per_m": "6.5",
+                        "contended": "True" if (seed == 2 and sh == shapes[0]) else "False",
                     })
     return missions, horizons, rounds
 
 
 def test_e14_matrix_solver_and_figure(tmp_path: pathlib.Path):
     shapes = ("A", "greek_upper_0", "digit_5", "organic_0", "rand_gmm_10")
-    methods = fac.CELLS + fac.SOLVER_CELLS
+    methods = fac.CELLS + fac.SOLVER_CELLS + ("igreedy", "lawn")
 
     def h_fn(k, m, sh, seed):
         base = 0.25 if m.startswith("dit630") else 0.35 if m.startswith("lin") else 0.30
@@ -99,9 +101,14 @@ def test_e14_matrix_solver_and_figure(tmp_path: pathlib.Path):
 
     s_row = [r for r in solv if r["kernel"] == "ak" and r["solver_setting"] == "raw_0" and r["endpoint"] == "RMDT90"][0]
     assert math.isclose(s_row["prior_diff_median"], -14.0, abs_tol=1e-9)
+    assert math.isclose(s_row["net_plan_sec_med"], 0.4, abs_tol=1e-9)
+
+    vs_base, ref_med = rep.compute_e14_vs_baselines(ms, hz, e1s.DEFAULT_DUPLICATES, n_boot=200)
+    assert len(vs_base) == 2 * 6 * 2 * 2  # 2 kernels x 6 arms x 2 baselines x 2 endpoints
+    assert ("ak", "igreedy") in ref_med
 
     fig_path = tmp_path / "fig_e1_4_factorial.png"
-    rep.plot_e14_factorial(mat, solv, pv["recomputed"], fig_path)
+    rep.plot_e14_factorial(mat, solv, pv["recomputed"], fig_path, ref_medians=ref_med)
     assert fig_path.stat().st_size > 15_000
 
 
