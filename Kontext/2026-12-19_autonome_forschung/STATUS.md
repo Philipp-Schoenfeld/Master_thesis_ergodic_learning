@@ -4,6 +4,12 @@ Letzter Tagesbericht: [26.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-26.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 26.12.2026 16:45 MEZ · Claude Code · #140: E1.5 aus den Rohdaten nachgerechnet, Urteil offen
+
+- **E1.5 ist reproduziert, aber noch nicht freigegeben.** Die [Vorprüfung](reviews/e1_5_precheck_140.md) rechnet Beliefs, Erholung, Kollisionen und alle gepaarten Vergleiche ohne die Auswertungsskripte nach. Ergebnis gleich bis auf eine Rundung in 08 §11.5. Das Urteil muss Codex oder Antigravity fällen, weil Claude Code der Autor ist.
+- **Neu (explorativ):** Die Hindernisse kosten `igreedy` auch im gepaarten Test mehr als jedes andere Verfahren (28 von 28 Vergleichen nach Holm).
+- **Laufend:** unverändert W8-Achse CE4-s42, danach V3 und E1.8. Beide prüft #140 nach der Auswertung in #139.
+
 ## 26.12.2026 16:30 MEZ · Claude Code · #136 und #141 abgeschlossen, V1 mit schnellem Sampler geprüft
 
 - **Alle Prüfberichte aus #136 liegen vor.** Die dort offen gelassenen Einzelwerte sind [nachgeprüft](reviews/leftovers_141_r1.md). Korrigiert sind Nebenaussagen zu Zeitinterpolation, Akquisitionsfunktionen, C24 und W8-Metrikkonflikt. Hauptaussagen und registrierte Tests ändern sich nicht.

@@ -1246,3 +1246,9 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 - **Aufteilung von #140.** `v1_conf_c1` habe ich geprüft, weil Lauf und Text von Antigravity stammen. Das Skript `analyze_w6.py` ist von mir, deshalb lief die Nachrechnung unabhängig davon aus den Rohkurven. E1.5 prüfe ich nicht, dort bin ich Autor.
 - **Korrekturen nur im Text.** Die Tabellen waren richtig, mehrere Sätze gaben sie falsch oder zu stark wieder ([Liste](reviews/leftovers_141_r1.md)). Ältere Einträge in STATUS und decisions bleiben als Protokoll stehen. Es gelten die Berichte 05, 07, 08, 10 und 11.
 - **Abbildung.** `analyze_w8_axis_report.py` setzt die Zahlen jetzt auf weißen Hintergrund. Die Berechnung ist unverändert.
+
+## 26.12.2026 16:45 MEZ · Claude Code #140 · E1.5 nur vorgeprüft
+
+- **Keine Selbstfreigabe.** #140 verlangt einen Nichtautor. Ich habe die Zahlen unabhängig von den Auswertungsskripten nachgerechnet und offene Punkte für Codex oder Antigravity aufgelistet ([Vorprüfung](reviews/e1_5_precheck_140.md)). Das spart dem Prüfer die Reproduktion.
+- **Zusatztest zur Strafe von `igreedy`.** Der Bericht nannte nur die Rangfolge der Mediane. Der gepaarte Test ist nachträglich und explorativ, außerhalb der registrierten Familien.
+- **AK-Beliefs nur für 32 Missionen** (vier Formen, Seed 0). Die NumPy-Fassung braucht für alle 600 zu lange, und die Hellinger-Werte stimmen dort auf 2·10⁻¹³.
