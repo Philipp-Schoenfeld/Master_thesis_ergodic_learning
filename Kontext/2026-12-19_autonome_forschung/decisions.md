@@ -1241,3 +1241,8 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 - F1 enthält keinen gepaarten Vergleich der rohen Netze mit den Baselines. Die Mediane zeigen `dit630@0` bei AK vorn und `igreedy` mit der größten Hindernisstrafe. Deshalb läuft `analyze_e1_truth.py` unverändert auf `e1_5_dice6_val` (Regel E1.1e vom 22.12. 14:38). In E1.5 gibt es zwei rohe Netze und drei der fünf Baselines (`lin+A100`, `lawn`, `igreedy`), also Holm über sechs Tests je Kernel und Endpunkt.
 - **Status explorativ:** Die Regel ist älter als die Daten, der Entschluss, sie hier anzuwenden, fiel nach Sicht auf die Mediane. `E_truth` rechnet gegen die volle Wahrheit einschließlich der Masse in den Hindernissen. Das trifft alle Verfahren gleich, die Werte sind aber nicht mit E1.1 vergleichbar.
 - In der Abbildung `fig_e1_5_obstacles.png` standen bei `igreedy` und `lawn` fehlende Werte als 0 %. Sie werden künftig als „n/a“ gezeigt. Tafel b bekommt den Hinweis auf die verschiedenen `H_ref`.
+## 26.12.2026 16:30 MEZ · Claude Code · #141 und `v1_conf_c1`
+
+- **Aufteilung von #140.** `v1_conf_c1` habe ich geprüft, weil Lauf und Text von Antigravity stammen. Das Skript `analyze_w6.py` ist von mir, deshalb lief die Nachrechnung unabhängig davon aus den Rohkurven. E1.5 prüfe ich nicht, dort bin ich Autor.
+- **Korrekturen nur im Text.** Die Tabellen waren richtig, mehrere Sätze gaben sie falsch oder zu stark wieder ([Liste](reviews/leftovers_141_r1.md)). Ältere Einträge in STATUS und decisions bleiben als Protokoll stehen. Es gelten die Berichte 05, 07, 08, 10 und 11.
+- **Abbildung.** `analyze_w8_axis_report.py` setzt die Zahlen jetzt auf weißen Hintergrund. Die Berechnung ist unverändert.

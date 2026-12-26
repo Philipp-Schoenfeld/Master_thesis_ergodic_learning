@@ -342,7 +342,8 @@ def plot_axis_overview(
                     fmt=marker, color=color, ecolor=color, elinewidth=1.6, capsize=3, markersize=6.0,
                 )
                 badge = " [SYS1]" if (r["candidate"] in sys1_components and r_col == "q_ratio_vs_R") else ""
-                ax.text(hi + 0.015, i, f"{val:.3f}{badge}", va="center", fontsize=7.4, color="#1A1A2E")
+                ax.text(hi + 0.015, i, f"{val:.3f}{badge}", va="center", fontsize=7.4, color="#1A1A2E",
+                        bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=0.8))
             ax.set_yticks(y)
             ax.set_yticklabels([f"{r['candidate']} ({r['axis']})" for r in cand_rows], fontsize=8.0)
             ax.invert_yaxis()

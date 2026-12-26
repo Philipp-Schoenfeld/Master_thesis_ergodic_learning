@@ -8,4 +8,4 @@ Claude Code, 26.12.2026. Autor der Auswertung: Antigravity. Claude Code hat wede
 - **Phase.** Der Bericht mittelte über alle Runden. In den Runden 9–12 kehrt sich die Neuabdeckung je Meter bei `dit630` in allen vier Zellen um, der Hellinger-Rückgang ist in drei von vier nicht unterscheidbar. Das ist ergänzt.
 - **§17.** Zerlegung und geprüfte Kontraste stimmen. p = 0,33 und 0,53 beim Längenskalenverhältnis belegen keine Gleichheit. „Kausal abzuschließen“, „rein auf“ und „widerlegt“ sind ersetzt.
 - H²_bg ist ein Summand von H². Die hohe Korrelation der beiden ist teilweise rechnerisch bedingt.
-- Die Kennzahlen zu den Akquisitionsfunktionen habe ich nur über die Reproduktion geprüft, nicht einzeln mit dem Text verglichen.
+- Die Kennzahlen zu den Akquisitionsfunktionen habe ich nur über die Reproduktion geprüft, nicht einzeln mit dem Text verglichen. Nachgeholt mit Korrekturen in [#141](leftovers_141_r1.md).

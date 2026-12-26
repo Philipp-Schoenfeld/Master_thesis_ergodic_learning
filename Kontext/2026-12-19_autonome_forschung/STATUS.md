@@ -4,6 +4,12 @@ Letzter Tagesbericht: [26.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-26.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 26.12.2026 16:30 MEZ · Claude Code · #136 und #141 abgeschlossen, V1 mit schnellem Sampler geprüft
+
+- **Alle Prüfberichte aus #136 liegen vor.** Die dort offen gelassenen Einzelwerte sind [nachgeprüft](reviews/leftovers_141_r1.md). Korrigiert sind Nebenaussagen zu Zeitinterpolation, Akquisitionsfunktionen, C24 und W8-Metrikkonflikt. Hauptaussagen und registrierte Tests ändern sich nicht.
+- **`v1_conf_c1` ist [geprüft](reviews/w6_v1_conf_c1_review_r1.md).** Die Auswahl aus 16 Kandidaten halbiert den Rohfehler ungefähr. Der registrierte Zeitvergleich scheitert auch mit dem schnellen Sampler.
+- **Offen in #140:** E1.5 (Autor Claude Code, daher Prüfung durch Codex oder Antigravity), danach V3 und E1.8. Der Laufstand steht im nächsten Eintrag.
+
 ## 26.12.2026 16:20 MEZ · Claude Code · #139: E1.5 ausgewertet, V3 und E1.8 folgen
 
 - **E1.5 (sechs Kreishindernisse, 1 200 Missionen, VAL) ist fertig** ([08 §11](08_rq1_e1_1.md), Ergebnisprüfung offen in #140). Keiner der zehn registrierten Vergleiche ist nach Holm signifikant.

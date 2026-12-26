@@ -6,7 +6,7 @@ Claude Code, 26.12.2026. Autor des Codes: Antigravity. **Nach zwei Fehlerkorrekt
 
 1. **V3 und E1.8 (`analyze_v3_e18_report.py`).** Das Skript las `analysis/config.json`. Die Auswertung schreibt `analysis/analysis_config.json`. Beide Berichte wären auf echten Läufen sofort abgebrochen. Die Tests bemerkten es nicht, weil sie die Datei selbst unter dem falschen Namen anlegten. Skript und Testdaten sind korrigiert.
 2. **E1.6-Sun (`analyze_e16_sun.py`).** Die Familie der analytischen Polygone hieß in der Liste `analytic_polygon`, die Zuordnung liefert `ana_poly`. Sieben der 25 Formen wären in `by_family.csv` ohne Meldung weggefallen. Die registrierten Tests waren nicht betroffen. Ein neuer Test verlangt alle vier Familien.
-3. **W8-Achsen (`analyze_w8_axis_report.py`).** Die Legende verdeckte einen Messwert und ist verschoben. Die Abbildung ist danach nicht erneut angesehen worden.
+3. **W8-Achsen (`analyze_w8_axis_report.py`).** Die Legende verdeckte einen Messwert und ist verschoben. In [#141](leftovers_141_r1.md) mit fünf Kandidaten angesehen, die Legende verdeckt nichts mehr.
 
 ## Geprüft
 
