@@ -1,0 +1,16 @@
+{
+  "version": "analyze_e1_rounds_v1",
+  "git_commit": "5549a828564ec2f2629900834aa843aea7af435d",
+  "n_boot": 10000,
+  "duplicates": {
+    "greek_upper_0": "A"
+  },
+  "lead": {
+    "K1_round": 12,
+    "K2_D": 45
+  },
+  "inputs": {
+    "rounds_info.csv": "a9bc9acaddd0acb1",
+    "horizons.csv": "30ce214c6b83a2d6"
+  }
+}

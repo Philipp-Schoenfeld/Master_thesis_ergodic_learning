@@ -729,7 +729,7 @@ def plot_e15_obstacles(
             )
         ax.set_yticks(py)
         ax.set_yticklabels([r["method"] for r in p_ak], fontsize=8.4, color="#1A1A2E")
-        ax.set_xlabel("Paired delta RMDT90 = dice6 - free  [>0: slower with obstacles]", fontsize=8.8, color="#1A1A2E")
+        ax.set_xlabel("Paired delta RMDT90 = dice6 - free  (descriptive: H_ref differs between runs)", fontsize=8.8, color="#1A1A2E")
         ax.set_title("(b) Paired obstacle penalty on AK RMDT90 (95% CI)", fontsize=10.2, color="#1A1A2E", fontweight="bold")
     else:
         ax.text(0.5, 0.5, "No paired AK penalty rows", ha="center", va="center", transform=ax.transAxes)
@@ -768,6 +768,9 @@ def plot_e15_obstacles(
         w = 0.38
         ax.bar(sx - w / 2, fb, width=w, color="#E65100", label="Geometric detour fallback (%)")
         ax.bar(sx + w / 2, iw, width=w, color="#D32F2F", label="Infeasible winner before clearance (%)")
+        for i, r in enumerate(by_ak):
+            if r["infeasible_winner_frac"] in ("", "nan"):  # geometric baselines have no clearance step
+                ax.text(i, 1.5, "n/a", ha="center", va="bottom", fontsize=8.0, color="#555555")
         ax.set_xticks(sx)
         ax.set_xticklabels([r["method"] for r in by_ak], rotation=28, ha="right", fontsize=7.8, color="#1A1A2E")
         ax.set_ylabel("Share of planning rounds (%)", fontsize=9.2, color="#1A1A2E")

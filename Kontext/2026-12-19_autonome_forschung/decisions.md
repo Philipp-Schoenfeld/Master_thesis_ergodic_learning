@@ -1235,3 +1235,9 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 - **Ursachen.** Mechanismus-, Lehrer- und W8-Befunde sind als Zusammenhänge formuliert. Dafür sprechen Beobachtungsdaten, vier `organic`-Dichten und ein Trainingslauf je Backbone. Nicht signifikante Unterschiede gelten nicht als Gleichwertigkeit.
 - **C30.** Die Einstufung lautet jetzt: für die freie Ebene bei E_truth und Hellinger bestätigt, mit Hindernissen nicht.
 - **Code.** Nur Auswertungsskripte und Tests geändert, keine Runner, keine laufenden oder mit Prüfsumme gesicherten Module. Registrierte Testfamilien und Annahmeregeln sind unverändert.
+
+## 26.12.2026 16:20 MEZ · Claude Code #139 · E1.5: Zusatzvergleich roher Netze (vor der Berechnung, nach Sicht auf F1, Erholungstabelle und Hindernisstrafe)
+
+- F1 enthält keinen gepaarten Vergleich der rohen Netze mit den Baselines. Die Mediane zeigen `dit630@0` bei AK vorn und `igreedy` mit der größten Hindernisstrafe. Deshalb läuft `analyze_e1_truth.py` unverändert auf `e1_5_dice6_val` (Regel E1.1e vom 22.12. 14:38). In E1.5 gibt es zwei rohe Netze und drei der fünf Baselines (`lin+A100`, `lawn`, `igreedy`), also Holm über sechs Tests je Kernel und Endpunkt.
+- **Status explorativ:** Die Regel ist älter als die Daten, der Entschluss, sie hier anzuwenden, fiel nach Sicht auf die Mediane. `E_truth` rechnet gegen die volle Wahrheit einschließlich der Masse in den Hindernissen. Das trifft alle Verfahren gleich, die Werte sind aber nicht mit E1.1 vergleichbar.
+- In der Abbildung `fig_e1_5_obstacles.png` standen bei `igreedy` und `lawn` fehlende Werte als 0 %. Sie werden künftig als „n/a“ gezeigt. Tafel b bekommt den Hinweis auf die verschiedenen `H_ref`.

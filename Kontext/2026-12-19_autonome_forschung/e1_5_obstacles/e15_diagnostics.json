@@ -1,0 +1,24 @@
+{
+  "base_run": "e1_1_main_val",
+  "obs_run": "e1_5_dice6_val",
+  "href_run": "e1_0_href_val_dice6",
+  "n_obs_missions": 1200,
+  "n_penalty_rows": 96,
+  "n_mass_rows": 32,
+  "total_collisions": 0,
+  "href_sensitivity": {
+    "target_kernel": "rbf",
+    "target_shape": "rand_gmm_complex_0",
+    "h0": 0.27294349725928907,
+    "href_frozen": 0.10485362886476872,
+    "href_alt": 0.0999,
+    "frozen_exact_match": true,
+    "max_frozen_err": 0.0,
+    "n_target_missions": 24,
+    "n_missions_changed": 0,
+    "n_f1_contrasts": 10,
+    "n_f1_verdicts_changed": 0,
+    "max_abs_delta_f1_median": 0.0,
+    "max_abs_delta_f1_p_holm": 0.0
+  }
+}

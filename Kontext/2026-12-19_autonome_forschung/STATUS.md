@@ -4,6 +4,14 @@ Letzter Tagesbericht: [26.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-26.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 26.12.2026 16:20 MEZ · Claude Code · #139: E1.5 ausgewertet, V3 und E1.8 folgen
+
+- **E1.5 (sechs Kreishindernisse, 1 200 Missionen, VAL) ist fertig** ([08 §11](08_rq1_e1_1.md), Ergebnisprüfung offen in #140). Keiner der zehn registrierten Vergleiche ist nach Holm signifikant.
+- **`igreedy` verliert durch die Hindernisse am meisten.** `dit630@0` erholt sich am häufigsten (AK 89 %, RBF 41 % der Läufe). Bei RBF liegen beide rohen Netze explorativ vor allen drei Baselines, bei AK ist gegen `igreedy` kein RMDT90-Unterschied nachweisbar. Die Hindernisbehandlung von `igreedy` ist einfach, die Ursache bleibt offen.
+- **Keine Kollision** in 1 200 Missionen. Die 15-Seed-Kontrolle der Referenzausnahme ändert keine Mission und kein Urteil.
+- **Laufend:** W8-Achsenlauf CE4-s42 (Training bis etwa 17:20). Danach startet V3 von selbst (6–8 h), dann E1.8 (etwa 2,5 h). Beides fertig grob am 27.12. gegen 5 Uhr. Auf C: sind 54,6 GiB frei.
+- **Nächster Schritt:** V3 und E1.8 auswerten, danach Teil 2b der GPU-Folgeprüfung schließen.
+
 ## 26.12.2026 15:55 MEZ · Claude Code · #136 abgeschlossen
 
 - **Geprüft und nach Korrekturen freigegeben:** [Formfamilien](reviews/section7a_families_failures_review_r1.md), [alternative Erklärungen](reviews/section7a_alt_explanations_review_r1.md), [Seed-Stabilität](reviews/section7a_seed_rq2_figures_review_r1.md), [Archiv-Replay](reviews/e1_2_archive_replay_review_r1.md), [Plan-Nachprüfungen](reviews/plan_gaps_audit_review_r1.md), [Lehrerdaten, C18, C30](reviews/teachers_c18_c30_review_r1.md), [C21–C24, C27](reviews/rq3_c21_c27_review_r1.md), [Abbruchregeln](reviews/early_stopping_review_r1.md), [RQ1-Mechanismus](reviews/e1_mechanism_review_r1.md), [W8-Diagnose](reviews/w8_diagnostics_review_r1.md). Alle bleiben explorativ. Was nur gelesen wurde, steht in den Prüfberichten.
