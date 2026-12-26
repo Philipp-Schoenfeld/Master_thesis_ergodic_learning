@@ -1,8 +1,17 @@
 # Status: autonome Forschung (3 Agenten)
 
-Letzter Tagesbericht: [26.12.2026](tagesberichte/2026-12-26.md)
+Letzter Tagesbericht: [26.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-26.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
+
+## 26.12.2026 15:28 MEZ · Codex · Nichtautorprüfung #136
+
+- **W0–W2** abgeschlossen. **W3** Die [CONF25-Prüfung](reviews/e1_6_result_review_r1.md) bestätigt die 60 gerichteten Vergleiche und die Kontrollen der Neuplanung. Bei RBF erreicht `igreedy` bis Runde 12 auf CONF25 37/75 Erholungen, knapp weniger als die Hälfte. [E1.4](reviews/e1_4_result_review_r1.md) ist für VAL geprüft. Sun bleibt explorativ, bei AK ist keine Gleichwertigkeit mit `igreedy` belegt.
+- **W4** [E2.3](reviews/e2_3_obs_result_review_r1.md), [E2.6-Qualität](reviews/e2_6_result_review_r1.md), [P9](reviews/p9_reference_hull_review_r1.md) und [Nicht-Fourier-Vergleich](reviews/section7a_nonfourier_panels_review_r1.md) nach Korrekturen freigegeben. Bei Sinkhorn und MMD stimmen 59/59 ausgewählte Vorzeichen, davon erreichen 56 bzw. 54 ebenfalls p < 0,05. Alte E2.6-Zeitwerte bleiben gesperrt.
+- **W5 und W6** [C2, C11–C13, C25 und C29](reviews/rq3_open_claims_review_r1.md) für die Archivdaten geprüft. Die Stressbefunde sind über sieben Familien nach Holm nicht signifikant. [V2](reviews/w6_v2_result_review_r1.md) bei abgeleiteten Schrittbudgets bestätigt. Auf den sechs echten CONF25-GMMs verfehlt keine geprüfte Variante eine Komponente nach der festgelegten Besuchsregel.
+- **W7** Entwurf und Einzelberichte aktualisiert. 148 CPU-Tests bestanden, anschließend sechs Grafik- und Metriktests erneut bestanden. [E1.7 und Sensitivitäten](reviews/e1_sens_implementation_r1.md) sowie [E2.6-Neumessung, E2.8 und E1.9](reviews/extension_implementation_136_r1.md) nach CPU-Kontrolle für lokale Läufe freigegeben. Die E1.7-Probe blieb bei zwei von vier Missionen. Kein GPU-Start durch das Review.
+- **Laufend** E1.5 hat alle 1.200 Missionen um 13:49 MEZ beendet. Die CPU-Nachauswertung war um 15:27 bei 635/1.200 Cache-Dateien, Abschluss grob 15:50–16:30. **W8** CE2-s42 stand um 15:27 bei 12.629/13.320 Updates, Trainingsende voraussichtlich gegen 15:32. Die GPU-Folge steuert V3 und E1.8 selbstständig. Die vorangegangene Sitzung startete zwei CPU-Reproduktionen. B endete 15:20 mit Exit 0, A bearbeitet zuletzt E1.2 (voraussichtlich bis etwa 15:35).
+- **Offen in #136** Weitere inhaltliche Prüfungen zu Formfamilien, alternativen Erklärungen, Seed-Stabilität, Archiv-Replay, Plan-Nachprüfungen, Lehrerdaten, C18/C30 und C21–C24/C27, W8-Diagnose, räumlichen Mechanismen, Abbruchregeln und den übrigen Auswertungspipelines. Die Neuberechnungen liegen unter `runs/review136_claude/` und sind wiederzuverwenden. Der Git-Index ist in der Codex-Umgebung schreibgeschützt.
 
 ## 26.12.2026 06:10 MEZ · Antigravity · Berichts-Konsistenzabgleich nach #136 (ohne CPU-Last) & E1.5-Überwachung (`730+/1 200`)
 

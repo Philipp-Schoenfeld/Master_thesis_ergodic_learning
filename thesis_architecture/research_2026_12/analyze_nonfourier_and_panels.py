@@ -13,7 +13,7 @@ Subcommands
        ``p=2``, ``blur=0.05``, ``scaling=0.8``) against the exact 32x32 block-integrated
        target density.
     2. Multi-scale isotropic RBF Maximum Mean Discrepancy (``sigma in {0.03, 0.06, 0.12,
-       0.24}``) against the exact 64x64 target density.
+       0.24}``) against the 64x64 target masses placed at cell centers.
   Computes within-shape and pooled rank correlations (Spearman, Kendall) against
   ``E_arclen`` and ``E_param``, plus paired learned-vs-baseline ratios with per-base-shape
   aggregation (merging ``A`` and ``greek_upper_0`` on VAL), 95% cluster-bootstrap CIs, and
@@ -112,6 +112,8 @@ def block_sum_32(grid64: np.ndarray) -> np.ndarray:
 
 @functools.lru_cache(maxsize=4)
 def _grid_xy(n: int) -> np.ndarray:
+    # This sensitivity analysis interprets samples as pixel masses. The
+    # original density generator samples both endpoints of the unit interval.
     c = (np.arange(n, dtype=np.float64) + 0.5) / float(n)
     gx, gy = np.meshgrid(c, c, indexing='xy')
     return np.stack([gx.ravel(), gy.ravel()], axis=-1)
@@ -135,7 +137,7 @@ class TargetMetricCache:
         self.sigmas = tuple(float(s) for s in sigmas)
         self.inv_2s2 = tuple(1.0 / (2.0 * s * s) for s in self.sigmas)
 
-        # 64x64 active support for exact multi-scale RBF-MMD
+        # 64x64 active support for multi-scale RBF-MMD
         p64 = bm.normalize_density(truth64, alpha=0.0).ravel()
         pts64 = _grid_xy(truth64.shape[0])
         m64 = p64 > 1e-12
@@ -150,7 +152,7 @@ class TargetMetricCache:
             k_yy += float(self.wy64 @ (np.exp(-d2_yy * inv) @ self.wy64))
         self.k_yy = k_yy / float(len(self.sigmas))
 
-        # 32x32 block-integrated active support for debiased Sinkhorn W2^2
+        # 32x32 block-integrated active support for debiased quadratic-cost Sinkhorn
         p32 = block_sum_32(truth64).ravel() if truth64.shape == (64, 64) else p64
         pts32 = _grid_xy(32 if truth64.shape == (64, 64) else truth64.shape[0])
         m32 = p32 > 1e-12
@@ -160,7 +162,7 @@ class TargetMetricCache:
         self.w32_t = torch.from_numpy(np.ascontiguousarray(w32, dtype=np.float32))
 
     def mmd(self, traj_xy: np.ndarray, weights: np.ndarray | None = None) -> float:
-        """Multi-scale isotropic RBF-MMD (>= 0) against the exact 64x64 target density."""
+        """Multi-scale isotropic RBF-MMD (>= 0) against the 64x64 target masses placed at cell centers."""
         x = np.asarray(traj_xy, dtype=np.float64)
         m = x.shape[0]
         if weights is None:
@@ -454,7 +456,7 @@ def plot_nonfourier_comparison(contrast_rows: list[dict], corr_rows: list[dict],
     x = np.arange(len(regimes))
     metric_specs = [
         ('E_arclen', 'Fourier E_arclen', '#1565C0', 'o'),
-        ('sinkhorn_32', 'Sinkhorn W2^2 (32x32)', '#00C853', 's'),
+        ('sinkhorn_32', 'Sinkhorn, p=2 (32x32)', '#00C853', 's'),
         ('mmd_64', 'RBF-MMD (64x64)', '#E65100', '^'),
         ('E_param', 'Fourier E_param', '#6A1B9A', 'd'),
     ]

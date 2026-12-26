@@ -741,7 +741,7 @@ def analyze_rq1_confounds(
                 d = start_support_distance(st_xy, truth_grids[shp])['dist_to_support']
                 start_dist[(shp, sd)] = d
                 seeds_by_shape[shp].append((d, sd))
-            rec = dict(row, start_dist=start_dist[(shp, sd)], **rm)
+            rec = dict(row, RMDT90=e1s.rmdt_value('90', HORIZON_D)(row), start_dist=start_dist[(shp, sd)], **rm)
             by_key[(k, shp, sd, meth)] = rec
 
         near_seed = {shp: min(lst)[1] for shp, lst in seeds_by_shape.items()}
@@ -757,7 +757,7 @@ def analyze_rq1_confounds(
             for a_m, b_m in RQ1_START_CONTRASTS:
                 if a_m not in methods_present or b_m not in methods_present:
                     continue
-                for col, metric_label in (('time90', 'RMDT90'), ('H_60', 'H_60')):
+                for col, metric_label in (('RMDT90', 'RMDT90'), ('H_60', 'H_60')):
                     near_pairs, far_pairs = [], []
                     all_d, all_v = [], []
                     for (k, shp, sd, meth), ra in by_key.items():
@@ -796,7 +796,7 @@ def analyze_rq1_confounds(
         for kern in kernels:
             for meth in methods_present:
                 recs = [r for (k, _, _, m), r in by_key.items() if k == kern and m == meth]
-                u_rmdt = _unit_mean_map([(r['shape'], float(r['time90'])) for r in recs], dup)
+                u_rmdt = _unit_mean_map([(r['shape'], float(r['RMDT90'])) for r in recs], dup)
                 u_h60 = _unit_mean_map([(r['shape'], float(r['H_60'])) for r in recs], dup)
                 u_rep = _unit_mean_map([(r['shape'], float(r['n_replans_by_60'])) for r in recs], dup)
                 u_rlen = _unit_mean_map([(r['shape'], float(r['mean_round_len'])) for r in recs], dup)
@@ -832,7 +832,7 @@ def analyze_rq1_confounds(
                     if k != kern or meth != a_m:
                         continue
                     rb = by_key[(k, shp, sd, b_m)]
-                    p_rmdt.append((shp, float(ra['time90']) - float(rb['time90'])))
+                    p_rmdt.append((shp, float(ra['RMDT90']) - float(rb['RMDT90'])))
                     p_r04.append((shp, float(ra['revisit_frac_r04']) - float(rb['revisit_frac_r04'])))
                     p_nov.append((shp, float(ra['novelty_nn']) - float(rb['novelty_nn'])))
                     p_rlen.append((shp, float(ra['mean_round_len']) - float(rb['mean_round_len'])))

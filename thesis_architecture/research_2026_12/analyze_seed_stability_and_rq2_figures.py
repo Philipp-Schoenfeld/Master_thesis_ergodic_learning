@@ -45,6 +45,7 @@ _HERE = pathlib.Path(__file__).resolve().parent
 if str(_HERE.parent) not in sys.path:
     sys.path.insert(0, str(_HERE.parent))
 
+from research_2026_12 import analyze_e1_stats as e1s  # noqa: E402
 from research_2026_12.analyze_e2 import Curves, median_ci, read as read_csv  # noqa: E402
 from research_2026_12.analyze_e27 import density  # noqa: E402
 from research_2026_12.stats import (  # noqa: E402
@@ -176,7 +177,7 @@ def _paired_diffs_by_seed(a_map: dict, b_map: dict, seeds: tuple[int, ...],
                           merge_val: bool) -> tuple[list[str], np.ndarray]:
     """Compute per-density mean paired difference A - B restricted to `seeds`.
 
-    Keys in a_map / b_map are (shape, seed). Unmatched keys raise ValueError.
+    Keys in a_map / b_map are (shape, seed). Only pairs with finite values on both sides contribute.
     """
     a_sub = {(_unit_label(sh, merge_val), sh, s): v
              for (sh, s), v in a_map.items() if s in seeds and math.isfinite(v)}
@@ -279,7 +280,7 @@ def evaluate_contrast_stability(
 
 
 def _load_rq1_missions(run_dir: pathlib.Path) -> list[dict]:
-    return read_csv(run_dir / 'analysis' / 'missions.csv')
+    return e1s.read_csv(run_dir / 'analysis' / 'missions.csv')
 
 
 def run_seed_stability(out_dir: pathlib.Path) -> dict:
@@ -300,7 +301,7 @@ def run_seed_stability(out_dir: pathlib.Path) -> dict:
         for r in rows:
             k, m = r['kernel'], r['method']
             sh, sd = r['shape'], int(r['seed'])
-            t90 = float(r['time90']) if r['time90'] not in ('', 'nan', 'NaN') else 60.0
+            t90 = e1s.rmdt_value('90', 60.0)(r)
             h60 = float(r['H_60']) if r['H_60'] not in ('', 'nan', 'NaN') else float('nan')
             by_km.setdefault((k, m), {})[(sh, sd)] = dict(RMDT90=t90, H_60=h60)
         rq1_data[panel] = by_km
@@ -385,7 +386,7 @@ def run_seed_stability(out_dir: pathlib.Path) -> dict:
     for r in s5_rows:
         m = r['method']
         if m in s5_map:
-            t90 = float(r['time90']) if r['time90'] not in ('', 'nan', 'NaN') else 60.0
+            t90 = e1s.rmdt_value('90', 60.0)(r)
             h60 = float(r['H_60']) if r['H_60'] not in ('', 'nan', 'NaN') else float('nan')
             s5_map[m][(r['shape'], int(r['seed']))] = dict(RMDT90=t90, H_60=h60)
 

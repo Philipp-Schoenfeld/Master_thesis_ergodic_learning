@@ -717,7 +717,7 @@ def plot_mechanism_pareto(
     fig, axes = plt.subplots(2, 2, figsize=(12.2, 9.4), layout='constrained')
     fig.patch.set_facecolor('white')
     fig.suptitle(
-        'W6 V2 (CFG=1 + Cached Conditioning): Wall-Clock Pareto, Family Heterogeneity, GMM Modes & Smoothness (CONF25)',
+        'W6 V2 (CFG=1 + Cached Conditioning) · CONF25 quality and VAL timing',
         fontsize=11.5, fontweight='bold', color=TEXT_DARK,
     )
 
@@ -734,9 +734,9 @@ def plot_mechanism_pareto(
         ax.plot([r['seconds_c1'] for r in sub], [r['median_c1'] for r in sub],
                 color=col, ls='-', lw=2.3, marker='s', ms=4.5, alpha=0.95, label=f'{net} CFG=1 (V2)')
     ax.set_yscale('log')
-    ax.set_xlabel('End-to-end wall-clock time [s] (N = 16, K = 0..300)')
+    ax.set_xlabel('VAL time [s], measured or interpolated (N = 16, K = 0..300)')
     ax.set_ylabel('Median E_arclen (CONF25, 25 densities, 10 starts)')
-    ax.set_title('(a) Wall-Clock Pareto Frontier (lower-left is better)', fontsize=10, fontweight='bold')
+    ax.set_title('(a) Quality vs. time (lower left is better)', fontsize=10, fontweight='bold')
     ax.legend(fontsize=7.5, ncol=2, frameon=True, facecolor='white', edgecolor=SPINE_GREY)
 
     # Panel (b): CONF25 Family breakdown at K=25 vs V2b equal-time (E_arclen)
@@ -756,7 +756,7 @@ def plot_mechanism_pareto(
         ax.bar(x + offs, k25_vals, width=width * 0.88, color=col, alpha=0.45,
                edgecolor=col, lw=1.1, label=f'{net} K=25')
         ax.scatter(x + offs, v2b_vals, color=col, marker='D', s=44, zorder=5,
-                   edgecolor='white', lw=0.7, label=f'{net} V2b (equal time)')
+                   edgecolor='white', lw=0.7, label=f'{net} V2b (VAL-timed)')
     ax.axhline(1.0, color='#333333', ls='--', lw=1.0)
     ax.axhspan(1.0 / 1.05, 1.05, color='#888888', alpha=0.12, label='±5% band')
     ax.set_xticks(x)
@@ -765,12 +765,14 @@ def plot_mechanism_pareto(
     ax.set_title('(b) Family Heterogeneity: K=25 (bars) vs V2b (diamonds)', fontsize=10, fontweight='bold')
     ax.legend(fontsize=7.0, ncol=2, loc='upper left', frameon=True, facecolor='white', edgecolor=SPINE_GREY)
 
-    # Panel (c): CONF25 GMM missed-mode mass vs iterations (Orig vs _c1)
+    # Panel (c): CONF25 GMM path share on the target support (Orig vs _c1)
     ax = axes[1, 0]
     _apply_style(ax)
     gmm_its = (0, 10, 25, 50, 75, 100, 200, 300)
     by_g = {(r['net'], r['contrast']): r for r in gmm_rows
-            if r['panel'] == 'CONF25' and r['metric'] == 'all_missed_mass'}
+            if r['panel'] == 'CONF25' and r['metric'] == 'fg_support_frac'}
+    n_missed = sum(r['mean_c1'] > 0 or r['mean_orig'] > 0 for r in gmm_rows
+                   if r['panel'] == 'CONF25' and r['metric'] == 'any_mode_missed')
     for net in NETS:
         col = NET_COLORS[net]
         ax.plot(gmm_its, [100.0 * by_g[net, f'K{it}']['mean_orig'] for it in gmm_its],
@@ -778,8 +780,10 @@ def plot_mechanism_pareto(
         ax.plot(gmm_its, [100.0 * by_g[net, f'K{it}']['mean_c1'] for it in gmm_its],
                 color=col, ls='-', lw=2.3, marker='s', ms=4.5, alpha=0.95, label=f'{net} CFG=1 (V2)')
     ax.set_xlabel('Adam-SVGD iterations K')
-    ax.set_ylabel('Weight of missed components [%] (Mahalanobis > 2)')
-    ax.set_title('(c) Multimodal GMM Mode Misses (CONF25, 6 GMMs × 10 starts)', fontsize=10, fontweight='bold')
+    ax.set_ylabel('Sample points above density threshold [%]')
+    ax.set_title('(c) GMM Support Share (CONF25, 6 GMMs × 10 starts)', fontsize=10, fontweight='bold')
+    ax.text(0.98, 0.27, f'Net/budget contrasts with any missed component: {n_missed}', transform=ax.transAxes,
+            ha='right', fontsize=8, color=TEXT_DARK)
     ax.legend(fontsize=7.5, ncol=2, frameon=True, facecolor='white', edgecolor=SPINE_GREY)
 
     # Panel (d): P12 Smoothness-Quality Trade-off at K=25 vs V2b (CONF25)
@@ -795,7 +799,7 @@ def plot_mechanism_pareto(
         k25_r = [by_s[net, 'K25', m]['ratio_factor'] for m in metrics_p]
         v2b_r = [by_s[net, 'V2b_equal_time', m]['ratio_factor'] for m in metrics_p]
         ax.bar(xp + offs, v2b_r, width=width * 0.88, color=col, alpha=0.75,
-               edgecolor=TEXT_DARK, lw=0.6, label=f'{net} V2b (equal time)')
+               edgecolor=TEXT_DARK, lw=0.6, label=f'{net} V2b (VAL-timed)')
         ax.scatter(xp + offs, k25_r, color='white', edgecolor=col, marker='o', s=42, lw=1.6, zorder=5,
                    label=f'{net} K=25 (same steps)')
     ax.axhline(1.0, color='#333333', ls='--', lw=1.0)

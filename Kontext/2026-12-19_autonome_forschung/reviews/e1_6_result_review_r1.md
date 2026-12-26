@@ -1,6 +1,6 @@
 # E1.6 · Nichtautorprüfung #120 / #136
 
-Codex, 26.12.2026 · Stand 6e21d4c24 und lokaler Datenbestand. **Teilurteil zur Statistik positiv. Gesamtprüfung offen.** Die 60 Median- und Holm-Ergebnisse stimmen. Eine Reproduktion der Konfidenzintervalle, Informationsmaße und Abbildungen steht aus.
+Codex, 26.12.2026 · Stand 6e21d4c24. **Nach Korrekturen freigegeben.** Das Urteil gilt für die auf CONF25 verglichenen Verfahren.
 
 ## Daten und Zensierung
 
@@ -21,6 +21,10 @@ Eigene Berechnung der gepaarten Differenzen je Start und ihres Mittels je Dichte
 
 Ein CONF25-Treffer allein belegt keine Replikation. Die H_ref-Mediane betragen 0,11687 (AK) und 0,15952 (RBF), mit jeweils vier gesättigten Referenzen. Bei AK ist vor dem ersten Fit die Interpretation an D = 5/6 eingeschränkt. Ein Intervall über null für Belief-Änderung belegt keine Unabhängigkeit. §9.3 wurde korrigiert, weil K1 die Strecke und K2 auf AK die Neuplanungszahl nur teilweise kontrolliert.
 
-## Noch ausstehend
+## Zweiter Prüfschritt am 26.12.
 
-Im nächsten messfreien CPU-Fenster `test_e1_truth_conf.py` und `test_e1_info_conf.py` ausführen. `report_e16.py` (Standardausgabe), `analyze_directional.py`, `analyze_e1_truth_conf.py`, `analyze_e1_info.py` und `analyze_e1_info_conf.py` nach Bericht 08 in frischen Verzeichnissen reproduzieren. Testlauf und Grenzen der bisherigen Prüfung siehe [Prüfprotokoll](extension_implementation_136_r1.md).
+Die fünf Auswertungen im Block `e16` von [repro_136.py](repro_136.py) liefen in frischen Unterordnern von `runs/review136_claude`. Der Bytevergleich ergab 1/1 Richtungs-, 2/2 Bestätigungs- und 4/4 E_truth-Tabellen sowie 6/6 Runden- und 3/3 Bestätigungstabellen der Informationsanalyse. Beide PNGs stimmen ebenfalls überein. In `stats_info_config.json` weicht nur der Git-Stand ab. `report_e16.py` reproduziert alle Zeilen von `report_e16.md`, einschließlich K1/K2, Intervallen und Erholungsquoten. Diese Kontrolle verwendet die gespeicherten Grundtabellen. Die 60 Tests wurden zusätzlich wie oben beschrieben unabhängig gerechnet.
+
+Aus den 600 AK-Erstrunden ergeben sich für lawn 75/75 Enden nach D = 5, davon 8 nach D = 6. Das Maximum der übrigen 525 beträgt 4,99571. Die erste Runde beeinflusst daher die frühe Rangfolge. Bei D = 60 liegt der ungepaarte H-Median von dit630@0 unter dem von igreedy, der gepaarte Unterschied beträgt dagegen +0,0087 [0,0028, 0,0142]. Der Bericht trennt beides. Die 12 auf VAL zutreffenden deskriptiven Aussagen bleiben erhalten. Die Intervalle der Belief-Änderung schließen beide Vorzeichen ein. Bei RBF erreicht igreedy nach zwölf Runden 37/75 Erholungen und bleibt unter der Hälfte. Die mittlere Strecke bis zur Erholung oder Zensur ist von der Strecke bei Erreichen einer 50-%-Quote zu unterscheiden. Bericht 08 und Synthese entsprechend korrigiert.
+
+[Testprotokoll und Reproduktionsumfang](extension_implementation_136_r1.md).

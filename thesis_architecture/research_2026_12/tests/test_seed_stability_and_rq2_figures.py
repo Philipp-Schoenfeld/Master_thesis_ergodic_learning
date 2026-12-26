@@ -109,3 +109,15 @@ def test_rq2_curves_and_time_match_existing_arms_and_timing(tmp_path):
     # Check E6.2T has 9 methods x 4 budgets = 36 rows
     assert len(res['w6_time_rows']) == 36
 
+
+
+def test_early_censoring_uses_common_horizon(tmp_path):
+    analysis = tmp_path / "analysis"
+    analysis.mkdir()
+    (analysis / "missions.csv").write_text(
+        "rec90,time90,H_60,seed\nFalse,55,nan,0\nTrue,33,0.12,1\n", encoding="utf-8"
+    )
+    rows = mod._load_rq1_missions(tmp_path)
+    assert rows[0]["rec90"] is False
+    assert [mod.e1s.rmdt_value("90", 60)(row) for row in rows] == [60, 33]
+    assert math.isnan(rows[0]["H_60"])

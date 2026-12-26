@@ -14,7 +14,7 @@ Pre-registered (decisions.md 25.12.2026, before any CONF25 Sun run exists):
   - Secondary budget family F-E16-SUN-S20 (4 one-sided tests on RMDT90, Holm over 4):
       rbf/ak: dit630+S20 < dit630@0, dit630+S20 < dit630+A25.
   - Exploratory secondary contrasts (no Holm): ak dit630+S60 vs igreedy (two-sided), dit630+S20 vs dit630+S60,
-    H_mean, RMRT90, clean planning time per round (excluding contended missions), and 4-family stratification.
+    H_mean, log E_truth(60), clean planning time per round (excluding contended missions), and 4-family stratification.
 
     python research_2026_12/analyze_e16_sun.py --base e1_6_conf --ext e1_6_sun_conf
 """
@@ -444,14 +444,12 @@ def analyse(base_dir: pathlib.Path, ext_dir: pathlib.Path, out_dir: pathlib.Path
     vals_hmean = {km: ep[km]['H_mean'] for km in ep}
     vals_log_et: dict[tuple[str, str], dict[tuple[str, int], float]] = defaultdict(dict)
     vals_et: dict[tuple[str, str], dict[tuple[str, int], float]] = defaultdict(dict)
-    vals_rmrt: dict[tuple[str, str], dict[tuple[str, int], float]] = defaultdict(dict)
     for m in missions:
         km = (m['kernel'], m['method'])
         k4 = (m['kernel'], m['method'], m['shape'], int(m['seed']))
         ev = et_all.get(k4, math.nan)
         vals_et[km][(m['shape'], int(m['seed']))] = ev
         vals_log_et[km][(m['shape'], int(m['seed']))] = math.log(ev) if (math.isfinite(ev) and ev > 0) else math.nan
-        vals_rmrt[km][(m['shape'], int(m['seed']))] = float(m['n_rounds'])
 
     # Pre-registered families
     f_rmdt = apply_holm([
