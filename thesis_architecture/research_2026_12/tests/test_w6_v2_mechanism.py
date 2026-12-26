@@ -15,6 +15,15 @@ if str(_HERE.parents[1]) not in sys.path:
 from research_2026_12 import analyze_w6_v2_mechanism as mod  # noqa: E402
 
 
+@pytest.mark.parametrize("prefix,glyph", [("rand_gmm_", "A"), ("conf_gmm_", "conf_U005A")])
+def test_glyph_mixtures_excluded_from_gmm_family(prefix, glyph):
+    family = {prefix + str(i): object() for i in range(6)}
+    params = {**family, glyph: object()}
+    assert mod._gmm_family_parameters(params) == family
+    with pytest.raises(ValueError, match="six GMM"):
+        mod._gmm_family_parameters({glyph: object()})
+
+
 def test_pool_diversity_cp_identical_vs_spread():
     base = np.linspace(0.1, 0.9, 25)[:, None] * np.array([[1.0, 0.5]])
     same = np.repeat(base[None, :, :], 8, axis=0)

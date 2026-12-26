@@ -38,7 +38,7 @@
     }
   },
   "e2_6_time_val_flagged_cells": 30,
-  "root_cause": "run_prior_quality.planner(method, steps, device) uses @lru_cache(maxsize=4) keyed on steps, causing 150 model loads across 5 step counts with up to 4 full 87.5M-param U-Nets resident simultaneously without torch.cuda.empty_cache(), triggering Windows WDDM Shared GPU Memory paging over PCIe on 8 GB VRAM.",
+  "hypothesis": "The four-slot planner cache cycles through five step counts for each pool. WDDM paging is plausible but was not measured.",
   "timing_runs_summary": {
     "e2_2t_time_val": {
       "clean": true,

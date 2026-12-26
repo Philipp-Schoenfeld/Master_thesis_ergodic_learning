@@ -19,7 +19,10 @@ Run from the repository root:
 from __future__ import annotations
 
 import argparse
+import copy
 import csv
+import hashlib
+import itertools
 import json
 import math
 import pathlib
@@ -158,6 +161,75 @@ def write_csv(path: pathlib.Path, rows: list[dict]) -> None:
         w.writerows(rows)
 
 
+def _check_grid(rows, group, shapes):
+    """Require the registered factorial panel even if both arms lose identical rows."""
+    methods = (set(rbm.M1C) | {'dit630@0', 'old500@0'}) - INVARIANT_ARMS.get(group, set())
+    kernels = ('rbf',) if group == 'S2' else ('rbf', 'ak')
+    expected = set(itertools.product(kernels, methods, shapes, range(1 if group == 'E17' else 3)))
+    keys = [(r['kernel'], r['method'], r['shape'], r['seed']) for r in rows]
+    if len(keys) != len(expected) or set(keys) != expected:
+        raise ValueError(f'Incomplete or duplicate {group} panel, expected {len(expected)} missions')
+
+
+def _check_factor(base, cfg, group):
+    """Keep the other experimental factors fixed when reusing the E1.1 baseline."""
+    expected = copy.deepcopy(base)
+    if group == 'S1':
+        length = cfg['seg_budget']
+        limits = {3.0: (20, 34), 4.0: (15, 25), 6.1: (10, 18)}
+        if length not in limits:
+            raise ValueError('Unregistered S1 budget')
+        expected['seg_budget'] = length
+        expected['nominal_rounds'], expected['max_rounds'] = limits[length]
+    elif group == 'S2':
+        expected['belief']['lengthscale'] = cfg['belief']['lengthscale']
+    elif group in ('S3', 'S4'):
+        parameter = 'n_init' if group == 'S3' else 'cfm_steps'
+        expected['planner'][parameter] = cfg['planner'][parameter]
+    elif group == 'S7':
+        expected['sensor']['noise_std'] = cfg['sensor']['noise_std']
+    elif group == 'S8':
+        expected.update(kappa0=1.0, kappa1=1.0)
+    if group in ('S2', 'S6'):
+        expected['sensitivity_extension'] = dict(
+            version=rbs.EXTENSION_VERSION, start_mode='truth' if group == 'S6' else 'uniform',
+            lengthscale=expected['belief']['lengthscale'])
+    if cfg != expected:
+        raise ValueError(f'Additional protocol change in {group}')
+
+
+def _check_replay(folder, group, level, d_max):
+    man = json.loads((folder / 'manifest.json').read_bytes())
+    cfg = man['identity']['config']
+    replay = json.loads((folder / 'analysis/analysis_config.json').read_bytes())
+    if (replay['fingerprint'] != man['fingerprint'] or replay['ak_rule'] != 'causal'
+            or replay['step'] != 1 or replay['d_max'] != d_max or d_max != 60
+            or replay['lengthscale'] != cfg['belief']['lengthscale']
+            or replay['gp_noise'] != cfg['belief']['gp_noise']):
+        raise ValueError(f'Stale or incompatible replay for {folder}')
+    href = pathlib.Path(replay['href'])
+    if hashlib.sha256(href.read_bytes()).hexdigest()[:16] != replay['href_sha']:
+        raise ValueError(f'Changed reference for {folder}')
+    ref = load_manifest_config(href.parent)
+    if (ref['shape_set'] != cfg['shape_set'] or ref['lengthscale'] != replay['lengthscale']
+            or ref.get('truth_sha256') != cfg.get('truth_sha256')):
+        raise ValueError(f'Incompatible reference for {folder}')
+    if group == 'E17':
+        if cfg['shape_set'] != 'stress' or len(cfg.get('truth_sha256', {})) != 126:
+            raise ValueError('Missing stress fingerprints')
+        return
+    expected = {
+        'S1': f"L={cfg['seg_budget']}", 'S2': f"ls={cfg['belief']['lengthscale']}",
+        'S3': f"N={cfg['planner']['n_init']}", 'S4': f"steps={cfg['planner']['cfm_steps']}",
+        'S6': f"start={cfg.get('sensitivity_extension', {}).get('start_mode', 'uniform')}",
+        'S7': f"noise={cfg['sensor']['noise_std']}", 'S8': f"kappa={cfg['kappa0']}",
+    }
+    if group == 'S7' and level == 'noise=0.10':
+        level = 'noise=0.1'
+    if group not in expected or expected[group] != level or (group == 'S8' and cfg['kappa1'] != 1):
+        raise ValueError(f'Wrong sensitivity label for {folder}')
+
+
 def _metric_value(row: dict, metric: str, d_max: float) -> float:
     if metric == 'rmdt90':
         return float(row['time90']) if row['rec90'] else float(d_max)
@@ -178,6 +250,8 @@ def _paired_unit_diffs(
     """Pair by exact (shape, seed), average within shape, then merge duplicate densities equally."""
     a_map = {(r['shape'], r['seed']): _metric_value(r, metric, d_max) for r in rows_a}
     b_map = {(r['shape'], r['seed']): _metric_value(r, metric, d_max) for r in rows_b}
+    if len(a_map) != len(rows_a) or len(b_map) != len(rows_b):
+        raise ValueError('Duplicate (shape, seed) keys')
     if set(a_map) != set(b_map):
         diff = sorted(set(a_map) ^ set(b_map))[:5]
         raise ValueError(f'unpaired (shape, seed) keys: {diff}')
@@ -263,6 +337,9 @@ def analyze_e17(
     shapes = sorted({r['shape'] for r in rows})
     if not allow_partial and len(shapes) != 126:
         raise ValueError(f'E1.7 expects 126 stress shapes, found {len(shapes)} (pass --allow_partial for smoke)')
+    if not allow_partial:
+        _check_grid(rows, 'E17', fmap)
+        _check_replay(run_dir, 'E17', '', d_max)
 
     # 1. Overall summary per (kernel, method)
     summary_rows = []
@@ -303,6 +380,8 @@ def analyze_e17(
                 continue
             units, diffs, n_nan = _paired_unit_diffs(ra, rb, metric, d_max, dup_map={})
             if diffs.size == 0:
+                if not allow_partial:
+                    raise ValueError(f'No paired observations for {k}/{ma}/{mb}/{metric}')
                 continue
             fams = np.array([fmap[u] for u in units])
             ci_shape = stats.cluster_bootstrap_ci(diffs, clusters=None, stat=np.median, n_boot=n_boot, seed=0)
@@ -341,8 +420,9 @@ def analyze_e17(
                 small_n_families=bool(len(fam_labels) <= 10),
             ))
         for fam_name, group in by_fam_family.items():
-            adj_w = stats.holm([g['wilcoxon_p'] for g in group])['p_adj']
-            adj_s = stats.holm([g['sign_flip_p'] for g in group])['p_adj']
+            # Retain short H(60) windows descriptively and keep their family positions.
+            adj_w = stats.holm([1.0 if g['n_dropped_nan'] else g['wilcoxon_p'] for g in group])['p_adj']
+            adj_s = stats.holm([1.0 if g['n_dropped_nan'] else g['sign_flip_p'] for g in group])['p_adj']
             for g, pw, ps in zip(group, adj_w, adj_s):
                 g['wilcoxon_p_holm'] = float(pw)
                 g['sign_flip_p_holm'] = float(ps)
@@ -474,6 +554,10 @@ def analyze_sensitivities(
         shapes_run = sorted({r['shape'] for r in run_rows})
         if not allow_partial and len(shapes_run) != 25:
             raise ValueError(f'{run_dir.name} has {len(shapes_run)} shapes (expected 25; use --allow_partial for smoke)')
+        if not allow_partial:
+            _check_grid(run_rows, group, {r['shape'] for r in base_rows})
+            _check_replay(run_dir, group, level, d_max)
+            _check_factor(base_cfg, run_cfg, group)
 
         # 1. Descriptive summary for this level
         for k in kernels:
@@ -496,6 +580,8 @@ def analyze_sensitivities(
                         raise ValueError(f'base {base_dir.name} missing pairs for {group}/{level}/{k}/{m}')
                     units, diffs, n_nan = _paired_unit_diffs(rs, rb, metric, d_max, dup_map=dup_map)
                     if diffs.size == 0:
+                        if not allow_partial:
+                            raise ValueError(f'No paired observations for {group}/{level}/{k}/{m}/{metric}')
                         continue
                     ci = stats.cluster_bootstrap_ci(diffs, stat=np.median, n_boot=n_boot, seed=0)
                     wx = stats.wilcoxon_units(diffs)
@@ -576,7 +662,7 @@ def analyze_sensitivities(
 
     # Apply Holm correction per (group, metric) family in within-method table
     for (_, _), grp in sorted(within_groups.items()):
-        adj = stats.holm([g['wilcoxon_p'] for g in grp])['p_adj']
+        adj = stats.holm([1.0 if g['n_dropped_nan'] else g['wilcoxon_p'] for g in grp])['p_adj']
         for g, pa in zip(grp, adj):
             g['wilcoxon_p_holm'] = float(pa)
             within_rows.append(g)

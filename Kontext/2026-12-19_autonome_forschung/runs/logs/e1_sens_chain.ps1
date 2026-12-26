@@ -17,7 +17,7 @@ $logs = "$k/runs/logs"
 $queue = "$logs/gpu_queue"
 $req = "$queue/e1_sens_$Stage.request"
 $gate = "$logs/gpu_sequence.log.exitcode"
-$pattern = 'run_w6|run_prior_quality|time_end_to_end|build_reference|reference_drift|run_blind_|as_reference|w8_frozen_panel|w8_confirm|eval_w8|w8_rescue|w8[\\/.]train'
+$pattern = 'run_w6|run_prior_quality|time_end_to_end|time_e26_steps_clean|run_particle_sensitivity|build_reference|reference_drift|run_blind_|as_reference|w8_frozen_panel|w8_confirm|eval_w8|w8_rescue|w8[\\/.]train'
 $code = 'thesis_architecture/research_2026_12'
 $wrap = "$code/run_blind_sensitivities.py"
 $an = "$code/analyze_e1_sensitivities.py"
@@ -167,7 +167,8 @@ function Wait-Free {
   while ($free -lt 2) {
     $busy = @(Get-CimInstance Win32_Process -Filter "Name like 'python%'" -ErrorAction Stop |
               Where-Object { $_.CommandLine -match $pattern -and $_.CommandLine -notmatch 'relay_detach' })
-    if ($busy.Count -gt 0) { $free = 0; Start-Sleep -Seconds 120 } else { $free += 1; Start-Sleep -Seconds 60 }
+    if ($busy.Count -gt 0) { $free = 0; Start-Sleep -Seconds 120 }
+    elseif (++$free -lt 2) { Start-Sleep -Seconds 60 }
   }
 }
 
@@ -189,6 +190,7 @@ function Invoke-Job($j) {
     if ($status.complete) {
       if ($kind -eq 'href') {
         return ($status.complete_cells -eq $expected -and $status.all_below_prior -and
+                $status.n_targets -eq ($expected / 6) -and $status.n_spread_ok -eq $status.n_targets -and
                 (Test-Path "$k/runs/$id/h_ref.json" -PathType Leaf))
       }
       return ($status.total -eq $expected -and ($status.new + $status.skipped_existing) -eq $expected)

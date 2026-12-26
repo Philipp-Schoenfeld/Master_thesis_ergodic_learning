@@ -2,7 +2,7 @@
 
 Closes the remaining Section 7a parameter ("number of conditioning particles") without modifying any
 locked or fingerprinted runner file. Uses strict single-model-resident VRAM discipline (method-outer
-order + ``gc.collect()`` + ``torch.cuda.empty_cache()``) to prevent Windows WDDM VRAM paging.
+order + ``gc.collect()`` + ``torch.cuda.empty_cache()``) to reduce memory pressure.
 
 Subcommands:
     sweep     Evaluate M in {32, 64, 128, 256, 512, 1024} conditioning particles across VAL shapes
@@ -12,7 +12,7 @@ Subcommands:
               (2) ``var_particles_fixed_noise`` (16 independent particle clouds, 1 shared flow noise),
               (3) ``var_both`` (16 independent (particle cloud, flow noise) pairs).
     timing    Clean single-model-resident warm wall-clock latency vs. M on the 10 E2.2T shapes,
-              with an automatic ``max/min <= max_ratio`` paging guard (exit 5 if violated).
+              with an automatic ``max/min <= max_ratio`` timing check (exit 5 if violated).
     analyze   CPU-only paired analysis (24 VAL densities with A/greek_upper_0 merged, cluster bootstrap
               95% CIs, Wilcoxon + Holm over the 5 non-256 particle levels per model) and 2x2 figure.
 """
@@ -26,6 +26,7 @@ import itertools
 import json
 import math
 import pathlib
+import re
 import statistics
 import sys
 import time
@@ -50,7 +51,7 @@ from research_2026_12 import fingerprint, rng_streams  # noqa: E402
 from research_2026_12 import run_blind_missions as blind  # noqa: E402
 from research_2026_12.analyze_e27 import density  # noqa: E402
 from research_2026_12.stats import holm, paired_unit_differences, wilcoxon_units  # noqa: E402
-from research_2026_12.time_e26_steps_clean import SingleResidentPlannerCache  # noqa: E402
+from research_2026_12.time_e26_steps_clean import SingleResidentPlannerCache, _code_files_like_rq  # noqa: E402
 
 DEFAULT_PARTICLES = (32, 64, 128, 256, 512, 1024)
 DEFAULT_METHODS = ("dit630", "unet630", "old500", "selfsup")
@@ -76,9 +77,15 @@ def _read_csv(path: pathlib.Path) -> list[dict]:
 
 
 def _select_timing_shapes(all_shapes: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
-    """Match the exact 10-shape panel used by time_end_to_end.py / time_e26_steps_clean.py."""
-    names = sorted(all_shapes.keys() - {"greek_upper_0"})
-    return {names[i]: all_shapes[names[i]] for i in np.linspace(0, len(names) - 1, 10, dtype=int)}
+    """Use the frozen E2.2T panel, which differs from the E2.6 default."""
+    manifest = blind.DEFAULT_OUT_ROOT / "e2_2t_time_val" / "manifest.json"
+    cfg = json.loads(manifest.read_bytes())["identity"]["config"]
+    names = cfg["shapes"].split(",")
+    if (len(set(names)) != 10 or len(names) != 10 or set(cfg["targets"]) != set(names)
+            or any(name not in all_shapes or hashlib.sha256(all_shapes[name].tobytes()).hexdigest()
+                   != cfg["targets"][name] for name in names)):
+        raise ValueError("E2.2T timing targets do not match. Use --shapes for a custom panel.")
+    return {name: all_shapes[name] for name in names}
 
 
 def _pairwise_rms_diversity(curves: np.ndarray) -> float:
@@ -135,31 +142,27 @@ def sample_with_mode(model, phi: np.ndarray, n_particles: int, n: int, steps: in
     return np.stack(curves, axis=0)
 
 
-def _load_refs(ref_id: str | None, shapes: dict[str, np.ndarray], seeds: list[int]) -> dict:
-    if not ref_id:
+def _load_refs(args, config):
+    """Use the same density, start, reference and file-hash checks as E2.1."""
+    config.update(smoke=False, beta={"adam": 100}, obstacles="none", grid=64)
+    if not args.reference_id:
         return {}
-    ref_csv = blind.DEFAULT_OUT_ROOT / ref_id / "best_known.csv"
-    table = {(r["shape"], int(r["seed"]), r["objective"]): r for r in _read_csv(ref_csv)}
-    refs = {}
-    for shape, seed in itertools.product(shapes, seeds):
-        start = blind.common_start(rng_streams.RngStreams("RQ2", shape, seed), None).astype(np.float32)
-        refs[(shape, seed)] = {}
-        for metric in ("E_param", "E_arclen"):
-            r = table[(shape, seed, metric)]
-            if not np.array_equal(start, [float(r["start_x"]), float(r["start_y"])]):
-                raise ValueError(f"Unpaired start for {(shape, seed)} against {ref_id}")
-            refs[(shape, seed)][metric] = float(r["R_frozen"])
-    return refs
+    reference_args = argparse.Namespace(reference_id=args.reference_id, obstacles="none", seeds=args.seeds)
+    return rq.read_reference(reference_args, config)
 
 
 def _code_files(methods: list[str]) -> tuple[dict, dict]:
-    files = {"run_particle_sensitivity.py": pathlib.Path(__file__).resolve()}
-    for name in ("run_prior_quality.py", "time_e26_steps_clean.py", "run_blind_missions.py", "fingerprint.py", "rng_streams.py"):
-        p = _HERE / name
-        if p.exists():
-            files[name] = p
-    ck = {k: v for k, v in blind.checkpoint_files().items() if k in methods}
+    files, ck = _code_files_like_rq(methods)
+    files["run_particle_sensitivity.py"] = pathlib.Path(__file__).resolve()
+    files["time_e26_steps_clean.py"] = _HERE / "time_e26_steps_clean.py"
+    files["flow_matching_particles_selfsupervised.py"] = _HERE.parent / "flow_matching_particles_selfsupervised.py"
     return files, ck
+
+
+def _save_cell(path, rows):
+    partial = path.with_suffix(".partial")
+    partial.write_text(json.dumps(rows, allow_nan=False), encoding="utf-8")
+    partial.replace(path)
 
 
 def _describe_row(curves: np.ndarray, fk, start: np.ndarray, ref_pair: dict,
@@ -179,7 +182,6 @@ def run_sweep(args, *, loader=None) -> tuple[pathlib.Path, list[dict], int]:
     if args.shapes:
         names = args.shapes.split(",")
         shapes = {n: shapes[n] for n in names}
-    refs = _load_refs(args.reference_id, shapes, args.seeds)
 
     jobs = list(itertools.product(args.methods, shapes.keys(), args.seeds, args.particles))
     out = args.out_root / args.exp_id
@@ -197,6 +199,7 @@ def run_sweep(args, *, loader=None) -> tuple[pathlib.Path, list[dict], int]:
         pool=args.pool, steps=args.steps, budgets=args.budgets,
         reference_id=args.reference_id, device=args.device,
     )
+    refs = _load_refs(args, config)
     fingerprint.prepare_run_dir(out, config, checkpoints=ck, code_files=code, resume=args.resume)
 
     cells_dir = out / "cells"
@@ -226,7 +229,7 @@ def run_sweep(args, *, loader=None) -> tuple[pathlib.Path, list[dict], int]:
             raw = sample_with_mode(model, phi, n_p, args.pool, args.steps, start, p_seed,
                                    "fixed_particles_var_noise", args.device)
             cp_s1 = rq.project(raw, start)
-            s1_curves = np.einsum("pi,kid->kpd", rq.B, cp_s1)
+            s1_curves = rq.sa.render_control_points(cp_s1, rq.B)
             div_s1 = _pairwise_rms_diversity(s1_curves)
             raw_err_n16 = rq.describe(raw, fk, start, None, [])["start_error"]
             raw_err_n1 = rq.describe(raw[:1], fk, start, None, [])["start_error"]
@@ -239,7 +242,7 @@ def run_sweep(args, *, loader=None) -> tuple[pathlib.Path, list[dict], int]:
                 _describe_row(s1_curves[:1], fk, start, ref_pair, dict(base, pool=1, stage="S1", solver="none",
                                                                        iterations=0, pool_diversity=0.0), raw_err_n1),
                 _describe_row(raw, fk, start, ref_pair, dict(base, pool=args.pool, stage="S0", solver="none",
-                                                             iterations=0, pool_diversity=div_s1), raw_err_n16),
+                                                             iterations=0, pool_diversity=_pairwise_rms_diversity(raw)), raw_err_n16),
                 _describe_row(s1_curves, fk, start, ref_pair, dict(base, pool=args.pool, stage="S1", solver="none",
                                                                    iterations=0, pool_diversity=div_s1), raw_err_n16),
             ]
@@ -253,7 +256,8 @@ def run_sweep(args, *, loader=None) -> tuple[pathlib.Path, list[dict], int]:
                              iterations=it, pool_diversity=_pairwise_rms_diversity(refined)),
                         raw_err_n16,
                     ))
-            cell_file.write_text(json.dumps(rows), encoding="utf-8")
+            del model
+            _save_cell(cell_file, rows)
             done_count += 1
     finally:
         cache.clear()
@@ -275,7 +279,6 @@ def run_variance(args, *, loader=None) -> tuple[pathlib.Path, list[dict], int]:
     if args.shapes:
         names = args.shapes.split(",")
         shapes = {n: shapes[n] for n in names}
-    refs = _load_refs(args.reference_id, shapes, args.seeds)
 
     jobs = list(itertools.product(args.methods, shapes.keys(), args.seeds, args.particles, VARIANCE_MODES))
     out = args.out_root / args.exp_id
@@ -293,6 +296,7 @@ def run_variance(args, *, loader=None) -> tuple[pathlib.Path, list[dict], int]:
         variance_modes=list(VARIANCE_MODES), pool=args.pool, steps=args.steps,
         reference_id=args.reference_id, device=args.device,
     )
+    refs = _load_refs(args, config)
     fingerprint.prepare_run_dir(out, config, checkpoints=ck, code_files=code, resume=args.resume)
 
     cells_dir = out / "cells"
@@ -321,7 +325,7 @@ def run_variance(args, *, loader=None) -> tuple[pathlib.Path, list[dict], int]:
             model = cache.get(method, args.steps, args.device)
             raw = sample_with_mode(model, phi, n_p, args.pool, args.steps, start, p_seed, vmode, args.device)
             cp_s1 = rq.project(raw, start)
-            s1_curves = np.einsum("pi,kid->kpd", rq.B, cp_s1)
+            s1_curves = rq.sa.render_control_points(cp_s1, rq.B)
 
             # Per-candidate E_arclen and E_param inside the pool
             cand_ea = [rq.describe(s1_curves[i:i + 1], fk, start, None, [])["E_arclen"] for i in range(args.pool)]
@@ -343,7 +347,8 @@ def run_variance(args, *, loader=None) -> tuple[pathlib.Path, list[dict], int]:
                 ),
                 raw_err,
             )
-            cell_file.write_text(json.dumps([row]), encoding="utf-8")
+            del model
+            _save_cell(cell_file, [row])
             done_count += 1
     finally:
         cache.clear()
@@ -381,14 +386,13 @@ def run_timing(args, *, loader=None) -> tuple[pathlib.Path, list[dict], int]:
         mode="particle_timing", shape_set=args.shape_set,
         targets={s: hashlib.sha256(x.tobytes()).hexdigest() for s, x in sorted(shapes.items())},
         methods=args.methods, seeds=args.seeds, particles=args.particles,
-        pool=args.pool, steps=args.steps, repeats=args.repeats, device=args.device,
+        pool=args.pool, steps=args.steps, repeats=args.repeats, device=args.device, max_ratio=args.max_ratio,
     )
     fingerprint.prepare_run_dir(out, config, checkpoints=ck, code_files=code, resume=args.resume)
 
     cells_dir = out / "cells"
     cells_dir.mkdir(exist_ok=True)
     cache = SingleResidentPlannerCache(loader=loader)
-    warmed: set[tuple[str, int]] = set()
     done_count = 0
     try:
         for method, shape, seed, n_p in jobs:
@@ -406,29 +410,27 @@ def run_timing(args, *, loader=None) -> tuple[pathlib.Path, list[dict], int]:
             p_seed = streams.seed_of("planner") % (2**31 - 1)
             model = cache.get(method, args.steps, args.device)
 
-            if (method, n_p) not in warmed:
-                sample_with_mode(model, phi, n_p, args.pool, args.steps, start, p_seed,
-                                 "fixed_particles_var_noise", args.device)
-                bench_cells._sync(args.device)
-                warmed.add((method, n_p))
-
             rows = []
-            for rep in range(args.repeats):
+            # Match E2.2T by warming the full pipeline once per cell.
+            for rep in range(-1, args.repeats):
                 bench_cells._sync(args.device)
                 ts = time.perf_counter()
                 fk = rq.sa.compute_phi_k(phi)
                 raw = sample_with_mode(model, phi, n_p, args.pool, args.steps, start, p_seed,
                                        "fixed_particles_var_noise", args.device)
                 cp_s1 = rq.project(raw, start)
-                s1_curves = np.einsum("pi,kid->kpd", rq.B, cp_s1)
-                _ = rq.describe(s1_curves, fk, start, None, [])
+                s1_curves = rq.sa.render_control_points(cp_s1, rq.B)
+                rq.choose(s1_curves, fk, None, [])
                 bench_cells._sync(args.device)
                 dt = time.perf_counter() - ts
+                if rep < 0:
+                    continue
                 rows.append({
                     "method": method, "shape": shape, "seed": seed, "n_particles": n_p,
                     "pool": args.pool, "steps": args.steps, "repeat": rep, "measured_seconds": dt,
                 })
-            cell_file.write_text(json.dumps(rows), encoding="utf-8")
+            del model
+            _save_cell(cell_file, rows)
             done_count += 1
     finally:
         cache.clear()
@@ -440,7 +442,7 @@ def run_timing(args, *, loader=None) -> tuple[pathlib.Path, list[dict], int]:
     if all_rows:
         _write_csv(out / "particle_timing.csv", all_rows)
 
-    # Self-audit against VRAM paging
+    # Flag excessive timing dispersion without attributing it to a specific cause.
     by_cell = defaultdict(list)
     for r in all_rows:
         by_cell[(r["method"], int(r["n_particles"]))].append(float(r["measured_seconds"]))
@@ -462,12 +464,58 @@ def run_timing(args, *, loader=None) -> tuple[pathlib.Path, list[dict], int]:
     return out, all_rows, (0 if not flagged else 5)
 
 
+def _load_panel(folder: pathlib.Path, mode: str) -> tuple[dict, list[dict]]:
+    """Fail closed on partial, duplicate or unpaired cell grids before writing statistics."""
+    spec = json.loads((folder / "manifest.json").read_bytes())["identity"]
+    cfg = spec["config"]
+    status = json.loads((folder / "status.json").read_bytes())
+    if cfg["mode"] != f"particle_{mode}" or status["total_cells"] != status["complete_cells"]:
+        raise ValueError(f"Incomplete or wrong run: {folder}")
+    grid = list(itertools.product(cfg["methods"], cfg["targets"], cfg["seeds"], cfg["particles"]))
+    if mode == "variance":
+        tags = [(m,) for m in VARIANCE_MODES]
+        fields = ("variance_mode",)
+    elif mode == "timing":
+        if not status["paging_ok"] or json.loads((folder / "vram_audit.json").read_bytes())["flagged_cells"]:
+            raise ValueError("Flagged timing run")
+        tags = [(str(i),) for i in range(cfg["repeats"])]
+        fields = ("repeat",)
+    else:
+        tags = [(str(n), stage, "0") for n in (1, cfg["pool"]) for stage in ("S0", "S1")]
+        tags += [(str(cfg["pool"]), "S3", str(k)) for k in cfg["budgets"] if k > 0]
+        fields = ("pool", "stage", "iterations")
+    expected = {(m, s, str(i), str(p), *tag) for m, s, i, p in grid for tag in tags}
+    rows = _read_csv(folder / f"particle_{mode}.csv")
+    for row in rows:
+        key = tuple(row[k] for k in ("method", "shape", "seed", "n_particles", *fields))
+        if key not in expected:
+            raise ValueError(f"Unexpected or duplicate row: {key}")
+        expected.remove(key)
+    if expected:
+        raise ValueError(f"Missing {len(expected)} rows from {folder}")
+    return spec, rows
+
+
 def analyze_results(args) -> int:
     out = args.out
-    out.mkdir(parents=True, exist_ok=True)
-    sweep_rows = _read_csv(args.sweep_run / "particle_sweep.csv")
-    var_rows = _read_csv(args.variance_run / "particle_variance.csv") if args.variance_run and (args.variance_run / "particle_variance.csv").exists() else []
-    time_rows = _read_csv(args.timing_run / "particle_timing.csv") if args.timing_run and (args.timing_run / "particle_timing.csv").exists() else []
+    spec, sweep_rows = _load_panel(args.sweep_run, "sweep")
+    cfg = spec["config"]
+
+    def optional(folder, mode):
+        if folder is None:
+            return []
+        other, rows = _load_panel(folder, mode)
+        oc = other["config"]
+        if (other["code"] != spec["code"]
+                or any(oc[k] != cfg[k] for k in ("shape_set", "steps", "pool", "device", "seeds"))
+                or any(cfg["targets"].get(k) != v for k, v in oc["targets"].items())
+                or any(spec["checkpoints"].get(m) != other["checkpoints"][m] for m in oc["methods"])):
+            raise ValueError(f"Incompatible particle {mode} run")
+        return rows
+
+    var_rows = optional(args.variance_run, "variance")
+    time_rows = optional(args.timing_run, "timing")
+    out.mkdir(parents=True, exist_ok=False)
 
     # Group sweep rows by (method, pool, stage, iterations, n_particles)
     grouped: dict[tuple, dict[tuple, dict]] = defaultdict(dict)
@@ -716,11 +764,23 @@ def parse_args(argv: list[str] | None = None):
 
     a = p.parse_args(argv)
     if a.cmd in ("sweep", "variance", "timing"):
+        if not re.fullmatch(r"[a-zA-Z0-9_-]+", a.exp_id):
+            p.error("Invalid experiment ID")
         a.methods = a.methods.split(",")
         a.particles = [int(x) for x in a.particles.split(",")]
         a.seeds = [int(x) for x in a.seeds.split(",")]
         if hasattr(a, "budgets"):
             a.budgets = [int(x) for x in a.budgets.split(",")]
+        axes = [a.methods, a.seeds, a.particles, getattr(a, "budgets", [])]
+        if a.shapes:
+            axes.append(a.shapes.split(","))
+        if any(len(x) != len(set(x)) for x in axes) or not set(a.methods) <= set(DEFAULT_METHODS):
+            p.error("Duplicate parameters or unsupported models")
+        if (min(a.particles) <= 0 or a.pool < 2 or a.steps <= 0 or getattr(a, "repeats", 1) <= 0
+                or min(getattr(a, "budgets", [0])) < 0 or not math.isfinite(a.max_minutes)
+                or a.max_minutes <= 0 or not math.isfinite(getattr(a, "max_ratio", 2))
+                or getattr(a, "max_ratio", 2) < 1):
+            p.error("Invalid particle protocol or limits")
     return a
 
 

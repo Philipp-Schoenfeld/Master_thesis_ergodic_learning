@@ -121,8 +121,14 @@ def test_registered_protocol_and_analysis():
                     hz += [dict(kernel=k, method=m, shape=shape, seed=seed, D=d, hellinger=t / 100)
                            for d in range(61)]
     ae19.fac.validate_panel(ms, hz, ae19.NEW + ae19.REFS, {r['shape'] for r in ms})
+    for r in hz:
+        if r['method'] == 'old500@0' and r['shape'] == 's3' and r['D'] == 60:
+            r['hellinger'] = np.nan
     tables = ae19.analyse(ms, hz, ae19.base.DEFAULT_DUPLICATES, n_boot=200)
     assert len(tables['e19_primary']) == 12
+    pair = next(r for r in tables['e19_exploratory']
+                if r['endpoint'] == 'H_60' and r['effect'] == 'smc_vs_old500@0')
+    assert (pair['n_pairs'], pair['n_units'], pair['short_window_pairs'], pair['p']) == (72, 23, 3, 1)
     for row in tables['e19_primary']:
         assert (row['family_size'], row['n_units'], row['reject_holm']) == (6, 24, True)
         assert row['median_diff'] == pytest.approx(-3.0 if row['endpoint'] == 'RMDT90' else -0.03)

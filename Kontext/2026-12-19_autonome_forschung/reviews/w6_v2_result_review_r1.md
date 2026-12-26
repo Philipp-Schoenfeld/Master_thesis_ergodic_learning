@@ -1,0 +1,11 @@
+# W6 V2 · Nichtautorprüfung #136
+
+Codex, 26.12.2026 · a5cdf6a24. **Hauptmediane und Holm-Korrekturen bestätigt. Revision der Mechanismusanalyse erforderlich.**
+
+`tests/test_review_136.py` reproduziert die zwölf V2a/b-Mediane aus den Kurven auf VAL und CONF25 samt Startabgleich, unabhängiger TOST-Berechnung durch Integration der t-Dichte und Holm. Die Rechenzeitprüfung aus `e6_2_time_val/timing.csv` bestätigt die Medianbildung über drei Wiederholungen und zehn Formen, die Rohzeitfaktoren 0,291 / 0,562 / 0,291 und das Abrunden der interpolierten Budgets 242,27 / 82,22 / 238,75 auf die gespeicherten Stützstellen. Der Test auf Äquivalenz bei festem K = 25 gelingt für kein Netz unter der primären Marge. In V2b sind alle 24 bzw. 25 Dichtemittel negativ (einseitig exakt 2⁻ⁿ). Auf CONF25 betragen die medianen Faktoren 0,187 / 0,582 / 0,325 für old500 / dit630 / unet630. Die Budgets 200 / 75 / 200 gegen 25 basieren auf den interpolierten VAL-Zeiten. Das belegt einen Vorteil bei den abgeleiteten Schrittbudgets. Ein gemessener Zeitvergleich auf CONF25 fehlt.
+
+## Wesentliche Befunde
+
+1. **Falsche Gruppe.** `e27.gmm_parameters` enthält auch als Mischungen dargestellte Glyphen. `v2_gmm_modes.csv` enthält damit 14 statt sechs CONF25-Dichten (140 Paare) und 13 VAL-Dichten (42 Paare mit der doppelten Dichte). Die bisherige Aussage über verfehlte Modi und Panel C sind zurückgezogen. Der neue Filter nutzt die Formfamilie und verlangt 60 bzw. 18 Paare der sechs GMMs. Für isolierte Komponenten kann die Teilmenge kleiner sein. Das Gewicht der verfehlten Komponenten ist keine integrierte Masse außerhalb des Pfads.
+2. **Interpretation.** Die ursprüngliche dit630-Variante ist bei K = 200 auf der diskreten CONF25-Front vertreten (interpoliert 0,858 s, Median 0,103719). Eine durchgängige Dominanz von dit630_c1 ist nicht belegt. Power unter angenommener Gleichheit ist eine Simulation mit 20.000 Ziehungen. Der auf drei Seeds verkürzte Vergleich ist in den zehn Seeds enthalten.
+3. **Offen.** `test_w6_v2_mechanism.py` und `analyze_w6_v2_mechanism.py all --out <neuer Ordner>` im nächsten freien CPU-Fenster ausführen. Familienfilter, Grafik, Intervalle und Glattheit prüfen, erst dann Ergebnisse ersetzen. [Bisheriger Testumfang](extension_implementation_136_r1.md).

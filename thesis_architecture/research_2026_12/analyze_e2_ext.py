@@ -118,6 +118,17 @@ def step_times(name, starts):
     """Summarize measured warm timings separately for each ODE count, never pooling different counts."""
     folder = RUNS / name
     status = json.loads((folder / 'status.json').read_bytes())
+    manifest = folder / 'manifest.json'
+    if manifest.exists():
+        spec = json.loads(manifest.read_bytes())
+        cfg = spec['identity']['config']
+        if spec.get('extra', {}).get('single_model_resident') or 'timing_wrapper_sha256' in cfg:
+            audit = json.loads((folder / 'vram_audit.json').read_bytes())
+            expected_hash = file_sha256(_HERE / 'time_e26_steps_clean.py')
+            if (cfg.get('timing_wrapper_sha256') != expected_hash or cfg.get('max_ratio') != 2.0
+                    or audit['max_ratio_limit'] != 2.0 or audit['flagged_cells']
+                    or len(audit['cells']) != 60):
+                raise ValueError('Unverified single-resident timing audit')
     names = sorted(target_names('steps') - {'greek_upper_0'})
     targets = [names[i] for i in np.linspace(0, len(names)-1, 10, dtype=int)]
     expected = set(itertools.product(targets, NETS, (1, 16), STEPS, (0, 25), range(3)))

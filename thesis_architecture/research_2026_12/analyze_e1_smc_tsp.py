@@ -25,17 +25,34 @@ from research_2026_12 import run_blind_smc_tsp as runner  # noqa: E402
 
 base = fac.base
 PRIMARY_REF = ('dit630@0', 'lin+A100', 'igreedy')
-REFS = PRIMARY_REF + ('dit630+A25', 'old500@0', 'unet630@0', 'lawn', 'cgreedy')
+REFS = base.METHOD_ORDER
 NEW = runner.METHODS
-ENDPOINTS = ('RMDT90', 'RMDT75') + tuple(fac.PHASES)
+ENDPOINTS = ('RMDT90', 'RMDT75') + tuple(fac.PHASES) + ('H_60',)
 
 
 def analyse(missions, horizons, duplicates, n_boot: int) -> dict:
     values = fac.endpoint_values(missions, horizons)
+    for r in horizons:
+        if r['D'] == 60 and np.isfinite(r['hellinger']):
+            values[r['kernel'], r['method']].setdefault('H_60', {})[r['shape'], r['seed']] = r['hellinger']
     for r in missions:
         values[r['kernel'], r['method']].setdefault('last_observed', {})[r['shape'], r['seed']] = r['last_observed']
 
     def row(k, a, b, e, family):
+        if e == 'H_60':
+            left, right = (values[k, m].get(e, {}) for m in (a, b))
+            pairs = left.keys() & right.keys()
+            missing = len(values[k, a]['last_observed']) - len(pairs)
+            if not pairs:
+                return dict(kernel=k, effect=f'{a}_vs_{b}', endpoint=e, family=family,
+                            n_pairs=0, n_units=0, short_window_pairs=missing, p=1.0)
+            paired = {(k, m): {e: {key: data[key] for key in pairs}}
+                      for m, data in ((a, left), (b, right))}
+            result = fac.effect_row(paired, k, f'{a}_vs_{b}', [(1, a), (-1, b)], e,
+                                    duplicates, n_boot, family=family, short_window_pairs=missing)
+            if missing:
+                result.update(p_observed=result['p'], p=1.0)
+            return result
         return fac.effect_row(values, k, f'{a}_vs_{b}', [(1, a), (-1, b)], e, duplicates, n_boot, family=family)
 
     primary = []
@@ -62,8 +79,11 @@ def analyse(missions, horizons, duplicates, n_boot: int) -> dict:
                 mission_share_rec90=float(np.mean([r['rec90'] for r in ms])),
             )
             for e in ENDPOINTS:
-                _, u, _ = base.two_step_unit_means(values[k, m][e], duplicates)
-                c.update({f'{e}_median': float(np.median(u)), f'{e}_mean': float(np.mean(u))})
+                observations = values[k, m].get(e, {})
+                _, u, _ = base.two_step_unit_means(observations, duplicates)
+                c.update({f'{e}_median': float(np.median(u)) if u.size else np.nan,
+                          f'{e}_mean': float(np.mean(u)) if u.size else np.nan,
+                          f'{e}_n': len(observations), f'{e}_n_units': len(u)})
             cells.append(c)
     return dict(e19_primary=primary, e19_exploratory=explo, e19_cells=cells)
 

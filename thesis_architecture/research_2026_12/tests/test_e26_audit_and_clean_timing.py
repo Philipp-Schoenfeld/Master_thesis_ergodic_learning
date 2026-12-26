@@ -110,9 +110,37 @@ def test_clean_timer_end_to_end_cpu_smoke_and_paging_guard(tmp_path):
     assert man["identity"]["config"]["mode"] == "timing"
     assert man["extra"]["single_model_resident"] is True
     assert man["extra"]["job_order"] == "method_outer"
+    assert man["identity"]["config"]["timing_wrapper_sha256"] == man["extra"]["wrapper_sha256"]
+    assert man["identity"]["config"]["max_ratio"] == 100.0
     va = json.loads((out / "vram_audit.json").read_text(encoding="utf-8"))
     assert va["model_loads"] == 2
     assert va["flagged_cells"] == []
+
+
+@pytest.mark.parametrize("flag,value", [
+    ("--exp_id", "../other"), ("--max_ratio", "nan"), ("--steps", "4,4"),
+    ("--methods", "selfsup"), ("--repeats", "0"), ("--max_minutes", "inf"),
+])
+def test_invalid_clean_protocol(flag, value):
+    with pytest.raises(SystemExit):
+        clean_mod.parse_args(["--exp_id", "test", flag, value])
+
+
+def test_corrupt_resume_and_changed_wrapper_are_refused(tmp_path, monkeypatch):
+    args = ["--exp_id", "tiny", "--methods", "dit630", "--steps", "4", "--pools", "1",
+            "--shapes", "A", "--device", "cpu", "--reference_id", "", "--out_root", str(tmp_path)]
+    monkeypatch.setattr(clean_mod, "_code_files_like_rq", lambda methods: ({}, {}))
+    out, _, _ = clean_mod.run_clean_timing(args, loader=_DummyPlanner)
+    original = (out / "manifest.json").read_bytes()
+    with monkeypatch.context() as m:
+        m.setattr(clean_mod.fingerprint, "file_sha256", lambda path: "changed")
+        with pytest.raises(clean_mod.fingerprint.IncompatibleResumeError):
+            clean_mod.run_clean_timing(args + ["--resume"], loader=_DummyPlanner)
+    assert (out / "manifest.json").read_bytes() == original
+    cell = next((out / "cells").glob("*.json"))
+    cell.write_text("[]", encoding="utf-8")
+    with pytest.raises(ValueError, match="timing cell"):
+        clean_mod.run_clean_timing(args + ["--resume"], loader=_DummyPlanner)
 
 
 def test_clean_timer_dry_run_writes_nothing(tmp_path):

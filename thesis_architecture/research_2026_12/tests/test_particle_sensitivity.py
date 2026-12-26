@@ -138,6 +138,47 @@ def test_sweep_variance_timing_and_analyze_end_to_end(tmp_path):
     assert all(int(r["n_units"]) == 2 for r in rows)
 
 
+def test_single_pass_selfsup_cache():
+    cache = rps.SingleResidentPlannerCache(loader=lambda *a, **kw: object())
+    model = cache.get("selfsup", 16, "cpu")
+    assert cache.get("selfsup", 16, "cpu") is model
+    assert cache.load_count == 1
+
+
+def test_registered_e22t_timing_shapes():
+    panel = rps._select_timing_shapes(dict(rq.targets("VAL")))
+    assert len(panel) == 10 and "korean_5" in panel and "digit_5" not in panel
+
+
+def test_reference_uses_obstacle_free_starts(monkeypatch):
+    args = rps.parse_args(["sweep", "--exp_id", "ref_check", "--device", "cpu"])
+
+    def read_reference(params, config):
+        assert params.obstacles == config["obstacles"] == "none"
+        assert params.reference_id == args.reference_id
+        assert params.seeds == [0]
+        config["reference_csv"] = "checked"
+        return {("A", 0): {}}
+
+    monkeypatch.setattr(rps.rq, "read_reference", read_reference)
+    config = {}
+    assert rps._load_refs(args, config) == {("A", 0): {}}
+    assert config["reference_csv"] == "checked"
+
+
+def test_reject_duplicate_and_missing_particle_cells(tmp_path):
+    cfg = dict(mode="particle_variance", methods=["selfsup"], targets={"A": "hash"},
+               seeds=[0], particles=[256])
+    (tmp_path / "manifest.json").write_text(json.dumps(dict(identity=dict(config=cfg))))
+    (tmp_path / "status.json").write_text(json.dumps(dict(total_cells=3, complete_cells=3)))
+    rows = [dict(method="selfsup", shape="A", seed=0, n_particles=256, variance_mode=mode)
+            for mode in rps.VARIANCE_MODES]
+    for bad in (rows[:-1], [rows[0], rows[0], rows[2]]):
+        rps._write_csv(tmp_path / "particle_variance.csv", bad)
+        with pytest.raises(ValueError):
+            rps._load_panel(tmp_path, "variance")
+
+
 def test_dry_runs_write_nothing(tmp_path):
     for subcmd in ("sweep", "variance", "timing"):
         args = rps.parse_args([subcmd, "--exp_id", f"dry_{subcmd}", "--dry_run",

@@ -393,6 +393,14 @@ def all_gmm_mode_coverage(path: np.ndarray, means, covs, weights) -> dict:
     )
 
 
+def _gmm_family_parameters(parameters: dict) -> dict:
+    """Glyphs also use Gaussian components. Restrict the mode test to the six GMM targets."""
+    selected = {name: params for name, params in parameters.items() if _subset_match(name, 'gmm')}
+    if len(selected) != 6:
+        raise ValueError(f'Expected six GMM-family targets, found {len(selected)}')
+    return selected
+
+
 def analyze_cells_mechanism(
     run_dirs: dict[str, pathlib.Path],
     times: dict,
@@ -406,7 +414,7 @@ def analyze_cells_mechanism(
 
     for panel, run_dir in run_dirs.items():
         grids = load_density_grids(panel, resolution=64)
-        gmms = e27.gmm_parameters(panel)
+        gmms = _gmm_family_parameters(e27.gmm_parameters(panel))
         cells_dir = run_dir / 'cells'
 
         # Per-cell scalar maps keyed by (metric_name, method) -> {(density, shape, seed): val}
@@ -455,7 +463,7 @@ def analyze_cells_mechanism(
             pool_metrics['k25_mean_pdf', method][key] = sup_25['mean_pdf']
 
             # GMM mode coverage across iterations
-            if shape in gmms:
+            if _subset_match(shape, 'gmm'):
                 start = np.array([meta['start_x'], meta['start_y']], dtype=np.float64)
                 means, covs, weights = gmms[shape]
                 for it in mode_iters:
@@ -536,6 +544,11 @@ def analyze_cells_mechanism(
                 for mname in gmm_metric_names:
                     am = gmm_metrics[mname, c1, it_a]
                     bm = gmm_metrics[mname, net, it_b]
+                    if mname != 'iso_missed_frac':
+                        expected = {(e2.density(s), s, i) for s in gmms
+                                    for i in range(10 if panel == 'CONF25' else 3)}
+                        if am.keys() != expected or bm.keys() != expected:
+                            raise ValueError(f'Incomplete GMM panel for {panel} {net} {label} {mname}')
                     dres = _paired_diff(am, bm, n_boot=n_boot)
                     gmm_rows.append(dict(
                         panel=panel, net=net, contrast=label, it_c1=it_a, it_orig=it_b,
@@ -765,7 +778,7 @@ def plot_mechanism_pareto(
         ax.plot(gmm_its, [100.0 * by_g[net, f'K{it}']['mean_c1'] for it in gmm_its],
                 color=col, ls='-', lw=2.3, marker='s', ms=4.5, alpha=0.95, label=f'{net} CFG=1 (V2)')
     ax.set_xlabel('Adam-SVGD iterations K')
-    ax.set_ylabel('Missed GMM probability mass [%] (Mahalanobis > 2)')
+    ax.set_ylabel('Weight of missed components [%] (Mahalanobis > 2)')
     ax.set_title('(c) Multimodal GMM Mode Misses (CONF25, 6 GMMs × 10 starts)', fontsize=10, fontweight='bold')
     ax.legend(fontsize=7.5, ncol=2, frameon=True, facecolor='white', edgecolor=SPINE_GREY)
 

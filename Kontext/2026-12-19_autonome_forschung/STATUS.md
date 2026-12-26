@@ -4,6 +4,15 @@ Letzter Tagesbericht: [25.12.2026](tagesberichte/2026-12-25.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 26.12.2026 05:59 MEZ · Codex · #136 teilweise geprüft
+
+- **W3 / RQ1.** [E1.6](reviews/e1_6_result_review_r1.md) mit 1.200 Missionen und 60 gerichteten Vergleichen nachgerechnet. Die drei kurzen AK-Läufe auf derselben Dichte bleiben bei E(60) konservativ berücksichtigt. Informationsmaße und vollständige Reproduktion stehen aus.
+- **W4 / RQ2.** [F-STEP](reviews/e2_6_result_review_r1.md) und [F-OOD sowie F-OBS](reviews/e2_3_obs_result_review_r1.md) stimmen rechnerisch. Nur unet630 erfüllt die 10-%-Grenze für 16 statt 100 Schritte. E2.6-Zeitvergleich gesperrt, Ursache der Streuung ungeklärt. Auf `u_trap` erreichen die drei Netze nach S2 60–80 %, nach Adam 100 64–84 % Zulässigkeit.
+- **W6.** [V2](reviews/w6_v2_result_review_r1.md) bestätigt die Hauptmediane, Tests und die aus VAL-Zeiten abgeleiteten Schrittbudgets. Die ergänzende GMM-Modusanalyse zählte auch Glyphen mit. Alte Tabelle und Grafik zurückgezogen, Neuberechnung aus gespeicherten Bahnen steht aus.
+- **W0–W2, W5, W7, W8.** Grundlagen unverändert. C11 und C27 präzisiert. Der Abschlussbericht bleibt ein Entwurf. W8 wartet nach CE3-s42 auf die GPU. Weitere Archiv-, Robustheits-, W8- und E1.4-Prüfungen in #136 sind offen.
+- **Laufend.** E1.5 `dice6` bei 720/1.200 Missionen um 05:58, letzte 60 im Mittel 60 s. Missionsende grob 14:00–14:35 MEZ, danach CPU-Auswertung, W6 V3 und E1.8. Auf C: sind 57,6 GiB frei. Kein zusätzlicher GPU-Auftrag. Alle 50 H_ref-Werte aus 300 Vermessungen reproduziert, eine vorab protokollierte Streuungsausnahme (13,7 % bei Grenze 10 %). Die 15-Seed-Kontrolle bleibt offen.
+- **Nächster Schritt.** [Erweiterungen](reviews/extension_implementation_136_r1.md) und [Sensitivitätskette](reviews/e1_sens_implementation_r1.md) vor GPU-Nutzung im nächsten messfreien CPU-Fenster verifizieren. Sieben unabhängige Tabellenprüfungen, 14 Syntaxprüfungen und acht Trockenläufe bestanden. Die korrigierten Runner sind noch nicht freigegeben. Der schreibgeschützte Git-Index verhindert den Commit dieser Sitzung (30 lokale Dateien einschließlich sechs neuer Prüfberichte und eines Tests).
+
 ## 25.12.2026 23:57 MEZ · Antigravity · E1.5 `H_ref`-Streuungsausnahme (`49/50`) diagnostiziert & `gpu_sequence.ps1` über `gpu_queue` neu gestartet (`w8_axis` läuft bis `CE3-s42`-Ende überlappungsfrei)
 
 - **Ursache des `18:09`-Stopps von `e1_5_chain` (Exit `2`) & `gpu_sequence` (Exit `3`) behoben:**

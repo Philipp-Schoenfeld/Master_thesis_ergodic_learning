@@ -1,4 +1,4 @@
-"""Audit E2.6 ODE-step / pool-size outputs, diagnose WDDM VRAM-paging in timing runs,
+"""Audit E2.6 ODE-step / pool-size outputs, quantify timing dispersion,
 and generate the E2.6 summary & diagnostic figure.
 
 Read-only on run directories, CPU-only.
@@ -125,7 +125,7 @@ def audit_timing_run(timing_csv: pathlib.Path, *, ratio_threshold: float = 2.0) 
         mx = max(vals)
         ratio = mx / mn if mn > 0 else float("nan")
 
-        # Per-shape median values and repeat CVs (proves persistent paging vs transient noise).
+        # Per-shape median values and repeat CVs (descriptive only, pooled across seeds and solvers).
         shape_meds = []
         rep_cvs = []
         for (m2, p2, st2, it2, _sh), rvals in by_shape_cell.items():
@@ -244,7 +244,7 @@ def make_e26_figure(
         key = (r["group"], r["method"], int(r["pool"]), int(r["steps"]), r["stage"], int(r["iterations"]))
         arm_map[key] = r
 
-    # Clean anchor medians from E2.2T at steps=16, N=16, it=0.
+    # Anchor medians from E2.2T at steps=16, N=16, it=0.
     e22_anchors: dict[str, float] = {}
     if e22t_timing.is_file():
         tmp = defaultdict(list)
@@ -373,7 +373,7 @@ def make_e26_figure(
     ax.set_title("C. Gap to best-known R* before (S1) and after Adam K = 25", color="#1A1A2E", fontsize=10.5, fontweight="bold")
     ax.legend(frameon=True, facecolor="white", edgecolor="#CCCCCC", fontsize=7.8, ncol=2, loc="upper right")
 
-    # Panel D: Diagnostic proof of WDDM VRAM paging in e2_6_time_val (steps=16, N=16, it=0).
+    # Panel D: Shape-dependent timing variation in e2_6_time_val (steps=16, N=16, it=0).
     ax = axes[1, 1]
     _style_axis(ax)
     xs = np.arange(len(shapes_order), dtype=float)
@@ -384,18 +384,18 @@ def make_e26_figure(
                 label=f"{NET_LABELS[m]} e2_6_time_val")
         if m in e22_anchors:
             ax.axhline(e22_anchors[m], color=NET_COLORS[m], linestyle=":", linewidth=1.3, alpha=0.8,
-                       label=f"{NET_LABELS[m]} E2.2T clean ({e22_anchors[m]:.2f}s)")
+                       label=f"{NET_LABELS[m]} E2.2T ({e22_anchors[m]:.2f}s)")
     ax.set_xticks(xs)
     ax.set_xticklabels(short_labels, rotation=32, ha="right", fontsize=8)
     ax.set_yscale("log")
     ax.set_ylim(0.25, 48.0)
     ax.set_xlabel("VAL shapes in e2_6_time_val execution order (steps = 16, N = 16, K = 0)", color="#1A1A2E", fontsize=9.5)
     ax.set_ylabel("Measured wall time per call (s, log)", color="#1A1A2E", fontsize=10)
-    ax.set_title("D. Timing audit: WDDM VRAM paging in e2_6_time_val vs. E2.2T", color="#1A1A2E", fontsize=10.5, fontweight="bold")
+    ax.set_title("D. Timing audit: runtime dispersion in E2.6 vs. E2.2T", color="#1A1A2E", fontsize=10.5, fontweight="bold")
     ax.legend(frameon=True, facecolor="white", edgecolor="#CCCCCC", fontsize=7.5, ncol=2, loc="upper center")
 
     fig.suptitle(
-        "E2.6 ODE-Step & Pool-Size Sensitivity (VAL) and Timing-Run VRAM-Paging Audit",
+        "E2.6 ODE-Step & Pool-Size Sensitivity (VAL) and Runtime Dispersion",
         color="#1A1A2E",
         fontsize=12.5,
         fontweight="bold",
@@ -424,7 +424,7 @@ def main(argv: list[str] | None = None) -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     _write_csv(args.out / "timing_audit.csv", timing_rows)
 
-    # Extract clean lower-envelope reference from shape A (first shape before VRAM spill) and E2.2T.
+    # Extract descriptive times from shape A (first shape) and E2.2T.
     shapes_order, e26_series = extract_e26_shape_order_times(args.runs_dir / "e2_6_time_val/timing.csv")
     shape_a_times = {
         m: {str(st): round(e26_series[(m, st)][0], 4) for st in STEPS_ORDER}
@@ -437,12 +437,7 @@ def main(argv: list[str] | None = None) -> int:
         "e2_6_time_val_flagged_cells": len(e26_flagged),
         "e2_6_first_shape": shapes_order[0] if shapes_order else None,
         "e2_6_first_shape_n16_it0_seconds": shape_a_times,
-        "root_cause": (
-            "run_prior_quality.planner(method, steps, device) uses @lru_cache(maxsize=4) "
-            "keyed on steps, causing 150 model loads across 5 step counts with up to 4 full "
-            "87.5M-param U-Nets resident simultaneously without torch.cuda.empty_cache(), "
-            "triggering Windows WDDM Shared GPU Memory paging over PCIe on 8 GB VRAM."
-        ),
+        "hypothesis": "The four-slot planner cache cycles through five step counts for each pool. WDDM paging is plausible but was not measured.",
     }
     (args.out / "timing_audit.json").write_text(
         json.dumps(audit_payload, indent=2, sort_keys=True), encoding="utf-8"

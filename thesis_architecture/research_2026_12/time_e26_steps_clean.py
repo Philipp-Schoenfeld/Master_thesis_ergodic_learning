@@ -1,11 +1,9 @@
-"""Clean single-model-resident step-timing runner for E2.6 (avoids Windows WDDM VRAM paging).
+"""Single-model-resident step-timing runner for E2.6.
 
 Why this wrapper exists:
     ``run_prior_quality.planner(method, steps, device)`` caches by ``(method, steps, device)``
-    with ``maxsize=4``. When timing multiple ODE step counts (4, 8, 16, 32, 100) in shape-outer
-    order, up to four full 87.5M-param checkpoints stay resident in VRAM simultaneously without
-    ``torch.cuda.empty_cache()``, spilling into Windows WDDM Shared GPU Memory (5x-28x slowdown
-    in ``e2_6_time_val``).
+    with ``maxsize=4``. Five step counts cycle through all four slots in the original run.
+    WDDM paging is a possible explanation for the timing dispersion, not directly measured.
 
 How this runner avoids paging without modifying locked ``run_prior_quality.py``:
     1. Iterates in method-outer order ``(method, shape, seed, pool, steps)``, loading each
@@ -14,10 +12,10 @@ How this runner avoids paging without modifying locked ``run_prior_quality.py``:
        mutates ``model.steps = int(steps)`` in place instead of reloading identical weights.
     3. Explicitly frees the previous model (``del``, ``gc.collect()``, ``torch.cuda.empty_cache()``)
        whenever ``method`` switches.
-    4. Produces the exact ``manifest.json`` (same ``identity`` as ``run_prior_quality`` so
-       ``analyze_e2_ext.py steps --time_run <exp_id>`` validates it directly), ``timing.csv``,
+    4. Records the wrapper hash in the config, preserving the shared code map checked
+       by ``analyze_e2_ext.py steps --time_run <exp_id>``. Writes ``timing.csv``,
        ``thresholds.csv``, and ``status.json``, plus ``vram_audit.json`` with a post-run
-       ``max/min`` paging self-check (exit code 5 if paging is detected).
+       ``max/min`` dispersion check (exit code 5 if the threshold is exceeded).
 """
 from __future__ import annotations
 
@@ -26,7 +24,9 @@ import gc
 import hashlib
 import itertools
 import json
+import math
 import pathlib
+import re
 import statistics
 import sys
 import time
@@ -64,7 +64,7 @@ class SingleResidentPlannerCache:
             self._model = self._loader(method, steps=int(steps), device=device)
             self._key = key
             self.load_count += 1
-        else:
+        elif method != "selfsup":  # E2.8 also uses the single-pass generator, which has no ODE steps.
             if not hasattr(self._model, "steps"):
                 raise AttributeError(f"Planner for {method!r} has no mutable 'steps' attribute")
             self._model.steps = int(steps)
@@ -130,6 +130,16 @@ def parse_args(argv: list[str] | None = None):
     a.steps = [int(x) for x in a.steps.split(",")]
     a.budgets = [int(x) for x in a.budgets.split(",")]
     a.seeds = [int(x) for x in a.seeds.split(",")]
+    if not re.fullmatch(r"[a-zA-Z0-9_-]+", a.exp_id):
+        p.error("Invalid experiment ID")
+    if not set(a.methods) <= {"old500", "unet630", "dit630"} or a.solvers != ["adam"]:
+        p.error("E2.6 supports only the three CFM models and Adam")
+    if any(len(set(xs)) != len(xs) for xs in (a.methods, a.steps, a.seeds, a.pools, a.budgets)):
+        p.error("Duplicate cell parameters")
+    if (min(a.steps + a.pools + [a.repeats]) <= 0 or min(a.budgets) < 0
+            or not math.isfinite(a.max_ratio) or a.max_ratio < 1
+            or not math.isfinite(a.max_minutes) or a.max_minutes <= 0):
+        p.error("Invalid steps, pools, repeats, budgets or limits")
     a.independent = False
     a.tsvec_beta = 1.0
     a.tsvec_coupling = "fixed"
@@ -144,7 +154,10 @@ def _audit_paging(rows: list[dict], max_ratio: float) -> tuple[dict, bool]:
     by_cell: dict[tuple, list[float]] = defaultdict(list)
     for r in rows:
         key = (r["method"], int(r["pool"]), int(r["steps"]), int(r["iterations"]))
-        by_cell[key].append(float(r["measured_seconds"]))
+        seconds = float(r["measured_seconds"])
+        if not math.isfinite(seconds) or seconds <= 0:
+            raise ValueError(f"Invalid measured time for {key}")
+        by_cell[key].append(seconds)
     cells = {}
     flagged = []
     for k, vals in sorted(by_cell.items()):
@@ -213,6 +226,8 @@ def run_clean_timing(argv: list[str] | None = None, *, loader=None) -> tuple[pat
         "single_model_resident": True,
         "job_order": "method_outer",
     }
+    # extra alone is informational and ignored by the resume check.
+    config.update(timing_wrapper_sha256=extra["wrapper_sha256"], max_ratio=a.max_ratio)
     fingerprint.prepare_run_dir(out, config, checkpoints=ck, code_files=files, resume=a.resume, extra=extra)
     cells_dir = out / "cells"
     cells_dir.mkdir(exist_ok=True)
@@ -259,6 +274,12 @@ def run_clean_timing(argv: list[str] | None = None, *, loader=None) -> tuple[pat
                         peak = torch.cuda.max_memory_allocated() / (1024.0 ** 2)
                         peak_vram_by_method[method] = max(peak_vram_by_method.get(method, 0.0), peak)
                 data = json.loads(cell_file.read_text(encoding="utf-8"))
+                expected = set(itertools.product([0] + rq.checkpoints("adam", a.budgets), range(a.repeats)))
+                if (len(data) != len(expected)
+                        or {(item["iterations"], item["repeat"]) for item in data} != expected
+                        or any(item["solver"] != "adam" or any(item[k] != v for k, v in meta.items())
+                               for item in data)):
+                    raise ValueError(f"Incomplete or mismatched timing cell: {cell_file}")
                 for row in data:
                     row.pop("winner_xy", None)
                     row.pop("candidates_cp", None)

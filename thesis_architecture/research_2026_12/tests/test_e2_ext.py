@@ -179,6 +179,16 @@ def test_timing_separates_steps_and_rejects_missing_repeat(tmp_path, monkeypatch
     assert len(table) == 60 and all(r['median_s'] == r['steps'] + 1 and r['n'] == 10 for r in table)
     with pytest.raises(ValueError, match='incomplete timing'):
         ext.step_times('missing', starts)
+    spec = {'identity': {'config': {'timing_wrapper_sha256': ext.file_sha256(
+        ext._HERE / 'time_e26_steps_clean.py'), 'max_ratio': 2.0}}}
+    (tmp_path / 'all' / 'manifest.json').write_text(json.dumps(spec))
+    audit = dict(cells={str(i): {} for i in range(60)}, max_ratio_limit=2.0, flagged_cells=['slow'])
+    (tmp_path / 'all' / 'vram_audit.json').write_text(json.dumps(audit))
+    with pytest.raises(ValueError, match='timing audit'):
+        ext.step_times('all', starts)
+    audit['flagged_cells'] = []
+    (tmp_path / 'all' / 'vram_audit.json').write_text(json.dumps(audit))
+    assert ext.step_times('all', starts) == table
 
 
 def test_stale_reference_or_changed_checkpoint(tmp_path, monkeypatch):

@@ -20,6 +20,31 @@ from research_2026_12 import run_blind_missions as rbm  # noqa: E402
 from research_2026_12 import run_blind_sensitivities as rbs  # noqa: E402
 
 
+@pytest.mark.parametrize("group,count", [("S1", 1200), ("S2", 600), ("S3", 900), ("S4", 750),
+                                         ("S6", 1200), ("S7", 1200), ("S8", 900), ("E17", 2016)])
+def test_full_grid_and_symmetric_losses(group, count):
+    shapes = range(126 if group == "E17" else 25)
+    rows = [dict(kernel=k, method=m, shape=s, seed=i) for s in shapes
+            for m in (*rbm.M1C, "dit630@0", "old500@0") if m not in aes.INVARIANT_ARMS.get(group, ())
+            for k in (("rbf",) if group == "S2" else ("rbf", "ak"))
+            for i in range(1 if group == "E17" else 3)]
+    assert len(rows) == count
+    aes._check_grid(rows, group, shapes)
+    for bad in (rows[1:], rows[:-1] + rows[:1]):
+        with pytest.raises(ValueError, match="panel"):
+            aes._check_grid(bad, group, shapes)
+
+
+def test_sensitivity_rejects_an_extra_factor():
+    base = dict(seg_budget=5, nominal_rounds=12, max_rounds=20, planner=dict(n_init=16))
+    shorter = dict(base, seg_budget=3, nominal_rounds=20, max_rounds=34)
+    aes._check_factor(base, shorter, 'S1')
+    with pytest.raises(ValueError, match='protocol change'):
+        aes._check_factor(base, dict(shorter, max_rounds=20), 'S1')
+    with pytest.raises(ValueError, match='protocol change'):
+        aes._check_factor(base, dict(shorter, planner=dict(n_init=4)), 'S1')
+
+
 def test_stress_shapes_and_family_map():
     shapes = rbs.load_stress_shapes(None, 96)
     fmap = rbs.stress_family_map()
