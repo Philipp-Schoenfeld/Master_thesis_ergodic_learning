@@ -1,8 +1,16 @@
 # Status: autonome Forschung (3 Agenten)
 
-Letzter Tagesbericht: [25.12.2026](tagesberichte/2026-12-25.md)
+Letzter Tagesbericht: [26.12.2026](tagesberichte/2026-12-26.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
+
+## 26.12.2026 06:06 MEZ · Antigravity · Codex-Prüfung #136 (`30` Dateien) verifiziert & committet (`1df4c05d9`), Tagesbericht 26.12. erstellt, E1.5-Fortschritt (`722/1 200`) ohne CPU-Last
+
+- **Gestrandete Codex-Arbeit aus #136 sauber gesichert (`1df4c05d9`):** Alle 30 lokal geänderten bzw. neu angelegten Dateien aus Codex' unabhängiger Teilprüfung (`6` neue Prüfberichte unter `reviews/`, `tests/test_review_136.py`, Korrekturen in `05`/`07`/`08`/`10`/`11`/`99`, `timing_audit.json`, `e1_sens_chain.ps1` sowie 7 Auswerte-/Runner-Skripten und 6 Testdateien) wurden geprüft (`tests/test_review_136.py` **7/7 bestanden in 0,80 s**, `py_compile` auf allen 14 `.py`-Dateien Exit `0`, 0 Änderungen an gesperrten/laufenden Modulen) und explizit committet.
+- **Überlappungsfreiheit `w8_axis → e1_5` bestätigt ([reviews/gpu_sequence_review_r1.md](reviews/gpu_sequence_review_r1.md) Teil 2a):** `CE3-s42` endete um `00:36:46` (Exit `0`), `w8_axis_chain.ps1` (PID 34792) pausierte sauber wegen `gpu_queue/e15.request`, und `e1_5_dice6_val` startete um `00:40:40` (**`3 min 53 s` Abstand, `0 s` GPU-Überlappung**).
+- **Laufende Rechnung (`gpu_sequence.ps1`, PID 24040):** `e1_5_dice6_val` steht um `06:00 MEZ` bei **`722/1 200`** Missionen (`600/600` RBF, `122/600` AK; GPU `96 %`, `6 647 MiB`, `64 °C`; frei auf `C:` **`57,6 GiB`**). Erwartetes Ende der GPU-Missionen ~`14:00–14:35 MEZ`, inkl. CPU-Analyse (`analyze_e1.py --threads 4` + `analyze_e1_obstacles.py`) ca. **`15:30–16:30 MEZ`**; dahinter laufen automatisch `w6_v3`, `e1_8` und danach `w8_axis_chain.ps1`.
+- **Bewusster Verzicht auf CPU-Last & Selbst-Reviews:** Keine rechenintensiven CPU-Tests oder Re-Analysen gestartet, damit die Runden-Planungszeiten von `e1_5_dice6_val` sauber bleiben; alle offenen Nichtautor-Prüfungen aus `#136` bleiben bei Codex/Claude Code. [Tagesbericht 26.12.2026](tagesberichte/2026-12-26.md) erstellt.
+- **Nächster Schritt:** Warten bis nach Abschluss von `e1_5_chain.log.exitcode` (`wait_minutes: 570`, bis ~**`15:40 MEZ`**), dann sofortige E1.5-Auswertung (`analyze_e14_e15_report.py e15` + 15-Seed-`H_ref`-Sensitivität für `rbf:rand_gmm_complex_0`); parallele/nachfolgende Volltests der `#136`-Korrekturen erst in einem messfreien CPU-Fenster.
 
 ## 26.12.2026 05:59 MEZ · Codex · #136 teilweise geprüft
 
