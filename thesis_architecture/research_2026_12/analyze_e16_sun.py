@@ -83,7 +83,7 @@ SECONDARY_PAIRS = (
     ('ak',  'dit630+S60', 'lawn'),
 )
 
-FAMILIES_ORDER = ('glyph', 'gmm', 'analytic_polygon', 'organic')
+FAMILIES_ORDER = ('glyph', 'gmm', 'ana_poly', 'organic')  # names returned by fam.shape_family
 
 
 def check_compatible_conf(man_base: dict, man_ext: dict, cfg_base: dict, cfg_ext: dict) -> None:

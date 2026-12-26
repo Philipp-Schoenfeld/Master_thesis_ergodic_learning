@@ -353,7 +353,7 @@ def plot_axis_overview(
         ax.set_title(title, fontsize=10.2, fontweight="bold", color="#1A1A2E", pad=8)
         ax.set_xlabel(f"Paired ratio to {reference} (95% cluster bootstrap CI)", fontsize=9, color="#333333")
         if math.isfinite(noise_val) and noise_val > 0 and r_col == "q_ratio_vs_R":
-            ax.legend(fontsize=7.6, frameon=True, facecolor="white", edgecolor="#dddddd", loc="lower right")
+            ax.legend(fontsize=7.6, frameon=True, facecolor="white", edgecolor="#dddddd", loc="upper right")
 
     # Panel C: Pareto (infer_ms vs Q)
     ax_c = axes[1, 0]

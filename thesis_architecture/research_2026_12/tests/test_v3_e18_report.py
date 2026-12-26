@@ -77,7 +77,7 @@ def _write_synthetic_run(
     ad = d / "analysis"
     ad.mkdir(parents=True, exist_ok=True)
     (d / "manifest.json").write_text(json.dumps(_make_manifest(fp, extension)), encoding="utf-8")
-    (ad / "config.json").write_text(json.dumps(_make_analysis_cfg(fp)), encoding="utf-8")
+    (ad / "analysis_config.json").write_text(json.dumps(_make_analysis_cfg(fp)), encoding="utf-8")
 
     missions, horizons, rinfo, rraw = [], [], [], []
     rng = np.random.default_rng(12345)

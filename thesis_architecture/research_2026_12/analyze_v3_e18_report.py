@@ -151,7 +151,7 @@ def _read_run_from_root(runs_root: pathlib.Path, run_name: str):
     d = runs_root / run_name
     man = json.loads((d / "manifest.json").read_text(encoding="utf-8"))
     ad = d / "analysis"
-    cfg = json.loads((ad / "config.json").read_text(encoding="utf-8"))
+    cfg = json.loads((ad / "analysis_config.json").read_text(encoding="utf-8"))
     missions = e1s.read_csv(ad / "missions.csv")
     horizons = e1s.read_csv(ad / "horizons.csv")
     ri_path = ad / "rounds_info.csv"

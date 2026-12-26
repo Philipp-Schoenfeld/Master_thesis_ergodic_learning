@@ -155,6 +155,12 @@ def test_end_to_end_confirmation_and_outputs(tmp_path):
     assert all(int(r['family_size']) == 7 and int(r['n_units']) == 25 for r in rows)
     assert all(r['reject_holm'] == 'True' for r in rows)
 
+    # every shape family must appear, with 2 kernels x 4 contrasts each
+    with (out_dir / 'by_family.csv').open(encoding='utf-8') as f:
+        fam_rows = list(csv.DictReader(f))
+    assert {r['family'] for r in fam_rows} == set(diag['family_counts']) == set(mod.FAMILIES_ORDER)
+    assert len(fam_rows) == 32
+
 
 def test_short_window_conservative_p1_guard(tmp_path):
     rmdt, et, tp = _default_maps()

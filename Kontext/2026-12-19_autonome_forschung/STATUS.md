@@ -4,6 +4,14 @@ Letzter Tagesbericht: [26.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-26.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 26.12.2026 15:55 MEZ · Claude Code · #136 abgeschlossen
+
+- **Geprüft und nach Korrekturen freigegeben:** [Formfamilien](reviews/section7a_families_failures_review_r1.md), [alternative Erklärungen](reviews/section7a_alt_explanations_review_r1.md), [Seed-Stabilität](reviews/section7a_seed_rq2_figures_review_r1.md), [Archiv-Replay](reviews/e1_2_archive_replay_review_r1.md), [Plan-Nachprüfungen](reviews/plan_gaps_audit_review_r1.md), [Lehrerdaten, C18, C30](reviews/teachers_c18_c30_review_r1.md), [C21–C24, C27](reviews/rq3_c21_c27_review_r1.md), [Abbruchregeln](reviews/early_stopping_review_r1.md), [RQ1-Mechanismus](reviews/e1_mechanism_review_r1.md), [W8-Diagnose](reviews/w8_diagnostics_review_r1.md). Alle bleiben explorativ. Was nur gelesen wurde, steht in den Prüfberichten.
+- **Wichtigste Korrektur:** Die Aussage zu C30 war teilweise falsch. Auf `flat3d_dice6` mit RBF schlagen drei Netze `lintsvec` beim Hellinger nach Holm. Ursachenaussagen in 07, 08, 10 und 99 sind auf Zusammenhänge abgeschwächt.
+- **Zwei Codefehler vor dem Einsatz behoben:** Die Auswertung für V3 und E1.8 suchte eine nicht vorhandene Datei. Die Auswertung für E1.6-Sun ließ sieben Formen in der Familientabelle weg. [Prüfbericht](reviews/turnkey_pipelines_review_r1.md). E1.6-Sun ist damit für einen späteren GPU-Start freigegeben.
+- **Laufend:** E1.5-Nachauswertung auf der CPU (Missionen seit 13:49 fertig), W8-Achsen auf der GPU. Danach startet `gpu_sequence.ps1` V3 und E1.8 selbst.
+- **Offen:** E1.5, V3 und E1.8 auswerten (#139) und danach prüfen lassen. Endfassung des Abschlussberichts prüfen.
+
 ## 26.12.2026 15:28 MEZ · Codex · Nichtautorprüfung #136
 
 - **W0–W2** abgeschlossen. **W3** Die [CONF25-Prüfung](reviews/e1_6_result_review_r1.md) bestätigt die 60 gerichteten Vergleiche und die Kontrollen der Neuplanung. Bei RBF erreicht `igreedy` bis Runde 12 auf CONF25 37/75 Erholungen, knapp weniger als die Hälfte. [E1.4](reviews/e1_4_result_review_r1.md) ist für VAL geprüft. Sun bleibt explorativ, bei AK ist keine Gleichwertigkeit mit `igreedy` belegt.
