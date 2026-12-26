@@ -158,3 +158,81 @@ def test_e15_penalty_mass_sensitivity_and_figure(tmp_path: pathlib.Path):
     fig_path = tmp_path / "fig_e1_5_obstacles.png"
     rep.plot_e15_obstacles(obs_ms, by_method, pen, fig_path)
     assert fig_path.stat().st_size > 15_000
+
+
+def test_e15_href_sensitivity_exact_recompute_and_shift():
+    """Verify exact frozen H_ref check and RMDT90/F1 shift when tightening H_ref on one target."""
+    from research_2026_12 import recovery
+
+    shapes = ("A", "greek_upper_0", "rand_gmm_complex_0", "digit_5", "organic_0")
+    methods = ("dit630+A25", "old500+A25", "lin+A100", "lawn", "igreedy")
+    h0 = 0.2729
+    href_froz = 0.1049
+    href_alt = 0.0999
+    # Frozen 90% threshold: H <= h0 - 0.90*(h0 - href_froz) = 0.12170
+    # Alt    90% threshold: H <= h0 - 0.90*(h0 - href_alt)  = 0.11720
+    missions = []
+    horizons = []
+    grid = np.arange(0, 61, dtype=np.float64)
+    for k in e1s.KERNELS:
+        for m in methods:
+            for sh in shapes:
+                for seed in range(3):
+                    # Construct linear decay from h0 to a method-dependent final H
+                    if k == "rbf" and sh == "rand_gmm_complex_0" and m == "dit630+A25":
+                        # Crosses frozen threshold at D=30 (H=0.121) and alt threshold at D=45 (H=0.116)
+                        h_curve = np.where(grid < 30, 0.20, np.where(grid < 45, 0.120, 0.115))
+                    else:
+                        d_hit = 20.0 if m in ("dit630+A25", "igreedy") else 35.0
+                        h_curve = np.where(grid < d_hit, 0.22, 0.110)
+                    r_froz = recovery.recovery_ratio(h_curve, h0, href_froz)
+                    res = recovery.sustained_recovery(grid, r_froz, 0.90, 60.0, require_full_followup=True)
+                    missions.append({
+                        "kernel": k,
+                        "method": m,
+                        "shape": sh,
+                        "seed": seed,
+                        "H0": h0,
+                        "H_ref": href_froz,
+                        "rec90": res.recovered,
+                        "time90": res.time,
+                        "first90": res.first_hit,
+                    })
+                    for d, hv in zip(grid, h_curve):
+                        horizons.append({
+                            "kernel": k,
+                            "method": m,
+                            "shape": sh,
+                            "seed": seed,
+                            "D": float(d),
+                            "hellinger": float(hv),
+                        })
+
+    m_rows, f1_rows, summary = rep.compute_e15_href_sensitivity(
+        missions,
+        horizons,
+        target_kernel="rbf",
+        target_shape="rand_gmm_complex_0",
+        alt_href_value=href_alt,
+        href_json={"rbf": {"rand_gmm_complex_0": {"H0": h0, "H_ref": href_froz}}},
+        d_max=60.0,
+        duplicates=e1s.DEFAULT_DUPLICATES,
+        n_boot=100,
+    )
+    assert summary["frozen_exact_match"] is True
+    assert summary["max_frozen_err"] == 0.0
+    assert summary["n_target_missions"] == len(methods) * 3
+    assert summary["n_missions_changed"] == 3  # 3 seeds of dit630+A25 moved from D=30 to D=45
+    assert summary["n_f1_contrasts"] == 10
+    dit_row = [r for r in m_rows if r["method"] == "dit630+A25"][0]
+    assert math.isclose(dit_row["rmdt90_frozen"], 30.0, abs_tol=1e-9)
+    assert math.isclose(dit_row["rmdt90_alt"], 45.0, abs_tol=1e-9)
+    assert math.isclose(dit_row["delta_rmdt90"], 15.0, abs_tol=1e-9)
+    assert dit_row["n_changed_missions"] == 3
+    # Non-dit methods stayed at D=20 or D=35 under both H_ref values
+    lawn_row = [r for r in m_rows if r["method"] == "lawn"][0]
+    assert lawn_row["n_changed_missions"] == 0
+    assert math.isclose(lawn_row["delta_rmdt90"], 0.0, abs_tol=1e-9)
+    # F1 rows must capture both kernels and finite p_holm values
+    assert len(f1_rows) == 10
+    assert all(0.0 <= r["p_holm_alt"] <= 1.0 for r in f1_rows)

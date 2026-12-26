@@ -38,6 +38,7 @@ if str(_THESIS / "evaluation_full_matrix") not in sys.path:
 
 from research_2026_12 import analyze_e1_factorial as fac  # noqa: E402
 from research_2026_12 import analyze_e1_stats as e1s  # noqa: E402
+from research_2026_12 import recovery  # noqa: E402
 from research_2026_12 import stats  # noqa: E402
 
 DEFAULT_RESEARCH = _REPO / "Kontext/2026-12-19_autonome_forschung"
@@ -784,15 +785,186 @@ def plot_e15_obstacles(
     plt.close(fig)
 
 
+def compute_e15_href_sensitivity(
+    obs_missions: list[dict],
+    obs_horizons: list[dict],
+    target_kernel: str = "rbf",
+    target_shape: str = "rand_gmm_complex_0",
+    alt_href_value: float = 0.0999,
+    href_json: dict | None = None,
+    d_max: float = 60.0,
+    duplicates: dict[str, str] = e1s.DEFAULT_DUPLICATES,
+    n_boot: int = 5000,
+) -> tuple[list[dict], list[dict], dict]:
+    """Check sensitivity of E1.5 RMDT90 and F1 Holm verdicts to replacing H_ref on one target.
+
+    Implements the pre-mission sensitivity registered in decisions.md (2026-12-25 23:55) for the
+    1/50 dice6 H_ref spread exception (rbf:rand_gmm_complex_0, 15-seed median 0.0999 vs frozen
+    3-seed median 0.1049). First verifies exact reproduction of stored rec90/time90 under the
+    frozen H_ref before substituting alt_href_value.
+    """
+    if not (math.isfinite(alt_href_value) and alt_href_value > 0.0):
+        raise ValueError(f"alt_href_value must be finite and positive, got {alt_href_value!r}")
+
+    hz_by_key: dict[tuple[str, str, str, int], list[tuple[float, float]]] = defaultdict(list)
+    for h in obs_horizons:
+        if h["kernel"] == target_kernel and h["shape"] == target_shape:
+            hz_by_key[(h["kernel"], h["method"], h["shape"], int(h["seed"]))].append(
+                (float(h["D"]), float(h["hellinger"]))
+            )
+
+    target_missions = [
+        m for m in obs_missions if m["kernel"] == target_kernel and m["shape"] == target_shape
+    ]
+    if not target_missions:
+        raise ValueError(f"no missions found for {target_kernel}:{target_shape}")
+
+    if href_json is not None:
+        entry = href_json[target_kernel][target_shape]
+        h0_ref = float(entry["H0"])
+        href_frozen = float(entry["H_ref"])
+    else:
+        h0_ref = float(target_missions[0]["H0"])
+        href_frozen = float(target_missions[0]["H_ref"])
+
+    if not (h0_ref > alt_href_value):
+        raise ValueError(f"H0 ({h0_ref}) must exceed alt_href_value ({alt_href_value})")
+
+    alt_missions: list[dict] = []
+    per_method: dict[str, list[dict]] = defaultdict(list)
+    frozen_exact_match = True
+    max_frozen_err = 0.0
+    n_missions_changed = 0
+
+    for m in obs_missions:
+        if m["kernel"] != target_kernel or m["shape"] != target_shape:
+            alt_missions.append(m)
+            continue
+
+        key = (m["kernel"], m["method"], m["shape"], int(m["seed"]))
+        pts = sorted(hz_by_key.get(key, []), key=lambda x: x[0])
+        if not pts:
+            raise ValueError(f"missing horizon curve for {key}")
+        grid = np.array([p[0] for p in pts], dtype=np.float64)
+        h_vals = np.array([p[1] for p in pts], dtype=np.float64)
+
+        # Verify exact agreement with stored mission summary under frozen H_ref.
+        r_froz = recovery.recovery_ratio(h_vals, h0_ref, href_frozen)
+        res_froz = recovery.sustained_recovery(grid, r_froz, 0.90, d_max, require_full_followup=True)
+        rmdt_stored = min(float(m["time90"]), d_max) if bool(m["rec90"]) else d_max
+        rmdt_froz = min(float(res_froz.time), d_max) if res_froz.recovered else d_max
+        err = abs(rmdt_stored - rmdt_froz)
+        max_frozen_err = max(max_frozen_err, err)
+        if bool(res_froz.recovered) != bool(m["rec90"]) or err > 1e-9:
+            frozen_exact_match = False
+
+        # Recompute sustained recovery under the alternative 15-seed H_ref.
+        r_alt = recovery.recovery_ratio(h_vals, h0_ref, alt_href_value)
+        res_alt = recovery.sustained_recovery(grid, r_alt, 0.90, d_max, require_full_followup=True)
+        rmdt_alt = min(float(res_alt.time), d_max) if res_alt.recovered else d_max
+        changed = (bool(res_alt.recovered) != bool(m["rec90"])) or (abs(rmdt_alt - rmdt_stored) > 1e-9)
+        if changed:
+            n_missions_changed += 1
+
+        m_alt = dict(m)
+        m_alt["H_ref"] = alt_href_value
+        m_alt["rec90"] = bool(res_alt.recovered)
+        m_alt["time90"] = float(res_alt.time)
+        m_alt["first90"] = float(res_alt.first_hit)
+        alt_missions.append(m_alt)
+
+        per_method[m["method"]].append({
+            "rmdt_frozen": rmdt_stored,
+            "rmdt_alt": rmdt_alt,
+            "rec_frozen": 1.0 if bool(m["rec90"]) else 0.0,
+            "rec_alt": 1.0 if res_alt.recovered else 0.0,
+            "changed": 1 if changed else 0,
+        })
+
+    if not frozen_exact_match:
+        raise AssertionError(
+            f"frozen H_ref recomputation did not match stored missions.csv (max_err={max_frozen_err})"
+        )
+
+    mission_rows: list[dict] = []
+    for meth in sorted(per_method):
+        items = per_method[meth]
+        rf = float(np.mean([x["rmdt_frozen"] for x in items]))
+        ra = float(np.mean([x["rmdt_alt"] for x in items]))
+        mission_rows.append({
+            "kernel": target_kernel,
+            "shape": target_shape,
+            "method": meth,
+            "n_seeds": len(items),
+            "h0": h0_ref,
+            "href_frozen": href_frozen,
+            "href_alt": alt_href_value,
+            "rmdt90_frozen": rf,
+            "rmdt90_alt": ra,
+            "delta_rmdt90": ra - rf,
+            "rec90_rate_frozen": float(np.mean([x["rec_frozen"] for x in items])),
+            "rec90_rate_alt": float(np.mean([x["rec_alt"] for x in items])),
+            "n_changed_missions": int(sum(x["changed"] for x in items)),
+        })
+
+    f1_frozen = e1s.primary_family(obs_missions, d_max, duplicates, n_boot)
+    f1_alt = e1s.primary_family(alt_missions, d_max, duplicates, n_boot)
+    idx_f = {(r["kernel"], r["method_a"], r["method_b"]): r for r in f1_frozen}
+    idx_a = {(r["kernel"], r["method_a"], r["method_b"]): r for r in f1_alt}
+    if set(idx_f) != set(idx_a):
+        raise AssertionError("F1 contrast keys differ between frozen and alternative H_ref")
+
+    f1_rows: list[dict] = []
+    for key in sorted(idx_f):
+        rf = idx_f[key]
+        ra = idx_a[key]
+        f1_rows.append({
+            "kernel": key[0],
+            "method_a": key[1],
+            "method_b": key[2],
+            "median_frozen": float(rf["median_diff"]),
+            "median_alt": float(ra["median_diff"]),
+            "delta_median": float(ra["median_diff"]) - float(rf["median_diff"]),
+            "p_frozen": float(rf["p"]),
+            "p_alt": float(ra["p"]),
+            "p_holm_frozen": float(rf["p_holm"]),
+            "p_holm_alt": float(ra["p_holm"]),
+            "reject_frozen": bool(rf["reject_holm"]),
+            "reject_alt": bool(ra["reject_holm"]),
+            "verdict_changed": bool(rf["reject_holm"]) != bool(ra["reject_holm"]),
+        })
+
+    summary = {
+        "target_kernel": target_kernel,
+        "target_shape": target_shape,
+        "h0": h0_ref,
+        "href_frozen": href_frozen,
+        "href_alt": alt_href_value,
+        "frozen_exact_match": frozen_exact_match,
+        "max_frozen_err": max_frozen_err,
+        "n_target_missions": len(target_missions),
+        "n_missions_changed": n_missions_changed,
+        "n_f1_contrasts": len(f1_rows),
+        "n_f1_verdicts_changed": sum(1 for r in f1_rows if r["verdict_changed"]),
+        "max_abs_delta_f1_median": max((abs(r["delta_median"]) for r in f1_rows), default=0.0),
+        "max_abs_delta_f1_p_holm": max((abs(r["p_holm_alt"] - r["p_holm_frozen"]) for r in f1_rows), default=0.0),
+    }
+    return mission_rows, f1_rows, summary
+
+
 def run_e15_report(
     base_run: str = "e1_1_main_val",
     obs_run: str = "e1_5_dice6_val",
+    href_run: str = "e1_0_href_val_dice6",
+    alt_href_kernel: str = "rbf",
+    alt_href_shape: str = "rand_gmm_complex_0",
+    alt_href_value: float | None = 0.0999,
     runs_dir: pathlib.Path = DEFAULT_RUNS,
     out_dir: pathlib.Path = DEFAULT_RESEARCH / "e1_5_obstacles",
     n_boot: int = 5000,
     no_figures: bool = False,
 ) -> dict:
-    """Run E1.5 paired obstacle-penalty, occluded-mass sensitivity, and figures."""
+    """Run E1.5 paired obstacle-penalty, occluded-mass sensitivity, H_ref sensitivity, and figures."""
     free_ms = e1s.read_csv(runs_dir / base_run / "analysis/missions.csv")
     free_hz = e1s.read_csv(runs_dir / base_run / "analysis/horizons.csv")
     obs_ms = e1s.read_csv(runs_dir / obs_run / "analysis/missions.csv")
@@ -809,16 +981,37 @@ def run_e15_report(
     out_dir.mkdir(parents=True, exist_ok=True)
     _write_csv(out_dir / "e15_vs_free_penalty.csv", penalty_rows)
     _write_csv(out_dir / "e15_mass_obstruction_sensitivity.csv", mass_rows)
+
+    href_sens_summary = None
+    if alt_href_value is not None and alt_href_value > 0.0:
+        href_path = runs_dir / href_run / "h_ref.json"
+        href_json = json.loads(href_path.read_text(encoding="utf-8")) if href_path.exists() else None
+        hm_rows, hf1_rows, href_sens_summary = compute_e15_href_sensitivity(
+            obs_ms,
+            obs_hz,
+            target_kernel=alt_href_kernel,
+            target_shape=alt_href_shape,
+            alt_href_value=float(alt_href_value),
+            href_json=href_json,
+            d_max=60.0,
+            duplicates=e1s.DEFAULT_DUPLICATES,
+            n_boot=n_boot,
+        )
+        _write_csv(out_dir / "e15_href_sensitivity_missions.csv", hm_rows)
+        _write_csv(out_dir / "e15_href_sensitivity_f1.csv", hf1_rows)
+
     if not no_figures:
         plot_e15_obstacles(obs_ms, obs_by_method, penalty_rows, out_dir / "fig_e1_5_obstacles.png")
 
     diag = {
         "base_run": base_run,
         "obs_run": obs_run,
+        "href_run": href_run,
         "n_obs_missions": len(obs_ms),
         "n_penalty_rows": len(penalty_rows),
         "n_mass_rows": len(mass_rows),
         "total_collisions": sum(int(r["n_collision"]) for r in obs_by_method),
+        "href_sensitivity": href_sens_summary,
     }
     (out_dir / "e15_diagnostics.json").write_text(json.dumps(diag, indent=2), encoding="utf-8")
     return diag
@@ -839,6 +1032,11 @@ def main(argv: list[str] | None = None) -> int:
     p15 = sub.add_parser("e15", help="Analyze E1.5 dice6 obstacle active sensing")
     p15.add_argument("--base", default="e1_1_main_val")
     p15.add_argument("--obs", default="e1_5_dice6_val")
+    p15.add_argument("--href_run", default="e1_0_href_val_dice6")
+    p15.add_argument("--alt_href_kernel", default="rbf")
+    p15.add_argument("--alt_href_shape", default="rand_gmm_complex_0")
+    p15.add_argument("--alt_href_value", type=float, default=0.0999,
+                     help="15-seed H_ref sensitivity value (set <= 0 to skip)")
     p15.add_argument("--runs", type=pathlib.Path, default=DEFAULT_RUNS)
     p15.add_argument("--out", type=pathlib.Path, default=DEFAULT_RESEARCH / "e1_5_obstacles")
     p15.add_argument("--n_boot", type=int, default=5000)
@@ -855,11 +1053,19 @@ def main(argv: list[str] | None = None) -> int:
               f"matrix_rows={diag['n_matrix_rows']} solver_rows={diag['n_solver_rows']}")
     else:
         diag = run_e15_report(
-            base_run=args.base, obs_run=args.obs, runs_dir=args.runs,
-            out_dir=args.out, n_boot=args.n_boot, no_figures=args.no_figures,
+            base_run=args.base, obs_run=args.obs, href_run=args.href_run,
+            alt_href_kernel=args.alt_href_kernel, alt_href_shape=args.alt_href_shape,
+            alt_href_value=args.alt_href_value if args.alt_href_value > 0 else None,
+            runs_dir=args.runs, out_dir=args.out, n_boot=args.n_boot, no_figures=args.no_figures,
+        )
+        hs = diag.get("href_sensitivity")
+        hs_msg = (
+            f" href_sens_changed={hs['n_missions_changed']}/{hs['n_target_missions']} "
+            f"f1_verdicts_changed={hs['n_f1_verdicts_changed']}"
+            if hs else ""
         )
         print(f"[E1.5 report] missions={diag['n_obs_missions']} collisions={diag['total_collisions']} "
-              f"penalty_rows={diag['n_penalty_rows']} mass_rows={diag['n_mass_rows']}")
+              f"penalty_rows={diag['n_penalty_rows']} mass_rows={diag['n_mass_rows']}{hs_msg}")
     return 0
 
 
