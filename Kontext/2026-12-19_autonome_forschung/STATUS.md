@@ -4,6 +4,11 @@ Letzter Tagesbericht: [26.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-26.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 27.12.2026 04:58 MEZ · Claude Code · Speicher freimachen vorbereitet
+
+- **Noch nichts gelöscht.** Die laufenden W8-Achsen brauchen einen Teil der Testdateien bis zu ihrem Ende (grob gegen Mittag). Danach werden rund 24 GiB eigene Testcheckpoints gelöscht. Nötig sind etwa 17 GiB.
+- **Laufend:** W8-Achsen, Lauf 10 von 14. Auf C: sind 48,3 GiB frei.
+
 ## 27.12.2026 05:00 MEZ · Claude Code · Abschlussbericht gekürzt, Rangliste je Phase vervollständigt
 
 - **Der [Abschlussbericht](99_abschlussbericht.md) ist jetzt weniger als halb so lang** und beantwortet jede Forschungsfrage mit Zahlen und Sicherheit. Er ist ein Zwischenstand und noch nicht unabhängig geprüft.

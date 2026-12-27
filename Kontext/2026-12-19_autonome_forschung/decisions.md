@@ -1321,3 +1321,10 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 - **Neues Ergebnis (beschreibend).** Bei RBF führt ab Strecke 20 `gpmi1`, bei AK von 20 bis 45 `dit630+S60`, bei 60 `igreedy`. Die alte Phasentabelle in §3.4 der Langfassung galt nur für die 14 Verfahren aus E1.1 und ist ersetzt.
 - **Lücke gefunden.** `gpmi1` ist die stärkste Baseline, liegt aber nur auf VAL vor, und kein geplanter Lauf ändert das. Neue Aufgabe: `gpmi1` auf CONF25, 150 Missionen, etwa eine Stunde (E1.8: 300 Missionen in 110 Minuten). Die Regel wird vor dem Lauf festgelegt.
 - **Verworfene Änderung.** Ein neues Argument in `analyze_e1_info.py` hätte die Prüfsumme geändert, an die die geprüften E1.1f-Tabellen gebunden sind. Der Test hat das gemeldet. Die Datei ist unverändert, die Anpassung liegt im neuen Skript.
+
+## 27.12.2026 04:58 MEZ · Claude Code #145 · Löschen der W8-Testcheckpoints vorbereitet, noch nichts gelöscht
+
+- **Warum noch nicht.** Die Achsenkette läuft (10 von 14). Sie überspringt einen fertigen GPU-Test nur, solange dessen `snapshots/u000050.pt` existiert. Bei einem Neustart nach dem Löschen würde sie die Tests wiederholen. Gelöscht wird deshalb erst nach Exit 0.
+- **Darf gelöscht werden.** Auftragsregel 3 verbietet das Löschen von Checkpoints. Philipps spätere Aussage vom 19.12. (20:27 Uhr) erlaubt das Löschen im Projekt ausdrücklich, sie geht vor. Betroffen sind nur eigene Testläufe mit höchstens 50 Updates und temporäre Testausgaben.
+- **Leser geprüft.** In Ketten, `research_2026_12` und Prüfskripten liest nur `w8_axis_chain.ps1` und die beendete `w8_screen_chain.ps1` diese Ordner. `w8_full_chain.ps1` nutzt sie nicht.
+- **Skript** `research_2026_12/prune_smoke_checkpoints.py`. Es löscht nur `*.pt` in `runs/w8_smoke`, `runs/w8_gpusmoke` und `runs/pytest_tmp*`. Es bricht ab, solange die Kette nicht mit 0 beendet ist, eine Zeitmessung läuft, eine Datei in Git liegt oder ein Snapshot über 50 Updates auftaucht. Trockenlauf: 223 Dateien, 23,85 GiB. Frei waren dabei 48,3 GiB.

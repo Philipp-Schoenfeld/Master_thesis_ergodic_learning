@@ -67,3 +67,17 @@ allen Programmen unverändert gelesen.
 - **Werkzeug:** `research_2026_12/compress_archives.py`, Protokoll `runs/logs/compress_118_report.jsonl` mit SHA-256 je Datei.
   Rückgängig für eine Datei: `compact /u /exe:lzx <Datei>`. Verschieben wie bei #38 mit `archive_to_g.py`,
   Protokoll `runs/logs/archive_118_report.jsonl`.
+
+## Nachtrag 27.12.2026 (#145): Testcheckpoints, Löschen vorbereitet
+
+| Pfad (nur `*.pt`) | Dateien | Größe | Warum entbehrlich | Aktion |
+|---|---:|---:|---|---|
+| `runs/w8_smoke` | 24 | 10,38 GiB | eigene Testläufe mit höchstens 50 Updates | löschen nach Exit 0 der Achsenkette |
+| `runs/w8_gpusmoke` | 36 | 9,96 GiB | wie oben, die Kette braucht sie bis zu ihrem Ende | löschen nach Exit 0 der Achsenkette |
+| `runs/pytest_tmp*` (11 Ordner) | 163 | 3,51 GiB | temporäre Testausgaben vom 21. und 22.12. | löschen nach Exit 0 der Achsenkette |
+
+Manifeste, Protokolle und CSVs bleiben. 15 weitere `pytest_tmp*`-Ordner sind nicht lesbar und bleiben liegen. Stand vom
+27.12. gegen 5 Uhr, die letzten vier Achsenläufe ergänzen `w8_gpusmoke` noch um rund 1,8 GiB. Dateiliste:
+`runs/logs/prune_145_report.csv` (Trockenlauf). Befehl zum Löschen:
+
+    .venv/Scripts/python.exe thesis_architecture/research_2026_12/prune_smoke_checkpoints.py --apply
