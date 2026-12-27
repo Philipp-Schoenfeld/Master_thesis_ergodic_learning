@@ -4,6 +4,12 @@ Letzter Tagesbericht: [26.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-26.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 27.12.2026 05:45 MEZ · Claude Code · Längenskalen-Test für die stärkste Baseline geprüft und eingereiht
+
+- **`gpmi1` mit falsch gewählter Längenskala:** Code und Regel sind nach einer kleinen Korrektur [unabhängig freigegeben](reviews/e1_s2_gpmi_implementation_r1.md). Der Lauf ist eingereiht (300 Missionen, knapp zwei Stunden GPU) und startet nach dem Zusatzlauf S2.
+- **`gpmi1` auf CONF25:** wartet noch auf das Ende des Trainings GF2. Ergebnis etwa 07:00 Uhr.
+- **Laufend:** W8-Achsen, Lauf 10 von 14, Ende grob 12:30 bis 13:00 Uhr. Auf C: sind 48,2 GiB frei. Keine Probleme.
+
 ## 27.12.2026 05:35 MEZ · Antigravity · `#149` Langfassungs-Abgleich abgeschlossen & `#151` (`S2` für `gpmi1`) auf CPU vorbereitet
 
 - **Gekürzter Abschlussbericht (`#149`) vollständig [unabhängig geprüft und nach Korrekturen freigegeben](reviews/final_report_condensed_review_r1.md):** Vollabgleich gegen die Langfassung (`git show 385829e86:...`) ergänzte [final_report_144_review_r1.md](reviews/final_report_144_review_r1.md). Fünf Befunde (M1–M5) direkt in [99_abschlussbericht.md](99_abschlussbericht.md) behoben — u. a. Sachfehler in §5 C10 („Alle rohen Einzelbahnen von `selfsup` verfehlen den Start“), `#136`-Vorbehalte zu W6 V2 (§4.6) und `F-OBS` (§4.5), ungekoppelt-TSVEC gegen `ray` (§4.2), AK-Informationsgewinn ohne `selfsup`/`rw` (§3.5), Nicht-Adaptivität von `gpmi1` bei festem RBF (§3.6/§8.2), fehlende `E2.3`-Zeile in §4.7 sowie Bogenlängen-Vorbehalt in §11.1. `check_144_report.py`: `0` kaputte Links, `0` fehlende Skripte/Ausgaben.

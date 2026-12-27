@@ -435,9 +435,14 @@ def run_cli(mode: str, argv: list[str]) -> int:
 
     matched_vals = None
     if a.matched_gpmi and mode == 'misspec':
-        _, _, _, ms_m, hs_m, _ = _load_run_bundle(a.matched_gpmi, runs_root)
+        _, man_m, cfg_m, ms_m, hs_m, _ = _load_run_bundle(a.matched_gpmi, runs_root)
+        fac.check_compatible(man_b, man_m, cfg_b, cfg_m)      # same protocol, code and H_ref as the scored base run
+        if man_m['identity']['config'].get('extension') != man_e['identity']['config']['extension']:
+            raise ValueError('--matched_gpmi is not a gpmi_v1 run')
         ms_m = [r for r in ms_m if r['method'] == 'gpmi1']
         hs_m = [r for r in hs_m if r['method'] == 'gpmi1']
+        gpmi_mis = [dict(r, method='gpmi1_mis') for r in ms_e_filt]
+        _check_panel_rbf(ms_m + gpmi_mis, ('gpmi1', 'gpmi1_mis'), None if a.allow_incomplete else 75)
         matched_vals = _build_values(ms_m, hs_m)
 
     res = analyse_levels(level_items, mode, dup, n_boot=a.n_boot, matched_gpmi_values=matched_vals)

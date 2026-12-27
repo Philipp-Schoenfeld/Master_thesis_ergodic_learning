@@ -221,8 +221,9 @@ def test_cli_coupled_and_misspec_end_to_end(tmp_path):
                 version=rbs.EXTENSION_VERSION, start_mode='uniform', lengthscale=score_ls)
         if mode is not None:
             cfg['extension'] = dict(version='gpmi_v1', methods={'gpmi1': 1, 'gpmi4': 4}, headings=32)
-            cfg['gpmi_s2_extension'] = dict(
-                version='gpmi_s2_v1', mode=mode, lengthscale=score_ls, plan_lengthscale=plan_ls)
+            if mode != 'e18':
+                cfg['gpmi_s2_extension'] = dict(
+                    version='gpmi_s2_v1', mode=mode, lengthscale=score_ls, plan_lengthscale=plan_ls)
         code_hashes = {'run_blind_missions.py': 'h1'}
         if abs(score_ls - 0.08) > 1e-12:
             code_hashes['run_blind_sensitivities.py'] = 'h2'
@@ -265,7 +266,8 @@ def test_cli_coupled_and_misspec_end_to_end(tmp_path):
     write_bundle('ext_004', 0.04, 0.04, 'coupled', ('gpmi1',))
     write_bundle('base_008', 0.08, 0.08, None, ags2.PRIMARY_REF)
     write_bundle('mis_004', 0.08, 0.04, 'misspec', ('gpmi1',))
-    write_bundle('matched_008', 0.08, 0.08, 'coupled', ('gpmi1',))
+    write_bundle('matched_008', 0.08, 0.08, 'e18', ('gpmi1',))
+    write_bundle('matched_wrong_ls', 0.04, 0.04, 'e18', ('gpmi1',))
 
     out_c = tmp_path / 'out_coupled'
     assert ags2.main([
@@ -287,3 +289,9 @@ def test_cli_coupled_and_misspec_end_to_end(tmp_path):
     assert (out_m / 's2_gpmi_misspec_primary.csv').is_file()
     assert (out_m / 's2_gpmi_misspec_vs_matched.csv').is_file()
     assert json.loads((out_m / 'summary.json').read_text(encoding='utf-8'))['mode'] == 'misspec'
+
+    # The matched reference must share protocol and H_ref with the base run (review #152)
+    with pytest.raises(ValueError, match='different protocols'):
+        ags2.main(['misspec', '--runs_root', str(runs_root), '--pair', '0.04:base_008:mis_004',
+                   '--matched_gpmi', 'matched_wrong_ls', '--out', str(tmp_path / 'out_bad'),
+                   '--n_boot', '200', '--skip_e_truth', '--allow_incomplete'])
