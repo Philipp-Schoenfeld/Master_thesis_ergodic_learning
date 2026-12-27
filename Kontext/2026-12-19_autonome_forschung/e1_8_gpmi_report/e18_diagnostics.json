@@ -1,0 +1,52 @@
+{
+  "command": "e18",
+  "base_run": "e1_1_main_val",
+  "ext_run": "e1_8_gpmi_val",
+  "n_shapes": 25,
+  "strict_protocol": true,
+  "significant_primary": [
+    "rbf:gpmi1_vs_igreedy:RMDT90 (-19, p_holm=0.000108)",
+    "rbf:gpmi1_vs_dit630@0:RMDT90 (-19.3, p_holm=0.000108)",
+    "rbf:gpmi1_vs_dit630+A25:RMDT90 (-26.3, p_holm=0.000108)",
+    "ak:gpmi1_vs_dit630@0:RMDT90 (-4.5, p_holm=0.0121)",
+    "ak:gpmi1_vs_dit630+A25:RMDT90 (-13.8, p_holm=0.000939)",
+    "rbf:gpmi1_vs_igreedy:H_mean (-0.0126, p_holm=0.000221)",
+    "rbf:gpmi1_vs_dit630@0:H_mean (-0.00923, p_holm=0.000305)",
+    "rbf:gpmi1_vs_dit630+A25:H_mean (-0.0271, p_holm=7.15e-07)"
+  ],
+  "gpmi4_vs_gpmi1_rmdt90": [
+    {
+      "kernel": "rbf",
+      "median_diff": -0.24999999999999992,
+      "ci_lo": -1.0,
+      "ci_hi": 1.6666666666666667,
+      "p": 0.852460318575306
+    },
+    {
+      "kernel": "ak",
+      "median_diff": -0.3333333333333333,
+      "ci_lo": -2.3333333333333335,
+      "ci_hi": 2.0,
+      "p": 0.8194153443115186
+    }
+  ],
+  "repro_check": {
+    "checked": true,
+    "matched_keys": true,
+    "n_rows": 12,
+    "max_abs_diff": 8.673617379884035e-19,
+    "worst": {
+      "key": [
+        "F-E18-H_mean",
+        "ak",
+        "gpmi1_vs_dit630+A25",
+        "H_mean"
+      ],
+      "col": "mean_diff",
+      "ref": -0.004983528476922919,
+      "new": -0.00498352847692292,
+      "abs_diff": 8.673617379884035e-19
+    }
+  },
+  "figure": "Kontext\\2026-12-19_autonome_forschung\\e1_8_gpmi_report\\fig_e1_8_gpmi.png"
+}
