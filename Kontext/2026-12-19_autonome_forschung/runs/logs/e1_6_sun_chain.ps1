@@ -43,7 +43,7 @@ if ($DryRun) {
 function Test-DiskOk {
   $freeGiB = ([System.IO.DriveInfo]::new('C')).AvailableFreeSpace / 1GB
   if ($freeGiB -lt 20.0) {
-    Write-Output ("[$Stage] low disk on C: {0:N2} GiB < 20 GiB" -f $freeGiB)
+    Write-Host ("[$Stage] low disk on C: {0:N2} GiB < 20 GiB" -f $freeGiB)
     return $false
   }
   return $true

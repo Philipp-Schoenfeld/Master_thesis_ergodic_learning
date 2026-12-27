@@ -1455,3 +1455,25 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 - **Nachträglich ergänzt, nach Sicht auf die Ergebnisse:** Vergleiche mit `gpmi1`, `dit630+S60` und `lin+S60` (p unkorrigiert) und `tsp_ucb` als Kurve in der Abbildung. Beides ist so gekennzeichnet. Die Tabellen der Rangliste sind davon unberührt (bytegleich).
 - **Bestätigung auf CONF25 beschlossen** (eigene Aufgabe). Sie hat Vorrang vor den Sensitivitäten S3 bis S8, weil die Antwort auf RQ1 daran hängt. Die Regel wird vor dem Lauf festgelegt.
 - **Keine Zeitmessung gestört:** Während der CPU-Auswertung (18:32 bis 18:49) lief nur das W8-Training, E1.6-Sun wartete noch auf die GPU.
+
+## 27.12.2026 19:05 MEZ · Claude Code #155 · Präregistrierung E1.9-CONF: `tsp_ucb` und `smc` auf CONF25
+
+Festgelegt, bevor es eine CONF25-Mission der beiden Verfahren gibt (`runs/e1_9_smc_tsp_conf` existiert nicht).
+
+- **Lauf:** unveränderter, geprüfter Läufer `run_blind_smc_tsp.py`, 25 CONF25-Formen × 2 Kernel × 3 Seeds × 2 Verfahren = 300 Missionen, rund 1,8 h GPU und 35 min CPU. Alle Code-Prüfsummen, Checkpoints und Einstellungen stimmen mit `e1_6_conf` und dem VAL-Lauf überein. Die Missionen sind damit eins zu eins gepaart. Die Tour behält zwölf Punkte und Mindestabstand 0,10.
+- **Richtung der Tests:** Vorzeichen des VAL-Medians, eingefroren in [val_directions.csv](e1_9_conf/val_directions.csv). Ein VAL-Median von null gibt keine Richtung, dann gilt p = 1. Das trifft eine Stelle: `smc` gegen `dit630@0`, RBF, RMDT90. Sie bleibt in der Familie.
+- **Endpunkte:** RMDT90 (Hauptendpunkt der Erholung) und mittleres H über D = 1 bis 60. Einseitiger Wilcoxon-Test auf 25 Dichten nach Mittelung über drei Seeds. Holm über die vollständige Familie, je Endpunkt eine Familie, beide Kernel zusammen:
+
+| Familie | Vergleich | Tests je Endpunkt |
+|---|---|---:|
+| primär | `tsp_ucb` gegen `dit630@0`, `igreedy`, `gpmi1` | 6 |
+| sekundär | `smc` gegen `dit630@0`, `igreedy`, `lin+A100` | 6 |
+| sekundär | `tsp_ucb` gegen `dit630+S60`, nur wenn E1.6-Sun vollständig ist | 2 |
+
+- **Frühes Missionsende:** wie in E1.6 und E1.8. Endet eine Mission innerhalb eines H-Fensters, gilt dort p = 1, das beobachtete p steht daneben. RMDT90 ist bei 60 zensiert.
+- **Urteile:** `confirmed`, `conf_only`, `contradicted`, `not_confirmed` wie in E1.8-CONF. „Auf VAL signifikant“ heißt für `tsp_ucb` nur: zweiseitig nach Holm in derselben, nachträglich gebildeten Familie. Auf VAL war `tsp_ucb` explorativ.
+- **Leseregel für RQ1:** Der Satz „eine einfache Tour rekonstruiert früher als das rohe Netz“ gilt je Kernel als bestätigt, wenn RMDT90 gegen `dit630@0` dort `confirmed` ist. H-Mittel wird daneben berichtet und ersetzt RMDT90 nicht. Ist RMDT90 nicht bestätigt, bleibt der Befund auf VAL beschränkt. Gleichwertigkeit folgt daraus nie.
+- **Bekannter Widerspruch auf VAL:** Bei RBF erholt sich `tsp_ucb` später als `gpmi1` (+3,8), hat aber das kleinere H-Mittel (−0,0037). Beide Richtungen werden so getestet, wie sie auf VAL standen.
+- **Explorativ, ohne Holm:** alle übrigen Vergleiche und Fenster, `E_truth(60)`, Planungszeit und Informationsgewinn je Meter.
+- **Start:** `e1_9_conf_chain.ps1` bricht ohne den Prüfbericht `reviews/e1_9_conf_implementation_r1.md` ab. Nach der Freigabe wartet es auf das Ende von E1.6-Sun samt CPU-Auswertung, damit die Planungszeiten ungestört sind. Danach stellt es sich vor S2 und die übrigen Sensitivitäten.
+- **Nebenbefund, Speicherschutz:** In `e1_6_sun_chain.ps1`, `e1_8_conf_chain.ps1` und `e1_s2_gpmi_chain.ps1` war die 20-GiB-Grenze wirkungslos. Die Funktion gab neben `$false` auch eine Textzeile zurück, und PowerShell wertet zwei Werte als wahr. Folgen gab es keine, es waren immer über 40 GiB frei. E1.6-Sun und S2 sind korrigiert, E1.8-CONF ist beendet und bleibt unverändert. Die schon laufenden Prozesse arbeiten noch mit der alten Fassung. `ext_sequence.ps1` und `w8_full_chain.ps1` prüfen richtig und schützen weiterhin.

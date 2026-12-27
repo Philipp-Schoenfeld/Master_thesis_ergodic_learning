@@ -4,6 +4,13 @@ Letzter Tagesbericht: [27.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-27.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 27.12.2026 19:05 MEZ · Claude Code · Bestätigung der einfachen Tour auf neuen Formen vorbereitet
+
+- **Vorbereitet, noch nicht gestartet:** `tsp_ucb` und `smc` auf den 25 neuen Formen (CONF25), 300 Missionen. Die [Regel](decisions.md) steht vor dem Lauf fest: Bestätigt ist der Befund je Kernel, wenn die Tour auch dort früher rekonstruiert als `dit630@0`. Auswertung und Startskript sind getestet (14 Tests bestanden).
+- **Vor dem Start** muss ein anderer Agent Regel und Code prüfen. Der Lauf beginnt danach, sobald E1.6-Sun fertig ist, grob zwischen 02:30 und 04:30 Uhr. Ergebnis am Vormittag des 28.12.
+- **Läuft:** W8-Volltraining (BB0, Seed 42) bis etwa 20:00, danach E1.6-Sun (5,7 h). Neue Ergebnisse gibt es seit 18:55 nicht.
+- **Kleiner Fehler gefunden:** Die 20-GiB-Speichergrenze war in drei Startskripten wirkungslos. Schaden ist nicht entstanden (66 GiB frei), die übergeordneten Skripte prüfen richtig.
+
 ## 27.12.2026 18:55 MEZ · Claude Code · E1.9 ausgewertet: Eine einfache Tour schlägt das rohe Netz
 
 - **Wichtigster neuer Befund (explorativ, nur VAL, ungeprüft):** `tsp_ucb`, eine kurze Tour durch die Maxima der Planungsdichte ohne Netz und Optimierer, rekonstruiert die Wahrheit früher als `dit630@0`: um 14,6 Streckeneinheiten bei RBF und 6,3 bei AK. Auch gegen `dit630` mit Sun zeigt das Netz bei der Erholung keinen Vorteil. Nur `gpmi1` bei RBF ist schneller.
