@@ -1,10 +1,12 @@
-# Architekturstudie W8 – Zwischenstand nach vollständigem Backbone-Screening (23.12.2026)
+# Architekturstudie W8 – Zwischenstand nach vollständigem Screening (27.12.2026)
+
+**Stand 27.12.2026.** Auch die 14 Achsenläufe sind fertig, die Auswahl für die Volltrainings ist eingefroren. Ergebnis und Auswahl stehen im Abschnitt „Achsen-Screening auf BB2“. Die übrigen Abschnitte beschreiben das Backbone-Screening vom 23.12.
 
 **Prüfstand 26.12.2026.** Die sieben Tabellen, die Diagnosedatei und die Abbildung aus `fcc834e17` wurden in #136 bytegenau reproduziert. Die W8-Diagnose ist nach Korrekturen [explorativ geprüft](reviews/w8_diagnostics_review_r1.md), die Restpunkte in [#141](reviews/leftovers_141_r1.md). Der Abgleich der Hauptvergleiche von E1.6, E2.3, E2.6 und W6 V2 erteilt keine Freigabe für diese Diagnose oder für die spätere Auswahl der Volltrainings.
 
 **Alle neun Backbones (BB0–BB8) sind im Screening abgeschlossen; BB2 ist als Referenz R für die Variantenläufe eingefroren ([axis_reference.json](w8/axis_reference.json), [decisions.md](decisions.md) 23.12. 13:45 Uhr).** Bei Q liegen BB0 (0,102), BB1 (0,102) und BB2 (0,105) innerhalb der vorab festgelegten 5-%-Toleranz (≤ 0,1068). Innerhalb dieses Bandes entscheidet die warme Inferenzzeit: 142 ms für BB2 gegenüber 367 ms für BB0 und 771 ms für BB1. Bei Auswahl und Verfeinerung in Parameterzeit (Q_param) würde der Perceiver (BB6, 171 ms) diese Rolle übernehmen.
 
-**Für die Masterarbeit bleibt die Architekturwahl offen.** Das Backbone-Screening umfasst einen Trainingsseed und ein Neuntel des vollen Budgets; außer dem Residual-MLP (BB7) lassen sich die übrigen acht Netze auf dieser Basis nicht zuverlässig trennen. Die 14 Achsenläufe auf BB2 (einschließlich des nach [unabhängigem Antigravity-Review #111](reviews/w8_backbones_review_antigravity_r1.md) unter Auflagen entsperrten TR1) sind eingereiht und starten automatisch nach der laufenden GPU-Folge. Rechenweg und Tabellen des 7-Backbone-Stands wurden [unabhängig geprüft](reviews/w8_report_analysis_review_r1.md); die hier ergänzten 9-Backbone-Tabellen (BB1, BB5, Einfrieren von R = BB2) wurden durch Antigravity (Nichtautor von Training, Auswertungsskripten und R-Einfrieren) gegen die Rohläufe nachgerechnet. Das abschließende Ergebnisreview der Architekturentscheidung (`reviews/w8_result_review_r1.md`) folgt nach Achsenläufen, Volltrainings (#34) und CONF25-Bestätigung (#35). Für die laufenden RQ1- und RQ2-Vergleiche bleiben dit630, old500 und selfsup die festen Bezugspunkte. BB0 ist ein hier neu trainierter DiT-12.
+**Für die Masterarbeit bleibt die Architekturwahl offen.** Das Backbone-Screening umfasst einen Trainingsseed und ein Neuntel des vollen Budgets; außer dem Residual-MLP (BB7) lassen sich die übrigen acht Netze auf dieser Basis nicht zuverlässig trennen. Rechenweg und Tabellen des 7-Backbone-Stands wurden [unabhängig geprüft](reviews/w8_report_analysis_review_r1.md); die hier ergänzten 9-Backbone-Tabellen (BB1, BB5, Einfrieren von R = BB2) wurden durch Antigravity (Nichtautor von Training, Auswertungsskripten und R-Einfrieren) gegen die Rohläufe nachgerechnet. Das abschließende Ergebnisreview der Architekturentscheidung (`reviews/w8_result_review_r1.md`) folgt nach Achsenläufen, Volltrainings (#34) und CONF25-Bestätigung (#35). Für die laufenden RQ1- und RQ2-Vergleiche bleiben dit630, old500 und selfsup die festen Bezugspunkte. BB0 ist ein hier neu trainierter DiT-12.
 
 ## Wie sich die Auswahl ergibt
 
@@ -209,12 +211,92 @@ CE, GF und TR liefen beim Funktionstest auf BB7. Nach der Backbone-Auswahl ände
 
 **Versionsgrenze des Kurztests.** Die Tabelle dokumentiert den damaligen Stand. Inzwischen sitzen die [GF4-Köpfe](reviews/w8_wta_heads_review_r2.md) auf den versteckten Merkmalen, und die Augmentierung [TR1](reviews/w8_tr1_precheck_55.md) wurde überarbeitet. Insbesondere die GF4-Parameterzahl der Tabelle gilt nur für die alte Kopfstruktur. Für die spätere Auswahl zählen ausschließlich Kosten und Qualität der tatsächlich trainierten Varianten auf R.
 
+## Achsen-Screening auf BB2: Encoder, Formulierung, Training (27.12.2026, noch ungeprüft)
+
+**Beim Hauptmaß Q schlägt keine Variante das Referenznetz BB2 gesichert.** Alle 14 Läufe und die Rettungsläufe von CE4 und GF5 sind vollständig. Grundlage ist ein Seed mit 13 320 Updates je Variante, alle Aussagen sind explorativ.
+
+| Variante | Q | Verhältnis zu BB2 | Q_param | Verhältnis zu BB2 | Inferenz (ms) |
+|---|---:|---:|---:|---:|---:|
+| BB2 Referenz unet2 | 0,105 | 1 | 0,086 | 1 | 142 |
+| CE1 Partikel-Encoder mit Selbstaufmerksamkeit | 0,090 | 0,98 [0,93 bis 1,05] | 0,059 | **0,87 [0,77 bis 0,99]** | 294 |
+| CE2 spektral | 0,111 | 1,13 [0,97 bis 1,38] | 0,080 | 0,89 [0,80 bis 1,04] | 167 |
+| CE3 Partikel und spektral | 0,107 | 0,96 [0,89 bis 1,07] | 0,056 | **0,90 [0,75 bis 0,98]** | 140 |
+| CE4 Dichtebild in Patches | 0,101 | 0,97 [0,92 bis 1,13] | 0,067 | **0,80 [0,72 bis 0,88]** | 88 |
+| CE5 Mehrskalen-Fourier-Merkmale | 0,112 | **1,09 [1,01 bis 1,18]** | 0,076 | 0,96 [0,85 bis 1,09] | 139 |
+| GF1 Diffusion | 0,124 | 1,06 [0,98 bis 1,20] | 0,078 | 0,97 [0,90 bis 1,06] | 140 |
+| GF2 Shortcut-Modell | 0,100 | 1,02 [0,94 bis 1,14] | 0,065 | 0,89 [0,82 bis 1,05] | 142 |
+| GF3 direkte Vorhersage | 0,178 | **1,38 [1,19 bis 2,13]** | 0,101 | 1,15 [0,89 bis 1,45] | 9 |
+| GF4 mehrere Hypothesen | 0,164 | **1,35 [1,02 bis 1,80]** | 0,100 | 1,28 [0,94 bis 1,59] | 6 |
+| GF5 ohne Lehrer (Rettungslauf, 3e-5) | 0,192 | **1,70 [1,42 bis 2,21]** | 0,105 | **1,25 [1,04 bis 1,90]** | 6 |
+| TR1 Verwerfungs-Augmentierung | 0,126 | **1,13 [1,01 bis 1,21]** | 0,076 | 0,99 [0,84 bis 1,09] | 153 |
+| TR2 bedingte Gewichtung | 0,122 | 1,05 [0,93 bis 1,16] | 0,065 | 0,92 [0,79 bis 1,02] | 145 |
+| TR3a wie BB2, Seed 43 | 0,100 | 1,03 [0,87 bis 1,13] | 0,057 | 0,89 [0,75 bis 1,08] | wie BB2 |
+| TR3b Bogenlängen-Verlust | 0,116 | 0,99 [0,86 bis 1,08] | 0,063 | **0,96 [0,76 bis 0,98]** | 141 |
+
+Verhältnisse unter 1 sind besser als BB2 (gepaart über 24 Dichten, 95-%-Bootstrap-Intervall). Fett heißt: Das Intervall enthält die 1 nicht. Eine Korrektur für Mehrfachvergleiche gibt es nicht.
+
+![Achsen-Screening](w8/axis_report/fig_w8_axis_overview.png)
+
+- **Der Seed allein verschiebt viel.** TR3a ist BB2 mit anderem Seed. Q ändert sich um 3 %, Q_param um 11 %. Die Vorteile von CE1, CE3 und TR3b bei Q_param (4 bis 13 %) liegen damit in der Größenordnung des Seedeffekts. Deutlich größer ist nur der von CE4: 20 % kleinerer Fehler, 23 von 24 Dichten.
+- **CE4 ist der auffälligste Kandidat.** Bei Q liegt es gleichauf mit BB2, braucht aber nur 88 statt 142 ms und trainiert schneller (0,19 statt 0,29 s je Update). Ob das bei vollem Budget hält, zeigt erst das Volltraining.
+- **Direkte Vorhersage in einem Schritt ist schnell, aber schlechter.** GF3, GF4 und GF5 brauchen 6 bis 9 ms. Ihr Fehler nach der Verfeinerung ist 35 bis 70 % höher als bei BB2.
+
+### Wenige Schritte mit GF2
+
+![GF2 mit wenigen Schritten](w8/axis_report/fig_w8_gf2_fewstep.png)
+
+Verglichen wird der letzte Stand (13 320 Updates) mit derselben Schrittzahl. Bei **einem** Schritt hat GF2 nach 200 Adam-Schritten nur 40 % des Fehlers von BB2 (0,40 [0,34 bis 0,44]). Bei zwei Schritten ist der Vorteil nur noch roh belegt (0,81 [0,69 bis 0,94]), bei vier Schritten ist BB2 nach der Verfeinerung besser (1,16 [1,08 bis 1,36]). Mit einem Schritt bleibt GF2 trotzdem hinter 16 Schritten zurück: Der Median liegt bei 0,20 gegenüber 0,12 für BB2.
+
+### Vorab formulierte Hypothesen
+
+| Hypothese | Befund |
+|---|---|
+| CE1 und CE5 verbessern Q auf Glyphen um mindestens 10 % | Nicht gestützt: 0,99 [0,93 bis 1,19] und 1,08 [0,95 bis 1,20], je 7 Dichten |
+| CE2 insgesamt gleichauf (±10 %), auf Glyphen schlechter | Nicht gestützt: insgesamt 1,13 [0,97 bis 1,38], auf Glyphen 1,02 [0,80 bis 1,33] |
+| CE4 gleichauf | Punktwert passt (0,97), das Intervall reicht bis 1,13 |
+| GF1 innerhalb von ±10 % | Punktwert passt (1,06), das Intervall reicht bis 1,20 |
+| GF2 mit 1 bis 2 Schritten roh schlechter, nach Verfeinerung innerhalb von 15 % des 16-Schritt-Modells | Erster Teil passt. Zweiter Teil nicht: Die Mediane liegen 60 % (1 Schritt) und 30 % (2 Schritte) über BB2 mit 16 Schritten |
+| GF3 roh als Einzelpfad konkurrenzfähig, im 16er-Pool klar schlechter | Passt deskriptiv: E_arclen 1,12 gegenüber 1,60 als Einzelpfad, 1,12 gegenüber 0,76 im Pool, Vielfalt 0 |
+| GF4 erhält die Vielfalt | Passt: 0,26 gegenüber 0,24. Das verfeinerte Ergebnis ist trotzdem schlechter |
+| GF5 roh gut bei E_arclen, größerer Startfehler, verfeinert nicht besser | Nur der letzte Teil passt (1,70). Roh liegt GF5 im Pool bei 1,33 gegenüber 0,76. Der Startfehler ist bei allen Varianten 0 |
+| TR1 verbessert Q um mindestens 5 % | Widerspricht dem Befund: 1,13 [1,01 bis 1,21] |
+| TR2 neutral | Vereinbar: 1,05 [0,93 bis 1,16] |
+| TR3b senkt E_arclen roh und erhöht E_param roh | Erster Teil passt im Punktwert (0,71 gegenüber 0,76), der zweite nicht (0,75 gegenüber 1,14) |
+
+**Auflagen aus dem Review.** Bei TR1 kamen 39,7 % der Trainingsbeispiele erst im siebten oder achten Versuch zustande, also mit verkleinerter Bahn. Bei `flat`, `gmm` und `gmm_complex` waren es 50 bis 54 %, bei den übrigen Familien 17 bis 27 % ([Werte](w8/axis_report/tr1_late_tries.json)). Rückfälle gab es keine. TR1 ist deshalb ein geändertes Gesamtrezept und kein reiner Test des Randabschneidens. Bei TR3b rechnet der Trainingsverlust die Bogenlänge mit einer anderen Quadratur als die Auswertung.
+
+### Auswahl für die Volltrainings
+
+**Eingefroren sind BB0, CE1, CE4, BB2 und GF2** ([Entscheidung](decisions.md), 27.12., #142). SYS1 entfällt, weil keine Variante BB2 bei Q gesichert schlägt. Nach Q_param ergäbe dieselbe Regel BB0, BB6, CE3, BB4 und TR3b. Die offene Frage nach der Hauptmetrik ändert also fast die ganze Auswahl.
+
+Alle fünf laufen mit 119 880 Updates und den Seeds 42 bis 44, zusammen rund 195 GPU-Stunden. Die Kette `w8_full_chain.ps1` ist eingereiht und wechselt sich mit den Zusatzläufen ab. Ende grob am 10.01.2027.
+
+**Cluster-Option für Philipp (nicht abgeschickt).** Die 15 Läufe stehen in [w8_full_table.tsv](w8/w8_full_table.tsv). Denselben Lauf nicht gleichzeitig lokal und auf dem Cluster rechnen. Aufruf aus `~/Master_thesis/thesis_architecture`, nachdem Code, Datenbank und Tabelle kopiert sind:
+
+~~~bash
+sbatch --array=0-14%3 research_2026_12/sbatch_w8_full.bash ../Kontext/2026-12-19_autonome_forschung/w8/w8_full_table.tsv
+~~~
+
+Die Auswahl nach Q_param ist mit `w8_screen_summary.select` und der Spalte `qp_e_par_it200` anstelle von `q_e_arc_it200` gerechnet, einschließlich des Intervalls für den vierten Kandidaten.
+
+**Reproduktion** (ab `thesis_architecture`, CPU, rund eine Minute):
+
+~~~powershell
+$d = '../Kontext/2026-12-19_autonome_forschung'
+$py = '../.venv/Scripts/python.exe'
+& $py -m research_2026_12.w8_axis compare --include_tr1 --out_dir $d/w8
+& $py -m research_2026_12.w8_screen_summary --runs_dir $d/runs/w8 --out_dir $d/w8/screen_all --no_plot
+& $py research_2026_12/analyze_w8_axis_report.py --include_tr1 --reference_out $d/w8 --out $d/w8/axis_report
+~~~
+
+`w8/screen_all/screen_table.csv` enthält bei GF5 den ersten Lauf (1e-4), weil dieses Skript Rettungsläufe nicht kennt. Für GF5 gilt der Wert in der Tabelle oben.
+
 ## Welche Messungen fehlen?
 
-Für **14 der 23 Zeilen** (alle Achsenläufe auf R = BB2) fehlt der vollständige GPU-Vergleich. Alle neun Backbones (BB0–BB8) und der ausgelöste Lernratenversuch BB7 (3e-5) sind abgeschlossen. Die unabhängige Nichtautor-Prüfung von BB4–BB8, TR1 und TR3b durch Antigravity ist [abgeschlossen und freigegeben (#111)](reviews/w8_backbones_review_antigravity_r1.md). Die 14 Achsenläufe auf BB2 (13 Varianten aus CE1–CE5, GF1–GF5, TR1, TR2 und TR3b — davon TR1 unter den Deutungsauflagen `AG-M3`/`AG-m4` — sowie die von der Auswahl ausgeschlossene Seed-Kontrolle TR3a mit Seed 43) sind über `runs/logs/w8_axis_after_sequence.ps1` eingereiht und starten automatisch nach der laufenden GPU-Folge (voraussichtlich ab 26.12. abends).
+Das Screening ist vollständig. Es fehlen die Volltrainings, die Bestätigung auf CONF25 und die Entscheidung.
 
-1. Nach Abschluss der 14 Achsenläufe auf R = BB2 (sowie eventueller Rettungsläufe und gegebenenfalls SYS1) wird die Vollbudget-Auswahl nach [W8 §4.4](06_w8_plan.md) eingefroren: BB0 ist gesetzt, hinzu kommen drei Kandidaten und gegebenenfalls ein vierter aus einer noch fehlenden Familie nach der registrierten Intervallregel. Für TR1 gilt verbindlich, den Anteil `tries >= 7` je Familie aus `train_log.jsonl` mitzuberichten und TR1 als geändertes Gesamtrezept (nicht als isolierte Clamping-Ablation) zu deuten (`AG-M3`, `AG-m4`); für TR3b ist der Quadratur-Unterschied zwischen `ArcLoss` und `eval_w8` zu vermerken (`AG-m3`).
-2. Im Volltraining vergleichen wir BB0 und die eingefrorene Auswahl bei 119 880 Updates mit EMA 0,9999. Für jede Form mitteln wir über Seeds 42–44. E_param und E_arclen, Einzelbahn und Pool sowie Glattheit bei Zeit- und Bogenlängenparametrisierung zeigen mögliche Zielkonflikte. Speicherbedarf: Nach Kompression und Archivierung (#118) sind ~66,6 GiB auf C: frei; für Volltrainings mit BB1 fehlen bis zur 20-GiB-Schranke rund 18 GiB, ohne BB1 reicht es ohne Puffer ([Rechnung](decisions.md) 23.12. 14:20 Uhr).
+1. Erledigt am 27.12.: Achsen-Screening ausgewertet, Auswahl nach [W8 §4.4](06_w8_plan.md) eingefroren.
+2. Im Volltraining vergleichen wir BB0 und die eingefrorene Auswahl bei 119 880 Updates mit EMA 0,9999. Für jede Form mitteln wir über Seeds 42–44. E_param und E_arclen, Einzelbahn und Pool sowie Glattheit bei Zeit- und Bogenlängenparametrisierung zeigen mögliche Zielkonflikte. Speicherbedarf rund 29 GiB, frei sind 67,6 GiB (27.12.).
 3. Auf CONF25 vergleichen wir gepaarte Formmittel mit BB0 (Wilcoxon, Holm für Q). Die 95-%-Intervalle der medianen Quotienten beruhen auf 10 000 Bootstrap-Stichproben über 25 Formen. Sie erfassen keine zusätzliche Unsicherheit über neue Trainingsseeds. Externe Vergleiche erfordern identische Starts und Samplingbedingungen. Die [Auswertungsanleitung](w8/README.md) trennt diese Vergleiche von F8.
 4. Danach folgt das unabhängige Nichtautor-Ergebnisreview (`reviews/w8_result_review_r1.md`) der vollständigen Architekturstudie und die endgültige Architekturentscheidung für die Masterarbeit.
 

@@ -1,0 +1,50 @@
+[
+ {
+  "family": "ALL",
+  "n_examples": 3408000,
+  "late_tries_share": 0.3971581572769953,
+  "fallback_share": 0.0
+ },
+ {
+  "family": "ana_poly",
+  "n_examples": 546000,
+  "late_tries_share": 0.17251831501831502,
+  "fallback_share": 0.0
+ },
+ {
+  "family": "ana_poly_complex",
+  "n_examples": 213000,
+  "late_tries_share": 0.1936619718309859,
+  "fallback_share": 0.0
+ },
+ {
+  "family": "flat",
+  "n_examples": 1200000,
+  "late_tries_share": 0.539935,
+  "fallback_share": 0.0
+ },
+ {
+  "family": "glyph",
+  "n_examples": 549000,
+  "late_tries_share": 0.26568852459016395,
+  "fallback_share": 0.0
+ },
+ {
+  "family": "gmm",
+  "n_examples": 549000,
+  "late_tries_share": 0.5035373406193079,
+  "fallback_share": 0.0
+ },
+ {
+  "family": "gmm_complex",
+  "n_examples": 213000,
+  "late_tries_share": 0.5215868544600939,
+  "fallback_share": 0.0
+ },
+ {
+  "family": "organic",
+  "n_examples": 138000,
+  "late_tries_share": 0.266268115942029,
+  "fallback_share": 0.0
+ }
+]

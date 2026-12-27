@@ -4,6 +4,14 @@ Letzter Tagesbericht: [27.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-27.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 27.12.2026 15:41 MEZ · Claude Code · W8-Screening fertig, Volltrainings eingereiht
+
+- **Ergebnis des Screenings (ein Seed, explorativ, ungeprüft):** Keine Variante schlägt das Referenznetz `BB2` beim Hauptmaß gesichert. Am auffälligsten ist `CE4`: gleich gut, aber schneller (88 statt 142 ms), und beim Zeitmaß `E_param` 20 % kleinerer Fehler. Einzelheiten in [Bericht 07](07_architecture_study.md).
+- **Auswahl eingefroren:** `BB0`, `CE1`, `CE4`, `BB2`, `GF2`, je drei Seeds. Mit `E_param` als Hauptmetrik wäre außer `BB0` keiner davon dabei. Deine offene Entscheidung zur Metrik wiegt hier also schwer.
+- **Läuft:** Partikelzahl E2.8. Danach wechseln sich Volltrainings (rund 195 GPU-Stunden, Ende grob 10.01.) und Zusatzläufe ab. E2.8 endet mit einer Zeitmessung, bis dahin keine weitere Rechenlast.
+- **Fertig:** Zeitmessung E2.6 (Exit 0). Die Auswertung für den Bericht steht noch aus.
+- **Speicher:** 26 GiB eigene Testcheckpoints gelöscht, frei auf `C:` waren danach 67,6 GiB. Keine Probleme.
+
 ## 27.12.2026 14:35 MEZ · Claude Code · Zusatzläufe stehen bereit, W8 beim letzten Achsenlauf
 
 - **Läuft:** `TR1`, der letzte der 14 W8-Achsenläufe (Schritt 7 673 von 13 320 um 14:25). Ende mit Auswertung grob 15:10 Uhr.

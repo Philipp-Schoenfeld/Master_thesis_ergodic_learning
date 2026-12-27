@@ -1411,3 +1411,16 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 - **Kein Intervall von Q zu `BB2` liegt ganz unter 1.** `SYS1` entfällt also, falls `TR1` und `TR2` das nicht ändern.
 - **Trockenlauf der Volltrainingskette** mit dieser Auswahl: 15 Läufe. `CE1`, `CE4` und `GF2` setzen Seed 42 aus dem Screening fort. `BB0` und `BB2` beginnen neu, weil `formulations.py` und `variants.py` nach ihrem Screening geändert wurden (GF4-Köpfe). Die Prüfsumme wird nicht umgangen. Bedarf aus dem Median s/Update: 66,3 h je Seed, dreimal, abzüglich 4,0 h, zusammen rund 195 h. Speicher rund 29 GiB zusätzlich.
 - **Abbildungen in `analyze_w8_axis_report.py` korrigiert.** Logarithmische Achsen, weil `GF5` und die Ein-Schritt-Werte alles andere stauchten, und Beschriftungen in Teil C ohne Überdeckung. Die drei verglichenen Ergebnistabellen (Gesamttabelle, Verhältnisse zu `BB2`, Few-Step) sind bytegleich, beide Tests bestehen. Kein fingerprinteter Code geändert.
+
+## 27.12.2026 15:38 MEZ · Claude Code #142 · W8: Auswahl für die Volltrainings eingefroren
+
+- **Grundlage:** alle 14 Achsenläufe und beide Rettungsläufe sind vollständig (`w8/axis_summary.json`: `status = complete`, nichts fehlt). `TR2` und `TR1` lösen keine Rettung aus. Bei `GF5` ersetzt die Rettung den ersten Lauf, bei `CE4` nicht. `SYS1` entfällt, weil kein Intervall von Q zu `BB2` ganz unter 1 liegt.
+- **Auswahl nach `06_w8_plan.md` §4.4: `BB0`, `CE1`, `CE4`, `BB2`, `GF2`.** Rechnung in `w8/screen_all/selection.json`:
+  - `BB0` ist gesetzt.
+  - `CE1` hat das kleinste Q (0,0902), kein anderer liegt innerhalb von 5 %.
+  - Danach liegen `GF2`, `CE4`, `BB1` und `BB2` innerhalb von 5 %. Die Inferenzzeit entscheidet: `CE4` (88 ms), dann `BB2` (141,9 ms) knapp vor `GF2` (142,2 ms).
+  - `GF2` kommt als vierter dazu: Die Familie GF fehlt sonst, und sein Verhältnis zum Drittplatzierten `BB2` ist 1,02 [0,94; 1,14].
+- **Die knappe Reihenfolge `BB2`/`GF2` ist ohne Folge.** Beide sind in der Auswahl.
+- **Mit Q_param sähe die Auswahl anders aus:** `BB0`, `BB6`, `CE3`, `BB4` und `TR3b`. Nur `BB0` steht in beiden Mengen. Laut Plan §3 wird das berichtet, ausgewählt wird nach Q. Entscheidet sich Philipp für E_param als Hauptmetrik, fehlen für diese vier Kandidaten volle Läufe.
+- **Umfang nicht gekürzt:** 119 880 Updates und Seeds 42, 43 und 44 für alle fünf. `CE1`, `CE4` und `GF2` setzen Seed 42 fort, `BB0` und `BB2` beginnen wegen geänderter Prüfsummen neu. Bedarf rund 195 GPU-Stunden und 29 GiB. Bis zum 30.12. wird das nicht fertig, sondern im Wechsel mit den Zusatzläufen grob am 10.01.2027.
+- **Speicher (#145):** `prune_smoke_checkpoints.py --apply` lief um 15:37 zwischen zwei GPU-Stufen, ohne aktive Zeitmessung. 233 Checkpoints eigener Kurztests gelöscht (26,07 GiB), keiner fehlgeschlagen. Frei auf `C:` 41,49 GiB vorher, 67,56 GiB nachher. Protokolle, Manifeste und Tabellen bleiben.

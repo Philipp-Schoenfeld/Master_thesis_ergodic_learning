@@ -81,3 +81,7 @@ Manifeste, Protokolle und CSVs bleiben. 15 weitere `pytest_tmp*`-Ordner sind nic
 `runs/logs/prune_145_report.csv` (Trockenlauf). Befehl zum Löschen:
 
     .venv/Scripts/python.exe thesis_architecture/research_2026_12/prune_smoke_checkpoints.py --apply
+
+### Erledigt am 27.12.2026, 15:37 Uhr (#145)
+
+Nach Exit 0 der Achsenkette gelöscht: 233 Dateien, 26,07 GiB, keine Fehler. Davon `runs/w8_gpusmoke` 46 Dateien (12,18 GiB), `runs/w8_smoke` 24 (10,38 GiB) und elf Ordner `runs/pytest_tmp*` 163 (3,51 GiB). Frei auf `C:` vorher 41,49 GiB, nachher 67,56 GiB. Die Liste mit Größe und Aktion je Datei ist `runs/logs/prune_145_report.csv`. Manifeste, Protokolle und Tabellen sind noch da.

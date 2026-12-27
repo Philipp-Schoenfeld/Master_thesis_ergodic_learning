@@ -1,0 +1,33 @@
+{
+  "reference": "BB2",
+  "status": "complete",
+  "n_completed_candidates": 13,
+  "tr3a_noise_floor": {
+    "present": true,
+    "q_ratio": 1.0275058627583553,
+    "qp_ratio": 0.8947943955865657
+  },
+  "sys1_components": [],
+  "sys1_needed": false,
+  "sys1_excluded": [],
+  "rescue_triggers": {
+    "CE4": 1.5945941669075048,
+    "GF5": 5.979194281420344
+  },
+  "rescue_replaced": [
+    "GF5"
+  ],
+  "missing": [],
+  "gf2_few_step_present": true,
+  "repro_check": {
+    "checked": true,
+    "matched_keys": true,
+    "n_rows": 14,
+    "max_abs_diff": 0.0,
+    "worst": null
+  },
+  "figures": [
+    "..\\Kontext\\2026-12-19_autonome_forschung\\w8\\axis_report\\fig_w8_axis_overview.png",
+    "..\\Kontext\\2026-12-19_autonome_forschung\\w8\\axis_report\\fig_w8_gf2_fewstep.png"
+  ]
+}

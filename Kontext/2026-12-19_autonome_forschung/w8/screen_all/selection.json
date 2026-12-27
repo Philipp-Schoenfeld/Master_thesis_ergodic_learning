@@ -1,0 +1,38 @@
+{
+ "rule": "06_w8_plan.md section 4.2/4.4",
+ "tie": 0.05,
+ "primary": "q_e_arc_it200",
+ "backbones_complete": [
+  "BB0",
+  "BB1",
+  "BB2",
+  "BB3",
+  "BB4",
+  "BB5",
+  "BB6",
+  "BB7",
+  "BB8"
+ ],
+ "backbones_missing": [],
+ "R": "BB2",
+ "R_status": "final",
+ "full_budget": [
+  "BB0",
+  "CE1",
+  "CE4",
+  "BB2",
+  "GF2"
+ ],
+ "fourth": {
+  "candidate": "GF2",
+  "ratio_to_third": {
+   "ratio": 1.0218459986251445,
+   "lo": 0.9420805528760049,
+   "hi": 1.1435804247550663,
+   "p": 0.40611207485198975,
+   "wins": 10,
+   "n": 24
+  }
+ },
+ "full_budget_status": "provisional"
+}
