@@ -9,11 +9,11 @@
 
 ### RQ1 · Active Sensing
 
-**Wann ist die Wahrheit rekonstruiert?** Das hängt vor allem vom Kernel ab. Mit dem Attentive Kernel (AK) brauchen die besten Verfahren im Mittel 6,6 Runden oder 31 bis 32 Streckeneinheiten. Mit festem RBF-Kernel schafft das nur `gpmi1` ähnlich schnell (7,0 Runden, 32,4 Einheiten). Die übrigen brauchen deutlich länger oder erholen sich bis Strecke 60 oft gar nicht.
+**Wann ist die Wahrheit rekonstruiert?** Das hängt vor allem vom Kernel ab. Mit dem Attentive Kernel (AK) brauchen die besten Verfahren im Mittel 6,6 Runden oder 31 bis 32 Streckeneinheiten. Mit festem RBF-Kernel schafft das nur `gpmi1` ähnlich schnell (7,0 Runden, 32,4 Einheiten). Die übrigen brauchen deutlich länger oder erholen sich bis Strecke 60 oft gar nicht. Auf neuen Formen (CONF25) sind es für die besten Verfahren 7,2 bis 7,5 Runden oder 34 bis 36 Einheiten.
 
 **Welches Verfahren ist am besten?**
-- **RBF:** `gpmi1`, eine gierige Planung nach Informationsgewinn, gewinnt klar. Es erholt sich in 75 von 75 Läufen und schlägt `igreedy` und beide `dit630`-Varianten in allen sechs registrierten Tests. (geprüft, nur VAL)
-- **AK:** Drei Verfahren liegen bei der Erholung dicht beieinander: `igreedy`, `gpmi1` und `dit630` mit 60 Schritten Sun FM-Stein. Im mittleren Verlauf (Strecke 15 bis 45) hat `dit630` mit Sun den kleinsten Fehler. (explorativ, nur VAL)
+- **RBF:** `gpmi1`, eine gierige Planung nach Informationsgewinn, gewinnt klar. Es erholt sich in 75 von 75 Läufen auf VAL und 74 von 75 auf CONF25. `igreedy` und beide `dit630`-Varianten schlägt es in allen sechs registrierten Tests. (auf CONF25 bestätigt, dieses Ergebnis ist noch ungeprüft)
+- **AK:** Drei Verfahren liegen bei der Erholung dicht beieinander: `igreedy`, `gpmi1` und `dit630` mit 60 Schritten Sun FM-Stein. Im mittleren Verlauf (Strecke 15 bis 45) hat `dit630` mit Sun den kleinsten Fehler. (explorativ, nur VAL) Auf CONF25 ist bei der Erholung kein Unterschied zwischen `gpmi1` und `igreedy` oder zwischen `gpmi1` und `dit630@0` gesichert. `igreedy` liegt dort vor `dit630@0`.
 
 **Wie gut ist die gelernte Variante?**
 - **Ohne Verfeinerung** schlagen die Netze den Lawnmower auf beiden Kerneln und meist auch 16 Strahlen mit 100 Adam-Schritten. Mit AK liegen sie hinter `igreedy`. (auf CONF25 bestätigt)
@@ -60,7 +60,7 @@ Von 30 geprüften Aussagen halten nur wenige unverändert. Die meisten gelten nu
 
 ## 3 RQ1 · Active Sensing
 
-Alle Verfahren starten blind am selben zufälligen Punkt und messen in festen Abständen. Verglichen wird bei gleicher gefahrener Strecke. Eine Runde umfasst höchstens fünf Einheiten, der Lawnmower fährt 5,1 bis 6,1. Datenbasis sind 4 050 Missionen auf VAL (E1.1, E1.4, E1.8), 1 200 mit Hindernissen (E1.5) und 1 200 auf CONF25 (E1.6). Alle Einzelheiten stehen in [Bericht 08](08_rq1_e1_1.md).
+Alle Verfahren starten blind am selben zufälligen Punkt und messen in festen Abständen. Verglichen wird bei gleicher gefahrener Strecke. Eine Runde umfasst höchstens fünf Einheiten, der Lawnmower fährt 5,1 bis 6,1. Datenbasis sind 4 050 Missionen auf VAL (E1.1, E1.4, E1.8), 1 200 mit Hindernissen (E1.5) und 1 350 auf CONF25 (E1.6 und `gpmi1`). Alle Einzelheiten stehen in [Bericht 08](08_rq1_e1_1.md).
 
 ### 3.1 Wann ist die Wahrheit rekonstruiert?
 
@@ -83,7 +83,7 @@ VAL, 24 Dichten, drei Seeds, sortiert nach AK:
 
 Die Mittelwerte unterschätzen den Abstand schwacher Verfahren, weil nicht erholte Läufe mit dem Grenzwert zählen. `erholt` und `RMDT90` gelten am Streckenhorizont `D = 60`, `Runden` (`RMRT90`) an den beobachteten Rundenenden bis `K = 12` (bei `dit630+S60` mit AK führt eine bei `D = 59,54` endende Mission zu `0,93` bei `D = 60` gegenüber `0,94` bei `K = 12`). AK und RBF haben eigene Referenzen und sind untereinander nicht direkt vergleichbar.
 
-**Auf CONF25** (acht Verfahren, ohne `gpmi1` und Sun) wiederholt sich das Bild. `igreedy` erreicht mit AK RMDT90 34,1 [30,1; 38,3] und 7,2 Runden, `dit630@0` 37,4 und 7,9. Mit RBF liegen `igreedy` (50,2), `old500@0` (50,7) und `dit630@0` (51,5) dicht beisammen. (geprüft)
+**Auf CONF25** (neun Verfahren, ohne Sun) wiederholt sich das Bild. `gpmi1` erholt sich bei RBF in 99 % der Läufe (RMDT90 34,7, 7,5 Runden), bei AK in 92 % (35,7 und 7,5; Ergebnisreview offen). `igreedy` erreicht mit AK RMDT90 34,1 [30,1; 38,3] und 7,2 Runden, `dit630@0` 37,4 und 7,9. Mit RBF liegen `igreedy` (50,2), `old500@0` (50,7) und `dit630@0` (51,5) dicht beisammen. (geprüft)
 
 ### 3.2 Welches Verfahren ist in welcher Phase am besten?
 
@@ -102,7 +102,7 @@ Die Tabelle nennt das Verfahren mit dem kleinsten medianen Fehler unter 26 Verfa
 `U40` steht für 40 ungekoppelte TSVEC-Schritte.
 
 - **In den ersten zwei Runden** sind die späteren Sieger noch schwach. Bei Strecke 5 gehören `igreedy` und `gpmi1` auf beiden Kerneln zu den schlechtesten. Mit RBF führt dort ein Netz mit kurzer Verfeinerung (0,022 vor dem besten Verfahren ohne Netz), bei Strecke 10 der Lawnmower.
-- **Mit RBF ab Strecke 20** hat `gpmi1` den kleinsten Fehler. Das beste gelernte Verfahren (`dit630+S60`) liegt dort um 0,012 bis 0,016 im Hellinger-Abstand dahinter und gewinnt höchstens auf 4 von 24 Dichten.
+- **Mit RBF ab Strecke 20** hat `gpmi1` den kleinsten Fehler. Das beste gelernte Verfahren (`dit630+S60`) liegt dort um 0,012 bis 0,016 im Hellinger-Abstand dahinter und gewinnt höchstens auf 4 von 24 Dichten. Auf CONF25 führt `gpmi1` bei RBF unter neun Verfahren schon ab Strecke 15, dort fehlt aber noch `dit630+S60`.
 - **Mit AK bei Strecke 20 bis 45** führt `dit630+S60` vor dem besten Verfahren ohne Netz, bei Strecke 30 auf 23 von 24 Dichten. Der Abstand ist mit 0,005 bis 0,018 klein. Bei Strecke 60 liegt `igreedy` wieder vorn.
 
 Die Intervalle berücksichtigen nicht, dass die Besten auf denselben Daten ausgewählt wurden. Bei AK darf die Zeile `D = 5` wegen fehlender bzw. sehr früher Erst-Fits (insbesondere `lawn`, Abweichung im Median 8,6 %) nicht als Rangfolge interpretiert werden (Abschnitt 8, Punkt 11).
@@ -116,9 +116,11 @@ Die Intervalle berücksichtigen nicht, dass die Besten auf denselben Daten ausge
 | `dit630+A25` gegen Lawnmower, AK | nicht signifikant, auch nicht mit fünf Seeds (−1,2 [−3,2; +0,3]) | −4,67, signifikant. Damit nicht über beide Formsätze gesichert |
 | `dit630@0` und `old500@0` gegen `+A25` | zuerst hier gefunden | **bestätigt**, 4 von 4 Tests, −3,33 bis −10,67 (p_Holm ≤ 0,00035) |
 | rohe Netze gegen `lin+A100`, Lawnmower, `igreedy` | explorativ | **9 von 12 bestätigt**, kein Widerspruch |
-| `gpmi1` gegen `igreedy`, `dit630@0`, `dit630+A25` | RBF: RMDT90 −19,0, −19,3, −26,3 (alle p_Holm = 0,00011). AK: vor beiden `dit630`-Armen, gegen `igreedy` +0,17 (p_Holm = 0,78) | nicht gemessen |
+| `gpmi1` gegen `igreedy`, `dit630@0`, `dit630+A25` | RBF: RMDT90 −19,0, −19,3, −26,3 (alle p_Holm = 0,00011). AK: vor beiden `dit630`-Armen, gegen `igreedy` +0,17 (p_Holm = 0,78) | RBF **bestätigt**: −18,3, −18,3, −24,0 (alle p_Holm = 0,00004). AK: nur gegen `dit630+A25` bestätigt (−10,7), gegen `dit630@0` nicht (−2,7, p_Holm = 0,34) |
 
 Zu den neun bestätigten Vergleichen gehören beide Netze gegen den Lawnmower auf beiden Kerneln, beide gegen `lin+A100` bei RBF, `dit630@0` gegen `lin+A100` bei AK und der Vorsprung von `igreedy` vor beiden Netzen bei AK (+3,67). Bei RBF ist gegen `igreedy` kein Unterschied nachweisbar. (alles geprüft)
+
+Beim mittleren Fehler über die ganze Strecke (H_mean) ist der Vorsprung von `gpmi1` bei RBF ebenfalls in allen drei Vergleichen bestätigt. Bei AK liegt dort auf CONF25 `igreedy` vor `gpmi1` (+0,006, p_Holm = 0,028), auf VAL war das nicht signifikant. (Review offen, [08 §18.5](08_rq1_e1_1.md))
 
 ### 3.4 Kommt der Nutzen vom Netz oder von der Verfeinerung?
 
@@ -160,7 +162,7 @@ Median von E_truth bei Strecke 60 (geprüft):
 | `igreedy` | 23,3 | 11,9 | 25,7 | 11,0 |
 | Lawnmower | 14,1 | 14,1 | 15,5 | 15,5 |
 
-- **`gpmi1` zeigt den Unterschied am deutlichsten:** Bei RBF ist seine Bahn nur halb so ergodisch wie die von `dit630@0` (Faktor 2,10 [1,90; 2,42]), rekonstruiert aber 19 Einheiten früher — und reagiert bei festem RBF nicht einmal auf die gemessenen Dichtewerte, sondern plant rein aus Messorten und Kern (bei AK liegt es in `E_truth` dagegen auf Augenhöhe mit `dit630@0`, Faktor 0,98).
+- **`gpmi1` zeigt den Unterschied am deutlichsten:** Bei RBF ist seine Bahn nur halb so ergodisch wie die von `dit630@0` (Faktor 2,10 [1,90; 2,42]), rekonstruiert aber 19 Einheiten früher — und reagiert bei festem RBF nicht einmal auf die gemessenen Dichtewerte, sondern plant rein aus Messorten und Kern (bei AK liegt es in `E_truth` dagegen auf Augenhöhe mit `dit630@0`, Faktor 0,98). Auf CONF25 sind die Faktoren fast gleich: 2,16 [1,89; 2,33] bei RBF und 1,00 bei AK.
 - **Woran liegt das?** 55 bis 70 % des quadrierten Hellinger-Fehlers entstehen im leeren Hintergrund. Ergodische Bahnen meiden ihn. `dit630@0` ist bei RBF auf dem Ziel selbst besser als `igreedy`, verliert aber im Hintergrund, den es lückenhafter vermisst. (explorativ, [08 §17](08_rq1_e1_1.md))
 
 **Folge:** Soll die Verteilung abgefahren werden, sind die Netze stark. Soll sie rekonstruiert werden, hilft ein Kriterium für Unsicherheit mehr.
@@ -177,7 +179,8 @@ Bei sechs Kreishindernissen (E1.5, 1 200 VAL-Missionen, geprüft) ist keiner der
 | rohe Netze schlagen `+A25` | **hoch** | 4 von 4 Tests auf CONF25 bestätigt |
 | Ergodik und Rekonstruktion fallen auseinander | **hoch** | auf beiden Formsätzen, durch `gpmi1` zusätzlich gestützt |
 | rohe Netze schlagen Lawnmower, meist auch `lin+A100` | mittel bis hoch | 9 von 12 Tests auf CONF25 bestätigt |
-| `gpmi1` gewinnt bei RBF | mittel bis hoch | 6 von 6 registrierten Tests, großer Effekt. Es fehlt CONF25. `gpmi1` hat nichts auf VAL gelernt, die Modellwahl begünstigt hier höchstens die Netze |
+| `gpmi1` gewinnt bei RBF | **hoch**, solange der GP zum Bewerten passt | 6 von 6 registrierten Tests auf VAL und auf CONF25, bei RMDT90 auf 25 von 25 neuen Formen besser. Offen sind das Ergebnisreview und der Test mit falscher Längenskala |
+| `gpmi1` gewinnt bei AK gegen `dit630@0` | gering | auf VAL signifikant, auf CONF25 nicht bestätigt |
 | kein Vorteil von `dit630+A25` gegen `lin+A100` | mittel | auf beiden Formsätzen kein Nachweis, aber keine Gleichwertigkeit gezeigt |
 | `dit630+S60` verbessert den rohen Start | mittel | großer Effekt, aber explorativ und nur VAL. Bestätigung (E1.6-Sun) ist eingereiht |
 | Rangfolge je Phase | gering bis mittel | beschreibend, nur VAL |
@@ -327,8 +330,8 @@ Neun Grundarchitekturen wurden mit gleichem Budget (ein Neuntel des vollen Train
 
 ## 8 Grenzen, die die Thesis nennen muss
 
-1. **Modellwahl auf VAL.** Die Hauptbefunde zu RQ1 und RQ2 sind auf CONF25 geprüft. Nur auf VAL liegen `gpmi1`, Sun FM-Stein, Hindernisse und die Phasenrangliste.
-2. **`gpmi1` plant mit demselben GP, mit dem bewertet wird.** Bei festem RBF hängt es zudem nicht von den gemessenen Dichtewerten ab. Bei falsch gewähltem Kernel kann der Vorteil kleiner sein. Der Lauf zur Längenskala (S2) prüft das für andere Verfahren, nicht für `gpmi1`. Ein eigener Zusatzlauf dafür ist geplant.
+1. **Modellwahl auf VAL.** Die Hauptbefunde zu RQ1 und RQ2 sind auf CONF25 geprüft. Nur auf VAL liegen Sun FM-Stein, Hindernisse und die Phasenrangliste.
+2. **`gpmi1` plant mit demselben GP, mit dem bewertet wird.** Bei festem RBF hängt es zudem nicht von den gemessenen Dichtewerten ab. Bei falsch gewähltem Kernel kann der Vorteil kleiner sein. Der Lauf zur Längenskala (S2) prüft das für andere Verfahren, nicht für `gpmi1`. Ein eigener Zusatzlauf dafür ist geprüft und eingereiht.
 3. **Zensierung.** Bei RBF erholen sich viele Läufe nicht. „Kein Unterschied“ heißt dort oft „beide nicht erholt“.
 4. **Registrierter Konvergenz-Endpunkt gesättigt.** Die Aussage zur Beschleunigung stützt sich auf explorative Vergleiche.
 5. **R\* ist kein Optimum.** Verhältnisse zweier Verfahren sind davon nicht betroffen, Trefferquoten schon.
@@ -386,6 +389,7 @@ Alle offenen Läufe sind geprüft, eingereiht (`ext_sequence.ps1`) und starten n
 | Forschungsplan, Literatur, Aufräumen, CONF25 | geprüft: [Plan](reviews/plan_review_r2.md), [Literatur](reviews/related_work_crosscheck_r1.md), [Aufräumen](reviews/w2_cleanup_review_r1.md), [CONF25](reviews/conf25_review_r1.md) |
 | E1.1 mit fünf Seeds, E_truth, Runden und Information | geprüft: [Hauptlauf](reviews/e1_1_result_review_r1.md), [Seeds](reviews/e1_1_s5_review_r1.md), [E_truth](reviews/e1_1e_review_r1.md), [Runden](reviews/e1_1f_result_review_r1.md), [AK-Kontrolle](reviews/ak_refit_control_review_r1.md) |
 | E1.4, E1.5, E1.6, E1.8 | geprüft: [E1.4](reviews/e1_4_result_review_r1.md), [E1.5](reviews/e1_5_result_review_r1.md), [E1.6](reviews/e1_6_result_review_r1.md), [E1.8 und V3](reviews/v3_e18_result_review_r1.md) |
+| `gpmi1` auf CONF25 (E1.8-CONF) | Regel und Code vor dem Lauf [geprüft](reviews/e1_8_conf_implementation_r1.md), **Ergebnisreview offen** |
 | Tabelle in 3.1 für `gpmi1`/Sun nach Runden, Phasentabelle 3.2, Abbildung 3.1 | [beschreibend geprüft](reviews/final_report_144_review_r1.md) |
 | Mechanismus und räumliche Zerlegung zu RQ1 | [explorativ geprüft](reviews/e1_mechanism_review_r1.md) |
 | RQ2-Hauptauswertung, E2.7, TSVEC | geprüft: [Haupt](reviews/e2_main_result_review_r1.md), [E2.7](reviews/e2_7_result_review_r2.md), [TSVEC](reviews/e2_1t_result_review_r1.md), [Spitzentest](reviews/e2_7p_result_review_r1.md), [R\*-Drift](reviews/e2_0b_drift_review_r1.md), [Referenzhülle](reviews/p9_reference_hull_review_r1.md) |
@@ -418,6 +422,7 @@ Skripte in `thesis_architecture/research_2026_12/`, Ausgaben relativ zu diesem O
 | 3.3 (VAL), 3.5 (Abbildung, je Meter) | `analyze_e1_stats.py`, `analyze_e1_s5.py` | `runs/e1_1_main_val/analysis/stats/`, `runs/e1_1_s5_ak/analysis/` | 08 §8 |
 | 3.1 bis 3.6 (CONF25) | `analyze_directional.py --family F1`, `analyze_e1_conf.py`, `analyze_e1_rounds.py`, `analyze_e1_truth_conf.py`, `analyze_e1_info_conf.py` | `runs/e1_6_conf/analysis/` | 08 §9.5, §12.7 |
 | 3.3, 3.5 (`gpmi1`) | `analyze_e1_gpmi.py`, `analyze_v3_e18_report.py e18` | `e1_8_gpmi_report/` | 08 §18 |
+| 3.1 bis 3.6 (`gpmi1` auf CONF25) | `analyze_e1_gpmi_conf.py`, [e1_8_conf_supplement_150.py](reviews/e1_8_conf_supplement_150.py) | `runs/e1_8_gpmi_conf/analysis/gpmi_conf/` | 08 §18.5 |
 | 3.4 | `analyze_e1_factorial.py`, `analyze_e14_e15_report.py e14`, `analyze_raw_vs_refined_mechanism.py` | `e1_4_factorial/`, `e1_raw_vs_refined_mechanism/` | 08 §10, §16 |
 | 3.6 | `analyze_e1_truth.py`, `analyze_e1_spatial_mechanism.py` | `runs/e1_1_main_val/analysis/stats_truth/`, `e1_spatial_mechanism/` | 08 §8, §17 |
 | 3.7 | `analyze_e1_obstacles.py`, `analyze_e14_e15_report.py e15` | `runs/e1_5_dice6_val/analysis/` | 08 §11 |

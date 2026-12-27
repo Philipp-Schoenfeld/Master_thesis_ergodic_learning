@@ -1383,3 +1383,11 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 - **Zusatz zur Lesart, vor den Ergebnissen:** Arm A und Arm B fahren bei gleicher Planungslänge dieselben Bahnen und sind keine unabhängigen Belege. Für Grenze 2 des Abschlussberichts zählt Arm B. Arm A zeigt, ob die Rangfolge bei einer anderen gemeinsamen Längenskala bestehen bleibt.
 - **Beide Arme laufen (`-Stage all`), 150 + 150 Missionen, zusammen rund 12 Minuten GPU** (gemessen in E1.8: 2,4 s je RBF-Mission von `gpmi1`; die in der Regel genannten 55 Minuten je Arm gelten nur mit AK)**:** Arm B war optional. Er ist aber der einzige direkte Test der Grenze, deshalb wird er mitgerechnet. Die Kette wartet auf das Ende von S2 und ändert an der Reihenfolge davor nichts.
 - **#150:** `e1_8_conf_chain.ps1` rechnet seit 05:39:48. Die Prüfrechnungen endeten um 05:39:29, die Planungszeiten sind also nicht gestört.
+
+## 27.12.2026 07:15 MEZ · Claude Code · E1.8-CONF ausgewertet (#150)
+
+- **Ergebnis nach der registrierten Regel:** 7 von 12 Vergleichen bestätigt (RBF 6 von 6, AK 1 von 6), einer nur auf CONF25 signifikant (`igreedy` besser als `gpmi1`, H_mean, AK), vier nicht bestätigt, kein Widerspruch. Regel und Skript wurden nach Sicht auf die Daten nicht geändert.
+- **Sicherheit im Abschlussbericht angehoben:** „`gpmi1` gewinnt bei RBF“ von „mittel bis hoch“ auf „hoch“, aber nur für den Fall, dass Planungs- und Bewertungs-GP übereinstimmen. Den anderen Fall prüft #151.
+- **Neu als unsicher geführt:** der AK-Vorsprung von `gpmi1` vor `dit630@0`. Er war auf VAL signifikant und ist auf CONF25 nicht bestätigt.
+- **Nachträglich ergänzt und als explorativ gekennzeichnet:** Phasen, Formfamilien, Rundenzahl und nicht erholte Läufe ([Skript](reviews/e1_8_conf_supplement_150.py)).
+- **Review:** Das Ergebnis bleibt „ungeprüft“, bis ein anderer Agent es freigibt. Bevorzugt Codex, weil Antigravity das Auswertungsskript geschrieben hat.

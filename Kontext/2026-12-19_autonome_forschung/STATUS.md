@@ -4,6 +4,13 @@ Letzter Tagesbericht: [27.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-27.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 27.12.2026 07:15 MEZ · Claude Code · Stärkste Baseline auf neuen Formen bestätigt
+
+- **`gpmi1` gewinnt mit RBF auch auf CONF25** in allen sechs registrierten Tests. Es rekonstruiert die Wahrheit im Median 18 Streckeneinheiten früher als `dit630@0` und `igreedy`, und zwar auf jeder der 25 Formen.
+- **Mit AK ist das Bild offen:** Bestätigt ist nur der Vorsprung vor `dit630+A25`. Der auf VAL gefundene Vorsprung vor `dit630@0` hält auf neuen Formen nicht. Beim mittleren Fehler liegt `igreedy` vorn.
+- **Status:** Zahlen doppelt gerechnet, [Bericht 08 §18.5](08_rq1_e1_1.md) und [Abschlussbericht](99_abschlussbericht.md) ergänzt. Das unabhängige Ergebnisreview steht noch aus.
+- **Laufend:** W8-Achsen, Lauf 11 von 14 (`GF5`), Ende grob 12:30 bis 13:00 Uhr. Danach starten die Zusatzläufe von selbst. Keine Probleme.
+
 ## 27.12.2026 05:45 MEZ · Claude Code · Längenskalen-Test für die stärkste Baseline geprüft und eingereiht
 
 - **`gpmi1` mit falsch gewählter Längenskala:** Code und Regel sind nach einer kleinen Korrektur [unabhängig freigegeben](reviews/e1_s2_gpmi_implementation_r1.md). Der Lauf ist eingereiht (300 Missionen, rund 12 Minuten GPU) und startet nach dem Zusatzlauf S2.
