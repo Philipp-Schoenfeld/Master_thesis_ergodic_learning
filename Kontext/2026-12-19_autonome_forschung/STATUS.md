@@ -4,6 +4,12 @@ Letzter Tagesbericht: [26.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-26.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 27.12.2026 05:21 MEZ · Claude Code · Endfassung noch nicht fällig, ein Zusatzlauf ergänzt
+
+- **Endfassung des Abschlussberichts:** wartet auf W8 und die Zusatzläufe, frühestens etwa 13.01. Die Zwischenfassung ist geprüft, alle 101 genannten Dateien sind vorhanden.
+- **Neu geplant:** `gpmi1`, die stärkste Baseline, wird auch mit falsch gewählter Längenskala getestet. Bisher war das eine offene Grenze. Der Lauf dauert grob eine Stunde und folgt nach S2.
+- **Laufend:** W8-Achsen (GF2, Lauf 10 von 14), danach sofort `gpmi1` auf CONF25. Auf C: sind 48,2 GiB frei. Keine Probleme.
+
 ## 27.12.2026 05:25 MEZ · Claude Code · E1.8-CONF geprüft und eingereiht
 
 - **Stärkste Baseline auf neuen Formen:** Der Lauf von `gpmi1` auf CONF25 ist [unabhängig geprüft](reviews/e1_8_conf_implementation_r1.md) und eingereiht (150 Missionen, rund 55 Minuten GPU). Er startet, sobald das laufende W8-Training `GF2` fertig ist. Ergebnis etwa 07:00 Uhr.

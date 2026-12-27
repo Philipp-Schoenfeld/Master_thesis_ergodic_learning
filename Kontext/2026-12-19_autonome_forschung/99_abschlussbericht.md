@@ -327,7 +327,7 @@ Neun Grundarchitekturen wurden mit gleichem Budget (ein Neuntel des vollen Train
 ## 8 Grenzen, die die Thesis nennen muss
 
 1. **Modellwahl auf VAL.** Die Hauptbefunde zu RQ1 und RQ2 sind auf CONF25 geprüft. Nur auf VAL liegen `gpmi1`, Sun FM-Stein, Hindernisse und die Phasenrangliste.
-2. **`gpmi1` plant mit demselben GP, mit dem bewertet wird.** Bei falsch gewähltem Kernel kann der Vorteil kleiner sein. Der Lauf zur Längenskala (S2) prüft das für andere Verfahren, nicht für `gpmi1`.
+2. **`gpmi1` plant mit demselben GP, mit dem bewertet wird.** Bei falsch gewähltem Kernel kann der Vorteil kleiner sein. Der Lauf zur Längenskala (S2) prüft das für andere Verfahren, nicht für `gpmi1`. Ein eigener Zusatzlauf dafür ist geplant.
 3. **Zensierung.** Bei RBF erholen sich viele Läufe nicht. „Kein Unterschied“ heißt dort oft „beide nicht erholt“.
 4. **Registrierter Konvergenz-Endpunkt gesättigt.** Die Aussage zur Beschleunigung stützt sich auf explorative Vergleiche.
 5. **R\* ist kein Optimum.** Verhältnisse zweier Verfahren sind davon nicht betroffen, Trefferquoten schon.

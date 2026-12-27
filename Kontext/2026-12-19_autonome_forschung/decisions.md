@@ -1351,3 +1351,10 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 - **Freigabe:** [Implementierungsreview](reviews/e1_8_conf_implementation_r1.md) vor der ersten Mission abgeschlossen. Der Schutz für verkürzte Missionen gilt jetzt für jedes H-Fenster, wie in E1.8 auf VAL. Das betrifft nur explorative Zeilen, die registrierten Familien bleiben unverändert.
 - **Startzeitpunkt:** sofort statt nach den Zusatzläufen. Die Kette stellt eine GPU-Anfrage. Die W8-Achsenkette hält beim nächsten Aufruf an und macht danach weiter, es läuft also nie mehr als ein GPU-Job. So fällt die CPU-Auswertung nicht in die Zeitmessungen von E2.6 und E2.8, die erst nach den Achsen beginnen. Preis: Die W8-Achsen enden etwa eine Stunde später, grob 12:30 bis 13:00 Uhr.
 - **#147** kann erst nach der W8-Auswahl (#142) und den Volltrainings beginnen (etwa 10.01.2027).
+
+## 27.12.2026 05:21 MEZ · Claude Code · #148 noch nicht fällig, Lücke bei der Längenskala für `gpmi1` als Zusatzlauf angelegt
+
+- **#148** braucht die W8-Bestätigung (#147) und alle zwölf Zusatzstufen, also frühestens etwa 13.01.2027. Vorab geprüft: Alle 101 im Abschlussbericht genannten Dateien existieren und sind versioniert.
+- **Lücke:** Grenze 2 im Abschlussbericht (Abschnitt 8) bleibt mit den eingereihten Läufen offen. S2 prüft die RBF-Längenskala für acht Verfahren, aber nicht für `gpmi1`. Dessen Vorsprung bei RBF ist eine Hauptaussage.
+- **Entscheidung:** `gpmi1` erhält einen eigenen Zusatzlauf mit den Einstellungen von S2 (ℓ = 0,04 und 0,16, VAL, RBF, drei Seeds, 150 Missionen, grob eine Stunde GPU). Er wird explorativ ausgewertet und startet erst nach S2, weil er dessen `H_ref` und Vergleichsläufe nutzt. Regel und Code werden vorher unabhängig geprüft.
+- **Verworfen:** nur als Grenze nennen (die Rechnung ist billig und die Aussage zentral); in S2 einbauen (dessen Skripte sind geprüft und eingereiht).
