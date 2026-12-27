@@ -1,6 +1,6 @@
 # Abschlussbericht: Active Sensing und gelernter ergodischer Prior
 
-**Zwischenstand vom 27.12.2026.** RQ1, RQ2 und RQ3 sind beantwortet. Offen sind die Architekturstudie W8 und zwölf Zusatzläufe, sie laufen bis etwa 10.01.2027. Die Endfassung folgt danach. Diese gekürzte Zwischenfassung ist einschließlich Langfassungs-Abgleich nach Korrekturen [unabhängig geprüft](reviews/final_report_condensed_review_r1.md) (Detailnachrechnung: [final_report_144_review_r1.md](reviews/final_report_144_review_r1.md)); die Endfassung nach W8 und den Zusatzläufen bleibt erneut zu prüfen. Die zugrunde liegenden Ergebnisse sind geprüft, soweit nicht anders vermerkt (Abschnitt 10). Die ausführliche Vorgängerfassung steht in Git (Commit `385829e86`).
+**Zwischenstand vom 27.12.2026.** RQ1, RQ2 und RQ3 sind beantwortet. Offen sind die Architekturstudie W8 und zehn von zwölf Zusatzläufen, sie laufen bis etwa 10.01.2027. Die Endfassung folgt danach. Diese gekürzte Zwischenfassung ist einschließlich Langfassungs-Abgleich nach Korrekturen [unabhängig geprüft](reviews/final_report_condensed_review_r1.md) (Detailnachrechnung: [final_report_144_review_r1.md](reviews/final_report_144_review_r1.md)); die Endfassung nach W8 und den Zusatzläufen bleibt erneut zu prüfen. Die zugrunde liegenden Ergebnisse sind geprüft, soweit nicht anders vermerkt (Abschnitt 10). Die ausführliche Vorgängerfassung steht in Git (Commit `385829e86`).
 
 - **geprüft:** Ein anderer Agent hat Zahlen und Deutung freigegeben.
 - **explorativ:** nicht vorab registriert oder nicht für Mehrfachtests korrigiert. Als Hinweis lesen, nicht als Beleg.
@@ -256,9 +256,10 @@ Die registrierten Tests für die mittlere Spalte bei voller Verfeinerung sind au
 
 ### 4.6 Einstellungen und neue Varianten
 
-- **ODE-Schritte (E2.6, Qualität geprüft; saubere Laufzeitmessung ungeprüft):** 16 statt 100 Schritte reichen nachweislich nur für unet630 (1,03 [1,00; 1,09], Grenze 1,10). Für dit630 (1,08) und old500 (1,16) bleibt es offen. 32 Schritte liegen bei allen nahe an 100, 4 bis 8 sind klar zu wenig. In der sauberen Einzelmodell-Neumessung (`0/60` markierte Zellen, [Bericht 10](10_rq2_prior.md), ungeprüft) dauert `dit630` bei `N = 16, Adam@25` mit 16 Schritten `0,41 s` (gegen `0,84–0,85 s` für die U-Nets und `2,17 s` für 100 Schritte).
+- **ODE-Schritte (E2.6, geprüft):** Erlaubt waren 10 % mehr Fehler als mit 100 Schritten. Dass 16 Schritte das einhalten, ist nur für unet630 gezeigt (1,03 [1,00; 1,09]), für dit630 (1,08 [1,02; 1,11]) und old500 (1,16 [1,05; 1,21]) nicht. 32 Schritte liegen bei allen nahe an 100, 4 bis 8 sind klar zu wenig.
+- **Zeit dazu (geprüft, explorativ, zehn Formen):** Für 16 Bahnen mit 25 Adam-Schritten braucht dit630 0,41 s mit 16, 0,74 s mit 32 und 2,17 s mit 100 Schritten. Die U-Nets brauchen schon mit 16 Schritten 0,84 bis 0,85 s und sind dabei schlechter (dit630 gegen unet630: 0,83 [0,73; 0,89]).
 - **Kandidatenzahl:** Mehr hilft bis 64 weiter. 16 Kandidaten haben noch 7 bis 19 % mehr Fehler als 64.
-- **Partikelzahl (E2.8, VAL, explorativ, ungeprüft):** `M = 256` liegt am Knie der Kurve ([Bericht 10](10_rq2_prior.md)). Unter `M = 128` brechen alle vier Netze deutlich ein (`M = 32`: `1,56–3,23×`, `M = 64`: `1,20–1,54×`, alle `p_Holm ≤ 0,013`). Über `M = 256` bringen `512/1024` Partikel bei `dit630` und `selfsup` keinen gesicherten Gewinn; nur die U-Nets gewinnen nach Adam@25 noch `5–9 %` bei `2,6×` längerer Inferenz (`2,05` statt `0,78 s`). Die Pool-Vielfalt stammt überwiegend aus dem Flow-Anfangsrauschen, nicht aus dem Partikel-Resampling (`p ≤ 1,3·10⁻⁵`).
+- **Partikelzahl (E2.8, nur VAL, ein Seed, explorativ, geprüft):** Unter 128 Partikeln werden alle vier Netze deutlich schlechter (mit 64 um 20 bis 54 %). Mehr als 256 bringen nur den U-Nets einen gesicherten Gewinn, nach 25 Adam-Schritten 5 bis 9 % bei 1,6- bis 2,6-facher Erzeugungszeit. 256 ist ein vertretbarer Kompromiss, kein nachgewiesenes Optimum.
 - **V1, bester von 16 statt länger verfeinern:** nicht angenommen. Der Rohfehler halbiert sich (0,49 bis 0,56), bei gleicher Zeit gewinnt aber die längere Verfeinerung.
 - **V2, schnellere Inferenz: angenommen.** Die Erzeugungszeit sinkt auf 0,29 (U-Nets) bzw. 0,56 (dit630). In zusätzliche Adam-Schritte gesteckt (CONF25-Schrittbudgets `K = 200`/`75` aus VAL-Zeitinterpolation abgeleitet, keine direkte Zeitmessung auf CONF25), halbiert das den Fehler annähernd oder besser (0,19 bis 0,58, auf 25 von 25 CONF25-Formen). Äquivalenz bei festem `K = 25` (`V2a`) ist auf CONF25 nicht belegt (`CFG = 2` hilft auf GMMs, wird unter `V2b` überkompensiert); bei unet630 wird E_param unter `V2b` schlechter (1,15).
 - **V3, Lenkung durch den Belief:** nicht angenommen, 0 von 8 Fällen. Die Verbesserung bleibt unter 6 %, gefordert waren 10 %.
@@ -309,16 +310,17 @@ Quellen in der [Evidenzkarte](01_evidence_map.md), Rechnungen in [Bericht 05](05
 | C30 | 3D eben: kein Netz signifikant besser | **auf freier Ebene bestätigt** | Mit Hindernissen und RBF liegen mehrere Netze beim Hellinger-Abstand vor lintsvec. |
 | C31 | λ₀-Warmstart bringt nichts | **nicht geprüft** | außerhalb des Auftrags |
 
-## 6 Architekturstudie (W8) · Screening abgeschlossen, Volltrainings laufen
+## 6 Architekturstudie (W8) · Vorauswahl fertig, volle Trainings stehen aus
 
-Alle neun Grundarchitekturen (`BB0–BB8`) und alle 14 Achsen-Varianten auf `BB2` (inkl. der zwei Pflicht-Rettungsläufe `CE4`, `GF5`) wurden mit gleichem Budget (ein Neuntel des vollen Trainings, ein Seed) auf VAL verglichen. (explorativ, [unabhängig geprüft](reviews/w8_axis_screen_result_review_r1.md), [Bericht 07](07_architecture_study.md))
+Neun Grundarchitekturen und 14 Varianten des neuen kleinen U-Nets (BB2) wurden mit gleichem Budget auf VAL verglichen: ein Neuntel des vollen Trainings, ein Seed. Q ist der mediane Fehler E_arclen der besten von 16 Bahnen nach 200 Adam-Schritten, gemittelt über drei Trainingsstände. (explorativ, [geprüft](reviews/w8_axis_screen_result_review_r1.md), [Bericht 07](07_architecture_study.md))
 
-- **Backbones:** Acht der neun Netze lassen sich im Screening nicht sicher trennen. Nur das MLP (`BB7`) ist erkennbar schlechter (`1,27 [1,09; 1,43]`). Das neue kleine U-Net (`BB2`, `Q = 0,105`, `142 ms`) diente als Referenz `R`.
-- **Achsen-Varianten auf `BB2`:** Beim Hauptmaß `Q` schlägt keine Variante `BB2` gesichert (`SYS1` entfällt). Auffälligster Kandidat ist **`CE4`** (Dichtebild-Patches: `Q = 0,101`, `0,97× BB2`, aber nur `88` statt `142 ms` Inferenzzeit und `-20 %` Fehler bei `Q_param`). Direkte Ein-Schritt-Verfahren (`GF3–GF5`) sind sehr schnell (`6–9 ms`), aber nach Verfeinerung `35–70 %` schlechter.
-- **Eingefrorene Auswahl für die Volltrainings:** **`BB0`, `CE1`, `CE4`, `BB2` und `GF2`** (je `119 880` Updates × `3` Seeds, ~`195` GPU-Stunden, `w8_full_chain.ps1` läuft im Wechsel mit den Zusatzläufen bis grob `10.01.`). *Sensitivität:* `BB2` (`141,9 ms`) liegt im 5-%-Gleichstand nur `0,34 ms` vor `GF2` (`142,2 ms`); bei vertauschter Reihenfolge rückte `BB1` statt `BB2` auf Platz 4 nach.
-- **Metrikabhängigkeit:** Nach `E_param` (`Q_param`) ergäbe dieselbe Regel `BB0`, `BB6`, `CE3`, `BB4` und `TR3b` — außer `BB0` keine Überschneidung.
+- **Acht der neun Netze lassen sich so nicht trennen.** Nur das MLP mit Attention-Pooling ist erkennbar schlechter (1,27 [1,09; 1,43]). BB2 erreicht fast den Fehler des DiT-12 (0,105 gegen 0,102) bei 142 statt 367 ms Inferenzzeit.
+- **Keine Variante schlägt BB2 gesichert.** Am interessantesten ist CE4, das statt Partikeln ein Dichtebild liest: gleich gut (0,97), aber schneller (88 ms), und nach E_param 20 % besser.
+- **Verfahren mit einem einzigen Schritt** (GF3 bis GF5) brauchen nur 6 bis 9 ms, sind aber 35 bis 70 % schlechter.
+- **Voll trainiert werden** BB0 (die DiT-Baseline), CE1, CE4, BB2 und GF2, je drei Seeds. Das dauert rund 195 GPU-Stunden, im Wechsel mit den Zusatzläufen bis etwa 10.01. Danach folgt die Bestätigung auf CONF25.
+- **Die Auswahl hängt an zwei Setzungen.** Nach E_param käme fast eine andere Auswahl heraus (nur BB0 bliebe). Und BB2 kam nur hinein, weil es 0,34 ms schneller gemessen wurde als GF2. Umgekehrt stünde das alte U-Net (BB1) an seiner Stelle.
 
-**Bis zum Abschluss der Volltrainings und der CONF25-Bestätigung gibt es keine endgültige Architekturempfehlung.**
+**Bis dahin gibt es keine Architekturempfehlung.**
 
 ## 7 Einordnung in die Forschung
 
@@ -338,7 +340,7 @@ Alle neun Grundarchitekturen (`BB0–BB8`) und alle 14 Achsen-Varianten auf `BB2
 6. **Metrikwahl.** V1 und der frühe Adam-Vorteil fallen je nach E_param oder E_arclen verschieden aus.
 7. **Planungsfrequenz.** Rohe Netze fahren mit AK kürzere Runden und planen öfter neu. Der genaue Anteil am Vorteil ist offen.
 8. **Einzelne Checkpoints.** old500, dit630 und unet630 sind je ein Trainingslauf. Aussagen über Architekturen folgen daraus nicht.
-9. **Zeitmessung** auf einem Rechner und zehn Formen. Die ursprünglichen Zeitwerte aus E2.6 bleiben gesperrt; die saubere Einzelmodell-Neumessung (`e2_6_time_clean_val`, `0/60` markiert) und E2.8 (`1/24` markiert: `selfsup_M128`) liegen vor, sind aber noch ungeprüft.
+9. **Zeitmessung** auf einem Rechner und zehn Formen. Die erste Zeitmessung aus E2.6 ist gesperrt und durch eine neue ersetzt. Die Zeiten von `selfsup` in E2.8 streuen stark und sind nur Größenordnungen.
 10. **Modellwelt.** 2D, Punktsensor, keine Dynamik, statisches Ziel. Grenzverletzungen bleiben in den hindernisfreien RQ2-Energien enthalten. 3D wurde nur aus Archiven ausgewertet.
 11. **AK zwischen Rundenenden** wird mit dem letzten Fit bewertet. Die Kontrolle ergab im Median 0,6 % Abweichung (erlaubt 5 %), vor dem ersten Fit 7,5 %. Werte aus der ersten Runde vorsichtig lesen.
 12. **Drei Missionen von `old500@0` mit AK** endeten auf CONF25 vor Strecke 60. Sie werden konservativ gewertet, der E_truth-Vergleich dieses Arms gilt formal als nicht bestätigt.
@@ -366,7 +368,7 @@ Alle neun Grundarchitekturen (`BB0–BB8`) und alle 14 Achsen-Varianten auf `BB2
 | Strecke je Runde | **offen** | S1 |
 | Kernel | teilweise | RBF und AK erledigt, Längenskala **offen** (S2) |
 | Kandidatenzahl | teilweise | RQ2 erledigt, RQ1 **offen** (S3) |
-| Partikelzahl | erledigt, explorativ (ungeprüft) | E2.8 ([Bericht 10](10_rq2_prior.md)) |
+| Partikelzahl | RQ2 erledigt, explorativ | E2.8 ([Bericht 10](10_rq2_prior.md)), ein Seed. RQ1 nicht geprüft |
 | Verfeinerungsschritte | erledigt | E1.4, E2.1, E2.5 |
 | ODE-Schritte | teilweise | RQ2 erledigt, RQ1 **offen** (S4) |
 | Start, Messrauschen, κ | **offen** | S6, S7, S8 |
@@ -380,7 +382,7 @@ Alle neun Grundarchitekturen (`BB0–BB8`) und alle 14 Achsen-Varianten auf `BB2
 | Effektgrößen, Mehrfachtests | erledigt | Holm je registrierter Familie, der Rest ist als explorativ markiert |
 | Reproduzierbarkeit | erledigt | Abschnitt 12 |
 
-Alle offenen Läufe sind geprüft, eingereiht (`ext_sequence.ps1`) und starten nach den W8-Varianten von selbst.
+Der Code aller offenen Läufe ist geprüft. E1.9 läuft gerade, die übrigen sind eingereiht (`ext_sequence.ps1`) und starten von selbst.
 
 ## 10 Prüfstatus
 
@@ -393,11 +395,11 @@ Alle offenen Läufe sind geprüft, eingereiht (`ext_sequence.ps1`) und starten n
 | Tabelle in 3.1 für `gpmi1`/Sun nach Runden, Phasentabelle 3.2, Abbildung 3.1 | [beschreibend geprüft](reviews/final_report_144_review_r1.md) |
 | Mechanismus und räumliche Zerlegung zu RQ1 | [explorativ geprüft](reviews/e1_mechanism_review_r1.md) |
 | RQ2-Hauptauswertung, E2.7, TSVEC | geprüft: [Haupt](reviews/e2_main_result_review_r1.md), [E2.7](reviews/e2_7_result_review_r2.md), [TSVEC](reviews/e2_1t_result_review_r1.md), [Spitzentest](reviews/e2_7p_result_review_r1.md), [R\*-Drift](reviews/e2_0b_drift_review_r1.md), [Referenzhülle](reviews/p9_reference_hull_review_r1.md) |
-| E2.3, E2.6, E2.8 | geprüft: [E2.3](reviews/e2_3_obs_result_review_r1.md), [E2.6-Qualität](reviews/e2_6_result_review_r1.md) (alte E2.6-Zeitwerte gesperrt). Saubere E2.6-Zeitmessung (`e2_6_time_clean_val`) und E2.8-Partikelzahl (`e2_8_particles/`) ausgewertet, **ungeprüft** |
+| E2.3, E2.6, E2.8 | geprüft: [E2.3](reviews/e2_3_obs_result_review_r1.md), [E2.6 Qualität](reviews/e2_6_result_review_r1.md), [E2.6 Zeit und E2.8](reviews/e2_6_clean_e2_8_result_review_r1.md) |
 | W6: V1, V2, V3, Abbruchregel | geprüft: [V1](reviews/w6_review_r1.md), [V1 mit V2-Sampler](reviews/w6_v1_conf_c1_review_r1.md), [V2](reviews/w6_v2_result_review_r1.md), [V3](reviews/v3_e18_result_review_r1.md), [Abbruch](reviews/early_stopping_review_r1.md) |
 | RQ3 | geprüft: [Archive](reviews/w5a_review_r1.md), [C2 bis C29](reviews/rq3_open_claims_review_r1.md), [C21 bis C27](reviews/rq3_c21_c27_review_r1.md), [C18 und C30](reviews/teachers_c18_c30_review_r1.md) |
 | Zusatzprüfungen nach §7a | explorativ geprüft: [Familien und Fehlerfälle](reviews/section7a_families_failures_review_r1.md), [andere Metriken](reviews/section7a_nonfourier_panels_review_r1.md), [alternative Erklärungen](reviews/section7a_alt_explanations_review_r1.md), [Seeds](reviews/section7a_seed_rq2_figures_review_r1.md), [Archiv-Replay](reviews/e1_2_archive_replay_review_r1.md), [Planlücken](reviews/plan_gaps_audit_review_r1.md) |
-| W8-Screening | [Rechenweg](reviews/w8_report_analysis_review_r1.md), [Modelle](reviews/w8_backbones_review_antigravity_r1.md), [Diagnose](reviews/w8_diagnostics_review_r1.md) sowie [Achsen-Screening, Auswahl und `#145`](reviews/w8_axis_screen_result_review_r1.md) geprüft. Volltrainings (`15` Läufe) laufen, End-Ergebnisreview (`w8_result_review_r1.md`) offen |
+| W8-Vorauswahl | geprüft: [Rechenweg](reviews/w8_report_analysis_review_r1.md), [Modelle](reviews/w8_backbones_review_antigravity_r1.md), [Diagnose](reviews/w8_diagnostics_review_r1.md), [Varianten und Auswahl](reviews/w8_axis_screen_result_review_r1.md). Volle Trainings eingereiht, Ergebnisprüfung danach |
 | Code der Zusatzläufe und Aufräumskript `#145` | geprüft: [E2.6-Zeit, E2.8, E1.9](reviews/extension_implementation_136_r1.md), [E1.7, S1 bis S8](reviews/e1_sens_implementation_r1.md), [E1.6-Sun](reviews/turnkey_pipelines_review_r1.md), [Startskripte und `#145`](reviews/ext_and_prune_review_r1.md) |
 | dieser Bericht | ältere Fassung vor E1.6 [geprüft](reviews/final_draft_review_r1.md), diese gekürzte Zwischenfassung inkl. Langfassungs-Abgleich nach Korrekturen [geprüft](reviews/final_report_condensed_review_r1.md) ([Detailnachrechnung](reviews/final_report_144_review_r1.md)); Endfassung nach W8/Zusatzläufen offen |
 
@@ -407,8 +409,8 @@ Zwischen den Agenten gibt es keinen ungelösten Widerspruch.
 
 1. **Welches Fehlermaß führt die Thesis?** Empfehlung: **E_arclen**, wenn der Roboter mit konstanter Geschwindigkeit fährt. Es stimmt auch mit zwei unabhängigen Maßen überein (Sinkhorn, MMD: Rangkorrelation 0,97 bis 0,98; beide ebenfalls nach Bogenlänge abgetastet). Bei Ausführung nach Spline-Parameter ist E_param sinnvoll. E_param immer daneben zeigen.
 2. **Welcher gelernte Planer steht im Active Sensing im Mittelpunkt?** Empfehlung: **`dit630@0`** als schneller Planer. Bestätigt E1.6-Sun den Befund auf CONF25, zusätzlich **`dit630+S60`** als genauer Planer. `dit630+A25` nur noch als registrierter Vergleich.
-3. **Speicherplatz.** Nach der geprüften `#145`-Bereinigung eigener Testcheckpoints (`26,07 GiB` gelöscht) sind auf `C:` rund `67,5 GiB` frei — ausreichend für die laufenden W8-Volltrainings (~`29 GiB`) und die verbleibenden Zusatzläufe (~`8 GiB`) oberhalb der `20-GiB`-Schranke. `G:` bleibt mit rund `4 GiB` fast voll.
-4. **W8 auf dem Cluster (optional).** Die 15 Volltrainings-Läufe (`BB0`, `CE1`, `CE4`, `BB2`, `GF2` × Seeds `42–44`) stehen in [w8/w8_full_table.tsv](w8/w8_full_table.tsv), der genaue `sbatch`-Aufruf in [Bericht 07](07_architecture_study.md) und [w8/README.md](w8/README.md). Es wurde nichts eingereicht. Bereits lokal begonnene Läufe nicht doppelt starten.
+3. **Speicherplatz.** Derzeit nichts zu tun. Auf C: sind rund 67 GiB frei, die offenen Läufe brauchen etwa 37 GiB und halten unter 20 GiB an. G: ist mit rund 4 GiB fast voll.
+4. **W8 auf dem Cluster (optional).** Spart lokal mehrere Tage. Alle 15 Läufe stehen in [w8/w8_full_table.tsv](w8/w8_full_table.tsv), der genaue Befehl in [Bericht 07](07_architecture_study.md) und [w8/README.md](w8/README.md). Es wurde nichts eingereicht. Lokal begonnene Läufe nicht doppelt starten.
 5. **Merge.** Alles liegt auf `research/autonomous-2026-12`. Ob es nach `main` geht, entscheidest du.
 
 ## 12 Reproduktion

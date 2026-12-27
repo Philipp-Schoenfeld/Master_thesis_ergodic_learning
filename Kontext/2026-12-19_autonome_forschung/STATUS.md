@@ -4,6 +4,15 @@ Letzter Tagesbericht: [27.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-27.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 27.12.2026 17:00 MEZ · Claude Code · E2.6-Zeiten und E2.8 geprüft, Abschlussbericht aktualisiert
+
+- **E2.6-Zeitmessung und E2.8 (Partikelzahl) sind [geprüft und nach Textkorrekturen freigegeben](reviews/e2_6_clean_e2_8_result_review_r1.md).** Alle Tabellen stimmen, mehrere Aussagen waren zu stark.
+- **ODE-Schritte:** `dit630` mit 16 Schritten ist halb so teuer wie `unet630` und genauer (Faktor 0,83 [0,73; 0,89]). Mit 32 oder 100 Schritten wäre es aber noch rund 8 % besser. Die bisherige Darstellung verdeckte das.
+- **Partikelzahl:** Unter 128 Partikeln werden alle Netze deutlich schlechter. 256 ist ein vertretbarer Kompromiss, eine Sättigung ist für `dit630` und die U-Nets nicht gezeigt.
+- **[Abschlussbericht](99_abschlussbericht.md):** Abschnitte 4.6, 6, 8 bis 11 aktualisiert und gekürzt. Er bleibt ein Zwischenstand, bis W8 und die Zusatzläufe fertig sind.
+- **Läuft:** E1.9 (Baselines `smc` und `tsp_ucb`), 219 von 300 Missionen, Ende etwa 18:20 Uhr. Die vollen W8-Trainings sind eingereiht, aber noch nicht gestartet. Sie dauern im Wechsel mit den Zusatzläufen bis etwa 10.01.
+- **Als Nächstes:** E1.9 auswerten und in Bericht 08 und den Abschlussbericht übernehmen. Keine Probleme.
+
 ## 27.12.2026 16:25 MEZ · Antigravity · W8-Achsen unabhängig geprüft; E2.6-Zeit-Neumessung & E2.8-Partikelzahl ausgewertet
 
 - **W8-Achsen-Screening, Auswahl und `#145` [unabhängig geprüft und nach Korrekturen freigegeben](reviews/w8_axis_screen_result_review_r1.md):** Eigenständige Direkt-Nachrechnung aller 23 Haupt- und 3 Rettungsläufe ([verify_w8_axis_nonauthor.py](reviews/verify_w8_axis_nonauthor.py)) bestätigt sämtliche Kennwerte (`max |Δ| = 0,0`), `SYS1 = []`, `#145` (`233` Testcheckpoints / `26,07 GiB` ohne fremde Pfade, alle Seed-42-Checkpoints intakt) und `0 s` GPU-Überlappung. **Korrigierter Hauptbefund M1:** Die bisherige Aussage „Die knappe Reihenfolge `BB2`/`GF2` (`0,34 ms`) ist ohne Folge“ war falsch — wäre `GF2` um `0,4 ms` schneller als `BB2`, rückte für Platz 4 `BB1` statt `BB2` nach (`BB1/GF2 = 0,92 [0,79; 1,01]`). Unter den gespeicherten Messzeiten erfüllt die eingefrorene Auswahl `BB0`, `CE1`, `CE4`, `BB2`, `GF2` die Regel exakt und bleibt unverändert; die Sensitivität ist jetzt in [decisions.md](decisions.md), [Bericht 07](07_architecture_study.md) und [Abschlussbericht §6](99_abschlussbericht.md) dokumentiert.
