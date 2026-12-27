@@ -1381,5 +1381,5 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 
 - **Freigabe:** [Implementierungsreview](reviews/e1_s2_gpmi_implementation_r1.md) nach einer kleinen Korrektur (Prüfung des Vergleichslaufs `--matched_gpmi`). Es lagen noch keine S2-Ergebnisse vor. Tests, Familien und Schwellen bleiben unverändert.
 - **Zusatz zur Lesart, vor den Ergebnissen:** Arm A und Arm B fahren bei gleicher Planungslänge dieselben Bahnen und sind keine unabhängigen Belege. Für Grenze 2 des Abschlussberichts zählt Arm B. Arm A zeigt, ob die Rangfolge bei einer anderen gemeinsamen Längenskala bestehen bleibt.
-- **Beide Arme laufen (`-Stage all`), 150 + 150 Missionen, zusammen knapp zwei Stunden GPU:** Arm B war optional. Er ist aber der einzige direkte Test der Grenze, deshalb wird er mitgerechnet. Die Kette wartet auf das Ende von S2 und ändert an der Reihenfolge davor nichts.
-- **#150:** `e1_8_conf_chain.ps1` wartete um 05:38 noch auf das Ende des Trainings GF2.
+- **Beide Arme laufen (`-Stage all`), 150 + 150 Missionen, zusammen rund 12 Minuten GPU** (gemessen in E1.8: 2,4 s je RBF-Mission von `gpmi1`; die in der Regel genannten 55 Minuten je Arm gelten nur mit AK)**:** Arm B war optional. Er ist aber der einzige direkte Test der Grenze, deshalb wird er mitgerechnet. Die Kette wartet auf das Ende von S2 und ändert an der Reihenfolge davor nichts.
+- **#150:** `e1_8_conf_chain.ps1` rechnet seit 05:39:48. Die Prüfrechnungen endeten um 05:39:29, die Planungszeiten sind also nicht gestört.

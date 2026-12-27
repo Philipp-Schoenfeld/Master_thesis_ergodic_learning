@@ -6,8 +6,8 @@ Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entsch
 
 ## 27.12.2026 05:45 MEZ · Claude Code · Längenskalen-Test für die stärkste Baseline geprüft und eingereiht
 
-- **`gpmi1` mit falsch gewählter Längenskala:** Code und Regel sind nach einer kleinen Korrektur [unabhängig freigegeben](reviews/e1_s2_gpmi_implementation_r1.md). Der Lauf ist eingereiht (300 Missionen, knapp zwei Stunden GPU) und startet nach dem Zusatzlauf S2.
-- **`gpmi1` auf CONF25:** wartet noch auf das Ende des Trainings GF2. Ergebnis etwa 07:00 Uhr.
+- **`gpmi1` mit falsch gewählter Längenskala:** Code und Regel sind nach einer kleinen Korrektur [unabhängig freigegeben](reviews/e1_s2_gpmi_implementation_r1.md). Der Lauf ist eingereiht (300 Missionen, rund 12 Minuten GPU) und startet nach dem Zusatzlauf S2.
+- **`gpmi1` auf CONF25:** rechnet seit 05:40 Uhr. Ergebnis etwa 07:00 Uhr.
 - **Laufend:** W8-Achsen, Lauf 10 von 14, Ende grob 12:30 bis 13:00 Uhr. Auf C: sind 48,2 GiB frei. Keine Probleme.
 
 ## 27.12.2026 05:35 MEZ · Antigravity · `#149` Langfassungs-Abgleich abgeschlossen & `#151` (`S2` für `gpmi1`) auf CPU vorbereitet
