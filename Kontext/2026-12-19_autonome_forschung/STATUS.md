@@ -4,6 +4,14 @@ Letzter Tagesbericht: [27.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-27.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 27.12.2026 14:35 MEZ · Claude Code · Zusatzläufe stehen bereit, W8 beim letzten Achsenlauf
+
+- **Läuft:** `TR1`, der letzte der 14 W8-Achsenläufe (Schritt 7 673 von 13 320 um 14:25). Ende mit Auswertung grob 15:10 Uhr.
+- **Danach starten die zwölf Zusatzläufe von selbst.** Zuerst die Zeitmessung E2.6 und die Partikelzahl E2.8 (bis etwa 15:40 Uhr, in dieser Zeit keine weitere Rechenlast). Dann die beiden fehlenden Baselines `smc` und `tsp_ucb`. Diese sind gegen 17:45 Uhr fertig, bis zu zwei Stunden später, falls ein W8-Volltraining dazwischenkommt. Noch kein Zusatzlauf ist gestartet, es gibt also keine neuen Ergebnisse.
+- **Rettungsläufe:** Der von `GF5` ist fertig. Er ist besser als der erste Versuch und ersetzt ihn, `GF5` bleibt aber klar hinter `BB2` (Faktor 1,70, KI 1,42 bis 2,21). `TR2` braucht keinen. Für `TR1` steht die Prüfung noch aus.
+- **Vorläufig (13 von 14 Läufen, ein Seed):** Beim Hauptmaß nach Bogenlänge schlägt keine Variante `BB2` gesichert. Beim Zeitmaß `E_param` liegen `CE1`, `CE3`, `CE4` und `TR3b` vorn, die Intervalle sind ganz unter 1. Dieser Vergleich ist nur Bericht und zählt nicht für die Auswahl.
+- **Als Nächstes:** nach 15:40 Uhr Testcheckpoints löschen, Auswahl einfrieren, Volltrainings starten. Frei auf `C:` sind 42,6 GiB. Keine Probleme.
+
 ## 27.12.2026 12:05 MEZ · Claude Code · W8: zweiter Pflicht-Rettungslauf (`GF5`) eingereiht, Auswahl noch offen
 
 - **Läuft:** Die Achsenkette ist bei Lauf 13 von 14 (`TR2`). Danach kommen die Rettung von `GF5` und `TR1`. Ende grob gegen 14:50 Uhr, also später als bisher angegeben.
