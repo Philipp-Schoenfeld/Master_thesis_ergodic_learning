@@ -211,7 +211,9 @@ CE, GF und TR liefen beim Funktionstest auf BB7. Nach der Backbone-Auswahl ände
 
 **Versionsgrenze des Kurztests.** Die Tabelle dokumentiert den damaligen Stand. Inzwischen sitzen die [GF4-Köpfe](reviews/w8_wta_heads_review_r2.md) auf den versteckten Merkmalen, und die Augmentierung [TR1](reviews/w8_tr1_precheck_55.md) wurde überarbeitet. Insbesondere die GF4-Parameterzahl der Tabelle gilt nur für die alte Kopfstruktur. Für die spätere Auswahl zählen ausschließlich Kosten und Qualität der tatsächlich trainierten Varianten auf R.
 
-## Achsen-Screening auf BB2: Encoder, Formulierung, Training (27.12.2026, noch ungeprüft)
+## Achsen-Screening auf BB2: Encoder, Formulierung, Training (27.12.2026, explorativ geprüft)
+
+**Prüfstand 27.12.2026:** Das Achsen-Screening auf `BB2`, die eingefrorene Volltrainings-Auswahl (`BB0`, `CE1`, `CE4`, `BB2`, `GF2`) und die `#145`-Speicherbereinigung (`26,07 GiB`) wurden nach Textkorrekturen (M1, m2) [unabhängig geprüft und freigegeben](reviews/w8_axis_screen_result_review_r1.md) (Antigravity, Nichtautor von Commit `4eeaa64cb`; Direkt-Nachrechnung aller Rohläufe: `max |Δ| = 0,0`). Das abschließende Ergebnisreview der Architekturentscheidung (`reviews/w8_result_review_r1.md`) folgt nach Volltrainings (`#34`) und CONF25-Bestätigung (`#35`).
 
 **Beim Hauptmaß Q schlägt keine Variante das Referenznetz BB2 gesichert.** Alle 14 Läufe und die Rettungsläufe von CE4 und GF5 sind vollständig. Grundlage ist ein Seed mit 13 320 Updates je Variante, alle Aussagen sind explorativ.
 
@@ -230,7 +232,7 @@ CE, GF und TR liefen beim Funktionstest auf BB7. Nach der Backbone-Auswahl ände
 | GF5 ohne Lehrer (Rettungslauf, 3e-5) | 0,192 | **1,70 [1,42 bis 2,21]** | 0,105 | **1,25 [1,04 bis 1,90]** | 6 |
 | TR1 Verwerfungs-Augmentierung | 0,126 | **1,13 [1,01 bis 1,21]** | 0,076 | 0,99 [0,84 bis 1,09] | 153 |
 | TR2 bedingte Gewichtung | 0,122 | 1,05 [0,93 bis 1,16] | 0,065 | 0,92 [0,79 bis 1,02] | 145 |
-| TR3a wie BB2, Seed 43 | 0,100 | 1,03 [0,87 bis 1,13] | 0,057 | 0,89 [0,75 bis 1,08] | wie BB2 |
+| TR3a wie BB2, Seed 43 | 0,100 | 1,03 [0,87 bis 1,13] | 0,057 | 0,89 [0,75 bis 1,08] | 143 (wie BB2) |
 | TR3b Bogenlängen-Verlust | 0,116 | 0,99 [0,86 bis 1,08] | 0,063 | **0,96 [0,76 bis 0,98]** | 141 |
 
 Verhältnisse unter 1 sind besser als BB2 (gepaart über 24 Dichten, 95-%-Bootstrap-Intervall). Fett heißt: Das Intervall enthält die 1 nicht. Eine Korrektur für Mehrfachvergleiche gibt es nicht.
@@ -267,7 +269,9 @@ Verglichen wird der letzte Stand (13 320 Updates) mit derselben Schrittzahl. Bei
 
 ### Auswahl für die Volltrainings
 
-**Eingefroren sind BB0, CE1, CE4, BB2 und GF2** ([Entscheidung](decisions.md), 27.12., #142). SYS1 entfällt, weil keine Variante BB2 bei Q gesichert schlägt. Nach Q_param ergäbe dieselbe Regel BB0, BB6, CE3, BB4 und TR3b. Die offene Frage nach der Hauptmetrik ändert also fast die ganze Auswahl.
+**Eingefroren sind BB0, CE1, CE4, BB2 und GF2** ([w8/full_budget_selection.json](w8/full_budget_selection.json), `"frozen": true`; [Entscheidung](decisions.md), 27.12., #142; `w8/screen_all/selection.json` trägt aufgrund eines fest kodierten Strings in `w8_screen_summary.select()` weiterhin `"provisional"`). SYS1 entfällt, weil keine Variante BB2 bei Q gesichert schlägt. Nach Q_param ergäbe dieselbe Regel BB0, BB6, CE3, BB4 und TR3b. Die offene Frage nach der Hauptmetrik ändert also fast die ganze Auswahl.
+
+**Sensitivität des `0,34 ms`-Gleichstands (`BB2` vs. `GF2`, [Review M1](reviews/w8_axis_screen_result_review_r1.md)):** Um Platz 3 trennt die warme Inferenzzeit `BB2` (`141,87 ms`) und `GF2` (`142,21 ms`) nur um `0,34 ms`, also weit unterhalb der dokumentierten Lauf-zu-Lauf-Streuung (`15–30 ms`). Bei vertauschter Reihenfolge belegten `{CE1, CE4, GF2}` die Plätze 1–3, und für Platz 4 (fehlende Familie ohne Zeit-Tie-Break) rückte **`BB1`** (`Q = 0,1017`, `BB1/GF2 = 0,92 [0,79 bis 1,01]`, `p = 0,074`) anstelle von `BB2` nach. Unter den deterministisch gespeicherten Messwerten erfüllt die eingefrorene Auswahl `BB0, CE1, CE4, BB2, GF2` die vorab registrierte Regel exakt und bleibt unverändert (`BB1` bleibt als Cluster-Option in `06_w8_plan.md §7` dokumentiert).
 
 Alle fünf laufen mit 119 880 Updates und den Seeds 42 bis 44, zusammen rund 195 GPU-Stunden. Die Kette `w8_full_chain.ps1` ist eingereiht und wechselt sich mit den Zusatzläufen ab. Ende grob am 10.01.2027.
 

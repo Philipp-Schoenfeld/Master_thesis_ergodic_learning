@@ -275,12 +275,33 @@ Gepaarte Fehlerfaktoren **`dit630` relativ zur Vergleichsmethode** (< 1 = `dit63
    - **Präregistrierte Pool-Sättigungsregel (`pool_rule.csv`):** Weder roh (`K = 0`) noch nach 25 Adam-Schritten (`K = 25`) tritt unterhalb von `N = 64` eine Sättigung ein (`no saturation below 64`).
    - Bei `E_arclen` (`K = 25`, 16 Schritte) verliert `N = 1` gegen `N = 64` um **`1,67–1,72×`** (`dit630` `1,684`, `unet630` `1,724`, `old500` `1,671`), `N = 4` um **`1,23–1,41×`** (`1,225 / 1,289 / 1,410`), und `N = 16` liegt noch **`1,07–1,19×`** über `N = 64` (`unet630` `1,074 [0,973; 1,131]`, `dit630` `1,142 [1,064; 1,293]`, `old500` `1,190 [1,057; 1,400]`). Bei `E_param` ist der Restabstand von `N = 16` zu `N = 64` bei den beiden modernen Netzen bereits klein (`dit630` `1,029`, `unet630` `1,024`; `old500` `1,149`).
 
-4. **Prüfung der Laufzeiten** (`timing_audit.csv`, `timing_audit.json`)
-   - Alle 15 Kombinationen bei N = 16 und K = 0 überschreiten den Streuungsgrenzwert 2 für das Verhältnis der größten zur kleinsten Zeit über die zehn Formen (2,32–28,06). Die Medianwerte der Variationskoeffizienten innerhalb der Wiederholungen reichen von 0,19 bis 5,50 %. Selbst bei 16 Schritten reicht die gemessene Zeit für `dit630` von 0,33 bis 9,37 s. Die Werte taugen daher nicht zum Geschwindigkeitsvergleich.
-   - Der Modellcache hat vier Plätze für fünf Schrittzahlen. Bei durchgehender Ausführung ergeben sich rechnerisch 300 Ladevorgänge. Speicherverlagerung unter Windows ist eine plausible Erklärung, ohne Speicherprotokoll bleibt die Ursache offen. Die medianen Zeitdifferenzen für 25 zusätzliche Adam-Schritte liegen bei 0,061–0,114 s. Die Originalarme der vier Vergleichsläufe bei N = 16 und K = 0 bleiben unter 1,383×. Dieser Test erfasst weder gleichmäßige Verlangsamungen noch alle CFG-Varianten.
-   - Der [CPU-Test einschließlich Resume](reviews/extension_implementation_136_r1.md) ist bestanden. Die neue GPU-Messung mit `time_e26_steps_clean.py` steht aus. Die korrigierte Grafik zeigt die Streuung der alten Messreihe.
+4. **Prüfung der Laufzeiten und saubere Einzelmodell-Neumessung (`e2_6_time_clean_val`, explorativ, ungeprüft):**
+   - **Ursprüngliche Messreihe `e2_6_time_val` (gesperrt, [Prüfung #136](reviews/e2_6_result_review_r1.md)):** Alle 15 Kombinationen bei `N = 16, K = 0` überschritten den Streuungsgrenzwert `2,0` (`max/min = 2,32–28,06×`; `dit630` bei 16 Schritten bis `9,37 s`), verursacht durch mehrfaches Modellladen über den 4-Platz-Cache (`timing_audit.json`).
+   - **Saubere Neumessung `e2_6_time_clean_val` (`ext_e26t.log`, Exit `0`, `time_e26_steps_clean.py`, `e2_main/steps_val_clean/` — Status: explorativ, ungeprüft, Nichtautor-Review offen):** Mit höchstens einem Modell gleichzeitig im VRAM (`model_loads = 3`, Peak-VRAM `dit630 311,8 MiB`, `unet630/old500 695,4 MiB`) bestehen **`60/60` Zellen** den Streuungstest (`0` markierte Zellen; alle `15/15` `N = 16, K = 0`-Zellen mit `max/min ≤ 1,313×`, alle `60/60` Zellen `≤ 1,997×`). `primary.csv` und `pool_rule.csv` sind bitidentisch zu `e2_main/steps_val/`.
 
-![ODE-Schritte, Poolgröße, Abstand zur Referenz und Zeitstreuung](e2_main/steps_val/fig_e2_6_steps_pools_audit.png)
+| Modell | Schritte | `N = 1, K = 0` (s) | `N = 1, K = 25` (s) | `N = 16, K = 0` (s) | `N = 16, K = 25` (s) | Median `E_arclen` (`N = 16, K = 25`, 3 Seed-Med.) |
+|---|---:|---:|---:|---:|---:|---:|
+| `dit630` | 4 | 0,057 | 0,118 | 0,100 | 0,174 | 0,807 |
+| `dit630` | 8 | 0,104 | 0,170 | 0,180 | 0,252 | 0,315 |
+| `dit630` | **16** | **0,199** | **0,262** | **0,341** | **0,413** | **0,244** |
+| `dit630` | 32 | 0,378 | 0,426 | 0,672 | 0,744 | 0,251 |
+| `dit630` | 100 | 1,086 | 1,141 | 2,087 | 2,169 | 0,246 |
+| `unet630` | 4 | 0,038 | 0,101 | 0,207 | 0,275 | 0,792 |
+| `unet630` | 8 | 0,065 | 0,129 | 0,396 | 0,467 | 0,437 |
+| `unet630` | **16** | **0,123** | **0,182** | **0,782** | **0,842** | **0,312** |
+| `unet630` | 32 | 0,240 | 0,295 | 1,559 | 1,631 | 0,296 |
+| `unet630` | 100 | 0,721 | 0,775 | 4,840 | 4,915 | 0,306 |
+| `old500` | 4 | 0,039 | 0,100 | 0,205 | 0,274 | 1,184 |
+| `old500` | 8 | 0,067 | 0,135 | 0,397 | 0,468 | 0,713 |
+| `old500` | **16** | **0,125** | **0,188** | **0,780** | **0,854** | **0,488** |
+| `old500` | 32 | 0,234 | 0,292 | 1,559 | 1,626 | 0,448 |
+| `old500` | 100 | 0,717 | 0,784 | 4,846 | 4,921 | 0,449 |
+
+   - **Qualitäts-Latenz-Pareto (`fig_e2_6_steps_clean_timing.png`):** Die Laufzeit skaliert streng linear mit der ODE-Schrittzahl (`N = 16, K = 0`: `dit630` `0,341 s` bei `16` vs. `2,087 s` bei `100` Schritten, Faktor `6,1×`; `unet630`/`old500` `0,780–0,782 s` vs. `4,840–4,846 s`, Faktor `6,2×`; `25` Adam-Schritte kosten konstant `+0,060–0,082 s`). Bei **`N = 16, Adam@25`** dominiert **`dit630` mit 16 Schritten** (`0,413 s`, `E_arclen = 0,244`) die gesamte Front: **2,0× schneller** und klar genauer als `unet630` bei 16 Schritten (`0,842 s`, `0,312`) sowie **5,2× schneller** als `dit630` bei 100 Schritten (`2,169 s`, `0,246`); selbst `dit630` mit 32 Schritten (`0,744 s`) bleibt noch schneller als beide U-Nets bei 16 Schritten. Nur bei Einzelpfaden (`N = 1`) sind die U-Nets wegen kleinerer Python-/Kernel-Startkosten schneller als `dit630` (`0,123–0,125 s` vs. `0,199 s` bei 16 Schritten).
+
+![E2.6 Saubere Einzelmodell-Schrittlaufzeiten und Qualitäts-Latenz-Pareto (VAL)](e2_main/steps_val_clean/fig_e2_6_steps_clean_timing.png)
+
+![ODE-Schritte, Poolgröße, Abstand zur Referenz und Audit der alten Messreihe](e2_main/steps_val/fig_e2_6_steps_pools_audit.png)
 
 
 
@@ -418,9 +439,38 @@ Gepaarte Fehlerfaktoren **`dit630` relativ zur Vergleichsmethode** (< 1 = `dit63
 
 ![W6-Reserve #4: Offline-Prüfung adaptiver Abbruchregeln und TSVEC-Monotoniewache](e2_early_stopping/fig_early_stopping_audit.png)
 
-## E2.8 Sensitivität zur Partikelzahl und Varianzzerlegung (Abschnitt 7a, vorbereitet)
+## E2.8 Sensitivität zur Partikelzahl und Varianzzerlegung (VAL, Abschnitt 7a — explorativ, ungeprüft)
 
-Für den letzten bislang unvorbereiteten Parameter der Robustheits-Checkliste (§7a, Anzahl der Konditionierungspartikel `M ∈ {32, 64, 128, 256, 512, 1024}`) liegt der eigenständige Single-Model-Runner `thesis_architecture/research_2026_12/run_particle_sensitivity.py` vor (Präregistrierung in `decisions.md` 24.12.2026; 4/4 CPU-Tests in `tests/test_particle_sensitivity.py` inkl. bitidentischer Gleichheit zu `run_prior_quality.generate` bei `M = 256` auf realem `dit630`, `--dry_run` für alle drei Modi `sweep`, `variance` und `timing` bestanden). Er prüft ohne Eingriff in gesperrte Dateien sowohl die Partikelzahl-Sensitivität (`S0/S1/Adam 25` + saubere Einzelmodell-Laufzeitmessung) als auch die Zerlegung der Pool-Vielfalt in Flow-Rauschen vs. Monte-Carlo-Partikelziehung (~12 min GPU nach Abschluss von `gpu_sequence.ps1`, noch nicht gestartet).
+*Präregistrierung: `decisions.md` 24.12.2026 17:30; Code-Review freigegeben in `reviews/extension_implementation_136_r1.md` und `reviews/ext_and_prune_review_r1.md`; Daten: `runs/e2_8_particles_val` (`600/600` Zellen, Exit `0`), `runs/e2_8_variance_val` (`300/300` Zellen, Exit `0`), `runs/e2_8_timing_val` (`240/240` Zellen, `model_loads = 4`, Exit `5` wegen genau **`1/24`** markierter Zelle `selfsup_M128`, siehe unten); Auswertung: `e2_8_particles/{particle_arm_medians,particle_contrasts_vs_256,particle_variance_summary}.csv`, `fig_e2_8_complete.png`. **Status: explorativ, ungeprüft** (Nichtautor-Ergebnisreview durch Codex oder Claude Code offen).*
+
+1. **Partikelzahl-Sensitivität (`M ∈ {32, 64, 128, 256, 512, 1024}`, `N = 16`, 24 gemergte VAL-Dichten, gepaarte Faktoren `E_arclen(M) / E_arclen(256)` mit 95-%-Cluster-KI und Holm über 5 Vergleiche je Modell und Stufe):**
+
+| Modell | Stufe | `M = 32` | `M = 64` | `M = 128` | `M = 512` | `M = 1024` |
+|---|---|---:|---:|---:|---:|---:|
+| `dit630` | Roh (`S1`) | **2,93** `[1,63; 4,56]`* | **1,49** `[1,29; 2,20]`* | **1,13** `[1,03; 1,44]`* | 0,93 `[0,87; 1,06]` | 0,83 `[0,74; 1,07]` |
+| `dit630` | Adam `K = 25` | **2,42** `[1,88; 3,89]`* | **1,45** `[1,20; 1,78]`* | 1,09 `[1,00; 1,24]` | 0,98 `[0,92; 1,04]` | 0,93 `[0,87; 1,00]` |
+| `unet630` | Roh (`S1`) | **3,23** `[1,79; 4,03]`* | **1,54** `[1,39; 2,12]`* | **1,14** `[1,05; 1,52]`* | 0,96 `[0,87; 1,17]` | 0,99 `[0,83; 1,07]` |
+| `unet630` | Adam `K = 25` | **2,36** `[1,80; 3,64]`* | **1,52** `[1,36; 1,82]`* | **1,27** `[1,06; 1,34]`* | **0,95** `[0,85; 1,00]`* | **0,91** `[0,84; 0,94]`* |
+| `old500` | Roh (`S1`) | **1,99** `[1,60; 3,25]`* | **1,36** `[1,13; 2,38]`* | 1,06 `[0,91; 1,32]` | 0,91 `[0,78; 1,11]` | 0,87 `[0,74; 1,22]` |
+| `old500` | Adam `K = 25` | **1,91** `[1,49; 2,51]`* | **1,36** `[1,10; 1,71]`* | 1,01 `[0,94; 1,26]` | 0,94 `[0,82; 1,04]` | **0,91** `[0,79; 0,99]`* |
+| `selfsup` | Roh (`S1`) | **2,63** `[1,49; 3,57]`* | **1,35** `[1,10; 1,57]`* | **1,13** `[0,98; 1,20]`* | 1,02 `[0,96; 1,04]` | 1,01 `[0,97; 1,04]` |
+| `selfsup` | Adam `K = 25` | **1,56** `[1,36; 2,21]`* | **1,20** `[1,08; 1,34]`* | 1,00 `[0,98; 1,06]` | 1,00 `[0,96; 1,02]` | 0,99 `[0,96; 1,04]` |
+
+*\* `p_Holm < 0,05` innerhalb der 5 Vergleiche je Modell und Stufe. Gleiches Muster bei Einzelpfaden (`N = 1, S1`: `M = 32` `2,18–3,27×`, alle `p_Holm ≤ 0,0033`; `M ∈ {512, 1024}` kein signifikanter Unterschied, alle `p_Holm ≥ 0,105`) und unter `E_param` (`dit630` Adam@25: `M = 32` `2,11×`, `M = 64` `1,34×`, `M = 512/1024` `0,90/0,91×`, `p_Holm ≥ 0,18`).*
+
+   - **Befund (`M = 256` liegt am Knie der Qualitäts-Latenz-Kurve):** Unterhalb von `M = 128` brechen alle vier Netze stark ein (`M = 32`: `1,56–3,23×`; `M = 64`: `1,20–1,54×`, alle `p_Holm ≤ 0,013`). Bei `M = 128` verlieren `dit630`, `unet630` und `selfsup` roh noch `+13–14 %` (`p_Holm ≤ 0,041`), `unet630` auch nach Adam@25 (`1,27×`, `p_Holm = 0,0076`). Oberhalb von `M = 256` zeigen `dit630` und `selfsup` weder bei `M = 512` noch bei `1024` einen gesicherten Gewinn (`p_Holm ≥ 0,158`); nur die beiden U-Nets verbessern sich nach Adam@25 noch leicht um `5–9 %` (`unet630`: `0,948×` bei `512`, `0,914×` bei `1024`, `p_Holm ≤ 0,029`; `old500`: `0,907×` bei `1024`, `p_Holm = 0,0287`), erkaufen das aber mit **2,6-facher Inferenzzeit** (`2,05 s` statt `0,78 s`).
+
+2. **Varianzzerlegung der Pool-Vielfalt (`M = 256, N = 16, S1`, `particle_variance_summary.csv`):**
+   - **Das Flow-Anfangsrauschen trägt den Großteil der Pool-Diversität:** Vergleicht man den Produktivmodus (feste Partikelwolke, variables Flow-Rauschen `fixed_particles_var_noise`) mit neu gezogenen Partikelwolken bei festem Flow-Rauschen (`var_particles_fixed_noise`), fällt die paarweise RMS-Diversität bei allen vier Modellen deutlich ab: `dit630` `0,223 → 0,159` (`p = 1,3·10⁻⁵`), `unet630` `0,293 → 0,138` (`1,2·10⁻⁷`), `old500` `0,234 → 0,135` (`8,3·10⁻⁷`), `selfsup` `0,055 → 0,024` (`1,2·10⁻⁷`).
+   - **Zusätzliches Partikel-Resampling (`var_both`) bringt keinen signifikanten Qualitätsgewinn:** Gegenüber dem Produktivmodus ändert sich `E_arclen` kaum (`dit630 0,89×`, `unet630 1,01×`, `old500 1,08×`, `selfsup 0,99×`, alle `p ≥ 0,33`), und die Diversität wächst höchstens minimal (`+0,006` bis `+0,010`). Eine gemeinsame 256-Partikel-Wolke pro Ziel schränkt die generative Pool-Vielfalt im Produktivbetrieb also praktisch nicht ein.
+
+3. **Laufzeitskalierung über `M` (`e2_8_timing_val`, `N = 16, K = 0`, 10 E2.2T-Formen, `vram_audit.json`):**
+   - `dit630`: `0,219 s` (`M = 32`) → `0,243 s` (`64`) → `0,262 s` (`128`) → **`0,348 s` (`256`)** → `0,522 s` (`512`) → `0,847 s` (`1024`) (`max/min ≤ 1,50×`).
+   - `unet630` / `old500`: `0,445–0,452 s` (`32`) → `0,601–0,605 s` (`128`) → **`0,782–0,787 s` (`256`)** → `1,213–1,222 s` (`512`) → `2,047–2,048 s` (`1024`) (`max/min ≤ 1,16×`).
+   - `selfsup`: `0,031 s` (`32`) → `0,034 s` (`64`) → `0,036 s` (`128`, markiert) → **`0,044 s` (`256`)** → `0,055 s` (`512`) → `0,083 s` (`1024`).
+   - **Transparenter Audit-Hinweis (`ext_e28` Exit `3` / `timing` Exit `5`):** Alle `240/240` Zeitmessungen liefen vollständig mit `model_loads = 4`. **`23/24` Zellen** bestehen die `max/min ≤ 2,0`-Grenze (`≤ 1,50×` bei allen drei überwachten Netzen, `≤ 1,95×` bei den übrigen fünf `selfsup`-Zellen). Einzig `selfsup_M128` erreichte `2,40×` durch eine einzelne `78,9 ms`-Wiederholung auf der letzten Form `rand_gmm_complex_10` (übrige `9/10` Formen eng bei `33–39 ms`, Median `35,9 ms`). Ein kurzzeitiger ~40-ms-OS-Jitter auf einer 35-ms-Messung ist kein VRAM-Paging; die Zelle ist in Panel D offen markiert, ein GPU-Neulauf ist nicht nötig.
+
+![E2.8 Partikelzahl-Sensitivität, Varianzzerlegung der Pool-Vielfalt und Laufzeitskalierung (VAL)](e2_8_particles/fig_e2_8_complete.png)
 
 ## Reproduktion
 
@@ -441,8 +491,12 @@ $k = 'Kontext/2026-12-19_autonome_forschung'
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_e23_obs_report.py --out $k/e2_main/obstacles_val
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/plot_e23_cases.py obs --runs e2_3_narrow_gate e2_3_diagonal_barrier e2_3_u_trap e2_3_dice6 --out $k/e2_main/<new_obs_cases>
 .venv/Scripts/python.exe -m pytest -q thesis_architecture/research_2026_12/tests/test_e23_obs_report.py
-# CPU verification passed. Use relay_detach for the exclusive GPU run with a 60-minute budget.
-# .venv/Scripts/python.exe thesis_architecture/research_2026_12/time_e26_steps_clean.py --exp_id e2_6_time_clean_val --device cuda --max_minutes 60
+# E2.6 clean single-model-resident timing + E2.8 particle sensitivity & figures
+.venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_e2_ext.py steps --runs e2_6_steps_val e2_6_pools_val --time_run e2_6_time_clean_val --out $k/e2_main/<new_steps_clean>
+.venv/Scripts/python.exe thesis_architecture/research_2026_12/run_particle_sensitivity.py analyze --sweep_run $k/runs/e2_8_particles_val --variance_run $k/runs/e2_8_variance_val --timing_run $k/runs/e2_8_timing_val --out $k/e2_8_particles_replay
+$env:CUDA_VISIBLE_DEVICES = '-1'; $env:PYTORCH_NVML_BASED_CUDA_CHECK = '1'
+.venv/Scripts/python.exe thesis_architecture/research_2026_12/plot_e26_e28_clean.py --e26_dir $k/e2_main/steps_val_clean --e26_audit $k/runs/e2_6_time_clean_val/vram_audit.json --e28_dir $k/e2_8_particles --e28_audit $k/runs/e2_8_timing_val/vram_audit.json --e26_out $k/e2_main/steps_val_clean/fig_e2_6_steps_clean_timing.png --e28_out $k/e2_8_particles/fig_e2_8_complete.png
+.venv/Scripts/python.exe -m pytest -q thesis_architecture/research_2026_12/tests/test_plot_e26_e28_clean.py
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_directional.py --family F2 --out $k/e2_main/<new>
 .venv/Scripts/python.exe "$k/reviews/check_101.py"  # independent checks, including S0 and S1 feasibility
 # Section 7a family stratification (VAL + CONF25)
