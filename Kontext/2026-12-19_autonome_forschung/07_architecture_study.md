@@ -1,6 +1,6 @@
 # Architekturstudie W8 – Zwischenstand nach vollständigem Backbone-Screening (23.12.2026)
 
-**Prüfstand 26.12.2026.** Die sieben Tabellen, die Diagnosedatei und die Abbildung aus `fcc834e17` wurden in #136 bytegenau reproduziert. Die inhaltliche Prüfung der W8-Diagnose ist offen. Der Abgleich der Hauptvergleiche von E1.6, E2.3, E2.6 und W6 V2 erteilt keine Freigabe für diese Diagnose oder für die spätere Auswahl der Volltrainings.
+**Prüfstand 26.12.2026.** Die sieben Tabellen, die Diagnosedatei und die Abbildung aus `fcc834e17` wurden in #136 bytegenau reproduziert. Die W8-Diagnose ist nach Korrekturen [explorativ geprüft](reviews/w8_diagnostics_review_r1.md), die Restpunkte in [#141](reviews/leftovers_141_r1.md). Der Abgleich der Hauptvergleiche von E1.6, E2.3, E2.6 und W6 V2 erteilt keine Freigabe für diese Diagnose oder für die spätere Auswahl der Volltrainings.
 
 **Alle neun Backbones (BB0–BB8) sind im Screening abgeschlossen; BB2 ist als Referenz R für die Variantenläufe eingefroren ([axis_reference.json](w8/axis_reference.json), [decisions.md](decisions.md) 23.12. 13:45 Uhr).** Bei Q liegen BB0 (0,102), BB1 (0,102) und BB2 (0,105) innerhalb der vorab festgelegten 5-%-Toleranz (≤ 0,1068). Innerhalb dieses Bandes entscheidet die warme Inferenzzeit: 142 ms für BB2 gegenüber 367 ms für BB0 und 771 ms für BB1. Bei Auswahl und Verfeinerung in Parameterzeit (Q_param) würde der Perceiver (BB6, 171 ms) diese Rolle übernehmen.
 

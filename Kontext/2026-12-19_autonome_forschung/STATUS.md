@@ -4,6 +4,14 @@ Letzter Tagesbericht: [26.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-26.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 27.12.2026 05:00 MEZ · Claude Code · Abschlussbericht gekürzt, Rangliste je Phase vervollständigt
+
+- **Der [Abschlussbericht](99_abschlussbericht.md) ist jetzt weniger als halb so lang** und beantwortet jede Forschungsfrage mit Zahlen und Sicherheit. Er ist ein Zwischenstand und noch nicht unabhängig geprüft.
+- **Neu, beschreibend auf VAL:** Mit RBF hat ab Strecke 20 `gpmi1` den kleinsten Fehler. Mit AK führt von Strecke 20 bis 45 `dit630` mit Sun FM-Stein, bei 60 `igreedy`. Die besten Verfahren rekonstruieren die Wahrheit im Mittel nach rund 7 Runden.
+- **Lücke:** Die stärkste Baseline `gpmi1` wurde noch nicht auf CONF25 getestet. Der Lauf dauert etwa eine Stunde und ist als Aufgabe angelegt.
+- **Laufend:** W8-Achsen, Lauf 10 von 14, Ende grob gegen Mittag. Danach starten die Zusatzläufe von selbst.
+- **Als Nächstes:** W8-Auswahl einfrieren, Speicher freimachen, Zusatzläufe auswerten. Ab 30.12. kommen diese Ergebnisse in den Bericht.
+
 ## 27.12.2026 04:40 MEZ · Claude Code · Zusatzläufe eingereiht, Volltrainings bleiben im vollen Umfang
 
 - **Kein gekürztes W8.** Die letzte Übergabe wollte die Volltrainings verkleinern, damit alles bis zum 30.12. fertig ist. Das widerspricht deiner Vorgabe, lieber zu verlängern. Es bleibt bei der Baseline plus drei bis vier Kandidaten mit je drei Seeds. Die Rechnungen enden damit um den 10.01., die Synthese folgt bis 16.01.
