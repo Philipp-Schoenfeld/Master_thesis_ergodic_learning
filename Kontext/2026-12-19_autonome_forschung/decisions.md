@@ -1439,3 +1439,19 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 - **Folge für die ODE-Schritte:** 16 Schritte bleiben die Einstellung aller Läufe. Nachträglich wird nichts neu gerechnet, denn alle Netze liefen mit derselben Schrittzahl. Für `dit630` heißt das: Seine Qualität ist bei E_arclen eher um rund 8 % unterschätzt.
 - **Keine Neumessung der auffälligen Zelle** (`selfsup`, 128 Partikel). Keine Aussage hängt daran.
 - **#144 bleibt offen**, weil die Aufgabe ab 30.12. gilt und bis dahin weitere Zusatzläufe eingehen (E1.9 heute Abend).
+
+## 27.12.2026 18:26 MEZ · Claude Code #143/#144 · E1.9: beschreibende Ergänzungen, festgelegt vor Sicht auf Ergebnisse
+
+`analyze_e1.py` rechnet noch, `missions.csv` und `horizons.csv` existieren nicht. Bekannt sind nur die Protokollzeilen einzelner Missionen im Laufprotokoll.
+
+- **Registriert bleibt** nur die Auswertung vom 24.12. (`smc` gegen `dit630@0`, `lin+A100`, `igreedy`; zwei Familien à sechs Tests).
+- **Phasenrangliste und Rundenzählung:** Beide neuen Verfahren kommen nach der Regel vom 27.12. 04:50 in `analyze_rq1_combined.py`, unabhängig vom Ergebnis (28 Verfahren). Neuer Ordner `rq1_combined_e19/`, der geprüfte Ordner `rq1_combined/` bleibt unverändert. In der Abbildung erscheint zusätzlich `smc`, weil es das klassische ergodische Verfahren ist.
+- **E_truth(60)** für `smc` und `tsp_ucb` mit denselben Funktionen wie in E1.1e, gepaart gegen `dit630@0`, `igreedy` und `lin+A100`. Median und Bootstrap-Intervall, kein Test. Frage: Ist der klassische ergodische Regler gegen die Wahrheit so ergodisch wie die Netze?
+- **Planungszeit und Informationsgewinn je Meter** aus `rounds_info.csv`, konkurrierende Missionen ausgenommen.
+
+## 27.12.2026 18:55 MEZ · Claude Code #143/#144 · E1.9 ausgewertet, Folgen
+
+- **Hauptaussage geändert:** Der Bericht nennt keinen Vorteil des gelernten Planers im Active Sensing gegenüber einfachen Verfahren mehr. Grund ist `tsp_ucb` (Bericht 08 §20). Der Befund ist explorativ, aber groß und auf beiden Kerneln gleich gerichtet. Ihn erst nach der Bestätigung zu nennen, würde die bisherige Darstellung besser aussehen lassen, als sie ist.
+- **Nachträglich ergänzt, nach Sicht auf die Ergebnisse:** Vergleiche mit `gpmi1`, `dit630+S60` und `lin+S60` (p unkorrigiert) und `tsp_ucb` als Kurve in der Abbildung. Beides ist so gekennzeichnet. Die Tabellen der Rangliste sind davon unberührt (bytegleich).
+- **Bestätigung auf CONF25 beschlossen** (eigene Aufgabe). Sie hat Vorrang vor den Sensitivitäten S3 bis S8, weil die Antwort auf RQ1 daran hängt. Die Regel wird vor dem Lauf festgelegt.
+- **Keine Zeitmessung gestört:** Während der CPU-Auswertung (18:32 bis 18:49) lief nur das W8-Training, E1.6-Sun wartete noch auf die GPU.

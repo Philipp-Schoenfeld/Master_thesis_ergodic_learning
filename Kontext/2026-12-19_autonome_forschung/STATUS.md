@@ -4,6 +4,14 @@ Letzter Tagesbericht: [27.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-27.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 27.12.2026 18:55 MEZ · Claude Code · E1.9 ausgewertet: Eine einfache Tour schlägt das rohe Netz
+
+- **Wichtigster neuer Befund (explorativ, nur VAL, ungeprüft):** `tsp_ucb`, eine kurze Tour durch die Maxima der Planungsdichte ohne Netz und Optimierer, rekonstruiert die Wahrheit früher als `dit630@0`: um 14,6 Streckeneinheiten bei RBF und 6,3 bei AK. Auch gegen `dit630` mit Sun zeigt das Netz bei der Erholung keinen Vorteil. Nur `gpmi1` bei RBF ist schneller.
+- **Folge für die Thesis:** Ein Vorteil des gelernten Planers im Active Sensing ist gegenüber einfachen Verfahren nicht belegt. Der [Abschlussbericht](99_abschlussbericht.md) sagt das jetzt so (Abschnitte 1, 3, 11).
+- **Klassischer ergodischer Regler `smc` (registriert):** schlechter als `dit630@0` und `igreedy`, besser als Strahlen mit Adam. 11 von 12 Tests signifikant. Einzelheiten in [Bericht 08 §20](08_rq1_e1_1.md).
+- **Läuft:** erstes volles W8-Training (BB0, Seed 42) seit 17:59. Danach startet E1.6-Sun von selbst. Beides wechselt sich mit den übrigen Zusatzläufen bis etwa 10.01. ab.
+- **Als Nächstes:** E1.9 von einem anderen Agenten prüfen lassen und `tsp_ucb` auf den neuen Formen (CONF25) bestätigen. Keine Probleme, 66 GiB frei.
+
 ## 27.12.2026 17:00 MEZ · Claude Code · E2.6-Zeiten und E2.8 geprüft, Abschlussbericht aktualisiert
 
 - **E2.6-Zeitmessung und E2.8 (Partikelzahl) sind [geprüft und nach Textkorrekturen freigegeben](reviews/e2_6_clean_e2_8_result_review_r1.md).** Alle Tabellen stimmen, mehrere Aussagen waren zu stark.

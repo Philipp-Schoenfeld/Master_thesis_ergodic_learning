@@ -1,7 +1,7 @@
-"""Descriptive RQ1 ranking over all blind VAL methods: E1.1, E1.4 (solvers) and E1.8 (gpmi).
+"""Descriptive RQ1 ranking over all blind VAL methods: E1.1, E1.4 (solvers), E1.8 (gpmi), E1.9 (smc, tsp_ucb).
 
 The runs share shapes, starts, seeds, sensor and H_ref (checked from the manifests before anything is
-merged). No hypothesis tests: the rule is in decisions.md, 27.12.2026 04:50.
+merged). No hypothesis tests: the rule is in decisions.md, 27.12.2026 04:50 and 18:26 (E1.9 added).
 
 Outputs in --out:
   best_per_horizon.csv     median Hellinger error per method at each path length, ranked
@@ -29,15 +29,18 @@ if str(_HERE.parent) not in sys.path:
 from research_2026_12 import analyze_e1_factorial as fac  # noqa: E402
 from research_2026_12 import analyze_e1_gpmi as gpmi  # noqa: E402
 from research_2026_12 import analyze_e1_info as info  # noqa: E402
+from research_2026_12 import analyze_e1_smc_tsp as smc_tsp  # noqa: E402
 from research_2026_12 import analyze_e1_stats as base  # noqa: E402
 from research_2026_12 import recovery, stats  # noqa: E402
 
 BASE = 'e1_1_main_val'
-EXTENSIONS = (('e1_4_factorial_val', fac.check_compatible), ('e1_8_gpmi_val', gpmi.check_protocol))
+EXTENSIONS = (('e1_4_factorial_val', fac.check_compatible), ('e1_8_gpmi_val', gpmi.check_protocol),
+              ('e1_9_smc_tsp_val', smc_tsp.check_protocol))
 EXCLUDE = ('gpmi4',)                     # exploratory near-duplicate of gpmi1
 LEARNED = ('old500', 'dit630', 'unet630', 'selfsup')
 FIG_METHODS = {'gpmi1': ('#6A1B9A', '-'), 'igreedy': ('#1565C0', '-'), 'dit630@0': ('#00C853', '--'),
                'dit630+S60': ('#00C853', '-'), 'lin+S60': ('#EF6C00', '-'), 'lin+A100': ('#EF6C00', '--'),
+               'smc': ('#C62828', '-'), 'tsp_ucb': ('#1A1A2E', '-'),
                'lawn': ('#555555', '-')}
 
 

@@ -1,0 +1,22 @@
+{
+ "git": "b1803b5c8748dc7292a00e11164f144e30f73c5d",
+ "script_sha": "4032b5ff5b4c2238",
+ "n_boot": 10000,
+ "exclude": [
+  "gpmi4"
+ ],
+ "duplicates": {
+  "greek_upper_0": "A"
+ },
+ "status": "descriptive, pending review",
+ "inputs": {
+  "e1_1_main_val/missions.csv": "15ca0b086dff02a1",
+  "e1_1_main_val/horizons.csv": "bb93ad60559da9b4",
+  "e1_4_factorial_val/missions.csv": "4113d77057d9a622",
+  "e1_4_factorial_val/horizons.csv": "4b8f87dea1429ff3",
+  "e1_8_gpmi_val/missions.csv": "8a4f2fe14560ef04",
+  "e1_8_gpmi_val/horizons.csv": "6a8b7d32b1acc329",
+  "e1_9_smc_tsp_val/missions.csv": "a306e982c9baab70",
+  "e1_9_smc_tsp_val/horizons.csv": "ab07f6242092411b"
+ }
+}
