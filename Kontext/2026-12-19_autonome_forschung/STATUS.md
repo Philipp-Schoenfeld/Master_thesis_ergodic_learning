@@ -11,6 +11,7 @@ Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entsch
 - **Zwischenstand (explorativ, ein Seed, 12 von 14 Läufen):** Keine Variante schlägt `BB2` gesichert. Der Kombinationslauf `SYS1` ist deshalb bisher nicht nötig. Direkte Vorhersage in einem Schritt (`GF3`, `GF4`, `GF5`) ist klar schlechter.
 - **Auswahl für die Volltrainings nicht eingefroren.** Nach heutigem Stand ergäbe die Regel `BB0`, `CE1`, `CE4`, `BB2` und `GF2`. `TR2`, `TR1` und die `GF5`-Rettung können das noch ändern. Bedarf dieser Auswahl: rund 195 GPU-Stunden.
 - **Als Nächstes:** auswerten, Auswahl einfrieren, Testcheckpoints löschen (rund 24 GiB), Volltrainings starten. Frei auf `C:` sind 44,9 GiB. Keine Probleme.
+- **Nachtrag 12:29:** Die `GF5`-Rettung läuft normal (Schritt 3 192 von 13 320). `TR2` ist trainiert, aber noch nicht ausgewertet. Die Testcheckpoints (231 Dateien, 25,6 GiB) sind geprüft, aber noch nicht gelöscht, weil die Achsenkette sie bis zu ihrem Ende braucht. Frei auf `C:` sind 44,2 GiB.
 
 ## 27.12.2026 07:26 MEZ · Antigravity · Pflicht-Rettungslauf für W8-Achse `CE4` (`lr = 3e-5`) sauber eingereiht
 
