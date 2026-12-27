@@ -4,6 +4,14 @@ Letzter Tagesbericht: [27.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-27.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 27.12.2026 12:05 MEZ · Claude Code · W8: zweiter Pflicht-Rettungslauf (`GF5`) eingereiht, Auswahl noch offen
+
+- **Läuft:** Die Achsenkette ist bei Lauf 13 von 14 (`TR2`). Danach kommen die Rettung von `GF5` und `TR1`. Ende grob gegen 14:50 Uhr, also später als bisher angegeben.
+- **Neu:** `GF5` (selbstüberwacht, ohne Lehrer) lag nach 3 996 Updates um das 5,98-Fache hinter `BB2`. Die Regel verlangt ab dem 1,5-Fachen einen zweiten Versuch mit kleinerer Lernrate. Er ist eingereiht. Der zweite Versuch von `CE4` ist fertig und nicht besser als der erste.
+- **Zwischenstand (explorativ, ein Seed, 12 von 14 Läufen):** Keine Variante schlägt `BB2` gesichert. Der Kombinationslauf `SYS1` ist deshalb bisher nicht nötig. Direkte Vorhersage in einem Schritt (`GF3`, `GF4`, `GF5`) ist klar schlechter.
+- **Auswahl für die Volltrainings nicht eingefroren.** Nach heutigem Stand ergäbe die Regel `BB0`, `CE1`, `CE4`, `BB2` und `GF2`. `TR2`, `TR1` und die `GF5`-Rettung können das noch ändern. Bedarf dieser Auswahl: rund 195 GPU-Stunden.
+- **Als Nächstes:** auswerten, Auswahl einfrieren, Testcheckpoints löschen (rund 24 GiB), Volltrainings starten. Frei auf `C:` sind 44,9 GiB. Keine Probleme.
+
 ## 27.12.2026 07:26 MEZ · Antigravity · Pflicht-Rettungslauf für W8-Achse `CE4` (`lr = 3e-5`) sauber eingereiht
 
 - **Read-only-Zwischenprüfung der 10 abgeschlossenen W8-Achsenläufe:** `CE4-s42` hat bei Update `3 996` (`VAL_reduced_raw`, `q_e_arc_it25`) den Faktor **`1,5946 × BB2`** (`0,5602` vs. `0,3513`, Schwelle `> 1,50`) erreicht und damit die verbindliche Rettungsregel ausgelöst (`06_w8_plan.md §8`, `w8_full_budget --verify_screen` sperrt ohne diesen Lauf). Alle übrigen 9 bisher abgeschlossenen Achsenläufe (`CE1–CE3`, `CE5`, `GF1–GF4`, `TR3a`) liegen unter der Schwelle; `SYS1` ist Stand 10/14 nicht ausgelöst (endgültige Prüfung erst nach allen 14 Läufen).

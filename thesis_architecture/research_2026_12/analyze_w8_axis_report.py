@@ -24,6 +24,7 @@ from collections import defaultdict
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FixedLocator, FuncFormatter, NullFormatter
 import numpy as np
 
 _HERE = pathlib.Path(__file__).resolve().parent
@@ -293,6 +294,38 @@ def compute_axis_family_breakdown(
     return rows
 
 
+def _log_ticks(axis, ticks) -> None:
+    axis.set_major_locator(FixedLocator(ticks))
+    axis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:g}"))
+    axis.set_minor_formatter(NullFormatter())
+
+
+def _label_points(ax: plt.Axes, pts: list[tuple[float, float, str]], group_px: float = 25.0, gap_pt: float = 9.5) -> None:
+    """Label scatter points; three or more crowded points at nearly the same x get a label column on the left."""
+    ax.figure.canvas.draw()
+    to_pt = 72.0 / ax.figure.dpi
+    disp = sorted((*ax.transData.transform((x, y)), x, y, name) for x, y, name in pts)
+    groups: list[list] = []
+    for d in disp:
+        if groups and d[0] - groups[-1][-1][0] < group_px * ax.figure.dpi / 100.0:
+            groups[-1].append(d)
+        else:
+            groups.append([d])
+    for g in groups:
+        spread_pt = (max(d[1] for d in g) - min(d[1] for d in g)) * to_pt
+        if len(g) < 3 or spread_pt > 2 * gap_pt * (len(g) - 1):
+            for _, _, x, y, name in g:
+                ax.annotate(name, (x, y), xytext=(5, 4), textcoords="offset points", fontsize=7.6, color="#1A1A2E")
+            continue
+        g.sort(key=lambda d: d[1])
+        ys = [d[1] * to_pt for d in g]
+        start = float(np.mean(ys)) - gap_pt * (len(g) - 1) / 2
+        for i, (_, _, x, y, name) in enumerate(g):
+            ax.annotate(name, (x, y), xytext=(-20, start + i * gap_pt - ys[i]), textcoords="offset points",
+                        fontsize=7.6, color="#1A1A2E", ha="right", va="center",
+                        arrowprops=dict(arrowstyle="-", color="#999999", linewidth=0.6))
+
+
 def plot_axis_overview(
     full_rows: list[dict],
     curve_rows: list[dict],
@@ -342,17 +375,18 @@ def plot_axis_overview(
                     fmt=marker, color=color, ecolor=color, elinewidth=1.6, capsize=3, markersize=6.0,
                 )
                 badge = " [SYS1]" if (r["candidate"] in sys1_components and r_col == "q_ratio_vs_R") else ""
-                ax.text(hi + 0.015, i, f"{val:.3f}{badge}", va="center", fontsize=7.4, color="#1A1A2E",
+                ax.text(hi * 1.02, i, f"{val:.3f}{badge}", va="center", fontsize=7.4, color="#1A1A2E",
                         bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=0.8))
             ax.set_yticks(y)
             ax.set_yticklabels([f"{r['candidate']} ({r['axis']})" for r in cand_rows], fontsize=8.0)
             ax.invert_yaxis()
             lo_x = min(_safe_float(r[lo_col]) for r in cand_rows)
             hi_x = max(_safe_float(r[hi_col]) for r in cand_rows)
-            span = max(hi_x - lo_x, 0.25)
-            ax.set_xlim(max(0.4, lo_x - 0.08 * span), hi_x + 0.24 * span)
+            ax.set_xscale("log")
+            _log_ticks(ax.xaxis, [0.5, 0.6, 0.8, 1.0, 1.25, 1.5, 2.0, 3.0, 4.0, 6.0])
+            ax.set_xlim(lo_x / 1.06, hi_x * max(1.12, (hi_x / lo_x) ** 0.16))
         ax.set_title(title, fontsize=10.2, fontweight="bold", color="#1A1A2E", pad=8)
-        ax.set_xlabel(f"Paired ratio to {reference} (95% cluster bootstrap CI)", fontsize=9, color="#333333")
+        ax.set_xlabel(f"Paired ratio to {reference} (log scale, 95% cluster bootstrap CI)", fontsize=9, color="#333333")
         if math.isfinite(noise_val) and noise_val > 0 and r_col == "q_ratio_vs_R":
             ax.legend(fontsize=7.6, frameon=True, facecolor="white", edgecolor="#dddddd", loc="upper right")
 
@@ -360,6 +394,7 @@ def plot_axis_overview(
     ax_c = axes[1, 0]
     _style_axis(ax_c)
     ms_vals: list[float] = []
+    points: list[tuple[float, float, str]] = []
     for r in full_rows:
         ms = _safe_float(r.get("infer_ms_median"))
         qv = _safe_float(r.get("Q"))
@@ -371,11 +406,16 @@ def plot_axis_overview(
         marker = "*" if r["candidate"] == reference else ("D" if r["candidate"] in sys1_components else "o")
         size = 135 if marker == "*" else (78 if marker == "D" else 55)
         ax_c.scatter([ms], [qv], color=color, marker=marker, s=size, edgecolors="#1A1A2E", linewidths=0.7, zorder=4)
-        ax_c.annotate(r["candidate"], (ms, qv), xytext=(5, 3), textcoords="offset points", fontsize=7.6, color="#1A1A2E")
+        points.append((ms, qv, r["candidate"]))
     if ms_vals:
         lo_m, hi_m = min(ms_vals), max(ms_vals)
         pad_m = max((hi_m - lo_m) * 0.14, 2.0)
         ax_c.set_xlim(lo_m - 0.06 * max(hi_m - lo_m, 10.0), hi_m + pad_m)
+        ax_c.set_yscale("log")
+        _log_ticks(ax_c.yaxis, [0.06, 0.08, 0.1, 0.12, 0.15, 0.2, 0.3, 0.4])
+        lo_q, hi_q = min(p[1] for p in points), max(p[1] for p in points)
+        ax_c.set_ylim(lo_q / 1.15, hi_q * 1.12)
+        _label_points(ax_c, points)
     ax_c.set_title(f"C. Warm Inference Latency vs Q (* = {reference}, diamond = SYS1)", fontsize=10.0, fontweight="bold", color="#1A1A2E", pad=8)
     ax_c.set_xlabel("Warm GPU inference time for N=16 (ms, lower better)", fontsize=9, color="#333333")
     ax_c.set_ylabel("Q = median E_arclen at Adam@200 (lower better)", fontsize=9, color="#333333")
@@ -440,6 +480,8 @@ def plot_gf2_few_step(gf2_rows: list[dict], reference: str, out_png: pathlib.Pat
             ax.plot(xs, y_gf2, marker="o", color="#00C853", linestyle=ls, linewidth=2.0, label=f"GF2 · {lbl}")
             ax.plot(xs, y_ref, marker="s", color="#1565C0", linestyle=ls, linewidth=1.8, alpha=0.85, label=f"{reference} · {lbl}")
         ax.set_xscale("log", base=2)
+        ax.set_yscale("log")
+        _log_ticks(ax.yaxis, [0.05, 0.1, 0.2, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0])
         ax.set_xticks([1, 2, 4, 16])
         ax.set_xticklabels(["1", "2", "4", "16"])
         ax.set_title(title, fontsize=10.2, fontweight="bold", color="#1A1A2E", pad=8)
