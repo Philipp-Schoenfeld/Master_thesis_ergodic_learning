@@ -4,6 +4,13 @@ Letzter Tagesbericht: [27.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-27.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 27.12.2026 07:20 MEZ · Antigravity · E1.8-CONF (`gpmi1` auf CONF25) unabhängig geprüft und freigegeben
+
+- **E1.8-CONF (`#150`, Commit `777c269af`) nach kleinen Textkorrekturen [unabhängig freigegeben](reviews/e1_8_conf_result_review_r1.md):** Vollständig ohne Aufruf der Auswertungsskripte direkt aus den Rohdateien nachgerechnet ([verify_150_e18_conf_nonauthor.py](reviews/verify_150_e18_conf_nonauthor.py), rein CPU, ein Thread, lesend). `0` Code-/Hash-Abweichungen, `0 s` GPU-Überlappung mit `w8_axis_chain` (`+4 min 58 s` vor `GF2-s42 eval_w8`), `max |H_own − csv| ≤ 3,93·10⁻¹³` (75 RBF + 15 AK inkl. aller 6 nicht erholten AK-Läufe), `max |ΔE_truth(60)| = 1,17·10⁻¹²` über alle `1 350` Rohpfade, alle 12 Primär- und 98 explorativen Kontraste exakt (`≤ 4,87·10⁻¹³`, `p_Holm` exakt).
+- **Drei kleine Befunde direkt behoben:** (m1) `08 §18.5` Polygon-Zählung auf AK `RMDT90` korrigiert (`4 von 7` für `igreedy`, 1 Gleichstand auf `conf_ana_poly_900008`, `2 von 7` für `gpmi1`; vorher „5 von 7“); (m2) `08 §18.5` `AK dit630@0 RMRT90`-KI auf `[7,1; 8,7]` (`K = 12`) und Tabellenkopf präzisiert; (m3) `99 §3.5` Rundenmedian (`5,20`/`4,17` Nats/m) sauber vom Missionsgesamtgewinn je Meter (`10,58`/`9,42` VAL, `10,58`/`9,38` CONF25) getrennt. `check_144_report.py`: `0` kaputte Links, `0` fehlende Skripte/Ausgaben. Damit sind sämtliche bisher vorliegenden Ergebnisse zu 100 % unabhängig geprüft.
+- **Laufend:** W8-Achsen (`w8_axis_chain.ps1 -IncludeTR1`, PID `34792`), Lauf 11 von 14 (`GF5-s42`, Update `1 630+/13 320`, `94 %` GPU, `0,29 s`/Update), Ende aller 14 Achsenläufe weiterhin grob **`12:30–13:00 MEZ`**. Dahinter warten automatisch `ext_sequence.ps1` (PID `42768`) und `e1_s2_gpmi_chain.ps1` (PID `46644`). Frei auf `C:`: **`46,82 GiB`**. Keine Probleme, kein zweiter GPU-Job gestartet.
+- **Als Nächstes:** Nach Abschluss von `w8_axis_chain.log.exitcode` (~`12:30–13:00 MEZ`) W8-Achsen auswerten, Auswahl für die Volltrainings einfrieren, Testcheckpoints via `prune_smoke_checkpoints.py --apply` außerhalb aktiver Zeitmessungen entfernen und Volltrainings sowie erste Zusatzläufe koordinieren.
+
 ## 27.12.2026 07:15 MEZ · Claude Code · Stärkste Baseline auf neuen Formen bestätigt
 
 - **`gpmi1` gewinnt mit RBF auch auf CONF25** in allen sechs registrierten Tests. Es rekonstruiert die Wahrheit im Median 18 Streckeneinheiten früher als `dit630@0` und `igreedy`, und zwar auf jeder der 25 Formen.
