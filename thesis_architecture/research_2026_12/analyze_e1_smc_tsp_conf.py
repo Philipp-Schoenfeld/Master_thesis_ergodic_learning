@@ -183,7 +183,7 @@ def add_e_truth(values, missions, runs) -> None:
     res = man['identity']['config']['sensor']['truth_res']
     coeffs = {n: sa.compute_phi_k(t) for n, t in rbm.load_shape_set('CONF25', None, res)}
     for r in base.read_csv(base.RUNS_ROOT / first / 'analysis/stats_truth/e_truth.csv'):
-        if r['method'] in runs[first] and math.isfinite(r['Earc_60']):
+        if r['method'] in runs[first] and math.isfinite(r['Earc_60']) and r['Earc_60'] > 0.0:
             values[r['kernel'], r['method']].setdefault('log_E_truth_60', {})[r['shape'], r['seed']] = \
                 math.log(r['Earc_60'])
     for run in others:
@@ -196,7 +196,8 @@ def sun_ready() -> bool:
     d = base.RUNS_ROOT / next(iter(SUN_RUN))
     status = d / 'status.json'
     return (status.is_file() and json.loads(status.read_text(encoding='utf-8')).get('complete') is True
-            and all((d / 'analysis' / f).is_file() for f in ('missions.csv', 'horizons.csv', 'analysis_config.json')))
+            and all((d / 'analysis' / f).is_file()
+                    for f in ('missions.csv', 'horizons.csv', 'rounds_info.csv', 'analysis_config.json')))
 
 
 def main(argv=None) -> int:

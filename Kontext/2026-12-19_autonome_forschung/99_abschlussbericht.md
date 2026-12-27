@@ -1,6 +1,6 @@
 # Abschlussbericht: Active Sensing und gelernter ergodischer Prior
 
-**Zwischenstand vom 27.12.2026.** RQ1, RQ2 und RQ3 sind beantwortet. Offen sind die Architekturstudie W8 und neun von zwölf Zusatzläufen, sie laufen bis etwa 10.01.2027. Die Endfassung folgt danach. Diese gekürzte Zwischenfassung ist einschließlich Langfassungs-Abgleich nach Korrekturen [unabhängig geprüft](reviews/final_report_condensed_review_r1.md) (Detailnachrechnung: [final_report_144_review_r1.md](reviews/final_report_144_review_r1.md)); die danach ergänzten Ergebnisse aus E1.9 (`smc`, `tsp_ucb`) sind noch **ungeprüft**. Auch die Endfassung nach W8 und den Zusatzläufen bleibt zu prüfen. Die zugrunde liegenden Ergebnisse sind geprüft, soweit nicht anders vermerkt (Abschnitt 10). Die ausführliche Vorgängerfassung steht in Git (Commit `385829e86`).
+**Zwischenstand vom 27.12.2026.** RQ1, RQ2 und RQ3 sind beantwortet. Offen sind die Architekturstudie W8 und neun von zwölf Zusatzläufen sowie die Bestätigung von E1.9 auf CONF25, sie laufen bis etwa 10.01.2027. Die Endfassung folgt danach. Diese gekürzte Zwischenfassung ist einschließlich Langfassungs-Abgleich nach Korrekturen [unabhängig geprüft](reviews/final_report_condensed_review_r1.md) (Detailnachrechnung: [final_report_144_review_r1.md](reviews/final_report_144_review_r1.md)); die danach ergänzten Ergebnisse aus E1.9 (`smc`, `tsp_ucb`) sind ebenfalls [unabhängig geprüft](reviews/e1_9_result_review_r1.md). Die Endfassung nach W8 und den Zusatzläufen bleibt erneut zu prüfen. Die zugrunde liegenden Ergebnisse sind geprüft, soweit nicht anders vermerkt (Abschnitt 10). Die ausführliche Vorgängerfassung steht in Git (Commit `385829e86`).
 
 - **geprüft:** Ein anderer Agent hat Zahlen und Deutung freigegeben.
 - **explorativ:** nicht vorab registriert oder nicht für Mehrfachtests korrigiert. Als Hinweis lesen, nicht als Beleg.
@@ -16,7 +16,7 @@
 - **AK:** Vier Verfahren liegen bei der Erholung dicht beieinander: `igreedy`, `gpmi1`, `tsp_ucb` und `dit630` mit 60 Schritten Sun FM-Stein. (explorativ, nur VAL) Auf CONF25 ist bei der Erholung kein Unterschied zwischen `gpmi1` und `igreedy` oder zwischen `gpmi1` und `dit630@0` gesichert. `igreedy` liegt dort vor `dit630@0`.
 
 **Wie gut ist die gelernte Variante?**
-- **Ein Vorteil gegenüber einfachen Verfahren ist nicht belegt.** `tsp_ucb`, eine kurze Tour durch die Maxima der Planungsdichte ohne Netz und ohne Optimierer, rekonstruiert auf beiden Kerneln früher als `dit630@0` (−14,6 und −6,3 Einheiten) und mindestens so früh wie `dit630` mit Sun. (neu, explorativ, nur VAL, ungeprüft)
+- **Ein Vorteil gegenüber einfachen Verfahren ist nicht belegt.** `tsp_ucb`, eine kurze Tour durch die Maxima der Planungsdichte ohne Netz und ohne Optimierer, rekonstruiert auf beiden Kerneln früher als `dit630@0` (−14,6 und −6,3 Einheiten) und bei RBF auch früher als `dit630` mit Sun (−2,8 Einheiten; bei AK −1,0 [−3,7; +0,7], kein Unterschied nachweisbar). (neu, explorativ, nur VAL, [geprüft](reviews/e1_9_result_review_r1.md))
 - **Ohne Verfeinerung** schlagen die Netze den Lawnmower auf beiden Kerneln und meist auch 16 Strahlen mit 100 Adam-Schritten. Mit AK liegen sie hinter `igreedy`. (auf CONF25 bestätigt)
 - **25 Adam-Schritte machen die Rekonstruktion schlechter**, obwohl sie das Planungsziel verbessern. (auf CONF25 bestätigt)
 - **Sun FM-Stein ist der einzige Löser, der den gelernten Start weiter verbessert.** Er kostet rund 2,4 s statt 0,25 s Planung je Runde. (explorativ, nur VAL)
@@ -69,7 +69,7 @@ Alle Verfahren starten blind am selben zufälligen Punkt und messen in festen Ab
 
 ![Fehler und Erholung über der Strecke, alle Hauptverfahren](rq1_combined_e19/fig_rq1_combined.png)
 
-VAL, 24 Dichten, drei Seeds, sortiert nach AK (`tsp_ucb` und `smc` ungeprüft):
+VAL, 24 Dichten, drei Seeds, sortiert nach AK (`tsp_ucb` und `smc` [geprüft](reviews/e1_9_result_review_r1.md)):
 
 | Verfahren | AK: erholt | AK: RMDT90 | AK: Runden | RBF: erholt | RBF: RMDT90 | RBF: Runden |
 |---|---:|---:|---:|---:|---:|---:|
@@ -92,7 +92,7 @@ Die Mittelwerte unterschätzen den Abstand schwacher Verfahren, weil nicht erhol
 
 ### 3.2 Welches Verfahren ist in welcher Phase am besten?
 
-Die Tabelle nennt das Verfahren mit dem kleinsten medianen Fehler unter 28 Verfahren aus E1.1, E1.4, E1.8 und E1.9. **Fett:** Das Intervall des Abstands zum Zweitplatzierten schließt null aus. (explorativ, Stand mit 26 Verfahren [geprüft](reviews/final_report_144_review_r1.md), mit E1.9 noch nicht)
+Die Tabelle nennt das Verfahren mit dem kleinsten medianen Fehler unter 28 Verfahren aus E1.1, E1.4, E1.8 und E1.9. **Fett:** Das Intervall des Abstands zum Zweitplatzierten schließt null aus. (explorativ, [geprüft](reviews/e1_9_result_review_r1.md), Vorgängerstand mit 26 Verfahren [geprüft](reviews/final_report_144_review_r1.md))
 
 | Strecke (etwa Runde) | RBF | AK |
 |---|---|---|
@@ -107,8 +107,8 @@ Die Tabelle nennt das Verfahren mit dem kleinsten medianen Fehler unter 28 Verfa
 `U40` steht für 40 ungekoppelte TSVEC-Schritte. Zwei Namen heißen: kein gesicherter Unterschied zwischen dem Ersten und dem Zweiten.
 
 - **In den ersten zwei Runden** sind die späteren Sieger noch schwach. Bei Strecke 5 gehören `igreedy` und `gpmi1` auf beiden Kerneln zu den schlechtesten. Mit RBF führt dort ein Netz mit kurzer Verfeinerung (0,022 vor dem besten Verfahren ohne Netz), bei Strecke 10 der Lawnmower.
-- **Mit RBF ab Strecke 20** führt `gpmi1`, ab 45 gleichauf mit `tsp_ucb`. Das beste gelernte Verfahren (`dit630+S60`) liegt um 0,012 bis 0,016 im Hellinger-Abstand hinter `gpmi1` und gewinnt höchstens auf 4 von 24 Dichten. Auf CONF25 führt `gpmi1` bei RBF unter neun Verfahren schon ab Strecke 15, dort fehlt aber noch `dit630+S60`.
-- **Mit AK ab Strecke 15** liegen `dit630+S60` und `tsp_ucb` praktisch gleichauf (Abstand höchstens 0,004). Der frühere Befund, dass das Netz mit Sun dort alle Verfahren ohne Netz schlägt, gilt mit `tsp_ucb` nicht mehr. Bei Strecke 60 ist `tsp_ucb` um 0,010 [0,002; 0,018] besser als `dit630+S60`.
+- **Mit RBF ab Strecke 20** führt `gpmi1`; bei 45 und 60 hat `tsp_ucb` zwar den minimal kleineren marginalen Median, im gepaarten Dichtevergleich liegt aber `gpmi1` weiter auf 16 von 24 Dichten vorn (+0,008 [−0,0003; +0,014] bzw. +0,005 [−0,002; +0,017], KI über 0). Das beste gelernte Verfahren (`dit630+S60`) liegt um 0,012 bis 0,016 im Hellinger-Abstand hinter `gpmi1` und gewinnt höchstens auf 4 von 24 Dichten. Auf CONF25 führt `gpmi1` bei RBF unter neun Verfahren schon ab Strecke 15, dort fehlt aber noch `dit630+S60`.
+- **Mit AK ab Strecke 15** liegen `dit630+S60` und `tsp_ucb` praktisch gleichauf (Abstand höchstens 0,004). Der frühere Befund, dass das Netz mit Sun dort alle Verfahren ohne Netz schlägt, gilt mit `tsp_ucb` nicht mehr. Bei Strecke 60 ist `tsp_ucb` um 0,010 [0,002; 0,018] besser als `dit630+S60` (74 von 75 Paaren, 24 Dichten; eine `dit630+S60`-Mission endete bei D = 59,54).
 
 Die Intervalle berücksichtigen nicht, dass die Besten auf denselben Daten ausgewählt wurden. Bei AK darf die Zeile `D = 5` wegen fehlender bzw. sehr früher Erst-Fits (insbesondere `lawn`, Abweichung im Median 8,6 %) nicht als Rangfolge interpretiert werden (Abschnitt 8, Punkt 11).
 
@@ -122,7 +122,7 @@ Die Intervalle berücksichtigen nicht, dass die Besten auf denselben Daten ausge
 | `dit630@0` und `old500@0` gegen `+A25` | zuerst hier gefunden | **bestätigt**, 4 von 4 Tests, −3,33 bis −10,67 (p_Holm ≤ 0,00035) |
 | rohe Netze gegen `lin+A100`, Lawnmower, `igreedy` | explorativ | **9 von 12 bestätigt**, kein Widerspruch |
 | `gpmi1` gegen `igreedy`, `dit630@0`, `dit630+A25` | RBF: RMDT90 −19,0, −19,3, −26,3 (alle p_Holm = 0,00011). AK: vor beiden `dit630`-Armen, gegen `igreedy` +0,17 (p_Holm = 0,78) | RBF **bestätigt**: −18,3, −18,3, −24,0 (alle p_Holm = 0,00004). AK: nur gegen `dit630+A25` bestätigt (−10,7), gegen `dit630@0` nicht (−2,7, p_Holm = 0,34) |
-| `smc` gegen `dit630@0`, `lin+A100`, `igreedy` (ungeprüft) | 11 von 12 Tests signifikant: schlechter als `dit630@0` und `igreedy`, besser als `lin+A100` (bei AK nur in RMDT90) | nicht gelaufen |
+| `smc` gegen `dit630@0`, `lin+A100`, `igreedy` ([geprüft](reviews/e1_9_result_review_r1.md)) | 11 von 12 Tests signifikant: schlechter als `dit630@0` und `igreedy`, besser als `lin+A100` (bei AK nur in RMDT90) | eingereiht (E1.9-CONF) |
 
 Zu den neun bestätigten Vergleichen gehören beide Netze gegen den Lawnmower auf beiden Kerneln, beide gegen `lin+A100` bei RBF, `dit630@0` gegen `lin+A100` bei AK und der Vorsprung von `igreedy` vor beiden Netzen bei AK (+3,67). Bei RBF ist gegen `igreedy` kein Unterschied nachweisbar. (alles geprüft)
 
@@ -166,11 +166,11 @@ Median von E_truth bei Strecke 60 (geprüft):
 | `lin+A100` | 8,2 | 4,4 | **8,2** | 4,7 |
 | `dit630+A25` | 10,0 | 4,6 | 10,9 | 4,9 |
 | `igreedy` | 23,3 | 11,9 | 25,7 | 11,0 |
-| `tsp_ucb` (ungeprüft) | 7,9 | 4,0 | – | – |
-| `smc` (ungeprüft) | 8,7 | 5,5 | – | – |
+| `tsp_ucb` | 7,9 | 4,0 | – | – |
+| `smc` | 8,7 | 5,5 | – | – |
 | Lawnmower | 14,1 | 14,1 | 15,5 | 15,5 |
 
-- **`tsp_ucb` schafft beides:** Seine Bahn ist im Median etwa so ergodisch wie die von `dit630@0` (Faktor 0,94 [0,72; 1,05] bei RBF, 0,99 [0,52; 1,72] bei AK), und es rekonstruiert früher. (explorativ, ungeprüft, [08 §20](08_rq1_e1_1.md))
+- **`tsp_ucb` schafft beides:** Seine Bahn ist im Median etwa so ergodisch wie die von `dit630@0` (Faktor 0,94 [0,72; 1,05] bei RBF, 0,99 [0,52; 1,72] bei AK), und es rekonstruiert früher. (explorativ, [geprüft](reviews/e1_9_result_review_r1.md), [08 §20](08_rq1_e1_1.md))
 - **`gpmi1` zeigt den Unterschied am deutlichsten:** Bei RBF ist seine Bahn nur halb so ergodisch wie die von `dit630@0` (Faktor 2,10 [1,90; 2,42]), rekonstruiert aber 19 Einheiten früher — und reagiert bei festem RBF nicht einmal auf die gemessenen Dichtewerte, sondern plant rein aus Messorten und Kern (bei AK liegt es in `E_truth` dagegen auf Augenhöhe mit `dit630@0`, Faktor 0,98). Auf CONF25 sind die Faktoren fast gleich: 2,16 [1,89; 2,33] bei RBF und 1,00 bei AK.
 - **Woran liegt das?** 55 bis 70 % des quadrierten Hellinger-Fehlers entstehen im leeren Hintergrund. Ergodische Bahnen meiden ihn. `dit630@0` ist bei RBF auf dem Ziel selbst besser als `igreedy`, verliert aber im Hintergrund, den es lückenhafter vermisst. (explorativ, [08 §17](08_rq1_e1_1.md))
 
@@ -190,8 +190,8 @@ Bei sechs Kreishindernissen (E1.5, 1 200 VAL-Missionen, geprüft) ist keiner der
 | rohe Netze schlagen Lawnmower, meist auch `lin+A100` | mittel bis hoch | 9 von 12 Tests auf CONF25 bestätigt |
 | `gpmi1` gewinnt bei RBF | **hoch**, solange der GP zum Bewerten passt | 6 von 6 registrierten Tests auf VAL und auf CONF25 bestätigt und geprüft, bei RMDT90 auf 25 von 25 neuen Formen besser. Offen ist der Test mit falscher Längenskala (#151) |
 | `gpmi1` gewinnt bei AK gegen `dit630@0` | gering | auf VAL signifikant, auf CONF25 nicht bestätigt |
-| `tsp_ucb` rekonstruiert früher als `dit630@0` | mittel | großer Effekt auf beiden Kerneln (21 bis 23 von 24 Dichten), aber explorativ, nur VAL und ungeprüft. Bestätigung auf CONF25 vorgesehen |
-| `smc` ist kein stärkerer Gegner als die Netze | mittel | registriert, beide Kernel, nur VAL, ungeprüft |
+| `tsp_ucb` rekonstruiert früher als `dit630@0` | mittel | großer Effekt auf beiden Kerneln (21 bis 23 von 24 Dichten, VAL [geprüft](reviews/e1_9_result_review_r1.md)), aber explorativ und nur VAL. Bestätigung auf CONF25 (E1.9-CONF) ist geprüft und eingereiht |
+| `smc` ist kein stärkerer Gegner als die Netze | mittel | registriert, beide Kernel, nur VAL, [geprüft](reviews/e1_9_result_review_r1.md); CONF25 eingereiht |
 | kein Vorteil von `dit630+A25` gegen `lin+A100` | mittel | auf beiden Formsätzen kein Nachweis, aber keine Gleichwertigkeit gezeigt |
 | `dit630+S60` verbessert den rohen Start | mittel | großer Effekt, aber explorativ und nur VAL. Bestätigung (E1.6-Sun) ist eingereiht |
 | Rangfolge je Phase | gering bis mittel | beschreibend, nur VAL |
@@ -389,11 +389,11 @@ Neun Grundarchitekturen und 14 Varianten des neuen kleinen U-Nets (BB2) wurden m
 | fremde Formen | teilweise | RQ2 erledigt, RQ1 **offen** (E1.7) |
 | Fehlerfälle erklärt | erledigt | RQ1 vier Muster, RQ2 vor allem hohle Ringe |
 | alternative Erklärungen | erledigt, explorativ | Länge, Startposition und Auswahl geprüft. Ursachen sind nicht durch Eingriffe isoliert |
-| erwartete Baselines | erledigt, E1.9 ungeprüft | `gpmi1`, TSVEC, Sun, `smc`, `tsp_ucb` ([08 §20](08_rq1_e1_1.md)). CONF25 für `tsp_ucb` **offen** |
+| erwartete Baselines | erledigt (VAL geprüft) | `gpmi1`, TSVEC, Sun, `smc`, `tsp_ucb` ([08 §20](08_rq1_e1_1.md)). CONF25 für `tsp_ucb`/`smc` eingereiht (E1.9-CONF) |
 | Effektgrößen, Mehrfachtests | erledigt | Holm je registrierter Familie, der Rest ist als explorativ markiert |
 | Reproduzierbarkeit | erledigt | Abschnitt 12 |
 
-Der Code aller offenen Läufe ist geprüft. Sie sind eingereiht (`ext_sequence.ps1`) und starten von selbst.
+Der Code aller offenen Läufe ist geprüft. Sie sind eingereiht (`ext_sequence.ps1`, `e1_9_conf_chain.ps1`, `e1_s2_gpmi_chain.ps1`) und starten von selbst.
 
 ## 10 Prüfstatus
 
@@ -403,8 +403,8 @@ Der Code aller offenen Läufe ist geprüft. Sie sind eingereiht (`ext_sequence.p
 | E1.1 mit fünf Seeds, E_truth, Runden und Information | geprüft: [Hauptlauf](reviews/e1_1_result_review_r1.md), [Seeds](reviews/e1_1_s5_review_r1.md), [E_truth](reviews/e1_1e_review_r1.md), [Runden](reviews/e1_1f_result_review_r1.md), [AK-Kontrolle](reviews/ak_refit_control_review_r1.md) |
 | E1.4, E1.5, E1.6, E1.8 | geprüft: [E1.4](reviews/e1_4_result_review_r1.md), [E1.5](reviews/e1_5_result_review_r1.md), [E1.6](reviews/e1_6_result_review_r1.md), [E1.8 und V3](reviews/v3_e18_result_review_r1.md) |
 | `gpmi1` auf CONF25 (E1.8-CONF) | geprüft: [Implementierung](reviews/e1_8_conf_implementation_r1.md), [Ergebnis](reviews/e1_8_conf_result_review_r1.md) |
-| E1.9 (`smc`, `tsp_ucb`) samt Folgen in 1 und 3 | **ungeprüft**, registrierte Tests vom Autor ohne das Auswertungsmodul nachgerechnet |
-| Tabelle in 3.1 für `gpmi1`/Sun nach Runden, Phasentabelle 3.2, Abbildung 3.1 | [beschreibend geprüft](reviews/final_report_144_review_r1.md) |
+| E1.9 (`smc`, `tsp_ucb`) samt Folgen in 1 und 3 | geprüft: [Ergebnis](reviews/e1_9_result_review_r1.md) (VAL; `smc` registriert, `tsp_ucb` explorativ); [E1.9-CONF Implementierung](reviews/e1_9_conf_implementation_r1.md) freigegeben |
+| Tabelle in 3.1 für `gpmi1`/Sun nach Runden, Phasentabelle 3.2, Abbildung 3.1 | [beschreibend geprüft](reviews/final_report_144_review_r1.md), Ergänzung um E1.9 (28 Verfahren) [geprüft](reviews/e1_9_result_review_r1.md) |
 | Mechanismus und räumliche Zerlegung zu RQ1 | [explorativ geprüft](reviews/e1_mechanism_review_r1.md) |
 | RQ2-Hauptauswertung, E2.7, TSVEC | geprüft: [Haupt](reviews/e2_main_result_review_r1.md), [E2.7](reviews/e2_7_result_review_r2.md), [TSVEC](reviews/e2_1t_result_review_r1.md), [Spitzentest](reviews/e2_7p_result_review_r1.md), [R\*-Drift](reviews/e2_0b_drift_review_r1.md), [Referenzhülle](reviews/p9_reference_hull_review_r1.md) |
 | E2.3, E2.6, E2.8 | geprüft: [E2.3](reviews/e2_3_obs_result_review_r1.md), [E2.6 Qualität](reviews/e2_6_result_review_r1.md), [E2.6 Zeit und E2.8](reviews/e2_6_clean_e2_8_result_review_r1.md) |
@@ -412,7 +412,7 @@ Der Code aller offenen Läufe ist geprüft. Sie sind eingereiht (`ext_sequence.p
 | RQ3 | geprüft: [Archive](reviews/w5a_review_r1.md), [C2 bis C29](reviews/rq3_open_claims_review_r1.md), [C21 bis C27](reviews/rq3_c21_c27_review_r1.md), [C18 und C30](reviews/teachers_c18_c30_review_r1.md) |
 | Zusatzprüfungen nach §7a | explorativ geprüft: [Familien und Fehlerfälle](reviews/section7a_families_failures_review_r1.md), [andere Metriken](reviews/section7a_nonfourier_panels_review_r1.md), [alternative Erklärungen](reviews/section7a_alt_explanations_review_r1.md), [Seeds](reviews/section7a_seed_rq2_figures_review_r1.md), [Archiv-Replay](reviews/e1_2_archive_replay_review_r1.md), [Planlücken](reviews/plan_gaps_audit_review_r1.md) |
 | W8-Vorauswahl | geprüft: [Rechenweg](reviews/w8_report_analysis_review_r1.md), [Modelle](reviews/w8_backbones_review_antigravity_r1.md), [Diagnose](reviews/w8_diagnostics_review_r1.md), [Varianten und Auswahl](reviews/w8_axis_screen_result_review_r1.md). Volle Trainings eingereiht, Ergebnisprüfung danach |
-| Code der Zusatzläufe und Aufräumskript `#145` | geprüft: [E2.6-Zeit, E2.8, E1.9](reviews/extension_implementation_136_r1.md), [E1.7, S1 bis S8](reviews/e1_sens_implementation_r1.md), [E1.6-Sun](reviews/turnkey_pipelines_review_r1.md), [Startskripte und `#145`](reviews/ext_and_prune_review_r1.md) |
+| Code der Zusatzläufe und Aufräumskript `#145` | geprüft: [E2.6-Zeit, E2.8, E1.9](reviews/extension_implementation_136_r1.md), [E1.7, S1 bis S8](reviews/e1_sens_implementation_r1.md), [E1.6-Sun](reviews/turnkey_pipelines_review_r1.md), [S2 für gpmi1](reviews/e1_s2_gpmi_implementation_r1.md), [E1.9-CONF](reviews/e1_9_conf_implementation_r1.md), [Startskripte und `#145`](reviews/ext_and_prune_review_r1.md) |
 | dieser Bericht | ältere Fassung vor E1.6 [geprüft](reviews/final_draft_review_r1.md), diese gekürzte Zwischenfassung inkl. Langfassungs-Abgleich nach Korrekturen [geprüft](reviews/final_report_condensed_review_r1.md) ([Detailnachrechnung](reviews/final_report_144_review_r1.md)); Endfassung nach W8/Zusatzläufen offen |
 
 Zwischen den Agenten gibt es keinen ungelösten Widerspruch.

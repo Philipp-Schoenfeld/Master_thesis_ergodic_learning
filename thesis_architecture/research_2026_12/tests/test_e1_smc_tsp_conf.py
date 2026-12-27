@@ -148,3 +148,51 @@ def test_unpaired_missions_are_refused():
     del v['rbf', 'igreedy']['last']['s3', 1]
     with pytest.raises(ValueError, match='unpaired'):
         cf.contrast(v, 'rbf', 'tsp_ucb', 'igreedy', 'RMDT90', {}, 50)
+
+
+@needs_runs
+def test_with_sun_branch_evaluates_all_three_families(monkeypatch, tmp_path):
+    read_run, read_csv, arclen = cf.fac.read_run, cf.base.read_csv, cf.gc.mission_e_arclen_60
+    sun_map = {'dit630@0': 'dit630+S60'}
+
+    def fake_run(run):
+        if run == RUN:
+            man, cfg, ms, hz = copy.deepcopy(read_run('e1_6_conf'))
+            man['identity']['config']['extension'] = cf.runner_extension()
+            return man, cfg, relabel(ms), relabel(hz)
+        if run == 'e1_6_sun_conf':
+            man, cfg, ms, hz = copy.deepcopy(read_run('e1_6_conf'))
+            man['identity']['config']['extension'] = dict(version='blind_extensions_v1')
+            return (man, cfg,
+                    [dict(r, method=sun_map[r['method']]) for r in ms if r['method'] in sun_map],
+                    [dict(r, method=sun_map[r['method']]) for r in hz if r['method'] in sun_map])
+        return read_run(run)
+
+    def fake_csv(path):
+        s = str(path)
+        if RUN in s:
+            return relabel(read_csv(Path(s.replace(RUN, 'e1_6_conf'))))
+        if 'e1_6_sun_conf' in s:
+            return [dict(r, method=sun_map[r['method']])
+                    for r in read_csv(Path(s.replace('e1_6_sun_conf', 'e1_6_conf'))) if r['method'] in sun_map]
+        return read_csv(path)
+
+    def fake_arclen(run_dir, missions, coeffs):
+        if run_dir.name == RUN:
+            back = {v: k for k, v in RELABEL.items()}
+            ms = [dict(m, method=back[m['method']]) for m in missions if m['shape'] == missions[0]['shape']]
+            return {(k, RELABEL[m]): d for (k, m), d in arclen(run_dir.with_name('e1_6_conf'), ms, coeffs).items()}
+        if run_dir.name == 'e1_6_sun_conf':
+            ms = [dict(m, method='dit630@0') for m in missions if m['shape'] == missions[0]['shape']]
+            return {(k, 'dit630+S60'): d for (k, m), d in arclen(run_dir.with_name('e1_6_conf'), ms, coeffs).items()}
+        return arclen(run_dir, [m for m in missions if m['shape'] == missions[0]['shape']], coeffs)
+
+    monkeypatch.setattr(cf.fac, 'read_run', fake_run)
+    monkeypatch.setattr(cf.base, 'read_csv', fake_csv)
+    monkeypatch.setattr(cf.gc, 'mission_e_arclen_60', fake_arclen)
+    monkeypatch.setattr(cf, 'sun_ready', lambda: True)
+    assert cf.main(['analyse', '--out', str(tmp_path), '--n_boot', '200']) == 0
+    fam = read_csv(tmp_path / 'e19_conf_families.csv')
+    sun_rows = [r for r in fam if r['family'] == 'sun']
+    assert len(fam) == 28 and len(sun_rows) == 4 and {r['family_size'] for r in sun_rows} == {2}
+    assert any(r['method'] == 'dit630+S60' for r in read_csv(tmp_path / 'e19_conf_rates.csv'))
