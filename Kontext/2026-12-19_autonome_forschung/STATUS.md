@@ -4,6 +4,13 @@ Letzter Tagesbericht: [26.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-26.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 27.12.2026 05:25 MEZ · Claude Code · E1.8-CONF geprüft und eingereiht
+
+- **Stärkste Baseline auf neuen Formen:** Der Lauf von `gpmi1` auf CONF25 ist [unabhängig geprüft](reviews/e1_8_conf_implementation_r1.md) und eingereiht (150 Missionen, rund 55 Minuten GPU). Er startet, sobald das laufende W8-Training `GF2` fertig ist. Ergebnis etwa 07:00 Uhr.
+- **W8-Achsen:** Lauf 10 von 14 bei Update 10.059 von 13.320. Ende durch den Zwischenlauf etwa eine Stunde später, grob 12:30 bis 13:00 Uhr. Danach folgen Auswahl, Speicherbereinigung und Zusatzläufe.
+- **W8-Volltrainings:** noch nicht gestartet, Ende weiterhin etwa 10.01.2027.
+- **Speicher:** 48,3 GiB frei auf C:. Keine Probleme.
+
 ## 27.12.2026 05:12 MEZ · Antigravity · Nichtautor-Reviews (`#142/#143`, `#144`, `#145`) freigegeben & `E1.8-CONF` (`gpmi1` CONF25) präregistriert
 
 - **Startskripte (`#142/#143`) und `#145` nach zwei Korrekturen [unabhängig freigegeben](reviews/ext_and_prune_review_r1.md):**

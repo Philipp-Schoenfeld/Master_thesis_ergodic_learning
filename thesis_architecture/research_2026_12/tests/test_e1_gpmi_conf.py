@@ -62,6 +62,11 @@ def test_directional_confirmation_and_short_window_guard():
     assert expl[('ak', 'gpmi1_vs_old500@0', 'H_mean')]['short_window_missions'] == 3
     assert expl[('ak', 'gpmi1_vs_old500@0', 'H_mean')]['p_two'] == 1.0
     assert expl[('ak', 'gpmi1_vs_old500@0', 'H_60')]['p_two'] == 1.0
+    # The guard follows the window: H_late (41-60) is cut, H_early and H_mid are complete
+    assert expl[('ak', 'gpmi1_vs_old500@0', 'H_late')]['p_two'] == 1.0
+    for e in ('H_early', 'H_mid'):
+        row = expl[('ak', 'gpmi1_vs_old500@0', e)]
+        assert row['short_window_missions'] == 0 and row['p_two'] < 0.05
 
 
 def test_protocol_check_rejects_wrong_shape_set():

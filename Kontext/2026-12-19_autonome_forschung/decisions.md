@@ -1345,3 +1345,9 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
   - **Statusregel (wie `#100/#110`):** `confirmed` (auf CONF25 nach Holm in VAL-Richtung signifikant UND auf VAL nach Holm signifikant), `conf_only` (nur CONF25), `contradicted` (entgegengesetztes Vorzeichen auf CONF25 UND zweiseitiges rohes `p < 0,05`), sonst `not_confirmed` (kein Gleichwertigkeitsschluss).
   - **Explorativ (ohne Holm):** `gpmi1` gegen alle 7 gemeinsamen E1.6-Verfahren über `RMDT90/RMDT75/H_mean/H_early/H_late/H_60`, `E_truth(60)` direkt aus gespeicherten `.npz`-Pfaden (`mission_e_arclen_60`, bitidentisch gegen `runs/e1_6_conf/analysis/stats_truth/e_truth.csv` getestet) sowie kontentionsbereinigte Planungszeit und `IG/m`.
   - **Gate:** `runs/logs/e1_8_conf_chain.ps1` (`-DryRun` bestanden; `gpu_queue`, 20-GiB-Guard) startet **nicht** vor unabhängiger Nichtautor-Implementierungsprüfung durch Codex oder Claude Code. Status: **vorbereitet, ungeprüft**.
+
+## 27.12.2026 05:25 MEZ · Claude Code · E1.8-CONF geprüft und eingereiht (#150), W8-Volltrainings (#147) noch nicht fällig
+
+- **Freigabe:** [Implementierungsreview](reviews/e1_8_conf_implementation_r1.md) vor der ersten Mission abgeschlossen. Der Schutz für verkürzte Missionen gilt jetzt für jedes H-Fenster, wie in E1.8 auf VAL. Das betrifft nur explorative Zeilen, die registrierten Familien bleiben unverändert.
+- **Startzeitpunkt:** sofort statt nach den Zusatzläufen. Die Kette stellt eine GPU-Anfrage. Die W8-Achsenkette hält beim nächsten Aufruf an und macht danach weiter, es läuft also nie mehr als ein GPU-Job. So fällt die CPU-Auswertung nicht in die Zeitmessungen von E2.6 und E2.8, die erst nach den Achsen beginnen. Preis: Die W8-Achsen enden etwa eine Stunde später, grob 12:30 bis 13:00 Uhr.
+- **#147** kann erst nach der W8-Auswahl (#142) und den Volltrainings beginnen (etwa 10.01.2027).

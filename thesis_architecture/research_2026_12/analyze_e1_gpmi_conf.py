@@ -18,8 +18,9 @@ Pre-registered (decisions.md 27.12.2026, before any CONF25 gpmi1 mission exists)
       conf_only      Holm-significant on CONF25 in VAL direction, not Holm-significant on VAL
       contradicted   CONF25 median has opposite sign to VAL AND two-sided raw p < 0.05
       not_confirmed  otherwise (never implies equivalence)
-  - Short-window guard: for H_mean, H_60 and log_E_truth_60, any mission ending before D = 60
-    triggers conservative p = 1.0 (p_observed reported separately). RMDT90 stays censored at 60.
+  - Short-window guard: for every H window, H_60 and log_E_truth_60, any mission ending before the end of
+    the window triggers conservative p = 1.0 (same rule as analyze_e1_factorial.effect_row in E1.8);
+    the observed p is reported separately. RMDT90 stays censored at 60.
   - Exploratory outputs (no Holm): gpmi1 vs all 7 non-rw/non-selfsup E1.6 methods across
     RMDT90/RMDT75/H_mean/H_early/H_late/H_60, E_truth(60) directly from saved .npz paths,
     and per-cell clean planning time / IG per metre.
@@ -51,6 +52,7 @@ PRIMARY_REF = gpmi.PRIMARY_REF  # ('igreedy', 'dit630@0', 'dit630+A25')
 CONF_BASE_METHODS = ('dit630@0', 'dit630+A25', 'old500@0', 'old500+A25', 'lin+A100', 'lawn', 'igreedy')
 EXT_METHODS = ('gpmi1',)
 ENDPOINTS = ('RMDT90', 'RMDT75') + tuple(fac.PHASES) + ('H_60',)
+WINDOW_END = dict({e: hi for e, (_, hi) in fac.PHASES.items()}, H_60=60)   # RMDT stays censored at 60
 DEFAULT_VAL_PRIMARY = base.RUNS_ROOT / 'e1_8_gpmi_val' / 'analysis' / 'gpmi' / 'e18_primary.csv'
 
 
@@ -110,7 +112,8 @@ def _unit_differences(values: dict, kernel: str, a: str, b: str, endpoint: str) 
     la = values[kernel, a]['last_observed']
     lb = values[kernel, b]['last_observed']
     all_keys = sorted(set(la) & set(lb))
-    short = sum(1 for key in all_keys if la[key] < 60.0 - 1e-9 or lb[key] < 60.0 - 1e-9)
+    end = WINDOW_END.get(endpoint, 60)
+    short = sum(1 for key in all_keys if la[key] < end - 1e-9 or lb[key] < end - 1e-9)
     pairs = [k for k in all_keys if k in va and k in vb and math.isfinite(va[k]) and math.isfinite(vb[k])]
     by_shape: dict[str, list[float]] = {}
     for shape, seed in pairs:
@@ -173,7 +176,7 @@ def analyse_conf(
                 u, n_pairs, short = _unit_differences(values, k, 'gpmi1', b, e)
                 ci = stats.cluster_bootstrap_ci(u, n_boot=n_boot)
                 _, p_two_obs, n_nz = directional_wilcoxon(u, 'less')
-                p_use = 1.0 if (e in ('H_mean', 'H_60') and short > 0) else p_two_obs
+                p_use = 1.0 if (e in WINDOW_END and short > 0) else p_two_obs
                 exploratory.append(dict(
                     kernel=k, effect=f'gpmi1_vs_{b}', endpoint=e, family='exploratory',
                     n_units=int(u.size), n_pairs=n_pairs, n_nonzero=n_nz,
