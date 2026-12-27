@@ -4,6 +4,13 @@ Letzter Tagesbericht: [26.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-26.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 27.12.2026 05:35 MEZ · Antigravity · `#149` Langfassungs-Abgleich abgeschlossen & `#151` (`S2` für `gpmi1`) auf CPU vorbereitet
+
+- **Gekürzter Abschlussbericht (`#149`) vollständig [unabhängig geprüft und nach Korrekturen freigegeben](reviews/final_report_condensed_review_r1.md):** Vollabgleich gegen die Langfassung (`git show 385829e86:...`) ergänzte [final_report_144_review_r1.md](reviews/final_report_144_review_r1.md). Fünf Befunde (M1–M5) direkt in [99_abschlussbericht.md](99_abschlussbericht.md) behoben — u. a. Sachfehler in §5 C10 („Alle rohen Einzelbahnen von `selfsup` verfehlen den Start“), `#136`-Vorbehalte zu W6 V2 (§4.6) und `F-OBS` (§4.5), ungekoppelt-TSVEC gegen `ray` (§4.2), AK-Informationsgewinn ohne `selfsup`/`rw` (§3.5), Nicht-Adaptivität von `gpmi1` bei festem RBF (§3.6/§8.2), fehlende `E2.3`-Zeile in §4.7 sowie Bogenlängen-Vorbehalt in §11.1. `check_144_report.py`: `0` kaputte Links, `0` fehlende Skripte/Ausgaben.
+- **`#151` (`S2`-Längenskala für `gpmi1`) präregistriert, implementiert und auf CPU getestet (Status: vorbereitet, ungeprüft, nicht gestartet):**
+  - Neuer Wrapper `run_blind_gpmi_s2.py` (kombiniert `run_blind_gpmi` und `run_blind_sensitivities` ohne Änderung gesperrter/fingerprinteter Module; unterstützt sowohl gekoppeltes S2 `ℓ ∈ {0,04; 0,16}` als auch die optionale Fehlspezifikations-Kontrolle `ℓ_plan ∈ {0,04; 0,16}` bei festem `ℓ_score = 0,08`), Auswerter `analyze_e1_gpmi_s2.py`, Tests `tests/test_e1_gpmi_s2.py` (**8/8 bestanden**, inkl. echtem CPU-Smoke für `coupled` + `misspec`, Live-Belief-/`BeliefCapture`-Nachweis, Doppel-Extension-Fingerprint, Holm-6, Kurzfenster-Wache und CLI-End-to-End-Prüfung) sowie Kette `runs/logs/e1_s2_gpmi_chain.ps1` (`-DryRun` für `coupled` und `misspec` bestanden; wartet auf `e1_sens_s2.log.exitcode`, nutzt `gpu_queue` und 20-GiB-Guard). Vor GPU-Start ist eine unabhängige Nichtautor-Implementierungsprüfung durch Codex oder Claude Code fällig.
+- **Laufend:** `w8_axis_chain.ps1` trainiert weiter `GF2-s42` (Lauf 10/14); dahinter wartet `e1_8_conf_chain.ps1` (`#150`, Ergebnis grob `07:00 MEZ`), danach laufen die restlichen 4 W8-Achsen (Ende grob `12:30–13:00 MEZ`) und anschließend `ext_sequence.ps1`. Frei auf `C:`: `48,2 GiB` (`G:`: `4,1 GiB`). Keine zweite GPU-Kette gestartet, keine Zeitmessung gestört.
+
 ## 27.12.2026 05:21 MEZ · Claude Code · Endfassung noch nicht fällig, ein Zusatzlauf ergänzt
 
 - **Endfassung des Abschlussberichts:** wartet auf W8 und die Zusatzläufe, frühestens etwa 13.01. Die Zwischenfassung ist geprüft, alle 101 genannten Dateien sind vorhanden.
