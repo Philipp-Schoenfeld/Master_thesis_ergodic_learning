@@ -48,3 +48,16 @@ def test_apply_refuses_before_the_chain_ends(tmp_path, monkeypatch):
     with pytest.raises(SystemExit, match='axis chain'):
         ps.main(['--apply', '--report', str(tmp_path / 'r.csv')])
     assert f.exists()
+
+
+def test_apply_refuses_while_timing_runs_and_guards_e28(tmp_path, monkeypatch):
+    assert 'run_particle_sensitivity' in ps.TIMING
+    f = touch(tmp_path / 'w8_smoke/a/checkpoint_last.pt')
+    monkeypatch.setattr(ps, 'RUNS', tmp_path)
+    monkeypatch.setattr(ps, 'collect', lambda runs: [(f, 1, 'w8_smoke')])
+    monkeypatch.setattr(ps, 'tracked', lambda runs: set())
+    monkeypatch.setattr(ps, 'chain_finished', lambda runs: True)
+    monkeypatch.setattr(ps, 'timing_running', lambda: True)
+    with pytest.raises(SystemExit, match='timing'):
+        ps.main(['--apply', '--report', str(tmp_path / 'r.csv')])
+    assert f.exists()

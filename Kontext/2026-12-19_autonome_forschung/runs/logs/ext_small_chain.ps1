@@ -25,8 +25,9 @@ elseif ($Stage -eq 'e28') {
   $jobs += @{id = 'e2_8_particles_val'; n = 600; args = @("$code/run_particle_sensitivity.py", 'sweep', '--max_minutes', '90')}
   $jobs += @{id = 'e2_8_variance_val'; n = 300; args = @("$code/run_particle_sensitivity.py", 'variance', '--max_minutes', '60')}
   $jobs += @{id = 'e2_8_timing_val'; n = 240; args = @("$code/run_particle_sensitivity.py", 'timing', '--max_minutes', '60')}
-  $post = @(, @("$code/run_particle_sensitivity.py", 'analyze', '--sweep_run', 'e2_8_particles_val',
-                '--variance_run', 'e2_8_variance_val', '--timing_run', 'e2_8_timing_val', '--out', "$k/e2_8_particles"))
+  $post = @(, @("$code/run_particle_sensitivity.py", 'analyze', '--sweep_run', "$k/runs/e2_8_particles_val",
+                '--variance_run', "$k/runs/e2_8_variance_val", '--timing_run', "$k/runs/e2_8_timing_val",
+                '--out', "$k/e2_8_particles"))
 }
 else {
   $jobs += @{id = 'e1_9_smc_tsp_val'; n = 300; args = @("$code/run_blind_smc_tsp.py", '--methods', 'smc,tsp_ucb',

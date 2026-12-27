@@ -1,6 +1,6 @@
 # Abschlussbericht: Active Sensing und gelernter ergodischer Prior
 
-**Zwischenstand vom 27.12.2026.** RQ1, RQ2 und RQ3 sind beantwortet. Offen sind die Architekturstudie W8 und zwölf Zusatzläufe, sie laufen bis etwa 10.01.2027. Die Endfassung folgt danach. Diese gekürzte Fassung ist noch **nicht unabhängig geprüft**. Die zugrunde liegenden Ergebnisse sind es, soweit nicht anders vermerkt (Abschnitt 10). Die ausführliche Vorgängerfassung steht in Git (Commit `385829e86`).
+**Zwischenstand vom 27.12.2026.** RQ1, RQ2 und RQ3 sind beantwortet. Offen sind die Architekturstudie W8 und zwölf Zusatzläufe, sie laufen bis etwa 10.01.2027. Die Endfassung folgt danach. Diese gekürzte Zwischenfassung ist nach kleinen Korrekturen [unabhängig geprüft](reviews/final_report_144_review_r1.md); die Endfassung nach W8 und den Zusatzläufen bleibt erneut zu prüfen. Die zugrunde liegenden Ergebnisse sind geprüft, soweit nicht anders vermerkt (Abschnitt 10). Die ausführliche Vorgängerfassung steht in Git (Commit `385829e86`).
 
 - **geprüft:** Ein anderer Agent hat Zahlen und Deutung freigegeben.
 - **explorativ:** nicht vorab registriert oder nicht für Mehrfachtests korrigiert. Als Hinweis lesen, nicht als Beleg.
@@ -20,7 +20,7 @@
 - **25 Adam-Schritte machen die Rekonstruktion schlechter**, obwohl sie das Planungsziel verbessern. (auf CONF25 bestätigt)
 - **Sun FM-Stein ist der einzige Löser, der den gelernten Start weiter verbessert.** Er kostet rund 2,4 s statt 0,25 s Planung je Runde. (explorativ, nur VAL)
 
-**Hilft Ergodizität?** Die Netze decken die wahre Verteilung viel besser ab als `igreedy` (Fehler `E_truth` um den Faktor 0,34 bis 0,43 kleiner). Das führt aber nicht automatisch zu einer besseren Rekonstruktion. Über acht Verfahren hängen beide Größen kaum zusammen (Rangkorrelation 0,02 bis 0,15). (geprüft, auf CONF25 bestätigt)
+**Hilft Ergodizität?** Die Netze decken die wahre Verteilung viel besser ab als `igreedy` (Fehler `E_truth` beim 0,34- bis 0,43-Fachen von `igreedy` in den drei auf CONF25 bestätigten Vergleichen). Das führt aber nicht automatisch zu einer besseren Rekonstruktion. Über acht Verfahren hängen beide Größen kaum zusammen (Rangkorrelation 0,02 bis 0,15). (geprüft, auf CONF25 bestätigt)
 
 ### RQ2 · Wert des gelernten Priors
 
@@ -81,13 +81,13 @@ VAL, 24 Dichten, drei Seeds, sortiert nach AK:
 | Lawnmower | 0,62 | 48,0 | 9,5 | 0,04 | 59,5 | 11,9 |
 | Random Walk | 0,44 | 55,7 | 11,4 | 0,08 | 59,7 | 12,0 |
 
-Die Mittelwerte unterschätzen den Abstand schwacher Verfahren, weil nicht erholte Läufe mit dem Grenzwert zählen. AK und RBF haben eigene Referenzen und sind untereinander nicht direkt vergleichbar.
+Die Mittelwerte unterschätzen den Abstand schwacher Verfahren, weil nicht erholte Läufe mit dem Grenzwert zählen. `erholt` und `RMDT90` gelten am Streckenhorizont `D = 60`, `Runden` (`RMRT90`) an den beobachteten Rundenenden bis `K = 12` (bei `dit630+S60` mit AK führt eine bei `D = 59,54` endende Mission zu `0,93` bei `D = 60` gegenüber `0,94` bei `K = 12`). AK und RBF haben eigene Referenzen und sind untereinander nicht direkt vergleichbar.
 
 **Auf CONF25** (acht Verfahren, ohne `gpmi1` und Sun) wiederholt sich das Bild. `igreedy` erreicht mit AK RMDT90 34,1 [30,1; 38,3] und 7,2 Runden, `dit630@0` 37,4 und 7,9. Mit RBF liegen `igreedy` (50,2), `old500@0` (50,7) und `dit630@0` (51,5) dicht beisammen. (geprüft)
 
 ### 3.2 Welches Verfahren ist in welcher Phase am besten?
 
-Die Tabelle nennt das Verfahren mit dem kleinsten medianen Fehler unter 26 Verfahren aus E1.1, E1.4 und E1.8. **Fett:** Das Intervall des Abstands zum Zweitplatzierten schließt null aus. (explorativ, noch nicht geprüft)
+Die Tabelle nennt das Verfahren mit dem kleinsten medianen Fehler unter 26 Verfahren aus E1.1, E1.4 und E1.8. **Fett:** Das Intervall des Abstands zum Zweitplatzierten schließt null aus. (explorativ, [geprüft](reviews/final_report_144_review_r1.md))
 
 | Strecke (etwa Runde) | RBF | AK |
 |---|---|---|
@@ -105,7 +105,7 @@ Die Tabelle nennt das Verfahren mit dem kleinsten medianen Fehler unter 26 Verfa
 - **Mit RBF ab Strecke 20** hat `gpmi1` den kleinsten Fehler. Das beste gelernte Verfahren (`dit630+S60`) liegt dort um 0,012 bis 0,016 im Hellinger-Abstand dahinter und gewinnt höchstens auf 4 von 24 Dichten.
 - **Mit AK bei Strecke 20 bis 45** führt `dit630+S60` vor dem besten Verfahren ohne Netz, bei Strecke 30 auf 23 von 24 Dichten. Der Abstand ist mit 0,005 bis 0,018 klein. Bei Strecke 60 liegt `igreedy` wieder vorn.
 
-Die Intervalle berücksichtigen nicht, dass die Besten auf denselben Daten ausgewählt wurden.
+Die Intervalle berücksichtigen nicht, dass die Besten auf denselben Daten ausgewählt wurden. Bei AK darf die Zeile `D = 5` wegen fehlender bzw. sehr früher Erst-Fits (insbesondere `lawn`, Abweichung im Median 8,6 %) nicht als Rangfolge interpretiert werden (Abschnitt 8, Punkt 11).
 
 ### 3.3 Registrierte Vergleiche
 
@@ -160,7 +160,7 @@ Median von E_truth bei Strecke 60 (geprüft):
 | `igreedy` | 23,3 | 11,9 | 25,7 | 11,0 |
 | Lawnmower | 14,1 | 14,1 | 15,5 | 15,5 |
 
-- **`gpmi1` zeigt den Unterschied am deutlichsten:** Bei RBF ist seine Bahn nur halb so ergodisch wie die von `dit630@0` (Faktor 2,10 [1,90; 2,42]), rekonstruiert aber 19 Einheiten früher.
+- **`gpmi1` zeigt den Unterschied am deutlichsten:** Bei RBF ist seine Bahn nur halb so ergodisch wie die von `dit630@0` (Faktor 2,10 [1,90; 2,42]), rekonstruiert aber 19 Einheiten früher (bei AK liegt es in `E_truth` dagegen auf Augenhöhe mit `dit630@0`, Faktor 0,98).
 - **Woran liegt das?** 55 bis 70 % des quadrierten Hellinger-Fehlers entstehen im leeren Hintergrund. Ergodische Bahnen meiden ihn. `dit630@0` ist bei RBF auf dem Ziel selbst besser als `igreedy`, verliert aber im Hintergrund, den es lückenhafter vermisst. (explorativ, [08 §17](08_rq1_e1_1.md))
 
 **Folge:** Soll die Verteilung abgefahren werden, sind die Netze stark. Soll sie rekonstruiert werden, hilft ein Kriterium für Unsicherheit mehr.
@@ -385,7 +385,7 @@ Alle offenen Läufe sind geprüft, eingereiht (`ext_sequence.ps1`) und starten n
 | Forschungsplan, Literatur, Aufräumen, CONF25 | geprüft: [Plan](reviews/plan_review_r2.md), [Literatur](reviews/related_work_crosscheck_r1.md), [Aufräumen](reviews/w2_cleanup_review_r1.md), [CONF25](reviews/conf25_review_r1.md) |
 | E1.1 mit fünf Seeds, E_truth, Runden und Information | geprüft: [Hauptlauf](reviews/e1_1_result_review_r1.md), [Seeds](reviews/e1_1_s5_review_r1.md), [E_truth](reviews/e1_1e_review_r1.md), [Runden](reviews/e1_1f_result_review_r1.md), [AK-Kontrolle](reviews/ak_refit_control_review_r1.md) |
 | E1.4, E1.5, E1.6, E1.8 | geprüft: [E1.4](reviews/e1_4_result_review_r1.md), [E1.5](reviews/e1_5_result_review_r1.md), [E1.6](reviews/e1_6_result_review_r1.md), [E1.8 und V3](reviews/v3_e18_result_review_r1.md) |
-| **Tabelle in 3.1 für `gpmi1`/Sun nach Runden, Phasentabelle 3.2, Abbildung 3.1** | **ungeprüft**, neu am 27.12. |
+| Tabelle in 3.1 für `gpmi1`/Sun nach Runden, Phasentabelle 3.2, Abbildung 3.1 | [beschreibend geprüft](reviews/final_report_144_review_r1.md) |
 | Mechanismus und räumliche Zerlegung zu RQ1 | [explorativ geprüft](reviews/e1_mechanism_review_r1.md) |
 | RQ2-Hauptauswertung, E2.7, TSVEC | geprüft: [Haupt](reviews/e2_main_result_review_r1.md), [E2.7](reviews/e2_7_result_review_r2.md), [TSVEC](reviews/e2_1t_result_review_r1.md), [Spitzentest](reviews/e2_7p_result_review_r1.md), [R\*-Drift](reviews/e2_0b_drift_review_r1.md), [Referenzhülle](reviews/p9_reference_hull_review_r1.md) |
 | E2.3, E2.6 | geprüft: [E2.3](reviews/e2_3_obs_result_review_r1.md), [E2.6](reviews/e2_6_result_review_r1.md). Die Zeitwerte aus E2.6 bleiben gesperrt |
@@ -393,8 +393,8 @@ Alle offenen Läufe sind geprüft, eingereiht (`ext_sequence.ps1`) und starten n
 | RQ3 | geprüft: [Archive](reviews/w5a_review_r1.md), [C2 bis C29](reviews/rq3_open_claims_review_r1.md), [C21 bis C27](reviews/rq3_c21_c27_review_r1.md), [C18 und C30](reviews/teachers_c18_c30_review_r1.md) |
 | Zusatzprüfungen nach §7a | explorativ geprüft: [Familien und Fehlerfälle](reviews/section7a_families_failures_review_r1.md), [andere Metriken](reviews/section7a_nonfourier_panels_review_r1.md), [alternative Erklärungen](reviews/section7a_alt_explanations_review_r1.md), [Seeds](reviews/section7a_seed_rq2_figures_review_r1.md), [Archiv-Replay](reviews/e1_2_archive_replay_review_r1.md), [Planlücken](reviews/plan_gaps_audit_review_r1.md) |
 | W8-Backbones | [Rechenweg](reviews/w8_report_analysis_review_r1.md), [Modelle](reviews/w8_backbones_review_antigravity_r1.md) und [Diagnose](reviews/w8_diagnostics_review_r1.md) geprüft. Varianten, Volltrainings und Ergebnisreview offen |
-| Code der Zusatzläufe | geprüft: [E2.6-Zeit, E2.8, E1.9](reviews/extension_implementation_136_r1.md), [E1.7, S1 bis S8](reviews/e1_sens_implementation_r1.md), [E1.6-Sun](reviews/turnkey_pipelines_review_r1.md). Startskripte ungeprüft |
-| dieser Bericht | ältere Fassung vor E1.6 [geprüft](reviews/final_draft_review_r1.md), diese Fassung **ungeprüft** |
+| Code der Zusatzläufe und Aufräumskript `#145` | geprüft: [E2.6-Zeit, E2.8, E1.9](reviews/extension_implementation_136_r1.md), [E1.7, S1 bis S8](reviews/e1_sens_implementation_r1.md), [E1.6-Sun](reviews/turnkey_pipelines_review_r1.md), [Startskripte und `#145`](reviews/ext_and_prune_review_r1.md) |
+| dieser Bericht | ältere Fassung vor E1.6 [geprüft](reviews/final_draft_review_r1.md), diese Zwischenfassung nach Korrekturen [geprüft](reviews/final_report_144_review_r1.md) (Endfassung nach W8/Zusatzläufen offen) |
 
 Zwischen den Agenten gibt es keinen ungelösten Widerspruch.
 

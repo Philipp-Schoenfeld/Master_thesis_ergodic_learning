@@ -16,7 +16,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 RUNS = REPO / 'Kontext/2026-12-19_autonome_forschung/runs'
 MAX_STEP = 50
-TIMING = r'time_e26_steps_clean|time_end_to_end'
+TIMING = r'time_e26_steps_clean|time_end_to_end|run_particle_sensitivity'
 
 
 def allowed_root(name):

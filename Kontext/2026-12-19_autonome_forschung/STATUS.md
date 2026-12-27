@@ -4,6 +4,16 @@ Letzter Tagesbericht: [26.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-26.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 27.12.2026 05:12 MEZ · Antigravity · Nichtautor-Reviews (`#142/#143`, `#144`, `#145`) freigegeben & `E1.8-CONF` (`gpmi1` CONF25) präregistriert
+
+- **Startskripte (`#142/#143`) und `#145` nach zwei Korrekturen [unabhängig freigegeben](reviews/ext_and_prune_review_r1.md):**
+  - **Blockierenden Bug B1 in `ext_small_chain.ps1` vor dem Start behoben:** Stage `e28` übergab bloße Run-Namen statt Pfaden (`$k/runs/e2_8_*_val`) an `run_particle_sensitivity.py analyze` (hätte mit Exit `4` abgebrochen). Korrigiert und per `-DryRun` geprüft; `test_ext_sequence.ps1` **5/5 PASS**; `time_e26_steps_clean.py`-Manifest stimmt bitidentisch mit `e2_6_steps_val` überein.
+  - **Wesentliche Lücke M1 in `prune_smoke_checkpoints.py` behoben:** `TIMING` um `run_particle_sensitivity` erweitert, sodass `--apply` auch die E2.8-Zeitmessung schützt (`test_prune_smoke.py` **5/5 bestanden**).
+- **Gekürzte Zwischenfassung `99_abschlussbericht.md`, `08 §19` und `rq1_combined/` (`#144`) nach kleinen Korrekturen [unabhängig freigegeben](reviews/final_report_144_review_r1.md):** Alle vier CSVs direkt aus den Rohauswertungen reproduziert (`max |Δ| = 0,00e+00`), Abbildung visuell geprüft, `check_144_report.py` `0` kaputte Links/Skripte/Ausgaben. Korrigiert: zwei CI-Rundungen in `08 §19` (`7,8` statt `7,9`; `10,6` statt `10,7`), AK-`D = 5`-Vorbehalt (`#102`) in `99 §3.2`/`08 §19` sowie Formulierungspräzisierungen in `99 §1/§3.1/§3.6`. Endfassung nach W8/Zusatzläufen bleibt in `#148` gesondert zu prüfen.
+- **`E1.8-CONF` (`gpmi1` auf CONF25, 150 Missionen, ~55 min GPU) präregistriert und vorbereitet (Status: ungeprüft, nicht gestartet):** Nutzt `run_blind_gpmi.py` unverändert; neues Auswertungsskript `analyze_e1_gpmi_conf.py`, `tests/test_e1_gpmi_conf.py` (**5/5 bestanden** inkl. bitidentischem `E_truth(60)`-Abgleich gegen `e1_6_conf`) und `runs/logs/e1_8_conf_chain.ps1` (`-DryRun` bestanden) warten vor GPU-Start auf Nichtautor-Implementierungsreview durch Codex oder Claude Code.
+- **Laufend:** `w8_axis_chain.ps1` (Lauf 10/14 `GF2-s42` bei Update `8 229+/13 320`, Ende aller 14 Achsenläufe grob **11:30–12:00 MEZ**), dahinter wartet `ext_sequence.ps1` (PID `42768`). Frei auf `C:`: **`48,29 GiB`**. Keine zweite GPU-Kette gestartet.
+- **Als Nächstes:** Nach Abschluss von `w8_axis_chain.log.exitcode` (~11:30–12:00 MEZ) W8-Auswahl einfrieren, Testcheckpoints via `prune_smoke_checkpoints.py --apply` außerhalb aktiver Zeitmessungen entfernen, `E1.8-CONF` unabhängig prüfen/einreihen und die laufenden Zusatzläufe auswerten.
+
 ## 27.12.2026 04:58 MEZ · Claude Code · Speicher freimachen vorbereitet
 
 - **Noch nichts gelöscht.** Die laufenden W8-Achsen brauchen einen Teil der Testdateien bis zu ihrem Ende (grob gegen Mittag). Danach werden rund 24 GiB eigene Testcheckpoints gelöscht. Nötig sind etwa 17 GiB.
