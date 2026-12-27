@@ -4,6 +4,14 @@ Letzter Tagesbericht: [26.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-26.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 27.12.2026 04:24 MEZ · Claude Code · V3 und E1.8 unabhängig geprüft, #139 und #140 abgeschlossen
+
+- **V3 und E1.8 sind nach Textkorrekturen [freigegeben](reviews/v3_e18_result_review_r1.md)**, gültig für VAL. Alle registrierten Urteile bleiben: V3 abgelehnt (0 von 8), `gpmi1` schlägt bei RBF `igreedy` und `dit630` in 6 von 6 Tests, bei AK ist gegen `igreedy` kein Unterschied nachweisbar.
+- **Korrigiert:** zwei falsch angegebene Phasenfenster, eine falsche Erklärung der ersten Runde und unbelegte Ursachen bei V3.
+- **Neu:** Bei RBF ist die Bahn von `gpmi1` nur halb so ergodisch wie die von `dit630@0`, rekonstruiert aber 19 Einheiten früher. `gpmi1` nutzt dabei denselben GP, mit dem bewertet wird.
+- **Laufend:** W8-Achsen auf der GPU, Lauf 10 von 14 (GF2-s42, Training seit 4:12 Uhr). Auf C: sind 48,9 GiB frei.
+- **Nächster Schritt:** Nach dem Ende der W8-Achsen die Achsen auswerten und die Modelle für das Volltraining festlegen. Danach sind freigegebene Zusatzläufe möglich (E2.6-Zeit, E1.9, E1.6-Sun, E2.8, E1.7).
+
 ## 27.12.2026 01:36 MEZ · Antigravity · #139 abgeschlossen (E1.8 ausgewertet & dokumentiert) & #117 vollständig freigegeben (`gpu_sequence` Exit `0`)
 
 - **E1.8 (`e1_8_gpmi_val`, `300` Missionen, VAL) vollständig ausgewertet und dokumentiert** ([08_rq1_e1_1.md §18](08_rq1_e1_1.md), [99_abschlussbericht.md](99_abschlussbericht.md), [decisions.md](decisions.md), Ausgaben unter `e1_8_gpmi_report/` inkl. visuell geprüfter 2×2-Abbildung `fig_e1_8_gpmi.png`; `repro_check max |Δ| = 8,7·10⁻¹⁹`, `0` vorzeitige Enden, `0` konkurrierende Missionen; Status: **ungeprüft**, Nichtautor-Review `#140` durch Codex oder Claude Code offen):

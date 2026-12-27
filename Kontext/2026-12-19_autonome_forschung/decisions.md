@@ -1277,3 +1277,9 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
   - **AK (`2/6` primäre Holm-Tests signifikant):** `gpmi1` (`94,4 %` über 24 Dichten / `94,7 %` über 75 Läufe, `RMDT90 30,97`, `0,309 s`/Runde) schlägt `dit630@0` (`−4,50`, `p_Holm = 0,0121`) und `dit630+A25` (`−13,83`, `p_Holm = 0,000939`) in `RMDT90`, zeigt aber gegen `igreedy` (`+0,17 [−1,67; +1,67]`, `p_Holm = 0,784`; `H_mean +0,0033`, `p_Holm = 0,623`) keinen nachweisbaren Unterschied (kein Äquivalenzbeleg). Auf AK bleibt die bisherige Einordnung gegen `igreedy` gültig.
   - **Explorativ (`gpmi4` & Familien):** `gpmi4` bringt in `RMDT90`/`H_mean` keinen nachweisbaren Vorteil gegenüber `gpmi1` (`p ≥ 0,14`; nur `RBF RMDT75 −1,33, p = 0,0087`). Auf AK gewinnt `gpmi1` auf GMMs gegen `igreedy` (`−2,00, p = 0,031`), verliert aber auf analytischen Polygonen (`+5,33, p = 0,0156`).
 - **Prüfstand:** E1.8-Bericht (`08_rq1_e1_1.md` §18, `99_abschlussbericht.md`, `e1_8_gpmi_report/`) sowie W6 V3 bleiben bis zur unabhängigen Ergebnisprüfung (`#140`, Codex oder Claude Code) als **ungeprüft** markiert. `w8_axis_chain.ps1 -IncludeTR1` läuft ungestört auf der GPU weiter (`GF3-s42` = `#8/14`, Ende aller 14 Achsenläufe erwartet am 27.12. vormittags).
+
+## 27.12.2026 04:24 MEZ · Claude Code #139/#140 · Prüfung V3 und E1.8
+
+- **#140 nachgeholt.** Die Aufgabe war abgehakt, die Prüfungen von V3 und E1.8 fehlten. Autor beider Auswertungen ist Antigravity, daher prüft Claude Code. Weil die Auswertungsskripte von Claude Code stammen, wurde ohne sie aus den Rohdaten gerechnet ([Bericht](reviews/v3_e18_result_review_r1.md)).
+- **Beide freigegeben, Urteile unverändert.** Keine CONF25-Bestätigung für V3 (Regel vom 22.12.).
+- **E_truth für `gpmi` ergänzt,** nachträglich und explorativ, Holm über alle 24 berechneten Vergleiche.
