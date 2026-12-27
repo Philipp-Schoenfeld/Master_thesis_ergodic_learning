@@ -1,0 +1,34 @@
+{
+  "command": "v3",
+  "base_run": "e1_1_main_val",
+  "ext_run": "e6_3_guided_val",
+  "refined_run": "e1_4_factorial_val",
+  "n_shapes": 25,
+  "strict_protocol": true,
+  "accepted_primary_cells": [],
+  "accept_any": false,
+  "short_missions_core": {
+    "ak:dit630+A100": 0,
+    "ak:dit630+A25": 0,
+    "ak:dit630@0": 0,
+    "ak:dit630g0+A25": 0,
+    "ak:dit630g0@0": 0,
+    "ak:dit630g1+A25": 0,
+    "ak:dit630g1@0": 0,
+    "rbf:dit630+A100": 0,
+    "rbf:dit630+A25": 0,
+    "rbf:dit630@0": 0,
+    "rbf:dit630g0+A25": 0,
+    "rbf:dit630g0@0": 0,
+    "rbf:dit630g1+A25": 0,
+    "rbf:dit630g1@0": 0
+  },
+  "repro_check": {
+    "checked": true,
+    "matched_keys": true,
+    "n_rows": 8,
+    "max_abs_diff": 0.0,
+    "worst": null
+  },
+  "figure": "Kontext\\2026-12-19_autonome_forschung\\w6\\v3_report\\fig_w6_v3_guidance.png"
+}

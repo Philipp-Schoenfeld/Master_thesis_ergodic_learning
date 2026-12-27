@@ -490,6 +490,71 @@ def compute_family_breakdown(
     return rows
 
 
+def _annotate_non_overlapping(
+    ax,
+    items: list[tuple[float, float, str, str]],
+    *,
+    x_right_factor: float = 1.15,
+    min_dy_frac: float = 0.055,
+) -> None:
+    """Place scatter annotations to the right of clusters without vertical overlap."""
+    if not items:
+        return
+    ys = [it[1] for it in items]
+    ymin, ymax = min(ys), max(ys)
+    yrange = max(ymax - ymin, 1e-6)
+    min_dy = min_dy_frac * yrange
+    # Separate items into left (low x, e.g. lawn) and right (high x) groups
+    xs = [it[0] for it in items]
+    log_xs = [math.log10(x) for x in xs]
+    x_split = min(log_xs) + 0.45 * (max(log_xs) - min(log_xs)) if max(log_xs) > min(log_xs) else min(log_xs) - 1.0
+    left_grp = [it for it in items if math.log10(it[0]) <= x_split]
+    right_grp = [it for it in items if math.log10(it[0]) > x_split]
+
+    all_y_pos: list[float] = list(ys)
+    for grp, is_left in ((left_grp, True), (right_grp, False)):
+        if not grp:
+            continue
+        grp_sorted = sorted(grp, key=lambda t: (t[1], t[0]))
+        y_pos = [t[1] for t in grp_sorted]
+        # Iterative symmetric repulsion within group
+        for _ in range(40):
+            moved = False
+            for i in range(len(y_pos) - 1):
+                gap = y_pos[i + 1] - y_pos[i]
+                if gap < min_dy:
+                    push = 0.5 * (min_dy - gap)
+                    y_pos[i] -= push
+                    y_pos[i + 1] += push
+                    moved = True
+            if not moved:
+                break
+        # Clamp top to ymax + 0.03*yrange so labels never crowd the panel title
+        top_cap = ymax + 0.03 * yrange
+        if y_pos[-1] > top_cap:
+            shift = y_pos[-1] - top_cap
+            y_pos = [yp - shift for yp in y_pos]
+        all_y_pos.extend(y_pos)
+        if is_left:
+            for (x, y, lbl, col), yp in zip(grp_sorted, y_pos):
+                ax.annotate(
+                    lbl, (x, y),
+                    xytext=(x * 1.12, yp), textcoords="data",
+                    fontsize=6.6, color="#222222", va="center",
+                    arrowprops=dict(arrowstyle="-", color="#999999", lw=0.6) if abs(yp - y) > 0.015 * yrange else None,
+                )
+        else:
+            x_col = max(t[0] for t in grp_sorted) * x_right_factor
+            for (x, y, lbl, col), yp in zip(grp_sorted, y_pos):
+                ax.annotate(
+                    lbl, (x, y),
+                    xytext=(x_col, yp), textcoords="data",
+                    fontsize=6.5, color="#222222", va="center",
+                    arrowprops=dict(arrowstyle="-", color="#aaaaaa", lw=0.6, shrinkA=1, shrinkB=3),
+                )
+    ax.set_ylim(min(all_y_pos) - 0.06 * yrange, max(all_y_pos) + 0.06 * yrange)
+
+
 def plot_v3_figure(
     horizon_rows: list[dict],
     decomp_rows: list[dict],
@@ -497,7 +562,7 @@ def plot_v3_figure(
     out_png: pathlib.Path,
 ) -> None:
     """2x2 CLAUDE.md-style figure for W6 V3 belief-guided flow matching."""
-    fig, axes = plt.subplots(2, 2, figsize=(14.0, 9.8), facecolor="white")
+    fig, axes = plt.subplots(2, 2, figsize=(14.4, 10.0), facecolor="white")
     fig.subplots_adjust(hspace=0.34, wspace=0.28, top=0.90, bottom=0.08, left=0.15, right=0.97)
 
     plot_methods = [
@@ -543,6 +608,10 @@ def plot_v3_figure(
     rmdt_rows.sort(key=lambda r: (0 if r["kernel"] == "rbf" else 1, r["effect"]))
     if rmdt_rows:
         y = np.arange(len(rmdt_rows))
+        lo_x = min(r["ci_lo"] for r in rmdt_rows)
+        hi_x = max(r["ci_hi"] for r in rmdt_rows)
+        span = max(hi_x - lo_x, 4.0)
+        x_txt = hi_x + 0.06 * span
         for i, r in enumerate(rmdt_rows):
             c = "#00C853" if r["effect"].startswith("guided_vs_plain") else ("#1565C0" if r["effect"].startswith("info_term") else "#555555")
             ax_c.errorbar(
@@ -556,18 +625,15 @@ def plot_v3_figure(
             elif _safe_float(r.get("p_holm", r.get("p"))) < 0.05:
                 tag = " *"
             ax_c.text(
-                r["ci_hi"] + 0.35, i,
+                x_txt, i,
                 f"{r['median_diff']:+.1f}{tag}",
-                va="center", fontsize=7.5, color="#1A1A2E",
+                va="center", ha="left", fontsize=7.5, color="#1A1A2E",
             )
         ax_c.axvline(0.0, color="#333333", linestyle="--", linewidth=1.0, alpha=0.7)
         ax_c.set_yticks(y)
         ax_c.set_yticklabels([f"{r['kernel'].upper()} · {r['effect']}" for r in rmdt_rows], fontsize=7.8)
         ax_c.invert_yaxis()
-        lo_x = min(r["ci_lo"] for r in rmdt_rows)
-        hi_x = max(r["ci_hi"] for r in rmdt_rows)
-        span = max(hi_x - lo_x, 4.0)
-        ax_c.set_xlim(lo_x - 0.12 * span, hi_x + 0.25 * span)
+        ax_c.set_xlim(lo_x - 0.10 * span, hi_x + 0.30 * span)
     ax_c.set_title("C. Paired RMDT90 Contrasts (< 0 favors first term)", fontsize=10.5, fontweight="bold", color="#1A1A2E", pad=8)
     ax_c.set_xlabel("Paired median difference in RMDT90 (distance units)", fontsize=9, color="#333333")
 
@@ -575,6 +641,7 @@ def plot_v3_figure(
     ax_d = axes[1, 1]
     _style_axis(ax_d)
     ts_plotted: list[float] = []
+    annot_items: list[tuple[float, float, str, str]] = []
     for r in summary_rows:
         t = _safe_float(r.get("t_plan_med_clean"))
         if not math.isfinite(t) or t <= 0:
@@ -589,11 +656,11 @@ def plot_v3_figure(
         ig = _safe_float(r.get("info_gain_per_m_med"))
         short_m = r["method"].replace("dit630", "dit")
         lbl = f"{r['kernel']}:{short_m}" + (f" ({ig:.1f})" if math.isfinite(ig) else "")
-        dy = -8 if r["kernel"] == "ak" else 4
-        ax_d.annotate(lbl, (t, yval), xytext=(5, dy), textcoords="offset points", fontsize=6.7, color="#333333")
+        annot_items.append((t, yval, lbl, color))
     ax_d.set_xscale("log")
     if ts_plotted:
-        ax_d.set_xlim(min(ts_plotted) * 0.72, max(ts_plotted) * 2.8)
+        ax_d.set_xlim(min(ts_plotted) * 0.72, max(ts_plotted) * 5.8)
+    _annotate_non_overlapping(ax_d, annot_items, x_right_factor=1.22, min_dy_frac=0.068)
     ax_d.set_title("D. Planning Time vs RMDT90 (o=AK, ^=RBF; parens=info/m)", fontsize=10.0, fontweight="bold", color="#1A1A2E", pad=8)
     ax_d.set_xlabel("Median clean planning time per round (s, log scale)", fontsize=9, color="#333333")
     ax_d.set_ylabel("Median RMDT90 (lower better)", fontsize=9, color="#333333")
@@ -612,7 +679,7 @@ def plot_e18_figure(
     out_png: pathlib.Path,
 ) -> None:
     """2x2 CLAUDE.md-style figure for E1.8 GP-consistent mutual-information baseline."""
-    fig, axes = plt.subplots(2, 2, figsize=(14.0, 9.8), facecolor="white")
+    fig, axes = plt.subplots(2, 2, figsize=(14.4, 10.0), facecolor="white")
     fig.subplots_adjust(hspace=0.34, wspace=0.28, top=0.90, bottom=0.08, left=0.15, right=0.97)
 
     plot_methods = [
@@ -655,6 +722,10 @@ def plot_e18_figure(
     f_rows.sort(key=lambda r: (0 if r["kernel"] == "rbf" else 1, 0 if r["effect"].startswith("gpmi1") else 1, r["effect"]))
     if f_rows:
         y = np.arange(len(f_rows))
+        lo_x = min(r["ci_lo"] for r in f_rows)
+        hi_x = max(r["ci_hi"] for r in f_rows)
+        span = max(hi_x - lo_x, 4.0)
+        x_txt = hi_x + 0.06 * span
         for i, r in enumerate(f_rows):
             is_prim = r.get("family", "").startswith("F-E18")
             c = "#00C853" if is_prim else "#00838F"
@@ -666,15 +737,12 @@ def plot_e18_figure(
             star = " ***" if _safe_float(r.get("p_holm", 1.0)) < 0.001 else (
                 " *" if _safe_float(r.get("p_holm", 1.0)) < 0.05 else ""
             )
-            ax_c.text(r["ci_hi"] + 0.35, i, f"{r['median_diff']:+.1f}{star}", va="center", fontsize=7.5, color="#1A1A2E")
+            ax_c.text(x_txt, i, f"{r['median_diff']:+.1f}{star}", va="center", ha="left", fontsize=7.5, color="#1A1A2E")
         ax_c.axvline(0.0, color="#333333", linestyle="--", linewidth=1.0, alpha=0.7)
         ax_c.set_yticks(y)
         ax_c.set_yticklabels([f"{r['kernel'].upper()} · {r['effect']}" for r in f_rows], fontsize=7.8)
         ax_c.invert_yaxis()
-        lo_x = min(r["ci_lo"] for r in f_rows)
-        hi_x = max(r["ci_hi"] for r in f_rows)
-        span = max(hi_x - lo_x, 4.0)
-        ax_c.set_xlim(lo_x - 0.12 * span, hi_x + 0.25 * span)
+        ax_c.set_xlim(lo_x - 0.10 * span, hi_x + 0.30 * span)
     ax_c.set_title("C. Paired RMDT90 Contrasts (< 0 favors gpmi; * Holm<0.05)", fontsize=10.0, fontweight="bold", color="#1A1A2E", pad=8)
     ax_c.set_xlabel("Paired median difference in RMDT90 (distance units)", fontsize=9, color="#333333")
 
@@ -682,6 +750,7 @@ def plot_e18_figure(
     ax_d = axes[1, 1]
     _style_axis(ax_d)
     ts_plotted: list[float] = []
+    annot_items: list[tuple[float, float, str, str]] = []
     for r in summary_rows:
         t = _safe_float(r.get("t_plan_med_clean"))
         if not math.isfinite(t) or t <= 0:
@@ -695,11 +764,11 @@ def plot_e18_figure(
         ax_d.scatter([t], [yval], color=color, marker=marker, s=62, edgecolors="#1A1A2E", linewidths=0.6, zorder=4)
         ig = _safe_float(r.get("info_gain_per_m_med"))
         lbl = f"{r['kernel']}:{r['method']}" + (f" ({ig:.1f})" if math.isfinite(ig) else "")
-        dy = -8 if r["kernel"] == "ak" else 4
-        ax_d.annotate(lbl, (t, yval), xytext=(5, dy), textcoords="offset points", fontsize=6.6, color="#333333")
+        annot_items.append((t, yval, lbl, color))
     ax_d.set_xscale("log")
     if ts_plotted:
-        ax_d.set_xlim(min(ts_plotted) * 0.72, max(ts_plotted) * 3.0)
+        ax_d.set_xlim(min(ts_plotted) * 0.72, max(ts_plotted) * 5.8)
+    _annotate_non_overlapping(ax_d, annot_items, x_right_factor=1.22, min_dy_frac=0.058)
     ax_d.set_title("D. Planning Time vs H_mean (o=AK, ^=RBF; parens=info/m)", fontsize=10.0, fontweight="bold", color="#1A1A2E", pad=8)
     ax_d.set_xlabel("Median clean planning time per round (s, log scale)", fontsize=9, color="#333333")
     ax_d.set_ylabel("Median H_mean over D=1..60 (lower better)", fontsize=9, color="#333333")
