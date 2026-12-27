@@ -1283,3 +1283,26 @@ Festlegung für `analyze_e1_truth.py` (CPU, gespeicherte Bahnen, explorativ, kei
 - **#140 nachgeholt.** Die Aufgabe war abgehakt, die Prüfungen von V3 und E1.8 fehlten. Autor beider Auswertungen ist Antigravity, daher prüft Claude Code. Weil die Auswertungsskripte von Claude Code stammen, wurde ohne sie aus den Rohdaten gerechnet ([Bericht](reviews/v3_e18_result_review_r1.md)).
 - **Beide freigegeben, Urteile unverändert.** Keine CONF25-Bestätigung für V3 (Regel vom 22.12.).
 - **E_truth für `gpmi` ergänzt,** nachträglich und explorativ, Holm über alle 24 berechneten Vergleiche.
+
+## 27.12.2026 04:40 MEZ · Claude Code #142/#143 · Umfang der Volltrainings und Reihenfolge der Zusatzläufe
+
+- **Volltrainings werden nicht gekürzt.** Die Übergabe aus Sitzung 361 (von mir) schlug einen kleineren Umfang bis zum 30.12. vor. Das war falsch. Auftrag §5a verlangt mindestens drei Seeds bei 119 880 Updates und sagt zum Kalender: verlängern, „rather longer than shorter“. [U-1] sagt dasselbe. Es gelten also die Regel aus `06_w8_plan.md` §4 und alle drei Seeds.
+- **Rechnung für W8.** Stunden je Seed aus dem gemessenen Median s/Update × 119 880: BB0 21,1, CE1 17,7, BB2 9,8, GF1 9,6, CE4 6,2, BB1 43,0. Mit der vorläufigen Auswahl nach 10 von 14 Achsenläufen (BB0, CE1, CE4, BB2, GF1) sind das 193 h, abzüglich der fortgesetzten Läufe mit Seed 42 rund 186 h. **Diese Auswahl ist nicht eingefroren.** Sie dient nur der Zeitplanung. Vier Läufe und gegebenenfalls SYS1 fehlen noch.
+- **Reihenfolge der Zusatzläufe** (GPU-Stunden aus den Präregistrierungen):
+
+| Rang | Lauf | GPU-h | Grund |
+|---:|---|---:|---|
+| 1 | E2.6 Zeitmessung | 0,1 | alte Werte sind gesperrt |
+| 2 | E2.8 Partikelzahl | 0,3 | offener Parameter aus §7a |
+| 3 | E1.9 `smc`, `tsp_ucb` | 2 | fehlende Baselines |
+| 4 | E1.6-Sun auf CONF25 | 5,7 | bestätigt den stärksten Verfeinerer aus E1.4 |
+| 5 | S2 Längenskala | 2,3 | Kernel-Parameter aus §7a, vorgezogen, weil billig |
+| 6–7 | S1 Budget je Runde, S3 Kandidaten | 33 + 15,9 | erste Priorität im Plan |
+| 8 | E1.7 Stressformen | 17,5 | wie im Plan |
+| 9 | S4 ODE-Schritte | 12,8 | zweite Priorität im Plan |
+| 10–12 | S6 Start, S8 κ, S7 Rauschen | 8,9 + 7,0 + 17,8 | optional im Plan, nach [U-1] trotzdem |
+
+- **Ablauf.** `ext_sequence.ps1` wartet auf `w8_axis_chain.log.exitcode` und startet dann die zwölf Stufen nacheinander. Die Volltrainingskette kann die GPU zwischen zwei Stufen nehmen und macht umgekehrt nach höchstens 120 Minuten Platz. Eine gescheiterte Stufe hält die übrigen nicht auf, weil sie nicht voneinander abhängen. Alle Läufe und Auswertungen sind freigegeben ([Zusatzläufe](reviews/extension_implementation_136_r1.md), [Sensitivitäten](reviews/e1_sens_implementation_r1.md)). Neu und ungeprüft sind nur die beiden Startskripte `ext_sequence.ps1` und `ext_small_chain.ps1` (Selbsttest 5 von 5, Trockenlauf aller Stufen).
+- **Korrigierter Aufruf.** Der Eintrag zur E2.6-Zeitmessung nennt `--steps_run` und `--pools_run`. Diese Optionen gibt es nicht. Richtig ist `--runs e2_6_steps_val e2_6_pools_val`.
+- **Speicher.** Bedarf ab 48,5 GiB frei: rund 5 GiB für die übrigen Achsenläufe, 32 GiB für die Volltrainings der vorläufigen Auswahl, 8 GiB für die Zusatzläufe. Es bleiben etwa 3,5 GiB, nötig sind 20. Auf G: sind nur 4 GiB frei. Kandidaten sind Checkpoints und Snapshots in `runs/w8_smoke` und `runs/w8_gpusmoke` (je 10,4 GiB, nur eigene Testläufe mit höchstens 50 Updates), nach dem Ende der Achsenkette. Philipp erlaubt das Löschen innerhalb des Projekts (19.12.). Protokolle und Manifeste bleiben. Noch ist nichts gelöscht.
+- **Abschlussbericht in zwei Schritten.** Zum 01.01. ein vollständiger Zwischenstand, die Endfassung nach CONF25 und Downstream (Kalender 13.–16.01.).

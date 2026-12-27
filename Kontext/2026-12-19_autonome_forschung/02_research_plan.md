@@ -491,6 +491,11 @@ der E2.7-Bestätigung, abwechselnd mit E1.6/E1.4), R einfrieren ≈ 26.12., Ausw
 Geteilte Sampler- und Registry-Dateien werden für W8 erst geändert, wenn keine RQ1/RQ2-Läufe mit gelernten Planern mehr
 fortgesetzt werden müssen (`decisions.md`, W8-Präregistrierung Punkt 10).
 
+**Fortschreibung 27.12., 04:40:** Pflicht, Bestätigung und W6 sind gerechnet. Offen sind rund 320 GPU-h: Zusatzläufe
+≈ 123 h und W8 ≈ 186 h Volltraining plus ≈ 10 h Auswertung. Das ergibt bei durchgehender Nutzung ein Ende der
+Rechnungen um den **10.01.2027**. CONF25, Downstream und Synthese bleiben bei 10.–16.01. Reihenfolge und Rechnung stehen
+in `decisions.md`, 27.12. 04:40. Zum 01.01. entsteht ein vollständiger Zwischenstand von `99_abschlussbericht.md`.
+
 Der Kalender wird bei jeder Kalibrierung fortgeschrieben; verschoben wird das Ende, nicht der Umfang.
 
 ### Abbruch- und Eskalationsregeln

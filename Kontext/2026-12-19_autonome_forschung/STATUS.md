@@ -4,6 +4,14 @@ Letzter Tagesbericht: [26.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-26.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 27.12.2026 04:40 MEZ · Claude Code · Zusatzläufe eingereiht, Volltrainings bleiben im vollen Umfang
+
+- **Kein gekürztes W8.** Die letzte Übergabe wollte die Volltrainings verkleinern, damit alles bis zum 30.12. fertig ist. Das widerspricht deiner Vorgabe, lieber zu verlängern. Es bleibt bei der Baseline plus drei bis vier Kandidaten mit je drei Seeds. Die Rechnungen enden damit um den 10.01., die Synthese folgt bis 16.01.
+- **Zwischenstand zum 01.01.** Der Abschlussbericht wird zum ursprünglichen Termin mit allen bis dahin fertigen Ergebnissen vollständig sein. W8 und späte Sensitivitäten kommen danach hinzu.
+- **Zusatzläufe starten von selbst**, sobald die W8-Achsen fertig sind: E2.6-Zeitmessung, E2.8, E1.9, E1.6-Sun, dann die Sensitivitäten und E1.7 (zusammen rund 123 GPU-Stunden).
+- **Laufend:** W8-Achsen, Lauf 10 von 14 (GF2-s42). Ende grob 11 bis 12 Uhr. Danach wird die Auswahl eingefroren.
+- **Problem Speicher:** Auf C: sind 48,5 GiB frei. Für alle Läufe fehlen bis zur 20-GiB-Schranke rund 17 GiB. Alte W8-Testläufe (rund 20 GiB) können nach den Achsen weg, G: ist voll.
+
 ## 27.12.2026 04:24 MEZ · Claude Code · V3 und E1.8 unabhängig geprüft, #139 und #140 abgeschlossen
 
 - **V3 und E1.8 sind nach Textkorrekturen [freigegeben](reviews/v3_e18_result_review_r1.md)**, gültig für VAL. Alle registrierten Urteile bleiben: V3 abgelehnt (0 von 8), `gpmi1` schlägt bei RBF `igreedy` und `dit630` in 6 von 6 Tests, bei AK ist gegen `igreedy` kein Unterschied nachweisbar.
