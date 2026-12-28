@@ -1,0 +1,27 @@
+{
+  "base_run": "e1_6_conf",
+  "ext_run": "e1_6_sun_conf",
+  "n_shapes": 25,
+  "family_counts": {
+    "ana_poly": 7,
+    "glyph": 8,
+    "gmm": 6,
+    "organic": 4
+  },
+  "verdict": {
+    "confirm_sun_breakthrough": false,
+    "s60_beats_raw": true,
+    "s60_beats_lin": true,
+    "s60_beats_a25": true,
+    "s60_beats_igreedy_rbf": true,
+    "etruth_4of4_confirmed": false,
+    "confirm_s20_fast_preset": true,
+    "s20_beats_a25": true,
+    "s20_not_worse_raw": true,
+    "s20_time_reduction_frac": {
+      "rbf": 0.5865924035243764,
+      "ak": 0.5571370376970894
+    },
+    "s20_fast_enough_ge40pct": true
+  }
+}

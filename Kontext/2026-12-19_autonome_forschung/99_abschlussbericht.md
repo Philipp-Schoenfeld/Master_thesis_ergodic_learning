@@ -1,6 +1,6 @@
 # Abschlussbericht: Active Sensing und gelernter ergodischer Prior
 
-**Zwischenstand vom 27.12.2026.** RQ1, RQ2 und RQ3 sind beantwortet. Offen sind die Architekturstudie W8 und neun von zwölf Zusatzläufen sowie die Bestätigung von E1.9 auf CONF25, sie laufen bis etwa 10.01.2027. Die Endfassung folgt danach. Diese gekürzte Zwischenfassung ist einschließlich Langfassungs-Abgleich nach Korrekturen [unabhängig geprüft](reviews/final_report_condensed_review_r1.md) (Detailnachrechnung: [final_report_144_review_r1.md](reviews/final_report_144_review_r1.md)); die danach ergänzten Ergebnisse aus E1.9 (`smc`, `tsp_ucb`) sind ebenfalls [unabhängig geprüft](reviews/e1_9_result_review_r1.md). Die Endfassung nach W8 und den Zusatzläufen bleibt erneut zu prüfen. Die zugrunde liegenden Ergebnisse sind geprüft, soweit nicht anders vermerkt (Abschnitt 10). Die ausführliche Vorgängerfassung steht in Git (Commit `385829e86`).
+**Zwischenstand vom 28.12.2026.** RQ1, RQ2 und RQ3 sind beantwortet. Offen sind die Architekturstudie W8 und acht von zwölf Zusatzläufen sowie die Bestätigung von E1.9 auf CONF25, sie laufen bis etwa 10.01.2027. Die Endfassung folgt danach. Diese gekürzte Zwischenfassung ist einschließlich Langfassungs-Abgleich nach Korrekturen [unabhängig geprüft](reviews/final_report_condensed_review_r1.md) (Detailnachrechnung: [final_report_144_review_r1.md](reviews/final_report_144_review_r1.md)); die danach ergänzten Ergebnisse aus E1.9 (`smc`, `tsp_ucb`) sind ebenfalls [unabhängig geprüft](reviews/e1_9_result_review_r1.md). Das am 28.12. ergänzte Ergebnis zu Sun FM-Stein auf CONF25 (E1.6-Sun) ist noch ungeprüft. Die Endfassung nach W8 und den Zusatzläufen bleibt erneut zu prüfen. Die zugrunde liegenden Ergebnisse sind geprüft, soweit nicht anders vermerkt (Abschnitt 10). Die ausführliche Vorgängerfassung steht in Git (Commit `385829e86`).
 
 - **geprüft:** Ein anderer Agent hat Zahlen und Deutung freigegeben.
 - **explorativ:** nicht vorab registriert oder nicht für Mehrfachtests korrigiert. Als Hinweis lesen, nicht als Beleg.
@@ -9,7 +9,7 @@
 
 ### RQ1 · Active Sensing
 
-**Wann ist die Wahrheit rekonstruiert?** Das hängt vor allem vom Kernel ab. Mit dem Attentive Kernel (AK) brauchen die besten vier Verfahren im Mittel 6,6 bis 6,7 Runden oder 31 bis 32 Streckeneinheiten. Mit festem RBF-Kernel schafft das nur `gpmi1` ähnlich schnell (7,0 Runden, 32,4 Einheiten), danach folgt `tsp_ucb` (8,3 Runden, 38,4). Die übrigen brauchen länger oder erholen sich bis Strecke 60 oft gar nicht. Auf neuen Formen (CONF25) sind es für die besten Verfahren 7,2 bis 7,5 Runden oder 34 bis 36 Einheiten.
+**Wann ist die Wahrheit rekonstruiert?** Das hängt vor allem vom Kernel ab. Mit dem Attentive Kernel (AK) brauchen die besten vier Verfahren im Mittel 6,6 bis 6,7 Runden oder 31 bis 32 Streckeneinheiten. Mit festem RBF-Kernel schafft das nur `gpmi1` ähnlich schnell (7,0 Runden, 32,4 Einheiten), danach folgt `tsp_ucb` (8,3 Runden, 38,4). Die übrigen brauchen länger oder erholen sich bis Strecke 60 oft gar nicht. Auf neuen Formen (CONF25) sind es für die besten Verfahren 6,8 bis 7,5 Runden oder 33 bis 36 Einheiten.
 
 **Welches Verfahren ist am besten?**
 - **RBF:** `gpmi1`, eine gierige Planung nach Informationsgewinn, gewinnt klar. Es erholt sich in 75 von 75 Läufen auf VAL und 74 von 75 auf CONF25. `igreedy` und beide `dit630`-Varianten schlägt es in allen sechs registrierten Tests. (auf CONF25 bestätigt, geprüft)
@@ -19,7 +19,7 @@
 - **Ein Vorteil gegenüber einfachen Verfahren ist nicht belegt.** `tsp_ucb`, eine kurze Tour durch die Maxima der Planungsdichte ohne Netz und ohne Optimierer, rekonstruiert auf beiden Kerneln früher als `dit630@0` (−14,6 und −6,3 Einheiten) und bei RBF auch früher als `dit630` mit Sun (−2,8 Einheiten; bei AK −1,0 [−3,7; +0,7], kein Unterschied nachweisbar). (neu, explorativ, nur VAL, [geprüft](reviews/e1_9_result_review_r1.md))
 - **Ohne Verfeinerung** schlagen die Netze den Lawnmower auf beiden Kerneln und meist auch 16 Strahlen mit 100 Adam-Schritten. Mit AK liegen sie hinter `igreedy`. (auf CONF25 bestätigt)
 - **25 Adam-Schritte machen die Rekonstruktion schlechter**, obwohl sie das Planungsziel verbessern. (auf CONF25 bestätigt)
-- **Sun FM-Stein ist der einzige Löser, der den gelernten Start weiter verbessert.** Er kostet rund 2,4 s statt 0,25 s Planung je Runde. (explorativ, nur VAL)
+- **Sun FM-Stein ist der einzige getestete Löser, der den gelernten Start weiter verbessert.** Auf neuen Formen spart er gegenüber `dit630@0` 10,3 Einheiten bei RBF und 4,7 bei AK. Das registrierte Gesamturteil ist wegen einer zu früh beendeten Mission trotzdem formal nicht erreicht. Bei RBF bleibt `gpmi1` besser. Die Planung dauert rund 3 s je Runde, mit 20 statt 60 Schritten 1,3 s. (CONF25, noch ungeprüft, [08 §21](08_rq1_e1_1.md))
 
 **Hilft Ergodizität?** Die Netze decken die wahre Verteilung viel besser ab als `igreedy` (Fehler `E_truth` beim 0,34- bis 0,43-Fachen von `igreedy` in den drei auf CONF25 bestätigten Vergleichen). `tsp_ucb` und der klassische ergodische Regler `smc` können das aber ähnlich gut. Das führt aber nicht automatisch zu einer besseren Rekonstruktion. Über acht Verfahren hängen beide Größen kaum zusammen (Rangkorrelation 0,02 bis 0,15). (geprüft, auf CONF25 bestätigt)
 
@@ -134,7 +134,9 @@ Vom Netz, solange nicht verfeinert wird. (E1.4, 3 000 VAL-Missionen, geprüft)
 
 - **Ohne Verfeinerung** spart der gelernte Start gegenüber Strahlen im Median 4,4 bis 16,5 Einheiten bis zur Erholung. **Nach 100 Adam-Schritten** ist davon nichts mehr nachweisbar. Alle sechs registrierten Tests dieser Wechselwirkung sind signifikant (p_Holm < 0,0003).
 - **Adam und TSVEC verschlechtern** die Rekonstruktion der rohen Netzpfade.
-- **Sun FM-Stein verbessert sie.** `dit630+S60` liegt vor `dit630@0` (−10,33 RBF, −4,67 AK) und vor Strahlen mit demselben Löser (−6,67 und −3,42). Bei RBF schlägt es auch `igreedy` (−8,83), bei AK ist kein Unterschied nachweisbar. (explorativ)
+- **Sun FM-Stein verbessert sie.** `dit630+S60` liegt vor `dit630@0` (−10,33 RBF, −4,67 AK) und vor Strahlen mit demselben Löser (−6,67 und −3,42). Bei RBF schlägt es auch `igreedy` (−8,83), bei AK ist kein Unterschied nachweisbar. (VAL, explorativ)
+- **Auf CONF25 wiederholt sich das.** Alle sieben registrierten Vergleiche der Erholungsstrecke sind signifikant (p_Holm ≤ 0,006), darunter gegen `dit630@0` (−10,3 und −4,7) und gegen Strahlen mit Sun (−7,7 und −4,3). Auch 20 Schritte schlagen `dit630@0` und sparen gegenüber 60 Schritten 56 bis 59 % der Planungszeit. Bei `E_truth` sind nur die beiden RBF-Tests bestätigt: Bei AK endete eine Mission bei Strecke 58,9, dafür setzt die Regel p = 1. Das Gesamturteil „Durchbruch bestätigt“ gilt deshalb formal nicht. (registriert, noch ungeprüft, [08 §21](08_rq1_e1_1.md))
+- **Gegen `gpmi1` auf CONF25** erholt sich `dit630+S60` bei RBF später (+5,3 [3,0; 9,0]), bei AK ist kein Unterschied gesichert (−2,7 [−6,0; +1,0]). (nachträglich, explorativ)
 - **Mögliche Erklärung:** Nach Adam misst die Bahn seltener in unsicheren Gebieten und fährt öfter über bereits vermessene (1,9 bis 4,7 Prozentpunkte mehr). Das passt in allen zehn untersuchten Kombinationen, ist aber nicht durch einen Eingriff bewiesen.
 - **Häufigeres Neuplanen** erklärt den Vorteil roher Pfade nicht allein. Er bleibt auch bei gleicher Rundenzahl bestehen (p_Holm < 0,0021).
 
@@ -165,6 +167,7 @@ Median von E_truth bei Strecke 60 (geprüft):
 | `dit630@0` | 10,4 | 4,2 | 10,5 | 4,7 |
 | `lin+A100` | 8,2 | 4,4 | **8,2** | 4,7 |
 | `dit630+A25` | 10,0 | 4,6 | 10,9 | 4,9 |
+| `dit630+S60` | 7,8 | 3,65 | 8,8 | 3,2 |
 | `igreedy` | 23,3 | 11,9 | 25,7 | 11,0 |
 | `tsp_ucb` | 7,9 | 4,0 | – | – |
 | `smc` | 8,7 | 5,5 | – | – |
@@ -193,7 +196,7 @@ Bei sechs Kreishindernissen (E1.5, 1 200 VAL-Missionen, geprüft) ist keiner der
 | `tsp_ucb` rekonstruiert früher als `dit630@0` | mittel | großer Effekt auf beiden Kerneln (21 bis 23 von 24 Dichten, VAL [geprüft](reviews/e1_9_result_review_r1.md)), aber explorativ und nur VAL. Bestätigung auf CONF25 (E1.9-CONF) ist geprüft und eingereiht |
 | `smc` ist kein stärkerer Gegner als die Netze | mittel | registriert, beide Kernel, nur VAL, [geprüft](reviews/e1_9_result_review_r1.md); CONF25 eingereiht |
 | kein Vorteil von `dit630+A25` gegen `lin+A100` | mittel | auf beiden Formsätzen kein Nachweis, aber keine Gleichwertigkeit gezeigt |
-| `dit630+S60` verbessert den rohen Start | mittel | großer Effekt, aber explorativ und nur VAL. Bestätigung (E1.6-Sun) ist eingereiht |
+| `dit630+S60` erholt sich früher als `dit630@0` | mittel bis hoch | auf VAL und CONF25 gleich groß, auf 23 von 25 neuen Formen besser. Ergebnisprüfung steht aus, registriertes Gesamturteil formal verfehlt |
 | Rangfolge je Phase | gering bis mittel | beschreibend, nur VAL |
 | Verhalten mit Hindernissen | gering bis mittel | ein Layout, registrierte Tests ohne Befund |
 
@@ -343,7 +346,7 @@ Neun Grundarchitekturen und 14 Varianten des neuen kleinen U-Nets (BB2) wurden m
 
 ## 8 Grenzen, die die Thesis nennen muss
 
-1. **Modellwahl auf VAL.** Die Hauptbefunde zu RQ1 und RQ2 sind auf CONF25 geprüft. Nur auf VAL liegen Sun FM-Stein, `tsp_ucb`, `smc`, Hindernisse und die Phasenrangliste.
+1. **Modellwahl auf VAL.** Die Hauptbefunde zu RQ1 und RQ2 sind auf CONF25 geprüft. Nur auf VAL liegen `tsp_ucb`, `smc`, Hindernisse und die Phasenrangliste.
 2. **`gpmi1` plant mit demselben GP, mit dem bewertet wird.** Bei festem RBF hängt es zudem nicht von den gemessenen Dichtewerten ab. Bei falsch gewähltem Kernel kann der Vorteil kleiner sein. Der Lauf zur Längenskala (S2) prüft das für andere Verfahren, nicht für `gpmi1`. Ein eigener Zusatzlauf dafür ist geprüft und eingereiht.
 3. **Zensierung.** Bei RBF erholen sich viele Läufe nicht. „Kein Unterschied“ heißt dort oft „beide nicht erholt“.
 4. **Registrierter Konvergenz-Endpunkt gesättigt.** Die Aussage zur Beschleunigung stützt sich auf explorative Vergleiche.
@@ -354,7 +357,7 @@ Neun Grundarchitekturen und 14 Varianten des neuen kleinen U-Nets (BB2) wurden m
 9. **Zeitmessung** auf einem Rechner und zehn Formen. Die erste Zeitmessung aus E2.6 ist gesperrt und durch eine neue ersetzt. Die Zeiten von `selfsup` in E2.8 streuen stark und sind nur Größenordnungen.
 10. **Modellwelt.** 2D, Punktsensor, keine Dynamik, statisches Ziel. Grenzverletzungen bleiben in den hindernisfreien RQ2-Energien enthalten. 3D wurde nur aus Archiven ausgewertet.
 11. **AK zwischen Rundenenden** wird mit dem letzten Fit bewertet. Die Kontrolle ergab im Median 0,6 % Abweichung (erlaubt 5 %), vor dem ersten Fit 7,5 %. Werte aus der ersten Runde vorsichtig lesen.
-12. **Drei Missionen von `old500@0` mit AK** endeten auf CONF25 vor Strecke 60. Sie werden konservativ gewertet, der E_truth-Vergleich dieses Arms gilt formal als nicht bestätigt.
+12. **Drei Missionen von `old500@0` mit AK** endeten auf CONF25 vor Strecke 60. Sie werden konservativ gewertet, der E_truth-Vergleich dieses Arms gilt formal als nicht bestätigt. Dasselbe trifft den AK-Vergleich von `dit630+S60` wegen einer Mission.
 
 ## 9 Checklisten
 
@@ -404,6 +407,7 @@ Der Code aller offenen Läufe ist geprüft. Sie sind eingereiht (`ext_sequence.p
 | E1.4, E1.5, E1.6, E1.8 | geprüft: [E1.4](reviews/e1_4_result_review_r1.md), [E1.5](reviews/e1_5_result_review_r1.md), [E1.6](reviews/e1_6_result_review_r1.md), [E1.8 und V3](reviews/v3_e18_result_review_r1.md) |
 | `gpmi1` auf CONF25 (E1.8-CONF) | geprüft: [Implementierung](reviews/e1_8_conf_implementation_r1.md), [Ergebnis](reviews/e1_8_conf_result_review_r1.md) |
 | E1.9 (`smc`, `tsp_ucb`) samt Folgen in 1 und 3 | geprüft: [Ergebnis](reviews/e1_9_result_review_r1.md) (VAL; `smc` registriert, `tsp_ucb` explorativ); [E1.9-CONF Implementierung](reviews/e1_9_conf_implementation_r1.md) freigegeben |
+| Sun FM-Stein auf CONF25 (E1.6-Sun) | [Implementierung](reviews/turnkey_pipelines_review_r1.md) geprüft, **Ergebnis noch ungeprüft** |
 | Tabelle in 3.1 für `gpmi1`/Sun nach Runden, Phasentabelle 3.2, Abbildung 3.1 | [beschreibend geprüft](reviews/final_report_144_review_r1.md), Ergänzung um E1.9 (28 Verfahren) [geprüft](reviews/e1_9_result_review_r1.md) |
 | Mechanismus und räumliche Zerlegung zu RQ1 | [explorativ geprüft](reviews/e1_mechanism_review_r1.md) |
 | RQ2-Hauptauswertung, E2.7, TSVEC | geprüft: [Haupt](reviews/e2_main_result_review_r1.md), [E2.7](reviews/e2_7_result_review_r2.md), [TSVEC](reviews/e2_1t_result_review_r1.md), [Spitzentest](reviews/e2_7p_result_review_r1.md), [R\*-Drift](reviews/e2_0b_drift_review_r1.md), [Referenzhülle](reviews/p9_reference_hull_review_r1.md) |
@@ -420,7 +424,7 @@ Zwischen den Agenten gibt es keinen ungelösten Widerspruch.
 ## 11 Was du entscheiden oder tun musst
 
 1. **Welches Fehlermaß führt die Thesis?** Empfehlung: **E_arclen**, wenn der Roboter mit konstanter Geschwindigkeit fährt. Es stimmt auch mit zwei unabhängigen Maßen überein (Sinkhorn, MMD: Rangkorrelation 0,97 bis 0,98; beide ebenfalls nach Bogenlänge abgetastet). Bei Ausführung nach Spline-Parameter ist E_param sinnvoll. E_param immer daneben zeigen.
-2. **Welcher gelernte Planer steht im Active Sensing im Mittelpunkt?** Empfehlung: **`dit630@0`** als schneller Planer. Bestätigt E1.6-Sun den Befund auf CONF25, zusätzlich **`dit630+S60`** als genauer Planer. `dit630+A25` nur noch als registrierter Vergleich. **Neu:** `tsp_ucb` muss daneben stehen. Bestätigt sich der Befund auf CONF25, trägt Active Sensing ohne Hindernisse das Argument für das Netz nicht. Der belegte Nutzen liegt dann in RQ2, bei der Verfeinerung mit wenig Schritten.
+2. **Welcher gelernte Planer steht im Active Sensing im Mittelpunkt?** Empfehlung: **`dit630@0`** als schneller Planer. Zusätzlich **`dit630+S60`** als genauer Planer, der Gewinn bei der Erholung wiederholt sich auf CONF25 (Prüfung steht aus). Ist die Rechenzeit knapp, ist `dit630+S20` der bessere Kompromiss. `dit630+A25` nur noch als registrierter Vergleich. **Neu:** `tsp_ucb` muss daneben stehen. Bestätigt sich der Befund auf CONF25, trägt Active Sensing ohne Hindernisse das Argument für das Netz nicht. Der belegte Nutzen liegt dann in RQ2, bei der Verfeinerung mit wenig Schritten.
 3. **Speicherplatz.** Derzeit nichts zu tun. Auf C: sind rund 67 GiB frei, die offenen Läufe brauchen etwa 37 GiB und halten unter 20 GiB an. G: ist mit rund 4 GiB fast voll.
 4. **W8 auf dem Cluster (optional).** Spart lokal mehrere Tage. Alle 15 Läufe stehen in [w8/w8_full_table.tsv](w8/w8_full_table.tsv), der genaue Befehl in [Bericht 07](07_architecture_study.md) und [w8/README.md](w8/README.md). Es wurde nichts eingereicht. Lokal begonnene Läufe nicht doppelt starten.
 5. **Merge.** Alles liegt auf `research/autonomous-2026-12`. Ob es nach `main` geht, entscheidest du.
@@ -439,6 +443,7 @@ Skripte in `thesis_architecture/research_2026_12/`, Ausgaben relativ zu diesem O
 | 3.3, 3.5 (`gpmi1`) | `analyze_e1_gpmi.py`, `analyze_v3_e18_report.py e18` | `e1_8_gpmi_report/` | 08 §18 |
 | 3.1 bis 3.6 (`gpmi1` auf CONF25) | `analyze_e1_gpmi_conf.py`, [e1_8_conf_supplement_150.py](reviews/e1_8_conf_supplement_150.py) | `runs/e1_8_gpmi_conf/analysis/gpmi_conf/` | 08 §18.5 |
 | 3.4 | `analyze_e1_factorial.py`, `analyze_e14_e15_report.py e14`, `analyze_raw_vs_refined_mechanism.py` | `e1_4_factorial/`, `e1_raw_vs_refined_mechanism/` | 08 §10, §16 |
+| 3.4, 3.6 (Sun auf CONF25) | `analyze_e16_sun.py`, [e1_6_sun_supplement.py](reviews/e1_6_sun_supplement.py) | `e1_6_sun_conf/` | 08 §21 |
 | 3.6 | `analyze_e1_truth.py`, `analyze_e1_spatial_mechanism.py` | `runs/e1_1_main_val/analysis/stats_truth/`, `e1_spatial_mechanism/` | 08 §8, §17 |
 | 3.7 | `analyze_e1_obstacles.py`, `analyze_e14_e15_report.py e15` | `runs/e1_5_dice6_val/analysis/` | 08 §11 |
 | 4.1 bis 4.4 | `analyze_e2.py`, `analyze_directional.py --family F2` | `e2_main/{val,conf,directional}/` | 10 |

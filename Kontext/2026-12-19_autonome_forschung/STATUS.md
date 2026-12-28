@@ -4,6 +4,14 @@ Letzter Tagesbericht: [27.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-27.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 28.12.2026 05:40 MEZ · Claude Code · Sun FM-Stein auf neuen Formen ausgewertet
+
+- **Neu, noch ungeprüft:** Auch auf den 25 neuen Formen (CONF25) macht Sun FM-Stein das Netz deutlich besser. `dit630` mit 60 Schritten rekonstruiert 10,3 (RBF) und 4,7 (AK) Streckeneinheiten früher als ohne. Alle sieben registrierten Vergleiche der Erholungsstrecke sind signifikant.
+- **Formal nicht erreicht ist das registrierte Gesamturteil.** Eine von 75 AK-Missionen endete bei Strecke 58,9 statt 60, dafür setzt die Regel bei `E_truth` p = 1. Der Effekt selbst hält auch im ungünstigsten Fall.
+- **20 Schritte reichen meist:** Die Planung dauert 1,3 statt rund 3 s je Runde, ein Unterschied bei der Erholung ist nicht nachweisbar.
+- **Grenze:** Bei RBF bleibt `gpmi1` besser (5,3 Einheiten früher). Der Vergleich mit `tsp_ucb` folgt mit E1.9-CONF. Einzelheiten in [Bericht 08 §21](08_rq1_e1_1.md).
+- **Läuft:** E1.9-CONF seit 05:20, Ergebnis gegen 08:00. Danach wechseln sich W8-Volltraining und Zusatzläufe (als Nächstes S2, Längenskala) ab. Das erste Volltraining (BB0, Seed 42) steht bei 22 274 von 119 880 Schritten. Auf C: sind 63,8 GiB frei.
+
 ## 27.12.2026 19:12 MEZ · Antigravity · E1.9-Ergebnis und E1.9-CONF unabhängig geprüft und freigegeben; E1.9-CONF eingereiht
 
 - **E1.9 (`smc` und `tsp_ucb` auf VAL) [unabhängig geprüft und nach drei Textpräzisierungen freigegeben](reviews/e1_9_result_review_r1.md):** Vollständige Rohdaten-Nachrechnung ([verify_e19_and_conf_nonauthor.py](reviews/verify_e19_and_conf_nonauthor.py), CPU, ein Thread, lesend) bestätigt alle 12 registrierten `smc`-Tests (`max |Δ| = 3,66·10⁻¹³`), alle 120 `vs_best`-, 48 Familien-, 14 Raten-, 300 rohen `.npz`-`E_truth(60)`- und `rq1_combined_e19`-Tabellen (`0,000e+00`) sowie `0 s` GPU-Überlappung. Präzisiert in [Bericht 08 §19–20](08_rq1_e1_1.md) und [Abschlussbericht](99_abschlussbericht.md): RBF `D = 45/60` marginaler vs. gepaarter Median (`gpmi1` auf `16/24` Dichten besser), `n = 74/75` Paare bei `AK H(60)` gegen `dit630+S60`, keine Nicht-Unterlegenheitsformulierung in `99 §1`. `check_144_report.py`: `0` kaputte Links (`95`), `0` fehlende Skripte (`50`), `0` fehlende Ausgaben (`39`). Damit sind wieder 100 % aller vorliegenden Ergebnisse unabhängig geprüft.
