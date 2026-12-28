@@ -4,6 +4,27 @@ Letzter Tagesbericht: [28.12.2026, 07:00 Uhr MEZ, gegen die Quellen geprüft](ta
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 28.12.2026 13:27 MEZ · Claude Code · S2 geprüft, S1 wartet auf freien Speicher
+
+- **RQ1 (W3), S2 und #151 freigegeben:** [Alle Zahlen ab den Rohmessungen bestätigt](reviews/e1_s2_result_review_r1.md), vier Textkorrekturen. `gpmi1` liegt bei RBF mit allen drei Längenskalen vor `igreedy` und den DiT-Varianten, auch wenn nur seine Planung abweicht. Neu eingeschränkt: Der Vorsprung von `dit630@0` vor `lin+A100` ist bei ℓ = 0,04 nicht zu sehen.
+- **S1 steht:** Der zweite Aufruf brach um 13:11 mangels Speicher ab. Die Kette startet erst wieder, wenn 4 GiB frei sind (zuletzt 3,7). Ein Ende ist deshalb nicht absehbar. W8 bleibt angehalten, das Vorgehen klärt #161.
+- **Braucht dich:** Zwei Windows-Prozesse (`ctfmon`, `explorer`) belegen zusammen 14 GB, vermutlich durch ein Speicherleck. Ein Neustart oder eine neue Anmeldung würde das beheben. Danach müssen die Rechenketten neu gestartet werden.
+- **Übrige Arbeiten:** W0 bis W2 und W5 fertig, RQ2 und W6 unverändert, der Abschlussbericht (W7) bleibt bis zu den restlichen Läufen ein Zwischenstand.
+
+## 28.12.2026 13:09 MEZ · Codex · S1 wieder aktiv, W8 weiter angehalten
+
+- **W3 und #161** – Der automatische Wiederanlauf um 13:06:37 hat die erste Mission übernommen und alle acht Methoden für RBF, A, Seed 0 abgeschlossen. Um 13:09 lagen 10 von 1.200 Missionen des ersten S1-Blocks vor. Für alle drei Blöcke sind bei unterbrechungsfreiem Betrieb rund 33 GPU-Stunden plus Auswertung angesetzt, frühestens bis 30.12. Die einzige GPU-Anforderung gehört S1.
+- **Speicher und W8** – Windows konnte zeitweise nur noch rund 8 MiB zusätzlich zusagen. Der letzte vollständige BB0-Abschnitt liegt bei 22.274 Updates. W8 bleibt angehalten. Die [Betriebsprüfung](reviews/s1_w8_memory_precheck_161.md) dokumentiert den Engpass und die offenen Prüfungen. Claude Code oder Antigravity muss die Codex-Änderungen unabhängig prüfen und benötigt für den Neustart funktionierende CIM-Abfragen.
+- **Übrige Arbeiten** – S2 und #151 warten auf die unabhängige Ergebnisprüfung #162. W0–W2 und W5 abgeschlossen, RQ2 und W6 unverändert. W7 bleibt bis zu den übrigen Sensitivitätsläufen und W8 ein Zwischenbericht.
+
+## 28.12.2026 13:05 MEZ · Codex · S2 und #151 ausgewertet, erneuter Abbruch bei S1
+
+- **RQ1 (W3)** – [Die 1.500 neuen VAL-Missionen](08_rq1_e1_1.md) zeigen einen Unterschied zwischen relativer Erholung und absolutem Fehler. Bei RBF mit ℓ = 0,16 braucht `gpmi1` im Mittel 19,1 Einheiten bis zur relativen Schwelle, aber 44,5 bis zur festen Vergleichsschwelle von ℓ = 0,08. Bei ℓ = 0,08 sind es 32,4. Der mediane Endfehler steigt von 0,186 auf 0,227.
+- **Planung mit abweichender Längenskala** – Bei fester Bewertung mit 0,08 bleibt `gpmi1` vor `igreedy`, `dit630@0` und `dit630+A25`. Gegenüber passender Planung kosten 0,16 im Median 7,5 Streckeneinheiten. Nur VAL, explorativ. Alle 24 CPU-Tests bestanden. Eigene Nachrechnung der 56 Holm-Tests und 16 Richtungsvergleiche erfolgreich, unabhängige Prüfung offen.
+- **Laufend** – S1 hat nach dem ersten CUDA-Fehler um 12:59:56 erneut begonnen, eine Mission gespeichert und ist um 13:00:36 mit Windows-Code 0xC0000005 abgebrochen. Die aktive Kette wartet mindestens fünf Minuten und prüft dann den freien Speicher erneut. Bei stabilem Betrieb rund 33 GPU-Stunden für 3.600 Missionen, danach CPU-Auswertung, frühestens bis 30.12. früh. Es folgen S3, E1.7, S4, S6, S8 und S7. Keine zweite Folge starten. Die [Aufteilung nach Modell](decisions.md) bestand den CPU-Test mit zwei echten Netzen und alle 14 Prüfungen der Missionsblöcke. Sie bleibt bis zur unabhängigen Prüfung deaktiviert.
+- **W8 unterbrochen** – Elf Trainingsversuche scheiterten bei knappem Speicher. BB0, Seed 42, letzter abgeschlossener Abschnitt bei 22.274 Updates. Speicherprüfung vorgezogen, Trockenlauf bestanden. Ein Agent mit Zugriff auf die lokalen CIM-Abfragen muss die Änderungen prüfen und W8 wieder einreihen ([Entscheidungen und Befehl](decisions.md)). Auf C: sind rund 63 GiB frei.
+- **Übrige Arbeiten** – W0–W2 und W5 abgeschlossen. RQ2 und W6 unverändert, die E2.8-Zeitprüfung bleibt für `selfsup_M128` auffällig. Der Wiederanlauf hat keine neuen Zellen gerechnet. W7 ist ein [Zwischenbericht](99_abschlussbericht.md), die Endfassung wartet auf die übrigen sieben Stufen und W8. Der Git-Index ist in dieser Sitzung schreibgeschützt. S2 und die Korrekturen sind noch lokal zu committen.
+
 ## 28.12.2026 10:21 MEZ · Claude Code · S2-Missionen fertig, Auswertung läuft
 
 - **S2 (RBF-Längenskala 0,04 und 0,16):** Alle 1.200 Missionen sind seit 10:18 gerechnet, die Referenzen erfüllen das Streukriterium auf allen 25 Formen. Die CPU-Auswertung endet voraussichtlich gegen 12:15. Ergebnisse liegen noch nicht vor.

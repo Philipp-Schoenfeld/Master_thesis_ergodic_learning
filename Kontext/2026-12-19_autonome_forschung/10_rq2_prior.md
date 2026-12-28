@@ -447,6 +447,8 @@ Gepaarte Fehlerfaktoren **`dit630` relativ zur Vergleichsmethode** (< 1 = `dit63
 
 *Präregistrierung: `decisions.md` 24.12.2026 17:30; Code-Review freigegeben in `reviews/extension_implementation_136_r1.md` und `reviews/ext_and_prune_review_r1.md`; Daten: `runs/e2_8_particles_val` (`600/600` Zellen, Exit `0`), `runs/e2_8_variance_val` (`300/300` Zellen, Exit `0`), `runs/e2_8_timing_val` (`240/240` Zellen, `model_loads = 4`, Exit `5` wegen genau **`1/24`** markierter Zelle `selfsup_M128`, siehe unten); Auswertung: `e2_8_particles/{particle_arm_medians,particle_contrasts_vs_256,particle_variance_summary}.csv`, `fig_e2_8_complete.png`. **Status: explorativ, nach Textkorrekturen [geprüft](reviews/e2_6_clean_e2_8_result_review_r1.md). Ein Seed je Form.***
 
+Beim Wiederanlauf am 28.12. las die Kette alle fertigen Zellen erneut ein. Die aktuellen Statusdateien zeigen daher `model_loads = 0` für diesen Aufruf. Die vier Modellladungen oben beziehen sich auf die ursprüngliche Messung. Die Markierung von `selfsup_M128` blieb bestehen.
+
 1. **Partikelzahl-Sensitivität (`M ∈ {32, 64, 128, 256, 512, 1024}`, `N = 16`, 24 gemergte VAL-Dichten, gepaarte Faktoren `E_arclen(M) / E_arclen(256)` mit 95-%-Cluster-KI und Holm über 5 Vergleiche je Modell und Stufe):**
 
 | Modell | Stufe | `M = 32` | `M = 64` | `M = 128` | `M = 512` | `M = 1024` |

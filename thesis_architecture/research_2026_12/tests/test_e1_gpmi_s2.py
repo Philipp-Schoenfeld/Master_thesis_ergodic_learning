@@ -200,7 +200,7 @@ def test_check_compatible_s2_refuses_mismatched_lengthscale():
         ags2.check_compatible_s2(man_b, man_e, cfg, cfg, 'coupled', 0.04, 0.04)
 
 
-def test_cli_coupled_and_misspec_end_to_end(tmp_path):
+def test_cli_coupled_and_misspec_end_to_end(tmp_path, monkeypatch):
     """Exercise analyze_e1_gpmi_s2.main() end-to-end on synthetic run bundles (coupled + misspec)."""
     import csv
 
@@ -269,12 +269,27 @@ def test_cli_coupled_and_misspec_end_to_end(tmp_path):
     write_bundle('matched_008', 0.08, 0.08, 'e18', ('gpmi1',))
     write_bundle('matched_wrong_ls', 0.04, 0.04, 'e18', ('gpmi1',))
 
+    # Exercise the default coefficient computation. Only the archived paths are synthetic.
+    grid = np.ones((96, 96), dtype=np.float64)
+    monkeypatch.setattr(rbm, 'load_shape_set', lambda *_: [(s, grid) for s in shapes])
+
+    def fake_path_scores(run_dir, missions, coeffs):
+        assert set(coeffs) == set(shapes)
+        assert all(np.isfinite(part).all() for part in coeffs['A'])
+        assert coeffs['A'][0].shape == (100,)
+        scores = {}
+        for m in missions:
+            scores.setdefault(('rbf', m['method']), {})[m['shape'], m['seed']] = 0.0
+        return scores
+
+    monkeypatch.setattr(ags2.gconf, 'mission_e_arclen_60', fake_path_scores)
     out_c = tmp_path / 'out_coupled'
     assert ags2.main([
         'coupled', '--runs_root', str(runs_root),
         '--pair', '0.04:base_004:ext_004',
-        '--out', str(out_c), '--n_boot', '200', '--skip_e_truth', '--allow_incomplete',
+        '--out', str(out_c), '--n_boot', '200', '--allow_incomplete',
     ]) == 0
+    assert (out_c / 's2_gpmi_coupled_e_truth.csv').is_file()
     assert (out_c / 's2_gpmi_coupled_primary.csv').is_file()
     assert (out_c / 's2_gpmi_coupled_cells.csv').is_file()
     assert json.loads((out_c / 'summary.json').read_text(encoding='utf-8'))['mode'] == 'coupled'

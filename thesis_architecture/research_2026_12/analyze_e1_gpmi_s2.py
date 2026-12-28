@@ -394,7 +394,8 @@ def run_cli(mode: str, argv: list[str]) -> int:
     level_items = []
     coeffs = None
     if not a.skip_e_truth:
-        coeffs = {sh: truth.target_coeffs(g) for sh, g in rbm.load_shape_set('VAL', None, 96)}
+        import solver_adapters as sa
+        coeffs = {sh: sa.compute_phi_k(g) for sh, g in rbm.load_shape_set('VAL', None, 96)}
 
     for raw in a.pair:
         ls_val, base_arg, ext_arg = _parse_pair(raw)

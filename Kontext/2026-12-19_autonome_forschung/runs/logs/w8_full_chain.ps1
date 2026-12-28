@@ -13,15 +13,19 @@ Set-Location 'C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic
 # learning curve over all raw snapshots.
 # Optional argument: -DryRun prints the job list and the commands without running anything.
 # Exit codes: 0 all done, 1 a job failed, 3 no frozen selection / codehash failed,
-# 4 fingerprinted W8 code or selection changed, 5 less than 20 GiB free disk.
+# 4 fingerprinted W8 code or selection changed, 5 less than 20 GiB free disk, 6 two trainings in a row failed.
+# 28.12.2026: waits while an analysis script runs or less than $minCommitGb of commit memory is free, because
+# 11 training attempts failed during parallel CPU analyses (decisions.md 28.12.2026).
 $py = '../.venv/Scripts/python.exe'
 $k = '../Kontext/2026-12-19_autonome_forschung'
 $logs = "$k/runs/logs"
 $queue = "$logs/gpu_queue"
-$pattern = 'run_prior_quality|time_end_to_end|build_reference|reference_drift|run_blind|run_w6|as_reference|w8_frozen_panel|w8_rescue|w8_confirm|eval_w8|w8[\\/.]train'
+$pattern = 'run_prior_quality|time_end_to_end|build_reference|reference_drift|run_blind|run_w6|as_reference|w8_frozen_panel|w8_rescue|w8_confirm|eval_w8|w8[\\/.]train|research_2026_12[\\/.]analy[sz]e_'
+$minCommitGb = 4.0
 $status = "$k/w8/full_status.jsonl"
 $maxInvocations = 40   # BB1 (43 h/seed) needs ~22 invocations of 120 min
 $failed = $false
+$failedInARow = 0
 
 function Write-Status($obj) {
   $obj['time'] = (Get-Date -Format o)
@@ -30,6 +34,11 @@ function Write-Status($obj) {
 function Test-GpuBusy {
   try {
     if (@(Get-ChildItem $queue -Filter '*.request' -ErrorAction Stop).Count -gt 0) { return $true }
+    $commit = (Get-CimInstance Win32_OperatingSystem -ErrorAction Stop).FreeVirtualMemory / 1MB   # KB -> GiB
+    if ($commit -lt $minCommitGb) {
+      Write-Host ("[w8full] only {0:N1} GiB commit memory free, waiting {1}" -f $commit, (Get-Date -Format o))
+      return $true
+    }
     return @(Get-CimInstance Win32_Process -Filter "Name like 'python%'" -ErrorAction Stop |
              Where-Object { $_.CommandLine -match $pattern -and $_.CommandLine -notmatch 'relay_detach' }).Count -gt 0
   } catch { return $true }   # a failed query counts as busy
@@ -65,13 +74,15 @@ function Get-FreeGiB {
 }
 function Assert-Safe([string]$where) {
   if ($DryRun) { return }
-  do {
+  while ($true) {
     while (Test-GpuBusy) { Start-Sleep -Seconds 300 }
     Start-Sleep -Seconds 45
+    if (Test-GpuBusy) { continue }
     $h = Get-FullHash
     # A priority request can arrive during the sleep or hash calculation.
     $freeGb = Get-FreeGiB
-  } while (Test-GpuBusy)
+    if (-not (Test-GpuBusy)) { break }
+  }
   if ($h -ne $codeHash0) {
     Write-Status @{stage = 'code_guard'; where = $where; result = 'stopped'; old = $codeHash0; new = "$h"}
     Write-Host "[w8full] fingerprinted W8 code changed before ${where}: stop"
@@ -95,6 +106,8 @@ if (-not $DryRun) {
   # This exclusive handle lives for the entire PowerShell -File process, even between GPU calls.
   try { $chainLock = [IO.File]::Open("$PSScriptRoot/gpu_queue/w8.lock", 'OpenOrCreate', 'ReadWrite', 'None') }
   catch { Write-Output '[w8] cannot acquire the axis/full chain lock'; exit 3 }
+  # Planning imports train_w8 and its ML dependencies, so guard setup as well as training.
+  while (Test-GpuBusy) { Start-Sleep -Seconds 300 }
 }
 $codeHash0 = Get-FullHash
 if (-not $codeHash0) { Write-Output '[w8full] codehash failed'; exit 3 }
@@ -129,7 +142,12 @@ foreach ($j in $jobs) {
     if (-not (Test-Path (Join-Path $runDir 'checkpoint_last.pt'))) { break }
     if ($code -ne 75 -and $code -ne 130) { Start-Sleep -Seconds 30 }   # crash: resume from checkpoint
   }
-  if (-not $done) { $failed = $true; Write-Status @{run = $j.run_name; stage = 'train'; result = 'failed'}; continue }
+  if (-not $done) {
+    $failed = $true; Write-Status @{run = $j.run_name; stage = 'train'; result = 'failed'}
+    if (++$failedInARow -ge 2) { Write-Output '[w8full] two trainings in a row failed: stop'; exit 6 }
+    continue
+  }
+  $failedInARow = 0
   Write-Status @{run = $j.run_name; stage = 'train'; result = 'ok'; mode = $j.mode}
 
   $n = 0

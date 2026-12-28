@@ -1,6 +1,6 @@
 # Abschlussbericht: Active Sensing und gelernter ergodischer Prior
 
-**Zwischenstand vom 28.12.2026.** RQ1, RQ2 und RQ3 sind beantwortet. Offen sind die Architekturstudie W8 und acht von zwölf Zusatzläufen, sie laufen bis etwa 10.01.2027. Die Endfassung folgt danach. Diese gekürzte Zwischenfassung ist einschließlich Langfassungs-Abgleich nach Korrekturen [unabhängig geprüft](reviews/final_report_condensed_review_r1.md) (Detailnachrechnung: [final_report_144_review_r1.md](reviews/final_report_144_review_r1.md)); die danach ergänzten Ergebnisse aus E1.9 (`smc`, `tsp_ucb`), E1.6-Sun (Sun FM-Stein auf CONF25) und E1.9-CONF (`tsp_ucb` und `smc` auf CONF25) sind ebenfalls unabhängig geprüft ([E1.9](reviews/e1_9_result_review_r1.md), [E1.6-Sun](reviews/e1_6_sun_result_review_r1.md), [E1.9-CONF](reviews/e1_9_conf_result_review_r1.md)). Die Endfassung nach W8 und den Zusatzläufen bleibt erneut zu prüfen. Die zugrunde liegenden Ergebnisse sind geprüft, soweit nicht anders vermerkt (Abschnitt 10). Die ausführliche Vorgängerfassung steht in Git (Commit `385829e86`).
+**Zwischenstand vom 28.12.2026.** RQ1, RQ2 und RQ3 sind beantwortet. Offen sind die Architekturstudie W8 und sieben von zwölf Zusatzläufen. Nach Speicherfehlern ist der Zeitplan unsicher. Die neuen S2-Auswertungen zur Längenskala sind [geprüft](reviews/e1_s2_result_review_r1.md). Die Endfassung folgt danach. Diese gekürzte Zwischenfassung ist einschließlich Langfassungs-Abgleich nach Korrekturen [unabhängig geprüft](reviews/final_report_condensed_review_r1.md) (Detailnachrechnung: [final_report_144_review_r1.md](reviews/final_report_144_review_r1.md)); die danach ergänzten Ergebnisse aus E1.9 (`smc`, `tsp_ucb`), E1.6-Sun (Sun FM-Stein auf CONF25) und E1.9-CONF (`tsp_ucb` und `smc` auf CONF25) sind ebenfalls unabhängig geprüft ([E1.9](reviews/e1_9_result_review_r1.md), [E1.6-Sun](reviews/e1_6_sun_result_review_r1.md), [E1.9-CONF](reviews/e1_9_conf_result_review_r1.md)). Die Endfassung nach W8 und den Zusatzläufen bleibt erneut zu prüfen. Die zugrunde liegenden Ergebnisse sind geprüft, soweit nicht anders vermerkt (Abschnitt 10). Die ausführliche Vorgängerfassung steht in Git (Commit `385829e86`).
 
 - **geprüft:** Ein anderer Agent hat Zahlen und Deutung freigegeben.
 - **explorativ:** nicht vorab registriert oder nicht für Mehrfachtests korrigiert. Als Hinweis lesen, nicht als Beleg.
@@ -64,7 +64,7 @@ Von 30 geprüften Aussagen halten nur wenige unverändert. Die meisten gelten nu
 
 ## 3 RQ1 · Active Sensing
 
-Alle Verfahren starten blind am selben zufälligen Punkt und messen in festen Abständen. Verglichen wird bei gleicher gefahrener Strecke. Eine Runde umfasst höchstens fünf Einheiten, der Lawnmower fährt 5,1 bis 6,1. Datenbasis sind 4 350 Missionen auf VAL (E1.1, E1.4, E1.8, E1.9, dazu 100 mit den Seeds 3 und 4), 1 200 mit Hindernissen (E1.5) und 2 100 auf CONF25 (E1.6, `gpmi1`, E1.6-Sun und E1.9-CONF). Alle Einzelheiten stehen in [Bericht 08](08_rq1_e1_1.md).
+Alle Verfahren starten blind am selben zufälligen Punkt und messen in festen Abständen. Verglichen wird bei gleicher gefahrener Strecke. Eine Runde umfasst höchstens fünf Einheiten, der Lawnmower fährt 5,1 bis 6,1. Datenbasis sind 4 350 Missionen auf VAL (E1.1, E1.4, E1.8, E1.9, dazu 100 mit den Seeds 3 und 4), 1 200 mit Hindernissen (E1.5) und 2 100 auf CONF25 (E1.6, `gpmi1`, E1.6-Sun und E1.9-CONF). Hinzu kommen 1 500 VAL-Missionen zur RBF-Längenskala (S2, explorativ). Alle Einzelheiten stehen in [Bericht 08](08_rq1_e1_1.md).
 
 ### 3.1 Wann ist die Wahrheit rekonstruiert?
 
@@ -191,6 +191,8 @@ Median von E_truth bei Strecke 60 (geprüft):
 
 Bei sechs Kreishindernissen (E1.5, 1 200 VAL-Missionen, geprüft) ist keiner der zehn registrierten Vergleiche signifikant. Keine Mission kollidiert. Explorativ liegen beide rohen Netze bei RBF vor allen drei Baselines (p_Holm ≤ 0,012). Bei AK ist zwischen `dit630@0` und `igreedy` kein Unterschied nachweisbar. `igreedy` weicht Hindernissen hier nur einfach aus. Der Befund gilt für diese Umsetzung und ein Layout.
 
+**Wie robust ist der RBF-Vorsprung?** Auf VAL erholt sich `gpmi1` auch bei halbierter und verdoppelter Längenskala vor `igreedy`, `dit630@0` und `dit630+A25`. Gegen das rohe DiT spart es bei ℓ = 0,04 im Median 11,33 und bei ℓ = 0,16 10,33 Streckeneinheiten (beide p_Holm < 0,001). Zwischen Kerneln verschiebt sich die Erholungsschwelle. Bei ℓ = 0,16 erreicht `gpmi1` diese im Mittel nach 19,1 Einheiten, die feste Vergleichsschwelle von ℓ = 0,08 erst nach 44,5. Der mediane Endfehler steigt von 0,186 auf 0,227. Die niedrigere relative Erholungsstrecke belegt daher keine bessere Rekonstruktion. Beim Endfehler H(60) liegt `gpmi1` in allen vier Einstellungen vor den drei Gegnern, bei ℓ = 0,16 aber nur noch um 0,012 bis 0,036 statt 0,027 bis 0,057. Der Vorsprung des rohen DiT vor `lin+A100` ist bei ℓ = 0,04 nicht mehr zu sehen ([08 §18.6](08_rq1_e1_1.md), explorativ, [geprüft](reviews/e1_s2_result_review_r1.md)).
+
 ### 3.8 Wie sicher ist das?
 
 | Aussage | Sicherheit | Grund |
@@ -198,8 +200,8 @@ Bei sechs Kreishindernissen (E1.5, 1 200 VAL-Missionen, geprüft) ist keiner der
 | `igreedy` schlägt `dit630+A25` | **hoch** | registriert, beide Kernel, auf CONF25 bestätigt |
 | rohe Netze schlagen `+A25` | **hoch** | 4 von 4 Tests auf CONF25 bestätigt |
 | Ergodik und Rekonstruktion fallen auseinander | **hoch** | auf beiden Formsätzen, durch `gpmi1` zusätzlich gestützt |
-| rohe Netze schlagen Lawnmower, meist auch `lin+A100` | mittel bis hoch | 9 von 12 Tests auf CONF25 bestätigt |
-| `gpmi1` gewinnt bei RBF | **hoch**, solange der GP zum Bewerten passt | 6 von 6 registrierten Tests auf VAL und auf CONF25 bestätigt und geprüft, bei RMDT90 auf 25 von 25 neuen Formen besser. Offen ist der Test mit falscher Längenskala (#151) |
+| rohe Netze schlagen Lawnmower, meist auch `lin+A100` | mittel bis hoch bei ℓ = 0,08 | 9 von 12 Tests auf CONF25 bestätigt. Gegen `lin+A100` hängt es an der Längenskala: bei ℓ = 0,04 kein Vorsprung von `dit630@0` (VAL, explorativ) |
+| `gpmi1` gewinnt bei RBF gegen `igreedy` und DiT roh sowie mit A25 | **hoch** bei ℓ = 0,08 | 6 von 6 registrierten Tests auf VAL und auf CONF25 bestätigt und geprüft, bei RMDT90 auf 25 von 25 neuen Formen besser. Bei ℓ = 0,04 und 0,16 bleibt der Vorsprung auf VAL bestehen (explorativ, [geprüft](reviews/e1_s2_result_review_r1.md)) |
 | `gpmi1` gewinnt bei AK gegen `dit630@0` | gering | auf VAL signifikant, auf CONF25 nicht bestätigt |
 | `tsp_ucb` rekonstruiert früher als `dit630@0` | **hoch** | registriert auf CONF25 bestätigt und [geprüft](reviews/e1_9_conf_result_review_r1.md), beide Kernel, je 21 von 25 neuen Formen besser, ähnlich groß wie auf VAL ([geprüft](reviews/e1_9_result_review_r1.md)). Die Einstellungen der Tour wurden nicht variiert |
 | `tsp_ucb` gegen `dit630+S60` bei der Erholung | mittel | auf CONF25 kein Unterschied nachweisbar, aber keine Gleichwertigkeit gezeigt |
@@ -341,7 +343,7 @@ Neun Grundarchitekturen und 14 Varianten des neuen kleinen U-Nets (BB2) wurden m
 - **Acht der neun Netze lassen sich so nicht trennen.** Nur das MLP mit Attention-Pooling ist erkennbar schlechter (1,27 [1,09; 1,43]). BB2 erreicht fast den Fehler des DiT-12 (0,105 gegen 0,102) bei 142 statt 367 ms Inferenzzeit.
 - **Keine Variante schlägt BB2 gesichert.** Am interessantesten ist CE4, das statt Partikeln ein Dichtebild liest: gleich gut (0,97), aber schneller (88 ms), und nach E_param 20 % besser.
 - **Verfahren mit einem einzigen Schritt** (GF3 bis GF5) brauchen nur 6 bis 9 ms, sind aber 35 bis 70 % schlechter.
-- **Voll trainiert werden** BB0 (die DiT-Baseline), CE1, CE4, BB2 und GF2, je drei Seeds. Das dauert rund 195 GPU-Stunden, im Wechsel mit den Zusatzläufen bis etwa 10.01. Danach folgt die Bestätigung auf CONF25.
+- **Voll trainiert werden** BB0 (die DiT-Baseline), CE1, CE4, BB2 und GF2, je drei Seeds. Das dauert rund 195 GPU-Stunden, zuzüglich der Zusatzläufe und etwaiger Unterbrechungen. Danach folgt die Bestätigung auf CONF25.
 - **Die Auswahl hängt an zwei Setzungen.** Nach E_param käme fast eine andere Auswahl heraus (nur BB0 bliebe). Und BB2 kam nur hinein, weil es 0,34 ms schneller gemessen wurde als GF2. Umgekehrt stünde das alte U-Net (BB1) an seiner Stelle.
 
 **Bis dahin gibt es keine Architekturempfehlung.**
@@ -357,7 +359,7 @@ Neun Grundarchitekturen und 14 Varianten des neuen kleinen U-Nets (BB2) wurden m
 ## 8 Grenzen, die die Thesis nennen muss
 
 1. **Modellwahl auf VAL.** Die Hauptbefunde zu RQ1 und RQ2 sind auf CONF25 geprüft, einschließlich `tsp_ucb` und `smc`. Nur auf VAL liegen die Hindernisse und die vollständige Phasenrangliste mit 28 Verfahren. CONF25 stammt aus denselben Generatoren wie die übrigen Formen.
-2. **`gpmi1` plant mit demselben GP, mit dem bewertet wird.** Bei festem RBF hängt es zudem nicht von den gemessenen Dichtewerten ab. Bei falsch gewähltem Kernel kann der Vorteil kleiner sein. Der Lauf zur Längenskala (S2) prüft das für andere Verfahren, nicht für `gpmi1`. Ein eigener Zusatzlauf dafür ist geprüft und eingereiht.
+2. **Kernelwahl.** Bei festem RBF plant `gpmi1` unabhängig von den gemessenen Dichtewerten. Im Hauptversuch stimmen Planungs- und Bewertungskernel überein. Bleibt die Bewertung bei ℓ = 0,08 und plant `gpmi1` mit 0,16, braucht es gegenüber passender Planung 7,50 [3,67 bis 8,33] Einheiten mehr. Der Vorsprung vor `igreedy` und den beiden DiT-Armen bleibt erhalten. Diese Kontrolle betrifft nur VAL mit RBF, ohne `tsp_ucb` und Sun ([08 §18.6](08_rq1_e1_1.md)).
 3. **Zensierung.** Bei RBF erholen sich viele Läufe nicht. „Kein Unterschied“ heißt dort oft „beide nicht erholt“.
 4. **Registrierter Konvergenz-Endpunkt gesättigt.** Die Aussage zur Beschleunigung stützt sich auf explorative Vergleiche.
 5. **R\* ist kein Optimum.** Verhältnisse zweier Verfahren sind davon nicht betroffen, Trefferquoten schon.
@@ -390,7 +392,7 @@ Neun Grundarchitekturen und 14 Varianten des neuen kleinen U-Nets (BB2) wurden m
 | mindestens drei Seeds | erledigt | Bei Weglassen je eines Seeds bleibt „roh besser als +A25“ auf CONF25 bestehen |
 | Zahl der Runden | erledigt | Limits 6, 8, 10 und 12 |
 | Strecke je Runde | **offen** | S1 |
-| Kernel | teilweise | RBF und AK erledigt, Längenskala **offen** (S2) |
+| Kernel | RBF und AK untersucht | S2 mit ℓ = 0,04 / 0,08 / 0,16 und abweichender Planung für `gpmi1` ausgewertet und geprüft |
 | Kandidatenzahl | teilweise | RQ2 erledigt, RQ1 **offen** (S3) |
 | Partikelzahl | RQ2 erledigt, explorativ | E2.8 ([Bericht 10](10_rq2_prior.md)), ein Seed. RQ1 nicht geprüft |
 | Verfeinerungsschritte | erledigt | E1.4, E2.1, E2.5 |
@@ -406,7 +408,7 @@ Neun Grundarchitekturen und 14 Varianten des neuen kleinen U-Nets (BB2) wurden m
 | Effektgrößen, Mehrfachtests | erledigt | Holm je registrierter Familie, der Rest ist als explorativ markiert |
 | Reproduzierbarkeit | erledigt | Abschnitt 12 |
 
-Der Code aller offenen Läufe ist geprüft. Sie sind eingereiht (`ext_sequence.ps1`, `e1_s2_gpmi_chain.ps1`) und starten von selbst.
+Die übrigen Sensitivitätsläufe stehen in `ext_sequence.ps1`. Die Änderungen an der Speicherprüfung nach den Abbrüchen am 28.12. sind noch zu prüfen.
 
 ## 10 Prüfstatus
 
@@ -426,7 +428,8 @@ Der Code aller offenen Läufe ist geprüft. Sie sind eingereiht (`ext_sequence.p
 | W6: V1, V2, V3, Abbruchregel | geprüft: [V1](reviews/w6_review_r1.md), [V1 mit V2-Sampler](reviews/w6_v1_conf_c1_review_r1.md), [V2](reviews/w6_v2_result_review_r1.md), [V3](reviews/v3_e18_result_review_r1.md), [Abbruch](reviews/early_stopping_review_r1.md) |
 | RQ3 | geprüft: [Archive](reviews/w5a_review_r1.md), [C2 bis C29](reviews/rq3_open_claims_review_r1.md), [C21 bis C27](reviews/rq3_c21_c27_review_r1.md), [C18 und C30](reviews/teachers_c18_c30_review_r1.md) |
 | Zusatzprüfungen nach §7a | explorativ geprüft: [Familien und Fehlerfälle](reviews/section7a_families_failures_review_r1.md), [andere Metriken](reviews/section7a_nonfourier_panels_review_r1.md), [alternative Erklärungen](reviews/section7a_alt_explanations_review_r1.md), [Seeds](reviews/section7a_seed_rq2_figures_review_r1.md), [Archiv-Replay](reviews/e1_2_archive_replay_review_r1.md), [Planlücken](reviews/plan_gaps_audit_review_r1.md) |
-| W8-Vorauswahl | geprüft: [Rechenweg](reviews/w8_report_analysis_review_r1.md), [Modelle](reviews/w8_backbones_review_antigravity_r1.md), [Diagnose](reviews/w8_diagnostics_review_r1.md), [Varianten und Auswahl](reviews/w8_axis_screen_result_review_r1.md). Volle Trainings eingereiht, Ergebnisprüfung danach |
+| W8-Vorauswahl | geprüft: [Rechenweg](reviews/w8_report_analysis_review_r1.md), [Modelle](reviews/w8_backbones_review_antigravity_r1.md), [Diagnose](reviews/w8_diagnostics_review_r1.md), [Varianten und Auswahl](reviews/w8_axis_screen_result_review_r1.md). Volltraining nach Speicherfehler unterbrochen, Ergebnisprüfung danach |
+| S2 und #151 | explorativ, nach Textkorrekturen [geprüft](reviews/e1_s2_result_review_r1.md), Nachrechnung ab den Rohmessungen ([08 §18.6](08_rq1_e1_1.md)) |
 | Code der Zusatzläufe und Aufräumskript `#145` | geprüft: [E2.6-Zeit, E2.8, E1.9](reviews/extension_implementation_136_r1.md), [E1.7, S1 bis S8](reviews/e1_sens_implementation_r1.md), [E1.6-Sun](reviews/turnkey_pipelines_review_r1.md), [S2 für gpmi1](reviews/e1_s2_gpmi_implementation_r1.md), [E1.9-CONF](reviews/e1_9_conf_implementation_r1.md), [Startskripte und `#145`](reviews/ext_and_prune_review_r1.md) |
 | dieser Bericht | ältere Fassung vor E1.6 [geprüft](reviews/final_draft_review_r1.md), diese gekürzte Zwischenfassung inkl. Langfassungs-Abgleich nach Korrekturen [geprüft](reviews/final_report_condensed_review_r1.md) ([Detailnachrechnung](reviews/final_report_144_review_r1.md)); Endfassung nach W8/Zusatzläufen offen |
 
@@ -436,7 +439,7 @@ Zwischen den Agenten gibt es keinen ungelösten Widerspruch.
 
 1. **Welches Fehlermaß führt die Thesis?** Empfehlung: **E_arclen**, wenn der Roboter mit konstanter Geschwindigkeit fährt. Es stimmt auch mit zwei unabhängigen Maßen überein (Sinkhorn, MMD: Rangkorrelation 0,97 bis 0,98; beide ebenfalls nach Bogenlänge abgetastet). Bei Ausführung nach Spline-Parameter ist E_param sinnvoll. E_param immer daneben zeigen.
 2. **Welcher gelernte Planer steht im Active Sensing im Mittelpunkt?** Empfehlung: **`dit630@0`** als schneller Planer. Zusätzlich **`dit630+S60`** als genauer Planer, der Gewinn bei der Erholung wiederholt sich auf CONF25 ([geprüft](reviews/e1_6_sun_result_review_r1.md)). Ist die Rechenzeit knapp, ist `dit630+S20` der bessere Kompromiss. `dit630+A25` nur noch als registrierter Vergleich. **Neu:** `tsp_ucb` muss daneben stehen. Der Befund hat sich auf neuen Formen bestätigt ([geprüft](reviews/e1_9_conf_result_review_r1.md), [08 §20.5](08_rq1_e1_1.md)). Für die Erholungsstrecke im hindernisfreien 2D-Versuch ist ein Vorteil des Netzes gegenüber den stärksten einfachen Planern nicht belegt. Der belegte Nutzen liegt in RQ2, bei der Verfeinerung mit wenig Schritten.
-3. **Speicher (dringend).** G: ist voll (0,14 GB frei, Stand 28.12.). Dort liegt die Auslagerungsdatei, die deshalb nicht mehr wachsen kann. Vom gesamten Arbeitsspeicher waren nur noch 1,2 GB frei, offene Läufe können dadurch abbrechen. Bitte auf G: mindestens 20 GB freimachen oder die Auslagerungsdatei nach C: legen. Auf C: sind rund 63 GiB frei, das reicht für die offenen Läufe (etwa 37 GiB). Sie halten unter 20 GiB an.
+3. **Speicher (dringend).** G: ist voll (0,14 GB frei, Stand 28.12.). Dort liegt die Auslagerungsdatei, die deshalb nicht mehr wachsen kann. Um 05:51 waren nur noch 1,2 GB zusagbarer Speicher verfügbar. Mittags scheiterten elf Trainingsversuche mit Speicherfehlern. **Schnellste Abhilfe: den Rechner neu starten oder dich einmal ab- und wieder anmelden.** Um 13:12 belegten zwei Windows-Prozesse zusammen 14 GB, `ctfmon` 8,1 und `explorer` 6,0, vermutlich durch ein Speicherleck. Wir beenden sie nicht selbst. Danach müssen die Rechenketten neu gestartet werden, sie setzen auf den gespeicherten Ständen auf. Außerdem bitte auf G: mindestens 20 GB freimachen oder die Auslagerungsdatei nach C: legen. Auf C: sind rund 63 GiB frei, das reicht für die offenen Läufe (etwa 37 GiB). Sie halten unter 20 GiB an.
 4. **W8 auf dem Cluster (optional).** Spart lokal mehrere Tage. Alle 15 Läufe stehen in [w8/w8_full_table.tsv](w8/w8_full_table.tsv), der genaue Befehl in [Bericht 07](07_architecture_study.md) und [w8/README.md](w8/README.md). Es wurde nichts eingereicht. Lokal begonnene Läufe nicht doppelt starten.
 5. **Merge.** Alles liegt auf `research/autonomous-2026-12`. Ob es nach `main` geht, entscheidest du.
 
@@ -452,6 +455,7 @@ Skripte in `thesis_architecture/research_2026_12/`, Ausgaben relativ zu diesem O
 | 3.1 (Runden der E1.1-Verfahren), 3.5 (Korrelation) | `analyze_e1_info.py` | `e1_1f_reviewed/` | 08 §12 |
 | 3.3 (VAL), 3.5 (Abbildung, je Meter) | `analyze_e1_stats.py`, `analyze_e1_s5.py` | `runs/e1_1_main_val/analysis/stats/`, `runs/e1_1_s5_ak/analysis/` | 08 §8 |
 | 3.1 bis 3.6 (CONF25) | `analyze_directional.py --family F1`, `analyze_e1_conf.py`, `analyze_e1_rounds.py`, `analyze_e1_truth_conf.py`, `analyze_e1_info_conf.py` | `runs/e1_6_conf/analysis/` | 08 §9.5, §12.7 |
+| 3.8, 8, 9.2 (RBF-Längenskala) | `analyze_e1_sensitivities.py`, `analyze_e1_gpmi_s2.py`, [Ergänzung](reviews/e1_s2_supplement.py) | `e1_sens/` | 08 §18.6 |
 | 3.3, 3.5 (`gpmi1`) | `analyze_e1_gpmi.py`, `analyze_v3_e18_report.py e18` | `e1_8_gpmi_report/` | 08 §18 |
 | 3.1 bis 3.6 (`gpmi1` auf CONF25) | `analyze_e1_gpmi_conf.py`, [e1_8_conf_supplement_150.py](reviews/e1_8_conf_supplement_150.py) | `runs/e1_8_gpmi_conf/analysis/gpmi_conf/` | 08 §18.5 |
 | 3.4 | `analyze_e1_factorial.py`, `analyze_e14_e15_report.py e14`, `analyze_raw_vs_refined_mechanism.py` | `e1_4_factorial/`, `e1_raw_vs_refined_mechanism/` | 08 §10, §16 |

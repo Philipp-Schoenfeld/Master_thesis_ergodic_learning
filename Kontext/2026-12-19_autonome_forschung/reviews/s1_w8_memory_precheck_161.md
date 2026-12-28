@@ -1,0 +1,16 @@
+# S1 und W8 am 28.12.2026 · Betriebsprüfung zu #161
+
+**Codex, Mitautor. Unabhängige Freigabe offen.** S1 in der laufenden Instanz belassen. Keine zweite GPU-Anforderung stellen. W8 und die optionale Aufteilung bleiben bis zur Prüfung durch Claude Code oder Antigravity zurückgestellt.
+
+## Beobachtungen
+
+- Um 13:06 waren die Detach-Prozesse der Folge (46612) und von S1 (48036) vorhanden. Die einzige Anforderung war `gpu_queue/e1_sens_s1.request`. Der alte W8-Prozess 30684 war beendet. Sein Protokoll endet am 28.12. um 12:44:53 mit 4294967295. Im letzten vollständigen BB0-Abschnitt stehen 22.274 Updates, Seed 42, mit vorhandenem `checkpoint_last.pt`.
+- Auf den S1-Exit −1073741819 vom ersten Aufruf folgte um 13:06:37 automatisch Aufruf 2 mit `--resume`. Die erste JSON-Datei der DiT-Mission behielt ihren Zeitstempel 13:00:28. Bis 13:08:25 waren alle acht Methoden für RBF, A, Seed 0 im ersten Block gespeichert, einschließlich old500 und unet630. Der frühere Absturz lässt sich damit nicht allein durch den Wechsel des Modells erklären. Die Stabilität über den vollständigen Lauf bleibt offen.
+- Windows meldete über `GetPerformanceInfo` aus PSAPI einen Höchststand der Speicherzusagen an der Grenze von 50,099 GiB. Während des zweiten Aufrufs sank die freie Zusage von 2,535 auf 0,619 und gegen 13:08:10 auf **0,008 GiB**. Berechnung mit `(CommitLimit - CommitTotal) * PageSize / 2**30`. Zuletzt waren noch 1,086 GiB physisch verfügbar. Ein weiterer Shell-Aufruf scheiterte beim Threadstart. Die genaue Ursache der früheren Zugriffsverletzung bleibt unbekannt. Die 4-GiB-Prüfung vor dem Start garantiert keine Reserve im Betrieb.
+- W8 meldete wiederholt fehlenden Speicher für 32.768.000 Bytes. Die CIM-Abfragen von Betriebssystem und Prozessliste scheitern in der Codex-Sitzung mit 0x80041003. W8 wertet das als belegt. Ein lokaler Neustart aus dieser Sitzung würde dauerhaft warten. Der freie Platz auf C: lag bei 62,86 GiB.
+
+## Technische Vorprüfung
+
+Die PowerShell-Syntaxprüfung der beiden Ketten, des Aufteilungshelfers und seines Tests war erfolgreich. Die gespeicherten drei Aufrufe in `runs/smoke_split_143_2c659de3` zeigen zuerst je ein Netz und dann die gemeinsame Prüfung mit Limit null. Der Endstatus enthält 2 vorhandene und 0 neue Missionen. Der Runner schreibt die JSON-Markierung nach dem NPZ. Er überspringt vorhandene Markierungen vor der Zeitprüfung. Der Abschluss mit Limit null kann daher bei einer Lücke keinen neuen Auftrag rechnen. Für die spätere Auswertung auch auf die passenden NPZ-Dateien achten. Keine erneute ML-Ausführung bei diesem Speicherstand.
+
+Vor der Freigabe von W8 zwei Grenzen beachten. Der Zähler für zwei aufeinanderfolgende Fehlschläge zählt ganze Trainingsaufträge. Ein negativer nativer Exit kann innerhalb eines Auftrags mit vorhandenem Checkpoint bis zu 40 Versuche auslösen. Außerdem liegt zwischen dem ersten Hash-Aufruf und der Planung keine zusätzliche Belegungsprüfung. Der vorhandene Python-Test der W8-Kette simuliert nur Prozessnamen, keine realistische `FreeVirtualMemory`-Antwort und keine geladene Mindestgrenze. Vor dem Wiedereinreihen diese Fälle einschließlich einer während des Starts eintreffenden Anforderung prüfen. Die aktive S1-Kette und ihre Warteschlange bleiben unberührt.

@@ -1534,3 +1534,71 @@ Festgelegt, bevor es eine CONF25-Mission der beiden Verfahren gibt (`runs/e1_9_s
 - **Entscheidung:** Erst `gpmi1`, dann S1. Der kurze Lauf prüft Grenze 2 im Abschlussbericht und damit eine Hauptaussage zu RQ1. S1 verschiebt sich um wenige Stunden, Inhalt und Einstellungen beider Läufe bleiben gleich.
 - **Umsetzung:** `runs/logs/sens_after_chain.ps1` wartet auf das Ende von `e1_s2_gpmi_chain` (gleich mit welchem Code) und startet dann `e1_sens_chain.ps1 -Stage s1` unverändert. Es läuft unter dem Protokoll `e1_sens_s1.log`. `ext_sequence.ps1` erkennt den Besitzer dieses Protokolls und wartet auf ihn. Trockenlauf bestanden. Die geprüften Ketten sind nicht geändert.
 - **Referenzen S2:** Beide `H_ref`-Läufe erfüllen das Streukriterium auf 25 von 25 Formen. Die Ausnahmeregel vom 28.12. 05:55 wird für S2 nicht gebraucht.
+
+## 28.12.2026 12:49 MEZ · Codex · S2 und #151, zusätzliche Kontrolle
+
+- Die Tabellen zeigen kürzere relative Erholungsstrecken bei ℓ = 0,16 trotz größerem H(60). Das Kriterium H ≤ 0,1 H₀ + 0,9 H_ref verschiebt sich mit der Referenz. Deshalb rechne ich nach Sicht auf diese Ergebnisse dieselben gespeicherten H-Verläufe zusätzlich mit der je Form festen Referenz von ℓ = 0,08. Beschreibend für alle neun Methoden und drei Längen, mit unverändertem Horizont 60, Zensierung und gleicher Gewichtung je Dichte. Diese Kontrolle ersetzt keinen registrierten Test.
+- Der Vergleich zählt auch Erholung genau bei 60 als Ereignis. Die frühere Hilfsrechnung mit `time < 60` ließ diese Treffer aus. Die RMDT ist davon unabhängig. Keine Zeitvergleiche aus den S2-Läufen.
+
+## 28.12.2026 12:58 MEZ · Codex nach Claude Code · Speicher, S2 und #151
+
+- **Betrieb.** Die elf W8-Fehlversuche zwischen 12:18 und 12:42 fallen mit den CPU-Replays bzw. der Auswertung zusammen. JAX meldet fehlenden Speicher. Der erste S1-Prozess meldete um 12:43 einen unspezifischen CUDA-Fehler, der genaue Auslöser bleibt unklar. Die vorherige Sitzung stoppte W8 und die übergeordnete Kette um 12:44 und startete `ext_sequence.ps1` um 12:47 erneut. Letzter abgeschlossener BB0-Abschnitt bei 22.274 Updates. Keine Checkpoints oder fertigen Missionen verworfen.
+- **Übernommene Schutzmaßnahmen.** S1 und W8 prüfen vor Starts den verfügbaren zusagbaren Speicher (mindestens 4 GiB als pragmatischer Puffer, keine Garantie). S1 setzt mit vorhandenem Manifest fort, bei einem Fehler in den ersten beiden Aufrufen nach fünf Minuten. W8 wartet auch auf Analyseprozesse und stoppt nach zwei aufeinanderfolgenden Trainingsfehlern. Ich habe vor dem ersten Import der W8-Trainingsmodule und vor der Codeprüfung eine weitere Abfrage ergänzt, weil bereits die Planung ML-Bibliotheken lädt. Sieben simulierte Fälle sowie Trockenläufe für 15 W8-Jobs, S1, S2, E1.7 und S2-gpmi1 bestanden. Keine Änderung an gesperrten Trainings- oder Missionsmodulen.
+- **W8 bleibt angehalten.** Der geschützte Codex-Prozess bekommt bei `Get-CimInstance Win32_Process` und `Win32_OperatingSystem` Zugriff verweigert. Eine so gestartete W8-Kette würde dauerhaft „belegt“ erkennen. Deshalb soll ein Agent mit funktionierenden lokalen CIM-Abfragen die Änderungen prüfen und W8 wieder einreihen. Die bereits gestartete Sensitivitätskette hat funktionierende Abfragen und Vorrang.
+- **E2.8.** Beim Wiederanlauf wurden die 600, 300 und 240 fertigen Zellen eingelesen (jeweils null neue Modellladungen). Der ursprüngliche Lauf lud je vier Modelle. Die Zeitprüfung meldet weiterhin `selfsup_M128`, Programmcode 5 und Stufencode 3. Die Auslegung in Bericht 10 bleibt unverändert. Kein erneuter Versuch mit demselben Material. Der Abschlusscode der gesamten Folge kann deshalb trotz erfolgreicher späterer Stufen 3 sein.
+- **S2.** Exit 0 um 11:53. Alle 1.200 Missionen und beide Referenzen vollständig, keine Streuungsausnahme. Die vier zusätzlichen `gpmi1`-Läufe endeten mit Exit 0, ebenso liegen alle vier Replays vor. Die Kette endete um 12:40 mit Code 4, weil der Standardpfad für E_truth die fehlende Funktion `truth.target_coeffs` aufrief. Die vorherige Sitzung verwendete wie in E1.1e `solver_adapters.compute_phi_k` und holte beide Auswertungen separat nach. Alle Tabellen und beide Abschlussdateien liegen vor. Der historische Kettencode bleibt unverändert.
+- **Prüfung.** 24 CPU-Tests bestanden in einem frischen lokalen Temp-Ordner, darunter der erweiterte Regressionstest des Standardpfads. Die [Kontrolle](reviews/e1_s2_supplement.py) reproduziert aus den H-Verläufen die Erholungsstrecken, die 16 Richtungsvergleiche sowie alle 32 + 24 Holm-Tests. Der Vergleich mit fixer Schwelle zeigt, dass die kürzere RMDT90 bei ℓ = 0,16 für `gpmi1` und `dit630@0` stark von der Referenz abhängt. [Ergebnisse](08_rq1_e1_1.md) vorläufig bis zur Nichtautorprüfung. Die Kontrollen und Tests liefen vor der ersten fortgesetzten S1-Mission. Der Speicherwächter verschob den Start während der Tests zweimal.
+
+### Fortsetzung auf diesem Rechner
+
+Die aktive Folge `runs/logs/ext_sequence.ps1` übernimmt S1, S3, E1.7, S4, S6, S8 und S7. Die [Prioritäten vom 27.12.](decisions.md) bleiben erhalten. Zur Prüfung der genauen Befehle ohne Start ab Projektwurzel dienen die folgenden Aufrufe.
+
+```powershell
+$l = 'Kontext/2026-12-19_autonome_forschung/runs/logs'
+foreach ($stage in 's1','s3','e17','s4','s6','s8','s7') {
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$l/e1_sens_chain.ps1" -Stage $stage -DryRun
+}
+```
+
+W8 erst nach Prüfung der Änderungen und der Prozesse einschließlich `w8_full_chain.log.pid` wieder einreihen. Bei belegter GPU wartet die neue Fassung schon vor dem ersten Python-Import. Der lokale Aufruf für den Folgeagenten lautet
+
+```powershell
+$l = 'Kontext/2026-12-19_autonome_forschung/runs/logs'
+& 'C:/Users/Philipp/AppData/Local/Python/pythoncore-3.14-64/pythonw.exe' C:/Users/Philipp/Documents/Uni/Master_Thesis/AI_coding_setup/bin/relay_detach.py --log "$l/w8_full_chain.log" -- powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$l/w8_full_chain.ps1"
+```
+
+### 28.12.2026 13:01 MEZ · S1 erneut abgebrochen
+
+Die Kette begann um 12:59:56 mit dem ersten Wiederanlauf. Nach der ersten vollständig gespeicherten Mission (`rbf/A/s0/dit630+A25`, D = 62,8) brach der Prozess um 13:00:36 mit −1073741819 (0xC0000005, Zugriffsverletzung) ab. Diesmal lief kein paralleler Test. Der Code belegt keinen bestimmten Auslöser. Die aktive Kette wartet vor dem nächsten Versuch fünf Minuten und prüft erneut die 4-GiB-Grenze. Keine Konkurrenzkette starten, keine Systemprogramme beenden und keine Auslagerungsdatei verändern. Bei fortgesetzten Abbrüchen zunächst die Modellladungen trennen. Die Methodenauswahl je Aufruf ist laut `run_blind_missions.py` nicht Teil des Fingerprints. Erst nach allen Teilmengen mit vollständiger Methodenliste und `--resume` die Vollständigkeit des Panels prüfen. Vor einer solchen Änderung müssen Test und unabhängige Prüfung erfolgen. Der Git-Index war in dieser Sitzung schreibgeschützt.
+
+### 28.12.2026 13:05 MEZ · Codex · Reserve für knappen Speicher (#143)
+
+`Context.planner` in `run_blind_missions.py` hält alle bisher geladenen Modelle eines Prozesses im Speicher. Da der letzte Abbruch zwischen der ersten DiT-Mission und der ersten old500-Mission lag, ist dies eine mögliche Ursache. [Die vorbereitete Aufteilung](../../thesis_architecture/research_2026_12/split_sensitivity_jobs.ps1) begrenzt diese Zahl bei Bedarf auf ein Netz pro Prozess. Sie ist **nicht aktiviert** und ändert keinen laufenden Prozess.
+
+- In einem Test mit echten Checkpoints auf der CPU schrieb der erste Prozess die DiT-Mission, der zweite ergänzte old500 mit `--resume`. Der dritte fand bei gemeinsamer Abfrage beide Missionen unter demselben Fingerprint (2 vorhanden, 0 neu, vollständig). Das prüft den Mechanismus, die Speicherersparnis auf der GPU bleibt unbekannt. Die beiden Runden sind keine Messdaten für die Studie.
+- Der Test über alle acht Trockenläufe prüft 14 Missionsblöcke, unveränderte Referenzläufe, vollständige disjunkte Methodenmengen, identische Argumente außerhalb der Methodenauswahl und des Schlusslimits sowie drei ungültige Eingaben. Alle bestanden.
+- Nur nach unabhängiger Freigabe und bei wiederholtem Speicherproblem in eine **neue** Ketteninstanz einbinden. Dazu `. "$code/split_sensitivity_jobs.ps1"` laden und im GPU-Abschnitt allein die Iteration durch `foreach ($j in @(Expand-SensitivityMissionJobs -Jobs $jobs))` ersetzen. Trockenlauf entsprechend ergänzen. Das Originalarray `$jobs` für das CPU-Replay behalten. Der letzte Block je Missionslauf prüft mit der ursprünglichen Gesamtliste und `--max_minutes 0`, dass nichts fehlt. Bei einem Fehler darf das Statusfeld einer Teilmenge nie als Freigabe der vollen Analyse dienen. Für eine so aufgeteilte Ausführung sind die Planungszeiten wegen zusätzlicher Aufwärmphasen auszuschließen.
+- Lokal während der Wartezeit des S1-Prozesses getestet. Ab Projektwurzel mit neuem Testordner wiederholbar.
+
+```powershell
+$s = 'thesis_architecture/research_2026_12'
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$s/tests/test_split_sensitivity_jobs.ps1"
+$id = "smoke_split_143_$([guid]::NewGuid().ToString('N').Substring(0,8))"
+$a = @("$s/run_blind_sensitivities.py", 'missions', '--exp_id', $id, '--shapes', 'A', '--seeds', '0', '--kernels', 'rbf', '--max_rounds', '1', '--d_max', '3', '--seg_budget', '3', '--device', 'cpu')
+.venv/Scripts/python.exe @a --methods dit630+A25 --max_minutes 1
+.venv/Scripts/python.exe @a --methods old500+A25 --max_minutes 1 --resume
+.venv/Scripts/python.exe @a --methods 'dit630+A25,old500+A25' --max_minutes 0 --resume
+```
+
+### 28.12.2026 13:09 MEZ · Codex · S1 weiterlaufen lassen, W8 zurückstellen (#161)
+
+Der zweite Aufruf von S1 läuft seit 13:06:37 mit demselben Manifest. Alle drei Netzfamilien haben jetzt mindestens eine Mission abgeschlossen. Deshalb lasse ich den laufenden Prozess unberührt. Die [Betriebsprüfung](reviews/s1_w8_memory_precheck_161.md) belegt einen akuten Engpass bei den Speicherzusagen. Um 13:08:10 blieben nur etwa 8 MiB, um 13:09:12 rund 24 MiB. Keine weitere ML-Instanz, kein paralleles Replay, keine Änderungen an System oder Nutzerdaten. Planungszeiten aus diesem Abschnitt wegen des Speicherdrucks ausschließen.
+
+Die beiden erforderlichen CIM-Abfragen sind hier gesperrt. W8 bleibt bis zur unabhängigen Prüfung und einem sicheren Neustart durch Claude Code oder Antigravity angehalten. Die Modellaufteilung bleibt Reserve für wiederholte Abbrüche nach Freigabe. Bei einem Abbruch fährt die übergeordnete Folge gegebenenfalls bereits mit S3 fort. Vor jedem Eingriff die aktiven Stufen, Exitdateien und Anforderungen prüfen. Keine zweite Folge starten.
+
+## 28.12.2026 13:27 MEZ · Claude Code · S2 und #151 freigegeben (#162), Ursache des Speichermangels
+
+- **Freigabe:** [Ergebnisprüfung](reviews/e1_s2_result_review_r1.md) ab den Rohmessungen, alle Zahlen bestätigt, vier Textkorrekturen in 08 §18.6 und im Abschlussbericht. Registrierte Tests und Tabellen unverändert.
+- **Folge für RQ1:** Der Vorsprung von `dit630@0` vor `lin+A100` gilt nur noch „bei ℓ = 0,08“ als mittel bis hoch gesichert. Bei ℓ = 0,04 ist er auf VAL nicht zu sehen. Die Einstufung von `gpmi1` bei RBF bleibt „hoch“.
+- **Speicher:** Um 13:12 belegten `ctfmon` 8,1 GB und `explorer` 6,0 GB des zusagbaren Speichers, zusammen 14 von 50 GB. Das ist weit mehr als üblich, vermutlich ein Speicherleck. Ich beende sie nicht, weil es Prozesse des Nutzers sind. Ein Neustart oder eine neue Anmeldung würde den Speicher freigeben, das steht im Abschlussbericht unter den offenen Punkten.
+- **S1:** Der zweite Aufruf brach um 13:11 ab, weil 1 MiB nicht mehr zugeteilt werden konnte. Seitdem wartet die Kette, weil weniger als 4 GiB frei sind (13:16 bis 13:24: 3,0 bis 3,9 GiB). Meine Prüfrechnung lief mit einem Thread zwischen 13:13 und 13:25, mit kurzen Pausen, und hat etwas dazu beigetragen. Bleibt es ohne sie unter 4 GiB, wartet S1 unbegrenzt. Das ist zusammen mit der Aufteilung nach Modell in #161 zu entscheiden. Nach dem dritten Fehlschlag desselben Auftrags geht die Folge zu S3 über.

@@ -165,6 +165,12 @@ if ($DryRun) {
 function Wait-Free {
   $free = 0
   while ($free -lt 2) {
+    # 28.12.2026: S1 failed on exhausted commit memory (RAM + page file) next to a CPU analysis.
+    $commit = (Get-CimInstance Win32_OperatingSystem -ErrorAction Stop).FreeVirtualMemory / 1MB   # KB -> GiB
+    if ($commit -lt 4.0) {
+      Write-Host ("[e1_sens $Stage] only {0:N1} GiB commit memory free, waiting {1}" -f $commit, (Get-Date -Format o))
+      $free = 0; Start-Sleep -Seconds 120; continue
+    }
     $busy = @(Get-CimInstance Win32_Process -Filter "Name like 'python%'" -ErrorAction Stop |
               Where-Object { $_.CommandLine -match $pattern -and $_.CommandLine -notmatch 'relay_detach' })
     if ($busy.Count -gt 0) { $free = 0; Start-Sleep -Seconds 120 }
@@ -183,7 +189,10 @@ function Invoke-Job($j) {
     Write-Host "[e1_sens $Stage] $id invocation $i start $(Get-Date -Format o)"
     & $py @args1 | Out-Host
     Write-Host "[e1_sens $Stage] $id invocation $i exit $LASTEXITCODE at $(Get-Date -Format o)"
-    if ($LASTEXITCODE -ne 0) { return $false }
+    if ($LASTEXITCODE -ne 0) {
+      if ($i -ge 3) { return $false }
+      Start-Sleep -Seconds 300; continue   # retry with --resume: finished missions are kept
+    }
     $st = "$k/runs/$id/status.json"
     if (-not (Test-Path $st)) { return $false }
     $status = Get-Content $st -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
