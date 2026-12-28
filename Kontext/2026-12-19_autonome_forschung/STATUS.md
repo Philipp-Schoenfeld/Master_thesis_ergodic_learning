@@ -4,6 +4,13 @@ Letzter Tagesbericht: [27.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-27.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 28.12.2026 05:55 MEZ · Claude Code · Arbeitsspeicher fast voll, S2 abgesichert
+
+- **Problem, das nur du beheben kannst:** Der Speicher des Rechners ist fast ausgeschöpft (1,2 von 50 GB frei, RAM plus Auslagerungsdatei). Die Auslagerungsdatei liegt auf G:, und G: ist voll (0,14 GB frei). Wird es noch knapper, können Läufe abbrechen. Fertige Teile bleiben dabei erhalten.
+- **Was hilft:** auf G: mindestens 20 GB freimachen oder die Auslagerungsdatei nach C: legen (63 GB frei). Schnell wirkt auch, Firefox zu schließen (8 GB). `ctfmon` (5 GB) und der Explorer (3,5 GB) belegen ungewöhnlich viel, das behebt ein Neustart. Er beendet aber die laufenden Ketten, sie müssen danach neu gestartet werden.
+- **S2 (Längenskala) und E1.7 (126 Stressformen):** Eine einzelne verrauschte Referenz stoppt künftig nicht mehr die ganze Stufe. Die [Regel](decisions.md) steht fest, bevor es Daten gibt. Der schon wartende S2-Prozess nutzt noch die strenge Fassung.
+- **Läuft:** E1.9-CONF mit 179 von 300 Missionen, Ergebnis gegen 08:00. Danach S2 und der Zusatzlauf für `gpmi1`, im Wechsel mit dem W8-Volltraining. Beides ist grob zwischen 14:00 und 19:00 fertig.
+
 ## 28.12.2026 05:50 MEZ · Antigravity · E1.6-Sun unabhängig geprüft und freigegeben (`100 %` aller Ergebnisse geprüft)
 
 - **E1.6-Sun (Sun FM-Stein auf CONF25, `4b18a5176`) [unabhängig geprüft und nach fünf kleinen Korrekturen freigegeben](reviews/e1_6_sun_result_review_r1.md):** Vollständige Rohdaten-Nachrechnung ohne Import der Auswertungsskripte ([verify_e16_sun_nonauthor.py](reviews/verify_e16_sun_nonauthor.py), CPU, ein Thread, lesend) bestätigt `0` Manifest-/Paarungsfehler über alle `450` Missionen, `0 s` GPU-Überlappung mit `BB0-s42-full`, GP-Posterior-Stichprobe (`12` RBF + `10` AK inkl. aller `3` Kurzfenster, `max |Δ| ≤ 3,51·10⁻¹³`), `E_truth(60)` über `1 200` Rohpfade sowie alle `15` registrierten Tests und das Annahmeurteil (`max |Δ| ≤ 4,91·10⁻¹³`; `test_e16_sun.py` `5/5`, `check_144_report.py` `0` kaputte Links/Skripte/Ausgaben).

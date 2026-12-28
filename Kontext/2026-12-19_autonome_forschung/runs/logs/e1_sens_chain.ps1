@@ -189,8 +189,13 @@ function Invoke-Job($j) {
     $status = Get-Content $st -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
     if ($status.complete) {
       if ($kind -eq 'href') {
+        # Spread exceptions (decisions.md 28.12.2026 05:55): up to 5 % of the targets may miss the seed-spread
+        # criterion; h_ref.json stays unchanged and the report names them with a leave-out sensitivity.
+        $bad = $status.n_targets - $status.n_spread_ok
+        if ($bad -gt 0) { Write-Host "[e1_sens $Stage] $id spread exceptions: $bad of $($status.n_targets) targets" }
         return ($status.complete_cells -eq $expected -and $status.all_below_prior -and
-                $status.n_targets -eq ($expected / 6) -and $status.n_spread_ok -eq $status.n_targets -and
+                $status.n_targets -eq ($expected / 6) -and $bad -ge 0 -and
+                $bad -le [math]::Floor(0.05 * $status.n_targets) -and
                 (Test-Path "$k/runs/$id/h_ref.json" -PathType Leaf))
       }
       return ($status.total -eq $expected -and ($status.new + $status.skipped_existing) -eq $expected)
