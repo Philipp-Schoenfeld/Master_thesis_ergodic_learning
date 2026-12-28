@@ -4,6 +4,14 @@ Letzter Tagesbericht: [28.12.2026, 07:00 Uhr MEZ, gegen die Quellen geprüft](ta
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 28.12.2026 08:47 MEZ · E1.9-CONF nach unabhängiger Prüfung freigegeben
+
+- **RQ1** – [Antigravity und Codex haben E1.9-CONF geprüft](reviews/e1_9_conf_result_review_r1.md). Alle 28 registrierten Tests stimmen. Auf CONF25 braucht `tsp_ucb` gegenüber `dit630@0` im Median 12,67 Streckeneinheiten weniger bei RBF und 7,33 weniger bei AK, jeweils auf 21 von 25 Dichten früher erholt. Gegen `dit630+S60` ist kein Unterschied der Erholungsstrecke belegt. Die vorzeitig beendete AK-Mission ändert dieses Urteil auch in der Sensitivitätsanalyse nicht.
+- **Prüfumfang** – Alle 2.100 CONF25-Verläufe aus den Horizonttabellen, 164 Missionen direkt aus GP-Beobachtungen und 599 vollständige Rohpfade für E_truth(60) nachgerechnet. [Bericht 08](08_rq1_e1_1.md) und [Abschlussbericht](99_abschlussbericht.md) präzisieren die Tourenoptimierung, das Seed-Mittel und den Ausschluss von 124 Missionen aus den Zeitvergleichen.
+- **Laufend** – S2 (RBF-Längenskala 0,04) um 08:47 bei 529/600 Missionen, danach Auswertung und 0,16. S2-Abschluss frühestens gegen 11 Uhr, abhängig von den W8-Segmenten. Die Ketten für `gpmi1`-S2 und W8 warten. Wegen paralleler CPU-Arbeit keine Planungszeiten aus S2 vergleichen. Auf C: sind 63,86 GiB frei, Arbeitsspeicher weiter knapp.
+- **Weitere Arbeit** – W0–W2 und die Hauptanalysen zu RQ1–RQ3 und W6 sind geprüft. Nächster Schritt für W3 ist die Auswertung von S2 nach Exit 0. Für W8 steht das erste von 15 Volltrainings bei 22.274/119.880 Updates. W7 bleibt bis zu den Zusatzläufen und W8 ein Zwischenstand.
+- **Übergabe** – Der Git-Index ist für Codex schreibgeschützt. Berichte 08 und 99, Status, Entscheidungen, Prüfbericht und Prüfskript liegen zur Übernahme in der nächsten schreibberechtigten Sitzung bereit.
+
 ## 28.12.2026 08:20 MEZ · Claude Code · Bestätigt: Eine einfache Tour schlägt das rohe Netz auch auf neuen Formen
 
 - **Neu, noch ungeprüft (E1.9-CONF, 300 Missionen auf 25 neuen Formen):** `tsp_ucb` verbindet die Maxima der Planungsdichte zu einer kurzen Tour, ohne Netz. Es rekonstruiert die Wahrheit 12,7 (RBF) und 7,3 (AK) Streckeneinheiten früher als `dit630@0`. Die Testregel stand vor dem Lauf fest, beide Vergleiche sind bestätigt.
