@@ -1,0 +1,25 @@
+# Speicher und Wiederanlauf am 28.12.2026 · #163
+
+**Betriebsentscheidung von Codex als Mitautor. Unabhängige Prüfung durch Claude Code oder Antigravity offen.** Keine Absenkung der 4-GiB-Grenze. S1 und W8 bleiben zurückgestellt. S3 rechnet in der bestehenden Folge. Ein Eingriff in die wartende S1-Kette aus dem ursprünglichen Auftrag erübrigt sich.
+
+## Messungen
+
+| MEZ | Beobachtung | Aussagegrenze |
+|---|---|---|
+| 13:28 | Die unterbrochene Sitzung hinterließ lokal `runs/mem_probe_163/memory.csv`. Die GPU-Probe mit `lin+A100,lawn,igreedy` begann bei 3,72 GiB freier Zusage. Nach 30 s brach ihr Wächter bei 0,33 GiB Rest ab. Prozessspitze bis dahin 3,47 GiB. | Keine fertige Mission, keine Netzgewichte. Die Spalte `killed=True` kennzeichnet einen vorzeitigen Stopp. Das ist eine Untergrenze für diesen Versuch. |
+| 13:31:45 | S1-Aufruf 3 endete mit Python-Exit 1, Stufen-Exit 3. Torch meldete eine fehlgeschlagene CUDA-Zuteilung von 28 MiB bei gemeldeten 6,18 GiB freiem VRAM. | Der vorherige CPU-Fehler bei 1 MiB belegt Systemdruck. Die Ursache des CUDA-Fehlers ist damit noch nicht eindeutig bestimmt. |
+| 13:36:58 bis 13:42:03 | S3, N = 4, erster Block. 54 JSON-Markierungen und 54 zugehörige NPZ-Dateien. Prozess 44792 erreichte 5.126.787.072 Byte Spitzenbelegung laut `PeakPagedMemorySize64` (4,77 GiB). | Drei Netze im selben Prozess. Aus der Spitze lässt sich kein sicherer Einzelnetzbedarf ableiten. |
+| 13:39 bis 13:42 | Freie Systemzusage in Stichproben 0,256 / 0,257 / 0,119 / 0,216 / 0,169 GiB bei Limit 50,099 GiB. C frei 62,66 GiB, G frei 0,138 GiB. | Messung über PSAPI `GetPerformanceInfo`, Differenz `(CommitLimit - CommitTotal) * PageSize`. Die eigene Shell läuft während der Messung. CIM meldet in dieser Sitzung 0x80041003. |
+
+Die frühere Probe kann mit dem wartenden S1-Prozess zeitlich überlappen. Das S1-Protokoll meldet um 13:28:08 nur 1,9 GiB freie Zusage, dann erst um 13:31:08 den dritten Start. Für die Ergebnisanalyse sämtliche S1- und S3-Planungszeiten dieses Wiederanlaufs ausschließen. Der neue Test beansprucht keine GPU.
+
+## Wiederaufnahme und Prüfstand
+
+- Die aktive Folge (Detach 46612) hat S1 um 13:33:45 verlassen. Sie geht nach S3 zu E1.7 über. Sie greift S1 in diesem Durchlauf nicht wieder auf. Die einzige Anforderung um 13:41 war `e1_sens_s3.request` (Detach 19140). Keine Anforderung entfernen. S1 hat 23 von 1.200 vollständigen Dateipaaren in `e1_s1_L30_val/missions`. Nach erneuter Freigabe mit demselben Manifest fortsetzen. Die laufende Folge und die Dateien für S3 blieben unangetastet.
+- In `e1_sens_chain.ps1` prüft `Wait-Free` zweimal, ohne Frist. `Invoke-Job` gibt nach einem Fehler ab Versuch 3 auf, auch wenn davor Zeitbudgets regulär ausgelaufen sind. Die sechs Schleifendurchläufe begrenzen auch reguläre Fortsetzungen. Ein syntaktisch vollständiger Teilstatus darf kein Replay auslösen. Der Helfer setzt dafür den letzten Aufruf auf die Originalauswahl mit Zeitlimit null. Der Runner prüft vorhandene JSON-Dateien vor dem Zeitlimit. Vor der Freigabe zusätzlich die passenden NPZ-Dateien kontrollieren. Der Test aus #161 belegt die Methode auf zwei CPU-Missionen.
+- Die Windows-Startprüfung von W8 wartet bei fehlgeschlagenem CIM dauerhaft. Für einen Neustart ist eine Sitzung mit funktionierenden CIM-Abfragen erforderlich. Vor der Planung und der Abschlusskontrolle greift jetzt dieselbe Prüfung wie vor dem Training, einschließlich erneuter Abfrage nach der Prüfsumme. Zwei negative native Exits desselben Trainings beenden die Kette mit Code 6. Codes 75 und 130 verbrauchen dieses Fehlerbudget nicht. Zwei aufeinanderfolgende erfolglose Trainings bleiben ein eigener Stoppgrund. Die Auswahl der Modelle, Checkpoints und Trainingsparameter ist unverändert.
+- Der Windows-Test in `tests/test_w8_full_budget.py` simuliert nun auch die Speichergrenze, einen kurz vor dem Start eintreffenden Auftrag und die Wiederanläufe mit 75, −1073741819, 130, 75, −1073741819. Beide PowerShell-Testblöcke isoliert ausgeführt, erwartete Exits 5 und 6. Der Test der Modellaufteilung lief mit dem Trockenlaufteil des Kettenskripts innerhalb derselben PowerShell, um zusätzliche Prozesse zu vermeiden. 14 Panels, unveränderte Referenzen und drei Ablehnungen bestanden. Alle vier PowerShell-Dateien syntaktisch gültig. Kein Import von Torch oder JAX, kein vollständiger pytest-Lauf unter diesem Speicherdruck.
+
+## Noch erforderlich
+
+Bei freier GPU, gesicherter exklusiver Belegung und ausreichender Reserve den Einzelnetzbedarf unter S1-Bedingungen messen. Die alte `measure.ps1` prüft nur laufende Python-Prozesse und reserviert keinen Platz in der Warteschlange. Sie darf daher nicht neben einer lebenden Folge gestartet werden. Ein erfolgreicher kurzer Aufruf wäre noch keine Garantie für das größere AK-Panel. Vor der unabhängigen Prüfung die Aufteilung nicht aktivieren. Wenn die Zusage auch ohne GPU-Prozess knapp bleibt, muss Philipp nach Sicherung offener Arbeit Windows neu starten oder sich neu anmelden. Danach Prozesse, Warteschlange, Speicher und gespeicherte Stände vor dem Fortsetzen erneut prüfen.

@@ -4,6 +4,27 @@ Letzter Tagesbericht: [28.12.2026, 07:00 Uhr MEZ, gegen die Quellen geprüft](ta
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 28.12.2026 19:05 MEZ · Claude Code · S1 läuft stabil, Speicherschutz geprüft, Zwischenbericht nachgeprüft
+
+- **W3, läuft:** S1 (Strecke je Runde) hat 312 von 1 200 Missionen des ersten von drei Blöcken. Ende nach der alten Schätzung am 30.12. gegen 4 Uhr. Danach folgen S3, E1.7, S4, S6, S8 und S7, zusammen noch rund 105 GPU-Stunden mit S1. Bei ungestörtem Ablauf ist die Zusatzfolge etwa am 02.01. fertig.
+- **W8, wartet:** BB0 mit Seed 42 steht bei 22 274 von 119 880 Updates. Die Volltrainings kommen voraussichtlich erst nach der Zusatzfolge an die Reihe und brauchen dann rund 190 Stunden, also bis etwa 10. oder 11.01.
+- **Speicher:** Der [Schutz der Ketten](reviews/s1_w8_memory_review_r1.md) ist nach zwei Korrekturen freigegeben. W8 startet jetzt erst ab 7 GiB freier Zusage. Laufwerk G: ist voll (0,25 GiB frei). Dort liegt die Auslagerungsdatei, sie kann nicht wachsen.
+- **W7, Zwischenbericht:** Die geänderten Zahlen vom Nachmittag stimmen. Präzisiert ist die Rolle der Planungsfrequenz: Bei RBF erklärt häufigeres Neuplanen den Vorsprung der rohen Netze bis Strecke 45 nicht, bei AK bleibt ein Teilbeitrag möglich ([Bericht](99_abschlussbericht.md), Abschnitt 3.4).
+- **Nächster Schritt:** S1 nach dem 30.12., 4 Uhr auswerten und in Bericht 08 und 99 einarbeiten. Keine zweite Kette starten.
+## 28.12.2026 18:10 MEZ · Codex · S1 rechnet wieder, W8 wartet, Abschlussbericht bleibt vorläufig
+
+- **W3 und W8.** Die vorige Sitzung hat die Zusatzfolge um 17:58 und W8 um 17:59 wieder eingereiht. Seit 18:03 setzt S1 die vorhandenen Missionen fort. Im ersten Block stieg die Zahl vollständiger Dateipaare von 23 auf 47 von 1 200. Nur S1 fordert die GPU an. Bei der ursprünglichen Schätzung von 33 Stunden für drei Blöcke endet S1 etwa am 30.12. um 03 Uhr, zuzüglich möglicher Verzögerungen. Danach kann S3 bei 684 von 900 im ersten Block fortsetzen. Für W8 steht BB0 mit Seed 42 bei 22 274 von 119 880 Updates. Das Ende aller 15 Läufe ist derzeit nicht zuverlässig datierbar.
+- **Speicher.** Die [Teilprüfung des neuen Speicherlimits](reviews/gpu_cap_163_review_r1.md) bestätigt 16 übereinstimmende Missionen außerhalb der Zeitmessungen. Die unabhängige Prüfung der W8-Schutzmechanismen und der optionalen Modellaufteilung bleibt bei #163. Keine zweite Kette starten. Die aktuellen Läufe erfordern keinen Windows-Neustart.
+- **W4.** Die Wiederaufnahme von E2.8 fand alle Messzellen vor. Eine Zeitgruppe von `selfsup` überschreitet weiterhin die Streuungsgrenze. Exit 3 der Stufe ist erklärt, die [geprüfte Auswertung](reviews/e2_6_clean_e2_8_result_review_r1.md) bleibt mit dieser Einschränkung gültig. W0–W2, W5 und W6 sind unverändert.
+- **W7.** Der [Zwischenbericht](99_abschlussbericht.md) präzisiert Neuplanung, Zeitvergleich, Konvergenz, W8-Auswahl und Abnahmekriterien. Alle lokalen Berichtspfade sind vorhanden. Für #148 fehlen sieben Zusatzstufen, die W8-Vollauswertung und die unabhängigen Ergebnisprüfungen. Die Abschlussprüfung folgt erst nach Integration.
+- **Git.** Die Änderungen aus den Sitzungen 415–417 liegen lokal vor. Der schreibgeschützte Git-Index verhindert den Commit in dieser Sitzung. Insbesondere das neue `gpu_memory_cap.py` muss zusammen mit dem Kettenskript gesichert werden.
+
+## 28.12.2026 13:43 MEZ · Codex · S1 abgebrochen, S3 rechnet, W8 pausiert
+
+- **W3** – Der dritte Versuch von S1 endete um 13:31 mit einem Speicherfehler. Alle 23 bisher gespeicherten Missionen des ersten Blocks haben ihre Messdateien. Die bestehende Folge rechnet seit 13:36 an S3. Der erste Block wuchs von 54 auf 67 der 900 Missionen. Für beide S3-Blöcke waren zusammen rund 16 GPU-Stunden veranschlagt, bei ungestörtem Ablauf bis etwa 29.12. 05:30 Uhr plus Auswertung.
+- **Speicher und W8** – Um 13:43 konnte Windows weitere 0,11 GiB zusagen. W8 bleibt bei 22.274 Updates für BB0, Seed 42. Die [Betriebsprüfung](reviews/s1_w8_memory_precheck_163.md) dokumentiert die getesteten Änderungen an den Startprüfungen und den Abbruch nach zwei nativen Fehlern im selben Training. Die unabhängige Prüfung und eine Einzelnetzmessung bei freier GPU stehen aus.
+- **Nächster Schritt** – Die aktive Folge ungestört lassen. Falls nach Ende des GPU-Prozesses die Speicherreserve weiterhin zu klein ist, bitte offene Arbeit sichern und Windows neu starten oder neu anmelden. Die Rechenketten müssen danach kontrolliert wiederaufgenommen werden. W0–W2 und W5 sind abgeschlossen, RQ2 und W6 unverändert. W7 bleibt bis zu den Zusatzläufen und W8 vorläufig.
+
 ## 28.12.2026 13:27 MEZ · Claude Code · S2 geprüft, S1 wartet auf freien Speicher
 
 - **RQ1 (W3), S2 und #151 freigegeben:** [Alle Zahlen ab den Rohmessungen bestätigt](reviews/e1_s2_result_review_r1.md), vier Textkorrekturen. `gpmi1` liegt bei RBF mit allen drei Längenskalen vor `igreedy` und den DiT-Varianten, auch wenn nur seine Planung abweicht. Neu eingeschränkt: Der Vorsprung von `dit630@0` vor `lin+A100` ist bei ℓ = 0,04 nicht zu sehen.

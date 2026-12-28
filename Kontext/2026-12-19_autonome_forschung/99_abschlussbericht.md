@@ -1,6 +1,6 @@
 # Abschlussbericht: Active Sensing und gelernter ergodischer Prior
 
-**Zwischenstand vom 28.12.2026.** RQ1, RQ2 und RQ3 sind beantwortet. Offen sind die Architekturstudie W8 und sieben von zwölf Zusatzläufen. Nach Speicherfehlern ist der Zeitplan unsicher. Die neuen S2-Auswertungen zur Längenskala sind [geprüft](reviews/e1_s2_result_review_r1.md). Die Endfassung folgt danach. Diese gekürzte Zwischenfassung ist einschließlich Langfassungs-Abgleich nach Korrekturen [unabhängig geprüft](reviews/final_report_condensed_review_r1.md) (Detailnachrechnung: [final_report_144_review_r1.md](reviews/final_report_144_review_r1.md)); die danach ergänzten Ergebnisse aus E1.9 (`smc`, `tsp_ucb`), E1.6-Sun (Sun FM-Stein auf CONF25) und E1.9-CONF (`tsp_ucb` und `smc` auf CONF25) sind ebenfalls unabhängig geprüft ([E1.9](reviews/e1_9_result_review_r1.md), [E1.6-Sun](reviews/e1_6_sun_result_review_r1.md), [E1.9-CONF](reviews/e1_9_conf_result_review_r1.md)). Die Endfassung nach W8 und den Zusatzläufen bleibt erneut zu prüfen. Die zugrunde liegenden Ergebnisse sind geprüft, soweit nicht anders vermerkt (Abschnitt 10). Die ausführliche Vorgängerfassung steht in Git (Commit `385829e86`).
+**Zwischenstand vom 28.12.2026.** Die Hauptversuche beantworten RQ1 bis RQ3. Die Architekturentscheidung und sieben von zwölf Zusatzstufen sind offen. Bei E2.8 ist eine Zeitmessgruppe auffällig. Abschnitt 9 grenzt deshalb die Belastbarkeit der Ergebnisse ein. Der [Prüfstand](#10-prüfstatus) gilt jeweils für die dort genannte Fassung. Nach W8 und den Zusatzläufen steht die unabhängige Prüfung der Endfassung an. Die ausführliche Vorgängerfassung steht in Git (Commit `385829e86`).
 
 - **geprüft:** Ein anderer Agent hat Zahlen und Deutung freigegeben.
 - **explorativ:** nicht vorab registriert oder nicht für Mehrfachtests korrigiert. Als Hinweis lesen, nicht als Beleg.
@@ -27,20 +27,20 @@
 ### RQ2 · Wert des gelernten Priors
 
 - **Ohne Optimierung** hat eine Netzbahn nur 7 bis 18 % des Fehlers einer Strahlenbahn. Gegen `tsp_fill`, eine einfache Tour durch die Zieldichte, ist kein Vorteil nachgewiesen. (geprüft)
-- **Schnellere Konvergenz:** Bei 25 bis 100 Adam-Schritten liegt der Fehler von `dit630` rund ein Viertel unter dem von `tsp_fill`. Nach 1 000 Schritten ist auf neuen Formen kein Vorteil mehr nachweisbar. (geprüft, explorativ)
-- **Glattheit:** Nach 25 Adam-Schritten bleibt die Bahn praktisch so glatt wie vorher. Nach 1 000 Schritten hat sich der Ruck etwa verdoppelt. Gut die Hälfte davon entsteht nur, weil die Bahn länger wird. (geprüft)
-- **Auf fremden Formen und mit Hindernissen** bleibt der Vorteil gegenüber `tsp_fill` bei 100 Schritten bestehen. (registriert, geprüft)
+- **Frühe Verfeinerung.** Bei 25 und 100 Adam-Schritten liegt der mediane E_arclen-Faktor von `dit630` gegenüber `tsp_fill` auf CONF25 bei 0,71 und 0,76. Die explorativen Rangtests bleiben knapp über 5 %. Eine Ersparnis an Schritten bis zur registrierten Schwelle ist nicht belegt.
+- **Glattheit.** Nach 25 Adam-Schritten bleibt der Ruck einer einzelnen `dit630`-Bahn bei gleicher Geschwindigkeit fast unverändert. Nach 1 000 Schritten wächst er um 20 bis 37 %. Bei gleicher Fahrdauer verdoppelt er sich ungefähr, weil dann die längere Strecke schneller durchfahren wird. (Abschnitt 4.4)
+- **Auf den 126 Stressformen** hat `dit630` mit 16 Kandidaten nach 100 Adam-Schritten weniger Fehler als `tsp_fill`. Ob das auf neue Formfamilien übertragbar ist, bleibt offen. **Mit Hindernissen** gewinnen `dit630` und `unet630` nach Reparatur und 100 Adam-Schritten im kombinierten Vergleich von Zulässigkeit und Fehler. (registriert, geprüft)
 - **Schnellere Inferenz** (CFG 1, zwischengespeicherte Konditionierung) senkt die Erzeugungszeit auf 29 bis 56 % und ist angenommen. (registriert, geprüft)
 
 ### RQ3 · Frühere Aussagen
 
-Von 30 geprüften Aussagen halten nur wenige unverändert. Die meisten gelten nur unter bestimmten Bedingungen, eine ist widerlegt (Abschnitt 5). Der „Faktor 15“ gilt nur gegenüber unoptimierten Strahlen.
+Die meisten der 30 geprüften Aussagen gelten nur unter bestimmten Bedingungen, eine ist widerlegt (Abschnitt 5). Der oft genannte Faktor 15 stammt aus dem Vergleich mit `lintsvec` ohne Optimierung über fünf Runden mit Kandidatenauswahl. Daraus lässt sich die Qualität einer einzelnen Netzprobe nicht ableiten.
 
 ### Was folgt für die Thesis?
 
-1. Der Prior lohnt sich, wenn wenig Zeit zum Optimieren bleibt. Eine allgemeine Zeitersparnis ist nicht belegt.
+1. Der Prior ist besonders bei wenigen Verfeinerungsschritten interessant. Für ein festes Zeitbudget hängt sein Nutzen von Löser und Vergleichsverfahren ab.
 2. Für Active Sensing darf die Arbeit keine allgemeine Überlegenheit des gelernten Planers behaupten. `gpmi1` und `tsp_ucb` gehören als Baselines hinein, sonst wirkt das Netz stärker, als es ist.
-3. Adam ist als Nachverfeinerung im Active Sensing die falsche Wahl. Roh planen oder Sun FM-Stein verwenden.
+3. Für eine frühe Rekonstruktion würde ich bei den getesteten Netzen die 25 Adam-Schritte weglassen. Bei mehr Rechenzeit lohnt sich für `dit630` Sun FM-Stein. Diese Empfehlung bezieht sich auf die Rekonstruktion im hindernisfreien Versuch.
 
 ## 2 Grundlagen
 
@@ -60,11 +60,11 @@ Von 30 geprüften Aussagen halten nur wenige unverändert. Die meisten gelten nu
 | `tsp_ucb` | plant eine offene Tour durch zunächst bis zu zwölf Maxima der Planungsdichte und ergänzt bei freiem Streckenbudget weitere Punkte |
 | `smc` | klassischer ergodischer Regler (Mathew und Mezić 2011), senkt den ergodischen Fehler Schritt für Schritt |
 
-**Statistik.** Verglichen wird gepaart: gleiche Form, gleicher Start, gleiches Rauschen. Differenzen werden erst je Dichte gemittelt, dann getestet (Wilcoxon, Holm-Korrektur je registrierter Familie). Angegeben sind Mediane mit 95-%-Bootstrap-Intervall. Faktoren unter 1 bedeuten einen kleineren Fehler. Details im [Forschungsplan](02_research_plan.md).
+**Statistik.** In den neuen Hauptversuchen vergleichen wir dieselben Formen und Starts. Beim Active Sensing ist das Messrauschen nach Messindex gepaart. Vor dem Wilcoxon-Test mitteln wir die gepaarten Differenzen je Dichte und korrigieren die p-Werte nach Holm innerhalb der registrierten Familie. Die 95-%-Bootstrap-Intervalle für die Mediane sind einzeln berechnet. Sie und die Tests auf vorzeichenbehaftete Ränge können daher zu unterschiedlichen Aussagen führen. Faktoren unter 1 bedeuten einen kleineren Fehler. Abweichungen für Archive und Stressformen stehen bei den jeweiligen Ergebnissen und im [Forschungsplan](02_research_plan.md).
 
 ## 3 RQ1 · Active Sensing
 
-Alle Verfahren starten blind am selben zufälligen Punkt und messen in festen Abständen. Verglichen wird bei gleicher gefahrener Strecke. Eine Runde umfasst höchstens fünf Einheiten, der Lawnmower fährt 5,1 bis 6,1. Datenbasis sind 4 350 Missionen auf VAL (E1.1, E1.4, E1.8, E1.9, dazu 100 mit den Seeds 3 und 4), 1 200 mit Hindernissen (E1.5) und 2 100 auf CONF25 (E1.6, `gpmi1`, E1.6-Sun und E1.9-CONF). Hinzu kommen 1 500 VAL-Missionen zur RBF-Längenskala (S2, explorativ). Alle Einzelheiten stehen in [Bericht 08](08_rq1_e1_1.md).
+Im Hauptvergleich starten die Verfahren blind am selben zufälligen Punkt und messen in festen Abständen. Verglichen wird bei gleicher gefahrener Strecke. Eine Runde umfasst höchstens fünf Einheiten, der Lawnmower fährt 5,1 bis 6,1. Auf VAL liegen 4 350 Missionen aus E1.1, E1.4, E1.8 und E1.9 vor. Zusätzlich gibt es 100 Missionen mit den Seeds 3 und 4, 1 200 mit Hindernissen (E1.5) und 1 500 zur RBF-Längenskala (S2, explorativ). CONF25 umfasst 2 100 Missionen aus E1.6, `gpmi1`, E1.6-Sun und E1.9-CONF. Alle Einzelheiten stehen in [Bericht 08](08_rq1_e1_1.md).
 
 ### 3.1 Wann ist die Wahrheit rekonstruiert?
 
@@ -99,7 +99,7 @@ Die Tabelle nennt das Verfahren mit dem kleinsten medianen Fehler unter 28 Verfa
 
 | Strecke (etwa Runde) | RBF | AK |
 |---|---|---|
-| 5 (1) | `dit630+U40` | `lin@0` |
+| 5 (1) | `dit630+U40`, `dit630+T40` | vor dem ersten AK-Fit nur eingeschränkt auswertbar |
 | 10 (2) | **Lawnmower** | **Lawnmower** |
 | 15 (3) | **`igreedy`** | `tsp_ucb`, `dit630+S60` |
 | 20 (4) | **`gpmi1`** | `dit630+S60`, `tsp_ucb` |
@@ -107,11 +107,11 @@ Die Tabelle nennt das Verfahren mit dem kleinsten medianen Fehler unter 28 Verfa
 | 45 (9) | `tsp_ucb`, `gpmi1` | `tsp_ucb`, `dit630+S60` |
 | 60 (12) | `tsp_ucb`, `gpmi1` | `tsp_ucb`, `igreedy` |
 
-`U40` steht für 40 ungekoppelte TSVEC-Schritte. Zwei Namen heißen: kein gesicherter Unterschied zwischen dem Ersten und dem Zweiten.
+`U40` und `T40` bezeichnen 40 TSVEC-Schritte ohne bzw. mit Kopplung. Bei zwei Namen enthält das Intervall der gepaarten Differenz die Null. Auf AK kann bei Strecke 5 noch der erste Modellfit fehlen. Deshalb wird für diesen Zeitpunkt keine Rangfolge interpretiert ([Kontrolle](reviews/ak_refit_control_review_r1.md)).
 
-- **In den ersten zwei Runden** sind die späteren Sieger noch schwach. Bei Strecke 5 gehören `igreedy` und `gpmi1` auf beiden Kerneln zu den schlechtesten. Mit RBF führt dort ein Netz mit kurzer Verfeinerung (0,022 vor dem besten Verfahren ohne Netz), bei Strecke 10 der Lawnmower.
+- **Zu Beginn mit RBF** belegen `igreedy` und `gpmi1` bei Strecke 5 die Plätze 25 und 27. Ein Netz mit kurzer Verfeinerung liegt hier 0,022 vor dem besten Verfahren ohne Netz. Bei Strecke 10 führt der Lawnmower auf beiden Kerneln.
 - **Mit RBF ab Strecke 20** führt `gpmi1`; bei 45 und 60 hat `tsp_ucb` zwar den minimal kleineren marginalen Median, im gepaarten Dichtevergleich liegt aber `gpmi1` weiter auf 16 von 24 Dichten vorn (+0,008 [−0,0003; +0,014] bzw. +0,005 [−0,002; +0,017], beide Intervalle enthalten die Null, ein Unterschied ist also nicht gesichert). Das beste gelernte Verfahren (`dit630+S60`) liegt um 0,012 bis 0,016 im Hellinger-Abstand hinter `gpmi1` und gewinnt höchstens auf 4 von 24 Dichten. Auf CONF25 führt `gpmi1` bei RBF unter 14 Verfahren schon ab Strecke 15. Bei 60 enthält das 95-%-Intervall der gepaarten Differenz zu `tsp_ucb` die Null (unkorrigiertes p = 0,048).
-- **Mit AK ab Strecke 15** liegen `dit630+S60` und `tsp_ucb` praktisch gleichauf (Abstand höchstens 0,004). Der frühere Befund, dass das Netz mit Sun dort alle Verfahren ohne Netz schlägt, gilt mit `tsp_ucb` nicht mehr. Bei Strecke 60 ist `tsp_ucb` um 0,010 [0,002; 0,018] besser als `dit630+S60` (74 von 75 Paaren, 24 Dichten; eine `dit630+S60`-Mission endete bei D = 59,54).
+- **Mit AK auf VAL** liegen die gepaarten Medianunterschiede zwischen `dit630+S60` und `tsp_ucb` bei Strecke 15, 20, 30 und 45 jeweils unter 0,005 im Betrag. Alle vier Intervalle enthalten die Null. Bei Strecke 60 ist der Hellinger-Fehler von `tsp_ucb` um 0,010 [0,002 bis 0,018] kleiner (74 von 75 Paaren, 24 Dichten). Eine `dit630+S60`-Mission endete bei D = 59,54.
 - **Auf CONF25 mit AK** hat `tsp_ucb` bei Strecke 30, 45 und 60 den kleinsten Fehler, bei 45 ohne gesicherten Abstand zu `dit630+S60`. Früh, bei Strecke 10, liegt `dit630+S60` vor der Tour (0,020 bei RBF, 0,021 bei AK, dort Intervall mit null). (explorativ, [geprüft](reviews/e1_9_conf_result_review_r1.md), [08 §20.5](08_rq1_e1_1.md))
 
 Die Intervalle berücksichtigen nicht, dass die Besten auf denselben Daten ausgewählt wurden. Bei AK darf die Zeile `D = 5` wegen fehlender bzw. sehr früher Erst-Fits (insbesondere `lawn`, Abweichung im Median 8,6 %) nicht als Rangfolge interpretiert werden (Abschnitt 8, Punkt 11).
@@ -144,7 +144,8 @@ Vom Netz, solange nicht verfeinert wird. (E1.4, 3 000 VAL-Missionen: 1 650 neue 
 - **Auf CONF25 wiederholt sich das.** Alle sieben registrierten Vergleiche der Erholungsstrecke sind signifikant (p_Holm ≤ 0,006), darunter gegen `dit630@0` (−10,3 und −4,7) und gegen Strahlen mit Sun (−7,7 und −4,3). Auch 20 Schritte schlagen `dit630@0` und sparen gegenüber 60 Schritten 56 bis 59 % der Planungszeit. Bei `E_truth` sind nur die beiden RBF-Tests bestätigt: Bei AK endete eine Mission bei Strecke 58,9, dafür setzt die Regel p = 1. Das Gesamturteil „Durchbruch bestätigt“ gilt deshalb formal nicht. (registriert, [geprüft](reviews/e1_6_sun_result_review_r1.md), [08 §21](08_rq1_e1_1.md))
 - **Gegen `gpmi1` auf CONF25** erholt sich `dit630+S60` bei RBF später (+5,3 [3,0; 9,0]), bei AK ist kein Unterschied gesichert (−2,7 [−6,0; +1,0]). (nachträglich, explorativ)
 - **Mögliche Erklärung:** Nach Adam misst die Bahn seltener in unsicheren Gebieten und fährt öfter über bereits vermessene (1,9 bis 4,7 Prozentpunkte mehr). Das passt in allen zehn untersuchten Kombinationen, ist aber nicht durch einen Eingriff bewiesen.
-- **Häufigeres Neuplanen** erklärt den Vorteil roher Pfade nicht allein. Er bleibt auch bei gleicher Rundenzahl bestehen (p_Holm < 0,0021).
+- **Nach zwölf Runden** ist der Hellinger-Fehler auf CONF25 bei beiden rohen Netzen und beiden Kerneln kleiner als mit A25 (p_Holm < 0,0021). Bei AK fahren sie dabei 2,08 bzw. 2,81 Einheiten weniger. Gleiche Rundenzahl bedeutet also weiterhin unterschiedlich viele Neuplanungen je Strecke.
+- **Häufigeres Neuplanen erklärt den Vorsprung bei RBF nicht.** Bis Strecke 45 haben dort auf CONF25 alle 75 Paare je Netz gleich oft geplant. Der Hellinger-Fehler der rohen Netze ist bei gleicher Strecke trotzdem um 0,028 (`dit630`) und 0,031 (`old500`) kleiner. Bei AK sind nur 60 bzw. 48 von 75 Paaren so vergleichbar, dort beträgt der Vorsprung 0,012 und 0,021. Ein Teilbeitrag der Planungsfrequenz bleibt bei AK möglich. (explorativ, [08 §9.3](08_rq1_e1_1.md))
 
 ### 3.5 Informationsgewinn
 
@@ -230,7 +231,7 @@ Trotz des großen Vorsprungs vor Strahlen liegt der Fehler von dit630 noch beim 
 
 ### 4.2 Konvergiert der Löser schneller?
 
-**Bei festem Budget ja.** dit630 gegen `tsp_fill` mit Adam, jeweils Bester aus 16 (geprüft, explorativ, p unkorrigiert):
+**Eine kürzere Zeit bis zur Zielqualität ist nicht gesichert.** Bei gleicher Schrittzahl deuten die frühen Fehlerwerte auf einen Vorteil von `dit630` gegenüber `tsp_fill` hin. Die Tabelle zeigt gepaarte Faktoren für den jeweils besten von 16 Adam-Kandidaten (geprüft, explorativ, p unkorrigiert).
 
 | Schritte | VAL, E_arclen | CONF25, E_arclen | CONF25, E_param |
 |---:|---|---|---|
@@ -240,7 +241,7 @@ Trotz des großen Vorsprungs vor Strahlen liegt der Fehler von dit630 noch beim 
 
 ![Fehler über Schritte und Rechenzeit](section7a_seed_rq2_figures/fig_rq2_anytime_and_time.png)
 
-- **Der registrierte Endpunkt (Schritte bis 1,5 × R*) entscheidet nichts.** Auf CONF25 erreichen ihn nur 30 von 75 dit630-Läufen und kein Strahlenlauf, meist erst bei Schritt 1 000. Der Median der Differenz ist in allen neun Tests null.
+- **Schritte bis 1,5 × R\*.** Mit Adam erreichen auf CONF25 30 von 75 `dit630`-Läufen und kein Strahlenlauf diese Schwelle. Von den 30 Treffern liegen 21 erst am letzten Messpunkt bei 1 000 Schritten. Diese Treffer und ein Ausbleiben bis zum Ende zählen in der begrenzten Schrittzahl gleich. Der Median der Differenz ist in allen neun registrierten Vergleichen null. Der Endpunkt unterscheidet die Verfahren hier kaum.
 - **Den besten bekannten Fehler** findet nach 3 000 Schritten am häufigsten ein Start von dit630: in rund 60 % der Fälle bei E_arclen, obwohl nur 25 % der Neustarts von dort kamen.
 - **TSVEC:** Der Nutzen hängt an der Kopplung der 16 Kandidaten. Gekoppelt (β = 100) ist dit630 nach 100 Schritten schlechter als `tsp_fill` (2,31 [1,80; 2,54]), ungekoppelt besser (0,73 [0,63; 0,87]). Gegen den ungekoppelt stärksten konventionellen Start (Strahlen) bleibt bei `E_arclen` aber nur nach 25 Schritten ein Vorteil (`old500` 0,45), nach 100 Schritten ist keiner mehr gesichert. (CONF25, explorativ)
 - **Verhindert der Prior Fehlschläge?** Nicht nachgewiesen (p_Holm = 1).
@@ -272,7 +273,7 @@ Die registrierten Tests für die mittlere Spalte bei voller Verfeinerung sind au
 
 | Situation | Befund |
 |---|---|
-| **fremde Formen** (126 Stressformen, E2.3) | dit630 schlägt `tsp_fill` nach 100 Adam-Schritten (0,887 [0,752; 0,967], p_Holm = 0,033). Über die sieben Formfamilien gerechnet enthält das Intervall 1. |
+| **fremde Formen** (126 Stressformen, E2.3) | Mit 16 Kandidaten und 100 Adam-Schritten liegt `dit630` in 31 von 42 Einheiten vor `tsp_fill` (0,887 [0,752 bis 0,967], p_Holm = 0,033). Über die sieben Formfamilien gerechnet reicht das Intervall von 0,737 bis 1,017. |
 | **große hohle Ringe** | klarer Ausfall: 7,6-facher Fehler gegen `tsp_fill`. Die Netze schneiden quer durch die leere Mitte. |
 | **weit entfernte Teile, ungleiche Gewichte** | klare Siege auf je 6 von 6 Formen (Faktor 0,59 und 0,73) |
 | **kleine entfernte Nebenspitze** | dit630 verfehlt sie bei 10 % Masse in 0 von 36 Fällen, `tsp_fill` in 35 von 36. `tsp_fill` hat trotzdem den kleineren mittleren Fehler. |
@@ -286,7 +287,7 @@ Die registrierten Tests für die mittlere Spalte bei voller Verfeinerung sind au
 - **Zeit dazu (geprüft, explorativ, zehn Formen):** Für 16 Bahnen mit 25 Adam-Schritten braucht dit630 0,41 s mit 16, 0,74 s mit 32 und 2,17 s mit 100 Schritten. Die U-Nets brauchen schon mit 16 Schritten 0,84 bis 0,85 s und sind dabei schlechter (dit630 gegen unet630: 0,83 [0,73; 0,89]).
 - **Kandidatenzahl:** Mehr hilft bis 64 weiter. 16 Kandidaten haben noch 7 bis 19 % mehr Fehler als 64.
 - **Partikelzahl (E2.8, nur VAL, ein Seed, explorativ, geprüft):** Unter 128 Partikeln werden alle vier Netze deutlich schlechter (mit 64 um 20 bis 54 %). Mehr als 256 bringen nur den U-Nets einen gesicherten Gewinn, nach 25 Adam-Schritten 5 bis 9 % bei 1,6- bis 2,6-facher Erzeugungszeit. 256 ist ein vertretbarer Kompromiss, kein nachgewiesenes Optimum.
-- **V1, bester von 16 statt länger verfeinern:** nicht angenommen. Der Rohfehler halbiert sich (0,49 bis 0,56), bei gleicher Zeit gewinnt aber die längere Verfeinerung.
+- **V1, bester von 16 statt länger verfeinern, nicht angenommen.** Der Rohfehler sinkt auf das 0,49- bis 0,56-Fache. Am aufgerundeten Messpunkt gewinnt die längere Verfeinerung einer Bahn nach E_arclen, verbraucht dabei aber 3,5 bis 36 % mehr Zeit. Beim Abrunden bleibt die Richtung für beide U-Nets mit dem ursprünglichen Sampler bestehen. Für `dit630` ist der Vergleich bei exakt gleicher Zeit offen. E_param fällt bei denselben Bahnen eher zugunsten des Pools aus ([Bericht 11](11_w6_varianten.md)).
 - **V2, schnellere Inferenz: angenommen.** Die Erzeugungszeit sinkt auf 0,29 (U-Nets) bzw. 0,56 (dit630). In zusätzliche Adam-Schritte gesteckt (CONF25-Schrittbudgets `K = 200`/`75` aus VAL-Zeitinterpolation abgeleitet, keine direkte Zeitmessung auf CONF25), halbiert das den Fehler annähernd oder besser (0,19 bis 0,58, auf 25 von 25 CONF25-Formen). Äquivalenz bei festem `K = 25` (`V2a`) ist auf CONF25 nicht belegt (`CFG = 2` hilft auf GMMs, wird unter `V2b` überkompensiert); bei unet630 wird E_param unter `V2b` schlechter (1,15).
 - **V3, Lenkung durch den Belief:** nicht angenommen, 0 von 8 Fällen. Die Verbesserung bleibt unter 6 %, gefordert waren 10 %.
 - **Adaptiver Abbruch:** spart bei Adam zu wenig. Alle Varianten in [Bericht 11](11_w6_varianten.md).
@@ -299,18 +300,18 @@ Die registrierten Tests für die mittlere Spalte bei voller Verfeinerung sind au
 | roh kein Vorteil gegen `tsp_fill` | mittel bis hoch | registriert, zwei Formsätze. Für old500 ist der Nachteil gesichert |
 | Vorteil bei 25 bis 100 Adam-Schritten | mittel | drei Formsätze in gleicher Richtung, die CONF25-Tests sind explorativ und bei E_arclen knapp nicht signifikant |
 | lange Verfeinerung erhöht den Ruck | **hoch** | registriert, drei Löser, beide Formsätze |
-| Vorteil auf fremden Formen und mit Hindernissen (E2.3) | mittel | registriert, geprüft; OOD-Familien-KI über 1 (Hohlringe als Ausfall), Hindernisse nur VAL im kombinierten Score nach S2-Reparatur |
+| Vorteil auf fremden Formen und mit Hindernissen (E2.3) | mittel | Das Intervall über die sieben Stressfamilien enthält 1. Hohlringe sind ein Ausfallmuster. Bei Hindernissen gilt der Vorteil für den kombinierten Score nach Reparatur und Adam auf VAL. |
 | Vorteil nach Rechenzeit | gering (Adam), mittel (Sun) | zehn VAL-Formen, ein Rechner (bei Sun großer Effekt auf 10 von 10 Formen) |
 
 ## 5 RQ3 · Frühere Aussagen im Test
 
-Quellen in der [Evidenzkarte](01_evidence_map.md), Rechnungen in [Bericht 05](05_rq3_reanalysis.md). Alle Urteile sind geprüft.
+Quellen in der [Evidenzkarte](01_evidence_map.md), Rechnungen in [Bericht 05](05_rq3_reanalysis.md). Die Urteile C1–C30 sind geprüft. **Wie sicher ist das?** Hoch ist die Sicherheit für die nachgerechneten Archivwerte unter den damaligen Bedingungen. Weniger sicher ist die Übertragung auf neue Starts und Formen. So bleibt bei C1 der Vorteil von `unet630` nach Kürzung auf gleiche Strecke auf 22 von 25 Formen bestehen. Betrachtet man nur die fünf Formfamilien als unabhängig, kann der zweiseitige Vorzeichentest selbst bei fünf gleichgerichteten Ergebnissen nur p = 0,0625 erreichen.
 
 | Nr. | Aussage | Urteil | Warum |
 |---|---|---|---|
 | C1 | unet630 und dit630 mit 25 Schritten schlagen lintsvec mit 500 auf 30 % kürzeren Bahnen | **abgeschwächt** | Die Bahnen sind 30,5 % bzw. 21,0 % kürzer. Bei gleicher Länge hält der Vorteil nur für unet630 sicher. |
 | C2 | unet630 ist das beste Verfahren auf 126 Stressformen | **abgeschwächt** | Im Mittel bestes Netz. Gegen `smc` und `linadam_full` ist kein Vorteil gesichert. |
-| C3 | ohne Optimierung 15-mal besser | **abgeschwächt** | Gilt gegen unoptimierte Strahlen über fünf Runden, nicht gegen `tsp_fill` bei einer Bahn. |
+| C3 | ohne Optimierung 15-mal besser | **abgeschwächt** | Fünf Runden mit Kandidatenauswahl im Archiv s7. Mittlerer Fehler 7,944 bei `lintsvec` ohne Optimierung, 0,517 bei `unet630`, 0,545 bei `dit630` und 1,000 bei `tsp_fill`. |
 | C4, C5 | Der Vorsprung von lintsvec ist ein Budget-Artefakt | **abgeschwächt** | Die Strecke spielt mit. Bei gleicher Strecke widersprechen sich zwei Archive. |
 | C6 | Netze schlagen bei L = 4 alle Baselines in allen Maßen | **widerlegt** | hält im gepaarten Vergleich nicht |
 | C7 | unet630 schlägt old500 klar | **abgeschwächt** | In E1.1 ist kein Unterschied nachweisbar. |
@@ -338,15 +339,15 @@ Quellen in der [Evidenzkarte](01_evidence_map.md), Rechnungen in [Bericht 05](05
 
 ## 6 Architekturstudie (W8) · Vorauswahl fertig, volle Trainings stehen aus
 
-Neun Grundarchitekturen und 14 Varianten des neuen kleinen U-Nets (BB2) wurden mit gleichem Budget auf VAL verglichen: ein Neuntel des vollen Trainings, ein Seed. Q ist der mediane Fehler E_arclen der besten von 16 Bahnen nach 200 Adam-Schritten, gemittelt über drei Trainingsstände. (explorativ, [geprüft](reviews/w8_axis_screen_result_review_r1.md), [Bericht 07](07_architecture_study.md))
+Die Vorauswahl auf VAL umfasst neun Grundarchitekturen und 14 Varianten des kleinen U-Nets BB2, jeweils mit einem Seed und einem Neuntel des vollen Trainingsbudgets. **Für Q erfolgt die Auswahl vor der Verfeinerung.** Von 16 Bahnen wird nur die mit dem kleinsten E_arclen für 200 Adam-Schritte weiteroptimiert. Je Form wird der resultierende Fehler über drei späte Trainingsstände geometrisch gemittelt. Die beiden identischen VAL-Dichten gehen gemeinsam mit ihrem geometrischen Mittel ein. Q ist der Median über 24 Dichten. (explorativ, [geprüft](reviews/w8_axis_screen_result_review_r1.md), [Bericht 07](07_architecture_study.md))
 
 - **Acht der neun Netze lassen sich so nicht trennen.** Nur das MLP mit Attention-Pooling ist erkennbar schlechter (1,27 [1,09; 1,43]). BB2 erreicht fast den Fehler des DiT-12 (0,105 gegen 0,102) bei 142 statt 367 ms Inferenzzeit.
-- **Keine Variante schlägt BB2 gesichert.** Am interessantesten ist CE4, das statt Partikeln ein Dichtebild liest: gleich gut (0,97), aber schneller (88 ms), und nach E_param 20 % besser.
+- **Keine Variante schlägt BB2 bei Q gesichert.** CE4 liest ein Dichtebild und braucht 88 ms. Das gepaarte Fehlerverhältnis zu BB2 liegt bei 0,97 [0,92 bis 1,13]. Das Intervall lässt auch eine Verschlechterung um 13 % zu. Bei Auswahl, Verfeinerung und Bewertung nach E_param hat CE4 einen Vorteil mit 0,80 [0,72 bis 0,88].
 - **Verfahren mit einem einzigen Schritt** (GF3 bis GF5) brauchen nur 6 bis 9 ms, sind aber 35 bis 70 % schlechter.
 - **Voll trainiert werden** BB0 (die DiT-Baseline), CE1, CE4, BB2 und GF2, je drei Seeds. Das dauert rund 195 GPU-Stunden, zuzüglich der Zusatzläufe und etwaiger Unterbrechungen. Danach folgt die Bestätigung auf CONF25.
 - **Die Auswahl hängt an zwei Setzungen.** Nach E_param käme fast eine andere Auswahl heraus (nur BB0 bliebe). Und BB2 kam nur hinein, weil es 0,34 ms schneller gemessen wurde als GF2. Umgekehrt stünde das alte U-Net (BB1) an seiner Stelle.
 
-**Bis dahin gibt es keine Architekturempfehlung.**
+**Bis dahin gibt es keine Architekturempfehlung.** Der [vorab festgelegte Vergleich](06_w8_plan.md) testet vier Kandidaten gegen BB0 auf CONF25. Pro Form werden die drei Trainingsseeds gemittelt, dann folgen gepaarte Tests über 25 Formen mit Holm-Korrektur über vier Vergleiche. Der Vergleich mit den eingefrorenen Modellen ist wegen der unterschiedlichen Trainingsrezepte beschreibend. Liegt das gesamte 95-%-Intervall des Fehlerverhältnisses gegenüber `dit630` unter 1, folgen für den betreffenden Kandidaten die Kernversuche zu RQ1 und RQ2.
 
 ## 7 Einordnung in die Forschung
 
@@ -364,9 +365,9 @@ Neun Grundarchitekturen und 14 Varianten des neuen kleinen U-Nets (BB2) wurden m
 4. **Registrierter Konvergenz-Endpunkt gesättigt.** Die Aussage zur Beschleunigung stützt sich auf explorative Vergleiche.
 5. **R\* ist kein Optimum.** Verhältnisse zweier Verfahren sind davon nicht betroffen, Trefferquoten schon.
 6. **Metrikwahl.** V1 und der frühe Adam-Vorteil fallen je nach E_param oder E_arclen verschieden aus.
-7. **Planungsfrequenz.** Rohe Netze fahren mit AK kürzere Runden und planen öfter neu. Der genaue Anteil am Vorteil ist offen.
+7. **Planungsfrequenz.** Rohe Netze fahren mit AK kürzere Runden und planen öfter neu. Wie viel das dort zum Vorteil gegenüber A25 beiträgt, ist offen. Bei RBF planen beide bis Strecke 45 gleich oft (Abschnitt 3.4).
 8. **Einzelne Checkpoints.** old500, dit630 und unet630 sind je ein Trainingslauf. Aussagen über Architekturen folgen daraus nicht.
-9. **Zeitmessung** auf einem Rechner und zehn Formen. Die erste Zeitmessung aus E2.6 ist gesperrt und durch eine neue ersetzt. Die Zeiten von `selfsup` in E2.8 streuen stark und sind nur Größenordnungen.
+9. **Zeitmessung** auf einem Rechner und zehn Formen. Die erste Zeitmessung aus E2.6 ist gesperrt und durch eine neue ersetzt. Bei E2.8 überschreitet eine von 24 Messgruppen die Streuungsgrenze. Für `selfsup` mit 128 Partikeln beträgt das Verhältnis längste zu kürzester Messung 2,40 bei einer Grenze von 2,00. Die Zeiten von `selfsup` geben nur die Größenordnung an. Die getrennten Qualitäts- und Varianzanalysen bleiben gültig ([Prüfung](reviews/e2_6_clean_e2_8_result_review_r1.md)).
 10. **Modellwelt.** 2D, Punktsensor, keine Dynamik, statisches Ziel. Grenzverletzungen bleiben in den hindernisfreien RQ2-Energien enthalten. 3D wurde nur aus Archiven ausgewertet.
 11. **AK zwischen Rundenenden** wird mit dem letzten Fit bewertet. Die Kontrolle ergab im Median 0,6 % Abweichung (erlaubt 5 %), vor dem ersten Fit 7,5 %. Werte aus der ersten Runde vorsichtig lesen.
 12. **Drei Missionen von `old500@0` mit AK** endeten auf CONF25 vor Strecke 60. Sie werden konservativ gewertet, der E_truth-Vergleich dieses Arms gilt formal als nicht bestätigt. Dasselbe trifft den AK-Vergleich von `dit630+S60` wegen einer Mission.
@@ -380,35 +381,36 @@ Neun Grundarchitekturen und 14 Varianten des neuen kleinen U-Nets (BB2) wurden m
 | 1 | Berichte 01 bis 04, Entscheidungen, Abschlussbericht | erfüllt |
 | 2 | RQ1 und RQ2 über alle 25 Formen, beide Kernel, Statistik, Informationsmaße je Runde | erfüllt, zusätzlich auf CONF25 |
 | 3 | Urteil zu jeder RQ3-Aussage | erfüllt, C31 außerhalb des Auftrags |
-| 4 | Tests für neuen Code | erfüllt. In den alten Tests scheitert weiter nur `test_plots`, vorbestehend und [dokumentiert](04_cleanup_log.md) |
-| 5 | alles auf dem Forschungszweig | erfüllt |
-| 6 | W8 mit vollem Budget und drei Seeds | **offen bis etwa 16.01.** |
-| 7 | Status aktuell, Sicherheit je Frage | erfüllt (3.8, 4.7) |
+| 4 | Tests für neuen Code | Teilprüfungen in Abschnitt 10. Gemeinsamer Testlauf auf dem Endstand offen. Der vorbestehende Fehler in `test_plots` ist [dokumentiert](04_cleanup_log.md). |
+| 5 | alles auf dem Forschungszweig | **offen** bis zur Prüfung des letzten Commits |
+| 6 | W8 gemäß Auftrag §5a | [Vorauswahl und Begründung ausgelassener Alternativen](07_architecture_study.md) vorhanden. Offen sind 15 Volltrainings samt Lernkurven, VAL- und CONF25-Auswertung, gegebenenfalls Folgeversuche, Empfehlung und Ergebnisprüfung. |
+| 7 | Status aktuell, Sicherheit je Frage | [Status](STATUS.md) und Abschnitte 3.8, 4.7 und 5 für den Zwischenstand. Aktualisierung nach den Zusatzversuchen offen. |
 
 ### 9.2 Robustheit (Auftrag §7a)
 
 | Punkt | Stand | Beleg oder offener Lauf |
 |---|---|---|
-| mindestens drei Seeds | erledigt | Bei Weglassen je eines Seeds bleibt „roh besser als +A25“ auf CONF25 bestehen |
+| mindestens drei Seeds | Hauptversuche erfüllt | Bei Weglassen je eines Seeds bleibt „roh besser als +A25“ auf CONF25 bestehen. E2.3, E2.6 und E2.8 haben nur einen Start je Form bzw. Layout. W8-Vorauswahl mit einem Trainingsseed je Lauf. |
 | Zahl der Runden | erledigt | Limits 6, 8, 10 und 12 |
-| Strecke je Runde | **offen** | S1 |
+| Strecke je Runde | **offen** | S1 prüft 3,0 / 4,0 / 6,1 gegenüber 5,0 bei gemeinsamem Horizont von 60. Die Rundenzahl für die Absenkung von κ ändert sich mit dem Budget. |
 | Kernel | RBF und AK untersucht | S2 mit ℓ = 0,04 / 0,08 / 0,16 und abweichender Planung für `gpmi1` ausgewertet und geprüft |
-| Kandidatenzahl | teilweise | RQ2 erledigt, RQ1 **offen** (S3) |
+| Kandidatenzahl | teilweise | RQ2 erledigt, RQ1 **offen** (S3 mit 4 und 64 Kandidaten gegenüber 16) |
 | Partikelzahl | RQ2 erledigt, explorativ | E2.8 ([Bericht 10](10_rq2_prior.md)), ein Seed. RQ1 nicht geprüft |
 | Verfeinerungsschritte | erledigt | E1.4, E2.1, E2.5 |
-| ODE-Schritte | teilweise | RQ2 erledigt, RQ1 **offen** (S4) |
-| Start, Messrauschen, κ | **offen** | S6, S7, S8 |
+| ODE-Schritte | teilweise | RQ2 erledigt, RQ1 **offen** (S4 mit 4 und 32 Schritten gegenüber 16) |
+| Start, Messrauschen, κ | **offen** | S6 startet aus der wahren Dichte und ist damit keine blinde Mission. S7 variiert das Messrauschen bei fester GP-Annahme. S8 hält κ bei 1. |
 | Metrik | erledigt | beide Maße, dazu Sinkhorn und MMD über 5 250 Bahnen |
 | Formfamilien | erledigt, explorativ | [08 §13](08_rq1_e1_1.md), [Bericht 10](10_rq2_prior.md) |
 | Hindernisse | erledigt | RQ1 ein Layout, RQ2 vier Layouts |
 | fremde Formen | teilweise | RQ2 erledigt, RQ1 **offen** (E1.7) |
 | Fehlerfälle erklärt | erledigt | RQ1 vier Muster, RQ2 vor allem hohle Ringe |
-| alternative Erklärungen | erledigt, explorativ | Länge, Startposition und Auswahl geprüft. Ursachen sind nicht durch Eingriffe isoliert |
+| alternative Erklärungen | teilweise, explorativ | Länge, Startposition und Auswahl geprüft. Die Neuplanungsfrequenz ist bei RBF als Erklärung bis Strecke 45 ausgeschlossen, bei AK nur teilweise. Der Einfluss des Kerns auf Planung und Bewertung ist nur für `gpmi1` getrennt. |
 | erwartete Baselines | erledigt | `gpmi1`, Sun, `smc`, `tsp_ucb` auf VAL und CONF25 ([08 §20](08_rq1_e1_1.md), [geprüft](reviews/e1_9_conf_result_review_r1.md)), TSVEC in RQ1 nur auf VAL |
 | Effektgrößen, Mehrfachtests | erledigt | Holm je registrierter Familie, der Rest ist als explorativ markiert |
-| Reproduzierbarkeit | erledigt | Abschnitt 12 |
+| Reproduzierbarkeit | Zwischenstand | Abschnitt 12. Befehle und Ausgaben der offenen Versuche folgen mit den Ergebnissen. |
+| Grenzen der Übertragbarkeit | dokumentiert | Abschnitt 8. Die Sensitivitätsanalysen variieren einzelne Einstellungen, ihre Wechselwirkungen bleiben weitgehend offen. |
 
-Die übrigen Sensitivitätsläufe stehen in `ext_sequence.ps1`. Die Änderungen an der Speicherprüfung nach den Abbrüchen am 28.12. sind noch zu prüfen.
+Von den zwölf Stufen der [Zusatzläufe](runs/logs/ext_sequence.ps1) sind E2.6-Zeit, E1.9, E1.6-Sun und S2 mit Exit 0 abgeschlossen. E2.8 ist mit der in Abschnitt 8 genannten Einschränkung ausgewertet. Das Zeitmodul gab Exit 5 zurück, die Stufe insgesamt Exit 3. Die Wiederaufnahme prüfte dieselben 240 Messzellen erneut. Sie liefert keine neuen Wiederholungen. Die sieben ausstehenden Stufen sind S1, S3, E1.7 auf 126 Stressformen, S4, S6, S8 und S7. Die Fünf-Seed-Kontrolle S5 war bereits Teil der E1.1-Auswertung. Aus den unvollständigen S1- und S3-Läufen gehen keine Ergebnisse in diesen Zwischenstand ein.
 
 ## 10 Prüfstatus
 
@@ -428,24 +430,30 @@ Die übrigen Sensitivitätsläufe stehen in `ext_sequence.ps1`. Die Änderungen 
 | W6: V1, V2, V3, Abbruchregel | geprüft: [V1](reviews/w6_review_r1.md), [V1 mit V2-Sampler](reviews/w6_v1_conf_c1_review_r1.md), [V2](reviews/w6_v2_result_review_r1.md), [V3](reviews/v3_e18_result_review_r1.md), [Abbruch](reviews/early_stopping_review_r1.md) |
 | RQ3 | geprüft: [Archive](reviews/w5a_review_r1.md), [C2 bis C29](reviews/rq3_open_claims_review_r1.md), [C21 bis C27](reviews/rq3_c21_c27_review_r1.md), [C18 und C30](reviews/teachers_c18_c30_review_r1.md) |
 | Zusatzprüfungen nach §7a | explorativ geprüft: [Familien und Fehlerfälle](reviews/section7a_families_failures_review_r1.md), [andere Metriken](reviews/section7a_nonfourier_panels_review_r1.md), [alternative Erklärungen](reviews/section7a_alt_explanations_review_r1.md), [Seeds](reviews/section7a_seed_rq2_figures_review_r1.md), [Archiv-Replay](reviews/e1_2_archive_replay_review_r1.md), [Planlücken](reviews/plan_gaps_audit_review_r1.md) |
-| W8-Vorauswahl | geprüft: [Rechenweg](reviews/w8_report_analysis_review_r1.md), [Modelle](reviews/w8_backbones_review_antigravity_r1.md), [Diagnose](reviews/w8_diagnostics_review_r1.md), [Varianten und Auswahl](reviews/w8_axis_screen_result_review_r1.md). Volltraining nach Speicherfehler unterbrochen, Ergebnisprüfung danach |
+| W8-Vorauswahl | geprüft: [Rechenweg](reviews/w8_report_analysis_review_r1.md), [Modelle](reviews/w8_backbones_review_antigravity_r1.md), [Diagnose](reviews/w8_diagnostics_review_r1.md), [Varianten und Auswahl](reviews/w8_axis_screen_result_review_r1.md). Volltraining nach Speicherfehlern wieder eingereiht, Ergebnisprüfung offen |
 | S2 und #151 | explorativ, nach Textkorrekturen [geprüft](reviews/e1_s2_result_review_r1.md), Nachrechnung ab den Rohmessungen ([08 §18.6](08_rq1_e1_1.md)) |
-| Code der Zusatzläufe und Aufräumskript `#145` | geprüft: [E2.6-Zeit, E2.8, E1.9](reviews/extension_implementation_136_r1.md), [E1.7, S1 bis S8](reviews/e1_sens_implementation_r1.md), [E1.6-Sun](reviews/turnkey_pipelines_review_r1.md), [S2 für gpmi1](reviews/e1_s2_gpmi_implementation_r1.md), [E1.9-CONF](reviews/e1_9_conf_implementation_r1.md), [Startskripte und `#145`](reviews/ext_and_prune_review_r1.md) |
-| dieser Bericht | ältere Fassung vor E1.6 [geprüft](reviews/final_draft_review_r1.md), diese gekürzte Zwischenfassung inkl. Langfassungs-Abgleich nach Korrekturen [geprüft](reviews/final_report_condensed_review_r1.md) ([Detailnachrechnung](reviews/final_report_144_review_r1.md)); Endfassung nach W8/Zusatzläufen offen |
+| Code der Zusatzläufe und Aufräumskript `#145` | geprüft: [E2.6-Zeit, E2.8, E1.9](reviews/extension_implementation_136_r1.md), [E1.7, S1 bis S8](reviews/e1_sens_implementation_r1.md), [E1.6-Sun](reviews/turnkey_pipelines_review_r1.md), [S2 für gpmi1](reviews/e1_s2_gpmi_implementation_r1.md), [E1.9-CONF](reviews/e1_9_conf_implementation_r1.md), [Startskripte und `#145`](reviews/ext_and_prune_review_r1.md), [Speicherschutz der Ketten](reviews/s1_w8_memory_review_r1.md) |
+| dieser Bericht | ältere Fassung vor E1.6 [geprüft](reviews/final_draft_review_r1.md), gekürzte Zwischenfassung vom 27.12. nach Korrekturen [geprüft](reviews/final_report_condensed_review_r1.md) ([Detailnachrechnung](reviews/final_report_144_review_r1.md)). Die neue Zusammenfassung vom 28.12. und die Endfassung nach W8 und den Zusatzläufen sind als Gesamtbericht noch zu prüfen. |
 
 Zwischen den Agenten gibt es keinen ungelösten Widerspruch.
 
 ## 11 Was du entscheiden oder tun musst
 
 1. **Welches Fehlermaß führt die Thesis?** Empfehlung: **E_arclen**, wenn der Roboter mit konstanter Geschwindigkeit fährt. Es stimmt auch mit zwei unabhängigen Maßen überein (Sinkhorn, MMD: Rangkorrelation 0,97 bis 0,98; beide ebenfalls nach Bogenlänge abgetastet). Bei Ausführung nach Spline-Parameter ist E_param sinnvoll. E_param immer daneben zeigen.
-2. **Welcher gelernte Planer steht im Active Sensing im Mittelpunkt?** Empfehlung: **`dit630@0`** als schneller Planer. Zusätzlich **`dit630+S60`** als genauer Planer, der Gewinn bei der Erholung wiederholt sich auf CONF25 ([geprüft](reviews/e1_6_sun_result_review_r1.md)). Ist die Rechenzeit knapp, ist `dit630+S20` der bessere Kompromiss. `dit630+A25` nur noch als registrierter Vergleich. **Neu:** `tsp_ucb` muss daneben stehen. Der Befund hat sich auf neuen Formen bestätigt ([geprüft](reviews/e1_9_conf_result_review_r1.md), [08 §20.5](08_rq1_e1_1.md)). Für die Erholungsstrecke im hindernisfreien 2D-Versuch ist ein Vorteil des Netzes gegenüber den stärksten einfachen Planern nicht belegt. Der belegte Nutzen liegt in RQ2, bei der Verfeinerung mit wenig Schritten.
-3. **Speicher (dringend).** G: ist voll (0,14 GB frei, Stand 28.12.). Dort liegt die Auslagerungsdatei, die deshalb nicht mehr wachsen kann. Um 05:51 waren nur noch 1,2 GB zusagbarer Speicher verfügbar. Mittags scheiterten elf Trainingsversuche mit Speicherfehlern. **Schnellste Abhilfe: den Rechner neu starten oder dich einmal ab- und wieder anmelden.** Um 13:12 belegten zwei Windows-Prozesse zusammen 14 GB, `ctfmon` 8,1 und `explorer` 6,0, vermutlich durch ein Speicherleck. Wir beenden sie nicht selbst. Danach müssen die Rechenketten neu gestartet werden, sie setzen auf den gespeicherten Ständen auf. Außerdem bitte auf G: mindestens 20 GB freimachen oder die Auslagerungsdatei nach C: legen. Auf C: sind rund 63 GiB frei, das reicht für die offenen Läufe (etwa 37 GiB). Sie halten unter 20 GiB an.
-4. **W8 auf dem Cluster (optional).** Spart lokal mehrere Tage. Alle 15 Läufe stehen in [w8/w8_full_table.tsv](w8/w8_full_table.tsv), der genaue Befehl in [Bericht 07](07_architecture_study.md) und [w8/README.md](w8/README.md). Es wurde nichts eingereicht. Lokal begonnene Läufe nicht doppelt starten.
+2. **Welcher gelernte Planer steht im Active Sensing im Mittelpunkt?** Empfehlung: **`dit630@0`** als schneller Planer. Zusätzlich **`dit630+S60`** als genauer Planer, der Gewinn bei der Erholung wiederholt sich auf CONF25 ([geprüft](reviews/e1_6_sun_result_review_r1.md)). Ist die Rechenzeit knapp, ist `dit630+S20` der bessere Kompromiss. `dit630+A25` nur noch als registrierter Vergleich. **Neu:** `tsp_ucb` muss daneben stehen. Der Befund hat sich auf neuen Formen bestätigt ([geprüft](reviews/e1_9_conf_result_review_r1.md), [08 §20.5](08_rq1_e1_1.md)). Für die Erholungsstrecke im hindernisfreien 2D-Versuch ist ein Vorteil des Netzes gegenüber den stärksten einfachen Planern nicht belegt. Am besten gestützt ist sein Nutzen in RQ2: bei wenigen Adam-Schritten, auf den Stressformen und mit Hindernissen, jeweils mit den Einschränkungen aus Abschnitt 4.7.
+3. **Speicher.** Am 28.12. scheiterten mehrere Läufe an Speicherknappheit. Hohe Belegung durch Windows-Prozesse und die Speicherreservierung der GPU-Anwendung fielen zusammen. Ein Speicherleck ist nicht nachgewiesen. Die Sensitivitätsläufe begrenzen jetzt die PyTorch-Reservierung auf 3 GiB. Beide Ketten sind wieder eingereiht. **Während der laufenden Versuche ist kein Neustart erforderlich.** Falls die Ketten erneut dauerhaft wegen Speichermangels stehen, offene Arbeit sichern und Windows neu anmelden oder neu starten. Vor Wiederaufnahme Prozesse und gespeicherte Stände prüfen. Auf C: sind rund 62 GiB frei, die Ketten stoppen unter 20 GiB. **G: ist mit 0,25 GiB praktisch voll.** Dort liegt die Auslagerungsdatei (34 GiB), sie kann deshalb nicht wachsen. Der zusagbare Speicher ist damit auf 50 GiB begrenzt. Bitte bei Gelegenheit auf G: mindestens 20 GB freimachen oder die Auslagerungsdatei nach C: legen.
+4. **W8 auf dem Cluster (optional).** Die lokale Kette ist eingereiht. Es wurde kein Clusterauftrag abgeschickt. Nur bei vollständigem Wechsel auf den Cluster nach Abgleich der Checkpoints und bei angehaltener lokaler Kette gilt der folgende Befehl für alle 15 Läufe. Für eine Teilmenge die Indizes auf die ausstehenden Läufe der [Tabelle](w8/w8_full_table.tsv) beschränken. Die Voraussetzungen für die Übertragung stehen in [Bericht 07](07_architecture_study.md) und [w8/README.md](w8/README.md).
+
+   ```bash
+   cd ~/Master_thesis/thesis_architecture
+   sbatch --array=0-14%3 research_2026_12/sbatch_w8_full.bash ../Kontext/2026-12-19_autonome_forschung/w8/w8_full_table.tsv
+   ```
+
 5. **Merge.** Alles liegt auf `research/autonomous-2026-12`. Ob es nach `main` geht, entscheidest du.
 
 ## 12 Reproduktion
 
-Skripte in `thesis_architecture/research_2026_12/`, Ausgaben relativ zu diesem Ordner. Die vollständigen Befehle stehen im jeweils genannten Bericht. Für eine Wiederholung immer einen neuen Ausgabeordner angeben.
+Die Skripte liegen unter `thesis_architecture/research_2026_12/`, verlinkte Prüfskripte im Unterordner `reviews/` dieses Berichts. Die Ausgabepfade beziehen sich auf `Kontext/2026-12-19_autonome_forschung/`. Die vollständigen Befehle stehen im jeweils genannten Bericht. Für eine Wiederholung immer einen neuen Ausgabeordner angeben.
 
 | Abschnitt | Skript | Ausgabe | Befehl in |
 |---|---|---|---|

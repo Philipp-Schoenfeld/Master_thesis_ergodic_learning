@@ -402,17 +402,27 @@ $guards = $ast.FindAll({param($n) $n -is [Management.Automation.Language.Functio
 foreach ($f in $guards) { . ([scriptblock]::Create($f.Extent.Text)) }
 $pattern = $ast.Find({param($n) $n -is [Management.Automation.Language.AssignmentStatementAst] -and
                       $n.Left.VariablePath.UserPath -eq 'pattern'}, $true).Right.Expression.Value
+$minCommitGb = $ast.Find({param($n) $n -is [Management.Automation.Language.AssignmentStatementAst] -and
+                      $n.Left.VariablePath.UserPath -eq 'minCommitGb'}, $true).Right.Expression.Value
+$script:freeKiB = 8 * 1MB
 function Get-CimInstance {
+  param($ClassName)
   if ($script:process -eq 'fail') { throw 'simulated query error' }
+  if ($ClassName -eq 'Win32_OperatingSystem') { return [pscustomobject]@{FreeVirtualMemory=$script:freeKiB} }
   [pscustomobject]@{CommandLine = $script:process}
 }
 foreach ($case in 'fail','run_blind_gpmi','run_blind_extensions','w8_rescue','w8.train_w8','eval_w8',
+                  'time_e26_steps_clean','run_particle_sensitivity','research_2026_12/analyze_e1.py',
                   'run_w6','w8_confirm','time_end_to_end','eval_w8_reference') {
   $script:process = $case
   if (-not (Test-GpuBusy)) { throw "missed $case" }
 }
 $script:process = 'relay_detach.py -- run_w6'
 if (Test-GpuBusy) { throw 'detacher must not count as a runner' }
+$script:freeKiB = $minCommitGb * 1MB - 1
+if (-not (Test-GpuBusy)) { throw 'low commit headroom' }
+$script:freeKiB++
+if (Test-GpuBusy) { throw 'exact threshold' }
 $job = [pscustomobject]@{run_dir=$queue; candidate='BB3'; seed=42}
 New-Item -ItemType Directory "$queue/snapshots" | Out-Null
 [IO.File]::WriteAllText("$queue/snapshots/u119880.pt", 'stub')
@@ -441,6 +451,11 @@ function Start-Sleep {
 }
 Assert-Safe 'simulation'
 if (($script:sleeps -join ',') -ne '45,300,45' -or $script:hashes -ne 2) { throw 'missing recheck' }
+$script:hashes = 0; $script:sleeps = @()
+function Get-FullHash { if (++$script:hashes -le 2) { return '' }; return $codeHash0 }
+function Start-Sleep { param($Seconds) $script:sleeps += $Seconds }
+Assert-Safe 'hash failed twice'
+if (($script:sleeps -join ',') -ne '45,300,45,300,45' -or $script:hashes -ne 3) { throw 'failed hash must be retried' }
 function Get-FreeGiB { return 19.99 }
 function Write-Status($obj) { if ($obj.stage -ne 'disk_guard') { throw 'wrong guard' } }
 $script:sleeps = @()
@@ -449,3 +464,38 @@ Assert-Safe 'low space'
     cmd = ['powershell.exe', '-NoProfile', '-NonInteractive', '-Command', script]
     env = dict(os.environ, W8_TEST_DIR=str(tmp_path), W8_CHAIN=str(chain))
     assert subprocess.run(cmd, env=env, timeout=30).returncode == 5
+
+
+@pytest.mark.skipif(os.name != 'nt', reason='Windows GPU queue')
+def test_full_chain_native_crash_limit(tmp_path):
+    """Run only the job loop with stub exits. A time budget or signal is resumable."""
+    chain = fb.KONTEXT / 'runs/logs/w8_full_chain.ps1'
+    script = r"""
+$ErrorActionPreference = 'Stop'
+$errors = $null
+$ast = [Management.Automation.Language.Parser]::ParseFile($env:W8_CHAIN, [ref]$null, [ref]$errors)
+if ($errors) { throw $errors }
+$loop = $ast.EndBlock.Statements | Where-Object {
+  $_ -is [Management.Automation.Language.ForEachStatementAst] -and $_.Extent.Text.Contains('$runDir =')
+}
+$jobs = @([pscustomobject]@{run_name='test'; run_dir=$env:W8_TEST_DIR; train_args=@('stub')})
+$maxInvocations = 40
+$script:codes = @(75, -1073741819, 130, 75, -1073741819)
+$script:count = 0
+function Assert-Safe { }
+function Test-TrainingComplete { return $false }
+function Start-Sleep { }
+function Invoke-Py($a) {
+  if ($a -notcontains '--resume' -or $script:count -ge $script:codes.Count) { throw 'unexpected retry' }
+  return $script:codes[$script:count++]
+}
+function Write-Status($obj) {
+  if ($script:count -ne 5 -or $obj.native_exit -ne -1073741819) { throw 'incorrect crash count' }
+}
+. ([scriptblock]::Create($loop.Extent.Text))
+throw 'chain should stop'
+"""
+    (tmp_path / 'checkpoint_last.pt').touch()
+    cmd = ['powershell.exe', '-NoProfile', '-NonInteractive', '-Command', script]
+    env = dict(os.environ, W8_TEST_DIR=str(tmp_path), W8_CHAIN=str(chain))
+    assert subprocess.run(cmd, env=env, timeout=30).returncode == 6

@@ -21,6 +21,11 @@ $pattern = 'run_w6|run_prior_quality|time_end_to_end|time_e26_steps_clean|run_pa
 $code = 'thesis_architecture/research_2026_12'
 $wrap = "$code/run_blind_sensitivities.py"
 $an = "$code/analyze_e1_sensitivities.py"
+# 28.12.2026 (#163): the PyTorch cache filled the 8 GiB card and counted as commit memory (10.5 GiB per process).
+# With a 3 GiB limit the process peaked at 6.45 GiB and 16 missions stayed bit-identical (reviews/s1_w8_memory_review_r1.md).
+$cap = "$code/gpu_memory_cap.py"
+$gpuCapGib = 3
+$minCommitGb = 7.0
 
 $m8 = 'M1c,dit630@0,old500@0'
 $m6_pool = 'dit630@0,old500@0,dit630+A25,old500+A25,unet630+A25,lin+A100'
@@ -167,7 +172,7 @@ function Wait-Free {
   while ($free -lt 2) {
     # 28.12.2026: S1 failed on exhausted commit memory (RAM + page file) next to a CPU analysis.
     $commit = (Get-CimInstance Win32_OperatingSystem -ErrorAction Stop).FreeVirtualMemory / 1MB   # KB -> GiB
-    if ($commit -lt 4.0) {
+    if ($commit -lt $minCommitGb) {
       Write-Host ("[e1_sens $Stage] only {0:N1} GiB commit memory free, waiting {1}" -f $commit, (Get-Date -Format o))
       $free = 0; Start-Sleep -Seconds 120; continue
     }
@@ -187,7 +192,7 @@ function Invoke-Job($j) {
     $args1 = @($j.args) + @('--device', 'cuda')
     if (Test-Path "$k/runs/$id/manifest.json") { $args1 += '--resume' }
     Write-Host "[e1_sens $Stage] $id invocation $i start $(Get-Date -Format o)"
-    & $py @args1 | Out-Host
+    & $py $cap --gib $gpuCapGib @args1 | Out-Host
     Write-Host "[e1_sens $Stage] $id invocation $i exit $LASTEXITCODE at $(Get-Date -Format o)"
     if ($LASTEXITCODE -ne 0) {
       if ($i -ge 3) { return $false }

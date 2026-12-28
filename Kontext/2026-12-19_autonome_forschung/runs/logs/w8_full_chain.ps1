@@ -1,4 +1,4 @@
-﻿param([switch]$DryRun, [string]$Selection = '')
+param([switch]$DryRun, [string]$Selection = '')
 $ErrorActionPreference = 'Stop'
 Set-Location 'C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning\thesis_architecture'
 # W8.3b (#34) full-budget runs (plan 06_w8_plan.md section 4.5), one GPU job at a time.
@@ -13,15 +13,17 @@ Set-Location 'C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic
 # learning curve over all raw snapshots.
 # Optional argument: -DryRun prints the job list and the commands without running anything.
 # Exit codes: 0 all done, 1 a job failed, 3 no frozen selection / codehash failed,
-# 4 fingerprinted W8 code or selection changed, 5 less than 20 GiB free disk, 6 two trainings in a row failed.
+# 4 fingerprinted W8 code or selection changed, 5 less than 20 GiB free disk,
+# 6 two failed trainings in a row or two native crashes in the same training job.
 # 28.12.2026: waits while an analysis script runs or less than $minCommitGb of commit memory is free, because
 # 11 training attempts failed during parallel CPU analyses (decisions.md 28.12.2026).
 $py = '../.venv/Scripts/python.exe'
 $k = '../Kontext/2026-12-19_autonome_forschung'
 $logs = "$k/runs/logs"
 $queue = "$logs/gpu_queue"
-$pattern = 'run_prior_quality|time_end_to_end|build_reference|reference_drift|run_blind|run_w6|as_reference|w8_frozen_panel|w8_rescue|w8_confirm|eval_w8|w8[\\/.]train|research_2026_12[\\/.]analy[sz]e_'
-$minCommitGb = 4.0
+$pattern = 'run_prior_quality|time_end_to_end|time_e26_steps_clean|run_particle_sensitivity|build_reference|reference_drift|run_blind|run_w6|as_reference|w8_frozen_panel|w8_rescue|w8_confirm|eval_w8|w8[\\/.]train|research_2026_12[\\/.]analy[sz]e_'
+# Training needs 2.6 GiB on the GPU (peak_mem_mb), which counts as commit memory, plus about 3.5 GiB for the process.
+$minCommitGb = 7.0
 $status = "$k/w8/full_status.jsonl"
 $maxInvocations = 40   # BB1 (43 h/seed) needs ~22 invocations of 120 min
 $failed = $false
@@ -74,11 +76,16 @@ function Get-FreeGiB {
 }
 function Assert-Safe([string]$where) {
   if ($DryRun) { return }
+  $hashFails = 0
   while ($true) {
     while (Test-GpuBusy) { Start-Sleep -Seconds 300 }
     Start-Sleep -Seconds 45
     if (Test-GpuBusy) { continue }
     $h = Get-FullHash
+    if (-not $h -and (++$hashFails) -lt 3) {   # no hash at all (e.g. out of memory) is not a code change
+      Write-Host "[w8full] code hash failed before ${where}, retry $(Get-Date -Format o)"
+      Start-Sleep -Seconds 300; continue
+    }
     # A priority request can arrive during the sleep or hash calculation.
     $freeGb = Get-FreeGiB
     if (-not (Test-GpuBusy)) { break }
@@ -114,6 +121,7 @@ if (-not $codeHash0) { Write-Output '[w8full] codehash failed'; exit 3 }
 $planArgs = @('-m', 'research_2026_12.w8_full_budget', 'plan', '--resolve')
 if (-not $DryRun) { $planArgs += '--verify_screen' }
 if ($Selection) { $planArgs += @('--selection', $Selection) }
+Assert-Safe 'plan'
 $planText = & $py @planArgs
 if ($LASTEXITCODE -ne 0) { Write-Output "[w8full] no frozen selection: $planText"; exit 3 }
 $jobs = $planText | ConvertFrom-Json
@@ -125,6 +133,7 @@ foreach ($j in $jobs) { Write-Output "  $($j.run_name) mode=$($j.mode) $($j.note
 foreach ($j in $jobs) {
   $runDir = $j.run_dir
   $done = Test-TrainingComplete $j
+  $nativeCrashes = 0
   foreach ($i in 1..$maxInvocations) {
     if ($done) { break }
     Assert-Safe "$($j.run_name) train invocation $i"
@@ -139,6 +148,11 @@ foreach ($j in $jobs) {
       break
     }
     if ($code -gt 0 -and $code -notin 75,130) { break } # Python errors need diagnosis
+    if ($code -lt 0 -and (++$nativeCrashes) -ge 2) {
+      Write-Status @{run = $j.run_name; stage = 'train'; result = 'failed'; native_exit = $code}
+      Write-Output "[w8full] two native crashes in $($j.run_name): stop"
+      exit 6
+    }
     if (-not (Test-Path (Join-Path $runDir 'checkpoint_last.pt'))) { break }
     if ($code -ne 75 -and $code -ne 130) { Start-Sleep -Seconds 30 }   # crash: resume from checkpoint
   }
@@ -166,6 +180,7 @@ foreach ($j in $jobs) {
 }
 if ($failed) { exit 1 }
 $planArgs[2] = 'check'
+Assert-Safe 'check'
 if ((Invoke-Py $planArgs) -ne 0) { Write-Output '[w8full] incomplete evaluation panels'; exit 1 }
 Write-Output "[w8full] full-budget chain finished at $(Get-Date -Format o)"
 exit 0
