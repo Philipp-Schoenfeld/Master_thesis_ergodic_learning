@@ -4,6 +4,11 @@ Letzter Tagesbericht: [28.12.2026, 07:00 Uhr MEZ, gegen die Quellen geprüft](ta
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 28.12.2026 10:21 MEZ · Claude Code · S2-Missionen fertig, Auswertung läuft
+
+- **S2 (RBF-Längenskala 0,04 und 0,16):** Alle 1.200 Missionen sind seit 10:18 gerechnet, die Referenzen erfüllen das Streukriterium auf allen 25 Formen. Die CPU-Auswertung endet voraussichtlich gegen 12:15. Ergebnisse liegen noch nicht vor.
+- **Reihenfolge danach:** zuerst `gpmi1` bei anderer Längenskala (rund 2 h, #151), dann S1 (Budget je Runde, rund 33 h). Die W8-Volltrainings nutzen die GPU zwischen den Stufen. Begründung in [decisions.md](decisions.md).
+- **Probleme:** keine neuen. Auf C: sind 63 GiB frei, der Arbeitsspeicher bleibt knapp.
 ## 28.12.2026 08:47 MEZ · E1.9-CONF nach unabhängiger Prüfung freigegeben
 
 - **RQ1** – [Antigravity und Codex haben E1.9-CONF geprüft](reviews/e1_9_conf_result_review_r1.md). Alle 28 registrierten Tests stimmen. Auf CONF25 braucht `tsp_ucb` gegenüber `dit630@0` im Median 12,67 Streckeneinheiten weniger bei RBF und 7,33 weniger bei AK, jeweils auf 21 von 25 Dichten früher erholt. Gegen `dit630+S60` ist kein Unterschied der Erholungsstrecke belegt. Die vorzeitig beendete AK-Mission ändert dieses Urteil auch in der Sensitivitätsanalyse nicht.
