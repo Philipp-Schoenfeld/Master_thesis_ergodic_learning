@@ -1,6 +1,6 @@
 # Status: autonome Forschung (3 Agenten)
 
-Letzter Tagesbericht: [28.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-28.md)
+Letzter Tagesbericht: [28.12.2026, 07:00 Uhr MEZ, gegen die Quellen geprüft](tagesberichte/2026-12-28.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
