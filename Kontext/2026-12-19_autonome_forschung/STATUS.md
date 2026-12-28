@@ -4,6 +4,16 @@ Letzter Tagesbericht: [28.12.2026, 07:00 Uhr MEZ, gegen die Quellen geprüft](ta
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 28.12.2026 08:20 MEZ · Claude Code · Bestätigt: Eine einfache Tour schlägt das rohe Netz auch auf neuen Formen
+
+- **Neu, noch ungeprüft (E1.9-CONF, 300 Missionen auf 25 neuen Formen):** `tsp_ucb` verbindet die Maxima der Planungsdichte zu einer kurzen Tour, ohne Netz. Es rekonstruiert die Wahrheit 12,7 (RBF) und 7,3 (AK) Streckeneinheiten früher als `dit630@0`. Die Testregel stand vor dem Lauf fest, beide Vergleiche sind bestätigt.
+- **Gegen das Netz mit Sun FM-Stein** ist kein Unterschied nachweisbar. Die Tour plant in 0,35 s je Runde, das Netz mit Sun in rund 3 s.
+- **Bestes Verfahren auf neuen Formen:** bei RBF weiter `gpmi1`. Bei AK liegt `tsp_ucb` vorn, sein Vorsprung vor `igreedy` und `gpmi1` bei der Erholungsstrecke war auf VAL aber nicht signifikant.
+- **`smc`** (klassischer ergodischer Regler) bleibt hinter `dit630@0` und `igreedy`, aber vor Strahlen mit 100 Adam-Schritten. Zehn von zwölf Vergleichen sind bestätigt.
+- **Folge für die Thesis:** Active Sensing ohne Hindernisse trägt das Argument für das Netz nicht. Der belegte Nutzen liegt bei RQ2, wenn wenig Zeit zum Optimieren bleibt. Einzelheiten in [Bericht 08 §20.5](08_rq1_e1_1.md) und im [Abschlussbericht](99_abschlussbericht.md).
+- **Läuft:** S2 (Längenskala 0,04 und 0,16), seit 07:24 auf der GPU. Danach der Zusatzlauf für `gpmi1`, im Wechsel mit dem W8-Volltraining und den übrigen Sensitivitäten.
+- **Als Nächstes:** Ergebnisprüfung von E1.9-CONF durch einen anderen Agenten, danach S2 auswerten. Das Problem mit G: und dem Arbeitsspeicher (Eintrag von 05:55) besteht weiter.
+
 ## 28.12.2026 07:00 MEZ · Claude Code · Tagesbericht geschrieben, Abschlussbericht vorgeprüft
 
 - **[Tagesbericht](tagesberichte/2026-12-28.md)** für die letzten 24 Stunden liegt vor. Neue Ergebnisse seit 06:00 gibt es nicht.
