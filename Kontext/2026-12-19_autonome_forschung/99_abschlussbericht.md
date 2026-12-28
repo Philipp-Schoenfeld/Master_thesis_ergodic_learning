@@ -21,7 +21,7 @@
 - **25 Adam-Schritte machen die Rekonstruktion schlechter**, obwohl sie das Planungsziel verbessern. (auf CONF25 bestätigt)
 - **Sun FM-Stein ist der einzige getestete Löser, der den gelernten Start weiter verbessert.** Auf neuen Formen spart er gegenüber `dit630@0` 10,3 Einheiten bei RBF und 4,7 bei AK. Das registrierte Gesamturteil ist wegen einer zu früh beendeten Mission trotzdem formal nicht erreicht. Bei RBF bleibt `gpmi1` besser. Die Planung dauert rund 3 s je Runde, mit 20 statt 60 Schritten 1,3 s. (CONF25, [geprüft](reviews/e1_6_sun_result_review_r1.md), [08 §21](08_rq1_e1_1.md))
 
-**Hilft Ergodizität?** Die Netze decken die wahre Verteilung viel besser ab als `igreedy` (Fehler `E_truth` beim 0,34- bis 0,43-Fachen von `igreedy` in den drei auf CONF25 bestätigten Vergleichen). `tsp_ucb` und der klassische ergodische Regler `smc` können das aber ähnlich gut. Das führt aber nicht automatisch zu einer besseren Rekonstruktion. Über acht Verfahren hängen beide Größen kaum zusammen (Rangkorrelation 0,02 bis 0,15). (geprüft, auf CONF25 bestätigt)
+**Hilft Ergodizität?** Die Netze decken die wahre Verteilung viel besser ab als `igreedy` (Fehler `E_truth` beim 0,34- bis 0,43-Fachen von `igreedy` in den drei auf CONF25 bestätigten Vergleichen). `tsp_ucb` und der klassische ergodische Regler `smc` können das aber ähnlich gut. Eine gute Abdeckung führt nicht automatisch zu einer besseren Rekonstruktion. Über acht Verfahren hängen beide Größen kaum zusammen (Rangkorrelation 0,02 bis 0,15). (geprüft, auf CONF25 bestätigt)
 
 ### RQ2 · Wert des gelernten Priors
 
@@ -63,7 +63,7 @@ Von 30 geprüften Aussagen halten nur wenige unverändert. Die meisten gelten nu
 
 ## 3 RQ1 · Active Sensing
 
-Alle Verfahren starten blind am selben zufälligen Punkt und messen in festen Abständen. Verglichen wird bei gleicher gefahrener Strecke. Eine Runde umfasst höchstens fünf Einheiten, der Lawnmower fährt 5,1 bis 6,1. Datenbasis sind 4 350 Missionen auf VAL (E1.1, E1.4, E1.8, E1.9), 1 200 mit Hindernissen (E1.5) und 1 800 auf CONF25 (E1.6, `gpmi1` und E1.6-Sun). Alle Einzelheiten stehen in [Bericht 08](08_rq1_e1_1.md).
+Alle Verfahren starten blind am selben zufälligen Punkt und messen in festen Abständen. Verglichen wird bei gleicher gefahrener Strecke. Eine Runde umfasst höchstens fünf Einheiten, der Lawnmower fährt 5,1 bis 6,1. Datenbasis sind 4 350 Missionen auf VAL (E1.1, E1.4, E1.8, E1.9, dazu 100 mit den Seeds 3 und 4), 1 200 mit Hindernissen (E1.5) und 1 800 auf CONF25 (E1.6, `gpmi1` und E1.6-Sun). Alle Einzelheiten stehen in [Bericht 08](08_rq1_e1_1.md).
 
 ### 3.1 Wann ist die Wahrheit rekonstruiert?
 
@@ -107,7 +107,7 @@ Die Tabelle nennt das Verfahren mit dem kleinsten medianen Fehler unter 28 Verfa
 `U40` steht für 40 ungekoppelte TSVEC-Schritte. Zwei Namen heißen: kein gesicherter Unterschied zwischen dem Ersten und dem Zweiten.
 
 - **In den ersten zwei Runden** sind die späteren Sieger noch schwach. Bei Strecke 5 gehören `igreedy` und `gpmi1` auf beiden Kerneln zu den schlechtesten. Mit RBF führt dort ein Netz mit kurzer Verfeinerung (0,022 vor dem besten Verfahren ohne Netz), bei Strecke 10 der Lawnmower.
-- **Mit RBF ab Strecke 20** führt `gpmi1`; bei 45 und 60 hat `tsp_ucb` zwar den minimal kleineren marginalen Median, im gepaarten Dichtevergleich liegt aber `gpmi1` weiter auf 16 von 24 Dichten vorn (+0,008 [−0,0003; +0,014] bzw. +0,005 [−0,002; +0,017], KI über 0). Das beste gelernte Verfahren (`dit630+S60`) liegt um 0,012 bis 0,016 im Hellinger-Abstand hinter `gpmi1` und gewinnt höchstens auf 4 von 24 Dichten. Auf CONF25 führt `gpmi1` bei RBF auch unter zwölf Verfahren (einschließlich `dit630+S60`) schon ab Strecke 15.
+- **Mit RBF ab Strecke 20** führt `gpmi1`; bei 45 und 60 hat `tsp_ucb` zwar den minimal kleineren marginalen Median, im gepaarten Dichtevergleich liegt aber `gpmi1` weiter auf 16 von 24 Dichten vorn (+0,008 [−0,0003; +0,014] bzw. +0,005 [−0,002; +0,017], beide Intervalle enthalten die Null, ein Unterschied ist also nicht gesichert). Das beste gelernte Verfahren (`dit630+S60`) liegt um 0,012 bis 0,016 im Hellinger-Abstand hinter `gpmi1` und gewinnt höchstens auf 4 von 24 Dichten. Auf CONF25 führt `gpmi1` bei RBF auch unter zwölf Verfahren (einschließlich `dit630+S60`) schon ab Strecke 15.
 - **Mit AK ab Strecke 15** liegen `dit630+S60` und `tsp_ucb` praktisch gleichauf (Abstand höchstens 0,004). Der frühere Befund, dass das Netz mit Sun dort alle Verfahren ohne Netz schlägt, gilt mit `tsp_ucb` nicht mehr. Bei Strecke 60 ist `tsp_ucb` um 0,010 [0,002; 0,018] besser als `dit630+S60` (74 von 75 Paaren, 24 Dichten; eine `dit630+S60`-Mission endete bei D = 59,54).
 
 Die Intervalle berücksichtigen nicht, dass die Besten auf denselben Daten ausgewählt wurden. Bei AK darf die Zeile `D = 5` wegen fehlender bzw. sehr früher Erst-Fits (insbesondere `lawn`, Abweichung im Median 8,6 %) nicht als Rangfolge interpretiert werden (Abschnitt 8, Punkt 11).
@@ -130,7 +130,7 @@ Beim mittleren Fehler über die ganze Strecke (H_mean) ist der Vorsprung von `gp
 
 ### 3.4 Kommt der Nutzen vom Netz oder von der Verfeinerung?
 
-Vom Netz, solange nicht verfeinert wird. (E1.4, 3 000 VAL-Missionen, geprüft)
+Vom Netz, solange nicht verfeinert wird. (E1.4, 3 000 VAL-Missionen: 1 650 neue und 1 350 aus E1.1, geprüft)
 
 - **Ohne Verfeinerung** spart der gelernte Start gegenüber Strahlen im Median 4,4 bis 16,5 Einheiten bis zur Erholung. **Nach 100 Adam-Schritten** ist davon nichts mehr nachweisbar. Alle sechs registrierten Tests dieser Wechselwirkung sind signifikant (p_Holm < 0,0003).
 - **Adam und TSVEC verschlechtern** die Rekonstruktion der rohen Netzpfade.

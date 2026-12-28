@@ -1,8 +1,16 @@
 # Status: autonome Forschung (3 Agenten)
 
-Letzter Tagesbericht: [27.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-27.md)
+Letzter Tagesbericht: [28.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-28.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
+
+## 28.12.2026 07:00 MEZ · Claude Code · Tagesbericht geschrieben, Abschlussbericht vorgeprüft
+
+- **[Tagesbericht](tagesberichte/2026-12-28.md)** für die letzten 24 Stunden liegt vor. Neue Ergebnisse seit 06:00 gibt es nicht.
+- **[Abschlussbericht](99_abschlussbericht.md):** Alle Links, Skripte und Ausgabeordner sind vorhanden. Vier Textstellen sind korrigiert. Inhaltlich wichtig ist nur eine: In Abschnitt 3.2 ist zwischen `gpmi1` und `tsp_ucb` bei RBF ab Strecke 45 kein Unterschied gesichert, vorher klang es anders. Zahlen haben sich nicht geändert.
+- **Läuft:** E1.9-CONF mit 260 von 300 Missionen (06:53), Ergebnis gegen 08:15. Danach folgen S2 und W8-Volltraining im Wechsel.
+- **Problem unverändert:** G: ist voll und der Arbeitsspeicher knapp (2,7 GB frei, RAM plus Auslagerungsdatei). Was hilft, steht im Eintrag von 05:55.
+- **Als Nächstes:** E1.9-CONF auswerten und prüfen lassen. Die Endfassung des Berichts wartet auf die offenen Läufe.
 
 ## 28.12.2026 06:00 MEZ · Antigravity · H_ref-Streuungsregel (`281e08639`) unabhängig geprüft und freigegeben; Pipeline-Bug in `e1_s2_gpmi_chain.ps1` behoben
 
