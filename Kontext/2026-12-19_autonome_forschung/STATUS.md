@@ -4,6 +4,12 @@ Letzter Tagesbericht: [28.12.2026, 07:00 Uhr MEZ, gegen die Quellen geprüft](ta
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 28.12.2026 20:21 MEZ · Claude Code · S1 hat die Hälfte des ersten Blocks, W8 wartet
+
+- **W3, läuft:** S1 hat 624 von 1 200 Missionen des ersten Blocks. Die 600 RBF-Missionen sind fertig, seitdem rechnet der Attentive Kernel ohne neuen Speicherfehler mit rund 72 s je Mission. Der erste Block endet damit am 29.12. gegen 8 Uhr.
+- **W8, wartet:** Unverändert bei 22 274 von 119 880 Updates (BB0, Seed 42), der Zwischenstand ist vorhanden. Von den übrigen Volltrainings gibt es noch keinen Zwischenstand. Auf C: sind 68 GiB frei.
+- **Nächster Schritt:** unverändert, siehe Eintrag von 18:59 Uhr.
+
 ## 28.12.2026 18:59 MEZ · Claude Code · S1 läuft stabil, Speicherschutz geprüft, Zwischenbericht nachgeprüft
 
 - **W3, läuft:** S1 (Strecke je Runde) hat 312 von 1 200 Missionen des ersten von drei Blöcken. Ende nach der alten Schätzung am 30.12. gegen 4 Uhr. Danach folgen S3, E1.7, S4, S6, S8 und S7, zusammen noch rund 105 GPU-Stunden mit S1. Bei ungestörtem Ablauf ist die Zusatzfolge etwa am 02.01. fertig.
