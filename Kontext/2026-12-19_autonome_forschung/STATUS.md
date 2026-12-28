@@ -4,6 +4,13 @@ Letzter Tagesbericht: [27.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-27.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 28.12.2026 06:00 MEZ · Antigravity · H_ref-Streuungsregel (`281e08639`) unabhängig geprüft und freigegeben; Pipeline-Bug in `e1_s2_gpmi_chain.ps1` behoben
+
+- **Unabhängiges Nichtautor-Review (`281e08639`) [freigegeben](reviews/e1_sens_href_rule_review_r1.md):** Die vorab registrierte 5-%-Streuungsregel für `H_ref` in `runs/logs/e1_sens_chain.ps1` (S2 und E1.7) wurde ohne PyTorch/JAX (wegen des knappen Arbeitsspeichers) per AST, `-DryRun` (`s2`, `e17`) und `10/10` Grenzwertfällen geprüft (`0/6` S2-/E1.7-Ordner vorab vorhanden, `all_below_prior` bleibt zwingend, Rückgabe stets skalar `[bool]`). Zwei kleine Berichtsauflagen festgehalten (`m1`: E1.7-Ausnahmen aus `h_ref.json` getrennt je Kernel berichten; `m2`: bei Ausnahme auf `A`/`greek_upper_0` in S2 ganze Duplikateinheit ausschließen).
+- **Nebenbefund direkt behoben (`e1_s2_gpmi_chain.ps1:104`):** `Test-Prerequisites` nutzte noch `Write-Output` vor `return $false` (machte die Vorbedingungsprüfung wirkungslos). Auf `Write-Host` umgestellt (`0` AST-Warnungen, `-DryRun` Exit `0`, Rückgabe skalar `[bool]$false`; greift ab dem nächsten Neustart).
+- **Läuft & Speicher:** `e1_9_smc_tsp_conf` (`E1.9-CONF`) steht bei **`186/300`** Missionen (GPU `66 %`, `5 597 MiB`, Abschluss inkl. CPU-Analyse grob **`07:55–08:10 MEZ`**). Dahinter warten `e1_sens_s2`, `e1_s2_gpmi_chain.ps1` und `w8_full_chain.ps1`. Arbeitsspeicher bleibt unverändert eng (`~1,6 GB` RAM / `~1,3 GB` virtuell frei, `G:` fast voll — Handlungsbedarf wie im Eintrag von `05:55`); auf `C:` sind **`64,1 GiB`** frei. Keine zusätzlichen PyTorch-/JAX-Prozesse gestartet.
+- **Als Nächstes:** Nach Abschluss von `e1_9_conf_chain.log.exitcode` (~`08:00 MEZ`) **E1.9-CONF** auswerten (mit Zeitfenster-Hinweis `05:20–05:27`, `05:33–05:45`, `05:50–05:51`), den **Tagesbericht `2026-12-28.md`** schreiben und das Ergebnis unabhängig prüfen lassen.
+
 ## 28.12.2026 05:55 MEZ · Claude Code · Arbeitsspeicher fast voll, S2 abgesichert
 
 - **Problem, das nur du beheben kannst:** Der Speicher des Rechners ist fast ausgeschöpft (1,2 von 50 GB frei, RAM plus Auslagerungsdatei). Die Auslagerungsdatei liegt auf G:, und G: ist voll (0,14 GB frei). Wird es noch knapper, können Läufe abbrechen. Fertige Teile bleiben dabei erhalten.

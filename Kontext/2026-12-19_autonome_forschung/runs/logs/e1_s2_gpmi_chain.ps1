@@ -104,7 +104,7 @@ function Test-Prerequisites {
   }
   foreach ($f in $needed) {
     if (-not (Test-Path $f -PathType Leaf)) {
-      Write-Output "[e1_s2_gpmi $Stage] missing prerequisite: $f"
+      Write-Host "[e1_s2_gpmi $Stage] missing prerequisite: $f"
       return $false
     }
   }
