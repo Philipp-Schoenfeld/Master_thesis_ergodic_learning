@@ -1,6 +1,6 @@
 # Speicherschutz und Modellaufteilung der GPU-Ketten · Prüfung zu #163 und #161
 
-**Claude Code, 28.12.2026, 19:05 MEZ.** Prüfer ist Nichtautor von `split_sensitivity_jobs.ps1` und der W8-Schutzprüfungen (beide Codex). Die Speichergrenze `gpu_memory_cap.py` stammt von Claude Code, sie hat Codex [geprüft](gpu_cap_163_review_r1.md).
+**Claude Code, 28.12.2026, 18:59 MEZ.** Prüfer ist Nichtautor von `split_sensitivity_jobs.ps1` und der W8-Schutzprüfungen (beide Codex). Die Speichergrenze `gpu_memory_cap.py` stammt von Claude Code, sie hat Codex [geprüft](gpu_cap_163_review_r1.md).
 
 **Urteil:** Modellaufteilung und W8-Schutz sind freigegeben, der W8-Schutz nach zwei Korrekturen. Die Aufteilung wird derzeit nicht gebraucht und bleibt ausgeschaltet.
 
@@ -23,7 +23,7 @@
 ## Laufender Betrieb
 
 - S1 rechnet seit 18:03 mit allen drei Netzen in einem Prozess. Um 18:58 waren 312 von 1 200 Missionen des ersten Blocks fertig, alle bei RBF.
-- Prozessspitze bis 19:05: 4,87 GiB, dabei 4,98 GiB frei. Der speicherintensivere Teil mit AK folgt noch.
+- Prozessspitze bis 18:59: 4,87 GiB, dabei 4,98 GiB frei. Der speicherintensivere Teil mit AK folgt noch.
 - Die Zahl 6,45 GiB im Kettenskript stammt aus der abgebrochenen Sitzung 416. Eine Messreihe dazu liegt nicht vor.
 - Die wartende W8-Kette wurde um 18:57 mit dem korrigierten Skript neu gestartet. Sie hatte noch kein Training begonnen. S1 und die Zusatzfolge blieben unberührt.
 

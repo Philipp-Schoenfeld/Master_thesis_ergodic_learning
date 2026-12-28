@@ -4,7 +4,7 @@ Letzter Tagesbericht: [28.12.2026, 07:00 Uhr MEZ, gegen die Quellen geprüft](ta
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
-## 28.12.2026 19:05 MEZ · Claude Code · S1 läuft stabil, Speicherschutz geprüft, Zwischenbericht nachgeprüft
+## 28.12.2026 18:59 MEZ · Claude Code · S1 läuft stabil, Speicherschutz geprüft, Zwischenbericht nachgeprüft
 
 - **W3, läuft:** S1 (Strecke je Runde) hat 312 von 1 200 Missionen des ersten von drei Blöcken. Ende nach der alten Schätzung am 30.12. gegen 4 Uhr. Danach folgen S3, E1.7, S4, S6, S8 und S7, zusammen noch rund 105 GPU-Stunden mit S1. Bei ungestörtem Ablauf ist die Zusatzfolge etwa am 02.01. fertig.
 - **W8, wartet:** BB0 mit Seed 42 steht bei 22 274 von 119 880 Updates. Die Volltrainings kommen voraussichtlich erst nach der Zusatzfolge an die Reihe und brauchen dann rund 190 Stunden, also bis etwa 10. oder 11.01.
