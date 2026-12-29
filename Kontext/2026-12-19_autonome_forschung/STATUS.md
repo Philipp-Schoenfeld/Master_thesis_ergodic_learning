@@ -4,6 +4,13 @@ Letzter Tagesbericht: [28.12.2026, 07:00 Uhr MEZ, gegen die Quellen geprüft](ta
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 29.12.2026 01:20 MEZ · Claude Code · S1 zu 72 % im ersten Block, Speicherbedarf gesenkt
+
+- **W3, läuft:** S1 hat 865 von 1 200 Missionen des ersten Blocks, alle 600 RBF- und 265 AK-Missionen. Der Block endet am 29.12. gegen 8 Uhr. Danach folgen zwei weitere Blöcke und die CPU-Auswertung, Ende von S1 voraussichtlich am 30.12. früh. Ergebnisse gibt es noch nicht.
+- **Speicher:** Die Sensitivitätsläufe reservieren jetzt höchstens 2 statt 3 GiB auf der GPU. Sechs Vergleichsmissionen stimmen außerhalb der Zeitwerte bitgenau überein. Dafür habe ich die Folge um 01:16 neu gestartet, fertige Missionen bleiben erhalten ([Entscheidung](decisions.md)).
+- **W8, wartet:** unverändert bei 22 274 von 119 880 Updates (BB0, Seed 42), voraussichtlich erst nach der Zusatzfolge an der Reihe.
+- **Braucht dich (nicht dringend):** Der Windows-Explorer belegt 7,8 GiB Speicher. Eine neue Anmeldung würde ihn freigeben, beendet aber auch die laufenden Ketten.
+- **Nächster Schritt:** Gegen 9 Uhr prüfen, ob der zweite S1-Block angelaufen ist. Keine zweite Kette starten.
 ## 28.12.2026 20:21 MEZ · Claude Code · S1 hat die Hälfte des ersten Blocks, W8 wartet
 
 - **W3, läuft:** S1 hat 624 von 1 200 Missionen des ersten Blocks. Die 600 RBF-Missionen sind fertig, seitdem rechnet der Attentive Kernel ohne neuen Speicherfehler mit rund 72 s je Mission. Der erste Block endet damit am 29.12. gegen 8 Uhr.

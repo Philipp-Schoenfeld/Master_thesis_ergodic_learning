@@ -24,8 +24,9 @@ $an = "$code/analyze_e1_sensitivities.py"
 # 28.12.2026 (#163): the PyTorch cache filled the 8 GiB card and counted as commit memory (10.5 GiB per process).
 # With a 3 GiB limit the process peaked at 6.45 GiB and 16 missions stayed bit-identical (reviews/s1_w8_memory_review_r1.md).
 $cap = "$code/gpu_memory_cap.py"
-$gpuCapGib = 3
-$minCommitGb = 7.0
+# 29.12.2026 (#143): S1 needs at most 1.38 GiB of tensors; with 2 GiB the peak was 5.71 GiB and 6 missions stayed bit-identical.
+$gpuCapGib = 2
+$minCommitGb = 6.5
 
 $m8 = 'M1c,dit630@0,old500@0'
 $m6_pool = 'dit630@0,old500@0,dit630+A25,old500+A25,unet630+A25,lin+A100'

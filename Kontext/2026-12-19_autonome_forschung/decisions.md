@@ -1625,3 +1625,12 @@ Die beiden erforderlichen CIM-Abfragen sind hier gesperrt. W8 bleibt bis zur una
 4. **Empfehlung in 99 §11 angeglichen.** Aus „der belegte Nutzen liegt in RQ2“ wurde „am besten gestützt“, weil die CONF25-Tests bei 25 und 100 Schritten explorativ sind.
 5. **Auslagerungsdatei.** Der Hinweis auf das volle Laufwerk G: war aus dem Bericht verschwunden und steht wieder darin. Gemessen: 34 GiB Auslagerungsdatei auf G:, 0,25 GiB frei.
 6. **#144 bleibt offen bis 30.12.** Bis dahin soll S1 fertig sein. Einen Endstand ohne S1 zu erklären, wäre verfrüht.
+
+## 29.12.2026 01:20 MEZ · Claude Code #143 · Speichergrenze der Sensitivitätsläufe von 3 auf 2 GiB gesenkt
+
+1. **Anlass.** S1 lief fehlerfrei, sein Prozess war aber von 4,87 auf 5,83 GiB gewachsen (Spitze 6,29). Frei waren noch 1,68 GiB. Das größere S3 mit N = 64 und die folgenden Blöcke hätten kaum Reserve gehabt.
+2. **Änderung in `e1_sens_chain.ps1`.** PyTorch darf höchstens 2 statt 3 GiB reservieren, ein neuer Block startet ab 6,5 statt 7 GiB freier Zusage. Versuchseinstellungen und Fingerprint bleiben gleich.
+3. **Prüfung.** Sechs AK-Missionen mit 2 GiB sind außerhalb der Zeitwerte bitgleich mit vorhandenen Läufen: zwei mit N = 64 gegen `smoke_cap_n64_163` (284 Arrays, Prozessspitze 5,71 GiB) und vier mit den S1-Einstellungen gegen `e1_s1_L30_val` (856 Arrays, 5,54 GiB). Tensoren belegten höchstens 1,38 GiB. Die Proben dauerten nur wenige Minuten, im Dauerlauf kann die Spitze höher liegen. Vergleich mit `reviews/verify_gpu_cap.py`, Läufe `smoke_cap2_n64_143` und `smoke_cap2_s1_143`.
+4. **Neustart.** Die eigene Folge habe ich um 01:07 bei 865 fertigen Missionen beendet und um 01:16 neu gestartet. Verloren ging höchstens die gerade laufende Mission. Die wartende W8-Kette blieb unberührt.
+5. **Windows-Prozesse.** `explorer` belegt 7,8 GiB, am 28.12. um 13:12 waren es 6,0 GB. Zwischen 01:11 und 01:16 wuchsen `explorer` und `ctfmon` praktisch nicht. Ein stetiges Leck ist damit nicht belegt. Ich beende beide weiterhin nicht.
+6. **Rechenzeiten.** Planungszeiten aus S1 und S3 bleiben wegen der wechselnden Grenzen von jeder Auswertung ausgeschlossen.
