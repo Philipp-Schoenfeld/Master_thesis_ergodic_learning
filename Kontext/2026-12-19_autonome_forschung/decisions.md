@@ -1634,3 +1634,16 @@ Die beiden erforderlichen CIM-Abfragen sind hier gesperrt. W8 bleibt bis zur una
 4. **Neustart.** Die eigene Folge habe ich um 01:07 bei 865 fertigen Missionen beendet und um 01:16 neu gestartet. Verloren ging höchstens die gerade laufende Mission. Die wartende W8-Kette blieb unberührt.
 5. **Windows-Prozesse.** `explorer` belegt 7,8 GiB, am 28.12. um 13:12 waren es 6,0 GB. Zwischen 01:11 und 01:16 wuchsen `explorer` und `ctfmon` praktisch nicht. Ein stetiges Leck ist damit nicht belegt. Ich beende beide weiterhin nicht.
 6. **Rechenzeiten.** Planungszeiten aus S1 und S3 bleiben wegen der wechselnden Grenzen von jeder Auswertung ausgeschlossen.
+
+## 29.12.2026 19:25 MEZ · Claude Code #144/#143 · Speicherbedarf der Sensitivitätsläufe gesenkt, S3 ans Ende verschoben
+
+1. **Anlass.** Der S1-Block L = 4,0 endete um 18:32 vollständig (1 200 von 1 200, Exit 0). L = 6,1 startete nicht, weil nur 5,3 bis 5,4 GiB Zusage frei waren und die Grenze bei 6,5 lag. Ohne Eingriff stünde die GPU bis zu einer Neuanmeldung des Nutzers still. Nur die Startgrenze zu senken, schied aus: Der vorige Block ließ zeitweise nur 0,06 GiB frei.
+2. **Ursache.** Beim Import reserviert OpenBLAS (NumPy und SciPy) Puffer für jeden Thread. Der Prozess belegte nach dem Import 1,63 GiB, mit `OPENBLAS_NUM_THREADS=1` nur 0,94 GiB.
+3. **Änderung in `e1_sens_chain.ps1`.** GPU-Aufrufe laufen mit einem OpenBLAS-Thread. Die PyTorch-Grenze beträgt 1,6 statt 2 GiB, die Startgrenze 5,0 statt 6,5 GiB. Der dritte Versuch eines Auftrags nutzt wieder 2 GiB. S3 behält 2 und 6,5 GiB. Die CPU-Auswertung bleibt unverändert, ebenso Versuchseinstellungen und Fingerprint.
+4. **Prüfung.**
+   - `smoke_blas1_l40_144`: 16 Missionen (8 Verfahren, RBF und AK, `korean_5`, Seed 1), 1 462 Arrays ohne die Zeitwerte bitgleich mit `e1_s1_L40_val`. Tensoren höchstens 1,39 GiB. Die Prozessspitze wurde nur gerundet erfasst und lag zwischen 3,5 und 4,5 GiB. Im Dauerlauf kann sie höher liegen.
+   - `smoke_blas1_href_144`: vier dichte Referenzfahrten für den E1.7-Weg, alle Qualitätswerte gleich wie in `e1_0_href_val`, Prozessspitze 3,42 GiB.
+   - `smoke_blas1_n64_144` (N = 64): **zweimal gescheitert.** Mit 1,6 GiB reichte die PyTorch-Grenze nicht. Mit 2 GiB kam ein CUDA-Speicherfehler bei 4,95 GiB Prozessspitze und nur noch 0,31 GiB freier Zusage, vermutlich wegen der knappen Zusage. Die Bitgleichheit mit einem Thread ist für N = 64 deshalb nicht geprüft.
+5. **Reihenfolge.** S3 läuft jetzt als letzte Zusatzstufe. Sein Block N = 64 passt derzeit nicht in den Speicher und hätte E1.7, S4, S6, S8 und S7 blockiert. Die Stufen hängen nicht voneinander ab, Regeln und Tests bleiben gleich.
+6. **Rechenzeiten.** Planungszeiten aller Läufe von `e1_sens_chain.ps1` ab S1 werden nicht mit E1.1 verglichen, weil sich Thread-Zahl und Speichergrenze unterscheiden.
+7. **Neustart.** Um 19:14 habe ich die beiden eigenen wartenden Ketten ersetzt, es lief dabei keine Rechnung. W8 blieb unberührt, braucht aber weiterhin 7 GiB freie Zusage.

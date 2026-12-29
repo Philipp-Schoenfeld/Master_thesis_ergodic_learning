@@ -4,6 +4,15 @@ Letzter Tagesbericht: [29.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-29.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 29.12.2026 19:28 MEZ · Claude Code · Zweiter S1-Block fertig, Speicherblockade entschärft
+
+- **W3 (#143):** Der S1-Block L = 4,0 ist seit 18:32 mit 1 200 von 1 200 Missionen fertig. L = 6,1 wartete danach auf Speicher. Seit 19:14 läuft die Kette mit geringerem Speicherbedarf und startet ab 5,0 GiB freier Zusage. Um 19:27 wartete sie noch, weil die prüfende Sitzung selbst Speicher belegt. Ohne sie waren 5,3 bis 5,4 GiB frei, der Start wird daher kurz nach Sitzungsende erwartet. Ergebnisse gibt es noch nicht.
+- **Speicher:** Die Läufe brauchen jetzt rund 1 GiB weniger, bei bitgleichen Ergebnissen in 16 Vergleichsmissionen ([Entscheidung](decisions.md)). S3 (Kandidatenzahl) passt mit N = 64 trotzdem nicht in den Speicher und läuft deshalb zuletzt.
+- **W8, wartet (#147):** unverändert bei 22 274 von 119 880 Updates. Das Training startet erst ab 7 GiB freier Zusage, frei sind etwa 5.
+- **Braucht deine Aktion:** Für W8 und S3 reicht der Speicher beim jetzigen Verbrauch von `explorer` (8,2 GiB) und Firefox (6,2 GiB) nicht. Firefox zu schließen genügt voraussichtlich. Eine Neuanmeldung hilft auch, beendet aber die laufenden Ketten.
+- **W7, Endfassung (#144):** wartet auf die Auswertung von S1. Der [Zwischenbericht](99_abschlussbericht.md) gilt unverändert.
+- **Nächster Schritt:** Prüfen, ob L = 6,1 rechnet, danach S1 auswerten. Keine zweite Kette starten.
+
 ## 29.12.2026 18:15 MEZ · Claude Code · S1 kurz vor Ende des zweiten Blocks, Endfassung wartet weiter
 
 - **W3, läuft (#143):** Der zweite S1-Block (L = 4,0) hat 1 180 von 1 200 Missionen und endet voraussichtlich gegen 18:45. Danach folgen L = 6,1 und die CPU-Auswertung. Ergebnisse gibt es noch nicht.

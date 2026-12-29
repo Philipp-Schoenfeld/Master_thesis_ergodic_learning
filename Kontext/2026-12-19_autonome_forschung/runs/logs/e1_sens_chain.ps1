@@ -25,8 +25,10 @@ $an = "$code/analyze_e1_sensitivities.py"
 # With a 3 GiB limit the process peaked at 6.45 GiB and 16 missions stayed bit-identical (reviews/s1_w8_memory_review_r1.md).
 $cap = "$code/gpu_memory_cap.py"
 # 29.12.2026 (#143): S1 needs at most 1.38 GiB of tensors; with 2 GiB the peak was 5.71 GiB and 6 missions stayed bit-identical.
-$gpuCapGib = 2
-$minCommitGb = 6.5
+# 29.12.2026 (#144): one OpenBLAS thread saves 0.7 GiB of thread buffers. With a 1.6 GiB limit, 16 missions with 16
+# candidates and one dense reference stayed bit-identical (decisions.md 29.12.2026). N = 64 (stage s3) needs 2 GiB.
+$gpuCapGib = if ($Stage -eq 's3') { 2 } else { 1.6 }
+$minCommitGb = if ($Stage -eq 's3') { 6.5 } else { 5.0 }
 
 $m8 = 'M1c,dit630@0,old500@0'
 $m6_pool = 'dit630@0,old500@0,dit630+A25,old500+A25,unet630+A25,lin+A100'
@@ -193,9 +195,13 @@ function Invoke-Job($j) {
     $args1 = @($j.args) + @('--device', 'cuda')
     if (Test-Path "$k/runs/$id/manifest.json") { $args1 += '--resume' }
     Write-Host "[e1_sens $Stage] $id invocation $i start $(Get-Date -Format o)"
-    & $py $cap --gib $gpuCapGib @args1 | Out-Host
-    Write-Host "[e1_sens $Stage] $id invocation $i exit $LASTEXITCODE at $(Get-Date -Format o)"
-    if ($LASTEXITCODE -ne 0) {
+    $gib = if ($i -ge 3) { 2 } else { $gpuCapGib }   # last attempt with the earlier limit, in case 1.6 GiB is too small
+    $env:OPENBLAS_NUM_THREADS = '1'   # GPU jobs only, the CPU analysis below keeps its default
+    & $py $cap --gib $gib @args1 | Out-Host
+    $code = $LASTEXITCODE
+    Remove-Item Env:OPENBLAS_NUM_THREADS
+    Write-Host "[e1_sens $Stage] $id invocation $i exit $code at $(Get-Date -Format o)"
+    if ($code -ne 0) {
       if ($i -ge 3) { return $false }
       Start-Sleep -Seconds 300; continue   # retry with --resume: finished missions are kept
     }

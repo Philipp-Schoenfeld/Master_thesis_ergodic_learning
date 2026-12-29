@@ -20,7 +20,8 @@ $stages = @(
   @{log = 'ext_e19.log'; file = "$logs/ext_small_chain.ps1"; args = '-Stage e19'},
   @{log = 'e1_6_sun_chain.log'; file = "$logs/e1_6_sun_chain.ps1"; args = ''}
 )
-foreach ($s in 's2', 's1', 's3', 'e17', 's4', 's6', 's8', 's7') {
+# 29.12.2026 (#144): s3 moved to the end, its N = 64 block needs more commit memory than is free at present.
+foreach ($s in 's2', 's1', 'e17', 's4', 's6', 's8', 's7', 's3') {
   $stages += @{log = "e1_sens_$s.log"; file = "$logs/e1_sens_chain.ps1"; args = "-Stage $s"}
 }
 if ($TestSpec) {
