@@ -4,6 +4,13 @@ Letzter Tagesbericht: [29.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-29.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 29.12.2026 20:25 MEZ · Claude Code · Dritter S1-Block läuft
+
+- **W3, läuft (#143):** Der letzte S1-Block (L = 6,1) rechnet seit 19:32 und hat 480 von 1 200 Missionen, bisher alle mit RBF. Die 600 langsameren AK-Missionen folgen. Der Block endet grob am 30.12. zwischen 3 und 6 Uhr, danach kommt die CPU-Auswertung. Ergebnisse gibt es noch nicht.
+- **Speicher:** Der Lauf belegt 3,9 GiB (Spitze 4,3), vor der Umstellung waren es rund 5. Während der Prüfung waren 0,6 GiB Zusage frei, auf `C:` 68 GiB.
+- **W8, wartet (#147):** unverändert bei 22 274 von 119 880 Updates (BB0, Seed 42). Auszuwerten gibt es noch nichts. Das Training braucht 7 GiB freie Zusage, dafür müsste weiterhin Firefox geschlossen werden.
+- **Nächster Schritt:** S1 nach seinem Ende auswerten. Keine zweite Kette starten.
+
 ## 29.12.2026 19:28 MEZ · Claude Code · Zweiter S1-Block fertig, Speicherblockade entschärft
 
 - **W3 (#143):** Der S1-Block L = 4,0 ist seit 18:32 mit 1 200 von 1 200 Missionen fertig. L = 6,1 wartete danach auf Speicher. Seit 19:14 läuft die Kette mit geringerem Speicherbedarf und startet ab 5,0 GiB freier Zusage. Um 19:27 wartete sie noch, weil die prüfende Sitzung selbst Speicher belegt. Ohne sie waren 5,3 bis 5,4 GiB frei, der Start wird daher kurz nach Sitzungsende erwartet. Ergebnisse gibt es noch nicht.
