@@ -4,6 +4,14 @@ Letzter Tagesbericht: [29.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-29.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 29.12.2026 18:15 MEZ · Claude Code · S1 kurz vor Ende des zweiten Blocks, Endfassung wartet weiter
+
+- **W3, läuft (#143):** Der zweite S1-Block (L = 4,0) hat 1 180 von 1 200 Missionen und endet voraussichtlich gegen 18:45. Danach folgen L = 6,1 und die CPU-Auswertung. Ergebnisse gibt es noch nicht.
+- **Problem, Speicher:** Gegen 18:13 ließen sich mehrere Minuten lang zeitweise keine neuen Prozesse starten, vermutlich wegen Speichermangel. Der S1-Lauf lief weiter. Am meisten belegen `explorer` (8,2 GiB), `firefox` (6,2 GiB) und der Lauf selbst (5,0 GiB). Der dritte Block startet erst ab 6,5 GiB freier Zusage und kann deshalb warten. Firefox zu schließen oder Windows neu anzumelden würde helfen. Eine Neuanmeldung beendet aber die laufenden Ketten, sie müssten danach neu gestartet werden.
+- **W7, wartet (#148):** Für die Endfassung fehlen noch S1, die übrigen Zusatzläufe und die W8-Volltrainings.
+- **W8, wartet (#147):** unverändert bei 22 274 von 119 880 Updates des ersten Trainings.
+- **Nächster Schritt:** Gegen 21 Uhr prüfen, ob der dritte S1-Block angelaufen ist. Keine zweite Kette starten.
+
 ## 29.12.2026 09:05 MEZ · Claude Code · S1 bei 474 von 1 200 im zweiten Block
 
 - **W3, läuft (#143):** Der zweite S1-Block (L = 4,0) hat 474 von 1 200 Missionen, bisher alle mit RBF und ohne neuen Fehler. Die 600 AK-Missionen sind viel langsamer, im ersten Block brauchten sie 12 Stunden. Der Block endet deshalb grob zwischen 18 und 22 Uhr. Danach folgen L = 6,1 und die CPU-Auswertung, Ende von S1 eher am 30.12. vormittags als früh. Ergebnisse gibt es noch nicht.
