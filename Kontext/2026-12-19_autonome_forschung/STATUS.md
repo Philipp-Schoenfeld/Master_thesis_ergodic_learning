@@ -4,6 +4,13 @@ Letzter Tagesbericht: [28.12.2026, 07:00 Uhr MEZ, gegen die Quellen geprüft](ta
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 29.12.2026 06:15 MEZ · Claude Code · S1 fast durch den ersten Block, Endfassung wartet auf S1 und W8
+
+- **W3, läuft:** S1 hat 1 110 von 1 200 Missionen des ersten Blocks, bei 51 je Stunde ohne neuen Fehler. Der Block endet gegen 8 Uhr, danach folgen L = 4,0 und L = 6,1.
+- **Speicher:** Die 2-GiB-Grenze hält. Die Prozessspitze steht seit 01:25 unverändert bei 5,74 GiB. Nach Ende des Blocks werden rechnerisch etwa 6,5 GiB frei, genau die Startgrenze des nächsten Blocks. Er kann deshalb zunächst warten. Das wird gegen 9 Uhr geprüft (#143).
+- **W8, wartet:** Es startet erst ab 7 GiB freier Zusage. Beim jetzigen Verbrauch von `explorer` (7,9 GiB) und Firefox (6,2 GiB) würde das auch nach der Zusatzfolge nicht reichen.
+- **W7, Endfassung (#148):** noch nicht möglich. Es fehlen sieben Zusatzstufen und die W8-Volltrainings. Der [Zwischenbericht](99_abschlussbericht.md) ist unverändert gültig.
+- **Braucht dich (nicht dringend):** Firefox zu schlieen gibt Speicher frei, ohne die Ketten zu beenden.
 ## 29.12.2026 01:20 MEZ · Claude Code · S1 zu 72 % im ersten Block, Speicherbedarf gesenkt
 
 - **W3, läuft:** S1 hat 865 von 1 200 Missionen des ersten Blocks, alle 600 RBF- und 265 AK-Missionen. Der Block endet am 29.12. gegen 8 Uhr. Danach folgen zwei weitere Blöcke und die CPU-Auswertung, Ende von S1 voraussichtlich am 30.12. früh. Ergebnisse gibt es noch nicht.
