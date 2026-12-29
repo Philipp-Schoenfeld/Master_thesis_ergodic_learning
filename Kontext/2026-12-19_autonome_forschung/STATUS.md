@@ -4,6 +4,13 @@ Letzter Tagesbericht: [29.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-29.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 29.12.2026 09:05 MEZ · Claude Code · S1 bei 474 von 1 200 im zweiten Block
+
+- **W3, läuft (#143):** Der zweite S1-Block (L = 4,0) hat 474 von 1 200 Missionen, bisher alle mit RBF und ohne neuen Fehler. Die 600 AK-Missionen sind viel langsamer, im ersten Block brauchten sie 12 Stunden. Der Block endet deshalb grob zwischen 18 und 22 Uhr. Danach folgen L = 6,1 und die CPU-Auswertung, Ende von S1 eher am 30.12. vormittags als früh. Ergebnisse gibt es noch nicht.
+- **Speicher:** unverändert, Prozessspitze 5,03 GiB, 1,9 GiB Zusage frei, 68 GiB auf `C:`.
+- **W8, wartet (#147):** unverändert.
+- **Nächster Schritt:** Gegen 21 Uhr prüfen, ob der dritte S1-Block angelaufen ist. Keine zweite Kette starten.
+
 ## 29.12.2026 08:22 MEZ · Claude Code · Zweiter S1-Block läuft, W8 wartet
 
 - **W3, läuft:** Der erste S1-Block (L = 3,0) ist seit 07:56 mit 1 200 von 1 200 Missionen fertig. Der zweite (L = 4,0) startete sofort, die befürchtete Speicherblockade blieb aus. Er steht bei 169 von 1 200. Der dritte Block und die CPU-Auswertung folgen, Ende von S1 grob am 30.12. früh. Ergebnisse gibt es noch nicht.
