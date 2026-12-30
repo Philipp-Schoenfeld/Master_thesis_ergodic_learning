@@ -4,6 +4,13 @@ Letzter Tagesbericht: [30.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-30.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 30.12.2026 12:55 MEZ · Antigravity · Testlauf-Nachtrag `#144` unabhängig geprüft und `final_tests_retry.py` abgesichert
+
+- **Unabhängige Nichtautor-Prüfung (`178130ae3`) [abgeschlossen](reviews/final_tests_144_review_r1.md):** Rein mit Standardbibliothek ohne PyTorch/JAX ([verify_final_tests_144_nonauthor.py](reviews/verify_final_tests_144_nonauthor.py)). Alle 94 Testdateien anhand der Protokolle lückenlos bestätigt (`92/94` Dateien bestanden, `4` Einzeltests in `test_w8_cli.py` und `test_w8_backbones.py` wegen Speichermangel offen). Damit ist der gesamte Zwischenstand vom 30.12. wieder zu **100 % unabhängig geprüft**.
+- **Korrekturen direkt eingepflegt (`6/6` Prüfungen bestanden):** [final_tests_retry.py](reviews/final_tests_retry.py) sichert künftig Fehlerausgaben (`--log`), bricht bei Pytest-Fehlern ohne Fortschritt sauber ab, prüft die 5-GiB-Speichergrenze vor jeder Runde erneut und überspringt `--collect-only` nach Zeitablauf. In [99 §9.1](99_abschlussbericht.md) klargestellt, warum `reviews/final_tests_retry.csv` für `test_w8_backbones.py` `29 × NO_RESULT` zeigt, während `26/29` aus dem lokalen `final_tests.log` stammen.
+- **Wartet unverändert (GPU still seit 10:59 Uhr):** `e1_sens_e17.log` (`#143`) wartet auf `5 GiB`, `w8_full_chain.log` (`#147`) auf `7 GiB` freie Speicherzusage; aktuell frei sind **`1,85–2,5 GiB`** (`explorer` `8,3 GiB`, `firefox` `8,0 GiB`; `G:` `0,25 GiB` frei, `C:` `65,78 GiB` frei). Keine schweren Tests und keine zweite Kette gestartet. **Deine Aktion unverändert:** Firefox schließen (~8 GiB), damit E1.7 von selbst anläuft.
+- **Nächster Schritt:** Warten, bis mindestens `5 GiB` Speicherzusage frei sind (dann laufen E1.7 bzw. ab `7 GiB` W8 automatisch an und die 4 offenen Tests können sauber nachgeholt werden); nächster Tagesbericht am 31.12. ab `07:00 MEZ`.
+
 ## 30.12.2026 12:22 MEZ · Claude Code · Zwischenfassung des Abschlussberichts fertig (#144)
 
 - **W7 (#144), als Zwischenfassung abgeschlossen:** Der [Bericht](99_abschlussbericht.md) enthält alle vorliegenden Ergebnisse. Jeder Punkt der Checklisten ist erledigt oder mit Grund offen. Die Endfassung nach W8 und den Zusatzläufen folgt in #148.
