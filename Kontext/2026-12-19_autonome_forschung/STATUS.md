@@ -4,6 +4,12 @@ Letzter Tagesbericht: [30.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-30.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 30.12.2026 07:35 MEZ · Claude Code · Abschlussbericht: Links geprüft, Betriebsangaben aktualisiert
+
+- **W7 (#144), läuft:** Alle 143 internen Links im [Zwischenbericht](99_abschlussbericht.md) führen zu vorhandenen, versionierten Dateien. Der veraltete Abschnitt 11 Punkt 3 (Speicher) und der Stand der Zusatzläufe sind korrigiert. Ergebnisse und Schlussfolgerungen sind unverändert.
+- **W3 (#143), läuft:** Die Auswertung von S1 ist beim zweiten von drei Blöcken (343 von 1 200 Missionen). Ende voraussichtlich gegen 11 bis 12 Uhr.
+- **Nächster Schritt:** Danach S1 in die Berichte 08 und 99 übernehmen. Keine zweite Kette starten.
+
 ## 30.12.2026 06:40 MEZ · Claude Code · S1-Missionen vollständig, CPU-Auswertung läuft
 
 - **W3, läuft (#143):** Der letzte S1-Block (L = 6,1) endete um 04:22 fehlerfrei. Damit liegen alle drei Streckenbudgets mit je 1 200 Missionen vor. Seitdem läuft die CPU-Auswertung, der erste Block (L = 3,0) ist seit 06:34 nach 131 Minuten fertig, der zweite rechnet. Bei gleichem Tempo sind alle drei Blöcke etwa zwischen 11 und 12 Uhr fertig. Ergebnisse gibt es noch nicht.
