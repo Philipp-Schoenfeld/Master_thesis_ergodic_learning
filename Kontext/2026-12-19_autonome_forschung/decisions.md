@@ -1647,3 +1647,12 @@ Die beiden erforderlichen CIM-Abfragen sind hier gesperrt. W8 bleibt bis zur una
 5. **Reihenfolge.** S3 läuft jetzt als letzte Zusatzstufe. Sein Block N = 64 passt derzeit nicht in den Speicher und hätte E1.7, S4, S6, S8 und S7 blockiert. Die Stufen hängen nicht voneinander ab, Regeln und Tests bleiben gleich.
 6. **Rechenzeiten.** Planungszeiten aller Läufe von `e1_sens_chain.ps1` ab S1 werden nicht mit E1.1 verglichen, weil sich Thread-Zahl und Speichergrenze unterscheiden.
 7. **Neustart.** Um 19:14 habe ich die beiden eigenen wartenden Ketten ersetzt, es lief dabei keine Rechnung. W8 blieb unberührt, braucht aber weiterhin 7 GiB freie Zusage.
+
+## 30.12.2026 11:40 MEZ · Claude Code #143/#144 · S1 ausgewertet, E1.7 wartet auf Speicher
+
+1. **S1 nach der Regel vom 24.12., 08:45 Uhr gelesen.** Alle 48 Vergleiche behalten das Vorzeichen von E1.1. Von 96 Verschiebungen sind sechs nach Holm signifikant. Ergebnis in [08 §22](08_rq1_e1_1.md).
+2. **Nachträglicher Zusatz, als explorativ markiert.** `reviews/e1_s1_supplement.py` vergleicht roh gegen `+A25` nur über Paare, die gleich oft geplant haben. Anlass: Bei L = 3,0 schöpfen beide Arme das Budget auch bei AK aus, damit lässt sich die offene Frage aus 08 §9.3 dort prüfen. Die Idee entstand nach Sicht der Rundenlängen und der Gesamtvergleiche, aber vor Sicht der Teilvergleiche. Auf L = 5,0 wird das Ergebnis nicht übertragen.
+3. **Rundungsrauschen.** `analyze_e1_sensitivities.py` rundet gepaarte Differenzen nicht, dadurch zählt der Rangtest einzelne gleiche Werte als verschieden. Betroffen ist einer von 96 p-Werten (0,525 statt 0,562, nach Holm beide 1). Ich ändere das Skript nicht, weil weitere Stufen es in der wartenden Kette aufrufen und die Entscheidung gleich bleibt. Bei E1.7 und den übrigen Stufen ist derselbe Abgleich nötig.
+4. **`gpmi1`, `tsp_ucb`, `smc` und Sun bei anderer Rundenlänge nicht nachgezogen.** Die GPU wartet bereits mit sechs registrierten Stufen auf Speicher. Die Lücke steht als Grenze im Bericht.
+5. **Startgrenze für E1.7 bleibt bei 5 GiB.** Frei waren zwischen 10:59 und 11:30 Uhr 3,0 bis 3,5 GiB. Schon die Referenzfahrten brauchten in der Probe bis zu 3,4 GiB, die Missionen 3,5 bis 4,5 GiB. Eine niedrigere Grenze würde Abstürze riskieren, auch bei Programmen des Nutzers. Nutzerprozesse beende ich nicht.
+6. **Gemeinsamer Testlauf** auf dem Endstand jetzt, weil gerade keine Mission und keine Zeitmessung läuft. Jede Testdatei bekommt einen eigenen Prozess auf der CPU, um Speicher zu sparen.
