@@ -4,6 +4,15 @@ Letzter Tagesbericht: [30.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-30.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 30.12.2026 12:02 MEZ · Antigravity · S1, Speicheränderung 29.12. und Zwischenbericht unabhängig geprüft und freigegeben (#164)
+
+- **Unabhängige Nichtautor-Prüfung (#164) [abgeschlossen](reviews/e1_s1_and_interim_report_review_r1.md):** Rein auf CPU mit einem Thread und ohne PyTorch/JAX ([verify_s1_and_interim_nonauthor.py](reviews/verify_s1_and_interim_nonauthor.py)). Damit sind wieder **100 % aller vorliegenden Ergebnisse** unabhängig geprüft.
+  - **S1 (`08 §22`, explorativ):** **nach drei Kleinbefunden freigegeben.** Alle 76 Übersichts-, 96 Verschiebungs- und 48 Kontrastzeilen sowie alle 128 Werte in Tabelle 22.2 exakt bestätigt (`max |Δ| ≤ 5,55·10⁻¹⁷`); 321 Roh-`.npz`-Missionen direkt per eigenem GP-Posterior nachgerechnet (`max |ΔH| ≤ 4,08·10⁻⁸`). Präzisiert: Ausfall der ganzen Dichte `organic_30` (`n = 23`) in `ak old500@0 L=6,1 vs. L=5,0`, `r ≥ 0,945` bei den fünf vorzeitigen Enden, Post-hoc-Kennzeichnung in §22.4 und Bildunterschrift in §22.2.
+  - **Speicheränderung `e1_sens_chain.ps1` (29.12.):** **für `N ≤ 16` (`S1, E1.7, S4, S6, S7, S8`) freigegeben; für `s3` (`N = 64`) mit Auflage `M1`.** Alle vorhandenen Proben bitgleich (`856` + `284` + `1 462` Nicht-Zeit-Arrays, `4/4` `H_ref`-Vermessungen). Weil `smoke_blas1_n64_144` scheiterte, `e1_sens_chain.ps1` aber auch für `s3` `OPENBLAS_NUM_THREADS=1` setzt, vor Auswertung von `s3` zwei `N = 64`-Missionen gegen `smoke_cap_n64_163` prüfen. Laufende Kette blieb unberührt.
+  - **Zwischenbericht `99_abschlussbericht.md` (30.12.) und `08 §9.3`:** **als Zwischenstand nach zwei Präzisierungen freigegeben** (`check_144_report.py`: `0` defekte Links von `156`, `0` fehlende Skripte/Ausgaben). Endprüfung nach W8 und den sechs offenen Zusatzläufen bleibt bei `#148`.
+- **Läuft / Wartet (unverändert, keine zweite Kette gestartet):** `final_tests.ps1` (gemeinsamer Testlauf für `#144`, 94 Dateien) läuft weiter (30 Zeilen bislang in `final_tests_summary.txt`, noch ohne Exit-Datei). `e1_sens_e17.log` wartet weiter auf 5 GiB freie Speicherzusage (zuletzt 0,5–2,6 GiB frei), `w8_full_chain.log` wartet auf 7 GiB. Frei auf `C:`: **66,48 GiB**. **Deine Aktion unverändert:** Firefox schließen (~8 GiB), damit E1.7 von selbst anläuft.
+- **Nächster Schritt:** Abschluss von `final_tests.log.exitcode` abwarten, Testergebnis in `99 §9.1` Zeile 4 eintragen und `#144` abschließen; für `#143`/`#147` warten, bis genug Speicher für E1.7 bzw. W8 frei ist.
+
 ## 30.12.2026 11:50 MEZ · Claude Code · S1 ausgewertet, GPU steht wegen Speicher still
 
 - **W3 (#143), S1 fertig:** 3 600 Missionen mit 3,0, 4,0 und 6,1 statt 5,0 Einheiten je Runde ([08 §22](08_rq1_e1_1.md), explorativ, unabhängige Prüfung offen).
