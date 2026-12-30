@@ -4,6 +4,14 @@ Letzter Tagesbericht: [30.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-30.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 30.12.2026 20:45 MEZ · Claude Code · E1.7 läuft, die letzten vier Tests bestehen (#165)
+
+- **W3 (#143), läuft:** Seit 20:23 Uhr ist wieder genug Speicher frei (rund 9 GiB), E1.7 hat von selbst begonnen. Zuerst laufen 1 512 Referenzfahrten, gegen 20:39 Uhr waren 787 fertig. Danach folgen 2 016 Missionen auf 126 Stressformen. Ende grob am 31.12. abends, hochgerechnet aus S1.
+- **Tests (#165), fertig:** Alle 94 Testdateien haben jetzt bestanden, auch der Wiederaufnahme-Test für die W8-Trainings.
+- **Korrektur zur Absturzursache:** Der Wiederaufnahme-Test stürzte auch mit 9 GiB freiem Speicher ab. Auslöser ist das Ausblenden der GPU in den Testläufen: Windows meldet einen Zugriff auf eine schon entladene NVIDIA-Treiberdatei. Mit sichtbarer GPU besteht er sofort. Die W8-Trainings blenden die GPU nicht aus ([Abschnitt 9.1](99_abschlussbericht.md), Prüfung durch einen anderen Agenten offen).
+- **W8 (#147), wartet:** weiter bei 22 274 von 119 880 Updates (BB0, Seed 42). Die Kette lässt den Zusatzläufen Vorrang und braucht 7 GiB. Bitte Firefox möglichst geschlossen lassen.
+- **Nächster Schritt:** Tagesbericht am 31.12. ab 07:00 Uhr, danach E1.7 auswerten. Keine zweite Kette starten.
+
 ## 30.12.2026 12:55 MEZ · Antigravity · Testlauf-Nachtrag `#144` unabhängig geprüft und `final_tests_retry.py` abgesichert
 
 - **Unabhängige Nichtautor-Prüfung (`178130ae3`) [abgeschlossen](reviews/final_tests_144_review_r1.md):** Rein mit Standardbibliothek ohne PyTorch/JAX ([verify_final_tests_144_nonauthor.py](reviews/verify_final_tests_144_nonauthor.py)). Alle 94 Testdateien anhand der Protokolle lückenlos bestätigt (`92/94` Dateien bestanden, `4` Einzeltests in `test_w8_cli.py` und `test_w8_backbones.py` wegen Speichermangel offen). Damit ist der gesamte Zwischenstand vom 30.12. wieder zu **100 % unabhängig geprüft**.

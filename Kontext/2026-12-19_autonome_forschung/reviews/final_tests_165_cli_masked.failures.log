@@ -1,0 +1,50 @@
+=== test_w8_cli.py round=1 exit=3221225477 ===
+============================= test session starts =============================
+collecting ... collected 15 items
+
+thesis_architecture/research_2026_12/tests/test_w8_cli.py::test_param_count_matches_plan_and_init_is_deterministic[BB0] PASSED [  6%]
+thesis_architecture/research_2026_12/tests/test_w8_cli.py::test_param_count_matches_plan_and_init_is_deterministic[BB1] PASSED [ 13%]
+thesis_architecture/research_2026_12/tests/test_w8_cli.py::test_param_count_matches_plan_and_init_is_deterministic[BB2] PASSED [ 20%]
+thesis_architecture/research_2026_12/tests/test_w8_cli.py::test_param_count_matches_plan_and_init_is_deterministic[BB3] PASSED [ 26%]
+thesis_architecture/research_2026_12/tests/test_w8_cli.py::test_param_count_matches_plan_and_init_is_deterministic[BB4] PASSED [ 33%]
+thesis_architecture/research_2026_12/tests/test_w8_cli.py::test_param_count_matches_plan_and_init_is_deterministic[BB5] PASSED [ 40%]
+thesis_architecture/research_2026_12/tests/test_w8_cli.py::test_param_count_matches_plan_and_init_is_deterministic[BB6] PASSED [ 46%]
+thesis_architecture/research_2026_12/tests/test_w8_cli.py::test_param_count_matches_plan_and_init_is_deterministic[BB7] PASSED [ 53%]
+thesis_architecture/research_2026_12/tests/test_w8_cli.py::test_param_count_matches_plan_and_init_is_deterministic[BB8] PASSED [ 60%]
+thesis_architecture/research_2026_12/tests/test_w8_cli.py::test_adaln_zero_output_is_zero_at_init[BB0] PASSED [ 66%]
+thesis_architecture/research_2026_12/tests/test_w8_cli.py::test_adaln_zero_output_is_zero_at_init[BB2] PASSED [ 73%]
+thesis_architecture/research_2026_12/tests/test_w8_cli.py::test_adaln_zero_output_is_zero_at_init[BB3] PASSED [ 80%]
+thesis_architecture/research_2026_12/tests/test_w8_cli.py::test_no_global_average_pooling_in_w8_models PASSED [ 86%]
+thesis_architecture/research_2026_12/tests/test_w8_cli.py::test_leakage_helper_detects_identical_and_separates_distinct PASSED [ 93%]
+thesis_architecture/research_2026_12/tests/test_w8_cli.py::test_cli_resume_equals_uninterrupted_and_refuses_changed_config 
+
+=== test_w8_cli.py round=2 exit=3221225477 ===
+============================= test session starts =============================
+collecting ... collected 1 item
+
+thesis_architecture/research_2026_12/tests/test_w8_cli.py::test_cli_resume_equals_uninterrupted_and_refuses_changed_config 
+
+=== test_w8_cli.py round=3 exit=3221225477 ===
+============================= test session starts =============================
+collecting ... collected 1 item
+
+thesis_architecture/research_2026_12/tests/test_w8_cli.py::test_cli_resume_equals_uninterrupted_and_refuses_changed_config 
+
+=== test_w8_cli.py round=4 exit=3221225477 ===
+============================= test session starts =============================
+collecting ... collected 1 item
+
+thesis_architecture/research_2026_12/tests/test_w8_cli.py::test_cli_resume_equals_uninterrupted_and_refuses_changed_config 
+
+=== test_w8_cli.py round=5 exit=3221225477 ===
+============================= test session starts =============================
+collecting ... collected 1 item
+
+thesis_architecture/research_2026_12/tests/test_w8_cli.py::test_cli_resume_equals_uninterrupted_and_refuses_changed_config 
+
+=== test_w8_cli.py round=6 exit=None ===
+============================= test session starts =============================
+collecting ... collected 1 item
+
+thesis_architecture/research_2026_12/tests/test_w8_cli.py::test_cli_resume_equals_uninterrupted_and_refuses_changed_config 
+

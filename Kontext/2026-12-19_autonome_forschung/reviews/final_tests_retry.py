@@ -68,6 +68,9 @@ def main(argv=None):
     ap.add_argument("--max_minutes", type=float, default=9)
     ap.add_argument("--min_free_gib", type=float, default=5,
                     help="refuse to start or continue below this free commit memory")
+    ap.add_argument("--visible_gpu", action="store_true",
+                    help="do not set CUDA_VISIBLE_DEVICES=-1; on this Windows machine hiding the GPU crashes CPU "
+                         "backward passes in the unloaded driver DLL nvdxgdmal64.dll (0xC0000005)")
     a = ap.parse_args(argv)
     cur_free = free_commit_gib()
     if cur_free < a.min_free_gib:
@@ -76,6 +79,8 @@ def main(argv=None):
     log_path = Path(a.log) if a.log else Path(f"{a.out}.failures.log")
     env = dict(os.environ, CUDA_VISIBLE_DEVICES="-1", PYTORCH_NVML_BASED_CUDA_CHECK="1",
                OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1")
+    if a.visible_gpu:
+        env.pop("CUDA_VISIBLE_DEVICES", None)
     end = time.time() + 60 * a.max_minutes
     rows, bad, low_mem = [], 0, False
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
