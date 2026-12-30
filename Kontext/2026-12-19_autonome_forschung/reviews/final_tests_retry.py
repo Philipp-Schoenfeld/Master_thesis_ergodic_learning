@@ -69,8 +69,8 @@ def main(argv=None):
     ap.add_argument("--min_free_gib", type=float, default=5,
                     help="refuse to start or continue below this free commit memory")
     ap.add_argument("--visible_gpu", action="store_true",
-                    help="do not set CUDA_VISIBLE_DEVICES=-1; on this Windows machine hiding the GPU crashes CPU "
-                         "backward passes in the unloaded driver DLL nvdxgdmal64.dll (0xC0000005)")
+                    help="do not set CUDA_VISIBLE_DEVICES=-1; on this Windows machine hiding the GPU triggers "
+                         "0xC0000005 crashes in unloaded driver DLL nvdxgdmal64.dll (use only with explicit CPU tests)")
     a = ap.parse_args(argv)
     cur_free = free_commit_gib()
     if cur_free < a.min_free_gib:

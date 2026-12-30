@@ -4,6 +4,13 @@ Letzter Tagesbericht: [30.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-30.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 30.12.2026 20:52 MEZ · Antigravity · `#165` (letzte vier W8-Tests und Absturzursache) unabhängig geprüft und freigegeben
+
+- **Unabhängige Nichtautor-Prüfung (`5a0a1714f`) [abgeschlossen](reviews/final_tests_165_review_r1.md):** Live-Reproduktion des exakten Befehls aus `99 §12` (`--visible_gpu`, frischer Temp-Ordner, CPU, `4m 21s`) bestätigt **`test_w8_cli.py` `15/15`** und **`test_w8_backbones.py` `29/29`** im ersten Durchgang ohne Absturz. Alle fünf maskierten Abstürze (`20:27:15–20:33:15`) wurden im Windows-Ereignisprotokoll (`nvdxgdmal64.dll_unloaded`, `0x8190`, `0xc0000005`) verifiziert (im Mittagslauf `11:57–12:21` ebenfalls `8 × nvdxgdmal64.dll_unloaded` neben `5 × c10.dll` und `4 × python312.dll`). Statische Prüfung und [verify_final_tests_165_nonauthor.py](reviews/verify_final_tests_165_nonauthor.py) bestätigen reine CPU-Ausführung und `--visible_gpu`-Verhalten (`0` VRAM-Belegung). Zwei Kleinpräzisierungen in [final_tests_retry.py](reviews/final_tests_retry.py) und [99 §9.1/§10](99_abschlussbericht.md) eingepflegt. Damit sind alle `94` Testdateien und der gesamte Zwischenstand vom 30.12. wieder zu **100 % unabhängig geprüft**.
+- **W3 (#143), läuft störungsfrei:** `e1_0_href_stress` steht bei **`805/1 512`** (`98 %` GPU, `1 962 MiB` VRAM, `0` Fehler in `e1_sens_e17.log`, `9,15 GiB` Speicherzusage frei, `65,22 GiB` auf `C:` frei). Referenzfahrten enden grob gegen `02:30 MEZ`, danach folgen `2 016` Stress-Missionen (Ende grob 31.12. abends).
+- **W8 (#147), wartet:** unverändert bei `22 274/119 880` Updates (`BB0`, Seed `42`), wartet hinter den Zusatzläufen ab `7 GiB` Speicherzusage.
+- **Nächster Schritt:** Tagesbericht am 31.12. ab `07:00 MEZ` erstellen, danach E1.7 nach Abschluss auswerten (`#143`). Keine zweite Kette starten.
+
 ## 30.12.2026 20:45 MEZ · Claude Code · E1.7 läuft, die letzten vier Tests bestehen (#165)
 
 - **W3 (#143), läuft:** Seit 20:23 Uhr ist wieder genug Speicher frei (rund 9 GiB), E1.7 hat von selbst begonnen. Zuerst laufen 1 512 Referenzfahrten, gegen 20:39 Uhr waren 787 fertig. Danach folgen 2 016 Missionen auf 126 Stressformen. Ende grob am 31.12. abends, hochgerechnet aus S1.
