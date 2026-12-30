@@ -4,6 +4,13 @@ Letzter Tagesbericht: [29.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-29.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 30.12.2026 06:20 MEZ · Claude Code · S1-Missionen vollständig, CPU-Auswertung läuft
+
+- **W3, läuft (#143):** Der letzte S1-Block (L = 6,1) endete um 04:22 fehlerfrei. Damit liegen alle drei Streckenbudgets mit je 1 200 Missionen vor. Seitdem läuft die CPU-Auswertung, um 06:16 waren 908 von 1 200 Missionen des ersten Blocks ausgewertet. Bei gleichem Tempo sind alle drei Blöcke etwa zwischen 11 und 12 Uhr fertig. Ergebnisse gibt es noch nicht.
+- **W8 (#147), wartet:** Der Start braucht 7 GiB freie Speicherzusage. Um 04:22, direkt nach dem Ende von S1, waren es nur 3,9 GiB. Ohne mehr freien Speicher laufen die Volltrainings also auch in den Pausen nicht weiter. **Deine Aktion:** Firefox schließen oder Windows neu anmelden. Eine Neuanmeldung beendet die laufenden Ketten, sie müssten danach neu gestartet werden.
+- **W7, Endfassung (#144, #148):** wartet auf S1, die übrigen Zusatzläufe und W8. Der [Zwischenbericht](99_abschlussbericht.md) gilt unverändert.
+- **Nächster Schritt:** Gegen Mittag S1 auswerten und in die Berichte 08 und 99 übernehmen. Keine zweite Kette starten.
+
 ## 29.12.2026 21:10 MEZ · Claude Code · Dritter S1-Block in der AK-Phase
 
 - **W3, läuft (#143):** Der letzte S1-Block (L = 6,1) hat 641 von 1 200 Missionen. Alle 600 RBF-Missionen sind fertig, seit etwa 20:36 laufen die AK-Missionen mit rund 45 Sekunden je Stück. Der Block endet damit voraussichtlich am 30.12. zwischen 4 und 5 Uhr, danach folgt die CPU-Auswertung. Ergebnisse gibt es noch nicht.
