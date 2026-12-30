@@ -4,6 +4,16 @@ Letzter Tagesbericht: [30.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-30.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 30.12.2026 11:50 MEZ · Claude Code · S1 ausgewertet, GPU steht wegen Speicher still
+
+- **W3 (#143), S1 fertig:** 3 600 Missionen mit 3,0, 4,0 und 6,1 statt 5,0 Einheiten je Runde ([08 §22](08_rq1_e1_1.md), explorativ, unabhängige Prüfung offen).
+  - Die vier Kernaussagen zu RQ1 behalten in allen 48 Vergleichen ihre Richtung, auf beiden Kerneln.
+  - Bei AK führen auf jeder Stufe `igreedy`, `dit630@0` und `old500@0` in dieser Reihenfolge. Kürzere Runden helfen nicht nachweisbar.
+  - Bei 3,0 Einheiten planen `dit630` roh und mit 25 Adam-Schritten auch bei AK gleich oft. Das rohe Netz bleibt besser. Häufigeres Planen ist dort also nicht die Ursache.
+  - Nicht geprüft: `gpmi1`, `tsp_ucb`, `smc` und Sun bei anderer Rundenlänge.
+- **Problem, GPU-Stillstand:** E1.7 wartet seit 10:59 Uhr. Frei sind rund 3 GiB, nötig sind 5. **Deine Aktion:** Firefox schließen (rund 8 GiB), dann startet der Lauf von selbst. W8 braucht 7 GiB. Danach folgen S4, S6, S8, S7 und S3.
+- **W7 (#144), läuft:** S1 steht im [Zwischenbericht](99_abschlussbericht.md), alle 153 internen Links stimmen. Der gemeinsame Testlauf für den Endstand läuft seit 11:32 Uhr, bisher haben 30 von 94 Testdateien bestanden. Ende voraussichtlich gegen 12:15 Uhr.
+- **Nächster Schritt:** Testergebnis eintragen, S1 und den Zwischenbericht unabhängig prüfen lassen. Keine zweite Kette starten.
 ## 30.12.2026 08:25 MEZ · Claude Code · W8 steht weiter, bisheriger Endtermin gilt nicht mehr
 
 - **W8 (#147), wartet:** unverändert bei 22 274 von 119 880 Updates (BB0, Seed 42), seit dem 28.12. morgens kein Fortschritt. Von den 15 Volltrainings ist keines fertig, auszuwerten gibt es nichts. Die Grenze von 7 GiB freier Zusage bleibt, weil ein Training allein rund 6 GiB braucht. Frei sind gerade 0,5 GiB.
