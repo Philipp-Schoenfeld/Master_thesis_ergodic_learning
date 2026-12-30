@@ -4,6 +4,13 @@ Letzter Tagesbericht: [30.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-30.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 30.12.2026 12:22 MEZ · Claude Code · Zwischenfassung des Abschlussberichts fertig (#144)
+
+- **W7 (#144), als Zwischenfassung abgeschlossen:** Der [Bericht](99_abschlussbericht.md) enthält alle vorliegenden Ergebnisse. Jeder Punkt der Checklisten ist erledigt oder mit Grund offen. Die Endfassung nach W8 und den Zusatzläufen folgt in #148.
+- **Testlauf:** 92 von 94 Testdateien bestanden. Offen sind vier Tests in zwei W8-Dateien. Sie stürzen ab, sehr wahrscheinlich weil der freie Speicher dabei fast auf null fällt. Ich wiederhole sie erst ab 5 GiB, sonst könnten auch deine Programme abstürzen ([Abschnitt 9.1](99_abschlussbericht.md)).
+- **Wartet unverändert:** E1.7 auf 5 GiB, W8 auf 7 GiB, frei sind rund 2,7 GiB. Die GPU steht seit 10:59 Uhr still. **Deine Aktion:** Firefox schließen, dann startet E1.7 voraussichtlich von selbst.
+- **Nächster Schritt:** Sobald Speicher frei ist, die vier Tests nachholen und E1.7 auswerten. Keine zweite Kette starten.
+
 ## 30.12.2026 12:02 MEZ · Antigravity · S1, Speicheränderung 29.12. und Zwischenbericht unabhängig geprüft und freigegeben (#164)
 
 - **Unabhängige Nichtautor-Prüfung (#164) [abgeschlossen](reviews/e1_s1_and_interim_report_review_r1.md):** Rein auf CPU mit einem Thread und ohne PyTorch/JAX ([verify_s1_and_interim_nonauthor.py](reviews/verify_s1_and_interim_nonauthor.py)). Damit sind wieder **100 % aller vorliegenden Ergebnisse** unabhängig geprüft.

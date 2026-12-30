@@ -383,10 +383,12 @@ Die Vorauswahl auf VAL umfasst neun Grundarchitekturen und 14 Varianten des klei
 | 1 | Berichte 01 bis 04, Entscheidungen, Abschlussbericht | erfüllt |
 | 2 | RQ1 und RQ2 über alle 25 Formen, beide Kernel, Statistik, Informationsmaße je Runde | erfüllt, zusätzlich auf CONF25 |
 | 3 | Urteil zu jeder RQ3-Aussage | erfüllt, C31 außerhalb des Auftrags |
-| 4 | Tests für neuen Code | Teilprüfungen in Abschnitt 10. Gemeinsamer Testlauf auf dem Endstand offen. Der vorbestehende Fehler in `test_plots` ist [dokumentiert](04_cleanup_log.md). |
-| 5 | alles auf dem Forschungszweig | **offen** bis zur Prüfung des letzten Commits |
+| 4 | Tests für neuen Code | **fast vollständig.** Im gemeinsamen Lauf vom 30.12. bestanden 92 von 94 Testdateien, `test_w6.py` erst nach Wiederholung abgestürzter Tests. Offen sind vier Tests in `test_w8_cli.py` und `test_w8_backbones.py`, für die der freie Speicher nicht reicht (siehe unter der Tabelle). Der vorbestehende Fehler in `test_plots` ist [dokumentiert](04_cleanup_log.md). |
+| 5 | alles auf dem Forschungszweig | erfüllt für den Zwischenstand. Berichte, Code und Tabellen sind versioniert, große Rohdaten liegen nur lokal. Ergebnisse aus W8 und den Zusatzläufen folgen. |
 | 6 | W8 gemäß Auftrag §5a | [Vorauswahl und Begründung ausgelassener Alternativen](07_architecture_study.md) vorhanden. Offen sind 15 Volltrainings samt Lernkurven, VAL- und CONF25-Auswertung, gegebenenfalls Folgeversuche, Empfehlung und Ergebnisprüfung. |
 | 7 | Status aktuell, Sicherheit je Frage | [Status](STATUS.md) und Abschnitte 3.8, 4.7 und 5 für den Zwischenstand. Aktualisierung nach den Zusatzversuchen offen. |
+
+**Zum Testlauf.** Er lief auf der CPU mit einem Prozess je Datei. Vier Dateien brachen mit Windows-Zugriffsfehlern an wechselnden Stellen ab. In drei überwachten Wiederholungen des Wiederaufnahme-Tests aus `test_w8_cli.py` sank die freie Speicherzusage auf 0,05 bis 0,5 GiB. Drei weitere habe ich bei 0,25 GiB abgebrochen. Speichermangel ist damit die wahrscheinliche Ursache, bewiesen ist sie nicht. Eine der Wiederholungen endete als normaler Testfehler, dessen Meldung nicht gespeichert wurde. Dieser Test und drei in `test_w8_backbones.py` gelten bis zu einer Wiederholung mit genug Speicher als offen. Für 60 der bestandenen Dateien liegt keine Einzelzeile vor. Ihr Bestehen folgt daraus, dass das Protokoll jeden Fehlschlag ausgibt. ([Wiederholung](reviews/final_tests_retry.csv), [Skript](reviews/final_tests_retry.py))
 
 ### 9.2 Robustheit (Auftrag §7a)
 
@@ -482,11 +484,15 @@ Die Skripte liegen unter `thesis_architecture/research_2026_12/`, verlinkte Prü
 | 4.6 | `analyze_e2_ext.py steps`, `run_particle_sensitivity.py analyze`, `plot_e26_e28_clean.py`, `analyze_w6.py`, `analyze_early_stopping.py` | `e2_main/steps_val/`, `e2_main/steps_val_clean/`, `e2_8_particles/`, `w6/`, `e2_early_stopping/` | 10, 11 |
 | 5 | `rq3/audit.py`, `rq3/audit_open_claims.py`, `rq3/audit_c21_c27.py`, `analyze_teachers_c18_c30.py`, `reference_drift.py` | `rq3/`, `rq3_open_claims/`, `rq3_c21_c27/`, `teachers_c18_c30/` | 05 |
 | 6 | `w8_screen_summary.py`, `w8_intervals.py`, `w8_screen_sensitivity.py`, `w8_axis.py`, `analyze_w8_axis_report.py`, `analyze_w8_diagnostics.py` | `w8/screen/`, `w8/axis_report/`, `w8_diagnostics/` | 07 |
+| 9.1 (Testlauf) | [final_tests.ps1](runs/logs/final_tests.ps1), [final_tests_retry.py](reviews/final_tests_retry.py) | `reviews/final_tests_retry.csv` | unten |
 | 9.2 | `analyze_families_and_failures.py`, `analyze_nonfourier_and_panels.py`, `analyze_alternative_explanations.py`, `replay_archive_beliefs.py` | `section7a_*/`, `e1_2_archive_replay/` | 08 §13, §14, 10 |
 
 ```powershell
 # Sections 3.1 and 3.2, from the repo root, CPU, about 8 minutes
 .venv/Scripts/python.exe thesis_architecture/research_2026_12/analyze_rq1_combined.py --out <new directory>
+
+# Section 9.1, open tests: refuses to start below 5 GiB of free commit memory
+.venv/Scripts/python.exe Kontext/2026-12-19_autonome_forschung/reviews/final_tests_retry.py --out <new csv> --max_minutes 25 test_w8_cli.py test_w8_backbones.py
 ```
 
 Die 5×5-Übersichten über alle 25 Formen mit Mittelwert, Median und Maximum liegen in `section7a_nonfourier_panels/`. Alle Entscheidungen mit Begründung stehen in [decisions.md](decisions.md).
