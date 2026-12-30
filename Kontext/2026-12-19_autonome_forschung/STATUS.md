@@ -4,6 +4,13 @@ Letzter Tagesbericht: [30.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-30.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 30.12.2026 08:25 MEZ · Claude Code · W8 steht weiter, bisheriger Endtermin gilt nicht mehr
+
+- **W8 (#147), wartet:** unverändert bei 22 274 von 119 880 Updates (BB0, Seed 42), seit dem 28.12. morgens kein Fortschritt. Von den 15 Volltrainings ist keines fertig, auszuwerten gibt es nichts. Die Grenze von 7 GiB freier Zusage bleibt, weil ein Training allein rund 6 GiB braucht. Frei sind gerade 0,5 GiB.
+- **Neuer Zeitplan:** Alle Volltrainings zusammen brauchen rund 195 GPU-Stunden. Der bisher genannte 10./11.01. ist damit nicht mehr zu halten. Das Ende liegt frühestens gut acht Tage nach dem Zeitpunkt, ab dem genug Speicher frei ist, und später, wenn sich W8 die GPU mit den Zusatzläufen teilt. **Deine Aktion:** Firefox schließen, siehe Eintrag von 06:40.
+- **W3 (#143), läuft:** S1-Auswertung bei 853 von 1 200 Missionen im zweiten Block, der dritte folgt. Ende voraussichtlich gegen 11 bis 12 Uhr.
+- **Nächster Schritt:** Gegen Mittag S1 auswerten. Keine zweite Kette starten.
+
 ## 30.12.2026 07:35 MEZ · Claude Code · Abschlussbericht: Links geprüft, Betriebsangaben aktualisiert
 
 - **W7 (#144), läuft:** Alle 143 internen Links im [Zwischenbericht](99_abschlussbericht.md) führen zu vorhandenen, versionierten Dateien. Der veraltete Abschnitt 11 Punkt 3 (Speicher) und der Stand der Zusatzläufe sind korrigiert. Ergebnisse und Schlussfolgerungen sind unverändert.
