@@ -4,6 +4,13 @@ Letzter Tagesbericht: [30.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-30.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 31.12.2026 06:32 MEZ · Claude Code · E1.7 wartet in der Reihe, H(60)-Abbildung vorbereitet (#168)
+
+- **E1.7 (#168), wartet:** Die freigegebene Startdatei läuft genau einmal und beginnt, sobald die Zusatzläufe beendet sind, grob am 02. oder 03.01. Danach braucht sie etwa 15 h GPU und 3,5 h CPU. Es gibt noch keine Mission und kein Ergebnis.
+- **Neu:** Abbildung für den Abstand zur Wahrheit bei Strecke 60 je Formfamilie (`plot_e17_h60.py`), wie in der [Prüfung](reviews/e1_7_amendment_review_r1.md) verlangt. Bisher nur mit künstlichen Daten getestet.
+- **S4 (#143), läuft:** 688 von 1 500 Missionen, Ende samt Auswertung grob am Nachmittag.
+- **W8 (#147), wartet:** unverändert bei 22 274 von 119 880 Updates.
+- **Nächster Schritt:** Tagesbericht ab 07:00 Uhr, danach S4 auswerten. Keine zweite Kette starten.
 ## 31.12.2026 06:32 MEZ · Antigravity · `#167` E1.7-Abweichung unabhängig geprüft, freigegeben und eingereiht
 
 - **E1.7 (#167), unabhängig [geprüft und freigegeben](reviews/e1_7_amendment_review_r1.md):** Alle Zahlen aus `e1_0_href_stress` read-only vor Missionsbeginn (`0/2 016`) bestätigt (`41/252` Streuungsausnahmen: AK `32`, RBF `9`, `33` Formen; `0` technische Survey-Fehler). Registriertes Tor bleibt gescheitert, Inferenz nur auf dem von `H_ref` unabhängigen `H(60)` mit unveränderten Holm-Familien (`10 / 4 / 12`), `RMDT90` rein beschreibend. Zwei Kleinbefunde in `analyze_e17_amended.py` (`n_dropped_nan`-Spaltensemantik, `n_unique_exception_shapes`) direkt behoben (`pytest` `4/4`, `test_e1_7_missions_chain.ps1` `14/14`, Live-`-DryRun` Exit `0`). `e1_7_missions_chain.ps1` ist per `relay_detach` eingereiht (`e1_7_missions_chain.log`, PID `15416`) und wartet ohne GPU-Belegung auf das Ende von `ext_sequence.ps1`.
