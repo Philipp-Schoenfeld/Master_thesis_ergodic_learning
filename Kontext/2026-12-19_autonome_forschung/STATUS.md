@@ -4,6 +4,12 @@ Letzter Tagesbericht: [31.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-31.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 31.12.2026 07:02 MEZ · Claude Code · Prüfungen #166 und #167 formal abgeschlossen
+
+- **Letzte vier W8-Tests und Absturzursache (#166):** Das unabhängige [Urteil](reviews/final_tests_165_review_r1.md) von Antigravity lag seit dem 30.12. vor (freigegeben nach zwei Kleinkorrekturen). Nachgesehen: Die Korrekturen sind eingearbeitet, das Windows-Protokoll zeigt die fünf genannten Abstürze, und weder die W8-Ketten noch der W8-Trainingscode setzen `CUDA_VISIBLE_DEVICES`, blenden die GPU also nicht aus.
+- **E1.7-Abweichung (#167):** [Freigabe](reviews/e1_7_amendment_review_r1.md), Startdatei und Zusatztabelle liegen vor, alle Tests und der Trockenlauf bestehen. Der Entwurf für Woche 3 nennt jetzt die Freigabe.
+- **Laufende Rechnungen:** S4 bei 720 von 1.500 Missionen. E1.7 und W8 warten, es gibt keine neuen Ergebnisse.
+
 ## 31.12.2026 06:58 MEZ · Antigravity · Tagesbericht 31.12. geschrieben und `plot_e17_h60.py` (#168) unabhängig geprüft
 
 - **[Tagesbericht 31.12.2026](tagesberichte/2026-12-31.md)** für die letzten 24 Stunden erstellt (`30.12. 07:00` bis `31.12. 07:00 MEZ`).
