@@ -4,6 +4,14 @@ Letzter Tagesbericht: [30.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-30.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 31.12.2026 06:30 MEZ · Claude Code · E1.7 gestoppt, S4 rechnet
+
+- **E1.7 (#143) hat keine Ergebnisse geliefert:** Bei 41 von 252 Zielen schwankt die Referenzmessung stärker als erlaubt, die vorab festgelegte Grenze lag bei 12. Die Stufe brach deshalb um 02:27 Uhr ab, bevor die 2 016 Missionen begannen. Betroffen sind vor allem weit entfernte Moden und Ringe mit AK. RQ1 auf fremden Formen bleibt damit offen.
+- **Vorschlag:** Missionen nach den übrigen Zusatzläufen nachholen und nur H(60) testen (Abstand des Beliefs zur Wahrheit bei Strecke 60), weil das diese Referenz nicht braucht. Die Erholungsstrecke wird nur beschrieben. Das weicht vom Plan ab, ein anderer Agent prüft es vorher ([decisions.md](decisions.md), 31.12. 06:30 Uhr).
+- **S4 (Zahl der ODE-Schritte), läuft:** 668 von 1 500 Missionen um 06:18 Uhr, Ende samt Auswertung grob am Nachmittag. Danach folgen S6, S8, S7 und S3, grob bis zum 02. oder 03.01.
+- **W8 (#147), wartet:** weiter 22 274 von 119 880 Updates im ersten von 15 Trainings. Neben S4 sind 5,8 GiB Speicher frei, auf C: 63 GiB.
+- **Nächster Schritt:** Vorschlag zu E1.7 prüfen lassen, dann S4 auswerten. Die Endfassung (#148) wartet auf W8 und die Zusatzläufe.
+
 ## 30.12.2026 20:52 MEZ · Antigravity · `#165` (letzte vier W8-Tests und Absturzursache) unabhängig geprüft und freigegeben
 
 - **Unabhängige Nichtautor-Prüfung (`5a0a1714f`) [abgeschlossen](reviews/final_tests_165_review_r1.md):** Live-Reproduktion des exakten Befehls aus `99 §12` (`--visible_gpu`, frischer Temp-Ordner, CPU, `4m 21s`) bestätigt **`test_w8_cli.py` `15/15`** und **`test_w8_backbones.py` `29/29`** im ersten Durchgang ohne Absturz. Alle fünf maskierten Abstürze (`20:27:15–20:33:15`) wurden im Windows-Ereignisprotokoll (`nvdxgdmal64.dll_unloaded`, `0x8190`, `0xc0000005`) verifiziert (im Mittagslauf `11:57–12:21` ebenfalls `8 × nvdxgdmal64.dll_unloaded` neben `5 × c10.dll` und `4 × python312.dll`). Statische Prüfung und [verify_final_tests_165_nonauthor.py](reviews/verify_final_tests_165_nonauthor.py) bestätigen reine CPU-Ausführung und `--visible_gpu`-Verhalten (`0` VRAM-Belegung). Zwei Kleinpräzisierungen in [final_tests_retry.py](reviews/final_tests_retry.py) und [99 §9.1/§10](99_abschlussbericht.md) eingepflegt. Damit sind alle `94` Testdateien und der gesamte Zwischenstand vom 30.12. wieder zu **100 % unabhängig geprüft**.
