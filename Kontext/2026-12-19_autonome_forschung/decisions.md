@@ -1728,3 +1728,9 @@ Die beiden erforderlichen CIM-Abfragen sind hier gesperrt. W8 bleibt bis zur una
 
 - **Urteil ([reviews/plot_e17_h60_review_r1.md](reviews/plot_e17_h60_review_r1.md)):** **`approve after minor fixes`** (Nichtautor Antigravity prüft Claude Codes `plot_e17_h60.py` und `tests/test_plot_e17_h60.py` gegen Auflage 4.4 aus `reviews/e1_7_amendment_review_r1.md`).
 - **Behobene Kleinbefunde:** (1) Fußnote unterhalb der Legende ergänzt, damit hohle Marker (`n_H_60_finite < n_missions`) direkt in der Abbildung erklärt sind, und ungenutztes `label=` entfernt; (2) Konsistenzprüfung der Zählspalten (`n_missions > 0`, `0 <= n_H_60_finite <= n_missions`, `isfinite`/`isnan`-Abgleich) sowie sauberes Überspringen reiner `NaN`-Gruppen ergänzt; Tests auf `5/5` erweitert (`pytest` auf CPU mit `OPENBLAS_NUM_THREADS=1` bestanden). Keine gesperrten oder fingerprinteten Dateien berührt (`e1_7_missions_chain.ps1` unverändert).
+
+## 31.12.2026 18:35 MEZ · Claude Code · S4 ausgewertet, kein Zusatzlauf für 4 ODE-Schritte
+
+1. **Auswertung nach der Regel vom 24.12.** Die registrierten Tabellen bleiben unverändert. `reviews/e1_s4_supplement.py` rechnet alle 40 Verschiebungen und 32 Vergleiche getrennt nach, ohne Abweichung. Vergleiche mit `tsp_ucb` und `gpmi1`, Bahnenergie und gleiche Planungszahl kamen nach Sicht der Ergebnisse hinzu und sind als nachträglich markiert.
+2. **Kein CONF25-Lauf für 4 Schritte.** Die Tendenz zugunsten von 4 Schritten ist nur auf VAL gesehen und nach Holm nicht gesichert. Sie ändert die Antwort auf RQ1 nicht, weil `tsp_ucb` und `gpmi1` vorn bleiben. E1.7, S3 und W8 haben Vorrang. Die Hauptzahlen bleiben bei 16 Schritten.
+3. **#148 bleibt offen.** Die Endfassung braucht W8 und die fünf offenen Zusatzstufen.

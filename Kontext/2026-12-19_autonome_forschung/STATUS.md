@@ -4,6 +4,14 @@ Letzter Tagesbericht: [31.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-31.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 31.12.2026 18:35 MEZ · Claude Code · S4 (ODE-Schritte) ausgewertet, S6 rechnet
+
+- **S4 (#143), ausgewertet, Prüfung offen ([08 §23](08_rq1_e1_1.md)):** 1 500 Missionen mit 4 und 32 statt 16 ODE-Schritten. Alle 32 festgelegten Vergleiche behalten ihre Richtung, keine der 40 Verschiebungen ist nach Holm signifikant.
+- **Auffällig (explorativ):** Mit 4 Schritten sind die rohen Netzbahnen in Runde 1 zwei- bis viermal so weit vom Planungsziel entfernt, rekonstruieren aber tendenziell früher (1,3 bis 4,3 Streckeneinheiten). `tsp_ucb` und `gpmi1` bleiben trotzdem vorn.
+- **S6 (Start aus der wahren Dichte), läuft** seit 17:58 Uhr. Danach folgen S8, S7 und S3, dann E1.7.
+- **W8 (#147) und Endfassung (#148), warten:** noch kein Volltraining fertig. Die Endfassung folgt nach W8, grob Mitte Januar.
+- **Nächster Schritt:** S4 unabhängig prüfen lassen, S6 nach Abschluss auswerten. Keine zweite Kette starten.
+
 ## 31.12.2026 15:06 MEZ · Claude Code · S4: Missionen fast fertig, Auswertung dauert bis zum Abend
 
 - **S4 (Zahl der ODE-Schritte, #143), läuft:** 1 483 von 1 500 Missionen. Danach folgt die Auswertung auf der CPU. Nach der gemessenen Zeit bei S1 (rund 6,5 s je Mission) braucht sie etwa 2,7 Stunden. Das Ende verschiebt sich damit auf etwa 18:15 Uhr. Die frühere Angabe (14:30 bis 15:30 Uhr) hatte diesen Teil zu kurz angesetzt.
