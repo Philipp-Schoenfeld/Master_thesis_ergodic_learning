@@ -33,7 +33,8 @@ def test_figure_and_incomplete_group(tmp_path):
     med = pf.load_medians(tmp_path / 'e17_by_family.csv')
     assert [k for k, (_, complete) in med.items() if not complete] == [('ak', 'islands', 'old500@0')]
     assert med['rbf', 'islands', 'igreedy'][0] == pytest.approx(
-        next(r['median_H_60'] for r in rows if r['method'] == 'igreedy'))
+        next(r['median_H_60'] for r in rows
+             if (r['kernel'], r['family'], r['method']) == ('rbf', 'islands', 'igreedy')))
     out = tmp_path / 'sub/fig.png'
     assert pf.main(['--e17', str(tmp_path), '--out', str(out)]) == 0
     assert out.stat().st_size > 10_000
@@ -44,3 +45,22 @@ def test_incomplete_or_duplicate_panel_is_refused(tmp_path, change, match):
     aes.write_csv(tmp_path / 'e17_by_family.csv', change(_rows()))
     with pytest.raises(ValueError, match=match):
         pf.load_medians(tmp_path / 'e17_by_family.csv')
+
+
+def test_invalid_counts_and_all_nan_group(tmp_path):
+    rows = _rows()
+    rows[0]['n_H_60_finite'] = 19
+    aes.write_csv(tmp_path / 'e17_by_family.csv', rows)
+    with pytest.raises(ValueError, match='invalid mission counts'):
+        pf.load_medians(tmp_path / 'e17_by_family.csv')
+
+    rows = _rows()
+    rows[0]['n_H_60_finite'] = 0
+    rows[0]['median_H_60'] = float('nan')
+    aes.write_csv(tmp_path / 'e17_by_family.csv', rows)
+    med = pf.load_medians(tmp_path / 'e17_by_family.csv')
+    key0 = (rows[0]['kernel'], rows[0]['family'], rows[0]['method'])
+    assert np.isnan(med[key0][0]) and med[key0][1] is False
+    out = tmp_path / 'all_nan.png'
+    assert pf.main(['--e17', str(tmp_path), '--out', str(out)]) == 0
+    assert out.stat().st_size > 10_000

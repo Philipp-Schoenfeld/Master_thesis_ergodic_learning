@@ -1722,3 +1722,9 @@ Die beiden erforderlichen CIM-Abfragen sind hier gesperrt. W8 bleibt bis zur una
 
 - Berichtsauflage 4 aus `reviews/e1_7_amendment_review_r1.md` umgesetzt: `research_2026_12/plot_e17_h60.py` zeigt den Median von H(60) je Stressfamilie, Kernel und allen acht Verfahren aus `e17_by_family.csv`. Hohle Marker kennzeichnen Gruppen, in denen mindestens eine Mission vor D = 60 endete. Die Abbildung ist beschreibend und enthält keine neuen Tests.
 - Eigene Datei statt Erweiterung von `analyze_e17_amended.py`, damit die geprüfte und bereits eingereihte Auswertung unverändert bleibt. Die Kette ruft das Skript nicht auf, es ist nach Exit 0 von Hand zu starten (Befehl im Dateikopf).
+
+
+## 31.12.2026 06:58 MEZ · Antigravity #168 · Unabhängige Nichtautor-Prüfung der E1.7-H(60)-Abbildung (`8228886c4`)
+
+- **Urteil ([reviews/plot_e17_h60_review_r1.md](reviews/plot_e17_h60_review_r1.md)):** **`approve after minor fixes`** (Nichtautor Antigravity prüft Claude Codes `plot_e17_h60.py` und `tests/test_plot_e17_h60.py` gegen Auflage 4.4 aus `reviews/e1_7_amendment_review_r1.md`).
+- **Behobene Kleinbefunde:** (1) Fußnote unterhalb der Legende ergänzt, damit hohle Marker (`n_H_60_finite < n_missions`) direkt in der Abbildung erklärt sind, und ungenutztes `label=` entfernt; (2) Konsistenzprüfung der Zählspalten (`n_missions > 0`, `0 <= n_H_60_finite <= n_missions`, `isfinite`/`isnan`-Abgleich) sowie sauberes Überspringen reiner `NaN`-Gruppen ergänzt; Tests auf `5/5` erweitert (`pytest` auf CPU mit `OPENBLAS_NUM_THREADS=1` bestanden). Keine gesperrten oder fingerprinteten Dateien berührt (`e1_7_missions_chain.ps1` unverändert).

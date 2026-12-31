@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import math
 import pathlib
 import sys
 
@@ -37,7 +38,13 @@ def load_medians(path: pathlib.Path) -> dict[tuple[str, str, str], tuple[float, 
             key = r['kernel'], r['family'], r['method']
             if key in out:
                 raise ValueError(f'duplicate row {key}')
-            out[key] = float(r['median_H_60']), int(r['n_H_60_finite']) == int(r['n_missions'])
+            val = float(r['median_H_60'])
+            n_fin, n_mis = int(r['n_H_60_finite']), int(r['n_missions'])
+            if n_mis <= 0 or not (0 <= n_fin <= n_mis):
+                raise ValueError(f'invalid mission counts for {key}: n_H_60_finite={n_fin}, n_missions={n_mis}')
+            if (n_fin > 0 and not math.isfinite(val)) or (n_fin == 0 and not math.isnan(val)):
+                raise ValueError(f'inconsistent median_H_60={val!r} for n_H_60_finite={n_fin} in {key}')
+            out[key] = val, n_fin == n_mis
     expected = {(k, f, m) for k in KERNELS for f in aes.STRESS_FAMILIES for m in MARKERS}
     if set(out) != expected:
         raise ValueError(f'panel does not match: {sorted(set(out) ^ expected)[:5]}')
@@ -46,7 +53,7 @@ def load_medians(path: pathlib.Path) -> dict[tuple[str, str, str], tuple[float, 
 
 def plot(medians: dict, out_path: pathlib.Path) -> None:
     fams = aes.STRESS_FAMILIES
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4.8), facecolor='white', sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(12, 5.0), facecolor='white', sharey=True)
     for ax, k in zip(axes, KERNELS):
         aes._style_axis(ax)
         for j in range(1, len(fams)):
@@ -55,8 +62,10 @@ def plot(medians: dict, out_path: pathlib.Path) -> None:
             color = aes.PLOT_COLORS[m]
             for j, f in enumerate(fams):
                 value, complete = medians[k, f, m]
+                if not math.isfinite(value):
+                    continue
                 ax.plot(j + 0.09 * (i - (len(MARKERS) - 1) / 2), value, marker, ms=6.5, color=color, mew=1.3,
-                        mfc=color if complete else 'white', label=m if j == 0 else None)
+                        mfc=color if complete else 'white')
         ax.set_xticks(range(len(fams)), fams, rotation=20, ha='right')
         ax.set_xlim(-0.5, len(fams) - 0.5)
         ax.set_ylim(bottom=0)
@@ -65,8 +74,11 @@ def plot(medians: dict, out_path: pathlib.Path) -> None:
     # Proxy handles stay filled even if the first family has hollow markers.
     handles = [plt.Line2D([], [], ls='', marker=mk, ms=6.5, color=aes.PLOT_COLORS[m], label=m)
                for m, mk in MARKERS.items()]
-    fig.legend(handles=handles, loc='lower center', ncol=len(MARKERS), frameon=False, fontsize=9)
-    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    fig.legend(handles=handles, loc='lower center', bbox_to_anchor=(0.5, 0.045),
+               ncol=len(MARKERS), frameon=False, fontsize=9)
+    fig.text(0.5, 0.01, 'Hollow marker: at least one mission ended before D = 60 (excluded from median).',
+             ha='center', va='bottom', fontsize=8, color='#555555')
+    fig.tight_layout(rect=(0, 0.10, 1, 1))
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=180, facecolor='white')
     plt.close(fig)

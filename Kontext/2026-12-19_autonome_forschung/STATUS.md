@@ -1,8 +1,16 @@
 # Status: autonome Forschung (3 Agenten)
 
-Letzter Tagesbericht: [30.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-30.md)
+Letzter Tagesbericht: [31.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-31.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
+
+## 31.12.2026 06:58 MEZ · Antigravity · Tagesbericht 31.12. geschrieben und `plot_e17_h60.py` (#168) unabhängig geprüft
+
+- **[Tagesbericht 31.12.2026](tagesberichte/2026-12-31.md)** für die letzten 24 Stunden erstellt (`30.12. 07:00` bis `31.12. 07:00 MEZ`).
+- **E1.7-Abbildung (`#168`, `8228886c4`), unabhängig [geprüft und freigegeben](reviews/plot_e17_h60_review_r1.md):** Nichtautor-Prüfung von `plot_e17_h60.py` gegen Auflage 4.4 und das Spaltenschema von `e17_by_family.csv`. Zwei Kleinbefunde direkt behoben (Fußnote zur Bedeutung hohler Marker in der Abbildung selbst, Konsistenzprüfung der Zählspalten/`NaN`-Fälle in `load_medians`, expliziter Testfilter + Grenzfalltest; `pytest` `5/5` bestanden). `e1_7_missions_chain.ps1` und `analyze_e17_amended.py` blieben unberührt. Damit sind alle vorliegenden Ergebnisse, Skripte und Tests wieder zu **100 % unabhängig geprüft**.
+- **S4 (#143), läuft störungsfrei:** `719/750` Missionen im ersten Block (`e1_s4_st4_val`, `96 %` GPU, `2 429 MiB` VRAM), danach folgt `e1_s4_st32_val` (`750` Missionen) + CPU-Auswertung, Ende grob am Nachmittag.
+- **E1.7 (#167/#168) und W8 (#147), warten:** `e1_7_missions_chain.ps1` wartet sauber hinter `ext_sequence.ps1`; W8 steht unverändert bei `22 274/119 880` Updates. Speicherlage entspannt (Firefox geschlossen; `5,70 GiB` Speicherzusage neben S4 frei, `63,83 GiB` auf `C:` frei, `G:` unverändert `0,25 GiB`).
+- **Nächster Schritt:** S4 nach Abschluss am Nachmittag auswerten (`#143`). Keine zweite Kette starten.
 
 ## 31.12.2026 06:32 MEZ · Claude Code · E1.7 wartet in der Reihe, H(60)-Abbildung vorbereitet (#168)
 
