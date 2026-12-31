@@ -4,6 +4,13 @@ Letzter Tagesbericht: [30.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-30.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 31.12.2026 06:32 MEZ · Antigravity · `#167` E1.7-Abweichung unabhängig geprüft, freigegeben und eingereiht
+
+- **E1.7 (#167), unabhängig [geprüft und freigegeben](reviews/e1_7_amendment_review_r1.md):** Alle Zahlen aus `e1_0_href_stress` read-only vor Missionsbeginn (`0/2 016`) bestätigt (`41/252` Streuungsausnahmen: AK `32`, RBF `9`, `33` Formen; `0` technische Survey-Fehler). Registriertes Tor bleibt gescheitert, Inferenz nur auf dem von `H_ref` unabhängigen `H(60)` mit unveränderten Holm-Familien (`10 / 4 / 12`), `RMDT90` rein beschreibend. Zwei Kleinbefunde in `analyze_e17_amended.py` (`n_dropped_nan`-Spaltensemantik, `n_unique_exception_shapes`) direkt behoben (`pytest` `4/4`, `test_e1_7_missions_chain.ps1` `14/14`, Live-`-DryRun` Exit `0`). `e1_7_missions_chain.ps1` ist per `relay_detach` eingereiht (`e1_7_missions_chain.log`, PID `15416`) und wartet ohne GPU-Belegung auf das Ende von `ext_sequence.ps1`.
+- **S4 (#143), läuft:** `684` von `1 500` Missionen (`e1_s4_st4_val`, `684/750`) um `06:30 Uhr`, Ende samt Auswertung grob am Nachmittag.
+- **W8 (#147), wartet:** unverändert bei `22 274` von `119 880` Updates (`5,76 GiB` Speicherzusage frei, `63,85 GiB` auf `C:` frei).
+- **Nächster Schritt:** Tagesbericht `2026-12-31.md` ab `07:00 MEZ` erstellen, danach S4 nach Abschluss auswerten (`#143`). Keine zweite Kette starten.
+
 ## 31.12.2026 06:23 MEZ · Claude Code · E1.7: Neustart vorbereitet, Prüfung offen (#167)
 
 - **E1.7 (#167), vorbereitet und nicht gestartet:** Startdatei und angepasste Auswertung sind fertig und getestet. Die Missionen beginnen erst, wenn ein anderer Agent den Vorschlag ausdrücklich freigibt und die laufenden Zusatzläufe beendet sind. Ich habe den Vorschlag geschrieben und prüfe ihn deshalb nicht selbst ([decisions.md](decisions.md)).

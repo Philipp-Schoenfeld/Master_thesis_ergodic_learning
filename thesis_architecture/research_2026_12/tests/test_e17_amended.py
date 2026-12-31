@@ -125,3 +125,45 @@ def test_stored_stress_reference_matches_the_amendment(fmap):
     assert all(e['relative_spread'] >= 0.10 for e in exc)
     worst = max(exc, key=lambda e: e['relative_spread'])
     assert (worst['kernel'], worst['shape'], round(worst['relative_spread'], 2)) == ('ak', 'stress_far_d0.3_s1', 0.22)
+
+
+def test_h60_primary_nan_and_round12_tie_semantics(tmp_path, fmap):
+    """Incomplete H(60) keeps finite-pair raw round12 p while forcing Holm=1; 1e-15 noise rounds to tie."""
+    run = _panel(tmp_path, fmap)
+    rows = _read(run / 'analysis/missions.csv')
+    # 1) Inject one NaN H_60 on ak old500@0 (simulating administrative censoring before D = 60).
+    for r in rows:
+        if r['kernel'] == 'ak' and r['method'] == 'old500@0' and r['shape'] == 'stress_far_d0.15_s0':
+            r['H_60'] = ''
+            r['admin_censored'] = 'True'
+            break
+    # 2) Make rbf old500+A25 equal to rbf lin+A100 up to +1e-15 floating-point noise on all 126 shapes.
+    lin_h60 = {r['shape']: float(r['H_60']) for r in rows if r['kernel'] == 'rbf' and r['method'] == 'lin+A100'}
+    for r in rows:
+        if r['kernel'] == 'rbf' and r['method'] == 'old500+A25':
+            r['H_60'] = repr(lin_h60[r['shape']] + 1e-15)
+    aes.write_csv(run / 'analysis/missions.csv', rows)
+
+    e17, out = tmp_path / 'e17', tmp_path / 'amended'
+    aes.analyze_e17(run, e17, n_boot=50)
+    assert am.main(['--run', str(run), '--e17', str(e17), '--out', str(out), '--n_boot', '50']) == 0
+    h60 = {(r['family_group'], r['kernel'], r['method_a'], r['method_b']): r
+           for r in _read(out / 'e17a_h60_primary.csv')}
+
+    # NaN case: raw p matches wilcoxon_p (< 1), Holm-adjusted p is forced conservatively to 1.0.
+    nan_row = h60['F1_raw_ood', 'ak', 'old500@0', 'old500+A25']
+    assert int(nan_row['n_dropped_nan']) == 1 and int(nan_row['n_units']) == 125
+    assert float(nan_row['wilcoxon_p_round12']) == pytest.approx(float(nan_row['wilcoxon_p']))
+    assert float(nan_row['wilcoxon_p_round12_holm']) == 1.0
+    assert float(nan_row['wilcoxon_p_holm']) == 1.0
+
+    # Floating-noise tie case: unrounded wilcoxon_p is tiny (< 1e-10), rounded p becomes 1.0.
+    tie_row = h60['F1_ood', 'rbf', 'old500+A25', 'lin+A100']
+    assert float(tie_row['wilcoxon_p']) < 1e-10
+    assert float(tie_row['wilcoxon_p_round12']) == 1.0
+    assert float(tie_row['wilcoxon_p_round12_holm']) == 1.0
+
+    meta = json.loads((out / 'e17a_meta.json').read_bytes())
+    assert meta['n_unique_exception_shapes'] == 2
+    assert meta['registered_gate_passed'] is True
+

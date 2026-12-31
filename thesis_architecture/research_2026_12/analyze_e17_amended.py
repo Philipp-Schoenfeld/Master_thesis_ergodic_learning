@@ -66,17 +66,20 @@ def h60_primary(rows: list[dict], registered: list[dict], d_max: float) -> list[
     by_km = _group(rows)
     out = []
     for group in dict.fromkeys(c[0] for c in CONTRASTS):
-        members, ps = [], []
+        members, raw_ps, holm_in = [], [], []
         for key in (c for c in CONTRASTS if c[0] == group):
             _, k, a, b = key
             _, diffs, n_nan = aes._paired_unit_diffs(by_km[k, a], by_km[k, b], 'H_60', d_max, {})
             r = reg[key]
-            if diffs.size != int(r['n_units']) or not math.isclose(
-                    float(np.median(diffs)), float(r['median_diff']), rel_tol=0, abs_tol=1e-12):
+            if (diffs.size != int(r['n_units']) or n_nan != int(r['n_dropped_nan'])
+                    or not math.isclose(float(np.median(diffs)), float(r['median_diff']),
+                                        rel_tol=0, abs_tol=1e-12)):
                 raise ValueError(f'registered table does not match the missions for {key}')
-            ps.append(1.0 if n_nan else stats.wilcoxon_units(np.round(diffs, 12))['p'])
+            raw_p = float(stats.wilcoxon_units(np.round(diffs, 12))['p'])
+            raw_ps.append(raw_p)
+            holm_in.append(1.0 if n_nan else raw_p)
             members.append(dict(r))
-        for r, p, adj in zip(members, ps, stats.holm(ps)['p_adj']):
+        for r, p, adj in zip(members, raw_ps, stats.holm(holm_in)['p_adj']):
             out.append(dict(r, wilcoxon_p_round12=float(p), wilcoxon_p_round12_holm=float(adj)))
     return out
 
@@ -162,7 +165,9 @@ def main(argv=None) -> int:
     allowed = math.floor(ALLOWED_FRACTION * len(targets))
     meta = dict(rule='decisions.md 31.12.2026 06:30', run=run_dir.name, href=href_path.as_posix(),
                 href_sha256=hashlib.sha256(href_path.read_bytes()).hexdigest(),
-                n_targets=len(targets), n_exceptions=len(exceptions), n_allowed=allowed,
+                n_targets=len(targets), n_exceptions=len(exceptions),
+                n_unique_exception_shapes=len({e['shape'] for e in exceptions}),
+                n_allowed=allowed,
                 registered_gate_passed=len(exceptions) <= allowed,
                 exceptions_per_kernel=dict(Counter(e['kernel'] for e in exceptions)),
                 inference='H(60) only; RMDT90 is descriptive', n_boot=a.n_boot, d_max=a.d_max)
