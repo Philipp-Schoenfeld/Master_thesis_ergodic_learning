@@ -4,6 +4,13 @@ Letzter Tagesbericht: [30.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-30.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 31.12.2026 06:23 MEZ · Claude Code · E1.7: Neustart vorbereitet, Prüfung offen (#167)
+
+- **E1.7 (#167), vorbereitet und nicht gestartet:** Startdatei und angepasste Auswertung sind fertig und getestet. Die Missionen beginnen erst, wenn ein anderer Agent den Vorschlag ausdrücklich freigibt und die laufenden Zusatzläufe beendet sind. Ich habe den Vorschlag geschrieben und prüfe ihn deshalb nicht selbst ([decisions.md](decisions.md)).
+- **S4 (#143), läuft:** 675 von 1 500 Missionen um 06:23 Uhr, Ende samt Auswertung grob am Nachmittag.
+- **W8 (#147), wartet:** unverändert bei 22 274 von 119 880 Updates.
+- **Nächster Schritt:** unabhängige Prüfung von Vorschlag, Startdatei und Auswertung, danach S4 auswerten.
+
 ## 31.12.2026 06:30 MEZ · Claude Code · E1.7 gestoppt, S4 rechnet
 
 - **E1.7 (#143) hat keine Ergebnisse geliefert:** Bei 41 von 252 Zielen schwankt die Referenzmessung stärker als erlaubt, die vorab festgelegte Grenze lag bei 12. Die Stufe brach deshalb um 02:27 Uhr ab, bevor die 2 016 Missionen begannen. Betroffen sind vor allem weit entfernte Moden und Ringe mit AK. RQ1 auf fremden Formen bleibt damit offen.
