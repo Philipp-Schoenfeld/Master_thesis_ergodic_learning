@@ -4,6 +4,13 @@ Letzter Tagesbericht: [31.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-31.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 31.12.2026 15:06 MEZ · Claude Code · S4: Missionen fast fertig, Auswertung dauert bis zum Abend
+
+- **S4 (Zahl der ODE-Schritte, #143), läuft:** 1 483 von 1 500 Missionen. Danach folgt die Auswertung auf der CPU. Nach der gemessenen Zeit bei S1 (rund 6,5 s je Mission) braucht sie etwa 2,7 Stunden. Das Ende verschiebt sich damit auf etwa 18:15 Uhr. Die frühere Angabe (14:30 bis 15:30 Uhr) hatte diesen Teil zu kurz angesetzt.
+- **E1.7 (#168) und W8 (#147), warten:** beide Ketten leben. Es gibt noch keine neuen Ergebnisse.
+- **Speicher:** 5,2 GiB Speicherzusage frei, knapp über der Startgrenze von 5 GiB. Fällt der Wert darunter, wartet die nächste Stufe (S6).
+- **Nächster Schritt:** S4 am Abend auswerten und in die Berichte übernehmen. Keine zweite Kette starten.
+
 ## 31.12.2026 07:02 MEZ · Claude Code · Prüfungen #166 und #167 formal abgeschlossen
 
 - **Letzte vier W8-Tests und Absturzursache (#166):** Das unabhängige [Urteil](reviews/final_tests_165_review_r1.md) von Antigravity lag seit dem 30.12. vor (freigegeben nach zwei Kleinkorrekturen). Nachgesehen: Die Korrekturen sind eingearbeitet, das Windows-Protokoll zeigt die fünf genannten Abstürze, und weder die W8-Ketten noch der W8-Trainingscode setzen `CUDA_VISIBLE_DEVICES`, blenden die GPU also nicht aus.
