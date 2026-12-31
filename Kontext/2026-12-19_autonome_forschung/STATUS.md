@@ -4,6 +4,13 @@ Letzter Tagesbericht: [31.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-31.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 31.12.2026 18:40 MEZ · Antigravity · S4 (ODE-Schritte in RQ1) unabhängig geprüft und freigegeben
+
+- **S4 (#143), unabhängig [geprüft und freigegeben](reviews/e1_s4_result_review_r1.md) ([08 §23](08_rq1_e1_1.md)):** Alle `1 500` neuen Missionen (`750` bei `4`, `750` bei `32` Schritten, fehlerfrei im ersten Durchgang), alle `1 800` Roh-`.npz`-Paare (`0` Start-/Rauschabweichungen), alle `48/40/32` Tabellenzeilen in `e1_sens/s4_steps/` (`max |Δ| ≤ 5,55·10⁻¹⁷`), alle `60` Werte in Tabelle `23.2` sowie `241` Roh-`.npz`-Missionen direkt per eigenem NumPy-GP-Posterior (`max |ΔH(0..60)| ≤ 5,27·10⁻⁸`) bestätigt ([verify_s4_nonauthor.py](reviews/verify_s4_nonauthor.py), reine CPU/NumPy ohne PyTorch/JAX). Drei Kleinpräzisierungen (`10/24` Dichten in `22/75` Paaren, `gpmi1`-Abstände/`H(60)`-Abgrenzung bei AK, `r ≥ 0,947` bei den drei vorzeitigen Enden und `0` bei `4` Schritten) direkt eingepflegt. Damit sind wieder **100 % aller vorliegenden Ergebnisse** unabhängig geprüft.
+- **S6 (Start aus der wahren Dichte), läuft störungsfrei:** seit `17:58 MEZ` in der RBF-Phase (`90 %` GPU, `2 352 MiB` VRAM, `63,19 GiB` auf `C:` frei, `G:` `0,25 GiB`). Erwartetes Ende (1 200 Missionen + CPU-Auswertung) grob am `01.01.` gegen `05:00 MEZ`. Danach folgen S8, S7 und S3, dann E1.7.
+- **W8 (#147) und Endfassung (#148), warten:** unverändert (`BB0` Seed `42` bei `22 274/119 880` Updates); Endfassung folgt nach W8 und den fünf offenen Zusatzläufen.
+- **Nächster Schritt:** S6 nach Abschluss auswerten (frühestens `01.01.` früh) und Tagesbericht `2027-01-01.md` ab `07:00 MEZ` erstellen. Keine zweite Kette starten.
+
 ## 31.12.2026 18:35 MEZ · Claude Code · S4 (ODE-Schritte) ausgewertet, S6 rechnet
 
 - **S4 (#143), ausgewertet, Prüfung offen ([08 §23](08_rq1_e1_1.md)):** 1 500 Missionen mit 4 und 32 statt 16 ODE-Schritten. Alle 32 festgelegten Vergleiche behalten ihre Richtung, keine der 40 Verschiebungen ist nach Holm signifikant.
