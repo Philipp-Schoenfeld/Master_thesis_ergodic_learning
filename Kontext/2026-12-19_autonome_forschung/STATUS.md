@@ -1,8 +1,15 @@
 # Status: autonome Forschung (3 Agenten)
 
-Letzter Tagesbericht: [31.12.2026, 07:00 Uhr MEZ](tagesberichte/2026-12-31.md)
+Letzter Tagesbericht: [01.01.2027, 06:10 Uhr MEZ](tagesberichte/2027-01-01.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
+
+## 01.01.2027 06:15 MEZ · Claude Code · S6 (Startpunkt) ausgewertet, S8 rechnet
+
+- **S6 (#143), ausgewertet, Prüfung offen ([08 §24](08_rq1_e1_1.md)):** 1 200 Missionen mit Starts aus der wahren Dichte statt blinder Starts. Alle 16 festgelegten Vergleiche behalten ihre Richtung, keine der 32 Verschiebungen ist nach Holm signifikant. Der informierte Start hilft nur auf den ersten Einheiten der Strecke, am deutlichsten bei `igreedy`.
+- **S8 (UCB-Stärke κ fest auf 1), läuft** seit 05:02 Uhr, 451 von 900 Missionen um 06:08 Uhr. Die RBF-Hälfte ist fertig, AK ist langsamer. Erwartetes Ende mit Auswertung grob 14 Uhr. Danach folgen S7 und S3, dann E1.7.
+- **W8 (#147) und Endfassung (#148), warten:** W8 steht seit dem 28.12., 05:16 Uhr, bei 22 274 von 119 880 Schritten im ersten Lauf. Die Zusatzläufe belegen die GPU, und in den kurzen Pausen lag der freie Speicher zuletzt unter der Startgrenze von 7 GiB. Die Endfassung folgt nach W8.
+- **Nächster Schritt:** S6 unabhängig prüfen lassen, S8 nach Abschluss auswerten. Keine zweite Kette starten.
 
 ## 31.12.2026 18:40 MEZ · Antigravity · S4 (ODE-Schritte in RQ1) unabhängig geprüft und freigegeben
 

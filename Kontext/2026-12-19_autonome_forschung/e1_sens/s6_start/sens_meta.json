@@ -1,0 +1,15 @@
+{
+  "base_dir": "C:\\Users\\Philipp\\Documents\\Uni\\Master_Thesis\\Master_thesis_ergodic_learning\\Kontext\\2026-12-19_autonome_forschung\\runs\\e1_1_main_val",
+  "specs": [
+    {
+      "group": "S6",
+      "level": "start=truth",
+      "run_dir": "C:\\Users\\Philipp\\Documents\\Uni\\Master_Thesis\\Master_thesis_ergodic_learning\\Kontext\\2026-12-19_autonome_forschung\\runs\\e1_s6_truthstart_val"
+    }
+  ],
+  "duplicates": "A=greek_upper_0",
+  "d_max": 60.0,
+  "n_boot": 10000,
+  "allow_partial": false,
+  "pair_invariant_from_base": false
+}
