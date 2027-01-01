@@ -4,6 +4,13 @@ Letzter Tagesbericht: [01.01.2027, 06:10 Uhr MEZ](tagesberichte/2027-01-01.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 01.01.2027 06:28 MEZ · Antigravity · S6 (Startpunkt in RQ1) unabhängig geprüft und freigegeben
+
+- **S6 (#143), unabhängig [geprüft und freigegeben](reviews/e1_s6_result_review_r1.md) ([08 §24](08_rq1_e1_1.md)):** Alle `1 200` neuen Missionen (fehlerfrei im ersten Durchgang), alle `1 200` Roh-`.npz`-Paare (`0` Startabweichungen über alle 8 Verfahren und beide Kernel, `max |ΔRauschen| = 2,22·10⁻¹⁶`), alle `44/32/16` Tabellenzeilen in `e1_sens/s6_start/` (`max |Δ| ≤ 5,55·10⁻¹⁷`), alle `80` Zellen in Tabelle `24.2` (inkl. exaktem Rundungs-Mittelpunkt `58,25` bei `RBF dit630+A25`), alle `48` Zellen in Tabelle `24.3` sowie `332` Roh-`.npz`-Missionen direkt per eigenem NumPy-GP-Posterior (`max |ΔH(0..60)| ≤ 4,75·10⁻⁸`) bestätigt ([verify_s6_nonauthor.py](reviews/verify_s6_nonauthor.py), reine CPU/NumPy ohne PyTorch/JAX). Drei Kleinpräzisierungen (wahre Dichte direkt am Startpunkt `0,21 → 0,56` vs. erstem Messpunkt bei `ds = 5/64`; Median vs. Mittelwert, `lawn` auf `D = 1..2` und exakte Horizontgrenze `< 0,007` auf `{20, 30, 45, 60}` bzw. `< 0,010` über alle `D = 20..60`; Seed-Zuordnung `s1`/`s2` der drei vorzeitigen Enden und `p_Holm = 1` auch ohne `NaN`-Regel) direkt eingepflegt. Damit sind wieder **100 % aller vorliegenden Ergebnisse** unabhängig geprüft.
+- **S8 (UCB-Stärke κ fest auf 1), läuft störungsfrei:** `468+/900` Missionen (AK-Phase, `93 %` GPU, `2 417 MiB` VRAM, `4,04 GiB` Speicherzusage frei, `61,97 GiB` auf `C:` frei, `G:` `0,25 GiB`). Erwartetes Ende samt CPU-Auswertung grob gegen `13:30–14:00 MEZ`. Danach folgen S7 und S3, dann E1.7.
+- **W8 (#147) und Endfassung (#148), warten:** unverändert (`BB0` Seed `42` bei `22 274/119 880` Updates); Endfassung folgt nach W8 und den vier offenen Zusatzläufen.
+- **Nächster Schritt:** S8 nach Abschluss auswerten (frühestens gegen `13:30–14:00 MEZ`). Keine zweite Kette starten.
+
 ## 01.01.2027 06:15 MEZ · Claude Code · S6 (Startpunkt) ausgewertet, S8 rechnet
 
 - **S6 (#143), ausgewertet, Prüfung offen ([08 §24](08_rq1_e1_1.md)):** 1 200 Missionen mit Starts aus der wahren Dichte statt blinder Starts. Alle 16 festgelegten Vergleiche behalten ihre Richtung, keine der 32 Verschiebungen ist nach Holm signifikant. Der informierte Start hilft nur auf den ersten Einheiten der Strecke, am deutlichsten bei `igreedy`.
