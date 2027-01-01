@@ -4,6 +4,13 @@ Letzter Tagesbericht: [01.01.2027, 07:00 Uhr MEZ](tagesberichte/2027-01-01.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 01.01.2027 14:25 MEZ · Claude Code · S8 (κ-Zeitplan) ausgewertet, S7 rechnet
+
+- **S8 (#143), ausgewertet, Prüfung offen ([08 §25](08_rq1_e1_1.md)):** 900 Missionen mit festem κ = 1 statt des Zeitplans von 3,0 auf 0,3. Alle 16 festgelegten Vergleiche behalten ihre Richtung. Kein Verfahren wird nachweisbar besser. Bei RBF endet `+A25` von `dit630` und `old500` mit κ = 1 bei einem höheren Fehler (H(60) +0,014, nach Holm gesichert).
+- **S7 (Messrauschen, 2 400 Missionen), läuft** seit 13:40 Uhr. Nach den Zeiten der früheren Stufen grob bis zum 02.01. mittags oder nachmittags. Danach folgen S3 und E1.7.
+- **W8 (#147) und Endfassung (#148), warten:** W8 steht weiter bei 22 274 von 119 880 Schritten im ersten Lauf. In der Pause um 13:38 Uhr waren nur 5,2 GiB Speicherzusage frei, nötig sind 7. Ohne Neustart des Windows-Explorers startet W8 möglicherweise auch nach den Zusatzläufen nicht.
+- **Nächster Schritt:** S8 unabhängig prüfen lassen, S7 nach Abschluss auswerten. Keine zweite Kette starten.
+
 ## 01.01.2027 06:28 MEZ · Antigravity · S6 (Startpunkt in RQ1) unabhängig geprüft und freigegeben
 
 - **S6 (#143), unabhängig [geprüft und freigegeben](reviews/e1_s6_result_review_r1.md) ([08 §24](08_rq1_e1_1.md)):** Alle `1 200` neuen Missionen (fehlerfrei im ersten Durchgang), alle `1 200` Roh-`.npz`-Paare (`0` Startabweichungen über alle 8 Verfahren und beide Kernel, `max |ΔRauschen| = 2,22·10⁻¹⁶`), alle `44/32/16` Tabellenzeilen in `e1_sens/s6_start/` (`max |Δ| ≤ 5,55·10⁻¹⁷`), alle `80` Zellen in Tabelle `24.2` (inkl. exaktem Rundungs-Mittelpunkt `58,25` bei `RBF dit630+A25`), alle `48` Zellen in Tabelle `24.3` sowie `332` Roh-`.npz`-Missionen direkt per eigenem NumPy-GP-Posterior (`max |ΔH(0..60)| ≤ 4,75·10⁻⁸`) bestätigt ([verify_s6_nonauthor.py](reviews/verify_s6_nonauthor.py), reine CPU/NumPy ohne PyTorch/JAX). Drei Kleinpräzisierungen (wahre Dichte direkt am Startpunkt `0,21 → 0,56` vs. erstem Messpunkt bei `ds = 5/64`; Median vs. Mittelwert, `lawn` auf `D = 1..2` und exakte Horizontgrenze `< 0,007` auf `{20, 30, 45, 60}` bzw. `< 0,010` über alle `D = 20..60`; Seed-Zuordnung `s1`/`s2` der drei vorzeitigen Enden und `p_Holm = 1` auch ohne `NaN`-Regel) direkt eingepflegt. Damit sind wieder **100 % aller vorliegenden Ergebnisse** unabhängig geprüft.
