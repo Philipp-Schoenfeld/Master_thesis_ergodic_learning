@@ -1,0 +1,63 @@
+# Round 2: neighbourhood of the closest competitors, and topics that were thin in round 1
+closest | flow matching AND coverage AND UAV
+closest | flow matching AND ergodic
+closest | diffusion AND ergodic AND coverage
+closest | non-uniform coverage AND trajectory AND learning
+closest | density-aware AND coverage AND UAV
+closest | target density AND trajectory AND generative
+closest | spatial distribution AND trajectory AND diffusion policy AND coverage
+closest | ergodic AND transformer AND trajectory
+closest | ergodic AND learned policy
+closest | ergodic AND warm start
+closest | ergodic AND initialization AND trajectory optimization
+closest | ergodic AND neural operator
+closest | ergodic AND generative model
+closest | ergodic AND Gaussian process AND exploration AND robot
+closest | ergodic AND mutual information AND trajectory
+closest | ergodic AND obstacle AND trajectory AND coverage
+closest | time-optimal AND ergodic
+closest | ergodic AND benchmark AND information gathering
+closest | Sinkhorn AND ergodic AND robot
+closest | maximum mean discrepancy AND trajectory AND coverage
+closest | visual active search AND diffusion
+closest | search AND probability map AND UAV AND diffusion model
+closest | search and rescue AND trajectory AND generative model
+closest | coverage path planning AND diffusion
+closest | coverage path planning AND flow matching
+closest | coverage path planning AND generative
+closest | surface coverage AND diffusion policy
+closest | wiping OR polishing AND diffusion AND coverage
+warm_start2 | warm-starting AND sequential convex programming
+warm_start2 | learned warm starts AND model predictive control
+warm_start2 | neural network AND initial guess AND trajectory optimization
+warm_start2 | diffusion AND trajectory optimization AND local minima
+warm_start2 | diffusion model AND nonlinear program AND solver AND initial
+warm_start2 | generative model AND initial guesses AND numerical solver
+warm_start2 | multiple initial solutions AND optimization
+warm_start2 | warm start AND motion planning AND learning
+warm_start2 | memory of motion
+warm_start2 | augmented Lagrangian AND learning AND warm-start
+warm_start2 | primal-dual AND neural network AND warm start
+warm_start2 | diffusion AND MPPI AND prior
+warm_start2 | flow matching AND model predictive control AND sampling
+neural_tsp2 | neural solver AND traveling salesman AND robot AND coverage
+neural_tsp2 | orienteering AND generative
+neural_tsp2 | prize collecting AND neural AND informative path planning
+neural_tsp2 | traveling salesman AND neural AND classical heuristics AND comparison
+neural_tsp2 | correlated orienteering problem
+neural_tsp2 | density AND traveling salesman AND continuous line AND drawing
+neural_tsp2 | space-filling curve AND density AND path
+ipp2 | informative path planning AND flow matching
+ipp2 | informative path planning AND imitation learning
+ipp2 | informative path planning AND survey
+ipp2 | Bayesian experimental design AND amortized AND policy
+ipp2 | Bayesian optimization AND path AND robot AND continuous
+ipp2 | environmental monitoring AND diffusion model AND path planning
+ipp2 | adaptive sampling AND mobile robot AND learned policy AND baseline
+ipp2 | next-best-view AND diffusion
+ipp2 | nonmyopic AND informative planning AND learned
+guidance | test-time AND guidance AND trajectory diffusion AND cost
+guidance | inference-time scaling AND planning AND diffusion
+guidance | best-of-N AND trajectory AND diffusion AND selection
+smooth | B-spline AND policy AND action representation
+smooth | B-spline control points AND generative AND motion planning

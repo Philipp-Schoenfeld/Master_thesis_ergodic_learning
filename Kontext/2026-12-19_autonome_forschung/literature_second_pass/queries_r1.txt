@@ -1,0 +1,57 @@
+# Round 1: broad queries per topic of part A (Claude Code, written before reading the Antigravity list)
+ergodic | ergodic search
+ergodic | ergodic coverage
+ergodic | ergodic control AND robot
+ergodic | ergodic exploration
+ergodic | ergodic trajectory optimization
+ergodic | ergodic metric AND trajectory
+ergodic | heat equation driven AND coverage
+learned_ergodic | ergodic AND flow matching AND trajectory
+learned_ergodic | ergodic AND diffusion model AND robot
+learned_ergodic | ergodic AND reinforcement learning AND coverage
+learned_ergodic | ergodic AND neural network AND coverage
+learned_ergodic | ergodic AND imitation AND robot
+learned_ergodic | coverage trajectory AND diffusion model
+learned_ergodic | coverage path planning AND transformer
+learned_ergodic | coverage path planning AND reinforcement learning AND continuous
+learned_ergodic | density AND coverage AND amortized AND trajectory
+generative_prior | trajectory optimization AND diffusion model AND initial guess
+generative_prior | motion planning AND flow matching AND prior
+generative_prior | motion planning AND diffusion AND trajectory prior
+generative_prior | B-spline AND flow matching
+generative_prior | B-spline AND diffusion AND trajectory
+generative_prior | movement primitives AND diffusion
+warm_start | warm start AND trajectory optimization AND learning
+warm_start | warm-start AND model predictive control AND neural network
+warm_start | warm start AND diffusion model AND optimization
+warm_start | warm start AND flow matching
+warm_start | learned initialization AND nonconvex AND trajectory
+warm_start | warm start AND dual variables AND learning
+warm_start | Lagrange multipliers AND prediction AND warm start
+warm_start | initial guess AND optimal control AND neural network
+warm_start | learning to warm-start AND fixed-point
+amortised | amortized optimization AND control
+amortised | learning to optimize AND trajectory optimization
+amortised | amortized AND Stein variational
+neural_tsp | orienteering problem AND reinforcement learning
+neural_tsp | traveling salesman AND diffusion AND neural
+neural_tsp | neural combinatorial optimization AND robot
+neural_tsp | continuous AND orienteering AND informative
+ipp | informative path planning AND learning
+ipp | informative path planning AND diffusion
+ipp | informative path planning AND reinforcement learning
+ipp | adaptive sampling AND Gaussian process AND robot AND path
+ipp | active sensing AND generative model AND trajectory
+ipp | active search AND diffusion AND robot
+ipp | exploration AND diffusion policy AND belief
+gp_exploration | Gaussian process AND mutual information AND path planning
+gp_exploration | upper confidence bound AND environmental monitoring AND robot
+gp_exploration | nonstationary kernel AND informative planning
+evaluation | benchmark AND informative path planning
+evaluation | benchmark AND coverage path planning
+stein | Stein variational AND motion planning
+stein | Stein variational AND trajectory optimization
+ot_coverage | optimal transport AND coverage AND trajectory
+ot_coverage | Wasserstein AND coverage control AND robot
+ot_coverage | density control AND flow matching AND swarm
+ot_coverage | stippling AND continuous line AND density
