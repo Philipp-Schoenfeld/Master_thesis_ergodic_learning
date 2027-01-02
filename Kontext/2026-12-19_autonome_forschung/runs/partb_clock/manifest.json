@@ -1,0 +1,51 @@
+{
+  "created": "2027-01-02T11:20:41",
+  "extra": {},
+  "fingerprint": "d777b1b97770c0742434864f8f89a2e1df0132e614fc4a8715323270b4d2446b",
+  "git": {
+    "commit": "353a58ffbb374a0ce448deed68bf3e97d22cc9f2",
+    "dirty": false
+  },
+  "identity": {
+    "checkpoints": {
+      "dit630": "f4fee97a7021448b63338e546fdd8fecddac487987a6321dd266174138b63b15"
+    },
+    "code": {
+      "hold60_shapes.py": "fa039ffd78cea750d8f2b4d3224a263685c824ca2ad2b47d3a4dbabc460aa265",
+      "run_part_b.py": "586890a98adba478fa0172fd5bc16047d5db60a5c48023799dd5bbfa23e0144e",
+      "run_prior_quality.py": "de15519641d07a7fa5c26b9a68b9073a726819253ce4058f58433fae749d7ade",
+      "run_w6.py": "3d661e51409a0b0ce70d0a7a356ddcdeabfef1f623fcd6b600be54430c160e17",
+      "tour_pool.py": "229572e451db55f8dbe81e5ad5b6fdb853dbe2a7c02e1a85b4fcd9b3a0358909"
+    },
+    "config": {
+      "adam_budgets": [
+        25,
+        100,
+        200
+      ],
+      "command": "clock",
+      "device": "cuda",
+      "pool": 16,
+      "repeats": 3,
+      "shapes": [
+        "h60_std_U0427",
+        "h60_std_U0409",
+        "h60_std_gmm_complex_950004",
+        "h60_std_ana_poly_complex_950009",
+        "h60_tw_far_950100",
+        "h60_tw_imbalance_950105",
+        "h60_tw_thin_950110",
+        "h60_tw_plateau_950115",
+        "h60_ring_950200",
+        "h60_ring_950205",
+        "h60_ring_950210",
+        "h60_ring_950215"
+      ],
+      "sun_budgets": [
+        25,
+        100
+      ]
+    }
+  },
+  "resumes": []
+}

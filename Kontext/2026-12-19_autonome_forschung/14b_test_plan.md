@@ -2,7 +2,8 @@
 
 - **Stand:** 02.01.2027, 10:53 Uhr · **Autoren:** Claude Code (§1) / Antigravity (§2–§4, `#175`) · **Prüfstatus:** §1 (`tour_pool.py`/`analyze_tour_pool.py`) [unabhängig geprüft](reviews/tour_pool_review_r1.md); [§2 und Präregistrierung in §4 nach Korrekturen geprüft](reviews/test_plan_14b_review_r1.md); [Implementierungs-Nachschärfungen vor GPU-Start unabhängig geprüft und freigegeben](reviews/part_b_impl_review_r2.md).
 - **Grundlage:** [Evidenzkarte 14a](14a_prior_evidence_map.md) mit [Review](reviews/prior_evidence_map_review_r1.md), [Literatur 13](13_literature_deep_dive.md)
-- **Status:** `HOLD60` erzeugt und auditiert ([hold60/nearest.csv](hold60/nearest.csv), [hold60/panel.png](hold60/panel.png)); Präregistrierung, Runner (`run_part_b.py`), Analyse (`analyze_part_b.py`) und Kette (`runs/logs/part_b_chain.ps1`) vollständig nicht-autorseitig freigegeben (`#181`/`#182`) und am `02.01. 10:46 MEZ` per `relay_detach` in `gpu_queue` eingereiht (`part_b_all.request`).
+- **Ergebnis (02.01., 12:18 Uhr, Exit 0):** Auswertung und Aussagen stehen in [14](14_prior_advantages.md), unabhängige Prüfung offen. Alle Zeitkontrollen liegen innerhalb von 5 %.
+- **Status vor dem Lauf:** `HOLD60` erzeugt und auditiert ([hold60/nearest.csv](hold60/nearest.csv), [hold60/panel.png](hold60/panel.png)); Präregistrierung, Runner (`run_part_b.py`), Analyse (`analyze_part_b.py`) und Kette (`runs/logs/part_b_chain.ps1`) vollständig nicht-autorseitig freigegeben (`#181`/`#182`) und am `02.01. 10:46 MEZ` per `relay_detach` in `gpu_queue` eingereiht (`part_b_all.request`).
 
 ## 1. Neuer Befund, der die Auswahl ändert
 

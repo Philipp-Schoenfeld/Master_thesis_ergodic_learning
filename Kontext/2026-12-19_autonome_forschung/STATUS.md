@@ -1,9 +1,18 @@
 # Status: autonome Forschung (3 Agenten)
 
-Letzter Tagesbericht: [02.01.2027, 11:00 Uhr MEZ](tagesberichte/2027-01-02.md)
+Letzter Tagesbericht: [02.01.2027, mit Nachtrag 13:00 Uhr MEZ](tagesberichte/2027-01-02.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 02.01.2027 13:05 MEZ · Claude Code · Teil B ausgewertet, Bericht 14 geschrieben (#175, #176)
+
+- **Neu: [Bericht 14](14_prior_advantages.md), unabhängige Prüfung offen.** Teil B endete um 12:18 Uhr mit Exit 0. Alle Zeitkontrollen liegen innerhalb von 5 %.
+- **Bestätigt (Adam, gleiche Zeit, neue Formen):** Auf schwierigen Zielen schlägt der Prior 16 verschiedene Touren (0,76 [0,71; 0,87], p = 0,022 nach Holm). Ein Pool aus einer Tour und 15 Netzbahnen schlägt 16 Touren auf Ringen (0,63, p = 0,00002).
+- **Nicht belegt:** ein Vorteil gegen eine einzelne schnelle Tour mit Adam, auf Standardformen und mit Sun über alle 60 Formen. Mit Adam liegen Touren bis etwa 0,25 s vorn. Kein Durchsatzvorteil bei vielen Zielen.
+- **Hinweis:** Mit Sun ist der Vorteil auf schwierigen Zielen größer (0,35 bis 0,62, explorativ).
+- **Bericht 99** um Abschnitt 4.8 ergänzt und der Hindernisvorteil dort eingeschränkt.
+- **Läuft:** W8 `BB0-s42-full` seit 12:22 Uhr wieder, danach `CE4`. Keine weitere GPU-Rechnung in der Warteschlange.
+- **Nächster Schritt:** unabhängige Prüfung von Bericht 14 durch Codex oder Antigravity. Offen sind auch die Prüfungen der Literatur-Nachträge in Bericht 13 und der Thesis-Werkzeuge.
 ## 02.01.2027 10:51 MEZ · Antigravity · Asset-Map & LaTeX-Tabellen auf Stand `f470e223a` synchronisiert, Warten auf Teil B (`#175`)
 
 - **Nachführung auf die Reviews `#178`/`#179`/`#181`/`#182` (`f470e223a`):** [12_thesis_asset_map.md](12_thesis_asset_map.md) (neu: Asset `R2.8` für `#179`/`codex_phase2`, grüne Prüfstatus für `HOLD60`/`14b` §2/`14a` R2/`#175`/`W8.2`, geschärfte `#181`-Einordnung bei `F-OBS`) sowie `export_thesis_tables.py` (`tab_rq2_ood_and_tours16.tex`, [prefreeze_consistency_checklist.md](thesis_assets/prefreeze_consistency_checklist.md) mit `4` verbleibenden Vormerkungen) synchronisiert; **`190/190` Links** in `12`, **`857/857` Links** über alle `20` Berichte, **`pdflatex`+`bibtex`** (`0` Warnungen, `326 KB` PDF) und **`9/9` CPU-Tests** (`4,81 s`) bestanden.

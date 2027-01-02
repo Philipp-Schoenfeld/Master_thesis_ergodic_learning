@@ -29,7 +29,8 @@
 - **Ohne Optimierung** hat eine Netzbahn nur 7 bis 18 % des Fehlers einer Strahlenbahn. Gegen `tsp_fill`, eine einfache Tour durch die Zieldichte, ist kein Vorteil nachgewiesen. (geprüft)
 - **Frühe Verfeinerung.** Bei 25 und 100 Adam-Schritten liegt der mediane E_arclen-Faktor von `dit630` gegenüber `tsp_fill` auf CONF25 bei 0,71 und 0,76. Die explorativen Rangtests bleiben knapp über 5 %. Eine Ersparnis an Schritten bis zur registrierten Schwelle ist nicht belegt.
 - **Glattheit.** Nach 25 Adam-Schritten bleibt der Ruck einer einzelnen `dit630`-Bahn bei gleicher Geschwindigkeit fast unverändert. Nach 1 000 Schritten wächst er um 20 bis 37 %. Bei gleicher Fahrdauer verdoppelt er sich ungefähr, weil dann die längere Strecke schneller durchfahren wird. (Abschnitt 4.4)
-- **Auf den 126 Stressformen** hat `dit630` mit 16 Kandidaten nach 100 Adam-Schritten weniger Fehler als `tsp_fill`. Ob das auf neue Formfamilien übertragbar ist, bleibt offen. **Mit Hindernissen** gewinnen `dit630` und `unet630` nach Reparatur und 100 Adam-Schritten im kombinierten Vergleich von Zulässigkeit und Fehler. (registriert, geprüft)
+- **Auf den 126 Stressformen** hat `dit630` mit 16 Kandidaten nach 100 Adam-Schritten weniger Fehler als `tsp_fill`. Ob das auf neue Formfamilien übertragbar ist, bleibt offen. **Mit Hindernissen** gewinnen `dit630` und `unet630` nach Reparatur und 100 Adam-Schritten im kombinierten Vergleich von Zulässigkeit und Fehler gegen `tsp_fill`. (registriert, geprüft) Gegen 16 verschiedene Touren ist dieser Hindernisvorteil nicht belegt. ([geprüft](reviews/test_plan_14b_review_r1.md), explorativ)
+- **Neu, bei gleicher Rechenzeit auf 60 neuen Formen** ([Bericht 14](14_prior_advantages.md), Prüfung offen): Auf schwierigen Zielen schlägt der Prior 16 verschiedene Touren (Faktor 0,76, p_Holm = 0,022), eine einzelne schnelle Tour aber nicht nachweisbar (0,88). Auf Standardformen ist kein Vorteil belegt. Mit Adam liegen Touren bis etwa 0,25 s vorn. (Abschnitt 4.8)
 - **Schnellere Inferenz** (CFG 1, zwischengespeicherte Konditionierung) senkt die Erzeugungszeit auf 29 bis 56 % und ist angenommen. (registriert, geprüft)
 
 ### RQ3 · Frühere Aussagen
@@ -38,7 +39,7 @@ Die meisten der 30 geprüften Aussagen gelten nur unter bestimmten Bedingungen, 
 
 ### Was folgt für die Thesis?
 
-1. Der Prior ist besonders bei wenigen Verfeinerungsschritten interessant. Für ein festes Zeitbudget hängt sein Nutzen von Löser und Vergleichsverfahren ab.
+1. Der Prior lohnt sich vor allem bei schwierigen Zielen, wenn genug Zeit zum Verfeinern bleibt. Auf einfachen Zielen oder bei sehr kurzer Zeit genügt eine schnelle Tour (Abschnitt 4.8, Prüfung offen).
 2. Für Active Sensing darf die Arbeit keine allgemeine Überlegenheit des gelernten Planers behaupten. `gpmi1` und `tsp_ucb` gehören als Baselines hinein, sonst wirkt das Netz stärker, als es ist.
 3. Für eine frühe Rekonstruktion würde ich bei den getesteten Netzen die 25 Adam-Schritte weglassen. Bei mehr Rechenzeit lohnt sich für `dit630` Sun FM-Stein. Diese Empfehlung bezieht sich auf die Rekonstruktion im hindernisfreien Versuch.
 
@@ -285,7 +286,7 @@ Die registrierten Tests für die mittlere Spalte bei voller Verfeinerung sind au
 | **große hohle Ringe** | klarer Ausfall: 7,6-facher Fehler gegen `tsp_fill`. Die Netze schneiden quer durch die leere Mitte. |
 | **weit entfernte Teile, ungleiche Gewichte** | klare Siege auf je 6 von 6 Formen (Faktor 0,59 und 0,73) |
 | **kleine entfernte Nebenspitze** | dit630 verfehlt sie bei 10 % Masse in 0 von 36 Fällen, `tsp_fill` in 35 von 36. `tsp_fill` hat trotzdem den kleineren mittleren Fehler. |
-| **Hindernisse** (vier Layouts, E2.3) | Roh sind 98 bis 100 % der Netzbahnen unzulässig, und nach bloßer S2-Reparatur ohne Adam schlägt kein Netz `tsp_fill` (`old500` signifikant schlechter, p_Holm = 0,013). Nach Reparatur und 100 Adam-Schritten schlagen unet630 (96 % zulässig, p_Holm = 0,017) und dit630 (90 %, p_Holm = 0,021) `tsp_fill` (79 %) im kombinierten Score aus Zulässigkeit und Energie (die bedingten Energiefaktor-KIs schließen 1 ein). |
+| **Hindernisse** (vier Layouts, E2.3) | Roh sind 98 bis 100 % der Netzbahnen unzulässig, und nach bloßer S2-Reparatur ohne Adam schlägt kein Netz `tsp_fill` (`old500` signifikant schlechter, p_Holm = 0,013). Nach Reparatur und 100 Adam-Schritten schlagen unet630 (96 % zulässig, p_Holm = 0,017) und dit630 (90 %, p_Holm = 0,021) `tsp_fill` (79 %) im kombinierten Score aus Zulässigkeit und Energie (die bedingten Energiefaktor-KIs schließen 1 ein). Gegen 16 verschiedene Touren (96 % zulässig) ist für dit630 kein Vorteil belegt ([14b §2](14b_test_plan.md)). |
 | **Hindernisse mit gekoppeltem TSVEC** | zerstört die Zulässigkeit (50 bis 63 %). Nicht verwenden. |
 | **viele Schritte (1 000)** | Auf neuen Formen ist gegen `tsp_fill` kein Unterschied nachweisbar. |
 
@@ -310,6 +311,21 @@ Die registrierten Tests für die mittlere Spalte bei voller Verfeinerung sind au
 | lange Verfeinerung erhöht den Ruck | **hoch** | registriert, drei Löser, beide Formsätze |
 | Vorteil auf fremden Formen und mit Hindernissen (E2.3) | mittel | Das Intervall über die sieben Stressfamilien enthält 1. Hohlringe sind ein Ausfallmuster. Bei Hindernissen gilt der Vorteil für den kombinierten Score nach Reparatur und Adam auf VAL. |
 | Vorteil nach Rechenzeit | gering (Adam), mittel (Sun) | zehn VAL-Formen, ein Rechner (bei Sun großer Effekt auf 10 von 10 Formen) |
+
+### 4.8 Gleiche Rechenzeit auf neuen Formen (Teil B)
+
+60 neue Formen, `dit630` mit schneller Inferenz, jeweils der beste von 16 Kandidaten nach `E_arclen`. Die Zeit ist auf zwölf Formen kontrolliert. Registriert, **unabhängige Prüfung offen**. Alle Tests, Abbildungen und Befehle stehen in [Bericht 14](14_prior_advantages.md).
+
+| Gruppe (je 20 Formen), Adam, rund 0,41 s | gegen 16 verschiedene Touren | gegen eine schnelle Tour |
+|---|---|---|
+| Standardformen | 1,10 [0,80; 1,34] | 0,92 [0,75; 1,03] |
+| schwierige Ziele | **0,76 [0,71; 0,87]**, p_Holm = 0,022 | 0,88 [0,72; 1,10] |
+| hohle Ringe | 0,62 [0,54; 0,99], p_Holm = 0,49 | 0,85 [0,73; 1,46] |
+
+- **Sun FM-Stein:** Der registrierte Test über alle Formen ist nicht bestanden (0,82 und 0,88). Auf schwierigen Zielen liegt der Faktor bei 0,35 bis 0,62. (explorativ)
+- **Gemischter Pool:** Eine Tour und 15 Netzbahnen schlagen 16 Touren auf Ringen (0,63, p_Holm = 0,00002), das Netz allein aber nicht.
+- **Kosten:** Die Netzbahnen sind im Median 15 bis 18 % länger. Beim Durchsatz für viele Ziele gibt es keinen Vorteil.
+- **Zu Abschnitt 4.5:** Alle dortigen Vorteile gegen `tsp_fill` gelten gegenüber 16 Kopien einer Tour. Für die Stressformen hält der Vorteil auch gegen 16 verschiedene Touren, für Hindernisse nicht ([14b §2](14b_test_plan.md)).
 
 ## 5 RQ3 · Frühere Aussagen im Test
 
@@ -450,6 +466,7 @@ Von den zwölf Stufen der [Zusatzläufe](runs/logs/ext_sequence.ps1) sind E2.6-Z
 | S4, ODE-Schritte in RQ1, samt Folgen in 3.6, 4.6 und 9.2 | explorativ, nach Kleinpräzisierungen [unabhängig geprüft](reviews/e1_s4_result_review_r1.md) inkl. Roh-`.npz`-Nachrechnung ([08 §23](08_rq1_e1_1.md)) |
 | S6, Starts aus der wahren Dichte, samt Folgen in 3.8 und 9.2 | explorativ, nach Kleinpräzisierungen [unabhängig geprüft](reviews/e1_s6_result_review_r1.md) inkl. Roh-`.npz`-Nachrechnung ([08 §24](08_rq1_e1_1.md)) |
 | S8, κ-Zeitplan, samt Folgen in 3.8 und 9.2 | explorativ, nach Kleinpräzisierungen [unabhängig geprüft](reviews/e1_s8_result_review_r1.md) inkl. Roh-`.npz`-Nachrechnung ([08 §25](08_rq1_e1_1.md)) |
+| Teil B auf `HOLD60`, Abschnitt 4.8 und [Bericht 14](14_prior_advantages.md) | Plan und Code [geprüft](reviews/part_b_impl_review_r2.md), **Ergebnis und Deutung ungeprüft** |
 | Code der Zusatzläufe und Aufräumskript `#145` | geprüft: [E2.6-Zeit, E2.8, E1.9](reviews/extension_implementation_136_r1.md), [E1.7, S1 bis S8](reviews/e1_sens_implementation_r1.md), [E1.7-Abweichung und Neustart `#167`](reviews/e1_7_amendment_review_r1.md), [E1.6-Sun](reviews/turnkey_pipelines_review_r1.md), [S2 für gpmi1](reviews/e1_s2_gpmi_implementation_r1.md), [E1.9-CONF](reviews/e1_9_conf_implementation_r1.md), [Startskripte und `#145`](reviews/ext_and_prune_review_r1.md), [Speicherschutz der Ketten](reviews/s1_w8_memory_review_r1.md), [Speicheränderung 29.12. (Auflage für `s3`)](reviews/e1_s1_and_interim_report_review_r1.md) |
 | dieser Bericht | ältere Fassung vor E1.6 [geprüft](reviews/final_draft_review_r1.md), gekürzte Zwischenfassung vom 27.12. [geprüft](reviews/final_report_condensed_review_r1.md) ([Detailnachrechnung](reviews/final_report_144_review_r1.md)), Zwischenstand vom 30.12. inkl. Zusammenfassung vom 28.12. und S1 nach Kleinbefunden [geprüft](reviews/e1_s1_and_interim_report_review_r1.md), Nachtrag zum Testlauf (`§9.1`, `final_tests_retry.py`) nach Korrekturen [geprüft](reviews/final_tests_144_review_r1.md), Absturzursache und letzte vier Tests in `§9.1` (`#165`) nach Kleinpräzisierungen [unabhängig geprüft](reviews/final_tests_165_review_r1.md) (inkl. Live-Reproduktion `15/15` + `29/29`). Die Endfassung nach W8 und den drei offenen Zusatzläufen bleibt erneut zu prüfen (`#148`). |
 
@@ -458,7 +475,7 @@ Zwischen den Agenten gibt es keinen ungelösten Widerspruch.
 ## 11 Was du entscheiden oder tun musst
 
 1. **Welches Fehlermaß führt die Thesis?** Empfehlung: **E_arclen**, wenn der Roboter mit konstanter Geschwindigkeit fährt. Es stimmt auch mit zwei unabhängigen Maßen überein (Sinkhorn, MMD: Rangkorrelation 0,97 bis 0,98; beide ebenfalls nach Bogenlänge abgetastet). Bei Ausführung nach Spline-Parameter ist E_param sinnvoll. E_param immer daneben zeigen.
-2. **Welcher gelernte Planer steht im Active Sensing im Mittelpunkt?** Empfehlung: **`dit630@0`** als schneller Planer. Zusätzlich **`dit630+S60`** als genauer Planer, der Gewinn bei der Erholung wiederholt sich auf CONF25 ([geprüft](reviews/e1_6_sun_result_review_r1.md)). Ist die Rechenzeit knapp, ist `dit630+S20` der bessere Kompromiss. `dit630+A25` nur noch als registrierter Vergleich. **Neu:** `tsp_ucb` muss daneben stehen. Der Befund hat sich auf neuen Formen bestätigt ([geprüft](reviews/e1_9_conf_result_review_r1.md), [08 §20.5](08_rq1_e1_1.md)). Für die Erholungsstrecke im hindernisfreien 2D-Versuch ist ein Vorteil des Netzes gegenüber den stärksten einfachen Planern nicht belegt. Am besten gestützt ist sein Nutzen in RQ2: bei wenigen Adam-Schritten, auf den Stressformen und mit Hindernissen, jeweils mit den Einschränkungen aus Abschnitt 4.7.
+2. **Welcher gelernte Planer steht im Active Sensing im Mittelpunkt?** Empfehlung: **`dit630@0`** als schneller Planer. Zusätzlich **`dit630+S60`** als genauer Planer, der Gewinn bei der Erholung wiederholt sich auf CONF25 ([geprüft](reviews/e1_6_sun_result_review_r1.md)). Ist die Rechenzeit knapp, ist `dit630+S20` der bessere Kompromiss. `dit630+A25` nur noch als registrierter Vergleich. **Neu:** `tsp_ucb` muss daneben stehen. Der Befund hat sich auf neuen Formen bestätigt ([geprüft](reviews/e1_9_conf_result_review_r1.md), [08 §20.5](08_rq1_e1_1.md)). Für die Erholungsstrecke im hindernisfreien 2D-Versuch ist ein Vorteil des Netzes gegenüber den stärksten einfachen Planern nicht belegt. Am besten gestützt ist sein Nutzen in RQ2: auf schwierigen Zielen, mit den Einschränkungen aus den Abschnitten 4.7 und 4.8.
 3. **Speicher: bitte Firefox möglichst geschlossen lassen.** Die freie Speicherzusage (RAM plus Auslagerungsdatei) begrenzt die offenen Läufe. Die Zusatzläufe starten ab 5 GiB, die W8-Volltrainings ab 7 GiB und S3 mit 64 Kandidaten ab 6,5 GiB. Am 30.12. waren tagsüber nur 2 bis 3 GiB frei, deshalb stand die GPU von 10:59 bis 20:23 Uhr still. Firefox belegte dabei rund 8 GiB, der Windows-Explorer 8,3 GiB. Seit dem Abend rechnen die Zusatzläufe wieder, am 31.12. morgens waren neben S4 noch 5,8 GiB frei. Wird der Speicher wieder knapp, reicht es voraussichtlich, Firefox zu schließen. Das stört keine Rechnung. Eine neue Windows-Anmeldung hilft auch, beendet aber die laufenden Ketten, die danach neu gestartet werden müssen. Am 02.01. um 10:14 MEZ waren auf G: wieder 154 GiB und auf C: 58 GiB frei. Die Ketten stoppen unter 20 GiB auf C:.
 4. **W8 auf dem Cluster (optional).** Die lokale Kette mit neun Läufen ist aktiv. Die folgende Option dokumentiert den ursprünglichen Plan. Es wurde kein Clusterauftrag abgeschickt. Nur bei vollständigem Wechsel auf den Cluster nach Abgleich der Checkpoints und bei angehaltener lokaler Kette gilt der folgende Befehl für alle 15 Läufe. Für eine Teilmenge die Indizes auf die ausstehenden Läufe der [Tabelle](w8/w8_full_table.tsv) beschränken. Die Voraussetzungen für die Übertragung stehen in [Bericht 07](07_architecture_study.md) und [w8/README.md](w8/README.md).
 

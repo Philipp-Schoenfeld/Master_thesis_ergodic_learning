@@ -1,0 +1,35 @@
+{
+  "created": "2027-01-02T11:40:25",
+  "extra": {},
+  "fingerprint": "d2c0978f0978c76b5d4bc9d0a4bec72c35fadbf8001aa7c646970dc6704a2689",
+  "git": {
+    "commit": "353a58ffbb374a0ce448deed68bf3e97d22cc9f2",
+    "dirty": false
+  },
+  "identity": {
+    "checkpoints": {
+      "dit630": "f4fee97a7021448b63338e546fdd8fecddac487987a6321dd266174138b63b15"
+    },
+    "code": {
+      "hold60_shapes.py": "fa039ffd78cea750d8f2b4d3224a263685c824ca2ad2b47d3a4dbabc460aa265",
+      "run_part_b.py": "586890a98adba478fa0172fd5bc16047d5db60a5c48023799dd5bbfa23e0144e",
+      "run_prior_quality.py": "de15519641d07a7fa5c26b9a68b9073a726819253ce4058f58433fae749d7ade",
+      "run_w6.py": "3d661e51409a0b0ce70d0a7a356ddcdeabfef1f623fcd6b600be54430c160e17",
+      "tour_pool.py": "229572e451db55f8dbe81e5ad5b6fdb853dbe2a7c02e1a85b4fcd9b3a0358909"
+    },
+    "config": {
+      "batch_sizes": [
+        1,
+        4,
+        16,
+        64
+      ],
+      "command": "t3",
+      "device": "cuda",
+      "n_shapes_available": 60,
+      "repeats": 3,
+      "workers": 2
+    }
+  },
+  "resumes": []
+}
