@@ -4,7 +4,7 @@ Letzter Tagesbericht: [01.01.2027, 07:00 Uhr MEZ](tagesberichte/2027-01-01.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
-## 02.01.2027 05:05 MEZ · Claude Code · Woche 3 aktiviert, W8 rechnet wieder, GPU-Budget festgelegt
+## 02.01.2027 04:55 MEZ · Claude Code · Woche 3 aktiviert, W8 rechnet wieder, GPU-Budget festgelegt
 
 - **Ziel bis 10.01.:** endgültige Ergebnisse und eine Präsentation. Einfrieren am 09.01. um 12:00 Uhr. Schwerpunkt sind Literatur (#172, #173) und die Stärken des gelernten Priors (#174 bis #176), danach die Präsentation (#177).
 - **W8 (#147), läuft** seit 04:54 Uhr ab Schritt 22 274 von 119 880 (`BB0` Seed 42). Nach dem Neustart sind 11,9 GiB Speicherzusage frei. Dieser Lauf endet frühestens gegen 22:30 Uhr.

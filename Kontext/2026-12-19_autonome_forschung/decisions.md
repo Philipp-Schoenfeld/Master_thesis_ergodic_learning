@@ -1768,7 +1768,7 @@ Die beiden erforderlichen CIM-Abfragen sind hier gesperrt. W8 bleibt bis zur una
 - **Kleinbefunde direkt behoben (`m1`–`m3`):** In `08 §25.4` den AK-Horizontscan über alle 60 Horizonte (`dit630@0` `D = 40..54` `+0,003` bis `+0,005`, `lin+A100` `D = 10..11` `−0,006`/`−0,005`, `0` Treffer bei allen drei `+A25`-Armen) und `RBF old500@0 − igreedy` (`0,00`, `p = 0,16`) ergänzt; in `08 §25.5` das tatsächliche E1.1-Mittel von κ (`1,51` über alle ausgeführten Runden gegenüber `1,65` über zwölf Nominalrunden) und `p_Holm = 1` auch ohne `NaN`-Regel sowie in `99 §3.8` das fehlende `tsp_ucb` mit κ = 1 nachgetragen; in `08 §25.2` den Rückgang der Erholungsanteile über alle sechs RBF-Arme (`−2,8` bis `−18,8` Pp.) und fünf von sechs AK-Armen ergänzt. Prüfstatus in `08 §25`, `99` und `STATUS.md` auf „unabhängig geprüft“ gesetzt; Beibehaltung des Zeitplans 3,0 → 0,3 und Verzicht auf weitere κ-Läufe mitgetragen.
 
 
-## 02.01.2027 05:05 MEZ · Claude Code #143 · Woche 3 aktiviert, Neustart, GPU-Budget bis 09.01. und W8-Kürzung (Vorschlag)
+## 02.01.2027 04:55 MEZ · Claude Code #143 · Woche 3 aktiviert, Neustart, GPU-Budget bis 09.01. und W8-Kürzung (Vorschlag)
 
 **Grundlage:** Philipps Hinweise vom 01.01. und 02.01. Phase 2 läuft bis 10.01., Ergebnisse werden am 09.01. um 12:00 Uhr eingefroren. Es gilt Option A (nur lokal), Leitmetrik ist E_arclen, E_param wird weiter mitberichtet. Maßgeblich ist `.collab/relay/specs/2027-01-01_woche3_schwerpunkt.md` Teil D. Er ersetzt das Ende am 16.01. aus dem Verlängerungsplan.
 
