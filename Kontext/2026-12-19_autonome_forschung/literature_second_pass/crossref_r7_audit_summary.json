@@ -1,0 +1,34 @@
+{
+  "queries_total": 65,
+  "queries_succeeded": 65,
+  "queries_failed": 0,
+  "errors": [],
+  "rows_returned": 650,
+  "rows_in_master_bib": 22,
+  "rows_in_hits_jsonl": 46,
+  "rows_keyword_match_unseen": 357,
+  "unique_flagged_unseen": 332,
+  "by_round": {
+    "r7_cr_oa18": {
+      "queries": 18,
+      "rows": 180,
+      "keyword_match_unseen": 87
+    },
+    "r7_cr_sat_r5": {
+      "queries": 23,
+      "rows": 230,
+      "keyword_match_unseen": 135
+    },
+    "r7_cr_sat_r6": {
+      "queries": 24,
+      "rows": 240,
+      "keyword_match_unseen": 135
+    }
+  },
+  "screening_verdict_counts": {
+    "already_known": 5,
+    "direct_competitor": 0,
+    "off_topic": 246,
+    "related_outside_scope": 81
+  }
+}
