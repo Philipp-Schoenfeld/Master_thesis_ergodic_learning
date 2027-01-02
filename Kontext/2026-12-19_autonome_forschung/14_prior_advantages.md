@@ -74,7 +74,7 @@ Von zehn registrierten Tests in Teil B sprechen zwei für Verfahren mit Netzbahn
 - Registriert und bestätigt: `mix1` gegen `tours16` auf Ringen 0,63 [0,59; 0,75], 19 von 20 Formen.
 - Über alle 60 Formen 0,79 [0,76; 0,88], 43 von 60 (explorativ, p = 0,011 nach nachträglicher Korrektur über 48 Vergleiche).
 - **Grenzen:** Gegen das Netz allein bringt die Tour auf Ringen im Median nichts (1,02), über alle Formen ist der gemischte Pool sogar 3 % schlechter. Ob sie Ausreißer verhindert, ist offen (90-%-Quantil 1,04 [0,72; 1,04]). Auch gegen `tsp_2opt` ist auf Ringen nichts belegt (0,86, p = 0,19 unkorrigiert).
-- **Literatur:** MISO ([2411.02158](https://arxiv.org/abs/2411.02158)) und ProxPI ([2609.00941](https://arxiv.org/abs/2609.00941)) stützen die Idee, den Prior als einen von mehreren Vorschlägen zu nutzen.
+- **Literatur:** MISO ([2411.02158](https://arxiv.org/abs/2411.02158)) nutzt ebenfalls mehrere Startwerte. Die dortige Garantie, nie schlechter als der Standardstart zu sein, gilt für `mix1` nicht, weil unsere 16 Kandidaten über den Löser gekoppelt sind. ProxPI ([2609.00941](https://arxiv.org/abs/2609.00941)) zeigt, dass ein unpassender Prior schaden kann, behandelt aber keinen gemischten Pool.
 
 ### A4 · Im Active Sensing verbessert der gelernte Start den ergodischen Planer mit Sun (Sicherheit: hoch für diesen Vergleich)
 
@@ -97,7 +97,7 @@ Die p-Werte sind nachträglich über alle 48 Vergleiche der [Übersichtstabelle]
 - **Mögliche Erklärung:** Der Zeitrückstand des Netzes gegenüber `tsp_2opt` entspricht bei Adam rund 59 Schritten, bei Sun nur fünf.
 - **Schlechte Fälle:** Über alle 60 Formen liegt das 90-%-Quantil des Fehlers mit Netz bei 3,0 statt 15,4 (`tours16`, 0,9 s) und 3,9 statt 12,1 (3,2 s). Das mitgemessene Intervall des Verhältnisses liegt jeweils ganz unter 1. Es stützt sich nur auf die etwa sechs schwersten Formen. Der größte Einzelfehler ist fast gleich (129 gegen 132 und 81 gegen 88).
 - **Grenze:** Der registrierte Test über alle Formen ist nicht bestanden. Auf Standardformen und Ringen liegt der Median eher auf der Seite der 16 Touren (1,10 bis 1,32, alle offen). Hier gab es nur einen Start je Form. Für eine Hauptaussage bräuchte es neue Formen mit einem Test, der nur die schwierigen Ziele prüft.
-- **Literatur:** Takubo et al. ([2606.17317](https://arxiv.org/abs/2606.17317)) berichten für gelernte Starts ebenfalls weniger sehr schlechte Fälle, in einer anderen Anwendung.
+- **Literatur:** Takubo et al. ([2606.17317](https://arxiv.org/abs/2606.17317)) berichten für gelernte Starts ebenfalls weniger sehr schlechte Fälle, in einer anderen Anwendung und nur beim Abbruch an der ersten zulässigen Lösung.
 
 ## 5 Wo kein Vorteil belegt ist
 

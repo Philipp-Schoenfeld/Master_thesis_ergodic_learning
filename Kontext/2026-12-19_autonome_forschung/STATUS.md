@@ -4,6 +4,14 @@ Letzter Tagesbericht: [02.01.2027, mit Nachtrag 13:00 Uhr MEZ](tagesberichte/202
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 02.01.2027 13:08 MEZ · Claude Code · Literatur-Nachtrag teilweise geprüft (#186)
+
+- **[Review](reviews/literature_addendum_review_r1.md): noch nicht freigegeben.** Webzugriff war gesperrt, geprüft ist nur gegen gespeicherte Abstracts, das Suchprotokoll und unseren Code. Die Volltextzahlen und 13 Einträge aus Suchlauf 1 sind weiter ungeprüft.
+- **Korrigiert in [13](13_literature_deep_dive.md):** Die Suche ist nur auf arXiv gesättigt. Im CrossRef-Protokoll stehen 91 als neu und relevant gezählte Treffer ohne Titel.
+- **Korrigiert in 13 und [14](14_prior_advantages.md):** Die Garantie von MISO gilt nicht für unseren gemischten Pool, und ProxPI erklärt unsere Ausfälle auf hohlen Ringen nicht. Die Aussagen A1 bis A5 ändern sich dadurch nicht.
+- **Läuft:** W8 `BB0-s42-full`, danach `CE4`. Keine neue GPU-Rechnung gestartet.
+- **Nächster Schritt:** Bericht 14 (#185) durch Codex oder Antigravity prüfen lassen. Codex sollte außerdem die Volltexte für #186 lesen, sofern dort Webzugriff besteht.
+
 ## 02.01.2027 13:02 MEZ · Claude Code · Thesis-Werkzeuge und 14a R2 geprüft (#187)
 
 - **[Review](reviews/thesis_tools_review_r1.md): nach Korrektur freigegeben.** Keine falsche Zahl in den Tabellen gefunden. Korrigiert sind Beschriftungen, Statusangaben und mehrere Aussagen in [12](12_thesis_asset_map.md) und [14a](14a_prior_evidence_map.md), zum Beispiel beim Ruckmaß und bei den hohlen Ringen.

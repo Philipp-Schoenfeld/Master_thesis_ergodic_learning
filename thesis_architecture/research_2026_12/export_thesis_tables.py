@@ -1224,8 +1224,8 @@ def build_tab_literature_core_matrix(
         header_rows=header,
         body_rows=body,
         note=(
-            r"Report~13 §§1--7 are independently reviewed; full-text extractions (§§4a--4b), "
-            r"core matrix, and unified bibliography \texttt{13\_thesis\_master.bib} await non-author review. "
+            r"Report~13 §§1--7 are independently reviewed; full-text extractions (§§4a--4b) and the "
+            r"core matrix were cross-checked only against stored abstracts; full-text details await non-author review. "
             r"Every \texttt{\textbackslash cite\{\}} key is verified against \texttt{13\_thesis\_master.bib}."
         ),
         source_rel=["literature_second_pass/core_papers_matrix.csv"],

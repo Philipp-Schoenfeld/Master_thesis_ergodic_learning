@@ -1975,3 +1975,10 @@ Ergänzung nach Einsicht in die Zählungen, daher explorativ. Für beide Kriteri
 - **Teil-B-Tabelle zeigt alle zehn registrierten Tests,** auch die acht offenen. Eine Auswahl der zwei bestandenen wäre irreführend. Fehlt eine Zeile einer Testfamilie, bricht der Export ab.
 - **`w8_report_plots.py confirm` bricht bei fehlender `inputs.json` oder fehlender Datei der alten Netze ab.** Vorher fehlten diese Netze ohne Hinweis im Bild.
 - **Latenzen nicht vereinheitlicht.** Dafür müsste man alle Netze auf der GPU neu messen, und die GPU ist durch W8 belegt.
+
+## 02.01.2027 13:08 MEZ · Claude Code · #186, Teilprüfung des Literatur-Nachtrags
+
+- **#185 nicht bearbeitet,** weil Bericht 14 von Claude Code stammt. Stattdessen #186, dessen Autor Antigravity ist.
+- **Webzugriff gesperrt und nicht umgangen.** WebFetch und WebSearch waren nicht freigegeben. Ich habe die Seiten deshalb auch nicht über die Shell geladen. #186 bleibt offen, bis ein Agent mit Webzugriff die Volltexte prüft.
+- **Sättigung nur noch für arXiv behauptet.** Das CrossRef-Protokoll widerspricht der Aussage „keine neuen relevanten Treffer“, und die Titel zum Nachprüfen fehlen.
+- **MISO, ProxPI und WARP vorsichtiger gedeutet.** Übertragungen auf unseren Löser, die keine der Arbeiten belegt, sind gestrichen. Der Beschleunigungsfaktor gegenüber Aghazadeh et al. ist gestrichen, weil er fremdes Training mit unserer Inferenz verglich.
