@@ -93,6 +93,8 @@
 | **A2** | **Vollständige 5×5-Panels über alle 25 VAL- und 25 CONF25-Formen** (RQ1 AK & RQ2) | [RQ2 VAL](section7a_nonfourier_panels/fig_panel25_rq2_val.png), [RQ2 CONF25](section7a_nonfourier_panels/fig_panel25_rq2_conf25.png), [RQ1 VAL AK](section7a_nonfourier_panels/fig_panel25_rq1_val_ak.png), [RQ1 CONF25 AK](section7a_nonfourier_panels/fig_panel25_rq1_conf25_ak.png) (`2160×2208`) | [08 §13.3](08_rq1_e1_1.md), [10](10_rq2_prior.md) | [geprüft](reviews/section7a_nonfourier_panels_review_r1.md) |
 | **A3** | **Formfamilien, RQ1-Fehlerfälle, alternative Erklärungen & Seed-Stabilität (ICC `0,79`)** | [family_stratification_summary.png](section7a_families_failures/family_stratification_summary.png), [rq1_failure_cases.png](section7a_families_failures/rq1_failure_cases.png), [fig_alternative_explanations.png](section7a_alt_explanations/fig_alternative_explanations.png), [fig_seed_stability_variance.png](section7a_seed_rq2_figures/fig_seed_stability_variance.png) | [variance_decomposition.csv](section7a_seed_rq2_figures/variance_decomposition.csv), [seed_contrast_stability.csv](section7a_seed_rq2_figures/seed_contrast_stability.csv) | [Familien](reviews/section7a_families_failures_review_r1.md), [Alt.](reviews/section7a_alt_explanations_review_r1.md), [Seeds](reviews/section7a_seed_rq2_figures_review_r1.md) |
 | **A4** | **Read-only Archiv-Replay der 9 Cluster-DBs (E1.2)** & Planlücken-Audit (P10/E3.11) | [fig_e1_2_archive_vs_e1_1.png](e1_2_archive_replay/fig_e1_2_archive_vs_e1_1.png), [fig_e311_round_targets_and_negmass.png](plan_gaps_audit/fig_e311_round_targets_and_negmass.png) | [e1_2_vs_e1_1_comparison.csv](e1_2_archive_replay/e1_2_vs_e1_1_comparison.csv), [p10_interpolation_validation.csv](plan_gaps_audit/p10_interpolation_validation.csv) | [E1.2](reviews/e1_2_archive_replay_review_r1.md), [Planlücken](reviews/plan_gaps_audit_review_r1.md) |
+| **T1** | **Deterministische LaTeX-`booktabs`-Tabellen (10 `.tex`-Dateien aus 26 CSVs)** inkl. `pdflatex`+`bibtex`-Prüfung gegen `13_thesis_master.bib` | — (LaTeX-Quellen) | [manifest.json](thesis_assets/latex_tables/manifest.json), [tab_rq1_val_recovery.tex](thesis_assets/latex_tables/tab_rq1_val_recovery.tex), [tab_rq2_ood_and_tours16.tex](thesis_assets/latex_tables/tab_rq2_ood_and_tours16.tex), [tab_literature_core_matrix.tex](thesis_assets/latex_tables/tab_literature_core_matrix.tex) | **ungeprüft** (`export_thesis_tables.py`, Nichtautor-Prüfung offen) |
+| **T2** | **Vorab-Konsistenzprüfung über alle 20 Hauptberichte** (`824` Links `0` defekt, `333` BibTeX-Einträge `pdflatex`-geprüft, Vormerkungen für `99_abschlussbericht.md` nach `09.01.`) | — (Audit-Bericht) | [prefreeze_consistency_checklist.md](thesis_assets/prefreeze_consistency_checklist.md) | **ungeprüft** (`export_thesis_tables.py`, Nichtautor-Prüfung offen) |
 
 ---
 
@@ -112,7 +114,7 @@ Jede Folie trägt genau **eine Kernaussage**, nutzt geprüfte Zahlen und Abbildu
 | **F8** | Wo der Prior wirklich hilft (und wo nicht): Fairness-Test `tours16` + Teil B (`HOLD60`) | [fig_e2_3_ood_overview.png](e2_main/ood_stress/fig_e2_3_ood_overview.png) + `[Part B T1–T3 nach 09.01.]` | [14b](14b_test_plan.md), `[14_prior_advantages.md]` |
 | **F9** | Fehlerfälle ehrlich gezeigt: Hohlringe, TSVEC-Kopplung, Hindernis-Artefakt | [fig_e2_3_ood_failure_cases.png](e2_main/ood_stress/fig_e2_3_ood_failure_cases.png), [e2_7/tsvec_diag/curves.png](e2_7/tsvec_diag/curves.png) | [09](09_e2_7.md), [14b §2](14b_test_plan.md) |
 | **F10** | Architekturstudie (W8): Screening vs. Volltrainings (`BB0`, `CE4`, `BB2`) auf CONF25 | [fig_w8_axis_overview.png](w8/axis_report/fig_w8_axis_overview.png) + `[W8 CONF25 nach 09.01.]` | [07](07_architecture_study.md) |
-| **F11** | Stand der Forschung & ehrliche Neuheit (138 Quellen, 20/25 Volltexte) | — (Positionierungs-Tabelle) | [13 §4–§7](13_literature_deep_dive.md) |
+| **F11** | Stand der Forschung & ehrliche Neuheit (333/138 Quellen, 21/25 Volltexte) | — (Positionierungs-Tabelle) | [13 §4–§7](13_literature_deep_dive.md), [13_thesis_master.bib](13_thesis_master.bib) |
 | **F12** | Validierung früherer Aussagen (RQ3, C1–C30): Was hielt stand, was fiel? | [fig_c18_c30_audit.png](teachers_c18_c30/fig_c18_c30_audit.png) | [05](05_rq3_reanalysis.md), [99 §5](99_abschlussbericht.md) |
 | **F13** | Empfehlungen für die Thesis-Argumentation & Grenzen | — (Rahmung + Grenzen) | [99 §8, §11](99_abschlussbericht.md) |
 | **F14** | Offene Punkte & konkrete Entscheidungen von Philipp (Metrik, Cluster, Merge) | — (Entscheidungs-Tabelle) | [99 §11](99_abschlussbericht.md) |
@@ -125,5 +127,7 @@ Jede Folie trägt genau **eine Kernaussage**, nutzt geprüfte Zahlen und Abbildu
 $env:PYTHONPATH = "thesis_architecture"
 .venv\Scripts\python.exe thesis_architecture\research_2026_12\audit_thesis_assets.py `
   --check_doc Kontext\2026-12-19_autonome_forschung\12_thesis_asset_map.md --strict_doc
-.venv\Scripts\python.exe -m pytest thesis_architecture\research_2026_12\tests\test_thesis_assets.py -v
+.venv\Scripts\python.exe thesis_architecture\research_2026_12\export_thesis_tables.py --compile_check
+.venv\Scripts\python.exe -m pytest thesis_architecture\research_2026_12\tests\test_thesis_assets.py `
+  thesis_architecture\research_2026_12\tests\test_export_thesis_tables.py -v
 ```

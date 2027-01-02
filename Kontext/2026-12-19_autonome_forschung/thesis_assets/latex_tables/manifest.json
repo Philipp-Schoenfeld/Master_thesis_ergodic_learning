@@ -1,0 +1,140 @@
+{
+  "audit_summary": {
+    "master_bib_entries": 333,
+    "n_broken_links": 0,
+    "n_missing_core_bib_keys": 0,
+    "n_reports_scanned": 20,
+    "n_stale_findings": 7,
+    "total_relative_links": 830,
+    "w8_cluster_tsv_rows": 15
+  },
+  "compile_check": {
+    "bibtex_warnings": [],
+    "ok": true,
+    "pdf_bytes": 326286,
+    "ran": true,
+    "undefined_citations": [],
+    "undefined_references": []
+  },
+  "n_tables": 10,
+  "out_dir": "Kontext/2026-12-19_autonome_forschung/thesis_assets/latex_tables",
+  "research_dir": "Kontext/2026-12-19_autonome_forschung",
+  "sources": {
+    "e1_1f_reviewed/agreement.csv": {
+      "bytes": 1844,
+      "sha256": "7357f1358190ac44e43fe7e84ef4c7bcf5b09169c249e45a4cb093dd660928d3"
+    },
+    "e1_1f_reviewed/recovery_rounds.csv": {
+      "bytes": 51350,
+      "sha256": "5e59f0052d6b972a0b5dfa24bf3612c659dfd126684d6cfa313964f0ff11be1b"
+    },
+    "e1_6_sun_conf/f_sun_rmdt.csv": {
+      "bytes": 1998,
+      "sha256": "26df7adf1568d7dc78870b3832f2a8eab1eabe8acb96651372bedb459eaf6061"
+    },
+    "e2_7/conf_residual.csv": {
+      "bytes": 3789,
+      "sha256": "52f2b9253f1a70501d1f38cb437fdc9619f2983ff11cb6fdaee534293595dd2e"
+    },
+    "e2_7/e21t/e21t_residual.csv": {
+      "bytes": 16658,
+      "sha256": "1ed7d7e9660136be7099583806bc5906f2a4130410d82ae0de82c1acfe4a38fb"
+    },
+    "e2_main/conf/exploratory.csv": {
+      "bytes": 97903,
+      "sha256": "0ab7bc96b8ad4d933f8cf2783f6a18d1fd885e95eeab5b4677cdfa76af5be140"
+    },
+    "e2_main/conf/primary.csv": {
+      "bytes": 2679,
+      "sha256": "a577f14226647dff2b9878e4d8adab1265596184b806ed658e43aac4a2bb8fe5"
+    },
+    "e2_main/obstacles_val/primary.csv": {
+      "bytes": 1343,
+      "sha256": "103c75f1c1b55c65952aab8bab8faf28e13f3aef4e653f9c94b8c3b7b70b955a"
+    },
+    "e2_main/ood_stress/primary.csv": {
+      "bytes": 1695,
+      "sha256": "ffd44425edd9af35ebbb2306e4a2ad2bf99ceb011a7694f9ebfbb10c65accaa1"
+    },
+    "e2_main/val/exploratory.csv": {
+      "bytes": 201292,
+      "sha256": "f9830f83e559d0389f2a2a1b60d6f3ba3d361c7e8490a0f441d6f86275e63db3"
+    },
+    "e2_main/val/primary.csv": {
+      "bytes": 2698,
+      "sha256": "85cd27ee749100b47586cf5a4240e83fd845a3679ac5ab7a855909f27a18bc0c"
+    },
+    "literature_second_pass/core_papers_matrix.csv": {
+      "bytes": 15961,
+      "sha256": "3ca238787600318caea8b4000855937c62136422b5315ba45d7898f71de117fb"
+    },
+    "plan_gaps_audit/rq2_smoothness_ratios.csv": {
+      "bytes": 654858,
+      "sha256": "26be3c42129d82174904bf358d9e3b149dd2e2758eaf1ff1dc71b5e5700d84b6"
+    },
+    "prior_advantages/tour_pool/regimes_obstacles.csv": {
+      "bytes": 72079,
+      "sha256": "4c6a9a7e84f83243ce78167eb413bcb3548bd3f5ac9e07fc36e28d57fd20d6d8"
+    },
+    "prior_advantages/tour_pool/regimes_stress.csv": {
+      "bytes": 17833,
+      "sha256": "33c79154d8b0d1d559758bbf3ceecd6a150821134c4497112e287a339439a2b5"
+    },
+    "prior_advantages/tour_pool/regimes_stress_families.csv": {
+      "bytes": 71777,
+      "sha256": "87e2f19e006dac1faf7450c8c28db099b7c6dd9f04843bc42432f8437a967dcf"
+    },
+    "rq1_combined_e19/recovery_distance.csv": {
+      "bytes": 31780,
+      "sha256": "e3bb491fcc5d1e2b6628976fa42f798b69d084f87a728e38ed7f773002ae8973"
+    },
+    "rq1_combined_e19/recovery_rounds.csv": {
+      "bytes": 51518,
+      "sha256": "47c444095a9bb8ab740858a09d06252e437c31d334f7c2231d2de3077ee2df40"
+    },
+    "runs/e1_6_conf/analysis/stats/f1_raw.csv": {
+      "bytes": 1058,
+      "sha256": "5e6136b59cc96fa4d9336ae911102888c56fc15a4cad1933f9f8cd42661065dd"
+    },
+    "runs/e1_8_gpmi_conf/analysis/gpmi_conf/e18_conf_primary.csv": {
+      "bytes": 3688,
+      "sha256": "c6aaa8c4eea0737404af17a3f0e23e035fedd9a04107109afbe78739dae46630"
+    },
+    "runs/e1_9_smc_tsp_conf/analysis/smc_tsp_conf/e19_conf_families.csv": {
+      "bytes": 6646,
+      "sha256": "8a842299b11333dcd402eb07a3d978d8e18c72ab89635e3cf1aedc68a8a31a2c"
+    },
+    "w6/v1_conf/v1_primary.csv": {
+      "bytes": 1838,
+      "sha256": "2c35c9bd8d119a4fa82e1bf3eca3eeed550e309de1564f2d89ca7c1fc768ac92"
+    },
+    "w6/v2_conf/v2_primary.csv": {
+      "bytes": 2236,
+      "sha256": "84c73994481bc3f20f0410bd0dad35d12857d786a9209f08172dedc39a11e7e9"
+    },
+    "w6/v3_val/v3_primary.csv": {
+      "bytes": 2242,
+      "sha256": "67529e5d028c785619ce5bf7a5ba33160adbb6ff41d7d1cb0ac4c3419fc135f4"
+    },
+    "w8/axis_report/axis_full_table.csv": {
+      "bytes": 9641,
+      "sha256": "84796e94b507fef28db54ec258e283de435ccbe59dbe7c0ba9c93fdc01b53a83"
+    },
+    "w8/screen/screen_table.csv": {
+      "bytes": 5015,
+      "sha256": "817727e7d6a47309f9a6e54176c7d2f7b6546d1c5b8a1461c1d24dfa6783a1a2"
+    }
+  },
+  "tables": [
+    "tab_rq1_val_recovery.tex",
+    "tab_rq1_conf25_contrasts.tex",
+    "tab_rq1_info_metrics.tex",
+    "tab_rq2_raw_and_anytime.tex",
+    "tab_rq2_smoothness_and_tsvec.tex",
+    "tab_rq2_ood_and_tours16.tex",
+    "tab_w6_variants.tex",
+    "tab_w8_screening.tex",
+    "tab_literature_core_matrix.tex",
+    "tab_prefreeze_report_audit.tex"
+  ]
+}

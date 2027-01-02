@@ -1,0 +1,30 @@
+\documentclass[11pt,a4paper]{article}
+\IfFileExists{geometry.sty}{\usepackage[margin=1.8cm]{geometry}}{%
+  \setlength{\textwidth}{17cm}\setlength{\oddsidemargin}{-0.5cm}%
+  \setlength{\textheight}{24cm}\setlength{\topmargin}{-1cm}}
+\IfFileExists{booktabs.sty}{\usepackage{booktabs}}{%
+  \newcommand{\toprule}{\hline}%
+  \newcommand{\midrule}{\hline}%
+  \newcommand{\bottomrule}{\hline}%
+  \def\cmidrule(##1)##2{\cline{##2}}}
+\IfFileExists{infwarerr.sty}{\usepackage{graphicx}}{\newcommand{\resizebox}[3]{##3}}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\providecommand{\url}[1]{\texttt{#1}}
+\begin{document}
+\section*{Auto-Generated Thesis Tables Verification}
+\input{tab_rq1_val_recovery.tex}
+\input{tab_rq1_conf25_contrasts.tex}
+\input{tab_rq1_info_metrics.tex}
+\input{tab_rq2_raw_and_anytime.tex}
+\input{tab_rq2_smoothness_and_tsvec.tex}
+\input{tab_rq2_ood_and_tours16.tex}
+\input{tab_w6_variants.tex}
+\input{tab_w8_screening.tex}
+\input{tab_literature_core_matrix.tex}
+\input{tab_prefreeze_report_audit.tex}
+\bibliographystyle{plain}
+\bibliography{13_thesis_master}
+\end{document}
