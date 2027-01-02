@@ -92,6 +92,7 @@ Gemessene Gesamtzeit mit Adam und N = 16, Median über zehn VAL-Formen mit einem
 | unet630 / old500 | 0,83 / 0,84 s | 0,90 / 0,91 s | 1,09 / 1,09 s | 2,09 / 2,12 s |
 
 - **dit630 gegen Strahlen:** Das Netz mit 100 Schritten braucht 0,69 s, Strahlen mit 500 Schritten 1,42 s. Trotz halber Zeit ist der Fehler des Netzes im Median beim 0,77-Fachen (besser auf 6 von 10 Formen). Das ist ein Hinweis, kein Nachweis.
+- **Hinweis vom 02.01.2027:** Rund 0,24 s der 0,27 s von `tsp_fill` kommen von einem exakten Verfahren in reinem Python. Mit 2-opt dauert die Tour 0,012 s. Zeitvergleiche gegen `tsp_fill` in diesem Bericht fallen deshalb zu günstig für das Netz aus. Außerdem sind die 16 Kandidaten von `tsp_fill` Kopien einer Tour ([14b](14b_test_plan.md), Prüfung offen).
 - **dit630 gegen `tsp_fill`:** ähnliche Medianzeit bei 100 Schritten, Fehler im Median beim 0,67-Fachen (7 von 10 Formen). Beide Fehlerverhältnisse gelten für E_arclen und den besten von 16 Kandidaten. Die 95-%-Intervalle betragen [0,47 bis 1,20] und [0,44 bis 1,09] (`e2_main/val/timing_error.csv`).
 - **unet630 und old500** benötigen ohne Optimierung 0,83 bzw. 0,84 s für die gesamte Pipeline. In dieser Zeit schafft `tsp_fill` im Median bereits 100 Adam-Schritte.
 - Ein Zeitvergleich bis 1,5 × R* ist wegen der Sättigung nicht möglich.

@@ -4,6 +4,15 @@ Letzter Tagesbericht: [01.01.2027, 07:00 Uhr MEZ](tagesberichte/2027-01-01.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 02.01.2027 06:42 MEZ · Claude Code · Testauswahl zu den Stärken des Priors: bisheriger Gegner war zu schwach
+
+- **Wichtigster Befund (#174, explorativ, Prüfung offen):** Die einfache Tour `tsp_fill` war in unseren Vergleichen aus zwei Gründen zu schwach. Rund 0,24 s ihrer 0,27 s kamen von langsamem Python-Code, und ihre 16 Kandidaten waren fast gleiche Kopien. Gegen 16 verschiedene, schnelle Touren bleibt dem Netz auf VAL bei E_arclen ein Vorsprung von rund 10 %, der nicht gesichert ist. Bei E_param bleibt ein früher Vorteil.
+- **Folge:** Die Aussage „mit schneller Inferenz schlägt das Netz `tsp_fill` bei gleicher Zeit“ wird zurückgezogen. Hinweise stehen in `10`, `14a` und `99`. Der deutliche Vorteil gegen Strahlen bleibt.
+- **Läuft auf der CPU, Ende gegen 06:50 Uhr:** dieselbe Prüfung für Hindernisse und die 126 Stressformen. Die Entscheidungsregel steht seit 06:28 Uhr in `decisions.md`.
+- **Plan ([14b](14b_test_plan.md)):** Rang 1 sind Hindernisse auf neuen Formen, Rang 2 der teure Löser Sun, Rang 3 neue Formen nach Schichten. Teil B braucht höchstens 6 statt 45 GPU-Stunden. Der Rest geht an W8.
+- **W8 (#147), läuft:** `BB0` Seed 42 bei rund 30 700 von 119 880 Schritten, unverändert schnell.
+- **Nächster Schritt:** Prüfung auswerten und Rangliste abschließen. Codex setzt vor 22:00 Uhr die W8-Kürzung um (#178).
+
 ## 02.01.2027 06:12 MEZ · Claude Code · Zweite Literatursuche abgeschlossen und mit der ersten zusammengeführt
 
 - **Literatur (#172, #173), zusammengeführt, Prüfung offen ([Bericht 13](13_literature_deep_dive.md)):** Die beiden Suchen ergeben zusammen 123 Arbeiten, 16 davon fanden beide. Mit 10 Nachträgen enthält die [Literaturdatei](13_literature.bib) 133 Einträge. Gelesen sind nur Metadaten und Abstracts.

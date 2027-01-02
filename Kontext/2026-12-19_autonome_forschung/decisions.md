@@ -1821,3 +1821,25 @@ W8-Stunden aus dem gemessenen Median s/Update (`BB0` 0,64, `CE4` 0,185, `BB2` 0,
 3. **Keine Umgehung:** WebSearch und WebFetch waren nicht freigegeben. Volltexte wurden deshalb nicht auf anderem Weg geladen und sind als ungelesen markiert.
 4. **Neuheitsaussage:** Die Fassung „existiert keine Arbeit“ aus Suchlauf 1 wird ersetzt durch „wir fanden keine Arbeit“, mit dem Vorbehalt, dass MUFM-RPL noch nicht gelesen ist.
 5. **Literaturdatei:** Bei doppelten Einträgen gilt die Fassung von Antigravity, gekürzte Autorenlisten kommen aus den API-Daten. Zwei NeurIPS-Angaben sind als unbestätigt markiert.
+
+## 02.01.2027 06:28 MEZ · Claude Code #174 · Fairness-Prüfung vor der Testauswahl: vielfältiger Touren-Pool (Regel vor Sicht auf Hindernis- und Stress-Werte)
+
+**Anlass:** In allen N = 16-Vergleichen besteht der `tsp_fill`-Pool aus einer einzigen Tour mit 0,01 Rauschen. Außerdem entfallen rund 0,24 s seiner 0,27 s auf ein exaktes 12-Punkte-Programm in reinem Python. Beides begünstigt das Netz.
+
+**Neuer Gegner `tours16`** (`research_2026_12/tour_pool.py`): gleiche Tourregel, aber 16 verschiedene Touren (Kandidat 0 unverändert, sonst Dichte mal log-normales Zellrauschen 0,5 und Mindestabstand aus [0,07; 0,15]) und 2-opt statt exakter Lösung. Die Parameter wurden vor der ersten Auswertung gesetzt und werden nicht angepasst.
+
+**Schon gesehen:** der hindernisfreie VAL-Zwischenstand (28 von 75 Zellen). Für ihn gilt die Regel nicht blind. **Noch nicht gesehen:** Hindernisse und Stress-126.
+
+**Regel:** Ein Regime geht als Stärke des Priors in eine Bestätigung, wenn `dit630` dort auch `tours16` schlägt, bei gleicher Schrittzahl (Adam 25 oder 100, N = 16):
+- Stress-126: 95-%-Intervall des gepaarten `E_arclen`-Faktors über 42 Einheiten (Familie × Instanz) ganz unter 1.
+- Hindernisse (4 Layouts, VAL): 95-%-Intervall des Win-Scores (wie `F-OBS`) ganz über 0.
+
+Sonst wird der bisherige Vorteil als mögliche Folge der Pool-Vielfalt gekennzeichnet und nicht als Hauptaussage bestätigt. Alles ist explorativ, nur CPU, mit gespeicherten Netzkandidaten. `E_param`, Länge, Ruck und Zulässigkeit werden mitberichtet.
+
+## 02.01.2027 06:42 MEZ · Claude Code #174 · Review von 14a, Rangliste der Tests und GPU-Budget
+
+1. **14a muss überarbeitet werden** ([Review](reviews/prior_evidence_map_review_r1.md)). Die Zahlen stimmen. Der Zeitvergleich V-2 entfällt, weil `tsp_fill` rund 0,24 s in einem exakten Python-Verfahren verbrachte. Die N = 16-Vorteile gegen `tsp_fill` sind vorläufig.
+2. **Pflichtgegner ab jetzt:** `tours16` und `tsp_fill` mit 2-opt.
+3. **Rangliste ([14b](14b_test_plan.md)):** T1 Hindernisse auf CONF25, T2 Sun, T3 neue Formen nach Schichten (HOLD60), T4 gemischter Pool als Zusatzarm, T5 viele Dichten gleichzeitig. Die Reihenfolge gilt vorbehaltlich der laufenden CPU-Prüfung.
+4. **GPU-Budget Teil B: höchstens 6 h statt 45 h.** Der frei gewordene Platz geht zuerst an `BB2`, dann an S7.
+5. **Auswertungsdetail:** Der Zeitvergleich lief zuerst mit den Grenzen 0,30, 0,45 und 0,60 s. Bei 0,45 s verfehlte das Netz seinen 100-Schritte-Punkt um 4 ms und wurde mit 50 Schritten gewertet. Das benachteiligte das Netz. Berichtet werden deshalb 0,33 und 0,60 s, wo die Arme ähnlich viel Zeit nutzen. Diese Änderung geschah nach Sicht auf die Werte.

@@ -262,6 +262,8 @@ Gemessen auf zehn VAL-Formen, beschreibend. (geprüft)
 | dit630 mit 100 gegen Strahlen mit 500 Adam-Schritten | 0,69 gegen 1,42 s | 0,77 [0,47; 1,20], besser auf 6 von 10 |
 | dit630 mit 25 gegen `tsp_fill` mit 100 Sun-Schritten | 1,20 gegen 3,70 s | 0,56, besser auf 10 von 10 |
 
+**Einschränkung vom 02.01.2027 (Prüfung offen):** `tsp_fill` war hier unnötig langsam. Mit einem schnelleren Tourverfahren (2-opt) braucht es vor der Optimierung geschätzt 0,04 statt 0,27 s. Bei gleicher Zeit ist mit Adam dann kein Vorteil des Netzes bei E_arclen mehr gesichert. Außerdem sind die 16 Kandidaten von `tsp_fill` fast gleiche Kopien. Gegen 16 verschiedene Touren schrumpft der Vorteil auf VAL auf rund 10 % und ist nicht gesichert ([14b](14b_test_plan.md)). Ob das auch die Ergebnisse zu Hindernissen und Stressformen betrifft, wird gerade geprüft.
+
 Sechzehn Bahnen kosten bei dit630 0,36 s, bei den U-Nets 0,83 bis 0,84 s. **Je langsamer der Löser, desto eher rechnet sich das Netz.** Bei Adam ist eine Zeitersparnis bei gleicher Qualität nicht belegt, bei Sun ist der Vorsprung deutlich.
 
 ### 4.4 Bleibt die Bahn glatt?
