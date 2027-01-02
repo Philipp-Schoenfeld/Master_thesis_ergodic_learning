@@ -1,5 +1,7 @@
-"""Offline tests for lit_search.py and lit_compile.py (no network access)."""
+"""Offline tests for lit_search.py, lit_compile.py, 13_literature.bib and core_papers_matrix.csv."""
+import csv
 import json
+import re
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -8,6 +10,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import lit_compile  # noqa: E402
 import lit_search  # noqa: E402
+
+RESEARCH_DIR = Path(__file__).resolve().parents[3] / "Kontext" / "2026-12-19_autonome_forschung"
 
 FEED = """<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
 <entry><id>http://arxiv.org/abs/2601.00001v2</id><title>Ergodic
@@ -75,3 +79,54 @@ def test_merge_keeps_first_completes_authors_and_makes_keys_unique(tmp_path):
     assert set(lit_compile.bib_records(out)) == {"2601.00001", "2601.00002", "no identifier here"}
     assert "Cy, C." in text and "others" not in text and "% section" not in text
     assert "@book{b," in text and "@misc{bx," in text
+
+
+def test_merged_bib_and_core_matrix_integrity():
+    bib_path = RESEARCH_DIR / "13_literature.bib"
+    matrix_path = RESEARCH_DIR / "literature_second_pass" / "core_papers_matrix.csv"
+    bib = bib_path.read_text(encoding="utf-8")
+    entries = [e for e in re.split(r"\n(?=@)", bib.strip()) if e.startswith("@")]
+    assert len(entries) >= 138
+    keys, dois, arxivs = set(), set(), set()
+    for entry in entries:
+        m = re.match(r"@(\w+)\{([^,]+),", entry)
+        assert m is not None, f"Malformed BibTeX header: {entry[:60]}"
+        key = m.group(2).strip()
+        assert key not in keys, f"Duplicate BibTeX key: {key}"
+        keys.add(key)
+        for field in ("author", "title", "year"):
+            assert re.search(rf"\b{field}\s*=", entry, re.I), f"Missing {field} in {key}"
+        assert re.search(r"\b(url|doi|eprint)\s*=", entry, re.I), f"Missing link/id in {key}"
+        am = re.search(r"\bauthor\s*=\s*\{([^\}]*)\}", entry, re.I | re.S)
+        assert am is not None
+        assert not re.search(r"\bet al\.|\band others\b", am.group(1), re.I), f"Truncated author in {key}"
+        dm = re.search(r'\bdoi\s*=\s*[{"]([^}"]+)', entry, re.I)
+        if dm:
+            d = dm.group(1).strip().lower()
+            assert d not in dois, f"Duplicate DOI {d} in {key}"
+            dois.add(d)
+        xm = re.search(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})", entry, re.I)
+        if xm:
+            x = xm.group(1)
+            assert x not in arxivs, f"Duplicate arXiv ID {x} in {key}"
+            arxivs.add(x)
+
+    required_cols = {
+        "bib_key", "year", "venue", "cluster", "read_depth", "claim",
+        "baselines", "metrics", "tests", "prior_benefit_evidence", "adopt_or_limit", "url",
+    }
+    valid_depths = {"full_text", "web_summary_plus_abstract", "abstract_only"}
+    with matrix_path.open(encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    assert len(rows) >= 25
+    assert required_cols.issubset(rows[0].keys())
+    seen_matrix_keys = set()
+    for row in rows:
+        bk = row["bib_key"].strip()
+        assert bk in keys, f"Matrix bib_key missing from 13_literature.bib: {bk}"
+        assert bk not in seen_matrix_keys, f"Duplicate bib_key in core_papers_matrix.csv: {bk}"
+        seen_matrix_keys.add(bk)
+        assert row["read_depth"] in valid_depths, f"Unexpected read_depth for {bk}"
+        assert row["url"].startswith("https://"), f"Invalid URL for {bk}"
+        for col in required_cols:
+            assert row[col].strip(), f"Empty column {col} for {bk}"

@@ -2,7 +2,7 @@
 
 - **Stand:** 02.01.2027 (Nachtrag 07:30 Uhr) · **Autoren:** Claude Code (#173, §§1–7) / Antigravity (Nachtrag `r7`-Quellensättigung & 10-Volltexte-Extraktion §4a) · **Prüfung:** Suchlauf 2, Zusammenführung, 10 Kernarbeiten und Neuheitsaussage [unabhängig geprüft](reviews/literature_deep_dive_review_r1.md) (Antigravity, 02.01.2027); Nachtrag §4a + `r7`-Sättigung (Antigravity) und 13 Einträge aus Suchlauf 1 bleiben zur Nichtautor-Prüfung (Codex/Claude Code) offen (§8).
 - **Grundlage:** [Suchlauf 1, Antigravity](13_literature_antigravity_search.md) und Suchlauf 2, Claude Code ([Protokoll und Anfragen](literature_second_pass/)). Der Bestand aus [03_related_work.md](03_related_work.md) wird nicht wiederholt.
-- **Literaturdatei:** [13_literature.bib](13_literature.bib) mit **138** Einträgen (133 aus beiden Läufen + 5 per CrossRef/arXiv verifizierte Nachverfolgungs-Einträge aus den gelesenen Volltexten).
+- **Literaturdatei:** [13_literature.bib](13_literature.bib) mit **138** Einträgen (133 aus beiden Läufen + 5 per CrossRef/arXiv verifizierte Nachverfolgungs-Einträge aus den gelesenen Volltexten; `bibtex`-Prüfung mit `0` Fehlern und `0` Warnungen, `138/138` Einträge mit verifiziertem Link/DOI/arXiv). Strukturierte Extraktionsmatrix der 25 Kernarbeiten (Anspruch, Gegner, Metriken, Tests, Prior-Evidenz, Übernahme/Grenze, Lesetiefe): [core_papers_matrix.csv](literature_second_pass/core_papers_matrix.csv).
 - **Lesetiefe:** Für **10 arXiv-Kernarbeiten** (Abschnitt 4a: `Aghazadeh 2026`, `MADP`, `Baeuerle 2025`, `WARP`, `MISO`, `GLENS`, `ProxPI`, `Takubo 2026`, `Jakkala 2026`, `Ibrahimzade 2026`) wurden am 02.01.2027 die vollständigen PDF-Volltexte gelesen und strukturiert extrahiert. Für die vier IEEE-Schranken-Arbeiten (`MUFM-RPL`, `Ghasemi`, `Malekzadeh`, `Yin`) sowie alle übrigen Einträge liegen ausschließlich Metadaten und Abstracts vor.
 
 ## 1. Kurzfassung
@@ -133,7 +133,7 @@ Alle zehn offen zugänglichen arXiv-Volltexte (PDFs) aus den Abschnitten 4 und 5
 | Waterberry Farms 2023, [2305.06243](https://arxiv.org/abs/2305.06243) | Benchmark, der Planer und Belief-Modell gemeinsam bewertet | Anker für die Trennung nach Kernel (RBF, AK) |
 | Joshi et al. 2020 [2006.07054](https://arxiv.org/abs/2006.07054); Seo et al. 2026 [DOI](https://doi.org/10.1109/access.2026.3717897) | Übertragung neuronaler Tourenplaner auf andere Größen; gelernte Scanreihenfolge plus 2-opt | Ein gelernter Tourenplaner wäre der natürliche Gegner von `tsp_fill`. Nicht getestet |
 
-Die Extraktion zu den 22 Arbeiten, die nur Suchlauf 1 fand, steht dort in Abschnitt 3. Alle übrigen Arbeiten stehen nur in der Literaturdatei.
+Die Extraktion zu den 22 Arbeiten, die nur Suchlauf 1 fand, steht dort in Abschnitt 3. Eine maschinenlesbare Gesamtextraktion über die 25 wichtigsten Kernarbeiten (inkl. der 10 Volltexte aus §4a, der 4 Schranken-Wettbewerber sowie ergänzend webgeprüfter Kennzahlen für `DARE` (`563 ± 71 m` vs. `TARE Local 558 ± 67 m`, `54 %` Einzelsiege über 100 Karten), `Ekşi & Kumbasar` (`8,8 → 5,9` SCP-Schritte ohne Konvergenzabbruch gegen Gerade), `Clarity-SVGD` und `Zheng T-RO` mit expliziter Spalte `read_depth`) liegt in [core_papers_matrix.csv](literature_second_pass/core_papers_matrix.csv). Alle übrigen Arbeiten stehen nur in der Literaturdatei.
 
 ## 6. Folgerungen für die Tests (#174, #175)
 
