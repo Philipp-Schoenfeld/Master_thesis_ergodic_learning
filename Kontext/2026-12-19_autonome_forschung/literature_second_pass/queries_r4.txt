@@ -1,0 +1,20 @@
+# Round 4: every round 1-3 query that ended with an error, rebuilt from search_log.csv
+guidance | best-of-N AND trajectory AND diffusion AND selection
+guidance | inference-time scaling AND planning AND diffusion
+guidance | test-time AND guidance AND trajectory diffusion AND cost
+ipp2 | adaptive sampling AND mobile robot AND learned policy AND baseline
+ipp2 | Bayesian experimental design AND amortized AND policy
+ipp2 | Bayesian optimization AND path AND robot AND continuous
+ipp2 | environmental monitoring AND diffusion model AND path planning
+ipp2 | informative path planning AND flow matching
+ipp2 | informative path planning AND imitation learning
+ipp2 | informative path planning AND survey
+ipp2 | next-best-view AND diffusion
+ipp2 | nonmyopic AND informative planning AND learned
+neural_tsp2 | correlated orienteering problem
+neural_tsp2 | density AND traveling salesman AND continuous line AND drawing
+neural_tsp2 | space-filling curve AND density AND path
+neural_tsp2 | traveling salesman AND neural AND classical heuristics AND comparison
+smooth | B-spline AND policy AND action representation
+smooth | B-spline control points AND generative AND motion planning
+warm3 | neural warm start AND quadratic program

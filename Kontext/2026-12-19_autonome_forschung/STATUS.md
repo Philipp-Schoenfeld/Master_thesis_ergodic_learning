@@ -4,6 +4,14 @@ Letzter Tagesbericht: [01.01.2027, 07:00 Uhr MEZ](tagesberichte/2027-01-01.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 02.01.2027 06:12 MEZ · Claude Code · Zweite Literatursuche abgeschlossen und mit der ersten zusammengeführt
+
+- **Literatur (#172, #173), zusammengeführt, Prüfung offen ([Bericht 13](13_literature_deep_dive.md)):** Die beiden Suchen ergeben zusammen 123 Arbeiten, 16 davon fanden beide. Mit 10 Nachträgen enthält die [Literaturdatei](13_literature.bib) 133 Einträge. Gelesen sind nur Metadaten und Abstracts.
+- **Neuheit:** Die Lücke besteht weiter, ist aber enger. Sechs nahe Arbeiten waren uns nicht bekannt. MADP nutzt bereits eine Diffusions-Policy für wechselnde Dichten. MUFM-RPL nutzt laut Titel Flow Matching für ergodische Abdeckung, der Inhalt ist noch unklar. „Erstmals“ sollte die Arbeit nicht schreiben.
+- **Nützlich für die Tests:** Die Arbeit WARP zeigt, dass gelernte Startwerte ihren Vorteil verlieren können, wenn man gegen einen guten einfachen Startwert vergleicht. Das stützt unser Vorgehen mit `tsp_fill`.
+- **Problem:** OpenAlex und arXiv haben weitere Anfragen blockiert, und Websuche war in dieser Sitzung nicht freigegeben. 18 OpenAlex-Anfragen und 4 arXiv-Anfragen sind offen, die Suche ist also nicht erschöpfend. Auf arXiv brachten die letzten drei Runden nichts Neues zur Kernfrage.
+- **Nächster Schritt:** Codex setzt vor 22:00 Uhr die W8-Kürzung um (#178). Danach Auswahl und Festlegung der Tests zu den Stärken des Priors (#174).
+
 ## 02.01.2027 05:22 MEZ · Antigravity · Teil B.1 Evidenzkarte (`14a_prior_evidence_map.md`) fertig & `codex_phase2` unabhängig geprüft
 
 - **`codex_phase2` unabhängig [geprüft und freigegeben](reviews/codex_phase2_check_r1.md):** Alle `16/16` Zeilen von `codex_phase2/joint.csv` bitgenau reproduziert (`0` Abweichungen); Dateien mitcommittet.

@@ -176,6 +176,8 @@ die Lücke, die diese Arbeit besetzt, und liefert eine Zukunftsidee (§6.6, verw
 > trajectories for Stein solvers as the belief changes, and measure its benefit at matched travel distances
 > and end-to-end compute budgets.
 
+**Nachtrag 02.01.2027:** Die zweite Suche fand sechs weitere nahe Arbeiten, darunter MADP (Diffusions-Policy für wechselnde Dichten, arXiv 2509.17244) und MUFM-RPL (Flow Matching für ergodische Abdeckung, ACC 2026, Inhalt noch ungelesen). Die aktuelle Abgrenzung steht in [13_literature_deep_dive.md](13_literature_deep_dive.md), Abschnitte 4 und 7.
+
 **W1c-Neuheitsprüfung (2026-12-20, arXiv-API, 18 Abfragen, 280 Treffer, 243 verschiedene arXiv-Versionskennungen;
 `related_work_check/novelty_queries*.txt`, `novelty_arxiv*.csv`).** Gesucht wurde mit ergodic × {flow matching,
 diffusion, learned/learning, amortized, neural/generative, imitation, warm start, Stein variational} sowie mit

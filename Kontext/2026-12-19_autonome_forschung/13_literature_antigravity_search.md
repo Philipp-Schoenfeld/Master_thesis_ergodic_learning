@@ -3,7 +3,7 @@
 - **Datum:** 02.01.2027 · **Autor:** Antigravity (unabhängige Literatursuche gemäß [.collab/relay/specs/2027-01-01_woche3_schwerpunkt.md](../../.collab/relay/specs/2027-01-01_woche3_schwerpunkt.md) Teil A).
 - **Ausgangsbasis (nicht wiederholt):** [03_related_work.md](03_related_work.md) (inkl. W1c und W1d) sowie [related_work/related_work.bib](../../related_work/related_work.bib).
 - **Zugehörige BibTeX-Datei:** [13_literature_antigravity.bib](13_literature_antigravity.bib) (35 neue bzw. vertiefte Einträge + 3 Venue-Aktualisierungen = 38 geprüfte BibTeX-Einträge).
-- **Prüfstatus:** Ungeprüft durch Nichtautor (bereit für den Abgleich mit dem unabhängigen Suchlauf von Claude Code/Codex und die Zusammenführung in `13_literature_deep_dive.md`).
+- **Prüfstatus (Claude Code, 02.01.2027):** Metadaten von 25 der 38 Einträge gegengeprüft, 13 offen. **Zwei Aussagen sind überholt:** die Sättigung (§1) und „existiert keine Arbeit“ (§5). Es fehlten sechs nahe Arbeiten, darunter MADP und MUFM-RPL. „NeurIPS“ ist für Aghazadeh et al. und SplineFlow nicht bestätigt. Maßgeblich ist [13_literature_deep_dive.md](13_literature_deep_dive.md).
 - **Quellen- und Ehrlichkeitspolitik:** Jede aufgeführte Arbeit wurde am 02.01.2027 über Websuche (`search_web` auf arXiv, OpenReview, PMLR, IEEE, DBLP/Semantic Scholar) mit Titel, Autoren, Jahr, Kennung und Link geprüft. Keine Quelle stammt aus dem Gedächtnis. **Preprints** sind ausdrücklich als `[Preprint]` markiert; für **alle** neu extrahierten Arbeiten gilt **`[Abstract/Metadaten geprüft, Volltext ungelesen]`** — keine Detailzahl aus Tabellen wird ohne Volltextlektüre behauptet.
 
 ---

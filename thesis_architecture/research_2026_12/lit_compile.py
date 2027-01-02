@@ -2,6 +2,8 @@
 
   list     print or write unique candidates, optionally filtered by round and regex
   overlap  compare two sets of selected papers (arXiv IDs or titles)
+  bib      write BibTeX entries from API metadata
+  merge    union of several .bib files without duplicates
 """
 import argparse
 import csv
@@ -128,7 +130,9 @@ def bib_entry(hit, checked):
     if hit.get("arxiv"):
         lines += [f"  eprint = {{{hit['arxiv']}}},", "  archivePrefix = {arXiv},",
                   f"  url    = {{https://arxiv.org/abs/{hit['arxiv']}}},"]
-        source = "arXiv API"
+        found = hit.get("found")  # only search hits carry it; verified records come from the arXiv API
+        from_arxiv = not found or any(":arxiv:" in tag for tag in found)
+        source = "arXiv API" if from_arxiv else "OpenAlex/Semantic Scholar record"
     else:
         lines += [f"  doi    = {{{hit['doi']}}},", f"  url    = {{https://doi.org/{hit['doi']}}},"] if hit.get("doi") else []
         source = "OpenAlex/Semantic Scholar record"
@@ -152,6 +156,42 @@ def cmd_bib(args):
         key = text[6:text.index(",")]
         used[key] = used.get(key, 0) + 1
         entries.append(text.replace(key, key + "b" * (used[key] - 1), 1))
+    Path(args.out).write_text("\n\n".join(entries) + "\n", encoding="utf-8")
+    print(f"{len(entries)} entries written to {args.out}")
+
+
+def bib_records(path):
+    """Return {arXiv ID or normalised title: BibTeX text}."""
+    out = {}
+    for entry in re.split(r"\n(?=@)", Path(path).read_text(encoding="utf-8")):
+        title = re.search(r"\btitle\s*=\s*\{(.*?)\},?\s*\n", entry, re.S)
+        if not entry.startswith("@") or not title:
+            continue
+        eprint = re.search(r"eprint\s*=\s*\{(\d{4}\.\d{4,5})\}", entry)
+        end = entry.rindex("\n}") + 2  # drop section comments after the entry
+        out[eprint.group(1) if eprint else norm_title(re.sub(r"[{}\\]", "", title.group(1)))] = entry[:end]
+    return out
+
+
+def cmd_merge(args):
+    """Union of .bib files; the first file wins, truncated author lists are completed from later files."""
+    merged, used = {}, set()
+    author = re.compile(r"(\bauthor\s*=\s*)\{(.*?)\}(?=,?\s*\n)", re.S)
+    for path in args.inputs:
+        for key, entry in bib_records(path).items():
+            if key not in merged:
+                merged[key] = entry
+            elif "and others" in author.search(merged[key]).group(2):
+                full = author.search(entry).group(2)
+                merged[key] = author.sub(lambda m: f"{m.group(1)}{{{full}}}", merged[key], count=1)
+    entries = []
+    for entry in merged.values():
+        key = re.match(r"@\w+\{([^,]+),", entry).group(1)
+        new = key
+        while new in used:
+            new += "x"
+        used.add(new)
+        entries.append(entry.replace(key, new, 1))
     Path(args.out).write_text("\n\n".join(entries) + "\n", encoding="utf-8")
     print(f"{len(entries)} entries written to {args.out}")
 
@@ -181,6 +221,10 @@ def main():
     p.add_argument("--checked", required=True, help="date of the metadata check")
     p.add_argument("--out", required=True)
     p.set_defaults(func=cmd_bib)
+    p = sub.add_parser("merge")
+    p.add_argument("--inputs", nargs="+", required=True)
+    p.add_argument("--out", required=True)
+    p.set_defaults(func=cmd_merge)
     args = parser.parse_args()
     args.func(args)
 
