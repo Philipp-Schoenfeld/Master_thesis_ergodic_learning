@@ -1990,3 +1990,9 @@ Ergänzung nach Einsicht in die Zählungen, daher explorativ. Für beide Kriteri
 - **„Direkt quantifizierte Lücke“ in 13 §6 gestrichen.** Time-warping bedient neue Dichten laut derselben Arbeit ohne Training in rund 0,1 s.
 - **Time-warping nicht als Baseline nachgezogen.** Die Quelle ist nicht gelesen, und die Metrik dort ist eine andere. Die Arbeit ist in 13 §8 zum Nachschlagen vermerkt.
 - **#186 wird nicht als erledigt gemeldet.** 20 von 21 Volltexten sind ungeprüft. Ein weiterer Versuch in Claude Code bringt ohne Webfreigabe nichts.
+
+## 02.01.2027 13:20 MEZ · Claude Code · #188 nur vorgeprüft
+
+- **Keine Selbstfreigabe.** Claude Code hat die Korrekturen aus #187 geschrieben. Erledigt ist nur der mechanische Teil, das Urteil bleibt bei Codex oder Antigravity.
+- **Zwei eigene Fehler sofort korrigiert** statt nur gemeldet, weil die Stellen ohnehin noch ungeprüft sind: Geltungsbereich des ICC in der Asset-Map und der fehlende Hinweis auf unkorrigierte Intervalle in der Teil-B-Tabelle.
+- **Inhaltliche Fragen nicht selbst entschieden** (Wortwahl „Helps“ bei `mix1`, „klarer Ausfall“ auf Ringen bei 100 Schritten, `E_truth` in V-9). Sie stehen in `reviews/thesis_tools_fixes_precheck_188.md`.

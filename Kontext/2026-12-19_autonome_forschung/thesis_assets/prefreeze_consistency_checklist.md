@@ -1,7 +1,7 @@
 # Vorab-Konsistenzprüfung vor dem Einfrieren am 09.01.2027
 
 - **Erzeugt von:** `thesis_architecture/research_2026_12/export_thesis_tables.py` (reine CPU-Prüfung, read-only auf Berichten und CSVs)
-- **Geprüfte Hauptberichte:** `21` Markdown-Dateien, `906` relative Links (`0` defekt)
+- **Geprüfte Hauptberichte:** `21` Markdown-Dateien, `909` relative Links (`0` defekt)
 - **Bibliografie-Abgleich:** `333` Einträge in `13_thesis_master.bib`, `0` fehlende Kern-Schlüssel aus `core_papers_matrix.csv`
 - **Cluster-Tabelle:** `w8/w8_full_table.tsv` enthält `15` Zeilen (passt zum optionalen Cluster-Befehl `--array=0-14%3`; für die lokale 9-Läufe-Auswahl sind die Indizes im Bericht explizit abzugrenzen)
 

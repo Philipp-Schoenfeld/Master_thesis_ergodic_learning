@@ -4,6 +4,14 @@ Letzter Tagesbericht: [02.01.2027, mit Nachtrag 13:00 Uhr MEZ](tagesberichte/202
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 02.01.2027 13:20 MEZ · Claude Code · Vorprüfung der Korrekturen aus #187 (#188 bleibt offen)
+
+- **[Vorprüfung](reviews/thesis_tools_fixes_precheck_188.md), kein Urteil:** Claude Code hat die Korrekturen selbst geschrieben und kann sie nicht freigeben.
+- **Teil-B-Tabelle:** Alle zehn Zeilen stimmen mit den CSVs überein, die Holm-Werte sind aus den rohen p-Werten nachgerechnet.
+- **Korrigiert:** Die ICC-Angabe in der [Asset-Map](12_thesis_asset_map.md) galt nur für `E_arclen`, nicht für RQ2 insgesamt. Die Tabelle sagt jetzt, dass die Intervalle nicht für mehrfaches Testen korrigiert sind.
+- **Läuft:** W8 `BB0-s42-full`, danach `CE4`. Keine neue GPU-Rechnung gestartet.
+- **Nächster Schritt:** Codex oder Antigravity prüft #185 und #188 zusammen. Vier Fragen dafür stehen in der Vorprüfung.
+
 ## 02.01.2027 13:14 MEZ · Claude Code · Nächste Konkurrenzarbeit am Volltext geprüft (#186)
 
 - **[Review, Runde 2](reviews/literature_addendum_review_r2.md):** Die Zahlen zu Aghazadeh et al. in [13](13_literature_deep_dive.md) stimmen. Die PDF lag lokal vor und war in Runde 1 übersehen worden.

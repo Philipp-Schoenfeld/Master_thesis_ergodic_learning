@@ -999,7 +999,8 @@ def build_tab_part_b_confirmation(
             PART_B_REVIEW_NOTE
             + r" Two-sided Wilcoxon tests on shape means, Holm-corrected within each family "
             r"($m=6$, $2$, $2$). Step counts differ because the faster generator receives more solver steps. "
-            r"``Open'' means neither a benefit nor equivalence was shown. \texttt{mix1} is one tour plus 15 network trajectories."
+            r"``Open'' means neither a benefit nor equivalence was shown. Confidence intervals are not adjusted for multiple testing, "
+            r"so a row can be ``Open'' although its interval lies below $1$. \texttt{mix1} is one tour plus 15 network trajectories."
         ),
         source_rel=[p.relative_to(root).as_posix() for p, _, _ in specs],
         resize_to_textwidth=True,
