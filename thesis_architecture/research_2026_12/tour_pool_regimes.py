@@ -80,9 +80,32 @@ def run(a):
     return 0
 
 
+def stress_groups(ca, cb, **labels):
+    """Paired E factors over all stress units and per shape family. `family_ci_*` resamples whole families
+    (the interval for a claim about NEW families), `ratio_q90` is the 90 % quantile of the single-cell ratio."""
+    from research_2026_12 import analyze_e2_ext as ext
+    from research_2026_12.stats import cluster_bootstrap_ci, paired_unit_differences
+    if set(ca) != set(cb):
+        raise ValueError("Unpaired cells")
+
+    def family(key):
+        return ext.STRESS.match(key[1])["family"]
+
+    out = []
+    for group in ("all", *sorted({family(k) for k in ca})):
+        x, y = ({k: v for k, v in c.items() if group in ("all", family(k))} for c in (ca, cb))
+        row = ext.add_factor(ext.contrast(x, y, group=group, **labels))
+        row["ratio_q90"] = math.exp(np.quantile([x[k] - y[k] for k in x], .9))
+        units, d = paired_unit_differences(x, y)
+        ci = cluster_bootstrap_ci(d, [u.rsplit("_", 1)[0] for u in units]) if group == "all" else None
+        row["family_ci_lo"], row["family_ci_hi"] = (math.exp(ci["lo"]), math.exp(ci["hi"])) if ci else ("", "")
+        out.append(row)
+    return out
+
+
 def analyze(a):
     from research_2026_12 import analyze_e2_ext as ext
-    out, check = [], []
+    out, check, families = [], [], []
     new = {}
     for regime in REGIMES:
         files = sorted((a.out / regime).glob("*.json"))
@@ -117,6 +140,9 @@ def analyze(a):
                         out.append(ext.obs_contrast(ca, cb, metric, **labels))
                     else:
                         out.append(ext.add_factor(ext.contrast(ext.logs(ca, metric), ext.logs(cb, metric), **labels)))
+                        if metric in ("E_arclen", "E_param"):
+                            families.extend(stress_groups(ext.logs(ca, metric), ext.logs(cb, metric),
+                                                          iterations=it, metric=metric, a=x, b=y))
             for k, r in ext.select(mine, unit, method="tsp_check", **st).items():
                 check.append(abs(math.log(float(r["E_arclen"]) / float(arms["tsp_fill"][k]["E_arclen"]))))
     compare("stress126", ["stress"], ext.stress_unit, False)
@@ -127,6 +153,8 @@ def analyze(a):
         part = [r for r in out if (r["regime"] != "stress126") == flag]
         if part:
             ext.write(a.out / f"regimes_{name}.csv", part)
+    if families:
+        ext.write(a.out / "regimes_stress_families.csv", families)
     print(f"CPU check of stored tsp_fill: |log E ratio| median {np.median(check):.2e}, max {np.max(check):.2e}")
     for r in out:
         if r["metric"] in ("E_arclen", "E_param") and r["a"] in ("dit630", "unet630", "tsp_fill"):

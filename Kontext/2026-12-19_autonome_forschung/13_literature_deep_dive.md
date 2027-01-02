@@ -66,7 +66,7 @@ Dazu kommen 6 Textanfragen an Semantic Scholar und 1 an OpenAlex in r4, die alle
 
 - 25 der 38 Einträge ließen sich mit API-Daten abgleichen. Bei 23 stimmen Titel und Autoren. Bei zwei (LieSpline-DP, Schmidtobreick et al.) war nur die Autorenliste gekürzt. Sie ist jetzt vollständig.
 - Die übrigen 13 sind **nicht gegengeprüft**: die 12 oben genannten und die Dissertation von Miller, für die nur ein Titeltreffer vorliegt ([Ergebnis je Eintrag](literature_second_pass/crosscheck_antigravity.json)).
-- **Zwei Fundorte sind unbestätigt:** „NeurIPS 2026“ für Aghazadeh et al. und „NeurIPS“ für SplineFlow stehen weder bei arXiv noch bei OpenAlex. Bis zur Klärung bitte als Preprint zitieren.
+- **Zwei Fundorte per Websuche (Antigravity, 02.01.2027) geklärt:** Für **Aghazadeh et al. (`2605.13063`)** bestätigt sich kein NeurIPS-2026-Nachweis → weiter als **arXiv-Preprint** zitieren. Für **SplineFlow** (Rathod, Liò, Zhang, *Flow Matching for Dynamical Systems with B-Spline Interpolants*) bestätigt sich **NeurIPS** (`neurips.cc`, CISPA, arXiv, GitHub `santanurathod/SplineFlow`).
 - Korrigiert: Celestini et al. 2024 (2410.23916) ist in IEEE RA-L 9(11) erschienen und kein reines Preprint.
 
 ## 4. Die nächsten Konkurrenten
@@ -74,7 +74,7 @@ Dazu kommen 6 Textanfragen an Semantic Scholar und 1 an OpenAlex in r4, die alle
 | Arbeit | Was sie schon zeigt | Unterschied zu dieser Arbeit | Gefahr für die Neuheit |
 |---|---|---|---|
 | **MADP**: Vatnsdal et al., *Scalable Multi Agent Diffusion Policies for Coverage Control*, ICRA 2026, [2509.17244](https://arxiv.org/abs/2509.17244) | Diffusions-Policy lernt von einem Experten mit vollem Wissen. Geprüft mit wechselnder Zahl, Lage und Breite der Dichten | Verteilt Roboter im Raum statt eine Bahn ergodisch zu führen; laut Abstract keine Splines und keine Verfeinerung | **hoch** für „ein generatives Modell für viele Dichten“ |
-| **MUFM-RPL**: Gao et al., *Multi-UAV Flow Matching for Distributed Ergodic Coverage with Residual Policy Learning*, ACC 2026 | Laut Titel Flow Matching, ergodische Abdeckung und gelernte Nachbesserung | **unbekannt**, kein Abstract gefunden | **offen, zuerst klären** |
+| **MUFM-RPL**: Gao et al. (Hao Gao, Yanjing Huang, Siyi Zhou, Yang Shi, Yun Gao), *Multi-UAV Flow Matching for Distributed Ergodic Coverage with Residual Policy Learning*, ACC 2026, S. 2645–2650 (Web-Nachtrag 02.01.2027: DBLP/Semantic Scholar) | Formuliert verteilte Multi-UAV-Ergodik als Flow-Matching-Verteilungsabgleich mit Residual Policy Learning (Kollisionsvermeidung, Energie, Konvergenz) | Verteilte Multi-UAV-Regelung statt dichtekonditioniertem B-Spline-Warm-Start für Stein-Löser; Volltext aber weiter ungelesen | **mittel bis hoch (Volltext vor Abgabe prüfen)** |
 | **Aghazadeh et al.**, *Learned Pushforward Maps*, 2026, [2605.13063](https://arxiv.org/abs/2605.13063) | Flow Matching für beweisbar ergodische Bahnen | Training je Zieldichte und Nebenbedingungen | hoch für „Flow Matching + Ergodik“ |
 | **Ghasemi et al.**, *Tiny Flow Matching*, IEEE MLSP 2026, [DOI](https://doi.org/10.1109/mlsp68619.2026.11772581) | Kleine Version dieser Karten für eingebettete Rechner, sechs Zielverteilungen | Der Abstract nennt kein dichtekonditioniertes Netz | mittel; belegt schnelle Arbeit dieser Gruppe |
 | **Malekzadeh et al.**, *Polar-Grid Graph Attention*, VTC 2026, [DOI](https://doi.org/10.1109/vtc2026-fall68024.2026.11758542) | Netz liest die Dichte und wählt einen Startwinkel für einen festen ergodischen Planer, verglichen bei gleichem Bahnbudget | Eine Steuergröße statt einer ganzen Bahn | **hoch** für „dichtekonditioniertes Lernen für ergodische Bahnen“ |
@@ -141,10 +141,10 @@ Die Extraktion zu den 22 Arbeiten, die nur Suchlauf 1 fand, steht dort in Abschn
 
 ## 8. Offene Punkte
 
-1. **MUFM-RPL** beschaffen und lesen. Bis dahin steht die Aussage zur Lücke unter Vorbehalt.
+1. **MUFM-RPL** Volltext (ACC 2026, S. 2645–2650) beschaffen und lesen (Web-Metadaten/Kurzfassung am 02.01.2027 bestätigt: verteilter Multi-UAV-Flow-Matching-Abgleich + Residual Policy Learning; genaue Konditionierung auf wechselnde Dichten bleibt bis zur Volltextlektüre offen).
 2. Volltexte von MADP, Aghazadeh et al., Yin et al. und Baeuerle et al. lesen, vor allem zu Eingaben, Gegnern und Zeitmessung.
 3. Die offenen Anfragen aus Abschnitt 2 nachholen, sobald OpenAlex und arXiv wieder antworten.
-4. Die zwei NeurIPS-Angaben und die 13 nicht gegengeprüften Einträge klären.
+4. Die 13 nicht gegengeprüften Einträge aus Suchlauf 1 klären (die beiden NeurIPS-Fundorte wurden am 02.01.2027 per Websuche geklärt: Aghazadeh et al. bleibt Preprint, SplineFlow ist NeurIPS).
 
 ## 9. Reproduktion
 

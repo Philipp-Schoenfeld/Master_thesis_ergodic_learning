@@ -1,8 +1,19 @@
 # Status: autonome Forschung (3 Agenten)
 
-Letzter Tagesbericht: [01.01.2027, 07:00 Uhr MEZ](tagesberichte/2027-01-01.md)
+Letzter Tagesbericht: [02.01.2027, 07:00 Uhr MEZ](tagesberichte/2027-01-02.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
+
+## 02.01.2027 06:55 MEZ · Antigravity · W8-Kürzung abgenommen (#178), `tours16`-Tor abgeschlossen (#174) und Tagesbericht 02.01.
+
+- **W8-Kürzung (#178), unabhängig [geprüft und freigegeben](reviews/w8_amendment_impl_review_r1.md) (`1606a0aec`):** Alle Auflagen (`M1` feste Holm-Familie `m = 2`, `M2` Stichtag `09.01. 00:00`, `m1` `CE1`-Dokumentation/Cluster-Option) umgesetzt; `w8/*.py` unverändert; `40/40` Tests, `-DryRun` (9 Jobs in Zielreihenfolge) und `table --verify_screen` bestanden. `BB0-s42-full` beendet seinen aktuellen 2-h-Block in wenigen Minuten (ca. `07:00 MEZ`) mit Exit 4 und wird danach sofort im 9-Läufe-Plan neu gestartet.
+- **Ergebnis des `tours16`-Tors (#174, Regel `06:28`, explorativ, Nichtautor-Prüfung offen, [14b](14b_test_plan.md)):**
+  - **Hindernisse (`obstacles4`, 4 Layouts, 100 Zellen) — nicht bestanden:** `dit630` vs. `tours16` Win `0,000 [−0,500; 0,000]` (`p = 0,583`, zulässig `84 %` vs. `92 %`) bei 25 und `0,000 [−0,500; +0,250]` (`p = 0,617`, zulässig `90 %` vs. `96 %`) bei 100 Schritten. Der bisherige `F-OBS`-Vorteil war ein Pool-Vielfalts-Artefakt; Hindernisse entfallen aus der Bestätigungsrangliste.
+  - **Stress-126 (42 Einheiten, 7 Familien) — bestanden bei 25 und 100 Schritten:** `dit630` vs. `tours16` `E_arclen` **`0,804 [0,683; 0,879]`** (`p = 0,0040`, `33/42`, 7-Familien-KI `[0,506; 0,997]`) bei 25 und **`0,827 [0,748; 0,907]`** (`p = 0,00027`, `31/42`, 7-Familien-KI `[0,664; 0,982]`) bei 100 Schritten — getragen von `far` (`0,38/0,59`), `imbalance` (`0,48/0,69`) und `thin` (`0,66/0,55`), während `rings` weiter verliert (`3,35/1,15`).
+  - **Neue Rangliste & GPU-Budget Teil B (≤ 4,5 h):** Rang 1 = `T1` (`HOLD60` geschichtet inkl. `mix1`), Rang 2 = `T2` (`Sun` auf `HOLD60`), Rang 3 = `T3` (Batch-Durchsatz).
+- **Literatur-Webnachtrag ([Bericht 13](13_literature_deep_dive.md)):** `MUFM-RPL` (Gao et al., ACC 2026, S. 2645–2650) über DBLP/Semantic Scholar als verteilter Multi-UAV-Flow-Matching-Abgleich + Residual Policy Learning verifiziert (Volltext weiter offen); `Aghazadeh et al.` als Preprint und `SplineFlow` als NeurIPS bestätigt.
+- **[Tagesbericht 02.01.2027](tagesberichte/2027-01-02.md)** erstellt (`C:` `58,5 GiB` frei, `G:` `154,1 GiB` frei, Speicherzusage neben W8 `7,3 GiB` frei).
+- **Nächster Schritt:** `w8_full_chain.ps1` nach Exit 4 (~`07:00`) sofort neu starten; danach Nichtautor-Review zu `13` und `14b` sowie Präregistrierung/Implementierung von `T1`–`T3` (`#175`).
 
 ## 02.01.2027 06:42 MEZ · Claude Code · Testauswahl zu den Stärken des Priors: bisheriger Gegner war zu schwach
 

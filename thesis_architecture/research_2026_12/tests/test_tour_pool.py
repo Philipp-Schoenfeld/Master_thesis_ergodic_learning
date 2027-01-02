@@ -53,3 +53,18 @@ def test_contrast_merges_the_duplicate_density():
     b = {k: dict(E_arclen=2.) for k in a}
     s = an.contrast(a, b, "E_arclen")
     assert s["n_units"] == 2 and s["ratio_median"] == pytest.approx(1.)
+
+
+def test_stress_groups_separate_families_and_require_pairs():
+    from research_2026_12.tour_pool_regimes import stress_groups
+    base = {(f"{f}_{i}", f"stress_{f}_{lv}_s{i}", "0"): 0.0 for f in ("good", "bad")
+            for i in range(6) for lv in ("easy", "hard")}
+    ours = {k: np.log(.5) if "good" in k[0] else np.log(2) for k in base}
+    rows = {r["group"]: r for r in stress_groups(ours, base, metric="E_arclen")}
+    assert set(rows) == {"all", "good", "bad"}
+    assert rows["good"]["factor"] == pytest.approx(.5) and rows["bad"]["factor"] == pytest.approx(2)
+    assert rows["all"]["n_units"] == 12 and rows["good"]["n_units"] == 6
+    assert rows["all"]["family_ci_lo"] == pytest.approx(.5) and rows["all"]["family_ci_hi"] == pytest.approx(2)
+    assert rows["all"]["ratio_q90"] == pytest.approx(2)
+    with pytest.raises(ValueError, match="Unpaired"):
+        stress_groups(ours, dict(list(base.items())[1:]))
