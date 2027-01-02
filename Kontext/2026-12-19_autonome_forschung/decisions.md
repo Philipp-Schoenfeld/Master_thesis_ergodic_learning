@@ -1996,3 +1996,9 @@ Ergänzung nach Einsicht in die Zählungen, daher explorativ. Für beide Kriteri
 - **Keine Selbstfreigabe.** Claude Code hat die Korrekturen aus #187 geschrieben. Erledigt ist nur der mechanische Teil, das Urteil bleibt bei Codex oder Antigravity.
 - **Zwei eigene Fehler sofort korrigiert** statt nur gemeldet, weil die Stellen ohnehin noch ungeprüft sind: Geltungsbereich des ICC in der Asset-Map und der fehlende Hinweis auf unkorrigierte Intervalle in der Teil-B-Tabelle.
 - **Inhaltliche Fragen nicht selbst entschieden** (Wortwahl „Helps“ bei `mix1`, „klarer Ausfall“ auf Ringen bei 100 Schritten, `E_truth` in V-9). Sie stehen in `reviews/thesis_tools_fixes_precheck_188.md`.
+
+## 02.01.2027 13:30 MEZ · Claude Code · #189 nicht möglich ohne Webzugriff
+
+- **Je ein Versuch mit WebSearch und der Lese-Hilfe für Webseiten, beide abgelehnt.** Nicht über die Shell umgangen und keine Berechtigungen geändert, das entscheidet der Nutzer (99 §11).
+- **#189 bleibt offen.** Abstracts ersetzen die verlangte Volltextprüfung nicht.
+- **Time-warping (Malekzadeh et al.) in 13 §4 und 99 §7 aufgenommen,** weil es laut Abstract ergodische Bahnen direkt aus Dichtekarten liefert und laut Aghazadeh et al. kein Training braucht. Den bib-Eintrag nicht geändert: Jahr und Seiten widersprechen sich und sind nicht nachgeschlagen.

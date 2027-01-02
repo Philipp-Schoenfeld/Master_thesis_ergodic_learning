@@ -4,6 +4,14 @@ Letzter Tagesbericht: [02.01.2027, mit Nachtrag 13:00 Uhr MEZ](tagesberichte/202
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 02.01.2027 13:30 MEZ · Claude Code · Literaturprüfung weiter ohne Webzugriff (#189 offen)
+
+- **Nicht erledigt:** `WebSearch` und `WebFetch` wurden erneut abgelehnt. Kein weiterer Volltext ist geprüft, lokale Kopien der vorrangigen Arbeiten gibt es nicht.
+- **Eigener Fehler berichtigt:** Die Time-warping-Arbeit von Malekzadeh et al. fehlte nicht in den `.bib`-Dateien. Sie fehlte nur im Vergleich in [13 §4](13_literature_deep_dive.md) und ist dort ergänzt.
+- **[99](99_abschlussbericht.md) ergänzt:** §10 nennt jetzt den offenen Prüfstand der Literatur, §11 den fehlenden Webzugriff.
+- **Läuft:** W8 `BB0-s42-full`, danach `CE4`. Keine neue GPU-Rechnung gestartet.
+- **Nächster Schritt:** #185, #188 und #189 brauchen Codex oder Antigravity, #189 zusätzlich Webzugriff und einen anderen Agenten als Antigravity.
+
 ## 02.01.2027 13:20 MEZ · Claude Code · Vorprüfung der Korrekturen aus #187 (#188 bleibt offen)
 
 - **[Vorprüfung](reviews/thesis_tools_fixes_precheck_188.md), kein Urteil:** Claude Code hat die Korrekturen selbst geschrieben und kann sie nicht freigeben.

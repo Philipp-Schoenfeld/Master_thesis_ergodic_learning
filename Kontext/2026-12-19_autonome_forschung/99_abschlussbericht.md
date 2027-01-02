@@ -378,7 +378,7 @@ Die Vorauswahl auf VAL umfasst neun Grundarchitekturen und 14 Varianten des klei
 [Literaturbericht](03_related_work.md), unabhängig gegengeprüft.
 
 - **Lücke:** Wir fanden keine Arbeit, die ein ergodisches Ziel, einen über viele Dichten gelernten B-Spline-Prior, Stein-Verfeinerung und Neuplanung aus dem Belief verbindet. Die Suche war nicht erschöpfend. „Erstmals“ sollte die Thesis nicht schreiben.
-- **Am nächsten:** [Aghazadeh et al. (2026)](https://arxiv.org/abs/2605.13063) lernen je Zieldichte eine eigene Abbildung. Die Konditionierung auf die Dichte nennen sie selbst als mögliche Erweiterung, sie ist also als Idee nicht neu. [DIFF-IPPO](https://arxiv.org/abs/2606.16780) und [SearchDiffusion](https://arxiv.org/abs/2611.24375) planen mit Diffusion für die Suche, ohne Ergodik. Neu seit dem 02.01.2027: [MADP](https://arxiv.org/abs/2509.17244) steuert Roboterteams mit einer Diffusions-Policy bei wechselnden Dichten. MUFM-RPL (ACC 2026) nutzt laut Titel Flow Matching für ergodische Abdeckung, der Inhalt ist noch ungelesen. Details: [13](13_literature_deep_dive.md), Prüfung offen.
+- **Am nächsten:** [Aghazadeh et al. (2026)](https://arxiv.org/abs/2605.13063) lernen je Zieldichte eine eigene Abbildung. Die Konditionierung auf die Dichte nennen sie selbst als mögliche Erweiterung, sie ist also als Idee nicht neu. [DIFF-IPPO](https://arxiv.org/abs/2606.16780) und [SearchDiffusion](https://arxiv.org/abs/2611.24375) planen mit Diffusion für die Suche, ohne Ergodik. Neu seit dem 02.01.2027: [MADP](https://arxiv.org/abs/2509.17244) steuert Roboterteams mit einer Diffusions-Policy bei wechselnden Dichten. MUFM-RPL (ACC 2026) nutzt laut Titel Flow Matching für ergodische Abdeckung, der Inhalt ist noch ungelesen. [Malekzadeh et al.](https://doi.org/10.1109/lcomm.2025.3629065) erzeugen laut Abstract ergodische Bahnen analytisch direkt aus einer Dichtekarte. Ein Vergleich mit diesem Verfahren fehlt in der Thesis. Details: [13](13_literature_deep_dive.md), nur teilweise geprüft (Abschnitt 10).
 - **Baselines:** `smc` (klassischer ergodischer Regler) und `tsp_ucb` sind mit E1.9 ergänzt. Weitsichtige Planer (RIG-tree, MCTS, RL) liegen außerhalb des Budgets und gehören in die Grenzen.
 
 ## 8 Grenzen, die die Thesis nennen muss
@@ -447,6 +447,7 @@ Von den zwölf Stufen der [Zusatzläufe](runs/logs/ext_sequence.ps1) sind E2.6-Z
 | Ergebnis | Status |
 |---|---|
 | Forschungsplan, Literatur, Aufräumen, CONF25 | geprüft: [Plan](reviews/plan_review_r2.md), [Literatur](reviews/related_work_crosscheck_r1.md), [Aufräumen](reviews/w2_cleanup_review_r1.md), [CONF25](reviews/conf25_review_r1.md) |
+| Literatur-Tiefensuche, [Bericht 13](13_literature_deep_dive.md) | Suche, Zusammenführung und zehn Kernarbeiten [geprüft](reviews/literature_deep_dive_review_r1.md). **Nachtrag teilweise offen:** 20 von 21 Volltexten hat nur ein Agent gelesen, 13 Einträge und 91 CrossRef-Treffer sind nicht nachgeschlagen ([Runde 1](reviews/literature_addendum_review_r1.md), [Runde 2](reviews/literature_addendum_review_r2.md)) |
 | E1.1 mit fünf Seeds, E_truth, Runden und Information | geprüft: [Hauptlauf](reviews/e1_1_result_review_r1.md), [Seeds](reviews/e1_1_s5_review_r1.md), [E_truth](reviews/e1_1e_review_r1.md), [Runden](reviews/e1_1f_result_review_r1.md), [AK-Kontrolle](reviews/ak_refit_control_review_r1.md) |
 | E1.4, E1.5, E1.6, E1.8 | geprüft: [E1.4](reviews/e1_4_result_review_r1.md), [E1.5](reviews/e1_5_result_review_r1.md), [E1.6](reviews/e1_6_result_review_r1.md), [E1.8 und V3](reviews/v3_e18_result_review_r1.md) |
 | `gpmi1` auf CONF25 (E1.8-CONF) | geprüft: [Implementierung](reviews/e1_8_conf_implementation_r1.md), [Ergebnis](reviews/e1_8_conf_result_review_r1.md) |
@@ -485,6 +486,7 @@ Zwischen den Agenten gibt es keinen ungelösten Widerspruch.
    ```
 
 5. **Merge.** Alles liegt auf `research/autonomous-2026-12`. Ob es nach `main` geht, entscheidest du.
+6. **Webzugriff für die Literaturprüfung.** In den Claude-Code-Sitzungen von Relay sind `WebSearch` und `WebFetch` nicht freigegeben. Deshalb ist die Gegenprüfung der Volltexte offen. Du kannst beide Werkzeuge in den Claude-Code-Berechtigungen erlauben oder Codex die Prüfung überlassen, falls es dort Webzugriff gibt. Ohne Prüfung solltest du vor der Abgabe mindestens MADP, LPAC, SplineFlow und Baeuerle et al. selbst am Original nachlesen, denn die Neuheitsaussage stützt sich auf sie.
 
 ## 12 Reproduktion
 

@@ -28,7 +28,7 @@
 
 1. **Wesentlich: Die Autoren schlagen die Dichtekonditionierung selbst vor.** Für zeitlich veränderliche Dichten nennen sie „conditioning v_θ on a target descriptor“ (Anhang P.4, S. 48). Umgesetzt ist das dort nicht. Die Thesis darf die Umsetzung und Messung beanspruchen, nicht die Idee. Ergänzt in 13 §§4 und 7 und in [99 §7](../99_abschlussbericht.md).
 2. **Wesentlich: Schnell geht es auch ohne Training.** Ihr analytischer Gegner (Time-warping) braucht 0,08 bis 0,11 s je Bahn bei `ρ = 0,69` und `0,86`, ihr eigenes Modell 0,78 s (Tab. 10, S. 44). Der Satz in 13 §6, `B2` habe eine „direkt quantifizierte Lücke“, ging deshalb zu weit und ist ersetzt. Hardware und Güte sind mit unseren Messungen nicht vergleichbar.
-3. **Gering:** Die Quelle dieses Gegners fehlt in unserer Literatur (Malekzadeh, Ghasemi & Pishro-Nik, IEEE Communications Letters 30, 2026, DOI 10.1109/LCOMM.2025.3629065). Die Angaben stammen aus dem Literaturverzeichnis und sind nicht nachgeschlagen.
+3. **Gering, berichtigt am 02.01.2027 (#189):** Diese Runde meldete zuerst, die Quelle dieses Gegners fehle in unserer Literatur. Das war falsch. Sie steht als `malekzadeh2025robust` in `13_literature.bib` und `13_thesis_master.bib`, der DOI dort ist kleingeschrieben. Gefehlt hat sie nur im Vergleich in 13 §4. Dort ist sie jetzt nach ihrem gespeicherten Abstract ergänzt, der Volltext ist ungelesen.
 
 **Für die Verteidigung merken:** FMEC stammt von Sun et al., also aus der Methodenfamilie unseres Sun-Lösers. In dieser Arbeit bewegt es sich auf Milano kaum und deckt die Dichte nicht ab (S. 44). Wie die Autoren es eingestellt haben, steht an keiner Stelle, die ich gefunden habe. Ein Widerspruch zu unseren Ergebnissen folgt daraus nicht, die Frage könnte aber kommen.
 
