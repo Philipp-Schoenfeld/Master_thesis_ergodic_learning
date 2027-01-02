@@ -103,6 +103,23 @@ def test_strict_png_exit_code(tmp_path: Path) -> None:
     assert main([*args, "--strict_png"]) == 3
 
 
+def test_git_fallback_sets_tracked_only_false(tmp_path: Path, monkeypatch) -> None:
+    import subprocess
+    from research_2026_12 import audit_thesis_assets as ata
+
+    root = tmp_path / "study"
+    _save_png(root / "w8" / "fig_ok.png", 1200, 800, (255, 255, 255))
+
+    def _boom(*args, **kwargs):
+        raise subprocess.CalledProcessError(128, "git")
+
+    monkeypatch.setattr(ata.subprocess, "run", _boom)
+    summary = run_audit(root=root, out_dir=tmp_path / "out", tracked_only=True)
+    assert summary["tracked_only_requested"] is True
+    assert summary["tracked_only"] is False
+    assert summary["total_pngs"] == 1
+
+
 def test_classify_category_examples() -> None:
     assert classify_category("hold60/panel.png") == "datasets"
     assert classify_category("w8/axis_report/fig_w8_axis_overview.png") == "w8"

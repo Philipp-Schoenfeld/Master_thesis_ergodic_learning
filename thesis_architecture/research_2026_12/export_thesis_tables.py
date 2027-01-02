@@ -49,8 +49,7 @@ AMENDED_LOCAL_W8_SET = {"BB0", "CE4", "BB2"}
 CLUSTER_FULL_W8_SET = {"BB0", "CE1", "CE4", "BB2", "GF2"}
 CLUSTER_W8_ARRAY_ROWS = 15  # must match "sbatch --array=0-14%3"
 
-# Update this sentence once the non-author review of report 14 (#185) is done.
-PART_B_REVIEW_NOTE = r"Results are not yet independently reviewed (review \#185 pending)."
+PART_B_REVIEW_NOTE = r"Results and Report~14 are independently reviewed (review \#185)."
 
 
 def sha256_file(path: pathlib.Path) -> str:
@@ -951,8 +950,8 @@ def build_tab_part_b_confirmation(
         "all": "All shapes",
     }
     verdict_disp = {
-        "prior_helps": "Helps",
-        "prior_loses": "Loses",
+        "prior_helps": "A better",
+        "prior_loses": "B better",
         "inconclusive": "Open",
     }
 
@@ -1456,12 +1455,10 @@ def write_prefreeze_checklist_md(
             "",
             "## Offene Nichtautor-Reviews (Stand 02.01.2027, vor Endfassung abschließen)",
             "",
-            "1. Literatur-Nachtrag (`13` §§4a–4b, `r7`, `core_papers_matrix.csv`, `13_thesis_master.bib`, 13 Einträge aus Suchlauf 1).",
-            "2. Thesis-Werkzeuge: geprüft in `reviews/thesis_tools_review_r1.md` (`#187`). Offen ist die Gegenprüfung der dabei gemachten Korrekturen und der neuen Teil-B-Tabelle.",
-            "3. Teil-B-Ergebnisse (`14_prior_advantages.md`, `#185`).",
-            "4. Nach Abschluss / Einfrieren (`09.01. 12:00`): W8-Volltrainings & CONF25 (`07`), Endfassung `99_abschlussbericht.md` (`#148`) und Präsentation `15_ergebnisvorstellung` (`#177`).",
+            "1. Literatur-Nachtrag (`13` §§4a–4b, `r7`, `core_papers_matrix.csv`, `13_thesis_master.bib`, 13 Einträge aus Suchlauf 1, `#189`; erfordert Nichtautor mit Webzugriff).",
+            "2. Nach Abschluss / Einfrieren (`09.01. 12:00`): W8-Volltrainings & CONF25 (`07`), Endfassung `99_abschlussbericht.md` (`#148`) und Präsentation `15_ergebnisvorstellung` (`#177`).",
             "",
-            "*(Bereits am `02.01.2027` nicht-autorseitig abgeschlossen: `#178` W8-Kürzung & Guard, `#179` `codex_phase2`/Nachtrag, `#181` `tours16`-Tor/`14a` R2/`14b` §§1–4, `#182` Teil-B-Implementierung.)*",
+            "*(Bereits am `02.01.2027` nicht-autorseitig abgeschlossen: `#178` W8-Kürzung & Guard, `#179` `codex_phase2`/Nachtrag, `#181` `tours16`-Tor/`14a` R2/`14b` §§1–4, `#182` Teil-B-Implementierung, `#185` Teil-B-Ergebnisse & Bericht 14, `#187`/`#188` Thesis-Werkzeuge & Teil-B-Tabelle.)*",
             "",
         ]
     )

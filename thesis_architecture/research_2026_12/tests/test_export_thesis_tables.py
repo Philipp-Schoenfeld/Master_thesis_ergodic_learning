@@ -73,12 +73,12 @@ def test_export_all_tables_and_number_traceability(tmp_path: pathlib.Path):
     t_b = (out_dir / "tab_part_b_confirmation.tex").read_text(encoding="utf-8")
     rows_b = [ln for ln in t_b.splitlines() if ln.endswith(r"\\") and "ratio" not in ln]
     assert len(rows_b) == 10
-    assert sum("& Helps" in ln for ln in rows_b) == 2
+    assert sum("& A better" in ln for ln in rows_b) == 2
     assert sum("& Open" in ln for ln in rows_b) == 8
-    assert r"\textbf{0.76} [0.71, 0.87] & 16/20 & 0.022 & Helps" in t_b
+    assert r"\textbf{0.76} [0.71, 0.87] & 16/20 & 0.022 & A better" in t_b
     assert r"\textbf{0.63} [0.59, 0.75] & 19/20" in t_b
     assert r"0.82 [0.66, 1.10] & 35/60 & 1.000 & Open" in t_b
-    assert "not yet independently reviewed" in t_b
+    assert r"independently reviewed (review \#185)" in t_b
 
     t_lit = (out_dir / "tab_literature_core_matrix.tex").read_text(encoding="utf-8")
     cited = set(re.findall(r"\\cite\{([^}]+)\}", t_lit))

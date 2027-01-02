@@ -106,8 +106,8 @@ def inspect_png(path: Path, root: Path) -> dict[str, Any]:
     }
 
 
-def list_png_files(root: Path, tracked_only: bool = True) -> list[Path]:
-    """List PNG files under root, optionally restricted to git-tracked files."""
+def _list_png_files_with_mode(root: Path, tracked_only: bool = True) -> tuple[list[Path], bool]:
+    """List PNG files under root and return (paths, used_git_tracked_only)."""
     if tracked_only:
         try:
             proc = subprocess.run(
@@ -126,7 +126,7 @@ def list_png_files(root: Path, tracked_only: bool = True) -> list[Path]:
                 if candidate.is_file():
                     paths.append(candidate)
             if paths:
-                return sorted(paths, key=lambda p: p.relative_to(root).as_posix())
+                return sorted(paths, key=lambda p: p.relative_to(root).as_posix()), True
         except (subprocess.SubprocessError, FileNotFoundError) as exc:
             print(
                 f"WARNING: git ls-files failed ({exc}); scanning all PNGs on disk instead.",
@@ -139,7 +139,13 @@ def list_png_files(root: Path, tracked_only: bool = True) -> list[Path]:
         if any(tok in rel_low for tok in EXCLUDED_PATH_PARTS):
             continue
         found.append(p)
-    return sorted(found, key=lambda p: p.relative_to(root).as_posix())
+    return sorted(found, key=lambda p: p.relative_to(root).as_posix()), False
+
+
+def list_png_files(root: Path, tracked_only: bool = True) -> list[Path]:
+    """List PNG files under root, optionally restricted to git-tracked files."""
+    paths, _ = _list_png_files_with_mode(root, tracked_only=tracked_only)
+    return paths
 
 
 def extract_relative_links(md_text: str) -> list[str]:
@@ -248,7 +254,7 @@ def run_audit(
     check_doc: Path | None = None,
 ) -> dict[str, Any]:
     """Run the full PNG inventory audit and optional Markdown link verification."""
-    pngs = list_png_files(root, tracked_only=tracked_only)
+    pngs, tracked_only_effective = _list_png_files_with_mode(root, tracked_only=tracked_only)
     rows = [inspect_png(p, root) for p in pngs]
     inv_map = {r["rel_path"]: r for r in rows}
 
@@ -262,7 +268,8 @@ def run_audit(
 
     summary: dict[str, Any] = {
         "root": str(root),
-        "tracked_only": bool(tracked_only),
+        "tracked_only": bool(tracked_only_effective),
+        "tracked_only_requested": bool(tracked_only),
         "total_pngs": len(rows),
         "all_checks_ok_count": sum(1 for r in rows if r["all_checks_ok"]),
         "white_bg_ok_count": sum(1 for r in rows if r["white_bg_ok"]),

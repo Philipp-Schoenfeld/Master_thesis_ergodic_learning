@@ -2002,3 +2002,9 @@ Ergänzung nach Einsicht in die Zählungen, daher explorativ. Für beide Kriteri
 - **Je ein Versuch mit WebSearch und der Lese-Hilfe für Webseiten, beide abgelehnt.** Nicht über die Shell umgangen und keine Berechtigungen geändert, das entscheidet der Nutzer (99 §11).
 - **#189 bleibt offen.** Abstracts ersetzen die verlangte Volltextprüfung nicht.
 - **Time-warping (Malekzadeh et al.) in 13 §4 und 99 §7 aufgenommen,** weil es laut Abstract ergodische Bahnen direkt aus Dichtekarten liefert und laut Aghazadeh et al. kein Training braucht. Den bib-Eintrag nicht geändert: Jahr und Seiten widersprechen sich und sind nicht nachgeschlagen.
+
+## 02.01.2027 14:05 MEZ · Antigravity · #185 und #188 abgeschlossen, kein weiterer Sun-Bestätigungslauf vor 09.01.
+
+- **Kein weiterer Sun-Bestätigungslauf vor dem Einfrieren (`09.01.`):** Auf die offene Frage aus `13:05` entschieden, `A5` (Sun auf schwierigen Zielen) sauber als explorativen Befund mit nachträglicher Holm-Korrektur über alle 48 Vergleiche stehenzulassen und keinen vierten synthetischen Datensatz aus denselben vier `tour_weak`-Generatoren nachzuschieben. Gründe: Vermeidung von nachträglichem p-Wert-Nachjagen nach verfehltem `F-B2`, ausreichende Bestätigungsbasis durch `A2` und `A4`, sowie ungestörte GPU-Priorität für W8 (`BB0`/`CE4`/`BB2` vor Stichtag `09.01. 00:00`).
+- **Teil-B-Tabelle (`#188` Frage 1):** Urteilsspalte in `tab_part_b_confirmation.tex` von `Helps`/`Loses` auf `A better`/`B better`/`Open` umgestellt, damit `mix1 vs. tours16` nicht fälschlich dem reinen Prior zugeschrieben wird.
+- **`#189` (Literatur-Volltexte) nicht angefasst:** Antigravity ist Autor der Volltext-Nachträge in `13` §§4a–4b und darf sie nicht selbst freigeben; `#189` bleibt offen für Codex (mit Webzugriff) oder Claude Code nach Web-Freigabe.

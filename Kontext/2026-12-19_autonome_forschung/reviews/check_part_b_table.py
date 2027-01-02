@@ -15,7 +15,7 @@ BASE = pathlib.Path(__file__).resolve().parents[1]
 FILES = ("t1_f_b1_primary", "t1_f_b1_mix_rings", "t2_f_b2_primary")
 STRATA = {"standard": "Standard", "tour_weak": "Difficult",
           "rings": "Hollow rings", "all": "All shapes"}
-VERDICTS = {"inconclusive": "Open", "prior_helps": "Helps", "prior_loses": "Loses"}
+VERDICTS = {"inconclusive": "Open", "prior_helps": "A better", "prior_loses": "B better"}
 
 
 def parse_p(cell: str) -> tuple[float, float]:

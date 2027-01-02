@@ -1,6 +1,6 @@
 # 14 Wo der gelernte ergodische Prior hilft und wo nicht
 
-- **Stand:** 02.01.2027 · **Autor:** Claude Code · **Prüfstatus:** Ergebnisse von Teil B und dieser Bericht sind **noch nicht unabhängig geprüft**. Aussagen aus älteren Berichten sind geprüft und entsprechend verlinkt.
+- **Stand:** 02.01.2027 · **Autor:** Claude Code · **Prüfstatus:** Ergebnisse von Teil B und dieser Bericht sind nach Korrektur [unabhängig geprüft und freigegeben](reviews/part_b_result_review_r1.md) (`#185`). Aussagen aus älteren Berichten sind geprüft und entsprechend verlinkt.
 - **Grundlage:** Teil B auf 60 neuen Formen (`HOLD60`), Regeln vorab in [14b §4](14b_test_plan.md) und [decisions.md](decisions.md) (02.01., 07:18 und 10:20). Dazu die [Evidenzkarte 14a](14a_prior_evidence_map.md) und die [Literatur 13](13_literature_deep_dive.md).
 - **Maß:** `E_arclen`. Ein Faktor unter 1 heißt: kleinerer Fehler mit Netz. In Klammern steht das 95-%-Intervall.
 
@@ -24,7 +24,7 @@ Von zehn registrierten Tests in Teil B sprechen zwei für Verfahren mit Netzbahn
 | Verfahren | `dit630_c1` (16 Netzbahnen), `tours16` (16 verschiedene Touren), `tsp_2opt` (eine schnelle Tour, 16 leicht verrauschte Kopien), `ray` (16 Strahlen), `mix1` (eine Tour und 15 Netzbahnen) |
 | Auswahl | immer der beste von 16 Kandidaten nach der Verfeinerung |
 | Gleiche Zeit | Wer schneller startet, bekommt mehr Löserschritte. Mit Adam: 100 Schritte für das Netz, 130 für `tours16`, 155 für `tsp_2opt`, zusammen je rund 0,41 s |
-| Kontrolle der Zeit | auf zwölf Formen direkt gemessen. Alle Verhältnisse liegen zwischen 0,96 und 1,03, also innerhalb der erlaubten 5 % ([Tabelle](runs/partb_clock/end_to_end_ratios.csv)) |
+| Kontrolle der Zeit | auf zwölf Formen direkt gemessen (Mediane: 0,43 s Adam, 0,99 s Sun 25, 3,41 s Sun 100). Alle Verhältnisse zu `dit630_c1` liegen zwischen 0,96 und 1,03 (warme Läufe 0,95 bis 1,02), also innerhalb der erlaubten 5 % ([Tabelle](runs/partb_clock/end_to_end_ratios.csv)) |
 | Statistik | Mittel je Form, zweiseitiger Wilcoxon-Test, Holm je Testfamilie. „Hilft“ nur bei p < 0,05 und Intervall ganz unter 1 |
 
 ## 3 Alle registrierten Tests
@@ -73,7 +73,7 @@ Von zehn registrierten Tests in Teil B sprechen zwei für Verfahren mit Netzbahn
 
 - Registriert und bestätigt: `mix1` gegen `tours16` auf Ringen 0,63 [0,59; 0,75], 19 von 20 Formen.
 - Über alle 60 Formen 0,79 [0,76; 0,88], 43 von 60 (explorativ, p = 0,011 nach nachträglicher Korrektur über 48 Vergleiche).
-- **Grenzen:** Gegen das Netz allein bringt die Tour auf Ringen im Median nichts (1,02), über alle Formen ist der gemischte Pool sogar 3 % schlechter. Ob sie Ausreißer verhindert, ist offen (90-%-Quantil 1,04 [0,72; 1,04]). Auch gegen `tsp_2opt` ist auf Ringen nichts belegt (0,86, p = 0,19 unkorrigiert).
+- **Grenzen:** Gegen das Netz allein bringt die Tour auf Ringen im Median nichts (1,02), über alle Formen ist der gemischte Pool bei gleicher Zeit sogar 3 % schlechter (1,03 bei 95 statt 100 Adam-Schritten; bei gleicher Schrittzahl 100 gegen 100 ist der Faktor 1,01, p = 0,50). Ob sie Ausreißer verhindert, ist offen (90-%-Quantil 1,04 [0,72; 1,04]). Auch gegen `tsp_2opt` ist auf Ringen nichts belegt (0,86, p = 0,19 unkorrigiert).
 - **Literatur:** MISO ([2411.02158](https://arxiv.org/abs/2411.02158)) nutzt ebenfalls mehrere Startwerte. Die dortige Garantie, nie schlechter als der Standardstart zu sein, gilt für `mix1` nicht, weil unsere 16 Kandidaten über den Löser gekoppelt sind. ProxPI ([2609.00941](https://arxiv.org/abs/2609.00941)) zeigt, dass ein unpassender Prior schaden kann, behandelt aber keinen gemischten Pool.
 
 ### A4 · Im Active Sensing verbessert der gelernte Start den ergodischen Planer mit Sun (Sicherheit: hoch für diesen Vergleich)
@@ -94,7 +94,7 @@ Von zehn registrierten Tests in Teil B sprechen zwei für Verfahren mit Netzbahn
 
 Die p-Werte sind nachträglich über alle 48 Vergleiche der [Übersichtstabelle](prior_advantages/part_b_conf/supplement/regimes.csv) korrigiert.
 
-- **Mögliche Erklärung:** Der Zeitrückstand des Netzes gegenüber `tsp_2opt` entspricht bei Adam rund 59 Schritten, bei Sun nur fünf.
+- **Mögliche Erklärung:** Der Zeitrückstand des Netzes gegenüber `tsp_2opt` entspricht bei Adam rechnerisch rund 59 Schritten (im 5er-Raster von Abschnitt 2 sind es 55 Schritte), bei Sun nur fünf.
 - **Schlechte Fälle:** Über alle 60 Formen liegt das 90-%-Quantil des Fehlers mit Netz bei 3,0 statt 15,4 (`tours16`, 0,9 s) und 3,9 statt 12,1 (3,2 s). Das mitgemessene Intervall des Verhältnisses liegt jeweils ganz unter 1. Es stützt sich nur auf die etwa sechs schwersten Formen. Der größte Einzelfehler ist fast gleich (129 gegen 132 und 81 gegen 88).
 - **Grenze:** Der registrierte Test über alle Formen ist nicht bestanden. Auf Standardformen und Ringen liegt der Median eher auf der Seite der 16 Touren (1,10 bis 1,32, alle offen). Hier gab es nur einen Start je Form. Für eine Hauptaussage bräuchte es neue Formen mit einem Test, der nur die schwierigen Ziele prüft.
 - **Literatur:** Takubo et al. ([2606.17317](https://arxiv.org/abs/2606.17317)) berichten für gelernte Starts ebenfalls weniger sehr schlechte Fälle, in einer anderen Anwendung und nur beim Abbruch an der ersten zulässigen Lösung.
@@ -108,7 +108,7 @@ Die p-Werte sind nachträglich über alle 48 Vergleiche der [Übersichtstabelle]
 | **sehr kurze Zeit, Adam** | Bei 0,16 s hat das Netz den 2,9-fachen (`tours16`) und 3,8-fachen Fehler (`tsp_2opt`), bei 0,24 s noch den 1,3-fachen. Gleichstand bei etwa 0,3 s. | neu, explorativ |
 | **Standardformen, Adam** | kein Vorteil gegen beide Touren (1,10 und 0,92) | neu, registriert |
 | **eine schnelle Tour, Adam** | in keiner Gruppe gesichert. Über alle Formen 0,88 [0,75; 1,00] bei 0,41 s, 0,87 [0,78; 0,96] bei 0,56 s (p = 0,008 unkorrigiert) | neu, teils explorativ |
-| **hohle Ringe** | roh schlechter als `tours16` (1,88 [1,06; 3,22]), nach Verfeinerung offen. Gegenüber `tours16` ist die Bahn rund 1,7-mal so lang und der Ruck bei konstanter Geschwindigkeit 2,0-mal (Adam) bis 4,3-mal (Sun) so groß | neu, teils explorativ |
+| **hohle Ringe** | roh schlechter als `tours16` (1,88 [1,06; 3,22]), nach Verfeinerung offen. Gegenüber `tours16` ist die Bahn rund 1,74-mal so lang und der Ruck bei gleicher Gesamtdauer (`jerk_constant`) 2,0-mal (Adam) bis 4,3-mal (Sun) so groß — vor allem wegen der größeren Länge; bei gleicher Geschwindigkeit (`jerk_phys`) ist der Ruck mit 0,46-fach (Adam) bis 0,71–0,79-fach (Sun) kleiner | neu, teils explorativ |
 | **Bahnlänge** | über alle Formen mit Adam 18 % länger als `tours16` und 15 % länger als `tsp_2opt` | neu, mitgemessen |
 | **Hindernisse** | Vorteil nur gegen 16 Kopien einer Tour. Gegen `tours16` offen, das mit 96 % statt 90 % öfter zulässige Bahnen liefert | [geprüft](reviews/test_plan_14b_review_r1.md), explorativ |
 | **viele Ziele gleichzeitig** | kein Durchsatzvorteil, siehe unten | neu, beschreibend |
@@ -118,7 +118,7 @@ Die p-Werte sind nachträglich über alle 48 Vergleiche der [Übersichtstabelle]
 
 **Die Zeiten der Kurve sind geschätzt** (gemessene Startzeit plus Schrittzahl mal Schrittzeit). Direkt kontrolliert ist nur der Punkt bei 0,41 s. Der Gleichstand bei 0,3 s ist deshalb ein Richtwert für diesen Rechner.
 
-**Durchsatz (T3).** Bei je einer Bahn pro Ziel und 64 Zielen schafft das Netz auf der GPU 164 Ziele je Sekunde, `tsp_2opt` mit zwei CPU-Prozessen 167 (dort mit 16 Kopien). Bei 16 Vorschlägen sind es höchstens 12,6 gegen 16,4 für `tours16`. Mit 64 Zielen und 16 Vorschlägen bricht das Netz auf 2,1 ein. Vermutlich reicht der GPU-Speicher nicht, das ist nicht untersucht. Je Punkt gibt es nur zwei gewertete Messungen.
+**Durchsatz (T3).** Bei je einer Bahn pro Ziel und 64 Zielen schafft das Netz auf der GPU 164 Ziele je Sekunde, `tsp_2opt` mit zwei CPU-Prozessen 167 (dort mit 16 Kopien). Bei 16 Vorschlägen sind es höchstens 12,6 gegen 16,4 für `tours16`. Mit 64 Zielen und 16 Vorschlägen bricht das Netz auf 2,1 ein — ohne OOM-Auslösung (`oom_chunked = 0`), vermutlich wegen GPU-Speicher-Auslagerung (Shared-Memory-Paging bei 64×16 Bahnen), nicht weiter untersucht. Je Punkt gibt es nur zwei gewertete Messungen.
 
 **Nebenbefund `E_param`.** Nach diesem Maß ist das Netz bei gleicher Zeit mit Adam deutlich besser als beide Touren (0,71 und 0,47 über alle Formen). Die Leitmetrik ist `E_arclen`, deshalb ist das keine Hauptaussage. Die Thesis sollte aber sagen, dass das Urteil gegen `tsp_2opt` vom Maß abhängt.
 
