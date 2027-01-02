@@ -130,3 +130,11 @@ def test_merged_bib_and_core_matrix_integrity():
         assert row["url"].startswith("https://"), f"Invalid URL for {bk}"
         for col in required_cols:
             assert row[col].strip(), f"Empty column {col} for {bk}"
+    full_text_rows = [r for r in rows if r["read_depth"] == "full_text"]
+    assert len(full_text_rows) >= 20, f"Expected >=20 full-text core papers, got {len(full_text_rows)}"
+    unread_open = [
+        r["bib_key"] for r in rows
+        if r["read_depth"] != "full_text"
+        and ("arxiv.org" in r["url"] or "rss.2026" in r["url"])
+    ]
+    assert not unread_open, f"Open-access core papers still unread: {unread_open}"
