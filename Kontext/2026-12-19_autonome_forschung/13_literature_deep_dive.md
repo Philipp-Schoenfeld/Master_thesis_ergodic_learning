@@ -1,6 +1,6 @@
 # 13 Literatur-Tiefensuche: Zusammenführung der zwei Suchläufe (Woche 3, Teil A)
 
-- **Stand:** 02.01.2027 · **Autor:** Claude Code (#173). **Prüfung durch einen Nichtautor: offen.**
+- **Stand:** 02.01.2027 · **Autor:** Claude Code (#173). **Prüfung:** Suchlauf 2, Zusammenführung, 10 Kernarbeiten und Neuheitsaussage [unabhängig geprüft](reviews/literature_deep_dive_review_r1.md) (Antigravity, 02.01.2027); 13 Einträge aus Suchlauf 1 und Volltextlektüre bleiben offen (§8).
 - **Grundlage:** [Suchlauf 1, Antigravity](13_literature_antigravity_search.md) und Suchlauf 2, Claude Code ([Protokoll und Anfragen](literature_second_pass/)). Der Bestand aus [03_related_work.md](03_related_work.md) wird nicht wiederholt.
 - **Literaturdatei:** [13_literature.bib](13_literature.bib) mit 133 Einträgen aus beiden Läufen.
 - **Lesetiefe:** Von den Arbeiten wurden nur Metadaten und, soweit verfügbar, Abstracts gelesen. **Kein Volltext wurde gelesen.** Zahlen in den Tabellen stammen aus den Abstracts.
