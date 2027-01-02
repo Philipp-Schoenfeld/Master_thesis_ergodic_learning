@@ -1,8 +1,8 @@
 # 14b Testauswahl: Wo lohnt sich ein fairer Test des gelernten Priors?
 
-- **Stand:** 02.01.2027, 06:40 Uhr · **Autor:** Claude Code (#174) · **Prüfung durch einen Nichtautor: offen**
+- **Stand:** 02.01.2027, 07:18 Uhr · **Autoren:** Claude Code (§1) / Antigravity (§2–§4, `#175`) · **Prüfstatus:** §1 (`tour_pool.py`/`analyze_tour_pool.py`) [unabhängig geprüft](reviews/tour_pool_review_r1.md); §2 (`tours16`-Tor) und §4 (`#175` Präregistrierung/Code) warten auf Nichtautor-Prüfung (Codex/Claude Code)
 - **Grundlage:** [Evidenzkarte 14a](14a_prior_evidence_map.md) mit [Review](reviews/prior_evidence_map_review_r1.md), [Literatur 13](13_literature_deep_dive.md)
-- **Status:** Vorschlag. Vor einem GPU-Lauf müssen Präregistrierung und Code unabhängig geprüft sein (#175).
+- **Status:** `HOLD60` erzeugt und auditiert ([hold60/nearest.csv](hold60/nearest.csv), [hold60/panel.png](hold60/panel.png)); Präregistrierung, Runner (`run_part_b.py`), Analyse (`analyze_part_b.py`) und Kette (`runs/logs/part_b_chain.ps1`) implementiert und auf CPU getestet — **nicht gestartet vor Nichtautor-Review (#175)**.
 
 ## 1. Neuer Befund, der die Auswahl ändert
 
@@ -26,10 +26,10 @@ Gegen eine einzelne schnelle Tour (16 verrauschte Kopien, 2-opt) bei gleicher ge
 
 | Formen | Zeit | Schritte Netz / Tour | `E_arclen` | `E_param` |
 |---|---:|---|---|---|
-| VAL | 0,32 s | 50 / 100 | 1,05 [0,92; 1,14] | 0,53 [0,45; 0,66] |
-| VAL | 0,58 s | 150 / 200 | 0,89 [0,79; 0,98], p = 0,17 | 0,64 [0,55; 0,91] |
-| CONF25 | 0,32 s | 50 / 100 | **1,26** [0,96; 1,90], p = 0,02 | 0,63 [0,52; 1,13], p = 0,003 |
-| CONF25 | 0,58 s | 150 / 200 | 1,02 [0,93; 1,15] | 0,78 [0,54; 0,90], p = 0,001 |
+| VAL | 0,31–0,32 s | 50 / 100 | 1,05 [0,92; 1,14] | 0,53 [0,45; 0,66] |
+| VAL | 0,57–0,59 s | 150 / 200 | 0,89 [0,79; 0,98], p = 0,17 | 0,64 [0,55; 0,91] |
+| CONF25 | 0,31–0,32 s | 50 / 100 | **1,26** [0,96; 1,90], p = 0,02 | 0,63 [0,52; 1,13], p = 0,003 |
+| CONF25 | 0,57–0,59 s | 150 / 200 | 1,02 [0,93; 1,15] | 0,78 [0,54; 0,90], p = 0,001 |
 
 **Was das heißt:**
 
@@ -85,29 +85,29 @@ Rang nach erwartetem Nutzen, Bedeutung für die Thesis und Kosten (aktualisiert 
 - **Weitere Active-Sensing-Varianten:** `tsp_ucb` und `gpmi1` liegen dort stabil vorn.
 - **Zeitlich veränderliche Felder:** Laut Literatur ein gutes Gebiet für Ergodik, bis zum 09.01. aber zu groß.
 
-## 4. Entwurf der Präregistrierung (für #175)
+## 4. Formale Präregistrierung und Implementierung (#175, vor jedem GPU-Lauf)
 
-Gemeinsam für alle Tests:
+Alle Details sind in [decisions.md](decisions.md) (`02.01.2027 07:18 MEZ`) eingefroren; Code: `hold60_shapes.py`, `run_part_b.py`, `analyze_part_b.py`, `tests/test_part_b.py`, `runs/logs/part_b_chain.ps1` (gesperrte Runner und `w8/*.py` unverändert).
 
-- **Arme:** `dit630_c1` (Hauptarm), `tours16`, `tsp_fill` mit 2-opt, Strahlen, dazu `mix1` (1 2-opt-Tour + 15 Netzbahnen). N = 16, gleiche Starts.
-- **Hauptgröße:** `E_arclen`. Immer mitberichtet: `E_param`, Länge, Ruck (`jerk_constant`), 90-%-Quantil (`q90`), Zahl verschiedener guter Lösungen (GLENS).
-- **Zeit:** Zuerst werden die Startzeiten aller Arme direkt gemessen (auf freier GPU, 2-opt auch Multi-Core für T3), ohne Blick auf die Fehler. Daraus folgt für jeden Arm die Schrittzahl zum gleichen Zeitlimit. Der Lauf speichert alle 5 Schritte, damit das Raster keinen Arm benachteiligt.
-- **Statistik:** Mittel über Starts je Dichte, zweiseitiger Wilcoxon-Test, 95-%-Bootstrap-Intervall, Holm je Familie.
-- **Urteil:** „Der Prior hilft“ nur bei p_Holm < 0,05 **und** einem Intervall, das keinen Gleichstand enthält. Jeder Test wird berichtet, auch wenn das Netz verliert.
+- **Arme (`N = 16`, `LENGTH = 6,1`, gemeinsamer blinder Start aus `RngStreams("PARTB", shape, seed)`):** `dit630_c1` (Hauptarm, CFG=1 gecacht, 16 ODE-Schritte), `tours16` (16 verschiedene 2-opt-Touren, Kandidat 0 kanonisch), `tsp_2opt` (1 kanonische 2-opt-Tour `16×` mit `0,01`-Kontrollpunktrauschen aus `streams.seed_of("solver")`), `ray` (16 Strahlen), `mix1` (bitidentisch `tours16[0]` + `dit630_c1[:15]`).
+- **Hauptgröße:** `E_arclen`. Immer mitberichtet: `E_param`, Länge, Ruck (`jerk_constant`), 90-%-Quantil (`q90` inkl. gepaartem Bootstrap-KI für `q90_ratio`), Zahl verschiedener guter Lösungen (GLENS `distinct_good_count`: Kandidaten mit `E_arclen ≤ 1,25 · min`, gieriges Kugelpacken bei Bogenlängen-RMS-Abstand `τ = 0,15`) und `pool_spread_rms`.
+- **Zeit (`clock`):** Direktmessung auf der geschichteten 12-Formen-Teilmenge (`4` je Schicht, Indizes `0, 5, 10, 15`), `3` Wiederholungen (`repeat > 0` warm, `torch.cuda.synchronize`), vor Sicht auf Fehler. Daraus deterministisch in `clock_summary.json`: `T_eq_adam = median(t_startup(dit630_c1)) + 100 · dt_adam` und `K_eq_adam[arm]` (größtes Vielfaches von `5` in `[0, 220]` innerhalb `T_eq_adam`, `dit630_c1 = 100`); für Sun `K_eq_sun[K_ref][arm]` zu `T_eq_sun(K_ref)` (`K_ref ∈ {25, 100}`).
+- **Statistik:** Mittel der gepaarten Log-Verhältnisse über Starts je unabhängiger Dichte, zweiseitiger Wilcoxon-Test, 95-%-Bootstrap-Intervall (`n_boot = 5 000`), Holm je Familie (`F-B1`: `m = 6`; `F-B1-mix`: `m = 2`; `F-B2`: `m = 2`).
+- **Urteil:** `prior_helps` nur bei `p_holm < 0,05` **und** `ci_hi < 1,0`; `prior_loses` bei `p_holm < 0,05` **und** `ci_lo > 1,0`; sonst `inconclusive`. Jeder Test wird berichtet, auch wenn das Netz verliert.
 
 | Test | Formen | Lauf | Haupttests |
 |---|---|---|---|
-| **T1** | `HOLD60`, 2 Starts | Adam bis 200 Schritte, direkt gemessenes Zeitlimit (≈ 0,46 s) plus gleiche Schrittzahlen (25, 100) | `dit630_c1` gegen `tours16` und gegen `tsp_fill` (2-opt) in jeder der drei Schichten (Holm über 6); sekundär `mix1` gegen `dit630_c1` und `tours16` auf `q90` der Ring-Schicht |
-| **T2** | `HOLD60`, 1 Start | Sun 25 und 100 Schritte. Die Touren bekommen die Schritte dazu, die der gemessenen Differenz der Startzeit entsprechen | `dit630_c1` gegen `tours16` bei beiden Budgets über alle 60 Formen (Holm über 2) |
-| **T3** | `HOLD60` (`B ∈ {1, 4, 16, 64}`) | Reiner Durchsatz-Benchmark: `dit630_c1` gebatcht auf GPU vs. 2-opt-Tour (1 Kern und Multi-Core) | Beschreibende Durchsatzkurve (Dichten/s) |
+| **T1** | `HOLD60`, 2 Starts (`0, 1`) | Adam bis 220 Schritte (alle 5 Schritte gespeichert), direkt gemessenes Zeitlimit `T_eq_adam` plus gleiche Schrittzahlen (`0, 25, 100`) | `F-B1` (Holm `m = 6`): `dit630_c1` gegen `tours16` und gegen `tsp_2opt` in jeder der drei Schichten; sekundär `F-B1-mix` (Holm `m = 2`): `mix1` gegen `dit630_c1` und `tours16` auf `rings` (Median + `q90`-KI) |
+| **T2** | `HOLD60`, 1 Start (`0`) | Sun FM-Stein bei `0, 25, 100` und zeitgleichen Budgets `K_eq_sun` aus `clock_summary.json` | `F-B2` (Holm `m = 2`): `dit630_c1` gegen `tours16` bei beiden zeitgleichen Budgets über alle 60 Formen |
+| **T3** | `HOLD60` (`B ∈ {1, 4, 16, 64}`) | Reiner Durchsatz-Benchmark: echtes gebatchtes GPU-`dit630_c1` (`N = 16` und `N = 1`) vs. 1-Kern- und Mehrkern-CPU `tsp_2opt` und `tours16` | Beschreibende Durchsatzkurve (`densities/s`, `ms/density`) |
 
-- **`HOLD60`** sind 60 neue Formen mit Seeds ab 950 000:
-  - **Schicht 1 (Standard, 20):** Familienmix wie VAL.
-  - **Schicht 2 (Tour-schwach / Stress-Analog, 20):** gezielt aus den im `tours16`-Tor erfolgreichen Typen — weit getrennte Moden (`far`), stark unbalancierte Moden (`imbalance`), dünne anisotrope Grate (`thin`) sowie flache Plateaus / viele diffuse Moden ohne klare Spitzen.
-  - **Schicht 3 (Gegenprobe Ringe, 20):** hohle Ringe (bekannte Schwäche des Netzes; prüft zugleich, ob `mix1` die Ausreißer abschneidet).
-  - Abstand zu Training, VAL und CONF25 wie bei CONF25 (Hellinger über 0,1).
+- **`HOLD60`** (`60` neue Formen, eingefroren in [hold60/nearest.csv](hold60/nearest.csv) und [hold60/panel.png](hold60/panel.png), `54` Seeds `≥ 950 000` + `6` neue kyrillische Glyphen `ЧЪЫЭЮЉ`):
+  - **Schicht 1 (`standard`, 20):** `6` Glyphen, `2` `gmm`, `3` `gmm_complex`, `3` `ana_poly`, `3` `ana_poly_complex`, `3` `organic` (`H_train ≥ 0,121`).
+  - **Schicht 2 (`tour_weak`, 20):** `5` `far`, `5` `imbalance`, `5` `thin`, `5` flache breite `plateau`-Dichten (`H_train ≥ 0,272`).
+  - **Schicht 3 (`rings`, 20):** `20` hohle elliptische Ringe (`r ∈ [0,16; 0,36]`, `H_train ≥ 0,470`).
+  - **Disjunktheit (`64×64` Hellinger):** `min H_train = 0,1213` (`alpha=1e-3`: `0,1210`), `min H_val = 0,1813`, `min H_conf25 = 0,2611`, `min H_stress = 0,3899`, `min H_self = 0,2015`; `60` eindeutige SHA-256-Hashes.
 - **Warum 60 Formen statt mehr Starts:** Die Unterschiede hängen vor allem an der Form (ICC 0,79). Mehr Starts bringen kaum Genauigkeit.
-- **Vorhandenes nutzen:** `tour_pool.py`, `tour_pool_regimes.py`, `run_w6.generate`, `analyze_e2_ext.py`. Gesperrte Läufer bleiben unverändert.
+- **Vorhandenes genutzt:** `tour_pool.py`, `run_w6.py`, `run_prior_quality.py`, `stress_shapes.py`, `confirm_shapes.py`, `fingerprint.py`, `rng_streams.py`, `stats.py`. Gesperrte Läufer und `w8/*.py` bleiben unverändert.
 
 ## 5. GPU-Budget bis 09.01., 12:00 Uhr
 
@@ -140,4 +140,9 @@ $o = "Kontext/2026-12-19_autonome_forschung/prior_advantages/tour_pool"; $c = "t
 .venv\Scripts\python.exe $c/tour_pool_regimes.py run --regime u_trap,dice6,narrow_gate,diagonal_barrier,stress --out $o --max_minutes 120
 .venv\Scripts\python.exe $c/tour_pool_regimes.py analyze --out $o
 .venv\Scripts\python.exe -m pytest $c/tests/test_tour_pool.py
+
+# Teil B (#175): HOLD60-Erzeugung, Unit-Tests, Dry-Run der Kette (GPU-Start erst nach Nichtautor-Review!)
+.venv\Scripts\python.exe $c/hold60_shapes.py --overwrite
+.venv\Scripts\python.exe -m pytest $c/tests/test_part_b.py -v
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File Kontext/2026-12-19_autonome_forschung/runs/logs/part_b_chain.ps1 -DryRun
 ```
