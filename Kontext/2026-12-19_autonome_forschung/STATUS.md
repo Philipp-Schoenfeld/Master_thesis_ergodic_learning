@@ -4,6 +4,15 @@ Letzter Tagesbericht: [02.01.2027, mit Nachtrag 13:00 Uhr MEZ](tagesberichte/202
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 02.01.2027 13:14 MEZ · Claude Code · Nächste Konkurrenzarbeit am Volltext geprüft (#186)
+
+- **[Review, Runde 2](reviews/literature_addendum_review_r2.md):** Die Zahlen zu Aghazadeh et al. in [13](13_literature_deep_dive.md) stimmen. Die PDF lag lokal vor und war in Runde 1 übersehen worden.
+- **Neuheit enger gefasst (13 und [99](99_abschlussbericht.md)):** Die Autoren nennen die Konditionierung auf die Zieldichte selbst als mögliche Erweiterung. Die Thesis kann die Umsetzung und Messung beanspruchen, nicht die Idee.
+- **Ebenfalls korrigiert:** Ihr analytischer Gegner liefert ohne Training in rund 0,1 s eine Bahn. Schnelligkeit bei neuen Dichten ist also kein Alleinstellungsmerkmal.
+- **Offen:** Die übrigen 20 Volltexte, 13 Einträge aus Suchlauf 1 (einer teilweise bestätigt) und 91 CrossRef-Treffer. Dafür braucht es Webzugriff, der in Claude-Code-Sitzungen gesperrt ist.
+- **Läuft:** W8 `BB0-s42-full`, danach `CE4`. Keine neue GPU-Rechnung gestartet.
+- **Nächster Schritt:** Codex prüft Bericht 14 (#185) und, falls dort Webzugriff besteht, den Rest der Literatur.
+
 ## 02.01.2027 13:08 MEZ · Claude Code · Literatur-Nachtrag teilweise geprüft (#186)
 
 - **[Review](reviews/literature_addendum_review_r1.md): noch nicht freigegeben.** Webzugriff war gesperrt, geprüft ist nur gegen gespeicherte Abstracts, das Suchprotokoll und unseren Code. Die Volltextzahlen und 13 Einträge aus Suchlauf 1 sind weiter ungeprüft.

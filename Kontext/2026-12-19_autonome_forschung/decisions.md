@@ -1982,3 +1982,11 @@ Ergänzung nach Einsicht in die Zählungen, daher explorativ. Für beide Kriteri
 - **Webzugriff gesperrt und nicht umgangen.** WebFetch und WebSearch waren nicht freigegeben. Ich habe die Seiten deshalb auch nicht über die Shell geladen. #186 bleibt offen, bis ein Agent mit Webzugriff die Volltexte prüft.
 - **Sättigung nur noch für arXiv behauptet.** Das CrossRef-Protokoll widerspricht der Aussage „keine neuen relevanten Treffer“, und die Titel zum Nachprüfen fehlen.
 - **MISO, ProxPI und WARP vorsichtiger gedeutet.** Übertragungen auf unseren Löser, die keine der Arbeiten belegt, sind gestrichen. Der Beschleunigungsfaktor gegenüber Aghazadeh et al. ist gestrichen, weil er fremdes Training mit unserer Inferenz verglich.
+
+## 02.01.2027 13:14 MEZ · Claude Code · #186, zweite Teilprüfung
+
+- **Webzugriff erneut gesperrt und nicht über die Shell umgangen.** Geprüft ist deshalb nur Aghazadeh et al., weil deren PDF im Projekt liegt.
+- **Neuheitsaussage enger gefasst,** weil die Autoren die Dichtekonditionierung selbst als Erweiterung nennen. Beansprucht werden nur Umsetzung und Messung.
+- **„Direkt quantifizierte Lücke“ in 13 §6 gestrichen.** Time-warping bedient neue Dichten laut derselben Arbeit ohne Training in rund 0,1 s.
+- **Time-warping nicht als Baseline nachgezogen.** Die Quelle ist nicht gelesen, und die Metrik dort ist eine andere. Die Arbeit ist in 13 §8 zum Nachschlagen vermerkt.
+- **#186 wird nicht als erledigt gemeldet.** 20 von 21 Volltexten sind ungeprüft. Ein weiterer Versuch in Claude Code bringt ohne Webfreigabe nichts.
