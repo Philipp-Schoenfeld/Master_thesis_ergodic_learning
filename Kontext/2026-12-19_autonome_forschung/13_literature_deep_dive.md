@@ -14,7 +14,7 @@
 
 ## 2. Suchprotokoll
 
-Alle Anfragen und Treffer stehen in `search_log.csv` und `hits.jsonl` (beide lokal, nicht im Repo). Die Anfragen selbst sind als `queries_r1.txt` bis `queries_r6.txt` gesichert. Ich habe meine Auswahl eingefroren und committet (2ca570830), bevor ich die Liste von Antigravity las.
+Alle Anfragen stehen in [search_log.csv](literature_second_pass/search_log.csv), die Treffer in `hits.jsonl` (nur lokal, nicht im Repo). Die Anfragen selbst sind als `queries_r1.txt` bis `queries_r6.txt` gesichert. Ich habe meine Auswahl eingefroren und committet (2ca570830), bevor ich die Liste von Antigravity las.
 
 | Runde | Inhalt | Quelle | Anfragen (davon fehlgeschlagen) | Treffer |
 |---|---|---|---:|---:|
