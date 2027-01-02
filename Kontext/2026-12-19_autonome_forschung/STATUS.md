@@ -4,6 +4,14 @@ Letzter Tagesbericht: [01.01.2027, 07:00 Uhr MEZ](tagesberichte/2027-01-01.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 02.01.2027 05:05 MEZ · Claude Code · Woche 3 aktiviert, W8 rechnet wieder, GPU-Budget festgelegt
+
+- **Ziel bis 10.01.:** endgültige Ergebnisse und eine Präsentation. Einfrieren am 09.01. um 12:00 Uhr. Schwerpunkt sind Literatur (#172, #173) und die Stärken des gelernten Priors (#174 bis #176), danach die Präsentation (#177).
+- **W8 (#147), läuft** seit 04:54 Uhr ab Schritt 22 274 von 119 880 (`BB0` Seed 42). Nach dem Neustart sind 11,9 GiB Speicherzusage frei. Dieser Lauf endet frühestens gegen 22:30 Uhr.
+- **W8-Kürzung, vorgeschlagen, Prüfung offen:** `BB0` und `CE4` mit je drei Seeds, `BB2` nur bei genug Zeit. Der volle Plan (rund 190 Stunden) passt nicht bis zum 09.01. Details in [decisions.md](decisions.md).
+- **S7, S3 und E1.7 (#143), zurückgestellt:** S7 steht bei rund 900 von 2 400 Missionen. Diese Läufe kommen nur dran, wenn nach den neuen Tests und W8 Zeit bleibt.
+- **Problem:** Ist der Rechner nachts aus, sinkt die Rechenzeit bis zum Einfrieren von 175 auf etwa 112 Stunden. Dann wird W8 voraussichtlich nicht vollständig.
+- **Nächster Schritt:** W8-Kürzung heute prüfen und umsetzen, damit nicht `CE1` beginnt. Parallel dazu die Literatursuche.
 ## 01.01.2027 14:32 MEZ · Antigravity · S8 (κ-Zeitplan in RQ1) unabhängig geprüft und freigegeben
 
 - **S8 (#143), unabhängig [geprüft und freigegeben](reviews/e1_s8_result_review_r1.md) ([08 §25](08_rq1_e1_1.md)):** Alle `900` neuen Missionen (fehlerfrei im ersten Durchgang, im Manifest nur `kappa0/kappa1` geändert), alle `900` Roh-`.npz`-Paare (`0` Startabweichungen, `max |ΔRauschen| = 2,22·10⁻¹⁶`, `max |κ_S8 − 1| = 0,00`, `900/900` identische Runde 1), alle `40/24/16` Tabellenzeilen in `e1_sens/s8_kappa/` (`max |Δ| ≤ 5,55·10⁻¹⁷`, `0` Gleichstandsfälle), alle `120` Zellen in Tabelle `25.2`, alle `48` Zellen in Tabelle `25.3` sowie `482` Roh-`.npz`-Missionen (inkl. sämtlicher `300` Missionen der beiden nach Holm signifikanten `H(60)`-Verschiebungen `RBF dit630+A25` und `RBF old500+A25`) direkt per eigenem NumPy-GP-Posterior (`max |ΔH(0..60)| ≤ 4,43·10⁻⁸`) bestätigt ([verify_s8_nonauthor.py](reviews/verify_s8_nonauthor.py), reine CPU/NumPy ohne PyTorch/JAX). Drei Kleinpräzisierungen (vollständiger AK-Horizontscan `D = 1..60` und `RBF old500@0 − igreedy` in `08 §25.4`; tatsächliches E1.1-κ-Mittel `1,51` über alle ausgeführten Runden, `p_Holm = 1` ohne `NaN`-Regel und fehlendes `tsp_ucb` mit κ = 1 in `99 §3.8`; Erholungsanteil-Rückgänge über alle sechs RBF- und fünf von sechs AK-Armen in `08 §25.2`) direkt eingepflegt. Damit sind wieder **100 % aller vorliegenden Ergebnisse** unabhängig geprüft.

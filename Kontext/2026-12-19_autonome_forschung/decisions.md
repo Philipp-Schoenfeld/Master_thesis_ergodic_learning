@@ -1766,3 +1766,34 @@ Die beiden erforderlichen CIM-Abfragen sind hier gesperrt. W8 bleibt bis zur una
 - **Urteil (`reviews/e1_s8_result_review_r1.md`):** **Freigegeben nach drei Kleinpräzisierungen (`approve after minor fixes`).** Ausschließlich auf CPU mit einem Thread und reinem NumPy/SciPy ohne PyTorch/JAX durchgeführt (`reviews/verify_s8_nonauthor.py`, laufende S7-Kette blieb unberührt).
 - **Vollständige Nachrechnung:** Manifest (`kappa0 = 3,0 → 1,0`, `kappa1 = 0,3 → 1,0`, 0 Abweichungen in Checkpoints und geteiltem Code, `900/900` neue Missionen im ersten Durchgang, `resumes = []`), alle `900` Roh-`.npz`-Paare (`0` Startabweichungen, `max |ΔRauschen| = 2,22·10⁻¹⁶`, `max |κ_S8 − 1| = 0,00e+00`, `900/900` identische erste Runde), alle `40/24/16` Tabellenzeilen in `e1_sens/s8_kappa/` (`max |Δ| ≤ 5,55·10⁻¹⁷`, `0` Fließkomma-Gleichstandsfälle), alle `120` Zellen in Tabelle `25.2`, alle `48` Zellen in Tabelle `25.3`, alle `482` direkt ab Roh-`.npz` per eigenem NumPy-GP-Posterior nachgespielten Missionen (einschließlich sämtlicher `300` Missionen der beiden nach Holm signifikanten `H(60)`-Verschiebungen `RBF dit630+A25` und `RBF old500+A25`, `max |ΔH(0..60)| ≤ 4,43·10⁻⁸`) sowie alle `3` vorzeitigen Enden (`AK old500@0 organic_30`) rechnerisch bestätigt. `check_144_report.py` meldet `0` defekte Links (`193`) und `0` fehlende Ausgaben (`48`).
 - **Kleinbefunde direkt behoben (`m1`–`m3`):** In `08 §25.4` den AK-Horizontscan über alle 60 Horizonte (`dit630@0` `D = 40..54` `+0,003` bis `+0,005`, `lin+A100` `D = 10..11` `−0,006`/`−0,005`, `0` Treffer bei allen drei `+A25`-Armen) und `RBF old500@0 − igreedy` (`0,00`, `p = 0,16`) ergänzt; in `08 §25.5` das tatsächliche E1.1-Mittel von κ (`1,51` über alle ausgeführten Runden gegenüber `1,65` über zwölf Nominalrunden) und `p_Holm = 1` auch ohne `NaN`-Regel sowie in `99 §3.8` das fehlende `tsp_ucb` mit κ = 1 nachgetragen; in `08 §25.2` den Rückgang der Erholungsanteile über alle sechs RBF-Arme (`−2,8` bis `−18,8` Pp.) und fünf von sechs AK-Armen ergänzt. Prüfstatus in `08 §25`, `99` und `STATUS.md` auf „unabhängig geprüft“ gesetzt; Beibehaltung des Zeitplans 3,0 → 0,3 und Verzicht auf weitere κ-Läufe mitgetragen.
+
+
+## 02.01.2027 05:05 MEZ · Claude Code #143 · Woche 3 aktiviert, Neustart, GPU-Budget bis 09.01. und W8-Kürzung (Vorschlag)
+
+**Grundlage:** Philipps Hinweise vom 01.01. und 02.01. Phase 2 läuft bis 10.01., Ergebnisse werden am 09.01. um 12:00 Uhr eingefroren. Es gilt Option A (nur lokal), Leitmetrik ist E_arclen, E_param wird weiter mitberichtet. Maßgeblich ist `.collab/relay/specs/2027-01-01_woche3_schwerpunkt.md` Teil D. Er ersetzt das Ende am 16.01. aus dem Verlängerungsplan.
+
+1. **Neustart:** Der Rechner wurde am 01.01. um 18:53 Uhr neu gestartet, alle Ketten waren beendet. Die verwaiste Anfrage `e1_sens_s7.request` ist gelöscht.
+2. **W8 läuft wieder** seit 04:54 Uhr (`w8_full_chain.ps1`, fortgesetzt ab `BB0` Seed 42, Schritt 22 274). Der Start brauchte `--force`: Windows hatte die alte PID 9740 an einen Systemdienst vergeben, deshalb hielt `relay_detach` den Lauf für aktiv. Vorher geprüft: kein W8-Prozess lebte. `BB0` Seed 42 gehört zum bisherigen Plan und zum Vorschlag unten. Die Rechenzeit ist also in beiden Fällen nötig.
+3. **S7, S3 und E1.7 sind zurückgestellt, nicht neu gestartet.** Der Hinweis vom 01.01. sah den Neustart aller Ketten vor. Die neuere Rangfolge vom 02.01. setzt sie an die letzte Stelle. `ext_sequence.ps1` würde W8 über die GPU-Anfrage verdrängen. S7 steht bei rund 900 von 2 400 Missionen, fertige Missionen bleiben erhalten.
+
+**GPU-Budget.** Vom 02.01. 05:00 bis zum 09.01. 12:00 sind es 175 Stunden. War der Rechner nachts aus wie vom 01.01. auf den 02.01. (rund 9 h), bleiben nur etwa 112.
+
+| Rang | Arbeit | GPU-h | Stand |
+|---:|---|---:|---|
+| 1 | beste Tests aus Teil B | bis 45 | Auswahl in #174 |
+| 2 | W8 Kern: `BB0`, `CE4`, je 3 Seeds | 78 | `BB0` Seed 42 läuft |
+| 3 | W8 Zusatz: `BB2`, 3 Seeds | 29 | nur wenn Zeit bleibt |
+| 4 | S7 (Rest) | etwa 8, dazu 4 h CPU | zurückgestellt |
+| 5 | E1.7 | 15, dazu 3,5 h CPU | zurückgestellt |
+| 6 | S3 | 16 | zurückgestellt |
+
+W8-Stunden aus dem gemessenen Median s/Update (`BB0` 0,64, `CE4` 0,185, `BB2` 0,295) mal verbleibende Updates, ohne Auswertung. Rang 1 bis 3 ergeben 152 Stunden. Rang 4 bis 6 passen daneben nicht vollständig.
+
+**W8-Kürzung, Vorschlag. Gilt erst nach Prüfung durch einen Nichtautor:**
+- **Umfang:** `CE1` (51 h) und `GF2` (33 h) entfallen. `CE1` ist der teuerste Kandidat und in der Inferenz langsam (294 ms). `GF2` ist teurer als `BB2` und gleich schnell (142 ms). `CE4` (88 ms) und `BB2` sind die beiden billigsten Kandidaten. Der Preis: `CE1` hatte im Screening das kleinste Q und wird damit nicht bestätigt. Das muss im Bericht stehen.
+- **Keine Ergebnisse aus Volltrainings benutzt.** Es gibt noch keines. Die Screening-Werte waren bekannt.
+- **Reihenfolge:** `BB0`-42, `CE4`-42/43/44, `BB0`-43/44, danach `BB2`-42/43/44.
+- **Bestätigung:** CONF25 genau einmal, nur für Kandidaten mit drei fertigen Seeds. Über `BB2` entscheidet allein die Uhr: fertig bis 08.01. 24:00 Uhr oder nicht. Holm bleibt bei zwei Tests, ein unvollständiger Kandidat zählt mit p = 1. Schafft es auch der Kern nicht, gibt es nur beschreibende VAL-Werte.
+- **Verworfen:** fünf Kandidaten mit kürzerem Training. Der Lernratenplan ist auf 119 880 Updates ausgelegt, und EMA-Gewichte liegen nur bei 13 320 und 119 880 vor. Alle Läufe müssten neu beginnen.
+- **Technik (Codex):** `w8_full_budget.py` verlangt vier bis fünf Kandidaten, `w8_full_chain.ps1` 12 oder 15 Läufe, `w8_confirm.py` ein vollständiges Design. Keine Datei unter `w8/` ändern, sonst passen die Prüfsummen der Checkpoints nicht mehr. Ändert sich `w8_full_budget.py` oder die Auswahl, endet die laufende Kette nach dem aktuellen Aufruf mit Exit 4 und muss einmal neu gestartet werden.
+- **Frist:** Ohne Änderung beginnt nach `BB0`-42 das Training von `CE1`, frühestens am 02.01. gegen 22:30 Uhr.
