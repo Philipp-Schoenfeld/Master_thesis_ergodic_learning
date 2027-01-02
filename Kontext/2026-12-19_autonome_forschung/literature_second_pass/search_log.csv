@@ -419,3 +419,7 @@ time,round,source,kind,topic,query,returned,total,error
 2027-01-02T06:13:24,r6,arxiv,query,tsp6,traveling salesman AND warm start AND continuous trajectory,0,0,
 2027-01-02T06:13:28,r6,arxiv,query,eval6,learned planner AND classical baseline AND equal computation time,0,0,
 2027-01-02T06:13:42,r6,arxiv,query,eval6,warm start AND end-to-end time AND inference overhead,0,0,
+2027-01-02T07:20:01,r7_missing4,arxiv,query,ergodic_demo,ergodic AND policy AND demonstration,31,31,
+2027-01-02T07:20:04,r7_missing4,arxiv,query,ergodic_spectral,spectral multiscale coverage,3,3,
+2027-01-02T07:20:07,r7_missing4,arxiv,query,search_nn,trajectory AND target distribution AND neural AND search AND unmanned,0,0,
+2027-01-02T07:20:10,r7_missing4,arxiv,query,search_tf,search path planning AND probability AND transformer,0,0,

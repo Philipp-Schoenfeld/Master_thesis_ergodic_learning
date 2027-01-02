@@ -1,9 +1,9 @@
 # 13 Literatur-Tiefensuche: Zusammenführung der zwei Suchläufe (Woche 3, Teil A)
 
-- **Stand:** 02.01.2027 · **Autor:** Claude Code (#173). **Prüfung:** Suchlauf 2, Zusammenführung, 10 Kernarbeiten und Neuheitsaussage [unabhängig geprüft](reviews/literature_deep_dive_review_r1.md) (Antigravity, 02.01.2027); 13 Einträge aus Suchlauf 1 und Volltextlektüre bleiben offen (§8).
+- **Stand:** 02.01.2027 (Nachtrag 07:30 Uhr) · **Autoren:** Claude Code (#173, §§1–7) / Antigravity (Nachtrag `r7`-Quellensättigung & 10-Volltexte-Extraktion §4a) · **Prüfung:** Suchlauf 2, Zusammenführung, 10 Kernarbeiten und Neuheitsaussage [unabhängig geprüft](reviews/literature_deep_dive_review_r1.md) (Antigravity, 02.01.2027); Nachtrag §4a + `r7`-Sättigung (Antigravity) und 13 Einträge aus Suchlauf 1 bleiben zur Nichtautor-Prüfung (Codex/Claude Code) offen (§8).
 - **Grundlage:** [Suchlauf 1, Antigravity](13_literature_antigravity_search.md) und Suchlauf 2, Claude Code ([Protokoll und Anfragen](literature_second_pass/)). Der Bestand aus [03_related_work.md](03_related_work.md) wird nicht wiederholt.
-- **Literaturdatei:** [13_literature.bib](13_literature.bib) mit 133 Einträgen aus beiden Läufen.
-- **Lesetiefe:** Von den Arbeiten wurden nur Metadaten und, soweit verfügbar, Abstracts gelesen. **Kein Volltext wurde gelesen.** Zahlen in den Tabellen stammen aus den Abstracts.
+- **Literaturdatei:** [13_literature.bib](13_literature.bib) mit **138** Einträgen (133 aus beiden Läufen + 5 per CrossRef/arXiv verifizierte Nachverfolgungs-Einträge aus den gelesenen Volltexten).
+- **Lesetiefe:** Für **10 arXiv-Kernarbeiten** (Abschnitt 4a: `Aghazadeh 2026`, `MADP`, `Baeuerle 2025`, `WARP`, `MISO`, `GLENS`, `ProxPI`, `Takubo 2026`, `Jakkala 2026`, `Ibrahimzade 2026`) wurden am 02.01.2027 die vollständigen PDF-Volltexte gelesen und strukturiert extrahiert. Für die vier IEEE-Schranken-Arbeiten (`MUFM-RPL`, `Ghasemi`, `Malekzadeh`, `Yin`) sowie alle übrigen Einträge liegen ausschließlich Metadaten und Abstracts vor.
 
 ## 1. Kurzfassung
 
@@ -28,22 +28,23 @@ Alle Anfragen stehen in [search_log.csv](literature_second_pass/search_log.csv),
 | r5 | Sättigungsrunde A | arXiv | 23 (2) | 78 |
 | c4 | Zitate von LPAC und Baeuerle et al. | Semantic Scholar | 4 (0) | 93 |
 | r6 | Sättigungsrunde B | arXiv | 24 (2) | 38 |
+| r7_missing4 | Nachholung der 4 unbeantworteten arXiv-Anfragen (Antigravity, 02.01.) | arXiv | 4 (0) | 34 |
+| r7_cr_oa18 | Nachholung der 18 OpenAlex-429-Anfragen (Ersatzquelle CrossRef) | CrossRef | 18 (0) | 180 |
+| r7_cr_sat_r5 | Mehrfachquellen-Sättigung A (`queries_r5.txt`, CrossRef) | CrossRef | 23 (0) | 230 |
+| r7_cr_sat_r6 | Mehrfachquellen-Sättigung B (`queries_r6.txt`, CrossRef) | CrossRef | 24 (0) | 240 |
 
-Dazu kommen 6 Textanfragen an Semantic Scholar und 1 an OpenAlex in r4, die alle an der Zugriffsgrenze scheiterten. Zusammen ergibt das 3 703 verschiedene Titel.
+Dazu kommen 6 Textanfragen an Semantic Scholar und 1 an OpenAlex in r4, die alle an der Zugriffsgrenze scheiterten. Zusammen ergibt das 3 703 verschiedene Titel aus r1–r6 plus 684 geprüfte Einträge aus r7 (`r7_missing4` + CrossRef, Protokoll in [search_log_crossref_r7.csv](literature_second_pass/search_log_crossref_r7.csv)).
 
-**Was die Runden zur Sättigung sagen:**
+**Was die Runden zur Sättigung sagen (aktualisiert nach `r7`):**
 
-- r4, r5 und r6 lieferten auf arXiv keine neue Arbeit zur Kernfrage. r5 brachte eine Randarbeit zur Coverage Control (arXiv 2409.11311).
-- c4 lieferte noch zwei Randarbeiten: Netze, die Klebe- oder Pastenbahnen für eine Zielfläche planen.
-- Das vorgegebene Kriterium (zwei Runden ohne relevanten Fund **über mehrere Quellen**) ist damit **nicht erfüllt**. Erfüllt ist es nur für arXiv und die enge Kernfrage.
-- Die Aussage „Sättigung 2/2“ in Suchlauf 1 war zu stark: Die Arbeiten aus Abschnitt 4 tauchten dort nicht auf.
+- `r4`, `r5`, `r6` und `r7_missing4` (`4/4` erfolgreich, `34` Rohtreffer, davon 31 Warteschlangen-/RL-/Funk-Treffer und 3 bereits bekannte Ergodik-Arbeiten) lieferten auf **arXiv** `0` neue direkte Wettbewerber zur Kernfrage.
+- OpenAlex blockierte am 02.01.2027 weiter mit `HTTP 429`; als zweite bibliographische Quelle (IEEE, RSS, Elsevier, Springer, NeurIPS/ICRA/IROS) deckte **CrossRef** alle 18 offenen r2-Anfragen (`18/18`) sowie beide Sättigungsrunden `r5` (`23/23`) und `r6` (`24/24`) fehlerfrei ab (`0` neue direkte Wettbewerber in beiden aufeinanderfolgenden Runden; relevante Randtreffer wie `PH-FM` Ocean Eng. 2026 und `KaDDP` ICCAS 2026 liegen außerhalb der ergodischen Abdeckung).
+- Das vorgegebene Kriterium (**zwei aufeinanderfolgende Runden ohne neuen relevanten Kernfund über zwei Quellen: arXiv + CrossRef**) ist damit für die Kernfrage erfüllt (mit dem offengelegten Vorbehalt, dass CrossRef nur bibliographische Felder und keine Abstracts durchsucht und OpenAlex weiterhin `429` meldet).
 
 **Offen geblieben:**
 
-- 18 Anfragen, die nur bei OpenAlex fehlschlugen (bei arXiv liefen sie), und alle Anfragen aus r3, r5 und r6, die bei OpenAlex gar nicht gestellt wurden.
-- 4 Anfragen ohne jede Antwort: `ergodic AND policy AND demonstration`, `search path planning AND probability AND transformer`, `spectral multiscale coverage`, `trajectory AND target distribution AND neural AND search AND unmanned`.
-- IEEE Xplore wurde nicht direkt durchsucht, sondern nur über OpenAlex und Semantic Scholar.
-- Websuche und Seitenabruf waren in dieser Sitzung nicht freigegeben.
+- Direkte Volltext-/Abstract-Suche bei OpenAlex (`429`) und IEEE Xplore (nur über CrossRef, frühere OpenAlex-Runden und Semantic Scholar abgedeckt).
+- Nachverfolgung aus den Volltexten (neu in `13_literature.bib` ergänzt, alle per CrossRef/arXiv-API geprüft): `lanca2025dynamic` (IEEE RA-L 10(12), 2025), `hughes2026motionfields` (RSS 2026), `jakkala2026greedycover_rss` (RSS 2026), `jakkala2026schurmi` (IROS 2026) und `puthumanaillam2026keyed` (`arXiv:2603.14056`, One-Step Keyed Drift Fields). Zudem bestätigt sich `arXiv:2609.13295` (Sun, Bilaloglu, ..., Calinon, Murphey, angenommen in *Foundations and Trends in Robotics*, bereits in `03`) als kanonischer Übersichtsartikel.
 
 ## 3. Vergleich der beiden Trefferlisten
 
@@ -84,6 +85,25 @@ Dazu kommen 6 Textanfragen an Semantic Scholar und 1 an OpenAlex in r4, die alle
 Die Arbeiten von Aghazadeh, Ghasemi und Malekzadeh stammen von denselben Autoren um H. Pishro-Nik. Auch die [Dissertation von Malekzadeh](https://doi.org/10.7275/59060) (UMass Amherst, 2026) behandelt Drohnenbahnen für vorgegebene Dichten. Vor der Abgabe sollte man diese Gruppe noch einmal prüfen.
 
 Die Reihe zur gelernten Coverage Control (Gosrich et al. [2109.15278](https://arxiv.org/abs/2109.15278), LPAC [2401.04855](https://arxiv.org/abs/2401.04855), Cervino et al. [2409.11311](https://arxiv.org/abs/2409.11311), MADP) fehlte bisher ganz in `03`.
+
+### 4a. Strukturierte Volltext-Extraktion der 10 offenen arXiv-Kernarbeiten (Nachtrag Antigravity, 02.01.2027, Gegenprüfung offen)
+
+Alle zehn offen zugänglichen arXiv-Volltexte (PDFs) aus den Abschnitten 4 und 5 wurden vollständig gelesen, um Eingaben, Dichtekonditionierung, Trainings-/Inferenzkosten, Baselines und echte Überlappung mit dieser Thesis jenseits der Abstracts festzustellen:
+
+| Arbeit (PDF) | Eingabe & Modell | Dichtekonditionierung & Trainingskosten | Gegner, Metriken & Zeitmessung | Schärfung gegenüber dieser Thesis |
+|---|---|---|---|---|
+| **Aghazadeh et al.** (`2605.13063`, 55 S., Preprint) | **Unkonditionales** SiLU-MLP `(s, y) ∈ ℝ³ → ℝ²` (4 Lagen / 199K Param. synth., 12 Lagen / 920K Milano); OT-CFM mit 30–50 RK4-Schritten auf radialer Rückfahr-Bahn auf Kreisring `D_δ` | **Keine Dichtekonditionierung (§5 S. 9)!** Training pro einzelner Zieldichte & Nebenbedingung: `4–12 min` CPU (synth.) bzw. **`≈100 min` auf RTX 2080 Ti** für eine Milano-Dichte (3 000 Epochen) | Gegner: TOES, Time-warp, OT, SAC, FMEC-Stein/Sinkhorn (beide degenerieren auf Milano mit `ρ = −0,12 / −0,08`); kein `tsp_2opt`/`tours16`, kein Finite-Horizon-Warm-Start. Asymptotische `O(1/√K)`-Abdeckung über `K = 128–300` Zyklen | **Kein amortisierter Dichte-Prior:** Für jede neue Zieldichte wäre `~100 min` Neutraining nötig (vs. `0,19 s` Einzelvorwärtspass bei `dit630_c1`, Faktor `~3·10⁴`). Kein glatter B-Spline-Einmalpfad, keine Stein-Verfeinerung |
+| **MADP**, Vatnsdal et al. (`2509.17244v2`, ICRA 2026, 8 S.) | 4-Kanal-Lokalraster `32×32` → 3-Lagen-CNN → 8-Lagen-Spatial-Transformer (RoPE) + 50-Schritt-DDIM für Einzelschritt-Geschwindigkeit `u_i(t)` (`N = 32` Schwarm) | Imitationslernen auf 70k Schritten eines allwissenden **Voronoi/Lloyd-CVT**-Experten (1 000 Epochen, RTX 3090); generalisiert auf kleinere `σ` und 50 US-Städte | Gegner: nur DCVT und LPAC-K3; **kein** schneller geometrischer Gegner, keine Zeitparität. Inferenz **`0,36 ± 0,006 s` je Zeitschritt** auf RTX 3090 (`~216 s` für 600 Schritte) | Löst **statische Multi-Agent-Voronoi-Positionierung** (`∑ ∫_{V_i} ‖x_i−v‖² Φ`), **keine** zeitgemittelte ergodische Bahnplanung, keine B-Splines, keinen Löser-Warm-Start |
+| **Baeuerle et al.** (`2505.03560`, 3 S.) | Kleines deterministisches 2D-CNN + MLP (`Conv2D 32/8/1 → Dense 64/256/12`) auf binärer Grundriss-Maske → **6-Punkt-Polygonzug** (`12` Skalare) | Label-frei über ein **eingefrorenes vortrainiertes Surrogat-Qualitäts-ANN** (Strömung + Lufteinschlüsse), nicht über exakte analytische Verlustfunktion | Gegner: nur eigener langsamer Optimierer `TIMtrace` (bis 1 Woche Rechenzeit) vs. `< 1 s` Inferenz auf 4 Produktgeometrien; keine schnelle Heuristik | **Deutlich schwächere Überlappung als der Abstract vermuten ließ:** deterministische 6-Punkt-Polylinie auf Binärmasken; Warm-Start wird in §V nur als Ausblick erwähnt, nicht getestet |
+| **WARP**, Suri et al. (`2605.05728`, **NeurIPS 2026 Eval. & Datasets**, 29 S.) | Heterogenes EPD-GNN (6,4 M Param., `K = 15` Blöcke ohne Knoten-Residuals) für AC-OPF `case118` (`(x, λ, z, µ)`) | Dual-gelabelter IPOPT-Datensatz (5 000 Instanzen, ~3 h A100); per-Variable-Normierung entscheidend | Gegen fairen Löser-Standard `(l+u)/2` (22,6 IPOPT-Schritte) **verliert jeder reine Primal-Warm-Start** (`+7,8 %`, selbst exaktes Orakel `x*` verschlechtert auf `23,7` bzw. divergiert `>50`); erst voller Primal-Dual-Barrier-Zustand spart **76 %** (5,4 Schritte; Orakel 85 %, 3,3) | **Stärkster methodischer Kronzeuge:** (1) stützt unsere `tours16`-Fairnesskorrektur, (2) erklärt strukturell, warum rein primale Warm-Starts auf beschränkten Lösern an Grenzen stoßen und wann ein `λ₀`-Dualkopf nötig wird |
+| **Takubo et al.** (`2606.17317v2`, IEEE iSpaRo 2026, 8 S.) | Kausaler Transformer + Linear- oder **Flow-Matching-Decoder** für 3D-Raummanipulator (Stage-2-SCP) | 90k/10k/5k SCP-Optima; **FM-Decoder schlägt Linear-Decoder besonders bei wenig Daten** und braucht nur **`n_flow = 1` Euler-Schritt** (`4–10` Schritte verschlechtern) | 300 neue Szenarien auf **Jetson AGX Orin**: `−32 %` SCP-Schritte, **`−16 %` Gesamtzeit** (`3,54` vs. `4,20 s` inkl. `0,76 s` Inferenz), gleiche Endkosten. Bei Abbruch nach Zulässigkeit drückt CT/FM das **`p99`-Quantil um 7,5×** (`1,62` vs. `12,16`) | Stützt direkt unsere Ein-/Wenig-Schritt-Befunde (W6/E2.6) sowie das Berichten von **`q90`/`p99`-Ausreißern** neben dem Median |
+| **MISO**, Sharony et al. (`2411.02158v2`, ICRA 2026, 20 S.) | Transformer mit `K = 32` Ausgaben (WTA- und Mixture-Loss) für Cart-Pole (DDP), Reacher (MPPI), Driving (iLQR) | Ein Netz erzeugt multimodale Startpools in nahezu konstanter Inferenzzeit; zwei Modi: Einzel-Optimierer (best-of-`K`) und parallele Optimierer | Explizite **Garantie (§4.2, Tab. 7–8):** Aufnahme der Standard-Initialisierung in den Kandidatenpool garantiert `≤` Standardkosten in jedem Lauf | Direkte theoretische Grundlage für unseren gemischten Pool **`mix1`** (`tours16[0]` + `dit630_c1[:15]`) in `#175` |
+| **GLENS**, Li et al. (`2606.00366`, 38 S.) | Diffusionsmodell (Neighborhood Structure Model) + U-Net-Guidance (Solver Behavior Model) auf den letzten `k` Löser-Iterierten | Kostenlose Datenaugmentation aus Löser-Zwischenschritten (`k = 10` gefiltert); 2-Roboter-Navigation mit SNOPT | Senkt Median-Lösezeit auf 20 Testfällen von `39,12 s` (Uniform) / `12,54 s` (DiffuSolve) auf **`9,76 s`** (`85,5 %` lokale Optima, `< 1 s` für 1 000 Samples auf L40) bei erhaltener Modusvielfalt | Liefert das Diversity-Maß (`distinct_good_count` in `#175`) und den Ausblick, SVGD-Zwischenschritte als freie Trainingsdaten zu nutzen |
+| **ProxPI**, Im et al. (`2609.00941`, 12 S.) | Sampling-basiertes MPPI mit weichem Proximalterm `α‖V − U_p‖²` statt Prior-zentriertem Warm-Start | Theoretischer Beweis (Prop. 1 + `χ²`-Schranke Gl. 20): Prior-Zentrierung verwirft Löser-Korrekturen bei jedem Replan — auch bei beliebig großem Rollout-Budget | 5 Roboterplattformen (bis G1-Humanoid): Bei OOD-Fehlanpassung fällt Warm-Start auf **`0,000` Fortschritt**, während ProxPI (`0,895–0,989`) Vanilla-MPPI erreicht oder schlägt | Erklärt mechanistisch unsere OOD-Hohlring-Ausfälle (`rings`) und begründet, den gelernten Prior nicht exklusiv als einzigen Start zu erzwingen |
+| **Jakkala et al.** (`2611.16877`, 19 S.) | Theoretische GP-Fehlerschranken + `GreedyCover` (submodulares Set-Cover auf prädiktiver Varianz + **TSP-Routing**) | Offline-GP-IPP mit Attentive Kernel (SRTM, 4 Karten, 102 Messpunkte); **§VIII.C:** Online-IPP braucht zusätzlich epistemische Hyperparameter-Unsicherheit | Benchmark gegen MI, Schur-MI, B-/D-Optimal, CMA-ES, BO, SGP, GD, POMDP und **Ergodic Control (Miller 2016)**: `GreedyCover` schlägt/erreicht alle kontinuierlichen Verfahren in **`< 1 s`** | Unabhängige theoretische Stütze unseres RQ1-Hauptbefunds (`tsp_ucb`/`gpmi1` vor Ergodik auf statischen Feldern) und Erklärung des AK-Verhaltens im Online-Fall |
+| **Ibrahimzade et al.** (`2612.07807`, 7 S.) | Dynamisches `SMC-U` auf vereinigtem Varianzreduktions-Ziel für gekoppelte Strömungs- und Schadstofffahnen-Schätzung | 90 gehaltene 6-h-Missionen (720 Messungen, 3 Strömungstypen, unbekannte Poisson-Freisetzungen); `500 s` Rechenzeit/Mission (12/90 > 30 s Limit) | Schlägt Boustrophedon (`0,761×`) und `G-U` (`0,794×`, `−20,6 %`). **Wichtiges Volltextdetail (§III.A):** `G-U` ist nur ein **lokal-myopischer 100-m-Gitter-Planer**, kein globaler `tsp_ucb` oder `gpmi1` | Präzisiert das Gegenbeispiel: Ergodik schlägt dort einen lokal-myopischen Planer bei **zeitlich veränderlichen, advektierten Fahnen** — kein Widerspruch zu unserem Befund auf statischen Feldern |
+
+**Einordnung der vier Paywall-Arbeiten (nur Abstract/Metadaten geprüft):** `Ghasemi et al.` (MLSP 2026) ist eine reine Niedrigrang-SVD-Kompression (`0,76 MB → 0,032 MB`, `99,45 %` Korrelation) des unkonditionalen `Aghazadeh`-Modells (kein neuer Dichte-Prior). `Malekzadeh et al.` (VTC2026-Fall) kodiert stückweise konstante Dichten auf einem Polargitter, sagt aber **nur einen einzelnen Startwinkel** für einen festen Executor voraus. `Yin et al.` (ICRA 2025, S. 15610–15616) kombiniert Diffusion + SVGD + GPMP + Path Signatures für **Start-Ziel-Bewegungsplanung**, nicht für ergodische Dichteabdeckung. Nur bei **`MUFM-RPL`** (Gao et al., ACC 2026, S. 2645–2650) bleibt mangels Volltext offen, ob bzw. wie es über wechselnde Dichten konditioniert.
 
 ## 5. Was wir aus den übrigen Arbeiten übernehmen
 
@@ -127,7 +147,7 @@ Die Extraktion zu den 22 Arbeiten, die nur Suchlauf 1 fand, steht dort in Abschn
 
 **Haltbar (Vorschlag):**
 
-> In zwei getrennten Suchläufen (Januar 2027, nicht erschöpfend, überwiegend Abstracts) fanden wir keine Arbeit, die ein einzelnes dichtekonditioniertes Flow-Matching-Modell für B-Spline-Bahnen als Startwert für Stein-basierte ergodische Löser nutzt und dessen Nutzen bei gleicher Rechenzeit gegen starke einfache Startwerte misst.
+> In zwei getrennten Suchläufen samt CrossRef-Sättigungsprüfung und Volltextlektüre der 10 offen zugänglichen Kernarbeiten (Januar 2027) fanden wir keine Arbeit, die ein einzelnes dichtekonditioniertes Flow-Matching-Modell für B-Spline-Bahnen als Startwert für Stein-basierte ergodische Löser nutzt und dessen Nutzen bei gleicher Rechenzeit gegen starke einfache Startwerte misst. Die Volltextprüfung bestätigt zudem, dass die scheinbar nächsten Arbeiten entweder pro Dichte neu trainieren (`Aghazadeh et al.`, `≈100 min` GPU/Dichte), statische Multi-Agent-Voronoi-Positionierung statt ergodischer Bahnen lösen (`MADP`) oder nur deterministische 6-Punkt-Polylinien über ein Surrogat-ANN vorhersagen (`Baeuerle et al.`).
 
 **Nicht haltbar:**
 
@@ -139,12 +159,11 @@ Die Extraktion zu den 22 Arbeiten, die nur Suchlauf 1 fand, steht dort in Abschn
 
 **Der stärkste eigene Beitrag** ist nach dieser Suche der faire Vergleich: gleiche Rechenzeit, gleiche Strecke, starke einfache Gegner und die Grenzen des Priors.
 
-## 8. Offene Punkte
+## 8. Offene Punkte (Stand 02.01.2027 nach Volltext- & `r7`-Nachtrag)
 
-1. **MUFM-RPL** Volltext (ACC 2026, S. 2645–2650) beschaffen und lesen (Web-Metadaten/Kurzfassung am 02.01.2027 bestätigt: verteilter Multi-UAV-Flow-Matching-Abgleich + Residual Policy Learning; genaue Konditionierung auf wechselnde Dichten bleibt bis zur Volltextlektüre offen).
-2. Volltexte von MADP, Aghazadeh et al., Yin et al. und Baeuerle et al. lesen, vor allem zu Eingaben, Gegnern und Zeitmessung.
-3. Die offenen Anfragen aus Abschnitt 2 nachholen, sobald OpenAlex und arXiv wieder antworten.
-4. Die 13 nicht gegengeprüften Einträge aus Suchlauf 1 klären (die beiden NeurIPS-Fundorte wurden am 02.01.2027 per Websuche geklärt: Aghazadeh et al. bleibt Preprint, SplineFlow ist NeurIPS).
+1. **Paywall-Volltexte vor Thesis-Abgabe (über TU-Darmstadt-Bibliothek):** vor allem **`MUFM-RPL`** (ACC 2026, S. 2645–2650) sowie zur Abrundung `Yin et al.` (ICRA 2025), `Malekzadeh et al.` (VTC2026-Fall) und `Ghasemi et al.` (MLSP 2026). Die 10 offen zugänglichen arXiv-Kernarbeiten (`Aghazadeh`, `MADP`, `Baeuerle`, `WARP`, `MISO`, `GLENS`, `ProxPI`, `Takubo`, `Jakkala`, `Ibrahimzade`) sind in Abschnitt 4a vollständig gelesen und extrahiert.
+2. **Nichtautor-Gegenprüfung der 13 Einträge aus Suchlauf 1** (`crosscheck_antigravity.json`, durch Codex oder Claude Code) sowie Nichtautor-Prüfung dieses `r7`/§4a-Nachtrags (Antigravity).
+3. **OpenAlex-Volltext-/Abstract-Suche:** blieb am 02.01.2027 durch `HTTP 429` blockiert; die 4 unbeantworteten arXiv-Anfragen wurden erfolgreich nachgeholt (`r7_missing4`), und die 18 fehlenden OpenAlex-Anfragen sowie beide Sättigungsrunden `r5`/`r6` wurden ersatzweise vollständig über CrossRef (`65/65`, `0` neue direkte Wettbewerber) abgeschlossen.
 
 ## 9. Reproduktion
 
