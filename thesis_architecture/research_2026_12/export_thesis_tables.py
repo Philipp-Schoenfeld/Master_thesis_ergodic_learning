@@ -904,9 +904,10 @@ def build_tab_rq2_ood_and_tours16(
         body_rows=body,
         note=(
             r"E2.3 rows against \texttt{tsp\_fill} are independently reviewed. Rows marked $^\dagger$ are "
-            r"exploratory CPU gate checks from Report~14b~\S2 (non-author review pending). "
-            r"Against \texttt{tours16}, the obstacle advantage disappears completely (retracted as a pool-diversity "
-            r"artifact), whereas the Stress-126 advantage holds on \texttt{far}, \texttt{imbalance}, and \texttt{thin} "
+            r"exploratory CPU gate checks from Report~14b~\S2 (independently reviewed in \#181). "
+            r"Against \texttt{tours16}, the obstacle advantage disappears completely (retracted; algorithm, "
+            r"diversity, and resampling all differ, so the isolated diversity share remains open), whereas "
+            r"the Stress-126 advantage holds on \texttt{far}, \texttt{imbalance}, and \texttt{thin} "
             r"with hollow \texttt{rings} remaining a sharp failure mode."
         ),
         source_rel=[
@@ -1202,7 +1203,7 @@ def audit_prefreeze_consistency(root: pathlib.Path) -> dict[str, Any]:
             "99_fobs_needs_action",
             "99_abschlussbericht.md",
             r"auf den Stressformen und mit Hindernissen",
-            "F-OBS failed the tours16 fairness gate on 2027-01-02 and was retracted as a pool-diversity artifact.",
+            "F-OBS failed the tours16 fairness gate on 2027-01-02 (reviewed #181) and was retracted (algorithm, diversity, and resampling all differ).",
         ),
         (
             "99_drive_g_full",
@@ -1349,10 +1350,11 @@ def write_prefreeze_checklist_md(
             "",
             "## Offene Nichtautor-Reviews (Stand 02.01.2027, vor Endfassung abschließen)",
             "",
-            "1. `#175` Teil-B-Paket (`hold60_shapes.py`, `run_part_b.py`, `analyze_part_b.py`, `part_b_chain.ps1`) + `14b` §2 (`tours16`-Tor) + `14a` R2-Abnahme.",
-            "2. Literatur-Nachtrag (`13` §§4a–4b, `r7`, `core_papers_matrix.csv`, `13_thesis_master.bib`, 13 Einträge aus Suchlauf 1).",
-            "3. Thesis-Werkzeuge (`12_thesis_asset_map.md`, `audit_thesis_assets.py`, `build_presentation.py`, `w8_report_plots.py`, `export_thesis_tables.py`).",
-            "4. Nach dem Einfrieren (`09.01. 12:00`): Teil-B-Ergebnisse (`14_prior_advantages.md`), W8-Volltrainings & CONF25 (`07`), Endfassung `99_abschlussbericht.md` (`#148`) und Präsentation `15_ergebnisvorstellung` (`#177`).",
+            "1. Literatur-Nachtrag (`13` §§4a–4b, `r7`, `core_papers_matrix.csv`, `13_thesis_master.bib`, 13 Einträge aus Suchlauf 1).",
+            "2. Thesis-Werkzeuge (`12_thesis_asset_map.md`, `audit_thesis_assets.py`, `build_presentation.py`, `w8_report_plots.py`, `export_thesis_tables.py`).",
+            "3. Nach Abschluss / Einfrieren (`09.01. 12:00`): Teil-B-Ergebnisse (`14_prior_advantages.md`), W8-Volltrainings & CONF25 (`07`), Endfassung `99_abschlussbericht.md` (`#148`) und Präsentation `15_ergebnisvorstellung` (`#177`).",
+            "",
+            "*(Bereits am `02.01.2027` nicht-autorseitig abgeschlossen: `#178` W8-Kürzung & Guard, `#179` `codex_phase2`/Nachtrag, `#181` `tours16`-Tor/`14a` R2/`14b` §§1–4, `#182` Teil-B-Implementierung.)*",
             "",
         ]
     )

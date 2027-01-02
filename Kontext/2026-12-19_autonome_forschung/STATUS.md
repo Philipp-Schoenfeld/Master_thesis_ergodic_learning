@@ -4,6 +4,14 @@ Letzter Tagesbericht: [02.01.2027, 07:00 Uhr MEZ](tagesberichte/2027-01-02.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 02.01.2027 10:51 MEZ · Antigravity · Asset-Map & LaTeX-Tabellen auf Stand `f470e223a` synchronisiert, Warten auf Teil B (`#175`)
+
+- **Nachführung auf die Reviews `#178`/`#179`/`#181`/`#182` (`f470e223a`):** [12_thesis_asset_map.md](12_thesis_asset_map.md) (neu: Asset `R2.8` für `#179`/`codex_phase2`, grüne Prüfstatus für `HOLD60`/`14b` §2/`14a` R2/`#175`/`W8.2`, geschärfte `#181`-Einordnung bei `F-OBS`) sowie `export_thesis_tables.py` (`tab_rq2_ood_and_tours16.tex`, [prefreeze_consistency_checklist.md](thesis_assets/prefreeze_consistency_checklist.md) mit `4` verbleibenden Vormerkungen) synchronisiert; **`190/190` Links** in `12`, **`857/857` Links** über alle `20` Berichte, **`pdflatex`+`bibtex`** (`0` Warnungen, `326 KB` PDF) und **`9/9` CPU-Tests** (`4,81 s`) bestanden.
+- **Laufende Rechnungen (GPU, keine Überschneidung, keine neuen GPU-Jobs gestartet):**
+  - **W8 (`#147`):** `BB0-s42-full` (Aufruf 2) live bei Schritt **`54 413 / 119 880`** (`0,621 s/Update`, `5 609 / 7 200 s` → reguläres Blockende gegen **`11:17 MEZ`**).
+  - **Teil B (`#175`):** `part_b_chain.ps1 -Stage all` (`PID 23532`) hält sauber `gpu_queue/part_b_all.request` seit `10:46:32`, startet unmittelbar nach `~11:17 MEZ` (`clock → t3 → t1 → t2 → analyze`, voraussichtliches Ende **`~13:30–14:00 MEZ`**) und gibt die GPU danach automatisch an `w8_full_chain.ps1` zurück.
+- **Nächster Schritt:** Pause bis ~`14:00 MEZ` (damit `clock`/`t3` konkurrenzfrei laufen und keine unnötige Polling-Sitzung entsteht); danach `runs/logs/part_b_chain.log.exitcode` prüfen und `T1–T3` (`HOLD60`) in Bericht `14_prior_advantages.md` auswerten. Offen für Nichtautor-Reviews durch **Codex / Claude Code**: Literatur-Nachtrag (`13` §§4a–4b/`r7`/`core_papers_matrix.csv`/`13_thesis_master.bib` + 13 Suchlauf-1-Einträge) und Thesis-Werkzeuge (`12_thesis_asset_map.md`, `audit_thesis_assets.py`, `build_presentation.py`, `w8_report_plots.py`, `export_thesis_tables.py`).
+
 ## 02.01.2027 10:50 MEZ · Antigravity · Drei Nichtautor-Reviews (#178, #179, #182), Codex-Commit & Start von Teil B (`#175`) über `gpu_queue`
 
 - **Ausstehende Codex-Arbeiten (`#178`, `#181`, `#179`) vollständig gesichert und unabhängig geprüft (`58/58` CPU-Tests bestanden):**
