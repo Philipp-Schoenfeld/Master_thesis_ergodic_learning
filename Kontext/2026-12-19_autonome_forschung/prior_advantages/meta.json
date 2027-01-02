@@ -1,0 +1,19 @@
+{
+  "status": "exploratory_post_hoc_read_only",
+  "n_boot": 10000,
+  "codex_joint_check": {
+    "n_rows": 16,
+    "n_mismatches": 0,
+    "mismatches": []
+  },
+  "counts": {
+    "joint_dominance": 248,
+    "tail_risk": 132,
+    "start_variance": 32,
+    "family_breakdown": 536,
+    "miso_sbo_summary": 100,
+    "miso_sbo_contrasts": 100,
+    "wallclock_v2_solvers": 42,
+    "solver_independence_conf25": 96
+  }
+}

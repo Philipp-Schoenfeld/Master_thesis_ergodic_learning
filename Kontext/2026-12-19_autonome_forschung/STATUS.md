@@ -4,6 +4,17 @@ Letzter Tagesbericht: [01.01.2027, 07:00 Uhr MEZ](tagesberichte/2027-01-01.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 02.01.2027 05:22 MEZ · Antigravity · Teil B.1 Evidenzkarte (`14a_prior_evidence_map.md`) fertig & `codex_phase2` unabhängig geprüft
+
+- **`codex_phase2` unabhängig [geprüft und freigegeben](reviews/codex_phase2_check_r1.md):** Alle `16/16` Zeilen von `codex_phase2/joint.csv` bitgenau reproduziert (`0` Abweichungen); Dateien mitcommittet.
+- **Teil B.1 Quantitative Evidenzkarte fertig ([14a_prior_evidence_map.md](14a_prior_evidence_map.md), [Tabellen & Grafik](prior_advantages/), `explorativ, ungeprüft`):** Read-only-CPU-Synthese aller abgeschlossenen Läufe (`analyze_prior_evidence_map.py`, `8/8` Tests bestanden, kein PyTorch/JAX, keine GPU-Nutzung) liefert vier bisher unausgewertete Befunde für `#174`:
+  1. **Schnelle V2-Inferenz (`dit630_c1`) dreht den Adam-Wanduhrvergleich auf CONF25:** `dit630_c1@25` (`0,256 s`) schlägt `tsp_fill@0` (`0,268 s`) mit `0,285×` (`p = 2,0·10⁻⁶`, `52:2` Dominanz); `dit630_c1@150` (`0,585 s`, VAL-interpoliert) schlägt `tsp_fill@100` (`0,682 s`) mit **`0,715× [0,557; 0,808]`** (`21/25`, `p = 0,0096`, `38:4`).
+  2. **Teurer Löser (Sun FM-Stein):** `dit630 + Sun@25` (`1,22 s`) schlägt `tsp_fill + Sun@100` (`3,69 s`, `3×` langsamer) auf CONF25 mit **`0,650×`** (`20/25`, `p = 0,016`, `46:3`); `Sun@100` schlägt `ray@500` (`4,3×` langsamer) mit **`0,470×`** (`56:0`).
+  3. **Offline-MISO-SBO (`argmin(S1/S2)` aus `{tsp_fill, dit630}` vor Optimierung):** Beseitigt das Hohlring-Ausfallmuster auf OOD-126 (`p95` von `33,4` bzw. `22,7` auf **`11,5 × R*`**; schlägt beide Einzelverfahren, `p = 9,6·10⁻¹¹` / `0,022`) und halbiert `p95` auf den 4 Hindernis-Layouts (`93 %` zulässig, `p95 5,30×` vs. `10,7`/`12,7×`, `p = 0,00021` / `0,0015`).
+  4. **Gemeinsame `(E_arclen, Ruck)`-Dominanz & Startvarianz (`N = 16`, `dit630` vs. `tsp_fill`):** `38:6` (`Adam 25`), `38:5` (`Adam 100`, mit `jerk_phys` `48:4`), `54:13` (`Hindernisse`), und fast halbierte Start-zu-Start-Streuung `SD(log E)` (`0,232` vs. `0,454`, `p = 0,0028`). Gerankte Vorschlagsliste `B1–B3` (`~11–15 GPU-h` gesamt) bereit für `#174`.
+- **W8 (#147), läuft störungsfrei:** `BB0-s42-full` steht live bei Schritt **`24 153 / 119 880`** (`0,618 s/Update`), `59,63 GiB` frei auf `C:`. Ende frühestens ~`22:30 MEZ`. Keine zweite GPU-Kette gestartet.
+- **Nächster Schritt:** (1) Codex setzt die freigegebene W8-Kürzung rechtzeitig vor `22:30 MEZ` um (`M1`/`M2`); (2) Claude Code/Codex führen den zweiten unabhängigen Literatur-Suchlauf (`13_literature_deep_dive.md`) durch und präregistrieren die Teil-B-Tests (`#174`, `B1–B3`) anhand von `14a_prior_evidence_map.md` (und prüfen `14a` + `13_literature_antigravity_search.md` gegen); (3) Tagesbericht `2027-01-02.md` ab `07:00 MEZ`.
+
 ## 02.01.2027 05:10 MEZ · Antigravity · W8-Kürzung unabhängig freigegeben, Literatur-Tiefensuche (Antigravity) fertig
 
 - **W8-Kürzung (Nichtautor-Review [abgeschlossen](reviews/w8_amendment_review_r1.md)):** Mit zwei Auflagen für Codex freigegeben (`M1`: feste Holm-Familiengröße `m = 2` in `w8_confirm.py` auch bei Ausfall von `BB2` am Stichtag; `M2`: Stichtag `09.01. 00:00` für abgeschlossene `BB2`-Trainings, CONF25-Start spätestens `09.01. 09:00`). Kern `{BB0, CE4}` braucht `~80,6 h` inkl. Auswertung/Overhead (`+12,5 GiB`), mit `BB2` `~111,5 h` (`+17,6 GiB`; `56,56 GiB` frei auf `C:`). Keine Datei unter `w8/*.py` ändern.
