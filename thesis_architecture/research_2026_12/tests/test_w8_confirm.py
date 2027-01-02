@@ -23,6 +23,14 @@ def test_paired():
     assert family[1]['p_holm'] == 1 and family[0]['wins'] == 25
     assert family[0]['lo'] == family[0]['hi'] == .5
     assert [r['candidate'] for r in out if r['downstream']] == ['BB1']
+    late = c.comparisons({n: units[n] for n in ('BB0', 'BB1')}, n_boot=50, incomplete=['BB2'])
+    family = {r['candidate']: r for r in late if r['p_holm'] != ''}
+    assert set(family) == {'BB1', 'BB2'}
+    assert family['BB1']['p_holm'] == min(1, 2 * family['BB1']['p']) > family['BB1']['p']
+    assert family['BB2']['p_holm'] == 1 and family['BB2']['status'] == 'incomplete_at_cutoff'
+    assert all(set(r) == set(late[0]) for r in late)
+    with pytest.raises(ValueError, match='both'):
+        c.comparisons(units, n_boot=50, incomplete=['BB2'])
     panels['BB0', 42][0] = panels['BB0', 42][1]
     with pytest.raises(ValueError, match='duplicate'):
         c.unit_means(panels, names, shapes)
@@ -58,6 +66,7 @@ def test_panel(tmp_path):
         c.read_panel(dict(job, seed=43), grids)
     with pytest.raises(ValueError, match='incompatible'):
         c.read_panel(job, dict(grids, extra='wrong'))
-    snap.write_bytes(b'changed')
+    # Different length: file_sha256 caches per (path, size, mtime) and two writes can share a clock tick.
+    snap.write_bytes(b'changed weights')
     with pytest.raises(ValueError, match='snapshot'):
         c.read_panel(job, grids)

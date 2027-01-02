@@ -125,7 +125,7 @@ Assert-Safe 'plan'
 $planText = & $py @planArgs
 if ($LASTEXITCODE -ne 0) { Write-Output "[w8full] no frozen selection: $planText"; exit 3 }
 $jobs = $planText | ConvertFrom-Json
-if ($jobs.Count -notin 12,15) { Write-Output '[w8full] incomplete job list'; exit 3 }
+if ($jobs.Count -notin 6,9,12,15) { Write-Output '[w8full] incomplete job list'; exit 3 }
 Write-Output "[w8full] code hash $codeHash0"
 Write-Output "[w8full] $($jobs.Count) jobs at $(Get-Date -Format o)"
 foreach ($j in $jobs) { Write-Output "  $($j.run_name) mode=$($j.mode) $($j.note)" }

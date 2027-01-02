@@ -1,4 +1,7 @@
-"""Paired W8 CONF25 confirmation on the frozen full-budget selection (plan 4.6)."""
+"""Paired W8 CONF25 confirmation on the frozen full-budget selection (plan 4.6).
+
+The Holm family always covers every selected candidate against BB0. A candidate that missed its
+frozen cutoff enters with p = 1 and is not evaluated (decisions.md 02.01.2027, review M1/M2)."""
 import argparse
 import csv
 import json
@@ -62,8 +65,11 @@ def unit_means(panels, names, shapes):
     return units
 
 
-def comparisons(units, frozen=None, n_boot=10000):
-    """Rows are in identical shape order. External benchmarks are descriptive only."""
+def comparisons(units, frozen=None, n_boot=10000, incomplete=()):
+    """Rows are in identical shape order. External benchmarks are descriptive only.
+    ``incomplete``: selected candidates without a finished design, kept in the Holm family with p = 1."""
+    if set(incomplete) & set(units):
+        raise ValueError('candidate is both complete and incomplete')
     if frozen is not None and set(frozen) != set(FROZEN):
         raise ValueError('incomplete frozen benchmarks')
     out, primary = [], []
@@ -81,13 +87,18 @@ def comparisons(units, frozen=None, n_boot=10000):
                            median=float(np.median(x)), baseline_median=float(np.median(y)),
                            ratio=ci['estimate'], lo=ci['lo'], hi=ci['hi'],
                            delta=float(np.median(x-y)), wins=int((x < y).sum()),
-                           p='', p_holm='', downstream='')
+                           p='', p_holm='', downstream='', status='complete')
                 if base == 'BB0' and metric == Q:
                     row['p'] = stats.wilcoxon_units(x-y)['p']
                     primary.append(row)
                 if base == 'dit630' and metric == Q:
                     row['downstream'] = ci['hi'] < 1
                 out.append(row)
+    for name in incomplete:
+        row = dict(dict.fromkeys(out[0], ''), candidate=name, baseline='BB0', metric=Q, n=0, p=1.0,
+                   status='incomplete_at_cutoff')
+        primary.append(row)
+        out.append(row)
     for row, p in zip(primary, stats.holm([r['p'] for r in primary])['p_adj']):
         row['p_holm'] = float(p)
     return out
@@ -134,11 +145,14 @@ def main():
     from .confirm_shapes import hashes, load_conf25
     grids = hashes(load_conf25(64))
     shapes = sorted(grids)
-    names = [e['candidate'] for e in sel['candidates']]
-    panels = {(j['candidate'], j['seed']): read_panel(j, grids) for j in full.jobs(sel, resolve=True)}
+    jobs = full.jobs(sel, resolve=True)
+    late = full.missed_cutoff(sel, jobs)
+    jobs = [j for j in jobs if j['candidate'] not in late]
+    names = [e['candidate'] for e in sel['candidates'] if e['candidate'] not in late]
+    panels = {(j['candidate'], j['seed']): read_panel(j, grids) for j in jobs}
     units = unit_means(panels, names, shapes)
     frozen = load_frozen(args.frozen, grids) if args.frozen else None
-    result = comparisons(units, frozen)
+    result = comparisons(units, frozen, incomplete=late)
     means = [dict(candidate=c, shape=t, **dict(zip(METRICS, a[i])))
              for c, a in units.items() for i, t in enumerate(shapes)]
     args.out.mkdir(parents=True, exist_ok=False)
@@ -146,7 +160,7 @@ def main():
     inputs = dict(selection=str(args.selection), selection_sha256=file_sha256(args.selection),
                   frozen=str(args.frozen) if args.frozen else None,
                   frozen_sha256=file_sha256(args.frozen) if args.frozen else None,
-                  runs=sorted(j['run_dir'] for j in full.jobs(sel, resolve=True)),
+                  runs=sorted(j['run_dir'] for j in jobs), incomplete_at_cutoff=late,
                   code_sha256=file_sha256(__file__), git=git_state())
     (args.out / 'inputs.json').write_text(json.dumps(inputs, indent=2), encoding='utf-8')
     for filename, rows in [('units.csv', means), ('contrasts.csv', result)]:

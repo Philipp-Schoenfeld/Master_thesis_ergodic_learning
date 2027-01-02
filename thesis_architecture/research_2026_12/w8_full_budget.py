@@ -13,6 +13,11 @@ Set "lr": 3e-5 only on winners of the registered rescue. All three seeds then us
 the rescue wrapper and its separate output tree. The default is 1e-4.
 If ``axis_summary.json`` says ``sys1_needed``, add "sys1_decision": "<decisions.md entry>".
 
+A reduced selection (2-3 candidates) needs "amendment": "<decisions.md entry and review>". Optional
+fields: "job_order": ["BB0-42", "CE4-42", ...] (every candidate-seed pair once, replaces the
+seed-major order) and "cutoff": {"BB2": "2027-01-09T00:00:00+01:00"} (clock-only rule used by
+``w8_confirm``: a candidate not fully trained by then enters the Holm family with p = 1).
+
 This module lives outside the ``w8`` package on purpose: ``train_w8.code_files()`` hashes every
 ``w8/*.py`` into the run fingerprint, so a new file there would make every screening run
 unresumable and the seed-42 full runs could no longer continue them.
@@ -38,6 +43,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import datetime as dt
 import json
 import math
 import pathlib
@@ -91,8 +97,21 @@ def validate_selection(sel: dict) -> None:
         raise SelectionError(f'duplicate candidates: {names}')
     if 'BB0' not in names:
         raise SelectionError('BB0 (current baseline) must always be in the full-budget set (plan 4.4)')
-    if not 4 <= len(entries) <= MAX_CANDIDATES:
-        raise SelectionError(f'expected 4..{MAX_CANDIDATES} candidates, got {len(entries)}')
+    least = 2 if sel.get('amendment') else 4
+    if not least <= len(entries) <= MAX_CANDIDATES:
+        raise SelectionError(f'expected {least}..{MAX_CANDIDATES} candidates, got {len(entries)}')
+    order = sel.get('job_order')
+    if order is not None and sorted(order) != sorted(f'{n}-{s}' for n in names for s in seeds):
+        raise SelectionError('job_order must list every candidate-seed pair exactly once')
+    for name, when in sel.get('cutoff', {}).items():
+        if name not in names or name == 'BB0':
+            raise SelectionError(f'cutoff for a candidate outside the comparison family: {name}')
+        try:
+            aware = dt.datetime.fromisoformat(when).tzinfo is not None
+        except (TypeError, ValueError):
+            aware = False
+        if not aware:
+            raise SelectionError(f'cutoff needs an ISO time with UTC offset: {when}')
     if len({e["reference"] for e in entries if e.get("reference")}) > 1:
         raise SelectionError("axis variants must share the frozen reference")
     for e in entries:
@@ -195,7 +214,8 @@ def resolve_seed42(entry: dict, out_root, identity_fn=expected_identity) -> dict
 def jobs(sel: dict, out_root=DEFAULT_OUT_ROOT, resolve: bool = False,
          identity_fn=expected_identity) -> list[dict]:
     """Seed-major order: every candidate gets one full seed before any gets a second, so partial
-    results are always balanced across candidates; seed 42 first (cheapest, it resumes)."""
+    results are always balanced across candidates; seed 42 first (cheapest, it resumes).
+    A frozen ``job_order`` in the selection replaces this order."""
     out_root = pathlib.Path(out_root)
     seeds = sorted(int(s) for s in sel.get('seeds', SEEDS))
     seeds.remove(SCREEN_SEED)
@@ -215,7 +235,32 @@ def jobs(sel: dict, out_root=DEFAULT_OUT_ROOT, resolve: bool = False,
                             run_name=info['run_name'], run_dir=str(run_dir), mode=info['mode'],
                             note=info['note'], train_args=train_args(e, seed, info['run_name']),
                             eval_args=eval_args(str(run_dir))))
+    if sel.get('job_order'):
+        out.sort(key=lambda j: sel['job_order'].index(f"{j['candidate']}-{j['seed']}"))
     return out
+
+
+def trained_at(job):
+    """Completion time of a finished training (final snapshot), None while it is unfinished."""
+    root = pathlib.Path(job['run_dir'])
+    log, snap = root / 'summaries.jsonl', root / 'snapshots' / f'u{FULL_UPDATES:06d}.pt'
+    if not log.is_file() or not snap.is_file():
+        return None
+    last = json.loads([x for x in log.read_text(encoding='utf-8').splitlines() if x.strip()][-1])
+    if (last.get('reason'), last.get('step'), last.get('candidate'), last.get('seed')) != (
+            'done', FULL_UPDATES, job['candidate'], job['seed']):
+        return None
+    return dt.datetime.fromtimestamp(snap.stat().st_mtime, dt.timezone.utc)
+
+
+def missed_cutoff(sel, job_list):
+    """Candidates with a frozen cutoff that lack a finished seed at that time (clock-only rule)."""
+    late = []
+    for name, when in sel.get('cutoff', {}).items():
+        times = [trained_at(j) for j in job_list if j['candidate'] == name]
+        if len(times) != len(SEEDS) or any(t is None or t > dt.datetime.fromisoformat(when) for t in times):
+            late.append(name)
+    return late
 
 
 def run_progress(run_dir) -> dict:
@@ -355,6 +400,8 @@ def main(argv=None) -> int:
     ap.add_argument('--out', type=pathlib.Path,
                     help='table: output TSV path; aggregate: per-unit CSV path (optional)')
     ap.add_argument('--weights', default='ema0.9999', help='aggregate: weight set (primary ema0.9999)')
+    ap.add_argument('--skip', action='append', default=[], metavar='CANDIDATE',
+                    help='aggregate/check: leave out an unfinished candidate of the selection (repeatable)')
     args = ap.parse_args(argv)
     if args.command == 'codehash':     # needs no selection
         print(code_hash())
@@ -387,8 +434,12 @@ def main(argv=None) -> int:
         expected = {name for name, _ in load_shapes('VAL', 25)}
         if len(expected) != 25:
             raise ValueError('VAL must contain 25 distinct shape names')
+        if set(args.skip) - {run_label(e) for e in sel['candidates']}:
+            ap.error('--skip names a candidate outside the selection')
         rows = []
         for j in jobs(sel, args.out_root, resolve=True):
+            if j['candidate'] in args.skip:
+                continue
             if args.command == 'check':
                 check_outputs(j, expected)
                 continue

@@ -1,4 +1,6 @@
 {"frozen": true, "frozen_at": "2026-12-27T15:38:04", "decision": "decisions.md, 27.12.2026 15:38 MEZ, #142",
+ "amendment": "decisions.md, 02.01.2027 04:55 MEZ; reviews/w8_amendment_review_r1.md; original set in full_budget_selection_2026-12-27.json",
  "seeds": [42, 43, 44],
- "candidates": [{"candidate": "BB0"}, {"candidate": "CE1", "reference": "BB2"}, {"candidate": "CE4", "reference": "BB2"},
-                {"candidate": "BB2"}, {"candidate": "GF2", "reference": "BB2"}]}
+ "candidates": [{"candidate": "BB0"}, {"candidate": "CE4", "reference": "BB2"}, {"candidate": "BB2"}],
+ "job_order": ["BB0-42", "CE4-42", "CE4-43", "CE4-44", "BB0-43", "BB0-44", "BB2-42", "BB2-43", "BB2-44"],
+ "cutoff": {"BB2": "2027-01-09T00:00:00+01:00"}}

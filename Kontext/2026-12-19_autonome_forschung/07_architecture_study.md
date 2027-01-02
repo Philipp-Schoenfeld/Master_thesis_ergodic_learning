@@ -269,7 +269,16 @@ Verglichen wird der letzte Stand (13 320 Updates) mit derselben Schrittzahl. Bei
 
 ### Auswahl für die Volltrainings
 
-**Eingefroren sind BB0, CE1, CE4, BB2 und GF2** ([w8/full_budget_selection.json](w8/full_budget_selection.json), `"frozen": true`; [Entscheidung](decisions.md), 27.12., #142; `w8/screen_all/selection.json` trägt aufgrund eines fest kodierten Strings in `w8_screen_summary.select()` weiterhin `"provisional"`). SYS1 entfällt, weil keine Variante BB2 bei Q gesichert schlägt. Nach Q_param ergäbe dieselbe Regel BB0, BB6, CE3, BB4 und TR3b. Die offene Frage nach der Hauptmetrik ändert also fast die ganze Auswahl.
+**Gekürzt am 02.01.2027: Gerechnet werden nur noch BB0, CE4 und BB2, je drei Seeds.** Der volle Plan braucht rund 195 GPU-Stunden, bis zum Einfrieren am 09.01. bleiben höchstens 175. Gewählt wurde nach Kosten und Fragestellung, bevor ein Volltraining fertig war. Die Screening-Werte waren bekannt ([Vorschlag](decisions.md), [unabhängiges Review](reviews/w8_amendment_review_r1.md)).
+
+- **Kern:** BB0 und CE4. **Zusatz:** BB2, falls alle drei Trainings bis zum 09.01., 00:00 Uhr fertig sind. Sonst zählt BB2 im Holm-Test mit p = 1.
+- **CE1 entfällt (51 h, Inferenz 294 ms).** CE1 hatte im Screening das kleinste Median-Q (0,0902) und lag gepaart bei 0,975 gegen BB2, aber bei 1,057 gegen BB0. Dieser Kandidat bleibt damit unbestätigt.
+- **GF2 entfällt (33 h).** Seine eigene Hypothese zu ein bis zwei Schritten hat es schon im Screening verfehlt.
+- CE1 und GF2 bleiben in der Cluster-Option unten. Die ursprüngliche Auswahl liegt in [full_budget_selection_2026-12-27.json](w8/full_budget_selection_2026-12-27.json).
+
+Der Rest dieses Abschnitts beschreibt die ursprüngliche Auswahl vom 27.12.
+
+**Eingefroren waren BB0, CE1, CE4, BB2 und GF2** ([Auswahl vom 27.12.](w8/full_budget_selection_2026-12-27.json), `"frozen": true`; [Entscheidung](decisions.md), 27.12., #142; `w8/screen_all/selection.json` trägt aufgrund eines fest kodierten Strings in `w8_screen_summary.select()` weiterhin `"provisional"`). SYS1 entfällt, weil keine Variante BB2 bei Q gesichert schlägt. Nach Q_param ergäbe dieselbe Regel BB0, BB6, CE3, BB4 und TR3b. Die offene Frage nach der Hauptmetrik ändert also fast die ganze Auswahl.
 
 **Sensitivität des `0,34 ms`-Gleichstands (`BB2` vs. `GF2`, [Review M1](reviews/w8_axis_screen_result_review_r1.md)):** Um Platz 3 trennt die warme Inferenzzeit `BB2` (`141,87 ms`) und `GF2` (`142,21 ms`) nur um `0,34 ms`, also weit unterhalb der dokumentierten Lauf-zu-Lauf-Streuung (`15–30 ms`). Bei vertauschter Reihenfolge belegten `{CE1, CE4, GF2}` die Plätze 1–3, und für Platz 4 (fehlende Familie ohne Zeit-Tie-Break) rückte **`BB1`** (`Q = 0,1017`, `BB1/GF2 = 0,92 [0,79 bis 1,01]`, `p = 0,074`) anstelle von `BB2` nach. Unter den deterministisch gespeicherten Messwerten erfüllt die eingefrorene Auswahl `BB0, CE1, CE4, BB2, GF2` die vorab registrierte Regel exakt und bleibt unverändert (`BB1` bleibt als Cluster-Option in `06_w8_plan.md §7` dokumentiert).
 

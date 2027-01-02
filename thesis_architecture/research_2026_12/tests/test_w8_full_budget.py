@@ -67,6 +67,54 @@ def test_jobs_are_seed_major_with_seed42_first(tmp_path):
     assert ce1['train_args'][ce1['train_args'].index('--reference') + 1] == 'BB2'
 
 
+ORDER = ['BB0-42', 'CE4-42', 'CE4-43', 'CE4-44', 'BB0-43', 'BB0-44', 'BB2-42', 'BB2-43', 'BB2-44']
+
+
+def reduced(**kw):
+    return dict(sel(candidates=[dict(candidate='BB0'), dict(candidate='CE4', reference='BB2'),
+                                dict(candidate='BB2')]),
+                amendment='decisions.md', job_order=ORDER,
+                cutoff=dict(BB2='2027-01-09T00:00:00+01:00'), **kw)
+
+
+def test_amended_selection_order_and_validation(tmp_path):
+    s = reduced()
+    fb.validate_selection(s)
+    jobs = fb.jobs(s, tmp_path)
+    assert [f"{j['candidate']}-{j['seed']}" for j in jobs] == ORDER
+    plain = {j['run_name']: j for j in fb.jobs({k: v for k, v in s.items() if k != 'job_order'}, tmp_path)}
+    assert all(plain[j['run_name']] == j for j in jobs)
+    for change, msg in [(dict(amendment=None), '4[.][.]'), (dict(job_order=ORDER[:-1]), 'job_order'),
+                        (dict(job_order=ORDER[:-1] + ['BB0-42']), 'job_order'),
+                        (dict(cutoff=dict(BB0='2027-01-09T00:00:00+01:00')), 'cutoff'),
+                        (dict(cutoff=dict(BB2='2027-01-09T00:00:00')), 'cutoff')]:
+        with pytest.raises(fb.SelectionError, match=msg):
+            fb.validate_selection(dict(s, **change))
+
+
+def test_cutoff_uses_only_the_completion_time(tmp_path):
+    import datetime as dt
+    s = reduced()
+    jobs = [j for j in fb.jobs(s, tmp_path) if j['candidate'] == 'BB2']
+    limit = dt.datetime.fromisoformat(s['cutoff']['BB2']).timestamp()
+    assert fb.missed_cutoff(s, jobs) == ['BB2']
+    for j in jobs:
+        root = pathlib.Path(j['run_dir'])
+        (root / 'snapshots').mkdir(parents=True)
+        snap = root / 'snapshots' / 'u119880.pt'
+        snap.touch()
+        os.utime(snap, (limit, limit))
+        (root / 'summaries.jsonl').write_text(json.dumps(dict(
+            reason='done', step=119880, candidate='BB2', seed=j['seed'])) + '\n', encoding='utf-8')
+    assert fb.missed_cutoff(s, jobs) == []
+    os.utime(snap, (limit + 1, limit + 1))
+    assert fb.missed_cutoff(s, jobs) == ['BB2']
+    os.utime(snap, (limit, limit))
+    (root / 'summaries.jsonl').write_text(json.dumps(dict(
+        reason='time_budget', step=119880, candidate='BB2', seed=44)), encoding='utf-8')
+    assert fb.missed_cutoff(s, jobs) == ['BB2']
+
+
 def test_train_and_eval_args_parse_with_the_real_clis(tmp_path):
     for job in fb.jobs(sel(), tmp_path):
         args = train_w8.parse_args(job['train_args'][2:])
