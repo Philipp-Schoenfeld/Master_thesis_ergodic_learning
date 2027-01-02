@@ -1,8 +1,8 @@
 """Read-only CPU analysis for Part B confirmation experiments (#175): T1, T2, and T3.
 
 Pre-registered Holm families (14b_test_plan.md §4 and decisions.md 02.01.2027):
-  - F-B1 (m = 6): dit630_c1 vs. {tours16, tsp_2opt} on E_arclen at the directly measured
-                  equal-time horizon T_eq_adam across the 3 strata (standard, tour_weak, rings).
+  - F-B1 (m = 6): dit630_c1 vs. {tours16, tsp_2opt} on E_arclen at the calibrated
+                  time horizon T_eq_adam across the 3 strata (standard, tour_weak, rings).
   - F-B1-mix (m = 2, secondary): mix1 vs. {dit630_c1, tours16} on rings at T_eq_adam
                   (paired median factor and bootstrap CI of the q90 tail ratio).
   - F-B2 (m = 2): dit630_c1 vs. tours16 on E_arclen across all 60 HOLD60 densities at the
@@ -72,8 +72,24 @@ def _check_paired_starts(a_map: dict, b_map: dict, tol: float = 1e-6):
     for k in a_map:
         dx = abs(float(a_map[k]["start_x"]) - float(b_map[k]["start_x"]))
         dy = abs(float(a_map[k]["start_y"]) - float(b_map[k]["start_y"]))
-        if max(dx, dy) > tol:
+        if not math.isfinite(dx + dy) or max(dx, dy) > tol:
             raise ValueError(f"Start mismatch on {k}: dx={dx}, dy={dy}")
+
+
+def _check_hold60(idx, budgets, seeds, solver):
+    """Reject jointly missing starts and mislabelled strata even when both arms match."""
+    meta = hold60_shapes.metadata()
+    expected = {(name, seed) for name in meta for seed in seeds}
+    reference = idx[("dit630_c1", int(budgets["dit630_c1"]))]
+    for arm, k in budgets.items():
+        panel = idx[(arm, int(k))]
+        if set(panel) != expected:
+            raise ValueError(f"Incomplete HOLD60 design for {arm} at {k}")
+        _check_paired_starts(panel, reference)
+        for (name, _), row in panel.items():
+            if (row["solver"] != (solver if int(k) else "none")
+                    or any(row[key] != meta[name][key] for key in ("stratum", "subtype"))):
+                raise ValueError(f"Unexpected HOLD60 labels for {name} at {k}")
 
 
 def _q90_ratio_ci(vals_a: np.ndarray, vals_b: np.ndarray, n_boot: int = 5000, seed: int = 0) -> tuple[float, float, float]:
@@ -135,7 +151,7 @@ def paired_ratio_contrast(
         if is_count:
             by_shape_d.setdefault(shape, []).append(va - vb)
         else:
-            if va <= 0 or vb <= 0:
+            if not math.isfinite(va + vb) or va <= 0 or vb <= 0:
                 raise ValueError(f"Non-positive value for log-ratio metric {metric}: {va}, {vb}")
             by_shape_d.setdefault(shape, []).append(math.log(va / vb))
 
@@ -227,6 +243,8 @@ def analyze_t1(t1_rows: list[dict], clock_summary: dict, out_dir: Path, expect_s
     shapes_seen = {r["shape"] for r in t1_rows}
     if expect_shapes and len(shapes_seen) != expect_shapes:
         raise ValueError(f"Expected {expect_shapes} shapes in T1, found {len(shapes_seen)}")
+    if expect_shapes == 60:
+        _check_hold60(idx, k_eq, (0, 1), "adam")
 
     # Primary family F-B1 (m = 6): dit630_c1 vs {tours16, tsp_2opt} at T_eq_adam across the 3 strata.
     f_b1 = []
@@ -334,6 +352,9 @@ def analyze_t2(t2_rows: list[dict], clock_summary: dict, out_dir: Path, expect_s
     shapes_seen = {r["shape"] for r in t2_rows}
     if expect_shapes and len(shapes_seen) != expect_shapes:
         raise ValueError(f"Expected {expect_shapes} shapes in T2, found {len(shapes_seen)}")
+    if expect_shapes == 60:
+        for ref in ("25", "100"):
+            _check_hold60(idx, k_eq_sun[ref], (0,), "sun")
 
     # Primary family F-B2 (m = 2): dit630_c1 vs tours16 across all 60 HOLD60 shapes at equal-time Sun 25 & 100.
     f_b2 = []

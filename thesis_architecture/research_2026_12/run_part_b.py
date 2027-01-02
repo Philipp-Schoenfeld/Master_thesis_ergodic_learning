@@ -131,7 +131,8 @@ def _build_arm_cp(arm: str, phi: np.ndarray, start: np.ndarray, streams, device:
     if arm == "tsp_2opt":
         curves = tour_pool.tour_pool(phi, start, n, pseed, rq.LENGTH, exact_max=0, diverse=False)
         jitter = np.random.default_rng(streams.seed_of("solver")) if n > 1 else None
-        return rq.project(curves, start, jitter=jitter)
+        # Match the additional resampling in rq.generate("tsp_fill") before projection.
+        return rq.project(rq.sa.resample_constant_speed(curves), start, jitter=jitter)
     if arm == "ray":
         raw = rq.generate("ray", n, ODE_STEPS, phi, start, streams, device)
         return rq.project(raw, start)
@@ -141,7 +142,7 @@ def _build_arm_cp(arm: str, phi: np.ndarray, start: np.ndarray, streams, device:
         t_cp = rq.project(t_curve, start)
         if n == 1:
             return t_cp
-        net_raw = run_w6.generate("dit630_c1", n - 1, ODE_STEPS, phi, start, streams, device)
+        net_raw = run_w6.generate("dit630_c1", n, ODE_STEPS, phi, start, streams, device)
         net_cp = rq.project(net_raw, start)
         return tour_pool.mix(t_cp, net_cp, 1, n)
     raise ValueError(f"Unknown arm: {arm}")
@@ -215,7 +216,9 @@ def compute_equal_time_budgets(clock_rows: list[dict], max_adam: int = T1_MAX_ST
             k_eq_adam[a] = 100
         else:
             fits = [k for k in step_grid if startup[a] + k * dt_adam <= t_eq_adam + 1e-9]
-            k_eq_adam[a] = max(fits) if fits else 0
+            if not fits:
+                raise ValueError(f"{a} startup exceeds the Adam time budget")
+            k_eq_adam[a] = max(fits)
 
     # Equal-time Sun budgets matched to dit630_c1 @ 25 and dit630_c1 @ 100.
     k_eq_sun: dict[str, dict[str, int]] = {}
@@ -228,6 +231,8 @@ def compute_equal_time_budgets(clock_rows: list[dict], max_adam: int = T1_MAX_ST
             if a == "dit630_c1":
                 row[a] = k_ref
             else:
+                if startup[a] > t_ref:
+                    raise ValueError(f"{a} startup exceeds the Sun time budget at {k_ref}")
                 k_est = int(round((t_ref - startup[a]) / dt_sun))
                 row[a] = max(0, min(k_ref + 25, k_est))
         k_eq_sun[str(k_ref)] = row
@@ -272,6 +277,46 @@ def _load_targets(limit: int | None = None, names: list[str] | None = None):
     if limit is not None:
         all_shapes = all_shapes[:limit]
     return all_shapes
+
+
+def validate_wall_times(shapes, summary, device, repeats, deadline):
+    """Measure fixed budgets end to end without saving scores or retuning step counts."""
+    timings, ratios = [], []
+    for solver, ref, steps in [
+        ("adam", 100, summary["K_eq_adam"]),
+        *(("sun", int(k), v) for k, v in summary["K_eq_sun"].items()),
+    ]:
+        paired = []
+        for i, (shape, phi) in enumerate(shapes):
+            streams = rng_streams.RngStreams("PARTB", shape, 0)
+            start = rq.blind.common_start(streams, None).astype(np.float32)
+            medians = {}
+            for arm in ARMS[i % len(ARMS):] + ARMS[:i % len(ARMS)]:
+                k = steps[arm]
+                times = []
+                for rep in range(repeats):
+                    if time.monotonic() >= deadline:
+                        raise TimeoutError("Wall-time validation exceeded the clock budget")
+                    bench_cells._sync(device)
+                    t0 = time.perf_counter()
+                    coeffs = rq.sa.compute_phi_k(phi)
+                    cp = _build_arm_cp(arm, phi, start, streams, device)
+                    if k:
+                        (_, x), = rq.solve(solver, cp, phi, coeffs[0], start, [k], device, record=False)
+                    else:
+                        x = rq.sa.render_control_points(cp, rq.B)
+                    rq.choose(x, coeffs, None, [])
+                    bench_cells._sync(device)
+                    times.append(time.perf_counter() - t0)
+                    timings.append(dict(solver=solver, ref_steps=ref, shape=shape, arm=arm,
+                                        steps=k, repeat=rep, seconds=times[-1]))
+                medians[arm] = float(np.median(times[1:]))
+            paired.append({a: medians[a] / medians["dit630_c1"] for a in ARMS})
+        for arm in ARMS:
+            ratio = float(np.median([r[arm] for r in paired]))
+            ratios.append(dict(solver=solver, ref_steps=ref, arm=arm, steps=steps[arm],
+                               n_shapes=len(paired), time_ratio=ratio, within_5pct=0.95 <= ratio <= 1.05))
+    return timings, ratios
 
 
 def cmd_clock(a) -> int:
@@ -342,6 +387,14 @@ def cmd_clock(a) -> int:
 
     rq.write_csv(out_dir / "clock.csv", rows)
     summary = compute_equal_time_budgets(rows, max_adam=T1_MAX_STEPS)
+    try:
+        times, checks = validate_wall_times(shapes, summary, a.device, a.repeats, started + 60 * a.max_minutes)
+    except TimeoutError as exc:
+        print(exc, flush=True)
+        return 75
+    rq.write_csv(out_dir / "end_to_end.csv", times)
+    summary["end_to_end"] = checks
+    rq.write_csv(out_dir / "end_to_end_ratios.csv", checks)
     (out_dir / "clock_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     _write_status(out_dir, len(shapes), len(shapes), extra={"T_eq_adam_s": summary["T_eq_adam_s"]})
     print(json.dumps(summary, indent=2), flush=True)
@@ -574,19 +627,24 @@ def dit630_c1_batched(model, particles_b: torch.Tensor, starts_b: torch.Tensor, 
 
 def _t3_tour_worker(args):
     """Top-level picklable worker for multi-core CPU tour benchmarking on Windows."""
-    phi, start, n, seed, diverse = args
-    os.environ["OPENBLAS_NUM_THREADS"] = "1"
-    os.environ["OMP_NUM_THREADS"] = "1"
+    shape, phi, start, label = args
     torch.set_num_threads(1)
-    curves = tour_pool.tour_pool(phi, start, n, seed, rq.LENGTH, exact_max=0, diverse=diverse)
-    return rq.project(curves, start)
+    return _build_arm_cp(label, phi, start, rng_streams.RngStreams("PARTB", shape, 0), "cpu")
+
+
+def _project_batch(planner, cps, items):
+    """Include the same rendering, resampling, fitting and start projection as in T1."""
+    rendered = planner.render(cps.flatten(0, 1)).cpu().numpy()
+    batches = rendered.reshape(len(items), cps.shape[1], *rendered.shape[1:])
+    return np.stack([rq.project(curves, item[2]) for curves, item in zip(batches, items)])
 
 
 def cmd_t3(a) -> int:
+    deadline = time.monotonic() + 60 * a.max_minutes
     out_dir = a.out or (rq.blind.DEFAULT_OUT_ROOT / a.exp_id)
     shapes = _load_targets(limit=a.shape_limit)
     batch_sizes = [int(x) for x in a.batch_sizes.split(",")]
-    workers = a.workers or min(6, os.cpu_count() or 1)
+    workers = a.workers or min(2, os.cpu_count() or 1)
     config = dict(
         command="t3",
         device=a.device,
@@ -619,6 +677,8 @@ def cmd_t3(a) -> int:
         for b in batch_sizes:
             cur = batch_items(b)
             for rep in range(a.repeats):
+                if time.monotonic() >= deadline:
+                    return 75
                 oom = False
                 chunk_used = b
                 bench_cells._sync(a.device)
@@ -632,7 +692,7 @@ def cmd_t3(a) -> int:
                     torch.manual_seed(cur[0][3])
                     x0 = torch.randn(b, n_cand, planner.nxi, 2, device=a.device)
                     cps = dit630_c1_batched(planner.model, parts, starts_t, x0, steps=ODE_STEPS)
-                    _ = cps.cpu().numpy()
+                    _ = _project_batch(planner, cps, cur)
                 except torch.cuda.OutOfMemoryError:
                     torch.cuda.empty_cache()
                     oom = True
@@ -648,7 +708,8 @@ def cmd_t3(a) -> int:
                     outs = []
                     for s0 in range(0, b, chunk_used):
                         s1 = min(b, s0 + chunk_used)
-                        outs.append(dit630_c1_batched(planner.model, parts[s0:s1], starts_t[s0:s1], x0[s0:s1], steps=ODE_STEPS).cpu().numpy())
+                        sub = dit630_c1_batched(planner.model, parts[s0:s1], starts_t[s0:s1], x0[s0:s1], steps=ODE_STEPS)
+                        outs.append(_project_batch(planner, sub, cur[s0:s1]))
                     _ = np.concatenate(outs, axis=0)
                 bench_cells._sync(a.device)
                 dt = time.perf_counter() - t0
@@ -669,14 +730,16 @@ def cmd_t3(a) -> int:
             print(f"[t3] {method} B={b} done", flush=True)
 
     # 2. CPU 1-core and multi-core tours (tsp_2opt and tours16)
-    for label, diverse in (("tsp_2opt", False), ("tours16", True)):
+    for label in ("tsp_2opt", "tours16"):
         # 1-core
         for b in batch_sizes:
             cur = batch_items(b)
             for rep in range(a.repeats):
+                if time.monotonic() >= deadline:
+                    return 75
                 t0 = time.perf_counter()
-                for _, phi, st, ps in cur:
-                    _t3_tour_worker((phi, st, POOL_SIZE, ps, diverse))
+                for shape, phi, st, _ in cur:
+                    _t3_tour_worker((shape, phi, st, label))
                 dt = time.perf_counter() - t0
                 rows.append(
                     dict(
@@ -698,11 +761,13 @@ def cmd_t3(a) -> int:
         if workers > 1:
             with concurrent.futures.ProcessPoolExecutor(max_workers=workers) as ex:
                 # Warm up worker processes once
-                list(ex.map(_t3_tour_worker, [(items[0][1], items[0][2], POOL_SIZE, items[0][3], diverse)] * workers))
+                list(ex.map(_t3_tour_worker, [(*items[0][:3], label)] * workers))
                 for b in batch_sizes:
                     cur = batch_items(b)
-                    tasks = [(phi, st, POOL_SIZE, ps, diverse) for _, phi, st, ps in cur]
+                    tasks = [(name, phi, st, label) for name, phi, st, _ in cur]
                     for rep in range(a.repeats):
+                        if time.monotonic() >= deadline:
+                            return 75
                         t0 = time.perf_counter()
                         list(ex.map(_t3_tour_worker, tasks))
                         dt = time.perf_counter() - t0

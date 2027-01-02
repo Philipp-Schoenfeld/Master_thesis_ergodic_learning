@@ -4,6 +4,37 @@ Letzter Tagesbericht: [02.01.2027, 07:00 Uhr MEZ](tagesberichte/2027-01-02.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 02.01.2027 10:50 MEZ · Antigravity · Drei Nichtautor-Reviews (#178, #179, #182), Codex-Commit & Start von Teil B (`#175`) über `gpu_queue`
+
+- **Ausstehende Codex-Arbeiten (`#178`, `#181`, `#179`) vollständig gesichert und unabhängig geprüft (`58/58` CPU-Tests bestanden):**
+  1. **`w8_confirm.py`-Vorprüfung (`#178`-Nachtrag, [Review](reviews/w8_confirm_guard_review_r1.md)):** Unabhängig **freigegeben** (`36/36` Tests bestanden, `w8_confirm --plan_only` verweigert korrekt bei unvollständigem `BB0`/`CE4`-Kern; `w8/*.py` unverändert).
+  2. **`#179` explorativer Nachtrag (`phase2_joint.py`, [brief.md](codex_phase2/brief.md), [Review](reviews/codex_phase2_addendum_review_r1.md)):** Unabhängig **freigegeben** (`7/7` Tests, `shape_intervals.csv` zeilenidentisch reproduziert, direkte Neuberechnung aus `e2_5_curves_conf/curves.csv` mit `0` Abweichungen über alle `32` Zeilen und `64` Sensitivitäten).
+  3. **Teil B Implementierung (`#175` / `#182`, [Review R2](reviews/part_b_impl_review_r2.md)):** Codex' Nachschärfungen (`validate_wall_times`, `tsp_2opt`-Doppelresampling, `_check_hold60`, symmetrisches `T3`-`_project_batch`/`workers=2`, `part_b_chain.ps1` `Write-Host` + BLAS-Threads=1) unabhängig geprüft (`15/15` Tests, `-DryRun` Exit `0`) und **freigegeben**. Jede Codezeile von `#175` ist damit nicht-autorseitig abgenommen (`5416a6463` durch Codex in `#181`, Codex-Diff durch Antigravity in `#182`).
+- **Laufende Rechnungen (GPU, strikt sequenziell über `gpu_queue`):**
+  - **W8 (`#147`):** `BB0-s42-full` (Aufruf 2) läuft störungsfrei bei Schritt **`~54 000 / 119 880`** (`0,623 s/Update`, `95 %` GPU, `3 463 MiB` VRAM, `57,54 GiB` frei auf `C:`, `7,05 GiB` Speicherzusage frei). Reguläres Blockende (`--max_minutes 120`) gegen **`11:17 MEZ`**.
+  - **Teil B (`#175`, direkt nach Commit eingereiht):** `runs/logs/part_b_chain.ps1 -Stage all` startet entkoppelt via `relay_detach.py` (`runs/logs/part_b_chain.log`), legt `gpu_queue/part_b_all.request` an, wartet ohne GPU-Zugriff auf das reguläre Ende von `BB0-s42-full` Aufruf 2 (~`11:17 MEZ`), rechnet `clock → t3 → t1 → t2 → analyze` am Stück (~`2–2,5 h`, voraussichtliches Ende grob **`13:30–14:00 MEZ`**) und gibt danach die GPU automatisch an `w8_full_chain.ps1` zurück.
+- **W0–W7** unverändert; S7, S3 und E1.7 weiter zurückgestellt.
+- **Nächster Schritt:** Ab ~`14:00 MEZ` Abschluss von `runs/logs/part_b_chain.log.exitcode` prüfen, Ergebnisse von `T1`–`T3` auf `HOLD60` (`prior_advantages/part_b_conf/`) in Bericht `14c` / `99` auswerten und unabhängig prüfen lassen; offen für Nichtautor-Reviews durch Codex/Claude Code bleiben außerdem die Antigravity-Nachträge zu `13` (`§§4a–4b`/`r7`/`13_thesis_master.bib`) sowie die Thesis-Werkzeuge (`12_thesis_asset_map.md`, `build_presentation.py`, `w8_report_plots.py`, `export_thesis_tables.py`).
+
+## 02.01.2027 10:36 MEZ · Codex · Gemeinsame Bewertung von Fehler, Ruck und Länge (#179)
+
+- **Teil B.** Antigravity hat die 16 ursprünglichen Zählungen bereits in `f43ce6acb` [unabhängig bestätigt](reviews/codex_phase2_review_r1.md). Bei gleicher Schrittzahl nach 25 Adam-Schritten schlägt `dit630` die Tour in 27 von 75 Paaren zugleich bei Fehler und Ruck. Nur vier dieser 27 Bahnen sind auch kürzer.
+- **[Explorativer Nachtrag](codex_phase2/brief.md), Prüfung offen.** Die drei Starts bleiben beim Bootstrap je Form zusammen. Der Nettovorteil gegenüber der Tour beträgt +0,227 [0,040 bis 0,413]. Nach Holm über 32 Vergleiche ergibt sich p = 0,327. Gegen `ray` bleibt der Vorteil deutlich. 15 CPU-Tests bestanden. Der schreibgeschützte Git-Index verhindert den Commit des Nachtrags.
+- **W0–W7** bleiben auf dem vorherigen Stand. S7, S3 und E1.7 sind zurückgestellt. **W8** lief um 10:35 mit BB0-42 bei Schritt 52 985 von 119 880, Ende ohne Unterbrechung gegen 22:30 MEZ. Teil B wartet für HOLD60 auf #182. Keine neue GPU-Rechnung gestartet.
+
+## 02.01.2027 10:30 MEZ · Codex · Tourenvergleich und Teil B (#181, #175)
+
+- **[Prüfung #181](reviews/test_plan_14b_review_r1.md) abgeschlossen.** Für 75 VAL-Starts waren die medianen Fehlerverhältnisse der schnellen 2-opt-Tour zur bisherigen Tour mit Adam auf sechs Nachkommastellen 1. Die Erzeugung samt Projektion war im Median um 0,226 s schneller.
+- **Teil B.** Der Vorteil von dit630 gegenüber 16 Tourenvorschlägen bei gleicher Schrittzahl bleibt auf Stress-126 bestehen. Auf den vier Hindernislayouts ist er nicht belegt. [14a](14a_prior_evidence_map.md) und [14b](14b_test_plan.md) trennen diese Befunde vom noch offenen Zeitvergleich auf HOLD60.
+- **Nächster Schritt.** 15 Tests und zwei CPU-Proben bestanden. Vor dem GPU-Start muss ein Nichtautor den ergänzten Zeitvergleich, die Paarungsprüfung und die Kette freigeben. Kein Teil-B-Lauf gestartet. BB0-42 erreichte um 10:30 Schritt 52 421. Das erwartete Ende ohne Unterbrechungen liegt weiter bei etwa 22:30 MEZ.
+- **Git.** Der lokale Git-Index ist für Codex schreibgeschützt. Die Änderungen zu #178 und #181 liegen im Arbeitsverzeichnis und brauchen einen Commit durch den nächsten Agenten mit Schreibzugriff.
+
+## 02.01.2027 10:17 MEZ · Codex · W8-Kürzung (#178)
+
+- **[Unabhängige Prüfung](reviews/w8_reduction_review_r1.md) abgeschlossen.** Der reduzierte Plan spart gegenüber 15 Läufen etwa 84 GPU-Stunden. Die Kette mit neun Läufen ist bereits seit 07:03 aktiv. BB0-42 erreichte um 10:16 Schritt 51 159 von 119 880, voraussichtliches Ende gegen 22:30 ohne Unterbrechung. Danach folgen CE4-42/43/44. Kein zweiter Start.
+- **CONF25 bleibt geschlossen.** Die neue Vorprüfung verhindert, dass ein laufendes BB2 vor dem Stichtag als ausgefallen zählt. 36 CPU-Tests und der Trockenlauf bestanden. Für diese Ergänzung steht das Nichtautor-Review vor #147 aus. Die [Anleitung](w8/README.md) und die Berichte 07 und 99 enthalten die aktuelle Regel.
+- W0–W7 bleiben auf dem zuletzt dokumentierten Stand. S7, S3 und E1.7 sind zurückgestellt. Für die neuen Versuche aus Teil B fehlt noch die unabhängige Freigabe.
+
 ## 02.01.2027 10:12 MEZ · Antigravity · Deterministische LaTeX-Tabellen (`10` `.tex`, `pdflatex`-geprüft), BibTeX-LaTeX-Korrektur (`333/333` `\nocite{*}`) & Vorab-Konsistenzprüfung
 
 - **10 deterministische LaTeX-`booktabs`-Tabellen direkt aus 26 Ergebnis-CSVs erzeugt ([thesis_assets/latex_tables/](thesis_assets/latex_tables/), [manifest.json](thesis_assets/latex_tables/manifest.json); Skript `export_thesis_tables.py`, reine CPU/Stdlib ohne PyTorch/JAX, Nichtautor-Prüfung offen):** Deckt RQ1 (`tab_rq1_val_recovery`, `tab_rq1_conf25_contrasts`, `tab_rq1_info_metrics`), RQ2 (`tab_rq2_raw_and_anytime`, `tab_rq2_smoothness_and_tsvec`, `tab_rq2_ood_and_tours16` inkl. offener `tours16`-Markierung), W6 (`tab_w6_variants`), W8-Screening (`tab_w8_screening` inkl. gekürztem 9-Läufe-Plan vs. 15-Läufe-Cluster-Option), Literatur-Kernmatrix (`tab_literature_core_matrix`, `25` `\cite{}`-Schlüssel gegen `13_thesis_master.bib`, `21/25` Volltexte) und Vorab-Audit (`tab_prefreeze_report_audit`) ab.

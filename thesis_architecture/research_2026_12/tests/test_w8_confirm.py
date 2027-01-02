@@ -1,4 +1,5 @@
 import csv
+import datetime as dt
 import hashlib
 import json
 
@@ -6,6 +7,28 @@ import numpy as np
 import pytest
 
 from research_2026_12 import w8_confirm as c
+
+
+def test_amended_design_waits_for_a_final_clock_decision(tmp_path, monkeypatch):
+    sel = c.full.load_selection(c.full.DEFAULT_SELECTION)
+    jobs = c.full.jobs(sel, tmp_path)
+    limit = dt.datetime.fromisoformat(sel['cutoff']['BB2'])
+    after = limit + dt.timedelta(seconds=1)
+    times = {(j['candidate'], j['seed']): limit for j in jobs}
+    monkeypatch.setattr(c.full, 'trained_at', lambda j: times[j['candidate'], j['seed']])
+    assert c.confirmation_jobs(sel, jobs, now=limit) == (jobs, [])
+    times['BB2', 44] = None
+    with pytest.raises(ValueError, match='still pending'):
+        c.confirmation_jobs(sel, jobs, now=limit)
+    for finish in (None, after):
+        times['BB2', 44] = finish
+        eligible, late = c.confirmation_jobs(sel, jobs, now=after)
+        assert late == ['BB2'] and eligible == jobs[:6]
+    with pytest.raises(ValueError, match='both comparisons'):
+        c.confirmation_jobs(sel, jobs[:6], now=after)
+    times['CE4', 42] = None
+    with pytest.raises(ValueError, match='VAL only'):
+        c.confirmation_jobs(sel, jobs, now=after)
 
 
 def test_paired():

@@ -4,6 +4,7 @@ The Holm family always covers every selected candidate against BB0. A candidate 
 frozen cutoff enters with p = 1 and is not evaluated (decisions.md 02.01.2027, review M1/M2)."""
 import argparse
 import csv
+import datetime as dt
 import json
 from pathlib import Path
 
@@ -15,6 +16,25 @@ WEIGHT = full.EVAL_WEIGHTS[0]
 Q = 'q_e_arc_it200'
 METRICS = (Q, 'qp_e_par_it200', 'q_e_arc_it25', 'qp_e_par_it25')
 FROZEN = ('dit630', 'old500', 'selfsup')
+
+
+def confirmation_jobs(sel, jobs, *, now=None):
+    """Resolve the amended design before reading any CONF25 data or scheduling panels."""
+    if not sel.get('amendment') and not sel.get('cutoff'):
+        return jobs, []
+    names = {e['candidate'] for e in sel['candidates']}
+    expected = {(c, s) for c in names for s in full.SEEDS}
+    if (names != {'BB0', 'CE4', 'BB2'} or len(jobs) != len(expected)
+            or {(j['candidate'], j['seed']) for j in jobs} != expected
+            or sel.get('cutoff') != {'BB2': '2027-01-09T00:00:00+01:00'}):
+        raise ValueError('amended F8 requires both comparisons and the frozen BB2 cutoff')
+    if any(full.trained_at(j) is None for j in jobs if j['candidate'] != 'BB2'):
+        raise ValueError('incomplete BB0/CE4 core: VAL only')
+    late = full.missed_cutoff(sel, jobs)
+    now = now or dt.datetime.now(dt.timezone.utc)
+    if late and now <= dt.datetime.fromisoformat(sel['cutoff']['BB2']):
+        raise ValueError('BB2 still pending: wait for all seeds or the cutoff')
+    return [j for j in jobs if j['candidate'] not in late], late
 
 
 def read_panel(job, grids):
@@ -138,16 +158,20 @@ def load_frozen(path, grids):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--selection', type=Path, default=full.DEFAULT_SELECTION)
-    parser.add_argument('--out', type=Path, required=True, help='New directory for F8 tables')
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument('--out', type=Path, help='New directory for F8 tables')
+    action.add_argument('--plan_only', action='store_true',
+                        help='List eligible run directories as JSON without reading CONF25')
     parser.add_argument('--frozen', type=Path, help='Matched Stage A CONF25 rows for all three benchmarks')
     args = parser.parse_args()
     sel = full.load_selection(args.selection)
+    jobs, late = confirmation_jobs(sel, full.jobs(sel, resolve=True))
+    if args.plan_only:
+        print(json.dumps([j['run_dir'] for j in jobs]))
+        return
     from .confirm_shapes import hashes, load_conf25
     grids = hashes(load_conf25(64))
     shapes = sorted(grids)
-    jobs = full.jobs(sel, resolve=True)
-    late = full.missed_cutoff(sel, jobs)
-    jobs = [j for j in jobs if j['candidate'] not in late]
     names = [e['candidate'] for e in sel['candidates'] if e['candidate'] not in late]
     panels = {(j['candidate'], j['seed']): read_panel(j, grids) for j in jobs}
     units = unit_means(panels, names, shapes)

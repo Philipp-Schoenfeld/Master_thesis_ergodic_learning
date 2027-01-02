@@ -57,6 +57,10 @@ Zusätzliche Integrationskontrolle mit frisch initialisierten BB7-Testgewichten,
 
 ## Vollbudget #34
 
+Seit 02.01. gilt die [Auswahl mit neun Läufen](full_budget_selection.json). Der
+[ursprüngliche Plan](full_budget_selection_2026-12-27.json) ist archiviert. Die
+Trainingskette führt nur VAL aus. Für CONF25 gilt die gesonderte Prüfung unten.
+
 Ab thesis_architecture. Erst nach #33 und den Reviews die Auswahl aus decisions.md in
 `../Kontext/2026-12-19_autonome_forschung/w8/full_budget_selection.json` eintragen
 (Schema im Modulkopf von w8_full_budget.py). Die Beispieldaten sind keine Auswahl.
@@ -98,7 +102,7 @@ erneut einreichen. Aus dem Projektverzeichnis auf dem Cluster wären die Befehle
 cd ~/Master_thesis/thesis_architecture
 source ~/miniconda3/etc/profile.d/conda.sh && conda activate thesis
 table=research_2026_12/w8_full_table.tsv
-python -m research_2026_12.w8_full_budget table --verify_screen --out "$table" &&
+python -m research_2026_12.w8_full_budget table --selection ../Kontext/2026-12-19_autonome_forschung/w8/full_budget_selection_2026-12-27.json --verify_screen --out "$table" &&
 DRY_RUN=1 SLURM_ARRAY_TASK_ID=0 bash research_2026_12/sbatch_w8_full.bash "$table" &&
 sbatch --array="0-$(($(wc -l < "$table")-2))%3" research_2026_12/sbatch_w8_full.bash "$table"
 ```
@@ -107,14 +111,33 @@ Der letzte Befehl würde Jobs einreichen. Kein Clusterzugriff durch die Agenten.
 
 ## Bestätigung #35
 
-Nach Volltraining und Review ab thesis_architecture je aufgelöstem Lauf aus dem Vollbudgetplan
-`../.venv/Scripts/python.exe -m research_2026_12.w8.eval_w8 --run_dir <Lauf> --shape_set CONF25 --snapshots 119880 --weights ema0.9999 --protocol full`.
-Dann `../.venv/Scripts/python.exe -m research_2026_12.w8_confirm --out ../Kontext/2026-12-19_autonome_forschung/w8/f8`.
-Die Tabellen units.csv und contrasts.csv enthalten Seedmittel und gepaarte Vergleiche. Ohne
-`--frozen <CSV>` bleibt die Downstream-Entscheidung offen. Für die zusätzliche Auswertung ein neues Ziel wählen.
-Die Vergleichsdatei für dit630, old500 und selfsup erzeugt (GPU, eine Aufgabe zur Zeit, fortsetzbar)
-`../.venv/Scripts/python.exe -m research_2026_12.w8_frozen_panel --out ../Kontext/2026-12-19_autonome_forschung/w8/frozen_conf25`.
-Danach `w8_confirm` mit `--frozen ../Kontext/2026-12-19_autonome_forschung/w8/frozen_conf25/rows.csv`. `load_frozen`
+Nach Review ab `thesis_architecture` zuerst die Teilnahme prüfen. Vor Abschluss
+von BB0 und CE4 oder bei noch offener BB2-Entscheidung bricht die Prüfung ab.
+BB2 muss alle drei Seeds bis einschließlich 09.01.2027, 00:00 MEZ abgeschlossen
+haben. Fehlt BB2 nach Fristablauf, bleiben sechs Läufe und BB2 zählt mit p = 1.
+Bei unvollständigem Kern zum Bestätigungszeitpunkt bleibt es bei VAL.
+
+Die folgenden Befehle gehören in ein freies lokales GPU-Zeitfenster von #147.
+Die einmalige Bestätigung startet spätestens am 09.01. um 09:00 MEZ. Bei Abbruch
+dieselben Ausgabepfade zum Fortsetzen der Panels verwenden. Keine Zwischenanalyse.
+
+```powershell
+$py = '../.venv/Scripts/python.exe'
+$root = '../Kontext/2026-12-19_autonome_forschung/w8'
+if (Test-Path "$root/f8") { throw 'F8 output already exists' }
+$plan = & $py -m research_2026_12.w8_confirm --plan_only
+if ($LASTEXITCODE -ne 0) { throw 'Confirmation not ready' }
+foreach ($run in ($plan | ConvertFrom-Json)) {
+    & $py -m research_2026_12.w8.eval_w8 --run_dir $run --shape_set CONF25 --snapshots 119880 --weights ema0.9999 --protocol full
+    if ($LASTEXITCODE -ne 0) { throw "Incomplete panel for $run" }
+}
+& $py -m research_2026_12.w8_confirm --out "$root/f8" --frozen "$root/frozen_conf25/rows.csv"
+if ($LASTEXITCODE -ne 0) { throw 'F8 analysis failed' }
+```
+
+Die Tabellen units.csv und contrasts.csv enthalten Seedmittel und gepaarte Vergleiche.
+Die Vergleichsdatei für dit630, old500 und selfsup liegt bereits vor. Sie stammt aus
+`../.venv/Scripts/python.exe -m research_2026_12.w8_frozen_panel --out ../Kontext/2026-12-19_autonome_forschung/w8/frozen_conf25`. `load_frozen`
 prüft das Manifest (kein Smoke, Paarung, Gitter, 16 Kandidaten, 16 Schritte, CFG 2,0) und die 75 Zeilen. Der Lauf nutzt
 dieselben Stage-A-Starts, Teilchen, Rauschwerte, Auswahlregeln und `eval_w8.evaluate_shape`. selfsup ignoriert den
 Start. Deshalb wird Kontrollpunkt 0 projiziert, und der Startfehler davor steht in `start_err_untouched`. Details stehen

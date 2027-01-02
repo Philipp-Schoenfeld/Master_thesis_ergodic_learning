@@ -111,6 +111,11 @@ def test_dit630_c1_batched_matches_unbatched_euler_cached():
     )
     expected = torch.stack(ref_list, dim=0)
     assert torch.allclose(batched, expected, atol=1e-5, rtol=0.0)
+    items = [(name, phi, st.numpy(), 0) for (name, phi), st in zip(shapes, starts_list)]
+    projected = rpb._project_batch(planner, batched, items)
+    for i, item in enumerate(items):
+        individual = rpb.rq.project(planner.render(batched[i]).cpu().numpy(), item[2])
+        np.testing.assert_allclose(projected[i], individual, atol=1e-5)
 
 
 def test_paired_arms_share_mix1_and_jitter_tsp2opt():
@@ -128,6 +133,37 @@ def test_paired_arms_share_mix1_and_jitter_tsp2opt():
     assert np.array_equal(arms["mix1"][1:], arms["dit630_c1"][:3])
     # tsp_2opt has 0.01 control-point jitter so candidates 0 and 1 are not identical copies.
     assert np.abs(arms["tsp_2opt"][0, 1:] - arms["tsp_2opt"][1, 1:]).max() > 1e-4
+    import tsp_tour
+    from functools import partial
+    from unittest.mock import patch
+    with patch.object(tsp_tour, "tsp_open_path", partial(tsp_tour.tsp_open_path, exact_max=0)):
+        raw = rpb.rq.generate("tsp_fill", 4, 16, phi, start, streams, "cpu")
+    expected = rpb.rq.project(raw, start, np.random.default_rng(streams.seed_of("solver")))
+    np.testing.assert_array_equal(arms["tsp_2opt"], expected)
+    timed_mix = rpb._build_arm_cp("mix1", phi, start, streams, "cpu", n=4)
+    np.testing.assert_allclose(timed_mix, arms["mix1"], atol=1e-6)
+
+
+def test_wall_validation_measures_frozen_steps(monkeypatch):
+    shapes = h60.load_hold60(64)[:1]
+    steps = dict.fromkeys(rpb.ARMS, 1)
+    steps["ray"] = 0
+    plan = {"K_eq_adam": steps, "K_eq_sun": {"25": steps, "100": steps}}
+    monkeypatch.setattr(rpb, "_build_arm_cp", lambda *args: np.zeros((16, 25, 2)))
+    calls = []
+
+    def fake_solve(solver, cp, phi, fk, start, budgets, device, record):
+        assert not record and budgets == [1]
+        calls.append(solver)
+        yield 1, rpb.rq.sa.render_control_points(cp, rpb.rq.B)
+
+    monkeypatch.setattr(rpb.rq, "solve", fake_solve)
+    times, ratios = rpb.validate_wall_times(shapes, plan, "cpu", 3, float("inf"))
+    assert len(times) == 45 and len(ratios) == 15
+    assert calls.count("adam") == 12 and calls.count("sun") == 24
+    assert all(r["time_ratio"] == 1 for r in ratios if r["arm"] == "dit630_c1")
+    with pytest.raises(TimeoutError):
+        rpb.validate_wall_times(shapes, plan, "cpu", 3, 0)
 
 
 def test_analyze_part_b_holm_verdict_and_synthetic_pipeline(tmp_path):
@@ -174,6 +210,9 @@ def test_analyze_part_b_holm_verdict_and_synthetic_pipeline(tmp_path):
                 t1_rows.append(make_row(shape, seed, arm, k, val))
                 t1_rows.append(make_row(shape, seed, arm, 0, val * 2.0, solver="none"))
     an.write_csv(t1_dir / "curves.csv", t1_rows)
+    missing = [row for row in t1_rows if not (row["shape"] == next(iter(meta)) and row["seed"] == 1)]
+    with pytest.raises(ValueError, match="Incomplete HOLD60"):
+        an.analyze_t1(missing, clock_summary, tmp_path)
 
     t2_rows = []
     for i, shape in enumerate(meta):
@@ -260,4 +299,6 @@ def test_cli_help_and_chain_dry_run():
         text=True,
         check=True,
     )
-    assert "partb_clock" in r.stdout and "partb_t1_adam" in r.stdout and "partb_t2_sun" in r.stdout and "partb_t3_batch" in r.stdout
+    for sub, name in (("clock", "clock"), ("t3", "t3_batch"), ("t1", "t1_adam"), ("t2", "t2_sun")):
+        assert f"run_part_b.py {sub} --exp_id partb_{name} " in r.stdout
+    assert "analyze_part_b.py --clock_summary" in r.stdout

@@ -271,7 +271,7 @@ Verglichen wird der letzte Stand (13 320 Updates) mit derselben Schrittzahl. Bei
 
 **Gekürzt am 02.01.2027: Gerechnet werden nur noch BB0, CE4 und BB2, je drei Seeds.** Der volle Plan braucht rund 195 GPU-Stunden, bis zum Einfrieren am 09.01. bleiben höchstens 175. Gewählt wurde nach Kosten und Fragestellung, bevor ein Volltraining fertig war. Die Screening-Werte waren bekannt ([Vorschlag](decisions.md), [unabhängiges Review](reviews/w8_amendment_review_r1.md)).
 
-- **Kern:** BB0 und CE4. **Zusatz:** BB2, falls alle drei Trainings bis zum 09.01., 00:00 Uhr fertig sind. Sonst zählt BB2 im Holm-Test mit p = 1.
+- **Kern** sind BB0 und CE4. BB2 kommt hinzu, falls alle drei Trainings bis einschließlich 09.01., 00:00 MEZ fertig sind. Sonst zählt BB2 im Holm-Test mit p = 1. Die [Vorprüfung](reviews/w8_reduction_review_r1.md) sperrt CONF25, solange die Entscheidung offen ist. Fehlen beim geplanten Start der Bestätigung Kernläufe, berichten wir ausschließlich beschreibende VAL-Werte.
 - **CE1 entfällt (51 h, Inferenz 294 ms).** CE1 hatte im Screening das kleinste Median-Q (0,0902) und lag gepaart bei 0,975 gegen BB2, aber bei 1,057 gegen BB0. Dieser Kandidat bleibt damit unbestätigt.
 - **GF2 entfällt (33 h).** Seine eigene Hypothese zu ein bis zwei Schritten hat es schon im Screening verfehlt.
 - CE1 und GF2 bleiben in der Cluster-Option unten. Die ursprüngliche Auswahl liegt in [full_budget_selection_2026-12-27.json](w8/full_budget_selection_2026-12-27.json).
@@ -309,7 +309,7 @@ $py = '../.venv/Scripts/python.exe'
 Das Screening ist vollständig. Es fehlen die Volltrainings, die Bestätigung auf CONF25 und die Entscheidung.
 
 1. Erledigt am 27.12.: Achsen-Screening ausgewertet, Auswahl nach [W8 §4.4](06_w8_plan.md) eingefroren.
-2. Im Volltraining vergleichen wir BB0 und die eingefrorene Auswahl bei 119 880 Updates mit EMA 0,9999. Für jede Form mitteln wir über Seeds 42–44. E_param und E_arclen, Einzelbahn und Pool sowie Glattheit bei Zeit- und Bogenlängenparametrisierung zeigen mögliche Zielkonflikte. Speicherbedarf rund 29 GiB, frei sind 67,6 GiB (27.12.).
+2. Im Volltraining vergleichen wir BB0 und die eingefrorene Auswahl bei 119 880 Updates mit EMA 0,9999. Für jede Form mitteln wir über Seeds 42–44. E_param und E_arclen, Einzelbahn und Pool sowie Glattheit bei Zeit- und Bogenlängenparametrisierung zeigen mögliche Zielkonflikte. Für die neun Läufe waren am 02.01. rund 18 GiB zusätzlich veranschlagt. Auf C: waren um 10:14 MEZ 58 GiB frei.
 3. Auf CONF25 vergleichen wir gepaarte Formmittel mit BB0 (Wilcoxon, Holm für Q). Die 95-%-Intervalle der medianen Quotienten beruhen auf 10 000 Bootstrap-Stichproben über 25 Formen. Sie erfassen keine zusätzliche Unsicherheit über neue Trainingsseeds. Externe Vergleiche erfordern identische Starts und Samplingbedingungen. Die [Auswertungsanleitung](w8/README.md) trennt diese Vergleiche von F8.
 4. Danach folgt das unabhängige Nichtautor-Ergebnisreview (`reviews/w8_result_review_r1.md`) der vollständigen Architekturstudie und die endgültige Architekturentscheidung für die Masterarbeit.
 

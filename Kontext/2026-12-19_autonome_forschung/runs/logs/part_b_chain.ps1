@@ -3,6 +3,9 @@ param(
   [switch]$DryRun
 )
 $ErrorActionPreference = 'Stop'
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:MKL_NUM_THREADS = '1'
+$env:OMP_NUM_THREADS = '1'
 Set-Location 'C:\Users\Philipp\Documents\Uni\Master_Thesis\Master_thesis_ergodic_learning'
 # Part B confirmation chain (#175): clock -> T3 (batch throughput) -> T1 (HOLD60 Adam + mix1) -> T2 (HOLD60 Sun) -> analyze.
 # DO NOT START before the non-author pre-registration and implementation review of #175 approves!
@@ -52,15 +55,15 @@ function Test-Complete([string]$id) {
 }
 function Invoke-PartB([string]$sub, [string]$id, [string[]]$extraArgs) {
   if ($DryRun) {
-    Write-Output "[part_b dry-run] $py $runner $sub --exp_id $id $($extraArgs -join ' ')"
+    Write-Host "[part_b dry-run] $py $runner $sub --exp_id $id $($extraArgs -join ' ')"
     return $true
   }
   if (Test-Complete $id) {
-    Write-Output "[part_b] $id already complete; skipping"
+    Write-Host "[part_b] $id already complete; skipping"
     return $true
   }
   if ((Get-FreeDiskGb) -lt $minDiskGb) {
-    Write-Output "[part_b] less than $minDiskGb GiB free on C:; stopping before $id"
+    Write-Host "[part_b] less than $minDiskGb GiB free on C:; stopping before $id"
     exit 5
   }
   foreach ($i in 1..5) {
