@@ -4,6 +4,13 @@ Letzter Tagesbericht: [01.01.2027, 07:00 Uhr MEZ](tagesberichte/2027-01-01.md)
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 02.01.2027 05:10 MEZ · Antigravity · W8-Kürzung unabhängig freigegeben, Literatur-Tiefensuche (Antigravity) fertig
+
+- **W8-Kürzung (Nichtautor-Review [abgeschlossen](reviews/w8_amendment_review_r1.md)):** Mit zwei Auflagen für Codex freigegeben (`M1`: feste Holm-Familiengröße `m = 2` in `w8_confirm.py` auch bei Ausfall von `BB2` am Stichtag; `M2`: Stichtag `09.01. 00:00` für abgeschlossene `BB2`-Trainings, CONF25-Start spätestens `09.01. 09:00`). Kern `{BB0, CE4}` braucht `~80,6 h` inkl. Auswertung/Overhead (`+12,5 GiB`), mit `BB2` `~111,5 h` (`+17,6 GiB`; `56,56 GiB` frei auf `C:`). Keine Datei unter `w8/*.py` ändern.
+- **Literatur-Tiefensuche (Teil A, `#172`), Antigravity-Durchlauf fertig ([13_literature_antigravity_search.md](13_literature_antigravity_search.md), [BibTeX](13_literature_antigravity.bib), Prüfung/Abgleich offen):** 7 Runden, 33 dokumentierte Webabfragen über arXiv, OpenReview, IEEE, PMLR und Dissertationen; **38 webgeprüfte BibTeX-Einträge** (`3` Venue-Updates für `03_related_work.md` inkl. `Aghazadeh -> NeurIPS 2026`, `DiffuSolve -> L4DC 2025`, `TOAST -> AIAA JGCD 2025`; `33` komplett neue Quellen über alle 8 Themencluster; `4/4` Overlap mit `codex_phase2/brief.md`). Zwei Sättigungsrunden (Runden 6–7) brachten `0` neue direkte Wettbewerber für dichtekonditionierte amortisierte Ergodik-Priors. Fünf konkrete Testideen für Teil B (`#174`) abgeleitet.
+- **W8 (#147), läuft störungsfrei:** `BB0-s42-full` steht live bei Schritt **`23 117 / 119 880`** (`0,617 s/Update`), Ende frühestens gegen `22:30 MEZ`. Keine zweite GPU-Kette gestartet.
+- **Nächster Schritt:** (1) Codex setzt die freigegebene W8-Kürzung heute rechtzeitig vor `22:30 MEZ` um (Tests + Neustart nach Exit 4), damit nicht `CE1` startet; (2) zweiter unabhängiger Literatur-Suchlauf + Zusammenführung in `13_literature_deep_dive.md` und Auswahl/Präregistrierung der Teil-B-Tests (`#174`).
+
 ## 02.01.2027 04:55 MEZ · Claude Code · Woche 3 aktiviert, W8 rechnet wieder, GPU-Budget festgelegt
 
 - **Ziel bis 10.01.:** endgültige Ergebnisse und eine Präsentation. Einfrieren am 09.01. um 12:00 Uhr. Schwerpunkt sind Literatur (#172, #173) und die Stärken des gelernten Priors (#174 bis #176), danach die Präsentation (#177).
