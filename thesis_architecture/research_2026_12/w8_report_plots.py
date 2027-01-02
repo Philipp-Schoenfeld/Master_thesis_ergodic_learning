@@ -688,7 +688,7 @@ def plot_w8_confirm(
                 color=COLOR_TEXT,
                 fontweight="normal" if is_f else "bold",
             )
-        ax_c.set_xlabel("Median Inference Latency [ms] (N = 16, 16 steps)", color=COLOR_TEXT, fontsize=9.5)
+        ax_c.set_xlabel("Median Inference Latency [ms], N = 16 (diamonds: timed during evaluation)", color=COLOR_TEXT, fontsize=9.5)
         ax_c.set_ylabel("Median Q = E_arclen @200 (lower is better)", color=COLOR_TEXT, fontsize=9.5)
         ax_c.set_title("C. Quality vs. Inference Latency", color=COLOR_TEXT, fontsize=10.5, fontweight="bold", pad=8)
         if len(front_x) >= 2:
@@ -865,8 +865,10 @@ def build_learning_curves(
                     su_med = round(float(last_s["s_update_median"]), 4) if "s_update_median" in last_s else ""
                     infer_ms = round(float(last_s["infer_ms_median"]), 2) if "infer_ms_median" in last_s else ""
                     wall_s = sum(float(x.get("wall_seconds_invocation", 0.0)) for x in slines)
-                    if last_s.get("reason") == "done" and int(last_s.get("step", 0)) >= FULL_UPDATES:
-                        status = "done"
+                    if last_s.get("reason") == "done":
+                        # A finished screening run shares the folder name of the later full run.
+                        done_full = int(last_s.get("step", 0)) >= FULL_UPDATES
+                        status = "done" if done_full else "screening_only"
             elif last_step >= FULL_UPDATES:
                 status = "done"
 
@@ -1013,17 +1015,19 @@ def run_confirm_cmd(args: argparse.Namespace) -> None:
 
     shapes, units = load_units_table(units_path)
     contrasts_rows = _read_csv(contrasts_path)
-    inputs_meta = json.loads(inputs_path.read_text(encoding="utf-8")) if inputs_path.is_file() else {}
+    if not inputs_path.is_file():
+        raise FileNotFoundError(f"Missing {inputs_path}; rerun w8_confirm before plotting.")
+    inputs_meta = json.loads(inputs_path.read_text(encoding="utf-8"))
 
     frozen_path: Path | None = Path(args.frozen) if args.frozen else None
     if frozen_path is None and inputs_meta.get("frozen"):
-        cand_fp = Path(inputs_meta["frozen"])
-        if cand_fp.is_file():
-            frozen_path = cand_fp
+        frozen_path = Path(inputs_meta["frozen"])
 
     frozen_units = None
     frozen_extras = None
-    if frozen_path is not None and frozen_path.is_file():
+    if frozen_path is not None:
+        if not frozen_path.is_file():
+            raise FileNotFoundError(f"Frozen benchmark file not found: {frozen_path}")
         _, frozen_units, frozen_extras = load_frozen_table(frozen_path, expected_shapes=shapes)
 
     run_dirs = [Path(p) for p in inputs_meta.get("runs", [])]

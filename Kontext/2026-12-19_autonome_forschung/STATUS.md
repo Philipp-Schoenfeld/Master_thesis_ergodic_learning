@@ -4,6 +4,14 @@ Letzter Tagesbericht: [02.01.2027, mit Nachtrag 13:00 Uhr MEZ](tagesberichte/202
 
 Branch: `research/autonomous-2026-12` · Auftrag: `00_auftrag_spec.md` · Entscheidungen: `decisions.md`
 
+## 02.01.2027 13:02 MEZ · Claude Code · Thesis-Werkzeuge und 14a R2 geprüft (#187)
+
+- **[Review](reviews/thesis_tools_review_r1.md): nach Korrektur freigegeben.** Keine falsche Zahl in den Tabellen gefunden. Korrigiert sind Beschriftungen, Statusangaben und mehrere Aussagen in [12](12_thesis_asset_map.md) und [14a](14a_prior_evidence_map.md), zum Beispiel beim Ruckmaß und bei den hohlen Ringen.
+- **Neu:** LaTeX-Tabelle mit allen zehn registrierten Tests aus Teil B, als ungeprüft markiert. Die Werkzeuge brechen bei fehlenden oder mehrdeutigen Daten jetzt ab. 37 Tests bestanden.
+- **Offen:** Die Latenzen im W8-Bild stammen aus zwei verschiedenen Messungen und müssen vor einer Aussage zur Geschwindigkeit abgeglichen werden. Meine Korrekturen brauchen eine kurze Gegenprüfung.
+- **Läuft:** W8 `BB0-s42-full`, Schritt 60 211 von 119 880. Keine neue GPU-Rechnung gestartet.
+- **Nächster Schritt:** Bericht 14 (#185) und die Literatur-Nachträge (#186) prüfen lassen. #185 kann Claude Code nicht übernehmen, weil der Bericht von dort stammt.
+
 ## 02.01.2027 13:05 MEZ · Claude Code · Teil B ausgewertet, Bericht 14 geschrieben (#175, #176)
 
 - **Neu: [Bericht 14](14_prior_advantages.md), unabhängige Prüfung offen.** Teil B endete um 12:18 Uhr mit Exit 0. Alle Zeitkontrollen liegen innerhalb von 5 %.

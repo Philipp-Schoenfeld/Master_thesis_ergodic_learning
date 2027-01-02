@@ -377,6 +377,35 @@ def test_curves_handles_mixed_progress_and_dedup(tmp_path: Path):
     assert info["all_checks_ok"], info
 
 
+def test_curves_marks_finished_screening_run(tmp_path: Path):
+    runs_root = tmp_path / "runs_w8"
+    sel_path = tmp_path / "selection.json"
+    sel_path.write_text(
+        json.dumps({"seeds": [42], "candidates": [{"candidate": "CE4"}]}), encoding="utf-8"
+    )
+    rdir = runs_root / "CE4-s42"
+    rdir.mkdir(parents=True)
+    (rdir / "train_log.jsonl").write_text(
+        "".join(json.dumps({"step": s, "loss": 1.0, "cfm": 0.5}) + "\n" for s in range(1, 101)),
+        encoding="utf-8",
+    )
+    (rdir / "summaries.jsonl").write_text(
+        json.dumps({"step": 13320, "reason": "done"}) + "\n", encoding="utf-8"
+    )
+    res = wrp.build_learning_curves(sel_path, runs_root, tmp_path / "out", window=10)
+    assert wrp._read_csv(res["progress_csv"])[0]["status"] == "screening_only"
+
+
+def test_confirm_fails_on_missing_inputs_or_frozen_file(tmp_path: Path):
+    confirm_dir, _, _ = _make_synthetic_confirm_dir(tmp_path, with_frozen=False)
+    args = ["confirm", "--confirm_dir", str(confirm_dir), "--out", str(tmp_path / "out"), "--n_boot", "50"]
+    with pytest.raises(FileNotFoundError, match="Frozen benchmark"):
+        wrp.main([*args, "--frozen", str(tmp_path / "missing.csv")])
+    (confirm_dir / "inputs.json").unlink()
+    with pytest.raises(FileNotFoundError, match="inputs.json"):
+        wrp.main(args)
+
+
 def test_frozen_summary_on_real_panel(tmp_path: Path):
     if not wrp.DEFAULT_FROZEN.is_file():
         pytest.skip("Real frozen CONF25 panel not present")

@@ -3,20 +3,20 @@
     "master_bib_entries": 333,
     "n_broken_links": 0,
     "n_missing_core_bib_keys": 0,
-    "n_reports_scanned": 20,
-    "n_stale_findings": 4,
-    "total_relative_links": 857,
+    "n_reports_scanned": 21,
+    "n_stale_findings": 3,
+    "total_relative_links": 903,
     "w8_cluster_tsv_rows": 15
   },
   "compile_check": {
     "bibtex_warnings": [],
     "ok": true,
-    "pdf_bytes": 326647,
+    "pdf_bytes": 330005,
     "ran": true,
     "undefined_citations": [],
     "undefined_references": []
   },
-  "n_tables": 10,
+  "n_tables": 11,
   "out_dir": "Kontext/2026-12-19_autonome_forschung/thesis_assets/latex_tables",
   "research_dir": "Kontext/2026-12-19_autonome_forschung",
   "sources": {
@@ -71,6 +71,18 @@
     "plan_gaps_audit/rq2_smoothness_ratios.csv": {
       "bytes": 654858,
       "sha256": "26be3c42129d82174904bf358d9e3b149dd2e2758eaf1ff1dc71b5e5700d84b6"
+    },
+    "prior_advantages/part_b_conf/t1_f_b1_mix_rings.csv": {
+      "bytes": 770,
+      "sha256": "4b9f9d7eb2eec57853643237d1e77c26e111c16fa90ea4b8678719868fe77f9a"
+    },
+    "prior_advantages/part_b_conf/t1_f_b1_primary.csv": {
+      "bytes": 1952,
+      "sha256": "a8227ad51227670fccea6160b0910f31d8d2e3aa1df4228434291d3d53372a9b"
+    },
+    "prior_advantages/part_b_conf/t2_f_b2_primary.csv": {
+      "bytes": 749,
+      "sha256": "e0a40bbf087eed2b5679966af7452bf6234bd54e03c62768f15b62635fe1f4e7"
     },
     "prior_advantages/tour_pool/regimes_obstacles.csv": {
       "bytes": 72079,
@@ -132,6 +144,7 @@
     "tab_rq2_raw_and_anytime.tex",
     "tab_rq2_smoothness_and_tsvec.tex",
     "tab_rq2_ood_and_tours16.tex",
+    "tab_part_b_confirmation.tex",
     "tab_w6_variants.tex",
     "tab_w8_screening.tex",
     "tab_literature_core_matrix.tex",

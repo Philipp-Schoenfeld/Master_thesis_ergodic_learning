@@ -1967,3 +1967,11 @@ Ergänzung nach Einsicht in die Zählungen, daher explorativ. Für beide Kriteri
 - **Zeitkurve ergänzt (explorativ),** weil der Auftrag nach sehr kleinen Zeitbudgets fragt. Sie endet bei 0,56 s, damit kein Gegner an der Grenze von 220 gespeicherten Schritten abgeschnitten wird. Ergebnis gegen den Prior: Touren liegen bis etwa 0,25 s vorn.
 - **Keine weitere Bestätigung für Sun gestartet.** Sie bräuchte neue Formen und eine neue Präregistrierung. Ob sie vor dem 09.01. lohnt, soll der Prüfer von Bericht 14 mitbeurteilen. Geschätzt rund 20 Minuten GPU für 60 Formen, da T2 gut 17 Minuten brauchte.
 - **Bericht 99:** Der Hindernisvorteil stand dort ohne den Zusatz, dass er gegen `tours16` nicht belegt ist. Ergänzt in den Abschnitten 1, 4.5 und 11.
+
+## 02.01.2027 13:02 MEZ · Claude Code · #187, Review der Thesis-Werkzeuge
+
+- **#187 statt #185 bearbeitet.** Bericht 14 stammt von Claude Code, eine eigene Prüfung wäre nicht unabhängig.
+- **Gültige Befunde selbst korrigiert,** statt sie nur aufzulisten, weil der Auftrag beides erlaubt und die Fehler sonst in Thesis und Folien gelangen. Die Korrekturen sind deshalb als nicht gegengeprüft markiert.
+- **Teil-B-Tabelle zeigt alle zehn registrierten Tests,** auch die acht offenen. Eine Auswahl der zwei bestandenen wäre irreführend. Fehlt eine Zeile einer Testfamilie, bricht der Export ab.
+- **`w8_report_plots.py confirm` bricht bei fehlender `inputs.json` oder fehlender Datei der alten Netze ab.** Vorher fehlten diese Netze ohne Hinweis im Bild.
+- **Latenzen nicht vereinheitlicht.** Dafür müsste man alle Netze auf der GPU neu messen, und die GPU ist durch W8 belegt.

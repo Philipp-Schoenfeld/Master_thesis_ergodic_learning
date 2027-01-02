@@ -47,6 +47,10 @@ RQ1_VAL_CANONICAL_METHODS = [
 
 AMENDED_LOCAL_W8_SET = {"BB0", "CE4", "BB2"}
 CLUSTER_FULL_W8_SET = {"BB0", "CE1", "CE4", "BB2", "GF2"}
+CLUSTER_W8_ARRAY_ROWS = 15  # must match "sbatch --array=0-14%3"
+
+# Update this sentence once the non-author review of report 14 (#185) is done.
+PART_B_REVIEW_NOTE = r"Results are not yet independently reviewed (review \#185 pending)."
 
 
 def sha256_file(path: pathlib.Path) -> str:
@@ -210,6 +214,8 @@ def _find_row(
     matches = [r for r in rows if pred(r)]
     if not matches:
         raise KeyError(f"Expected row not found: {desc}")
+    if len(matches) > 1:
+        raise ValueError(f"Ambiguous row ({len(matches)} matches): {desc}")
     return matches[0]
 
 
@@ -453,8 +459,9 @@ def build_tab_rq1_conf25_contrasts(
         body_rows=body,
         note=(
             r"All rows are independently reviewed (E1.6, E1.8-CONF, E1.9-CONF, E1.6-Sun). "
-            r"Wilcoxon signed-rank tests run on shape-averaged paired differences with Holm correction "
-            r"across each family of size $m$. For E1.6-Sun, all 7 RMDT90 tests reject, while the overall "
+            r"The rows are a selection; each Holm correction covers the full family of size $m$, "
+            r"including tests not shown. One-sided Wilcoxon signed-rank tests (direction fixed beforehand) "
+            r"run on shape-averaged paired differences. For E1.6-Sun, all 7 RMDT90 tests reject, while the overall "
             r"joint verdict was formally missed due to one short AK mission on $E_{\mathrm{truth}}$."
         ),
         source_rel=[
@@ -871,7 +878,7 @@ def build_tab_rq2_ood_and_tours16(
         r"\texttt{dit630} vs.\ legacy \texttt{tsp\_fill} ($K=100$, F-OBS) & "
         f"{fmt_ci(parse_float(r_obs100['median_diff']), parse_float(r_obs100['ci_lo']), parse_float(r_obs100['ci_hi']), signed=True)} & "
         f"Feas.: {fmt_pct(parse_float(r_obs100['feasible_a']))} vs.\\ {fmt_pct(parse_float(r_obs100['feasible_b']))} & "
-        f"{fmt_p(parse_float(r_obs100['p_holm']))} (Holm) & Artifact \\\\"
+        f"{fmt_p(parse_float(r_obs100['p_holm']))} (Holm) & Opponent-dep. \\\\"
     )
     for it in ["25", "100"]:
         rt = _find_row(
@@ -919,6 +926,85 @@ def build_tab_rq2_ood_and_tours16(
         resize_to_textwidth=True,
     )
     return tex, {"ok": True}
+
+
+def build_tab_part_b_confirmation(
+    root: pathlib.Path, sources: set[pathlib.Path]
+) -> tuple[str, dict[str, Any]]:
+    """All ten registered Part B tests on HOLD60 (report 14, section 3)."""
+    base = root / "prior_advantages/part_b_conf"
+    specs = [
+        (base / "t1_f_b1_primary.csv", "F-B1", 6),
+        (base / "t1_f_b1_mix_rings.csv", "F-B1-mix", 2),
+        (base / "t2_f_b2_primary.csv", "F-B2", 2),
+    ]
+    arm_disp = {
+        "dit630_c1": r"\texttt{dit630\_c1}",
+        "tours16": r"\texttt{tours16}",
+        "tsp_2opt": r"\texttt{tsp\_2opt}",
+        "mix1": r"\texttt{mix1}",
+    }
+    stratum_disp = {
+        "standard": "Standard",
+        "tour_weak": "Difficult",
+        "rings": "Hollow rings",
+        "all": "All shapes",
+    }
+    verdict_disp = {
+        "prior_helps": "Helps",
+        "prior_loses": "Loses",
+        "inconclusive": "Open",
+    }
+
+    body: list[str] = []
+    counts = {v: 0 for v in verdict_disp}
+    for idx, (path, family, m) in enumerate(specs):
+        sources.add(path)
+        rows = read_csv_rows(path)
+        # A partial family would silently change what "all registered tests" means.
+        if len(rows) != m or any(
+            r["family"] != family or int(r["holm_m"]) != m for r in rows
+        ):
+            raise ValueError(f"{path.name}: expected the complete {family} family (m={m})")
+        solver = "Sun" if family == "F-B2" else "Adam"
+        if idx:
+            body.append(r"\midrule")
+        for r in rows:
+            if r["metric"] != "E_arclen":
+                raise ValueError(f"{path.name}: unexpected metric {r['metric']!r}")
+            verdict = r["verdict"]
+            counts[verdict] += 1
+            body.append(
+                f"{solver}, {r['k_a']} vs.\\ {r['k_b']} & "
+                f"{arm_disp[r['a']]} vs.\\ {arm_disp[r['b']]} & "
+                f"{stratum_disp[r['stratum']]} & "
+                f"{fmt_ci(parse_float(r['effect']), parse_float(r['ci_lo']), parse_float(r['ci_hi']), bold=verdict != 'inconclusive')} & "
+                f"{r['units_a_better']}/{r['n_units']} & "
+                f"{fmt_p(parse_float(r['p_holm']))} & {verdict_disp[verdict]} \\\\"
+            )
+
+    header = [
+        r"Solver, steps (A vs.\ B) & Comparison (A vs.\ B) & Target group & $E_{\mathrm{arclen}}$ ratio [95\% CI] & A better & $p_{\mathrm{Holm}}$ & Verdict \\"
+    ]
+    tex = wrap_table(
+        caption=(
+            r"Part B: all ten pre-registered equal-time tests on the 60 held-out HOLD60 shapes "
+            r"(best of 16 candidates; ratio $<1$ favors method A)."
+        ),
+        label="tab:part_b_confirmation",
+        colspec="lllrrrl",
+        header_rows=header,
+        body_rows=body,
+        note=(
+            PART_B_REVIEW_NOTE
+            + r" Two-sided Wilcoxon tests on shape means, Holm-corrected within each family "
+            r"($m=6$, $2$, $2$). Step counts differ because the faster generator receives more solver steps. "
+            r"``Open'' means neither a benefit nor equivalence was shown. \texttt{mix1} is one tour plus 15 network trajectories."
+        ),
+        source_rel=[p.relative_to(root).as_posix() for p, _, _ in specs],
+        resize_to_textwidth=True,
+    )
+    return tex, {"n_tests": sum(counts.values()), "verdicts": counts}
 
 
 def build_tab_w6_variants(
@@ -979,7 +1065,7 @@ def build_tab_w6_variants(
         body_rows=body,
         note=(
             r"All three variants are independently reviewed (Report~11). Only V2 is accepted: "
-            r"it cuts generation time to $29$--$56\%$ and halves $E_{\mathrm{arclen}}$ when reinvesting "
+            r"it cuts generation time to $29$--$56\%$ and lowers $E_{\mathrm{arclen}}$ to $0.19$--$0.58\times$ when reinvesting "
             r"the saved budget into additional Adam steps ($25/25$ CONF25 shapes). V1 reverses under $E_{\mathrm{param}}$; "
             r"V3 improves by $<6\%$ (target $\ge 10\%$, $0/8$ tests accepted)."
         ),
@@ -1288,11 +1374,25 @@ def audit_prefreeze_consistency(root: pathlib.Path) -> dict[str, Any]:
 def build_tab_prefreeze_audit(
     audit: dict[str, Any],
 ) -> str:
+    n_broken = len(audit["broken_links"])
+    n_missing = len(audit["missing_core_bib_keys"])
+    tsv_ok = audit["w8_cluster_tsv_rows"] == CLUSTER_W8_ARRAY_ROWS
+    links_s = "Clean" if n_broken == 0 else r"\textbf{Fix broken links}"
+    bib_s = (
+        "All core keys present"
+        if n_missing == 0
+        else f"\\textbf{{{n_missing} missing core keys}}"
+    )
+    tsv_s = (
+        r"Matches \texttt{--array=0-14\%3}"
+        if tsv_ok
+        else f"\\textbf{{Expected {CLUSTER_W8_ARRAY_ROWS} rows}}"
+    )
     body = [
         f"Top-level Markdown reports scanned & {audit['n_reports_scanned']} & All relative links checked \\\\",
-        f"Relative Markdown links broken & {len(audit['broken_links'])} / {audit['total_relative_links']} & Clean \\\\",
-        f"Unified BibTeX entries (\\texttt{{13\\_thesis\\_master.bib}}) & {audit['master_bib_entries']} & 0 missing core keys ({len(audit['missing_core_bib_keys'])}) \\\\",
-        f"Cluster W8 array table rows (\\texttt{{w8\\_full\\_table.tsv}}) & {audit['w8_cluster_tsv_rows']} & Matches \\texttt{{--array=0-14\\%3}} \\\\",
+        f"Relative Markdown links broken & {len(audit['broken_links'])} / {audit['total_relative_links']} & {links_s} \\\\",
+        f"Unified BibTeX entries (\\texttt{{13\\_thesis\\_master.bib}}) & {audit['master_bib_entries']} & {bib_s} \\\\",
+        f"Cluster W8 array table rows (\\texttt{{w8\\_full\\_table.tsv}}) & {audit['w8_cluster_tsv_rows']} & {tsv_s} \\\\",
         f"Pre-freeze update reminders flagged in interim reports & {len(audit['stale_findings'])} & Logged for 09.01.\\ finalization \\\\",
     ]
     header = [r"Check & Measured count & Status / Action \\"]
@@ -1318,13 +1418,18 @@ def build_tab_prefreeze_audit(
 def write_prefreeze_checklist_md(
     audit: dict[str, Any], out_path: pathlib.Path
 ) -> None:
+    tsv_md = (
+        "passt zum optionalen Cluster-Befehl `--array=0-14%3`"
+        if audit["w8_cluster_tsv_rows"] == CLUSTER_W8_ARRAY_ROWS
+        else f"**erwartet: {CLUSTER_W8_ARRAY_ROWS}**, Cluster-Befehl `--array=0-14%3` vor Gebrauch prüfen"
+    )
     lines = [
         "# Vorab-Konsistenzprüfung vor dem Einfrieren am 09.01.2027",
         "",
         "- **Erzeugt von:** `thesis_architecture/research_2026_12/export_thesis_tables.py` (reine CPU-Prüfung, read-only auf Berichten und CSVs)",
         f"- **Geprüfte Hauptberichte:** `{audit['n_reports_scanned']}` Markdown-Dateien, `{audit['total_relative_links']}` relative Links (`{len(audit['broken_links'])}` defekt)",
         f"- **Bibliografie-Abgleich:** `{audit['master_bib_entries']}` Einträge in `13_thesis_master.bib`, `{len(audit['missing_core_bib_keys'])}` fehlende Kern-Schlüssel aus `core_papers_matrix.csv`",
-        f"- **Cluster-Tabelle:** `w8/w8_full_table.tsv` enthält `{audit['w8_cluster_tsv_rows']}` Zeilen (passt zum optionalen Cluster-Befehl `--array=0-14%3`; für die lokale 9-Läufe-Auswahl sind die Indizes im Bericht explizit abzugrenzen)",
+        f"- **Cluster-Tabelle:** `w8/w8_full_table.tsv` enthält `{audit['w8_cluster_tsv_rows']}` Zeilen ({tsv_md}; für die lokale 9-Läufe-Auswahl sind die Indizes im Bericht explizit abzugrenzen)",
         "",
         "## Vormerkungen für die Endfassung nach dem Einfrieren (`#148` / `99_abschlussbericht.md`)",
         "",
@@ -1351,8 +1456,9 @@ def write_prefreeze_checklist_md(
             "## Offene Nichtautor-Reviews (Stand 02.01.2027, vor Endfassung abschließen)",
             "",
             "1. Literatur-Nachtrag (`13` §§4a–4b, `r7`, `core_papers_matrix.csv`, `13_thesis_master.bib`, 13 Einträge aus Suchlauf 1).",
-            "2. Thesis-Werkzeuge (`12_thesis_asset_map.md`, `audit_thesis_assets.py`, `build_presentation.py`, `w8_report_plots.py`, `export_thesis_tables.py`).",
-            "3. Nach Abschluss / Einfrieren (`09.01. 12:00`): Teil-B-Ergebnisse (`14_prior_advantages.md`), W8-Volltrainings & CONF25 (`07`), Endfassung `99_abschlussbericht.md` (`#148`) und Präsentation `15_ergebnisvorstellung` (`#177`).",
+            "2. Thesis-Werkzeuge: geprüft in `reviews/thesis_tools_review_r1.md` (`#187`). Offen ist die Gegenprüfung der dabei gemachten Korrekturen und der neuen Teil-B-Tabelle.",
+            "3. Teil-B-Ergebnisse (`14_prior_advantages.md`, `#185`).",
+            "4. Nach Abschluss / Einfrieren (`09.01. 12:00`): W8-Volltrainings & CONF25 (`07`), Endfassung `99_abschlussbericht.md` (`#148`) und Präsentation `15_ergebnisvorstellung` (`#177`).",
             "",
             "*(Bereits am `02.01.2027` nicht-autorseitig abgeschlossen: `#178` W8-Kürzung & Guard, `#179` `codex_phase2`/Nachtrag, `#181` `tours16`-Tor/`14a` R2/`14b` §§1–4, `#182` Teil-B-Implementierung.)*",
             "",
@@ -1487,6 +1593,9 @@ def export_all(
     t6, m6 = build_tab_rq2_ood_and_tours16(research_dir, sources)
     tables.append(("tab_rq2_ood_and_tours16.tex", t6, m6))
 
+    t_b, m_b = build_tab_part_b_confirmation(research_dir, sources)
+    tables.append(("tab_part_b_confirmation.tex", t_b, m_b))
+
     t7, m7 = build_tab_w6_variants(research_dir, sources)
     tables.append(("tab_w6_variants.tex", t7, m7))
 
@@ -1495,6 +1604,10 @@ def export_all(
 
     t9, m9 = build_tab_literature_core_matrix(research_dir, sources)
     tables.append(("tab_literature_core_matrix.tex", t9, m9))
+
+    # Write first: reports may link to a table that is exported for the first time.
+    for fname, content, _ in tables:
+        (out_dir / fname).write_text(content, encoding="utf-8")
 
     audit = audit_prefreeze_consistency(research_dir)
     t10 = build_tab_prefreeze_audit(audit)
@@ -1607,7 +1720,11 @@ def main(argv: list[str] | None = None) -> int:
         if not cc.get("ok"):
             print("Compile failure details:", json.dumps(cc, indent=2))
             return 2
-    if au["n_broken_links"] > 0 or au["n_missing_core_bib_keys"] > 0:
+    if (
+        au["n_broken_links"] > 0
+        or au["n_missing_core_bib_keys"] > 0
+        or au["w8_cluster_tsv_rows"] != CLUSTER_W8_ARRAY_ROWS
+    ):
         return 1
     return 0
 

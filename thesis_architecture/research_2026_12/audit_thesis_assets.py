@@ -127,8 +127,11 @@ def list_png_files(root: Path, tracked_only: bool = True) -> list[Path]:
                     paths.append(candidate)
             if paths:
                 return sorted(paths, key=lambda p: p.relative_to(root).as_posix())
-        except (subprocess.SubprocessError, FileNotFoundError):
-            pass
+        except (subprocess.SubprocessError, FileNotFoundError) as exc:
+            print(
+                f"WARNING: git ls-files failed ({exc}); scanning all PNGs on disk instead.",
+                file=sys.stderr,
+            )
 
     found: list[Path] = []
     for p in root.rglob("*.png"):
@@ -317,6 +320,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Return exit code 2 if any relative link in --check_doc is missing.",
     )
+    parser.add_argument(
+        "--strict_png",
+        action="store_true",
+        help="Return exit code 3 if any PNG fails the style, size or content checks.",
+    )
     return parser
 
 
@@ -347,6 +355,8 @@ def main(argv: list[str] | None = None) -> int:
             print("Missing links:", ", ".join(doc_audit["missing_links"]))
             if args.strict_doc:
                 return 2
+    if args.strict_png and summary["failed_pngs"]:
+        return 3
     return 0
 
 

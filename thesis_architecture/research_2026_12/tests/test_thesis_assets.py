@@ -95,6 +95,14 @@ def test_run_audit_and_strict_doc_cli(tmp_path: Path) -> None:
     assert res["missing_links"] == ["does_not_exist/plot.png"]
 
 
+def test_strict_png_exit_code(tmp_path: Path) -> None:
+    root = tmp_path / "study"
+    _save_png(root / "w8" / "fig_dark.png", 1200, 800, (20, 20, 20))
+    args = ["--root", str(root), "--out_dir", str(tmp_path / "out"), "--all_files"]
+    assert main(args) == 0
+    assert main([*args, "--strict_png"]) == 3
+
+
 def test_classify_category_examples() -> None:
     assert classify_category("hold60/panel.png") == "datasets"
     assert classify_category("w8/axis_report/fig_w8_axis_overview.png") == "w8"

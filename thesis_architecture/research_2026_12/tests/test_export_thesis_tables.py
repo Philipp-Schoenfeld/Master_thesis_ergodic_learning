@@ -41,7 +41,7 @@ def test_export_all_tables_and_number_traceability(tmp_path: pathlib.Path):
         checklist_path=checklist,
         compile_check=False,
     )
-    assert manifest["n_tables"] == 10
+    assert manifest["n_tables"] == 11
     assert len(manifest["sources"]) >= 18
     assert checklist.exists()
     assert (out_dir / "manifest.json").exists()
@@ -69,6 +69,16 @@ def test_export_all_tables_and_number_traceability(tmp_path: pathlib.Path):
     assert "0.80" in t_ood  # dit630 vs tours16 stress126 K=25
     assert "0.83" in t_ood  # dit630 vs tours16 stress126 K=100
     assert "96\\%" in t_ood  # tours16 obstacles feasibility
+
+    t_b = (out_dir / "tab_part_b_confirmation.tex").read_text(encoding="utf-8")
+    rows_b = [ln for ln in t_b.splitlines() if ln.endswith(r"\\") and "ratio" not in ln]
+    assert len(rows_b) == 10
+    assert sum("& Helps" in ln for ln in rows_b) == 2
+    assert sum("& Open" in ln for ln in rows_b) == 8
+    assert r"\textbf{0.76} [0.71, 0.87] & 16/20 & 0.022 & Helps" in t_b
+    assert r"\textbf{0.63} [0.59, 0.75] & 19/20" in t_b
+    assert r"0.82 [0.66, 1.10] & 35/60 & 1.000 & Open" in t_b
+    assert "not yet independently reviewed" in t_b
 
     t_lit = (out_dir / "tab_literature_core_matrix.tex").read_text(encoding="utf-8")
     cited = set(re.findall(r"\\cite\{([^}]+)\}", t_lit))
@@ -101,6 +111,45 @@ def test_prefreeze_audit_synthetic_broken_and_stale(tmp_path: pathlib.Path):
     assert "99_s7_running" in stale_ids
     assert "99_drive_g_full" in stale_ids
     assert au["missing_core_bib_keys"] == ["bar2026"]
+
+
+def test_find_row_rejects_missing_and_ambiguous_rows():
+    rows = [{"a": "x", "v": "1"}, {"a": "x", "v": "2"}, {"a": "y", "v": "3"}]
+    assert ett._find_row(rows, lambda r: r["a"] == "y", "y")["v"] == "3"
+    with pytest.raises(KeyError):
+        ett._find_row(rows, lambda r: r["a"] == "z", "z")
+    with pytest.raises(ValueError, match="Ambiguous"):
+        ett._find_row(rows, lambda r: r["a"] == "x", "x")
+
+
+def test_part_b_table_rejects_incomplete_family(tmp_path: pathlib.Path):
+    dst = tmp_path / "prior_advantages/part_b_conf"
+    shutil.copytree(RESEARCH_DIR / "prior_advantages/part_b_conf", dst)
+    primary = dst / "t1_f_b1_primary.csv"
+    lines = primary.read_text(encoding="utf-8-sig").splitlines()
+    primary.write_text("\n".join(lines[:-1]) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="complete F-B1 family"):
+        ett.build_tab_part_b_confirmation(tmp_path, set())
+
+
+def test_prefreeze_audit_status_follows_counts():
+    audit = {
+        "n_reports_scanned": 3,
+        "total_relative_links": 9,
+        "broken_links": [],
+        "stale_findings": [],
+        "master_bib_entries": 5,
+        "missing_core_bib_keys": [],
+        "w8_cluster_tsv_rows": 15,
+    }
+    good = ett.build_tab_prefreeze_audit(audit)
+    assert "& Clean" in good and "All core keys present" in good
+    assert r"Matches \texttt{--array=0-14\%3}" in good
+    bad = ett.build_tab_prefreeze_audit(
+        {**audit, "broken_links": [{}], "missing_core_bib_keys": ["k"], "w8_cluster_tsv_rows": 9}
+    )
+    assert "& Clean" not in bad and "Matches" not in bad
+    assert "Fix broken links" in bad and "1 missing core keys" in bad and "Expected 15 rows" in bad
 
 
 @pytest.mark.skipif(

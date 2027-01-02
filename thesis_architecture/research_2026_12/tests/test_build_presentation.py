@@ -95,6 +95,18 @@ def test_validate_deck_catches_errors_and_strict_placeholders(tmp_path: Path) ->
     assert validate_deck(ok_spec, base_dir=tmp_path, strict_final=False) == []
 
 
+@pytest.mark.parametrize(
+    "token",
+    ["[LÄUFT / OFFEN bis 09.01.]", "[Ziel: fig.png]", "[Part B T1-T3 nach 09.01.]", "[W8 CONF25 nach 09.01.]"],
+)
+def test_strict_final_rejects_asset_map_placeholders(tmp_path: Path, token: str) -> None:
+    spec = {"slides": [{"layout": "title", "title": f"Demo {token}", "notes": "n"}]}
+    loose = "\n".join(validate_deck(spec, base_dir=tmp_path, strict_final=False))
+    strict = "\n".join(validate_deck(spec, base_dir=tmp_path, strict_final=True))
+    assert "placeholder" not in loose
+    assert "unresolved placeholder token" in strict
+
+
 def test_validate_only_cli(tmp_path: Path) -> None:
     spec_file = tmp_path / "deck.json"
     spec_file.write_text(

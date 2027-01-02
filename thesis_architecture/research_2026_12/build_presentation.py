@@ -115,7 +115,18 @@ def validate_deck(
     if strict_final and not (12 <= len(slides) <= 15):
         errors.append(f"Final deck must have 12-15 slides, got {len(slides)}.")
 
-    placeholder_tokens = ("[OFFEN", "TODO", "TBD", "PLACEHOLDER")
+    # Upper case, because the slide text is upper-cased before matching.
+    placeholder_tokens = (
+        "[OFFEN",
+        "OFFEN BIS",
+        "[LÄUFT",
+        "[ZIEL:",
+        "[PART B",
+        "[W8 CONF25",
+        "TODO",
+        "TBD",
+        "PLACEHOLDER",
+    )
 
     for idx, slide in enumerate(slides, start=1):
         prefix = f"Slide {idx}"
